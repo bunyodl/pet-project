@@ -1,0 +1,70 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "organizationDetails": {
+            "id": 20,
+            "slug": "ultimate-fighting-championship-20",
+            "fullName": "Ultimate Fighting Championship",
+            "alias": "UFC",
+            "headquarters": "Las Vegas, Nevada",
+            "ownedBy": "Endeavor",
+            "foundedOn": "1993-11-03",
+            "logoURI": "https://greyball-files.s3.amazonaws.com/organizations/01HPHFJT58QZF9BBN6FHC1S966.png",
+            "isPersonPromotion": false,
+            "promotionFighterId": null,
+            "tapologyId": "1-ultimate-fighting-championship-ufc",
+            "mediaLinks": [
+                {
+                    "id": 137,
+                    "linkURI": "https://www.facebook.com/UFC/",
+                    "platform": "facebook",
+                    "organizationId": 20,
+                    "createdAt": "2024-02-13T14:57:51.405Z",
+                    "updatedAt": null
+                },
+                {
+                    "id": 138,
+                    "linkURI": "https://www.sherdog.com/organizations/Ultimate-Fighting-Championship-UFC-2",
+                    "platform": "sherdog",
+                    "organizationId": 20,
+                    "createdAt": "2024-02-13T14:57:51.407Z",
+                    "updatedAt": null
+                },
+                {
+                    "id": 139,
+                    "linkURI": "https://www.youtube.com/UFC",
+                    "platform": "youtube",
+                    "organizationId": 20,
+                    "createdAt": "2024-02-13T14:57:51.408Z",
+                    "updatedAt": null
+                },
+                {
+                    "id": 140,
+                    "linkURI": "https://www.instagram.com/ufc",
+                    "platform": "instagram",
+                    "organizationId": 20,
+                    "createdAt": "2024-02-13T14:57:51.414Z",
+                    "updatedAt": null
+                },
+                {
+                    "id": 141,
+                    "linkURI": "https://ufc.com",
+                    "platform": "website",
+                    "organizationId": 20,
+                    "createdAt": "2024-02-13T14:57:51.416Z",
+                    "updatedAt": null
+                },
+                {
+                    "id": 142,
+                    "linkURI": "https://twitter.com/ufc",
+                    "platform": "twitter",
+                    "organizationId": 20,
+                    "createdAt": "2024-02-13T14:57:51.422Z",
+                    "updatedAt": null
+                }
+            ]
+        }
+    },
+    "timestamp": 1795023274578
+}

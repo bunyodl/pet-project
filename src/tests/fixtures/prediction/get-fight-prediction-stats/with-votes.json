@@ -1,0 +1,56 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "fightPredictionStats": {
+            "fightId": 517962,
+            "totalPredictions": 5,
+            "outcomes": [
+                {
+                    "predictedWinnerId": 80678,
+                    "predictedMethod": "KO/TKO",
+                    "count": 4,
+                    "percentage": 80
+                },
+                {
+                    "predictedWinnerId": 60940,
+                    "predictedMethod": "Decision",
+                    "count": 1,
+                    "percentage": 20
+                }
+            ],
+            "topPrediction": {
+                "predictedWinnerId": 80678,
+                "predictedMethod": "KO/TKO",
+                "count": 4,
+                "percentage": 80,
+                "isTied": false
+            },
+            "winnerVotes": {
+                "fighter1Id": 80678,
+                "fighter1Votes": 4,
+                "fighter1Percentage": 80,
+                "fighter2Id": 60940,
+                "fighter2Votes": 1,
+                "fighter2Percentage": 20
+            },
+            "underdogFighterId": null,
+            "winProbability": {
+                "fighter1Percentage": 80,
+                "fighter2Percentage": 20
+            },
+            "topOutcomes": [
+                {
+                    "predictedWinnerId": 80678,
+                    "predictedMethod": "KO/TKO"
+                }
+            ],
+            "resultOutcome": {
+                "predictedWinnerId": 60940,
+                "predictedMethod": "Submission"
+            },
+            "communityAccuracy": "incorrect"
+        }
+    },
+    "timestamp": 1795023281092
+}

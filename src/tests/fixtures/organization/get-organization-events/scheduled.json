@@ -1,0 +1,61 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "events": [
+            {
+                "id": 59925,
+                "slug": "predtest-fix-verification-event-59925",
+                "fullName": "Predtest Fix Verification Event",
+                "name": "Predtest Fix Verification Event",
+                "title": null,
+                "date": "2026-09-01",
+                "time": "18:00:00",
+                "timezone": null,
+                "startsAt": null,
+                "status": "scheduled",
+                "location": "Test City",
+                "posterURI": null,
+                "bannerURI": null,
+                "ticketingURI": null,
+                "mediaLinks": []
+            },
+            {
+                "id": 59924,
+                "slug": "predtest-cascade-cancel-event-59924",
+                "fullName": "Predtest Cascade Cancel Event",
+                "name": "Predtest Cascade Cancel Event",
+                "title": null,
+                "date": "2026-11-26",
+                "time": "18:00:00",
+                "timezone": null,
+                "startsAt": "2026-11-26T23:00:00.000Z",
+                "status": "scheduled",
+                "location": "Test City",
+                "posterURI": null,
+                "bannerURI": null,
+                "ticketingURI": null,
+                "mediaLinks": []
+            },
+            {
+                "id": 59923,
+                "slug": "c709982897e387c6782117b0afd35776e1784064bb5c04edc9ed48a839d0d022100616375b0d234b96dbc13fb1e3f150c194ba1a334c59975923d1432c7ac60b",
+                "fullName": "Predtest Locked Event",
+                "name": "Predtest Locked Event",
+                "title": null,
+                "date": "2026-11-30",
+                "time": "07:38:00",
+                "timezone": null,
+                "startsAt": "2026-11-30T12:38:51.000Z",
+                "status": "scheduled",
+                "location": "Test City",
+                "posterURI": null,
+                "bannerURI": null,
+                "ticketingURI": null,
+                "mediaLinks": []
+            }
+        ],
+        "eventsCount": 3
+    },
+    "timestamp": 1795026430184
+}

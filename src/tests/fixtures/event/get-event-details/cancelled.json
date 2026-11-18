@@ -1,0 +1,44 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "event": {
+            "id": 59736,
+            "fullName": "ONE Fight Night 29 ",
+            "slug": "one-fight-night-29-59736",
+            "name": "ONE Fight Night 29",
+            "title": null,
+            "date": "2026-07-11",
+            "time": "19:00:00",
+            "timezone": null,
+            "startsAt": "2026-07-11T23:00:00.000Z",
+            "status": "cancelled",
+            "location": null,
+            "venue": null,
+            "posterUri": "https://greyball-files.s3.amazonaws.com/events/01HNW4R7KN3NDX0HTRCNZRBJN5.png",
+            "ticketingUri": "https://www.onefc.com/events/onefightnight22/",
+            "bannerUri": "https://greyball-files.s3.amazonaws.com/events/01HNW4R7KN3NDX0HTRCNZRBJN5.png",
+            "featured": false,
+            "predictionsEnabled": true,
+            "tapologyId": null,
+            "mediaLinks": [
+                {
+                    "linkURI": "https://watch.onefc.com",
+                    "platform": "One Championship"
+                }
+            ],
+            "organization": {
+                "id": 14,
+                "logoUri": "https://greyball-files.s3.amazonaws.com/organizations/01HFXNF4R9CTFZXRPDRVF69W6M.png",
+                "name": "ONE Championship",
+                "slug": "one-championship-14"
+            },
+            "fightCards": [],
+            "cancelledFights": [],
+            "bannerURI": "https://greyball-files.s3.amazonaws.com/events/01HNW4R7KN3NDX0HTRCNZRBJN5.png",
+            "ticketingURI": "https://www.onefc.com/events/onefightnight22/",
+            "posterURI": "https://greyball-files.s3.amazonaws.com/events/01HNW4R7KN3NDX0HTRCNZRBJN5.png"
+        }
+    },
+    "timestamp": 1795023267394
+}

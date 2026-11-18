@@ -1,0 +1,67 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "organizations": [
+            {
+                "id": 1,
+                "slug": "string-1",
+                "alias": "string",
+                "fullName": "string",
+                "logoURI": "https://greyball-uploaded-files.s3.amazonaws.com/organizations/logos/01M4AVX288GE2Q559E78S1WBRG.jpg",
+                "foundedOn": "string",
+                "ownedBy": "string",
+                "headquarters": "string",
+                "isPersonPromotion": false,
+                "promotionFighterId": null,
+                "tapologyId": null,
+                "mediaLinks": [
+                    {
+                        "id": 200,
+                        "linkURI": "string",
+                        "platform": "string",
+                        "organizationId": 1,
+                        "createdAt": "2026-01-30T11:57:41.630Z",
+                        "updatedAt": null
+                    }
+                ],
+                "updatedAt": "2026-10-07T09:42:51.549Z",
+                "lastEventAt": "2023-07-01T04:00:00.000Z"
+            },
+            {
+                "id": 2,
+                "slug": "absolute-championship-akhmat-2",
+                "alias": "ACA",
+                "fullName": "Absolute Championship Akhmat",
+                "logoURI": null,
+                "foundedOn": null,
+                "ownedBy": null,
+                "headquarters": "Russia",
+                "isPersonPromotion": false,
+                "promotionFighterId": null,
+                "tapologyId": null,
+                "mediaLinks": [],
+                "updatedAt": "2023-12-08T14:25:43.015Z",
+                "lastEventAt": "2024-09-26T04:00:00.000Z"
+            },
+            {
+                "id": 3,
+                "slug": "absolute-championship-berkut-3",
+                "alias": "ACB",
+                "fullName": "Absolute Championship Berkut",
+                "logoURI": null,
+                "foundedOn": null,
+                "ownedBy": "Fight Club Berkut",
+                "headquarters": "Grozny, Russia",
+                "isPersonPromotion": false,
+                "promotionFighterId": null,
+                "tapologyId": null,
+                "mediaLinks": [],
+                "updatedAt": "2023-09-29T13:33:09.543Z",
+                "lastEventAt": "2018-12-22T05:00:00.000Z"
+            }
+        ],
+        "organizationsCount": 7939
+    },
+    "timestamp": 1795023273929
+}

@@ -1,0 +1,29 @@
+{
+    "code": 422,
+    "message": "Core exception",
+    "data": {
+        "name": "CoreException",
+        "code": 1002,
+        "data": {
+            "context": "PaginationAdapter",
+            "errors": [
+                {
+                    "property": "limit",
+                    "message": [
+                        "limit must be a number conforming to the specified constraints",
+                        "The value has to be 0 or positive"
+                    ]
+                },
+                {
+                    "property": "offset",
+                    "message": [
+                        "offset must be a number conforming to the specified constraints",
+                        "The value has to be 0 or positive"
+                    ]
+                }
+            ]
+        },
+        "message": "Invalid input data was provided."
+    },
+    "timestamp": 1795023265211
+}
