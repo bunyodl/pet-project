@@ -1,9 +1,5 @@
-import { Text, View } from 'react-native';
+import { EventsHubPage } from '@/views/events-hub';
 
-export default function EventsHubScreen() {
-    return (
-        <View className="flex-1 items-center justify-center">
-            <Text className="text-foreground">Events Hub</Text>
-        </View>
-    );
+export default function EventsHubRoute() {
+    return <EventsHubPage />;
 }

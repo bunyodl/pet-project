@@ -12,8 +12,10 @@ const HEIGHT = 844;
 const LIMIT_MS = 60000;
 const USER_AGENT =
     'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36';
-// Presses the innermost element matching the selector at its centre and
-// returns its position, or null when nothing matches.
+const MAX_FULL_HEIGHT = 12000;
+// Returns the press point of the innermost element matching the selector, or
+// null when nothing matches. The point is the centre of the element's first
+// line box: a link wrapped over two lines can have a blank box centre.
 const FIND_SCRIPT = `(selector) => {
     let element = null;
     if (selector.startsWith('text=')) {
@@ -27,8 +29,21 @@ const FIND_SCRIPT = `(selector) => {
     }
     if (!element) return null;
     element.scrollIntoView({ block: 'center', inline: 'center' });
-    const box = element.getBoundingClientRect();
+    const box = element.getClientRects()[0] ?? element.getBoundingClientRect();
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+}`;
+// Every route scrolls inside a fixed-height RN ScrollView, so the document
+// itself never grows. Returns the viewport height that fits the tallest
+// scroll container's content without scrolling.
+const FULL_HEIGHT_SCRIPT = `() => {
+    let extra = 0;
+    for (const e of document.querySelectorAll('body *')) {
+        const overflow = getComputedStyle(e).overflowY;
+        if (overflow !== 'auto' && overflow !== 'scroll') continue;
+        extra = Math.max(extra, e.scrollHeight - e.clientHeight);
+    }
+    const page = Math.max(innerHeight, document.documentElement.scrollHeight);
+    return page + extra;
 }`;
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -110,19 +125,19 @@ async function shoot(options, origin, cdp) {
             `Page viewport is ${size[0]}x${size[1]}, not ${WIDTH}x${HEIGHT}`,
         );
     }
-    const capture = { format: 'png' };
     if (options.fullPage) {
-        const { cssContentSize } = await cdp.send('Page.getLayoutMetrics');
-        capture.captureBeyondViewport = true;
-        capture.clip = {
-            x: 0,
-            y: 0,
+        const height = await evaluate(cdp, `(${FULL_HEIGHT_SCRIPT})()`);
+        await cdp.send('Emulation.setDeviceMetricsOverride', {
             width: WIDTH,
-            height: Math.ceil(cssContentSize.height),
-            scale: 1,
-        };
+            height: Math.min(Math.ceil(height), MAX_FULL_HEIGHT),
+            deviceScaleFactor: options.scale,
+            mobile: true,
+        });
+        await sleep(options.settle);
     }
-    const { data } = await cdp.send('Page.captureScreenshot', capture);
+    const { data } = await cdp.send('Page.captureScreenshot', {
+        format: 'png',
+    });
     const png = Buffer.from(data, 'base64');
     fs.mkdirSync(path.dirname(path.resolve(options.out)), { recursive: true });
     fs.writeFileSync(options.out, png);
