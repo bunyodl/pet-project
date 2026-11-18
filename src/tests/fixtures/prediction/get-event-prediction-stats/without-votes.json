@@ -1,0 +1,9 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "eventId": 59927,
+        "fights": []
+    },
+    "timestamp": 1795023279820
+}

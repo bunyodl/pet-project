@@ -1,0 +1,10 @@
+{
+    "code": 422,
+    "message": "Core exception",
+    "data": {
+        "name": "CoreException",
+        "code": 1000,
+        "message": "The event doesn't exist"
+    },
+    "timestamp": 1795023280454
+}

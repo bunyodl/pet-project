@@ -1,0 +1,107 @@
+/**
+ * @jest-environment node
+ */
+// tsconfig limits global types to jest; this Node-side test needs Node's.
+/// <reference types="node" />
+import fs from 'node:fs';
+import path from 'node:path';
+
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+import appConfig from '../../../app.config';
+
+const repoRoot = path.resolve(__dirname, '../../..');
+const { expo: staticConfig } = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, 'app.json'), 'utf8'),
+) as { expo: Partial<ExpoConfig> };
+
+function resolve(
+    variant: string | undefined,
+    config: Partial<ExpoConfig> = staticConfig,
+): ExpoConfig {
+    if (variant === undefined) {
+        delete process.env.APP_VARIANT;
+    } else {
+        process.env.APP_VARIANT = variant;
+    }
+    const context: ConfigContext = {
+        projectRoot: repoRoot,
+        staticConfigPath: path.join(repoRoot, 'app.json'),
+        packageJsonPath: path.join(repoRoot, 'package.json'),
+        config,
+    };
+    return appConfig(context);
+}
+
+const savedVariant = process.env.APP_VARIANT;
+
+afterEach(() => {
+    if (savedVariant === undefined) {
+        delete process.env.APP_VARIANT;
+    } else {
+        process.env.APP_VARIANT = savedVariant;
+    }
+});
+
+describe('app.config.ts', () => {
+    it.each([
+        ['development', 'Greyball Dev', 'greyball-dev', 'com.greyball.app.dev'],
+        [
+            'preview',
+            'Greyball Stage',
+            'greyball-stage',
+            'com.greyball.app.stage',
+        ],
+        ['production', 'Greyball', 'greyball', 'com.greyball.app'],
+    ])('resolves the %s variant', (variant, name, scheme, identifier) => {
+        const config = resolve(variant);
+        expect(config.name).toBe(name);
+        expect(config.scheme).toBe(scheme);
+        expect(config.ios?.bundleIdentifier).toBe(identifier);
+        expect(config.android?.package).toBe(identifier);
+        expect(config.runtimeVersion).toEqual({ policy: 'appVersion' });
+    });
+
+    it.each([
+        ['unset', undefined],
+        ['empty', ''],
+    ])(
+        'uses the development variant when APP_VARIANT is %s',
+        (_label, value) => {
+            const config = resolve(value);
+            expect(config.name).toBe('Greyball Dev');
+            expect(config.scheme).toBe('greyball-dev');
+            expect(config.ios?.bundleIdentifier).toBe('com.greyball.app.dev');
+            expect(config.android?.package).toBe('com.greyball.app.dev');
+        },
+    );
+
+    it('throws on an unknown variant', () => {
+        expect(() => resolve('staging')).toThrow(
+            'APP_VARIANT must be development, preview or production, got "staging"',
+        );
+    });
+
+    it('turns updates off without an EAS project id', () => {
+        expect(resolve('development').updates).toEqual({ enabled: false });
+    });
+
+    it('points updates at the EAS project when it has an id', () => {
+        const config = resolve('development', {
+            ...staticConfig,
+            extra: { eas: { projectId: 'test-id' } },
+        });
+        expect(config.updates).toEqual({ url: 'https://u.expo.dev/test-id' });
+        expect(config.extra).toEqual({ eas: { projectId: 'test-id' } });
+    });
+
+    it('keeps the static iOS and Android settings', () => {
+        const config = resolve('production');
+        expect(config.slug).toBe(staticConfig.slug);
+        expect(config.ios?.supportsTablet).toBe(false);
+        expect(config.android?.adaptiveIcon).toEqual(
+            staticConfig.android?.adaptiveIcon,
+        );
+        expect(config.plugins).toEqual(staticConfig.plugins);
+    });
+});
