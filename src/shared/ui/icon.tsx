@@ -10,7 +10,7 @@ import {
 import { cn } from '@/shared/utils/cn';
 
 type IconRenderProps = Omit<SvgProps, 'color'> & {
-    size?: number | string;
+    size?: number;
     color?: string;
     strokeWidth?: number | string;
 };

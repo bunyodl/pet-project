@@ -6,12 +6,22 @@ import '../src/global.css';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { installGlobalErrorHandler } from '@/app-shell/error';
 import { AppProviders } from '@/app-shell/providers';
+
+export { ErrorBoundary } from '@/app-shell/error';
+
+installGlobalErrorHandler();
 
 export default function RootLayout() {
     return (
         <AppProviders>
-            <Stack screenOptions={{ headerShown: false }} />
+            <Stack screenOptions={{ headerShown: false }}>
+                <Stack.Screen name="(site)" />
+                <Stack.Screen name="(auth)" />
+                <Stack.Screen name="dev" />
+                <Stack.Screen name="+not-found" />
+            </Stack>
             <StatusBar style="dark" />
         </AppProviders>
     );
