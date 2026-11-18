@@ -1,0 +1,4 @@
+# pnpm 11 reads its settings from this file.
+saveExact: true
+# create-expo-app's default for pnpm projects.
+nodeLinker: hoisted

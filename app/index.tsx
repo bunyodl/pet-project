@@ -1,9 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { APP_NAME } from '@/shared/config/app-name';
+
 export default function HomeScreen() {
     return (
         <View style={styles.container}>
-            <Text>Greyball</Text>
+            <Text>{APP_NAME}</Text>
         </View>
     );
 }
