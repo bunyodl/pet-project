@@ -21,3 +21,4 @@ export { LevelProgress } from './ui/level-progress';
 export { OctagonAvatar } from './ui/octagon-avatar';
 export { ProfileStatCard } from './ui/profile-stat-card';
 export { RedirectIfSignedIn, RequireSession } from './ui/session-guards';
+export { UserDropdown } from './ui/user-dropdown';
