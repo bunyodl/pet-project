@@ -1,0 +1,27 @@
+{
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "profile": {
+            "totalXp": 190,
+            "level": 3,
+            "tier": "Beginner",
+            "xpForCurrentLevel": 100,
+            "xpForNextLevel": 225,
+            "levelProgress": 0.6,
+            "wins": 15,
+            "losses": 11,
+            "accuracy": 57.69,
+            "currentWinStreak": 0,
+            "bestWinStreak": 4
+        },
+        "user": {
+            "id": 42,
+            "username": "ace_fan",
+            "email": "ace@example.com",
+            "role": "user",
+            "profilePictureUrl": null
+        }
+    },
+    "timestamp": 1795023281721
+}
