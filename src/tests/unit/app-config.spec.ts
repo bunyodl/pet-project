@@ -83,7 +83,19 @@ describe('app.config.ts', () => {
     });
 
     it('turns updates off without an EAS project id', () => {
-        expect(resolve('development').updates).toEqual({ enabled: false });
+        const config = resolve('development', {
+            ...staticConfig,
+            extra: undefined,
+        });
+        expect(config.updates).toEqual({ enabled: false });
+    });
+
+    it('points updates at the committed EAS project', () => {
+        const projectId: unknown = staticConfig.extra?.eas?.projectId;
+        expect(typeof projectId).toBe('string');
+        expect(resolve('development').updates).toEqual({
+            url: `https://u.expo.dev/${String(projectId)}`,
+        });
     });
 
     it('points updates at the EAS project when it has an id', () => {
