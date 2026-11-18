@@ -16,7 +16,8 @@
             "!src/shared/api/generated",
             "!assets/expo.icon",
             "!**/*.md",
-            "!.claude"
+            "!.claude",
+            "!src/uniwind-types.d.ts"
         ]
     },
     "formatter": {
