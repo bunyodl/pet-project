@@ -31,6 +31,10 @@ const ComposeList = Platform.OS === 'android' ? require('../components/ProductLi
 
 ## Instructions
 
+<!-- greyball-mobile: sub-agent rule added. -->
+
+> **In this repo** builders and reviewers never start sub-agents; only the orchestrator does (the laptop has an agent cap). Where the first bullet says to spawn a subagent for research, read the linked docs yourself, in your own context.
+
 - Expo UI's API mirrors Jetpack Compose's API. Use Jetpack Compose and Material Design 3 knowledge to decide which components or modifiers to use. If you need deeper Jetpack Compose or Material 3 guidance (e.g. which component to pick, layout patterns, theming), spawn a subagent to research [Jetpack Compose](https://developer.android.com/develop/ui/compose/components) and [Material Design 3](https://m3.material.io/) best practices.
 - Components are imported from `@expo/ui/jetpack-compose`, modifiers from `@expo/ui/jetpack-compose/modifiers`.
 - **Before writing any code, run the list-components script** to get the exact components and modifiers available in the installed version:

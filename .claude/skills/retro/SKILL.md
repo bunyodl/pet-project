@@ -68,6 +68,8 @@ One line: `- [area] <the rule, as an order>. (GM-###)`
 
 Example: `- [shell] In Git Bash, list sizes with PowerShell; du/find over node_modules takes minutes. (GM-001)`
 
+A lesson that came from the owner's correction is also listed in the next milestone report to him.
+
 ### 5. Promote on repeat
 
 A lesson that had to be strengthened, or that an agent broke although it was in its file, leaves the

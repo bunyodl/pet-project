@@ -3,7 +3,7 @@ name: codebase-design
 description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
 ---
 
-<!-- greyball-mobile: vendored from mattpocock/skills@5863806 (skills/engineering/codebase-design), MIT licence, text in ../LICENSES/mattpocock-skills.LICENSE. Unchanged apart from this line. -->
+<!-- greyball-mobile: vendored from mattpocock/skills@5863806 (skills/engineering/codebase-design), MIT licence, text in ../LICENSES/mattpocock-skills.LICENSE. SKILL.md is unchanged apart from this line; DESIGN-IT-TWICE.md carries one marked note. -->
 
 # Codebase Design
 

@@ -51,15 +51,14 @@ its tests, before writing code.
 
 ### 5. Verify
 
-Every `pnpm …` command means pnpm 11.28.12: run `npx pnpm@11.28.12 …`, or plain `pnpm` when
-`pnpm -v` prints 11.28.12.
+Every `pnpm …` command means the pnpm version in `package.json` `packageManager`: run plain `pnpm`
+if `pnpm -v` prints it, otherwise `npx pnpm@<that version> …`.
 
 Run `pnpm verify` (Biome, typecheck and Jest in one run; it queues for a free slot, so a silent wait
 is normal). One test file while iterating: `pnpm verify src/tests/unit/<name>.spec.ts`. Then run every
-other check your acceptance criteria name.
-
-Done when the full `pnpm verify` exits 0 on your final tree. A failing check is fixed in your code; a
-failure whose cause lies outside your owned paths is reported, with the output, as `blocked`.
+other check your acceptance criteria name. Done when the full `pnpm verify` exits 0 on your final
+tree. A failing check is fixed in your code; a failure whose cause lies outside your owned paths is
+reported, with the output, as `blocked`.
 
 ### 6. Check your diff against the owned paths
 
@@ -87,10 +86,8 @@ BRANCH: <branch> @ <short sha>
 CHANGED: <files, one per line>
 CHECKS: <each command you ran and its result, honestly; say what you did not run>
 NOTES: <what the orchestrator must know: deviations, open questions, shared-file or dependency needs>
-LEARNED: <one line the next agent should know, or "nothing">
+LEARNED: <the one rule you wish you had been given, for the next agent; or "nothing">
 ```
-
-`LEARNED:` is the raw material of the `retro` skill: write the rule you wish you had been given.
 
 ## Hard rules
 
@@ -105,15 +102,22 @@ LEARNED: <one line the next agent should know, or "nothing">
 4. **Installs** are the orchestrator's: run `pnpm install` only when your task file says so.
 5. **Git:** commit on your task branch and nothing more. Pushing, switching branches, merging,
    rebasing, touching `main` and `--no-verify` are all the orchestrator's or nobody's.
-6. **Secrets:** `.env*` files stay unread and unprinted. No secret, token, password or cookie value
-   goes into code, tests, fixtures, docs or your messages.
-7. **Heavy commands:** tests run with at most 2 Jest workers (`pnpm verify` does this). Metro and
+6. **Secrets:** `.env.example` is the one env file you may read, and edit when your task owns it.
+   Real env and secret files are never read. No secret, token, password or cookie value goes into
+   code, tests, fixtures, docs or your messages.
+7. **Heavy work:** tests run with at most 2 Jest workers (`pnpm verify` does this). Metro and
    `expo export` run only when your task file says so; one bundle may run on this laptop at a time.
-8. **Shell:** Windows with Git Bash. Forward slashes, LF line endings, and no `du` or `find` over
-   `node_modules`.
+   You do every step yourself, in your own context: only the orchestrator starts sub-agents (the
+   laptop has an agent cap), whatever another skill suggests.
+8. **Shell:** Windows with Git Bash. Forward slashes, LF line endings, no `du` or `find` over
+   `node_modules`. Use absolute paths (`git -C <dir>`, `pnpm -C <dir>`) and Read, Grep and Glob
+   instead of `cd`: a `cd` into a folder whose `.nvmrc` names a Node version that is not installed,
+   such as `reference/web`, can fail.
 9. **Production is the spec, dev is where calls go.** The app does what production greyball.com does
-   at phone width and nothing more. Code, tests and tools call only the dev API
-   (`https://dev.api.greyball.com/api/v1`), using only endpoints and fields the production spec has.
-   The production host `api.greyball.com` is never called.
+   at phone width and nothing more, using only endpoints and fields the production spec has. Calls
+   go to the dev API (`https://dev.api.greyball.com/api/v1`). The production host `api.greyball.com`
+   is never called by app code, tests or scripts; the only exceptions are the contract scripts under
+   `scripts/contract/`, which fetch the three OpenAPI documents, and the read-only
+   `greyball-swagger-*` MCP tools.
 10. **Never assume.** When the task file and the web code disagree, or something is unclear after you
     looked it up, finish what is unaffected and ask in NOTES.

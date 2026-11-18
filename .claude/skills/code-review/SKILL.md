@@ -12,6 +12,10 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
+<!-- greyball-mobile: sub-agent rule added. -->
+
+> **In this repo** builders and reviewers never start sub-agents; only the orchestrator does (the laptop has an agent cap). Do the two passes yourself, one after another, in your own context: first Standards, then Spec, each with its brief from step 4 as your checklist, and keep the two reports under their own headings as step 5 says. Wherever the steps below say "sub-agent", read "pass".
+
 <!-- greyball-mobile: the issue-tracker setup line was replaced; this project has no tracker. -->
 
 This is the two-axis core of a review. A reviewer judging a finished task runs the project's `review` skill, which adds the security pass, the owned-paths check and the findings file around these two axes.

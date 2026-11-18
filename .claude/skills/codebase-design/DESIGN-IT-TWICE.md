@@ -2,6 +2,10 @@
 
 When the user wants to explore alternative interfaces for a chosen deepening candidate, use this parallel sub-agent pattern. Based on "Design It Twice" (Ousterhout): your first idea is unlikely to be the best.
 
+<!-- greyball-mobile: sub-agent rule added. -->
+
+> **In this repo** builders and reviewers never start sub-agents; only the orchestrator does (the laptop has an agent cap). Produce the alternative designs yourself, one after another, in your own context: take each design constraint of step 2 in turn, write its full output (interface, usage example, what it hides, dependency strategy, trade-offs) before starting the next, then compare them as step 3 says.
+
 Uses the vocabulary in [SKILL.md](SKILL.md): **module**, **interface**, **seam**, **adapter**, **leverage**.
 
 ## Process

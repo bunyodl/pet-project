@@ -79,8 +79,9 @@ this table wins. `references/expo/native-patterns.md` is worth reading only for 
 - Drop `sm:`, `md:`, `lg:`, `xl:`, `2xl:` and `xmd:` variants: they start at 640 px and wider.
 - `max-md:` variants apply below 768 px, so they apply on a phone: keep the utility, without the
   prefix.
-- `xs:` (the web's 400 px breakpoint) and `min-[350px]:` fall inside phone widths. Keep them as
-  written and list them in NOTES; how they behave on native is unverified until GM-007.
+- `xs:` (the web's 400 px breakpoint) and `min-[350px]:` fall inside phone widths, and the app is
+  phone-only: keep them as written if Uniwind supports the variant, and otherwise report it in NOTES.
+  Whether it does is unverified until GM-007.
 - `hover:` has no meaning on touch: use the pressed state (`active:`) where the reference shows one.
 - `dark:` variants are dropped: the app is light only.
 
@@ -96,9 +97,9 @@ widget. Leave their imports and props out of the app slice entirely.
 - The web repo is production code, and the production API spec is the contract: use only endpoints
   and fields that spec has, and where the web's hand-written types are looser than the spec, the spec
   wins.
-- Every call the app, its tests or your tools make goes to the dev API
+- Every call the app and its tests make goes to the dev API
   (`https://dev.api.greyball.com/api/v1`, from `EXPO_PUBLIC_API_URL`). The production host
-  `api.greyball.com` is never called.
+  `api.greyball.com` is never called by ported code (the `task` skill, rule 9, has the exceptions).
 - A dev-only endpoint or field is not used. A breaking difference between dev and production is
   reported in NOTES, not coded around.
 - Native code has no origin, so every request needs the absolute base URL from config; a relative

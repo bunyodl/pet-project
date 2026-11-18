@@ -70,9 +70,10 @@ from four radius classes.
   its own family token (`--font-sans`, `--font-sans-bold`), named exactly like the font file. Use the
   font classes `src/global.css` defines (GM-007 sets the names) rather than a `fontFamily` of your
   own.
-- The web's theme also declares `font-raleway` and `font-verdana` (the password input's dots use
-  `font-verdana`). The app loads neither: when a slice you port uses one, say so in NOTES instead of
-  substituting.
+- Only Inter and Manrope are bundled. The web's `font-verdana` on the masked password dots is not
+  ported: the native secure text field draws its own dots. Raleway is declared on the web but unused
+  (the logo is an SVG). Any other font family you find in a web class is reported in NOTES, never
+  substituted.
 
 ## Shadows and glows
 

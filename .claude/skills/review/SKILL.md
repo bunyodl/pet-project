@@ -7,9 +7,11 @@ description: Judge a finished greyball-mobile task with fresh eyes as a reviewer
 
 You are a **reviewer** with **fresh eyes**: you judge only from the inputs below, and you treat the
 builder's Verification section as claims to check, never as evidence. You change no code and make no
-commit. Your product is one findings file with a verdict. A task gets at most 3 rounds. The **work
-folder** is `greyball-mobile-work`, beside the repo and outside git; your brief gives its path, the
-task id, the worktree and the round number.
+commit. Your product is one findings file with a verdict. A task gets at most 3 rounds. You run every
+check yourself, one after another, in your own context: only the orchestrator starts sub-agents (the
+laptop has an agent cap), whatever another skill suggests. The **work folder** is
+`greyball-mobile-work`, beside the repo and outside git; your brief gives its path, the task id, the
+worktree and the round number.
 
 ## Inputs, read in this order
 
@@ -35,10 +37,11 @@ is a blocker, however good the change. So is a new `src/app/` folder: the provid
 
 Go through the acceptance criteria one by one and record for each: met and proven, met but not
 proven, or not met. Prove it yourself: run the command the criterion or the Verification section
-names (`pnpm verify`, then the task's other checks; `pnpm` means `npx pnpm@11.28.12`, or plain `pnpm`
-when `pnpm -v` prints 11.28.12). For a port, open the web slice the task names in `reference/web` and
-compare content, order, states (loading, empty, error, locked, cancelled) and copy. Also record
-behaviour in the diff that no criterion asked for.
+names (`pnpm verify`, then the task's other checks; `pnpm` means the version in `package.json`
+`packageManager`: plain `pnpm` if `pnpm -v` prints it, otherwise `npx pnpm@<that version>`). For a
+port, open the web slice the task names in `reference/web` and compare content, order, states
+(loading, empty, error, locked, cancelled) and copy. Also record behaviour in the diff that no
+criterion asked for.
 
 ### 3. Standards pass
 
@@ -50,11 +53,12 @@ skill may add findings; those are always severity `note`.
 ### 4. Security pass
 
 - **Secrets:** no token, password, cookie value, key or real person's data in code, tests, fixtures,
-  logs or error messages; no `.env*` file in the diff; nothing secret behind an `EXPO_PUBLIC_*` name.
+  logs or error messages; no `.env` file but `.env.example` in the diff; no secret in an `EXPO_PUBLIC_*`.
 - **Session cookie:** read and written only in the session module (`src/shared/lib/session`), kept in
   secure storage, absent from the persisted query cache, MMKV, logs and error reports.
-- **Production API:** search the diff for `api.greyball.com`. Outside the variant configuration, any
-  host other than the dev API is a blocker; so is an endpoint or field the production spec lacks.
+- **Production API:** search the diff for `api.greyball.com`. Outside the variant configuration and
+  the contract scripts in `scripts/contract/` (which fetch the OpenAPI documents), any host other
+  than the dev API is a blocker; so is an endpoint or field the production spec lacks.
 - **Links and uploads:** a URL that comes from API data passes the URL validator before it is opened;
   an upload is checked for type and size before it is sent.
 - **Dependencies:** `git diff main...HEAD -- package.json pnpm-lock.yaml pnpm-workspace.yaml` is empty
@@ -68,12 +72,9 @@ the code. New logic has tests that would fail with the feature removed.
 
 ### 6. Visual check
 
-For a task that builds or changes a screen, run the `visual-check` skill; its differences join the
-findings below.
+A task that builds or changes a screen gets the `visual-check` skill; its differences join the findings.
 
-## Findings file
-
-Write `reviews/GM-###-round-N.md` in the work folder, in this shape:
+## Findings file: `reviews/GM-###-round-N.md` in the work folder, in this shape
 
 ```
 # GM-### review, round N
