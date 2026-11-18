@@ -1,2 +1,26 @@
+import { describeRequest, setBaselineFetch } from './mocks/mock-api';
+
 // Tests talk to the dev API unless a test sets another URL.
 process.env.EXPO_PUBLIC_API_URL ??= 'https://dev.api.greyball.com/api/v1';
+process.env.EXPO_PUBLIC_WEB_ORIGIN ??= 'https://www.dev.greyball.com';
+process.env.EXPO_PUBLIC_APP_VARIANT ??= 'development';
+
+// Runs after jest-expo's setup, so only fetch is replaced and React Native's
+// other polyfills stay. The live suite (GM_LIVE=1) keeps the real fetch.
+if (process.env.GM_LIVE !== '1') {
+    globalThis.fetch = (input, init) =>
+        Promise.reject(
+            new Error(
+                'Unit tests must not use the network: ' +
+                    `${describeRequest(input, init)}. ` +
+                    'Use mockApi() from @/tests/mocks/mock-api.',
+            ),
+        );
+}
+setBaselineFetch(globalThis.fetch);
+
+jest.mock('@react-native-community/netinfo', () =>
+    require('@react-native-community/netinfo/jest/netinfo-mock.js'),
+);
+jest.mock('expo-secure-store', () => require('./mocks/expo-secure-store'));
+jest.mock('react-native-mmkv', () => require('./mocks/react-native-mmkv'));

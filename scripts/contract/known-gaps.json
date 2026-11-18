@@ -1,0 +1,71 @@
+{
+    "description": "Known differences between recorded dev responses and the production schema: reference/api/DIFF.md, 'Dev responses vs production schema'. Rows 3 and 4 (GET /events/{eventId}) are left out: RULINGS R50 removed that operation. fixture is <operation>/<case> and path a JSON pointer; '*' matches any one segment. Only the orchestrator adds entries (reference/api/DECISIONS.md).",
+    "gaps": [
+        {
+            "fixture": "get-event-details/*",
+            "path": "/event/posterUri",
+            "kind": "undocumented-field",
+            "note": "DIFF.md row 1: EventDetailsDTO, dev sends posterUri, bannerUri, ticketingUri besides the documented …URI names (same values)"
+        },
+        {
+            "fixture": "get-event-details/*",
+            "path": "/event/bannerUri",
+            "kind": "undocumented-field",
+            "note": "DIFF.md row 1: EventDetailsDTO, dev sends posterUri, bannerUri, ticketingUri besides the documented …URI names (same values)"
+        },
+        {
+            "fixture": "get-event-details/*",
+            "path": "/event/ticketingUri",
+            "kind": "undocumented-field",
+            "note": "DIFF.md row 1: EventDetailsDTO, dev sends posterUri, bannerUri, ticketingUri besides the documented …URI names (same values)"
+        },
+        {
+            "fixture": "get-event-details/*",
+            "path": "/event/fightCards/*/fights/*/result",
+            "kind": "nullable",
+            "note": "DIFF.md row 2: FightDetailsDTO.result is null for unfinished fights; the spec says a non-nullable string enum"
+        },
+        {
+            "fixture": "get-fighter-details/*",
+            "path": "/fighterDetails/fightingRecords/*/fights/*/*/isExhibition",
+            "kind": "undocumented-field",
+            "note": "DIFF.md row 5: FightingRecordFightDTO (proFights[], amateurFights[]), dev sends isExhibition, not in the spec"
+        },
+        {
+            "fixture": "get-fighter-details/*",
+            "path": "/fighterDetails/fightingRecords/*/fights/*/*/weight",
+            "kind": "type",
+            "note": "DIFF.md row 6: FightingRecordFightDTO.weight is a numeric string (\"187\") or null; the spec says a nullable number"
+        },
+        {
+            "fixture": "get-organization-events/*",
+            "path": "/events/*/time",
+            "kind": "format",
+            "note": "DIFF.md row 7: OrganizationEventDTO.time is HH:MM:SS (or null); the spec says format date-time"
+        },
+        {
+            "fixture": "get-organization-events/*",
+            "path": "/events/*/mediaLinks/*/id",
+            "kind": "missing-required",
+            "note": "DIFF.md row 8: EventMediaLinkDTO in organization events carries only linkURI and platform; the spec also requires id, eventId, createdAt, updatedAt"
+        },
+        {
+            "fixture": "get-organization-events/*",
+            "path": "/events/*/mediaLinks/*/eventId",
+            "kind": "missing-required",
+            "note": "DIFF.md row 8: EventMediaLinkDTO in organization events carries only linkURI and platform; the spec also requires id, eventId, createdAt, updatedAt"
+        },
+        {
+            "fixture": "get-organization-events/*",
+            "path": "/events/*/mediaLinks/*/createdAt",
+            "kind": "missing-required",
+            "note": "DIFF.md row 8: EventMediaLinkDTO in organization events carries only linkURI and platform; the spec also requires id, eventId, createdAt, updatedAt"
+        },
+        {
+            "fixture": "get-organization-events/*",
+            "path": "/events/*/mediaLinks/*/updatedAt",
+            "kind": "missing-required",
+            "note": "DIFF.md row 8: EventMediaLinkDTO in organization events carries only linkURI and platform; the spec also requires id, eventId, createdAt, updatedAt"
+        }
+    ]
+}

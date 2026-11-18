@@ -1,0 +1,236 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "fight": {
+            "id": 516643,
+            "discipline": "MMA",
+            "isPro": true,
+            "type": "Main Event",
+            "rounds": "5",
+            "minutesPerRound": "5",
+            "lead": "Rare Naked Choke",
+            "finishedAtRound": 4,
+            "finishedAtTime": "03:30",
+            "weight": 170,
+            "weightClass": "Welterweight",
+            "isForTitle": false,
+            "result": "Submission",
+            "winnerId": 97289,
+            "fighter1": {
+                "id": 97289,
+                "fullName": "Robert Whittaker",
+                "slug": "robert-whittaker-97289",
+                "nickname": "THE REAPER",
+                "profilePicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HNKJM5JXBYCT2CABTWS6Q2P9.jpeg",
+                "height": "6'0\" (182cm)",
+                "reach": "73.5\" (187cm)",
+                "stance": null,
+                "record": null,
+                "slpm": null,
+                "sapm": null,
+                "strAcc": null,
+                "strDef": null,
+                "tdAcc": null,
+                "tdDef": null,
+                "tdAvg": null,
+                "subAvg": null,
+                "stats": {
+                    "wins": 18,
+                    "losses": 7,
+                    "draws": 0,
+                    "noContests": 0,
+                    "winStats": {
+                        "koTko": {
+                            "total": 6,
+                            "byRound": [
+                                {
+                                    "round": 1,
+                                    "count": 3
+                                },
+                                {
+                                    "round": 2,
+                                    "count": 2
+                                },
+                                {
+                                    "round": 3,
+                                    "count": 1
+                                }
+                            ],
+                            "unknownRound": 0
+                        },
+                        "submissions": {
+                            "total": 1,
+                            "byRound": [
+                                {
+                                    "round": 4,
+                                    "count": 1
+                                }
+                            ],
+                            "unknownRound": 0
+                        },
+                        "decisions": {
+                            "total": 11,
+                            "byRound": [],
+                            "unknownRound": 0
+                        },
+                        "disqualifications": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        },
+                        "other": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        }
+                    },
+                    "lossStats": {
+                        "koTko": {
+                            "total": 3,
+                            "byRound": [
+                                {
+                                    "round": 1,
+                                    "count": 1
+                                },
+                                {
+                                    "round": 2,
+                                    "count": 2
+                                }
+                            ],
+                            "unknownRound": 0
+                        },
+                        "submissions": {
+                            "total": 1,
+                            "byRound": [
+                                {
+                                    "round": 1,
+                                    "count": 1
+                                }
+                            ],
+                            "unknownRound": 0
+                        },
+                        "decisions": {
+                            "total": 3,
+                            "byRound": [],
+                            "unknownRound": 0
+                        },
+                        "disqualifications": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        },
+                        "other": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        }
+                    }
+                }
+            },
+            "fighter2": {
+                "id": 76318,
+                "fullName": "Khamzat Chimaev",
+                "slug": "khamzat-chimaev-76318",
+                "nickname": "Borz",
+                "profilePicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HD0H7TYBH4MJWHS1MBQN70RG.jpeg",
+                "height": "6'2\" (188cm)",
+                "reach": "75.0\" (191cm)",
+                "stance": null,
+                "record": null,
+                "slpm": null,
+                "sapm": null,
+                "strAcc": null,
+                "strDef": null,
+                "tdAcc": null,
+                "tdDef": null,
+                "tdAvg": null,
+                "subAvg": null,
+                "stats": {
+                    "wins": 13,
+                    "losses": 1,
+                    "draws": 0,
+                    "noContests": 0,
+                    "winStats": {
+                        "koTko": {
+                            "total": 5,
+                            "byRound": [
+                                {
+                                    "round": 1,
+                                    "count": 4
+                                },
+                                {
+                                    "round": 2,
+                                    "count": 1
+                                }
+                            ],
+                            "unknownRound": 0
+                        },
+                        "submissions": {
+                            "total": 6,
+                            "byRound": [
+                                {
+                                    "round": 1,
+                                    "count": 4
+                                },
+                                {
+                                    "round": 2,
+                                    "count": 2
+                                }
+                            ],
+                            "unknownRound": 0
+                        },
+                        "decisions": {
+                            "total": 2,
+                            "byRound": [],
+                            "unknownRound": 0
+                        },
+                        "disqualifications": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        },
+                        "other": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        }
+                    },
+                    "lossStats": {
+                        "koTko": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        },
+                        "submissions": {
+                            "total": 1,
+                            "byRound": [
+                                {
+                                    "round": 4,
+                                    "count": 1
+                                }
+                            ],
+                            "unknownRound": 0
+                        },
+                        "decisions": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        },
+                        "disqualifications": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        },
+                        "other": {
+                            "total": 0,
+                            "byRound": [],
+                            "unknownRound": 0
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "timestamp": 1795023270334
+}

@@ -1,0 +1,121 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "events": [
+            {
+                "id": 59719,
+                "fullName": "UFC Fight Night  Whittaker vs Chimaev",
+                "slug": "ufc-fight-night-whittaker-vs-chimaev-59719",
+                "name": "UFC Fight Night ",
+                "title": "Whittaker vs Chimaev",
+                "date": "2026-08-01",
+                "time": "19:00:00",
+                "timezone": "Asia/Riyadh",
+                "startsAt": "2026-08-01T16:00:00.000Z",
+                "location": "Riyadh, Saudi Arabia",
+                "venue": "Kingdom Arena",
+                "status": "finished",
+                "featured": true,
+                "predictionsEnabled": true,
+                "bannerURI": "https://greyball-files.s3.amazonaws.com/events/01HV1F4QTER3TA015FH7D4W8X0.jpeg",
+                "posterURI": "https://greyball-files.s3.amazonaws.com/events/01HV1F4QTER3TA015FH7D4W8X0.jpeg",
+                "ticketingURI": "https://www.ufc.com/tickets",
+                "organizationId": 20,
+                "organizationLogoURI": "https://greyball-files.s3.amazonaws.com/organizations/01HPHFJT58QZF9BBN6FHC1S966.png",
+                "organizationName": "Ultimate Fighting Championship",
+                "organizationAlias": "UFC",
+                "organizationSlug": "ultimate-fighting-championship-20",
+                "mediaLinks": [
+                    {
+                        "id": 2251,
+                        "eventId": 59719,
+                        "platform": "ESPN+",
+                        "linkURI": "https://plus.espn.com/",
+                        "createdAt": "2024-04-09T13:00:48.814Z",
+                        "updatedAt": null
+                    }
+                ],
+                "resultsStatus": "Partially updated",
+                "tapologyId": null,
+                "updatedAt": "2026-06-04T15:32:38.150Z"
+            },
+            {
+                "id": 59715,
+                "fullName": "PFL vs Bellator CHAMPS",
+                "slug": "pfl-vs-bellator-champs-59715",
+                "name": "PFL vs Bellator",
+                "title": "CHAMPS",
+                "date": "2026-07-29",
+                "time": "19:00:00",
+                "timezone": null,
+                "startsAt": "2026-07-29T23:00:00.000Z",
+                "location": "Riyadh, Saudi Arabia",
+                "venue": "Kingdom Arena",
+                "status": "finished",
+                "featured": true,
+                "predictionsEnabled": true,
+                "bannerURI": "https://greyball-files.s3.amazonaws.com/events/01HQ5V0TX8ZGGKTCC02S2Y7CGA.jpeg",
+                "posterURI": "https://greyball-files.s3.amazonaws.com/events/01HQ60Q8GE4VXYBK2KFQBWCYCH.jpeg",
+                "ticketingURI": "https://webook.com/en/events/champs-vs-champs-boxing-tickets",
+                "organizationId": 16,
+                "organizationLogoURI": "https://greyball-uploaded-files.s3.amazonaws.com/01KT1QEJ29Q87WNY64CHGT5MN2.jpg",
+                "organizationName": "Professional Fighters League",
+                "organizationAlias": "PFL",
+                "organizationSlug": "professional-fighters-league-16",
+                "mediaLinks": [
+                    {
+                        "id": 1601,
+                        "eventId": 59715,
+                        "platform": "ESPN+",
+                        "linkURI": "https://plus.espn.com/",
+                        "createdAt": "2024-02-25T06:04:07.711Z",
+                        "updatedAt": null
+                    }
+                ],
+                "resultsStatus": "Updated",
+                "tapologyId": null,
+                "updatedAt": "2026-05-13T11:06:39.501Z"
+            },
+            {
+                "id": 59754,
+                "fullName": "PFL 1 2024 Regular Season",
+                "slug": "pfl-1-2024-regular-season-59754",
+                "name": "PFL 1",
+                "title": "2024 Regular Season",
+                "date": "2026-07-25",
+                "time": "19:00:00",
+                "timezone": null,
+                "startsAt": "2026-07-25T23:00:00.000Z",
+                "location": "San Antonio, Texas, United States",
+                "venue": "Boeing Center",
+                "status": "finished",
+                "featured": true,
+                "predictionsEnabled": true,
+                "bannerURI": "https://greyball-files.s3.amazonaws.com/events/01HTCJ3J4T4RJ643AAG4JTWSR8.jpeg",
+                "posterURI": "https://greyball-files.s3.amazonaws.com/events/01HTCFFXKC25KKFE57WHZH4BEP.jpeg",
+                "ticketingURI": null,
+                "organizationId": 16,
+                "organizationLogoURI": "https://greyball-uploaded-files.s3.amazonaws.com/01KT1QEJ29Q87WNY64CHGT5MN2.jpg",
+                "organizationName": "Professional Fighters League",
+                "organizationAlias": "PFL",
+                "organizationSlug": "professional-fighters-league-16",
+                "mediaLinks": [
+                    {
+                        "id": 2171,
+                        "eventId": 59754,
+                        "platform": "ESPN+ ",
+                        "linkURI": "https://plus.espn.com/",
+                        "createdAt": "2024-04-05T09:25:39.462Z",
+                        "updatedAt": null
+                    }
+                ],
+                "resultsStatus": "Updated",
+                "tapologyId": null,
+                "updatedAt": "2026-05-13T11:06:38.372Z"
+            }
+        ],
+        "eventCount": 139
+    },
+    "timestamp": 1795023263958
+}
