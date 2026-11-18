@@ -104,4 +104,47 @@ describe('app.config.ts', () => {
         );
         expect(config.plugins).toEqual(staticConfig.plugins);
     });
+
+    it.each([
+        ['development', 'Greyball Dev', '-dev'],
+        ['preview', 'Greyball Stage', '-stage'],
+        ['production', 'Greyball', ''],
+    ])('uses the %s icon files', (variant, name, suffix) => {
+        const config = resolve(variant);
+        const splash = config.plugins?.find(
+            plugin =>
+                Array.isArray(plugin) && plugin[0] === 'expo-splash-screen',
+        );
+        const images = [
+            config.icon,
+            config.android?.adaptiveIcon?.foregroundImage,
+            Array.isArray(splash) ? splash[1].image : undefined,
+        ];
+        expect(images).toEqual([
+            `./assets/images/icon${suffix}.png`,
+            `./assets/images/android-icon-foreground${suffix}.png`,
+            `./assets/images/splash-icon${suffix}.png`,
+        ]);
+        for (const image of images) {
+            expect(fs.existsSync(path.join(repoRoot, String(image)))).toBe(
+                true,
+            );
+        }
+        expect(config.name).toBe(name);
+        expect(config.android?.adaptiveIcon?.monochromeImage).toBe(
+            './assets/images/android-icon-monochrome.png',
+        );
+        expect(config.android?.adaptiveIcon?.backgroundColor).toBe('#ffffff');
+        expect(config.android?.adaptiveIcon?.backgroundImage).toBeUndefined();
+        expect(config.ios?.icon).toBeUndefined();
+    });
+
+    it('throws when the splash plugin entry is missing', () => {
+        expect(() =>
+            resolve('development', {
+                ...staticConfig,
+                plugins: ['expo-router'],
+            }),
+        ).toThrow('expo-splash-screen plugin entry not found in app.json');
+    });
 });
