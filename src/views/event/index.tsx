@@ -1,6 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
+import { EventFightsResultList } from '@/widgets/prediction/event-list';
+
 import {
     EventCancellationBanner,
     EventDetailsCard,
@@ -39,6 +41,7 @@ export function EventDetailsPage({ event }: EventDetailsPageProps) {
                 {event.status === 'cancelled' && <EventCancellationBanner />}
                 <EventDetailsCard eventDetails={event} />
             </View>
+            <EventFightsResultList event={event} />
         </ScrollView>
     );
 }
