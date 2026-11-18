@@ -1,0 +1,237 @@
+{
+    "description": "Operations of the production API the app calls. name is the fixture folder, entity the folder above it: src/tests/fixtures/<entity>/<name>/<case>.json. Read by pnpm contract:check.",
+    "basePath": "/api/v1",
+    "operations": [
+        {
+            "name": "get-events",
+            "entity": "event",
+            "method": "get",
+            "path": "/api/v1/events",
+            "auth": "public"
+        },
+        {
+            "name": "get-event-details",
+            "entity": "event",
+            "method": "get",
+            "path": "/api/v1/events/{eventSlug}/details",
+            "auth": "public"
+        },
+        {
+            "name": "get-fight",
+            "entity": "event",
+            "method": "get",
+            "path": "/api/v1/fights/{fightId}",
+            "auth": "public"
+        },
+        {
+            "name": "get-fighters",
+            "entity": "fighter",
+            "method": "get",
+            "path": "/api/v1/fighters",
+            "auth": "public"
+        },
+        {
+            "name": "get-fighter-details",
+            "entity": "fighter",
+            "method": "get",
+            "path": "/api/v1/fighters/{fighterSlug}/details",
+            "auth": "public"
+        },
+        {
+            "name": "get-organizations",
+            "entity": "organization",
+            "method": "get",
+            "path": "/api/v1/organizations",
+            "auth": "public"
+        },
+        {
+            "name": "get-organization-details",
+            "entity": "organization",
+            "method": "get",
+            "path": "/api/v1/organizations/{organizationSlug}/details",
+            "auth": "public"
+        },
+        {
+            "name": "get-organization-events",
+            "entity": "organization",
+            "method": "get",
+            "path": "/api/v1/organizations/{organizationSlug}/events",
+            "auth": "public"
+        },
+        {
+            "name": "get-regions",
+            "entity": "region",
+            "method": "get",
+            "path": "/api/v1/regions",
+            "auth": "public"
+        },
+        {
+            "name": "get-event-prediction-stats",
+            "entity": "prediction",
+            "method": "get",
+            "path": "/api/v1/predictions/events/{eventSlug}/stats",
+            "auth": "public"
+        },
+        {
+            "name": "get-fight-prediction-stats",
+            "entity": "prediction",
+            "method": "get",
+            "path": "/api/v1/predictions/fights/{fightId}/stats",
+            "auth": "public"
+        },
+        {
+            "name": "get-predictions-event-me",
+            "entity": "prediction",
+            "method": "get",
+            "path": "/api/v1/predictions/event/{eventSlug}/me",
+            "auth": "session"
+        },
+        {
+            "name": "get-predictions-me-picks",
+            "entity": "prediction",
+            "method": "get",
+            "path": "/api/v1/predictions/me/picks",
+            "auth": "session"
+        },
+        {
+            "name": "get-predictions-me-profile",
+            "entity": "prediction",
+            "method": "get",
+            "path": "/api/v1/predictions/me/profile",
+            "auth": "session"
+        },
+        {
+            "name": "post-predictions",
+            "entity": "prediction",
+            "method": "post",
+            "path": "/api/v1/predictions",
+            "auth": "session"
+        },
+        {
+            "name": "put-prediction",
+            "entity": "prediction",
+            "method": "put",
+            "path": "/api/v1/predictions/{predictionId}",
+            "auth": "session"
+        },
+        {
+            "name": "post-file",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/file-management/files",
+            "auth": "session"
+        },
+        {
+            "name": "post-support-request",
+            "entity": "contact",
+            "method": "post",
+            "path": "/api/v1/support-request",
+            "auth": "public"
+        },
+        {
+            "name": "auth-sign-up-email",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/sign-up/email",
+            "auth": "public"
+        },
+        {
+            "name": "auth-sign-in-email",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/sign-in/email",
+            "auth": "public"
+        },
+        {
+            "name": "auth-sign-in-username",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/sign-in/username",
+            "auth": "public"
+        },
+        {
+            "name": "auth-is-username-available",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/is-username-available",
+            "auth": "public"
+        },
+        {
+            "name": "auth-sign-in-social",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/sign-in/social",
+            "auth": "public"
+        },
+        {
+            "name": "auth-get-session",
+            "entity": "user",
+            "method": "get",
+            "path": "/api/v1/auth/get-session",
+            "auth": "session"
+        },
+        {
+            "name": "auth-sign-out",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/sign-out",
+            "auth": "session"
+        },
+        {
+            "name": "auth-request-password-reset",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/request-password-reset",
+            "auth": "public"
+        },
+        {
+            "name": "auth-reset-password",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/reset-password",
+            "auth": "public"
+        },
+        {
+            "name": "auth-change-password",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/change-password",
+            "auth": "session"
+        },
+        {
+            "name": "auth-update-user",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/update-user",
+            "auth": "session"
+        },
+        {
+            "name": "auth-list-accounts",
+            "entity": "user",
+            "method": "get",
+            "path": "/api/v1/auth/list-accounts",
+            "auth": "session"
+        },
+        {
+            "name": "auth-link-social",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/link-social",
+            "auth": "session"
+        },
+        {
+            "name": "auth-unlink-account",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/unlink-account",
+            "auth": "session"
+        },
+        {
+            "name": "auth-delete-user",
+            "entity": "user",
+            "method": "post",
+            "path": "/api/v1/auth/delete-user",
+            "auth": "session"
+        }
+    ]
+}
