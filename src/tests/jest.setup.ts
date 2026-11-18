@@ -34,3 +34,6 @@ jest.mock('@react-native-community/netinfo', () =>
 );
 jest.mock('expo-secure-store', () => require('./mocks/expo-secure-store'));
 jest.mock('react-native-mmkv', () => require('./mocks/react-native-mmkv'));
+jest.mock('@react-native-async-storage/async-storage', () =>
+    require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);

@@ -16,7 +16,7 @@ For routes, links, stacks, tabs, modals, sheets, and headers, use the `expo-rout
 
 ## References
 
-<!-- greyball-mobile: `storage.md` (the app stores plain values in MMKV and sensitive ones in secure storage, through its own modules) and `webgpu-three.md` (the app has no 3D) were removed. -->
+<!-- greyball-mobile: `storage.md` (the app stores plain values in MMKV (AsyncStorage in Expo Go) and sensitive ones in secure storage, through its own modules) and `webgpu-three.md` (the app has no 3D) were removed. -->
 
 Consult these resources as needed:
 

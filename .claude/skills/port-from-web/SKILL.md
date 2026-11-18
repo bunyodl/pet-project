@@ -25,7 +25,7 @@ App mirrors prod greyball.com at phone width, slice for slice. Keep slice name, 
 | shadcn/Radix (`@/shared/shadcn-ui/*`) | kit `src/shared/ui` (same file names), only component source; missing component/variant → report, never build in a feature |
 | Text in `<div>`, `<p>`, `<span>` | kit `Text`; SVG icons via kit `Icon` with `lucide-react-native` icon |
 | One `className` with layout + text classes | split: container classes in `className`; text classes (colour, size, weight) in `textClassName` or on `Text` |
-| `localStorage` | MMKV (plain), secure storage (sensitive); `sessionStorage` no equivalent, task file decides |
+| `localStorage` | MMKV via `src/shared/lib/storage` (plain; AsyncStorage in Expo Go), secure storage (sensitive); `sessionStorage` no equivalent, task file decides |
 | `window`, `document`, DOM events, `matchMedia`, clipboard, browser APIs | native equivalent (RN, Expo module). No `*.web.ts(x)`, no `Platform.OS === 'web'` unless task says (preview must run phone's code) |
 | Server components, server prefetch, `Suspense` around data component | client query: entity's TanStack Query hook, skeleton = loading state |
 | Server actions (`'use server'`) | direct API call via API client, same zod schema |
