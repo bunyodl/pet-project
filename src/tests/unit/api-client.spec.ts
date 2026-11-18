@@ -298,7 +298,7 @@ describe('apiClient Content-Type', () => {
 });
 
 describe('apiClient Origin', () => {
-    it.each(['POST', 'PUT', 'PATCH', 'DELETE'])(
+    it.each(['POST', 'PUT', 'PATCH', 'DELETE', 'post'])(
         'sends the website origin on %s',
         async method => {
             const fetchMock = mockFetch();

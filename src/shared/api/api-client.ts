@@ -76,9 +76,10 @@ async function apiClient<T, P = DefaultParams>(
         );
     }
 
-    const isWrite =
-        fetchConfig.method !== undefined &&
-        WRITE_METHODS.includes(fetchConfig.method);
+    // fetch upper-cases standard verbs itself, so `post` still goes out as
+    // POST; compare the same way or such a write would lose its Origin.
+    const method = fetchConfig.method?.toUpperCase();
+    const isWrite = method !== undefined && WRITE_METHODS.includes(method);
 
     if (isWrite && !WEB_ORIGIN) {
         throw new Error(
@@ -104,8 +105,8 @@ async function apiClient<T, P = DefaultParams>(
 
     // FormData sets its own Content-Type with the multipart boundary.
     if (
-        fetchConfig.method !== undefined &&
-        JSON_BODY_METHODS.includes(fetchConfig.method) &&
+        method !== undefined &&
+        JSON_BODY_METHODS.includes(method) &&
         !(fetchConfig.body instanceof FormData)
     ) {
         headers.set('Content-Type', 'application/json');
@@ -123,8 +124,10 @@ async function apiClient<T, P = DefaultParams>(
 
     const doFetch = fetchImpl ?? globalThis.fetch;
     const response = await doFetch(url.toString(), {
-        credentials: 'omit',
         ...fetchConfig,
+        // An explicit `undefined` from a caller must not bring back the
+        // platform default, which sends the native cookie jar.
+        credentials: fetchConfig.credentials ?? 'omit',
         headers,
     });
 
@@ -135,7 +138,7 @@ async function apiClient<T, P = DefaultParams>(
             response.status === 404 ||
             response.status === 422 ||
             (response.status === 401 && !reportUnauthorized);
-        const method = fetchConfig.method ?? 'GET';
+        const reportedMethod = method ?? 'GET';
 
         let errorData: APIErrorResponse;
         try {
@@ -150,7 +153,7 @@ async function apiClient<T, P = DefaultParams>(
                 reportError(error, {
                     endpoint,
                     status: response.status,
-                    method,
+                    method: reportedMethod,
                 });
             }
 
@@ -169,7 +172,7 @@ async function apiClient<T, P = DefaultParams>(
                 endpoint,
                 status: response.status,
                 errorData,
-                method,
+                method: reportedMethod,
             });
         }
 
