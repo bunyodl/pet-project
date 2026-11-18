@@ -48,7 +48,7 @@ After editing your config, push changes:
 npx eas-cli@<version> metadata:push
 ```
 
-**Important:** You must submit a binary via `eas submit` before pushing metadata for new apps.
+**Important:** You must submit a binary via `npx eas-cli@<version> submit` before pushing metadata for new apps.
 
 ## Configuration File
 
@@ -457,7 +457,7 @@ Install the [Expo Tools extension](https://marketplace.visualstudio.com/items?it
 
 ### "Binary not found"
 
-Push a binary with `eas submit` before pushing metadata.
+Push a binary with `npx eas-cli@<version> submit` before pushing metadata.
 
 ### "Invalid keywords"
 
@@ -471,7 +471,7 @@ Description maximum is 4000 characters.
 
 ### Pull doesn't update JS config
 
-`eas metadata:pull` creates a JSON file; import it into your JS config.
+`npx eas-cli@<version> metadata:pull` creates a JSON file; import it into your JS config.
 
 ## CI/CD Integration
 

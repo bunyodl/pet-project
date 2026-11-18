@@ -1,6 +1,6 @@
 ---
 name: expo-native-ui
-description: Build beautiful, native-feeling Expo screens. Covers Apple HIG styling, semantic colors, native controls, SF Symbols, media, visual effects, gradients, storage, and responsive layout. For routing and navigation, use the expo-router skill; for motion and animation, use the expo-animation skill.
+description: Reference for native-feeling Expo screens - responsive layout, safe areas, scrolling and keyboard behaviour, text, media, gradients and visual effects. In this repo colours, components and icons come from the styling skill and the kit in src/shared/ui. For routing and navigation, use the expo-router skill; for motion and animation, use the expo-animation skill.
 license: MIT
 ---
 
@@ -70,8 +70,8 @@ In this repo the app runs only in the Greyball Dev client, a development build. 
 
 ## Behavior
 
-- Use expo-haptics conditionally on iOS to make more delightful experiences
-- Use views with built-in haptics like `<Switch />` from React Native and `@react-native-community/datetimepicker`
+<!-- greyball-mobile: two bullets were removed: adding haptics on your own initiative, and using the React Native switch and a date picker package the app does not have. -->
+
 - When a Stack route has scrollable content, make the ScrollView (or FlatList) the first component inside the route, with `contentInsetAdjustmentBehavior="automatic"` set
 - Use the `<Text selectable />` prop on text containing data that could be copied
 - Consider formatting large numbers like 1.4M or 38k
@@ -86,11 +86,13 @@ Before calling a screen complete, walk through its primary task, including one f
 
 # Styling
 
-Follow each platform's own design language: Apple Human Interface Guidelines on iOS, Material Design 3 on Android. Never dress one platform in the other's uniform - no FAB or ripple in iOS layouts; no hand-built iOS chrome (back-chevrons, large-title text, iOS-styled switches) on Android.
+<!-- greyball-mobile: "follow each platform's own design language (HIG, Material 3)" was replaced. -->
+
+In this repo the design language is the production website at phone width, the same on both platforms; see the `styling` skill.
 
 ## General Styling Rules
 
-<!-- greyball-mobile: "use inline styles" and "CSS and Tailwind are not supported" were replaced by the Uniwind rule at the end of this list. -->
+<!-- greyball-mobile: "use inline styles" and "CSS and Tailwind are not supported" were replaced by the Uniwind rule at the end of this list; "always use a navigation stack title" was removed (the header belongs to the layout). -->
 
 - Prefer flex gap over margin and padding styles
 - Prefer padding over margin where possible
@@ -98,7 +100,6 @@ Follow each platform's own design language: Apple Human Interface Guidelines on 
 - Ensure both top and bottom safe area insets are accounted for
 - For any motion or animation work, load the `expo-animation` skill — it owns the animate-or-not decision, timing values, and interruption rules
 - Use `{ borderCurve: 'continuous' }` for rounded corners unless creating a capsule shape
-- ALWAYS use a navigation stack title instead of a custom text element on the page
 - When padding a ScrollView, use `contentContainerStyle` padding and gap instead of padding on the ScrollView itself (reduces clipping)
 - Styling is Uniwind classes with the tokens in `src/global.css`: load the `styling` skill before writing a class
 

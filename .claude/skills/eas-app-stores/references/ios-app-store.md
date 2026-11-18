@@ -44,7 +44,7 @@ This interactive flow helps you:
 
 API keys avoid 2FA prompts in CI/CD:
 
-Use `eas credentials -p ios` to select the build profile and configure its App Store Connect API key. Reuse a working managed key when one already exists. For an existing local team API key, configure the submit profile explicitly:
+Use `npx eas-cli@<version> credentials -p ios` to select the build profile and configure its App Store Connect API key. Reuse a working managed key when one already exists. For an existing local team API key, configure the submit profile explicitly:
 
 Configure in `eas.json`:
 

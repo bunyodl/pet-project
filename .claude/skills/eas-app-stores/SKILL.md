@@ -48,7 +48,7 @@ EAS commands are written `npx eas-cli@<version> <command>`, with the version you
 npx eas-cli@<version> init
 ```
 
-`eas init` links or creates the EAS project. Run `eas build:configure` to create build profiles in `eas.json`; preserve existing project and store identifiers when a release setup already exists.
+`npx eas-cli@<version> init` links or creates the EAS project. Run `npx eas-cli@<version> build:configure` to create build profiles in `eas.json`; preserve existing project and store identifiers when a release setup already exists.
 
 ## Build Commands
 
@@ -77,7 +77,7 @@ npx eas-cli@<version> build -p android --profile production --auto-submit
 
 ## Web & API Route Hosting
 
-Deploying an Expo website or Expo Router API routes to EAS Hosting (`npx expo export -p web` then `eas deploy`) is covered by the `eas-hosting` skill. This skill focuses on native app store releases.
+Deploying an Expo website or Expo Router API routes to EAS Hosting (`npx expo export -p web` then `npx eas-cli@<version> deploy`) is covered by the `eas-hosting` skill. This skill focuses on native app store releases.
 
 ## EAS Configuration
 
@@ -121,7 +121,7 @@ Example for an Expo / React Native project (native Swift profiles are in `refere
 ### iOS
 
 - For native Swift apps, use the explicit build/submit flow in `references/native-ios.md`
-- Configure Apple credentials via `eas credentials`
+- Configure Apple credentials via `npx eas-cli@<version> credentials`
 - See ./references/testflight.md for credential setup
 - See ./references/ios-app-store.md for App Store submission
 

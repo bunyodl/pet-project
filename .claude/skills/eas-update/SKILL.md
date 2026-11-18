@@ -18,7 +18,7 @@ Use EAS Update to deliver compatible JavaScript, styling, and asset changes to i
 
 ## Configuration in this repo
 
-<!-- greyball-mobile: the upstream section "Start with the supported configuration path" (install `expo-updates`, run `update:configure`, never write the configuration by hand) was replaced by this one. Commands below were rewritten from `npx eas-cli@<version> …` to `npx eas-cli@<version> …`. -->
+<!-- greyball-mobile: the upstream section "Start with the supported configuration path" (install `expo-updates`, run `update:configure`, never write the configuration by hand) was replaced by this one. Commands below were rewritten from the unpinned `latest` tag to `npx eas-cli@<version> …`. -->
 
 In this repo the updates configuration (`updates`, `runtimeVersion`, the channels in `eas.json`) is written by the environments task (GM-006) exactly as its task file says. `expo-updates` is installed by the dependency task. Run `update:configure`, `update` or any other command that publishes or changes remote state only when your task file lists that exact command.
 
@@ -39,7 +39,7 @@ installed build (channel: production, runtime: 1.1.1, platform: ios)
   -> newest update for runtime 1.1.1 and ios
 ```
 
-Channels and branches commonly have the same name, but they are separate objects. `eas channel:edit` changes a channel's server-side branch mapping for every build on that channel. It does not change an individual installation's embedded channel.
+Channels and branches commonly have the same name, but they are separate objects. `npx eas-cli@<version> channel:edit` changes a channel's server-side branch mapping for every build on that channel. It does not change an individual installation's embedded channel.
 
 Use this model to make decisions, but explain only the concepts needed for the user's request rather than reciting the entire model every time.
 

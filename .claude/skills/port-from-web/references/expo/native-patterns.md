@@ -2,18 +2,19 @@
 
 <!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-web-to-native/references/native-patterns.md), MIT licence, text in ../../../LICENSES/expo-skills.LICENSE. Changed here: the next paragraph was added; the pattern table, the paragraph before it and the test after it were removed; the introduction was shortened. -->
 
-> **In this repo** the app keeps the look and layout of production greyball.com at phone width, built with the kit in `src/shared/ui`. Upstream, this file was a table that replaced each web pattern with an OS-styled `@expo/ui` component, ending in the test "redesign until it could pass for a screen the OS shipped". That table and its test were removed: they are the opposite of our product rule, and `@expo/ui` is not a dependency of this app. The mapping to follow is in `../../SKILL.md` (the `port-from-web` skill). What remains is the section on feel, within the native behaviour the app adds to the site: swipe-back and native stack transitions, pull-to-refresh, safe areas, native keyboard handling. Anything beyond that, the task file decides.
+> **In this repo** the app keeps the look and layout of production greyball.com at phone width, built with the kit in `src/shared/ui`. Upstream, this file was a table that replaced each web pattern with an OS-styled `@expo/ui` component, ending in the test "redesign until it could pass for a screen the OS shipped". That table and its test were removed: they are the opposite of our product rule, and `@expo/ui` is not a dependency of this app. The mapping to follow is in `../../SKILL.md` (the `port-from-web` skill). What remains is a short section on native feel, for the behaviour a task file asks for.
 
 Reference from the upstream `expo-web-to-native` skill; only its section on feel is kept.
 
 ## Feel — beyond the components
 
-"Native" also lives in *motion and touch* - and a web port arrives with almost none, so you must add it. The tooling is in `expo-router` (navigation/transitions) and `expo-native-ui` (motion/effects); reach for it, don't hand-roll:
+<!-- greyball-mobile: this section was rewritten. Upstream told agents to add haptics, large-title headers and other native touches to every ported screen, and to verify motion with simulator recordings. In this repo a task adds only what its task file names. -->
 
-- **Transitions for free** - use Expo Router's native-stack so push/pop, modals, and sheets animate with real platform physics; shared-element zoom via `expo-router` `zoom-transitions.md`.
-- **Motion** - Reanimated (`withSpring`/`withTiming`) + `react-native-gesture-handler` for swipes/drags → load the `expo-animation` skill (purpose gate, timing values, interruption).
-- **Touch** — `expo-haptics` on commits, selection changes, and pull-to-refresh — choreography, not just a toast buzz.
-- **Native rhythm** — large-title collapse on scroll, momentum / inverted scroll, a keyboard that pushes content (`KeyboardAvoidingView`).
-- **Respect reduced motion** — gate non-essential animation on Reanimated's `useReducedMotion()`.
+Where your task file asks for native behaviour, these are the tools. Nothing here is added on your own initiative (`CLAUDE.md`, Scope):
 
-**Feel can't be screenshotted.** A janky transition or wrong easing passes a still-image parity check and still betrays the app — for screens with motion, verify with a short recording (iOS `xcrun simctl io booted recordVideo feel.mov`; Android `adb shell screenrecord`; or a device-agent flow), not just a screenshot.
+- **Transitions** - the native stack of Expo Router animates push, pop and modals with platform physics; they are never hand-rolled.
+- **Motion** - Reanimated and `react-native-gesture-handler`; load the `expo-animation` skill.
+- **Scrolling and keyboard** - momentum scrolling, pull-to-refresh on list screens, inputs that stay usable with the keyboard open.
+- **Reduced motion** - gate non-essential animation on `useReducedMotion()` from Reanimated.
+
+Motion cannot be judged from a screenshot. It is checked on the phone at the milestone check, so name in NOTES what should be tried there.

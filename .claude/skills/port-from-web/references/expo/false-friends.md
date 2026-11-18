@@ -62,7 +62,7 @@ This is the single source of truth for the mapping; the SKILL.md steps name a fe
 |---|---|---|
 | Async Server Component (`async function Page()`) | client component + data fetch | No RSC on native (Expo's is experimental and different). Split into a client component that fetches via the API + a presentational child *before* porting. |
 | Server actions (`'use server'`) | API route + `fetch` | No server actions. Expose an endpoint and call it. |
-| `cookies()` / `headers()` (server) | the session module | Server-only on the web. Here the session cookie is handled only by `src/shared/lib/session`. |
+| `cookies()` / `headers()` (server) | the session module | Server-only on the web. Here the session cookie is kept by `src/shared/lib/session` and sent only by that module and the authenticated client in `entities/user`. |
 | ORM / DB client in a page (Drizzle, Prisma) | server only - call over HTTP | The device never talks to the DB. Keep the backend deployed, or move routes to EAS Hosting (`eas-hosting`); the app fetches. |
 | `next/navigation` (`notFound`, `redirect`) | `expo-router` | `redirect()` → `router.replace`; `notFound()` → a native `+not-found` route. |
 | `_layout` as a DOM component | always native | Layout routes can't be DOM components — they *are* the native shell. Rewrite web-only layout logic (theme scripts, providers) with native APIs. |
@@ -72,7 +72,7 @@ This is the single source of truth for the mapping; the SKILL.md steps name a fe
 | Web | Native | Gotcha |
 |---|---|---|
 | `localStorage` / `sessionStorage` | MMKV, or secure storage for anything sensitive | **No `sessionStorage` equivalent**: native has no session concept, so the task file decides. |
-| Cookies / `document.cookie` | the session module | There is no cookie jar to script. The session cookie is kept in secure storage and sent only by `src/shared/lib/session`. |
+| Cookies / `document.cookie` | the session module | There is no cookie jar to script. The session cookie is kept in secure storage by `src/shared/lib/session`; only that module and the authenticated client send it. Every write carries the website `Origin`, added by the three clients (`api-client.ts`, the session module's `authClient`, the authenticated client); no other code sets `Cookie` or `Origin`. |
 | Auth via session cookie | the same cookie, through the session module | The app keeps the session cookie of the API; nothing is redesigned around bearer tokens. |
 | In-memory React state | same | `useState`/`useReducer`/`useContext` transfer unchanged. |
 

@@ -54,8 +54,11 @@ its tests, before writing code.
   `src/features` → `src/entities` → `src/shared`. The providers layer is `src/app-shell`
   (`@/app-shell/…`). Never create `src/app/`: Expo CLI would take it as the router root and the
   real routes in `app/` would silently disappear.
-- Fixtures: `src/tests/fixtures/<entity>/<operation>/<case>.json` (`constructed-<case>.json` when
-  built by hand). A committed fixture is never edited to make a check pass.
+- Fixtures are recorded dev responses at `src/tests/fixtures/<entity>/<operation>/<case>.json`,
+  shortened only by dropping array items, and scrubbed before commit as `CLAUDE.md` says (`RULINGS.md`
+  R24). Only a signed-in operation that has no recording may use a response built from the generated
+  production types, named `constructed-<case>.json` (R25). Any other missing recording is reported,
+  never invented (R64). A committed fixture is never edited to make a check pass; it is re-recorded.
 
 ### 5. Verify
 
@@ -123,10 +126,13 @@ LEARNED: <the one rule you wish you had been given, for the next agent; or "noth
    absolute paths with Read, Grep and Glob, or `git -C <dir>`; never `cd` there: a `cd` into a folder
    whose `.nvmrc` names a Node version that is not installed fails.
 9. **Production is the spec, dev is where calls go.** The app does what production greyball.com does
-   at phone width and nothing more, using only endpoints and fields the production spec has. Calls
-   go to the dev API (`https://dev.api.greyball.com/api/v1`). The production host `api.greyball.com`
-   is never called by app code, tests or scripts; the only exceptions are the contract scripts under
-   `scripts/contract/`, which fetch the three OpenAPI documents, and the read-only
-   `greyball-swagger-*` MCP tools.
+   at phone width and nothing more. Use an endpoint only if the production spec has it. Read a field
+   only if the production spec lists it for that operation, or the production web code reads it
+   there and a recorded dev fixture shows the server sends it (a spec gap: mark it with a
+   `// spec gap: …` comment and cover it with a test on that fixture; `CLAUDE.md`, and
+   `reference/api/DECISIONS.md` rule 1). Calls go to the dev API
+   (`https://dev.api.greyball.com/api/v1`). The production host `api.greyball.com` is never called by
+   app code, tests or scripts; the only exceptions are the contract scripts under `scripts/contract/`,
+   which fetch the three OpenAPI documents, and the read-only `greyball-swagger-*` MCP tools.
 10. **Never assume.** When the task file and the web code disagree, or something is unclear after you
     looked it up, finish what is unaffected and ask in NOTES.

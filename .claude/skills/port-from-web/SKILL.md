@@ -89,6 +89,7 @@ The `styling` skill has the reasons; the rules for a ported class string are:
   `focus:` or `data-[state=…]:`; `animate-*` and `transition-*` with Reanimated in `style`; `grid`
   with flex layouts. `before:` / `after:`, `placeholder:` and `backdrop-*` have no class replacement:
   when the reference picture shows their effect, use a real element or a kit prop and say so in NOTES.
+  The `styling` skill's table has the rest (`peer-*`, `has-[…]`, `[&_svg]:…`, `whitespace-nowrap`).
 
 ## Never ported
 
@@ -99,13 +100,15 @@ widget. Leave their imports and props out of the app slice entirely.
 
 ## Production is the contract, dev is where calls go
 
-- The web repo is production code, and the production API spec is the contract: use only endpoints
-  and fields that spec has, and where the web's hand-written types are looser than the spec, the spec
-  wins.
+- The web repo is production code, and production's API is the contract. Use an endpoint only if the
+  production spec has it. Read a field only if the production spec lists it for that operation, or
+  the web code you are porting reads it there and a recorded dev fixture shows the server sends it.
+  That second case is a spec gap: the contract type gets a `// spec gap: …` comment and a test on the
+  fixture (`CLAUDE.md`, API contract; `reference/api/DECISIONS.md` rule 1).
 - Every call the app and its tests make goes to the dev API
   (`https://dev.api.greyball.com/api/v1`, from `EXPO_PUBLIC_API_URL`). The production host
   `api.greyball.com` is never called by ported code (the `task` skill, rule 9, has the exceptions).
-- A dev-only endpoint or field is not used. A breaking difference between dev and production is
+- What only dev's responses show is not used. A breaking difference between dev and production is
   reported in NOTES, not coded around.
 - Native code has no origin, so every request needs the absolute base URL from config; a relative
   `fetch('/api/…')` copied from the web fails.

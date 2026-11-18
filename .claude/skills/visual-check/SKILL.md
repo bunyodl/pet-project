@@ -24,47 +24,40 @@ the orchestrator captures it.
 
 ## Preview command (filled by GM-017b)
 
-Not available yet. GM-017b adds the preview scripts (`pnpm preview:export` and `pnpm preview:shot`)
-and replaces this section with the exact commands, the URL the preview is served at and how routes
-map to URLs.
+The two scripts below are built by GM-017b; this section describes them as its task file defines
+them, and GM-017b's Verification replaces it if anything differs. Run them from the task's worktree.
 
-Until those scripts exist in `package.json`:
+- `pnpm preview:export` builds the web preview into `dist/`. It queues for the single bundle slot by
+  itself, takes a few minutes, and is rerun after every code change.
+- `pnpm preview:shot <route> <out.png>` takes one picture of an app path (`/`, `/events-hub`,
+  `/dev/tokens`) at 390×844 and scale 3, the size of the reference pictures. Options: `--full-page`,
+  `--click "<css selector>"` (repeatable; press something first), `--settle <ms>` (wait longer for
+  data), `--scale <n>`.
+- **Signed-in screens:** shoot `/dev/preview-session?to=<path>`. That development-only route (GM-022)
+  seeds a fake signed-in user and forwards to `<path>`; it holds no real credential.
 
-- If your task file names its own preview command, use that one for step 1.
-- Otherwise the comparison cannot be made yet. Write the finding
-  `note · visual check not possible yet: preview tooling (GM-017b) not merged` and end the visual
-  check there; the orchestrator schedules the comparison later.
-
-Once the scripts exist, a screen task whose visual check was not run is a `blocker`.
-
-## One bundle at a time
-
-Only one bundle (Metro or `expo export`) may run on this laptop at a time. Start anything that bundles
-through the slot script, `node scripts/with-slot.mjs bundle 1 -- <command>`, unless the Preview
-command section says its script already takes the slot. A silent wait means another agent holds the
-slot.
+If `package.json` has no `preview:export` script yet, the tooling is not merged: use the preview
+command your task file names, if it names one. Otherwise write the finding
+`note · visual check not possible yet: preview tooling (GM-017b) not merged` and end the visual check
+there; the orchestrator schedules the comparison later. Once the scripts exist, a screen task whose
+visual check was not run is a `blocker`.
 
 ## Steps
 
-### 1. Render the preview
+### 1. Export the preview
 
-Run the preview command above for the route of your screen. Done when the preview answers at its URL.
+Run `pnpm preview:export`. Only one bundle may run on this laptop at a time: the script takes the
+slot itself (`node scripts/with-slot.mjs bundle 1 -- …`), and a silent wait means another agent holds
+it. Done when it exits 0 and `dist/` exists.
 
-### 2. Take the screenshots
+### 2. Take the pictures
 
-When the Preview command section gives a screenshot command (`pnpm preview:shot`), use it and skip to
-step 3. Otherwise use the chrome-devtools MCP (load its tools with ToolSearch if they are deferred;
-if it cannot connect, say so in the finding instead of guessing):
+For each reference picture, bring the screen into the same state, following "how to reach it" in
+`INDEX.md` (`--click` for a tab or an open dialog, `--full-page` where the reference is full-page),
+and save the result in the work folder as `reviews/GM-###-round-N-shots/<same file name as the
+reference>`. A state the options cannot reach (typed text, a scroll position) is a `note` saying so.
 
-1. Open a new page on the preview URL.
-2. Emulate the reference: viewport 390×844, the device pixel ratio `INDEX.md` records, mobile and
-   touch on.
-3. Bring the screen into the state of each reference picture, following "how to reach it" in
-   `INDEX.md` (scroll position, tab, open dialog, typed text).
-4. Take one screenshot per reference picture, full-page where the reference is full-page, and save it
-   in the work folder as `reviews/GM-###-round-N-shots/<same file name as the reference>`.
-
-Done when every chosen reference picture has a preview picture of the same state and size.
+Done when every chosen reference picture has a preview picture of the same state and size, or a note.
 
 ### 3. Compare section by section
 
@@ -80,8 +73,9 @@ compare, in this order:
 
 Differences that are meant to be there, and are not findings:
 
-- the web footer is gone, and its links (Privacy, Terms, About, socials) are in the menu;
-- safe-area insets, the system status bar and native scroll and keyboard behaviour;
+- the web footer is gone, and its links are in the menu;
+- what only a phone shows: safe-area insets, the status bar, keyboard, gestures, blur. The preview is
+  the web build, so these are checked on the phone at the milestone check, not here;
 - data that changed between the capture date and today (other events, other numbers);
 - every difference the task file lists.
 
@@ -95,14 +89,10 @@ Each difference is one finding, in the findings format of the `review` skill, wi
   tell.
 - **Wrong:** what the reference shows against what the preview shows, with the measure ("gap under
   the title: reference about 16, preview about 8").
-- **Verify the fix:** "retake `<file name>` and compare the <section>".
+- **Verify the fix:** the `pnpm preview:shot` command that retakes the picture, and the section to
+  compare.
 
 Severity: `blocker` when content, a state or an action is missing or wrong; `should-fix` for a visible
 difference in layout, spacing, type or colour; `note` for what you cannot judge from pictures (motion,
 blur). A reviewer adds these to `reviews/GM-###-round-N.md`; a builder puts them in the task file's
 Verification section and fixes what is in the owned paths.
-
-### 5. Clean up
-
-Close the page you opened and stop whatever the preview command started, so the bundle slot is free.
-Done when no preview process of yours is running.

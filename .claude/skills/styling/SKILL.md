@@ -105,15 +105,19 @@ Uniwind's free tier ignores these on a phone, silently. Use the replacement:
 | Ignored | Use instead |
 |---|---|
 | `animate-*`, `transition-*` | Reanimated, in `style` |
-| `hover:`, `group-*` | `active:`, `disabled:`, `focus:`, or `data-[state=…]:` |
+| `hover:`, `group-*`, `peer-*` | `active:`, `disabled:`, `focus:`, or `data-[state=…]:` on the same component |
+| `has-[…]`, `[&_svg]:…` | a prop or context of the kit component (the button's `hasIcon`, the icon size it hands down) |
 | `grid` | flex layouts |
-| `before:`, `after:`, `placeholder:`, `backdrop-*` | no class does this: a real element or a kit prop |
+| `whitespace-nowrap`, `select-none` | `numberOfLines={1}` on the `Text`; `select-none` is dropped |
+| `before:`, `after:`, `placeholder:`, `backdrop-blur-*` | no class does this: a real element or a kit prop |
 
 Breakpoints: keep `xs:`, `min-[…]:` and `max-md:` as the web wrote them, and drop `sm:` and wider
 (the `port-from-web` skill has the full rule for a ported class string).
 
-**Still to be proven on a phone by GM-007** (until its report says otherwise, use the web's class and
-name it in NOTES if your task depends on it):
+**Where this is proven.** GM-007 proves each class in the browser preview and in the compiled native
+style, and records the result in its proof table; the phone confirms it at the first device build
+(GM-020). Until those reports say otherwise, use the web's class and name it in NOTES if your task
+depends on one of these:
 
 - how the `shadow-*` scale, the arbitrary-value shadows and the glows render, on Android above all;
 - the two-layer gradient and `color-mix()` inside `badge-success` / `badge-error`;

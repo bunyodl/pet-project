@@ -16,8 +16,9 @@ git; your brief gives its path, the task id, the worktree and the round number.
 
 1. `lessons/reviewer.md` in the work folder.
 2. The task file `tasks/GM-###-<name>.md`: Owned paths, Acceptance criteria, Verification.
-3. `CODING_STANDARDS.md` and `CLAUDE.md` at the repo root, in full. If they are not there yet,
-   `AGENT-RULES.md` in the work folder has the interim conventions.
+3. `CODING_STANDARDS.md` and `CLAUDE.md` at the repo root, in full (if they are not there yet,
+   `AGENT-RULES.md` in the work folder has the interim conventions), then `tasks/RULINGS.md` and
+   `tasks/OWNERSHIP.md` in the work folder: rulings and the shared-file map bind every task.
 4. The change. Start with `cd <the task's worktree root>`, then plain commands from there:
    `git log main..HEAD --oneline`, `git diff --name-only main...HEAD`, `git diff main...HEAD`.
 5. Round 2 or 3 only: the earlier `reviews/GM-###-round-*.md`. Start by re-checking every earlier
@@ -38,10 +39,10 @@ is a blocker, however good the change. So is a new `src/app/` folder: the provid
 Go through the acceptance criteria one by one and record for each: met and proven, met but not
 proven, or not met. Prove it yourself: run the command the criterion or the Verification section
 names (`pnpm verify`, then the task's other checks; `pnpm` means the version in `package.json`
-`packageManager`: plain `pnpm` if `pnpm -v` prints it, otherwise `npx pnpm@<that version>`). For a
-port, open the web slice the task names in `reference/web` and compare content, order, states
-(loading, empty, error, locked, cancelled) and copy. Also record behaviour in the diff that no
-criterion asked for.
+`packageManager`: plain `pnpm` if `pnpm -v` prints it, otherwise `npx pnpm@<that version>`). Date
+code must also pass `pnpm test:timezone <spec files>`. For a port, open the web slice the task names
+in `reference/web` and compare content, order, states (loading, empty, error, locked, cancelled) and
+copy. Also record behaviour in the diff that no criterion asked for.
 
 ### 3. Standards pass
 
@@ -58,9 +59,14 @@ skill may add findings; those are always severity `note`.
   secure storage, absent from the persisted query cache, MMKV, logs and error reports.
 - **Production API:** search the diff with `(^|[^.])api\.greyball\.com|stage\.api\.greyball\.com`.
   These two are the hosts that count: the production and the stage API. `dev.api.greyball.com` is the
-  dev API and is expected; website origins and external links are not API hosts. A hit outside the
-  variant configuration and the contract scripts in `scripts/contract/` is a blocker; so is an
-  endpoint or field the production spec lacks.
+  dev API and is expected; website origins and external links are not API hosts. A hit is a blocker
+  unless it is in a file `CLAUDE.md` (API contract) allows: `eas.json`, the contract scripts, the
+  generated types, the env validation, and their tests. The unit test
+  `src/tests/unit/contract-prod-host.spec.ts` holds that list and fails on any other file.
+- **Contract:** an endpoint the production spec lacks is a blocker. So is a field that meets neither
+  condition: the production spec lists it for that operation, or the production web code reads it
+  there and a recorded dev fixture shows the server sends it (then it carries a `// spec gap: …`
+  comment and a test on that fixture; `reference/api/DECISIONS.md` rule 1).
 - **Links and uploads:** a link from API data, and every `mailto:`, opens only through `openLink` /
   `getOpenableUrl` from `@/shared/lib/open-link`, never `Linking.openURL` in a slice; an upload is
   checked for type and size before it is sent.
@@ -71,8 +77,9 @@ skill may add findings; those are always severity `note`.
 
 `git diff main...HEAD -- src/tests` shows no weakened or deleted test: no removed spec file or
 assertion, no loosened expectation, no `.skip`, `.only` or `todo` left behind, no committed fixture
-edited to fit the code (a fixture built by hand carries the `constructed-` prefix). New logic has
-tests that would fail with the feature removed.
+edited to fit the code. A fixture is a recorded, scrubbed dev response; a `constructed-` one exists
+only for a signed-in operation with no recording (`RULINGS.md` R24, R25, R64). New logic has tests
+that would fail with the feature removed.
 
 ### 6. Visual check
 
