@@ -1,26 +1,39 @@
-import { Menu } from 'lucide-react-native';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Icon } from '@/shared/ui/icon';
+import { useCurrentPath } from '@/shared/hooks/use-current-path';
+import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
+import { withRedirect } from '@/shared/utils/with-redirect';
 
+import { HeaderAuth } from './header-auth';
+import { HeaderMenu } from './header-menu';
 import { Logo } from './logo';
 
-/** Phone header: menu button + logo. The menu sheet and auth buttons come in GM-016b. */
+/** Phone header: menu, logo, and sign-in buttons or the signed-in user. */
 export function Header() {
+    const currentPath = useCurrentPath();
+    const signInHref = withRedirect('/sign-in', currentPath);
+    const signUpHref = withRedirect('/sign-up', currentPath);
+    const { data: user, isPending } = useGetCurrentUser();
+
     return (
-        <View className="pt-safe-offset-3 px-[14px]">
+        <View className="pt-safe-offset-3 relative z-10 px-[14px]">
             <View className="flex-row items-center gap-2">
                 <View className="flex-1 flex-row items-center gap-2">
-                    <Pressable
-                        accessibilityRole="button"
-                        accessibilityLabel="Open menu"
-                        className="p-2"
-                        hitSlop={8}
-                    >
-                        <Icon as={Menu} className="text-secondary size-6" />
-                    </Pressable>
-                    <Logo />
+                    <HeaderMenu
+                        user={user}
+                        isPending={isPending}
+                        signInHref={signInHref}
+                    />
+                    <View className="pt-1">
+                        <Logo />
+                    </View>
                 </View>
+                <HeaderAuth
+                    user={user}
+                    isPending={isPending}
+                    signInHref={signInHref}
+                    signUpHref={signUpHref}
+                />
             </View>
         </View>
     );
