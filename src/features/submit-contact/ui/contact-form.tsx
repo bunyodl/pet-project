@@ -165,7 +165,7 @@ export function ContactForm({ initialValues }: ContactFormProps) {
                                         {...toTextInputProps(field)}
                                     />
                                 </FormControl>
-                                <FormMessage className="px-6" />
+                                <FormMessage />
                             </FormItem>
                         )}
                     />
@@ -197,7 +197,7 @@ export function ContactForm({ initialValues }: ContactFormProps) {
                                     onClear={clearPreFill}
                                 />
                             </FormControl>
-                            <FormMessage className="px-6" />
+                            <FormMessage />
                         </FormItem>
                     )}
                 />
@@ -232,7 +232,7 @@ export function ContactForm({ initialValues }: ContactFormProps) {
                                         onClear={clearPreFill}
                                     />
                                 </FormControl>
-                                <FormMessage className="px-6" />
+                                <FormMessage />
                             </FormItem>
                         )}
                     />
@@ -249,7 +249,7 @@ export function ContactForm({ initialValues }: ContactFormProps) {
                                     {...toTextInputProps(field)}
                                 />
                             </FormControl>
-                            <FormMessage className="px-6" />
+                            <FormMessage />
                         </FormItem>
                     )}
                 />
