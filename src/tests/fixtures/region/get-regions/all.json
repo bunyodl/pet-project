@@ -1,0 +1,1497 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "regions": [
+            {
+                "id": 1,
+                "name": "Russia",
+                "countries": [
+                    {
+                        "id": 178,
+                        "name": "Russia",
+                        "isoCode": "RU",
+                        "regionId": 1
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "name": "USA",
+                "countries": [
+                    {
+                        "id": 179,
+                        "name": "USA",
+                        "isoCode": "US",
+                        "regionId": 2
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "name": "Brazil",
+                "countries": [
+                    {
+                        "id": 180,
+                        "name": "Brazil",
+                        "isoCode": "BR",
+                        "regionId": 3
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "name": "Latin America",
+                "countries": [
+                    {
+                        "id": 181,
+                        "name": "Argentina",
+                        "isoCode": "AR",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 182,
+                        "name": "Bolivia",
+                        "isoCode": "BO",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 183,
+                        "name": "Chile",
+                        "isoCode": "CL",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 184,
+                        "name": "Colombia",
+                        "isoCode": "CO",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 185,
+                        "name": "Costa Rica",
+                        "isoCode": "CR",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 186,
+                        "name": "Ecuador",
+                        "isoCode": "EC",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 187,
+                        "name": "El Salvador",
+                        "isoCode": "SV",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 188,
+                        "name": "French Guiana",
+                        "isoCode": "GF",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 189,
+                        "name": "Guadeloupe",
+                        "isoCode": "GP",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 190,
+                        "name": "Guatemala",
+                        "isoCode": "GT",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 191,
+                        "name": "Honduras",
+                        "isoCode": "HN",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 192,
+                        "name": "Martinique",
+                        "isoCode": "MQ",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 193,
+                        "name": "Mexico",
+                        "isoCode": "MX",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 194,
+                        "name": "Nicaragua",
+                        "isoCode": "NI",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 195,
+                        "name": "Panama",
+                        "isoCode": "PA",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 196,
+                        "name": "Paraguay",
+                        "isoCode": "PY",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 197,
+                        "name": "Peru",
+                        "isoCode": "PE",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 198,
+                        "name": "Puerto Rico",
+                        "isoCode": "PR",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 199,
+                        "name": "Saint Barthelemy",
+                        "isoCode": "BL",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 200,
+                        "name": "Saint Martin",
+                        "isoCode": "MF",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 201,
+                        "name": "Uruguay",
+                        "isoCode": "UY",
+                        "regionId": 4
+                    },
+                    {
+                        "id": 202,
+                        "name": "Venezuela",
+                        "isoCode": "VE",
+                        "regionId": 4
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "name": "China",
+                "countries": [
+                    {
+                        "id": 203,
+                        "name": "China",
+                        "isoCode": "CN",
+                        "regionId": 5
+                    },
+                    {
+                        "id": 215,
+                        "name": "Hong Kong",
+                        "isoCode": "HK",
+                        "regionId": 5
+                    },
+                    {
+                        "id": 216,
+                        "name": "Macao",
+                        "isoCode": "MO",
+                        "regionId": 5
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "name": "Japan",
+                "countries": [
+                    {
+                        "id": 204,
+                        "name": "Japan",
+                        "isoCode": "JP",
+                        "regionId": 6
+                    }
+                ]
+            },
+            {
+                "id": 7,
+                "name": "Canada",
+                "countries": [
+                    {
+                        "id": 205,
+                        "name": "Canada",
+                        "isoCode": "CA",
+                        "regionId": 7
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "name": "Europe",
+                "countries": [
+                    {
+                        "id": 1,
+                        "name": "Germany",
+                        "isoCode": "DE",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 2,
+                        "name": "United Kingdom",
+                        "isoCode": "GB",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 3,
+                        "name": "France",
+                        "isoCode": "FR",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 4,
+                        "name": "Italy",
+                        "isoCode": "IT",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 5,
+                        "name": "Spain",
+                        "isoCode": "ES",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 6,
+                        "name": "Poland",
+                        "isoCode": "PL",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 7,
+                        "name": "Ukraine",
+                        "isoCode": "UA",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 8,
+                        "name": "Romania",
+                        "isoCode": "RO",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 9,
+                        "name": "Netherlands",
+                        "isoCode": "NL",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 10,
+                        "name": "Belgium",
+                        "isoCode": "BE",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 11,
+                        "name": "Czech Republic",
+                        "isoCode": "CZ",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 12,
+                        "name": "Greece",
+                        "isoCode": "GR",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 13,
+                        "name": "Portugal",
+                        "isoCode": "PT",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 14,
+                        "name": "Hungary",
+                        "isoCode": "HU",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 15,
+                        "name": "Belarus",
+                        "isoCode": "BY",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 16,
+                        "name": "Austria",
+                        "isoCode": "AT",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 17,
+                        "name": "Switzerland",
+                        "isoCode": "CH",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 18,
+                        "name": "Serbia",
+                        "isoCode": "RS",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 19,
+                        "name": "Bulgaria",
+                        "isoCode": "BG",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 20,
+                        "name": "Slovakia",
+                        "isoCode": "SK",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 21,
+                        "name": "Ireland",
+                        "isoCode": "IE",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 22,
+                        "name": "Croatia",
+                        "isoCode": "HR",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 23,
+                        "name": "Moldova",
+                        "isoCode": "MD",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 24,
+                        "name": "Bosnia and Herzegovina",
+                        "isoCode": "BA",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 25,
+                        "name": "Albania",
+                        "isoCode": "AL",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 26,
+                        "name": "Lithuania",
+                        "isoCode": "LT",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 27,
+                        "name": "Slovenia",
+                        "isoCode": "SI",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 28,
+                        "name": "North Macedonia",
+                        "isoCode": "MK",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 29,
+                        "name": "Latvia",
+                        "isoCode": "LV",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 30,
+                        "name": "Estonia",
+                        "isoCode": "EE",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 31,
+                        "name": "Luxembourg",
+                        "isoCode": "LU",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 32,
+                        "name": "Montenegro",
+                        "isoCode": "ME",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 33,
+                        "name": "Malta",
+                        "isoCode": "MT",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 35,
+                        "name": "Andorra",
+                        "isoCode": "AD",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 36,
+                        "name": "Liechtenstein",
+                        "isoCode": "LI",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 37,
+                        "name": "Monaco",
+                        "isoCode": "MC",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 38,
+                        "name": "San Marino",
+                        "isoCode": "SM",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 39,
+                        "name": "Holy See",
+                        "isoCode": "VA",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 206,
+                        "name": "Wales",
+                        "isoCode": "GB-WLS",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 207,
+                        "name": "England",
+                        "isoCode": "GB-ENG",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 208,
+                        "name": "Scotland",
+                        "isoCode": "GB-SCT",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 209,
+                        "name": "Northern Ireland",
+                        "isoCode": "GB-NIR",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 210,
+                        "name": "Kosovo",
+                        "isoCode": "XK",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 211,
+                        "name": "Gibraltar",
+                        "isoCode": "GI",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 212,
+                        "name": "Isle of Man",
+                        "isoCode": "IM",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 213,
+                        "name": "Jersey",
+                        "isoCode": "JE",
+                        "regionId": 8
+                    },
+                    {
+                        "id": 214,
+                        "name": "Guernsey",
+                        "isoCode": "GG",
+                        "regionId": 8
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "name": "Scandinavia",
+                "countries": [
+                    {
+                        "id": 40,
+                        "name": "Denmark",
+                        "isoCode": "DK",
+                        "regionId": 9
+                    },
+                    {
+                        "id": 41,
+                        "name": "Faroe Islands",
+                        "isoCode": "FO",
+                        "regionId": 9
+                    },
+                    {
+                        "id": 42,
+                        "name": "Finland",
+                        "isoCode": "FI",
+                        "regionId": 9
+                    },
+                    {
+                        "id": 43,
+                        "name": "Iceland",
+                        "isoCode": "IS",
+                        "regionId": 9
+                    },
+                    {
+                        "id": 44,
+                        "name": "Norway",
+                        "isoCode": "NO",
+                        "regionId": 9
+                    },
+                    {
+                        "id": 45,
+                        "name": "Sweden",
+                        "isoCode": "SE",
+                        "regionId": 9
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "name": "Oceania",
+                "countries": [
+                    {
+                        "id": 46,
+                        "name": "Australia",
+                        "isoCode": "AU",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 47,
+                        "name": "Fiji",
+                        "isoCode": "FJ",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 48,
+                        "name": "Kiribati",
+                        "isoCode": "KI",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 49,
+                        "name": "Marshall Islands",
+                        "isoCode": "MH",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 50,
+                        "name": "Micronesia",
+                        "isoCode": "FM",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 51,
+                        "name": "Nauru",
+                        "isoCode": "NR",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 52,
+                        "name": "New Zealand",
+                        "isoCode": "NZ",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 53,
+                        "name": "Palau",
+                        "isoCode": "PW",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 54,
+                        "name": "Papua New Guinea",
+                        "isoCode": "PG",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 55,
+                        "name": "Samoa",
+                        "isoCode": "WS",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 56,
+                        "name": "Solomon Islands",
+                        "isoCode": "SB",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 57,
+                        "name": "Tonga",
+                        "isoCode": "TO",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 58,
+                        "name": "Tuvalu",
+                        "isoCode": "TV",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 59,
+                        "name": "Vanuatu",
+                        "isoCode": "VU",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 217,
+                        "name": "Guam",
+                        "isoCode": "GU",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 218,
+                        "name": "American Samoa",
+                        "isoCode": "AS",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 219,
+                        "name": "Northern Mariana Islands",
+                        "isoCode": "MP",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 220,
+                        "name": "New Caledonia",
+                        "isoCode": "NC",
+                        "regionId": 10
+                    },
+                    {
+                        "id": 221,
+                        "name": "French Polynesia",
+                        "isoCode": "PF",
+                        "regionId": 10
+                    }
+                ]
+            },
+            {
+                "id": 11,
+                "name": "Caribbean",
+                "countries": [
+                    {
+                        "id": 60,
+                        "name": "Antigua and Barbuda",
+                        "isoCode": "AG",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 61,
+                        "name": "Bahamas",
+                        "isoCode": "BS",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 62,
+                        "name": "Barbados",
+                        "isoCode": "BB",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 63,
+                        "name": "Belize",
+                        "isoCode": "BZ",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 64,
+                        "name": "Cuba",
+                        "isoCode": "CU",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 65,
+                        "name": "Dominica",
+                        "isoCode": "DM",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 66,
+                        "name": "Dominican Republic",
+                        "isoCode": "DO",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 67,
+                        "name": "Grenada",
+                        "isoCode": "GD",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 68,
+                        "name": "Guyana",
+                        "isoCode": "GY",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 69,
+                        "name": "Haiti",
+                        "isoCode": "HT",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 70,
+                        "name": "Jamaica",
+                        "isoCode": "JM",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 71,
+                        "name": "Saint Kitts and Nevis",
+                        "isoCode": "KN",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 72,
+                        "name": "Saint Lucia",
+                        "isoCode": "LC",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 73,
+                        "name": "Saint Vincent and the Grenadines",
+                        "isoCode": "VC",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 74,
+                        "name": "Suriname",
+                        "isoCode": "SR",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 75,
+                        "name": "Trinidad and Tobago",
+                        "isoCode": "TT",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 222,
+                        "name": "US Virgin Islands",
+                        "isoCode": "VI",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 223,
+                        "name": "British Virgin Islands",
+                        "isoCode": "VG",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 224,
+                        "name": "Aruba",
+                        "isoCode": "AW",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 225,
+                        "name": "Curaçao",
+                        "isoCode": "CW",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 226,
+                        "name": "Cayman Islands",
+                        "isoCode": "KY",
+                        "regionId": 11
+                    },
+                    {
+                        "id": 227,
+                        "name": "Bermuda",
+                        "isoCode": "BM",
+                        "regionId": 11
+                    }
+                ]
+            },
+            {
+                "id": 12,
+                "name": "Caucasus",
+                "countries": [
+                    {
+                        "id": 76,
+                        "name": "Armenia",
+                        "isoCode": "AM",
+                        "regionId": 12
+                    },
+                    {
+                        "id": 77,
+                        "name": "Azerbaijan",
+                        "isoCode": "AZ",
+                        "regionId": 12
+                    },
+                    {
+                        "id": 78,
+                        "name": "Georgia",
+                        "isoCode": "GE",
+                        "regionId": 12
+                    }
+                ]
+            },
+            {
+                "id": 13,
+                "name": "Africa",
+                "countries": [
+                    {
+                        "id": 79,
+                        "name": "Algeria",
+                        "isoCode": "DZ",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 80,
+                        "name": "Angola",
+                        "isoCode": "AO",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 81,
+                        "name": "Benin",
+                        "isoCode": "BJ",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 82,
+                        "name": "Botswana",
+                        "isoCode": "BW",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 83,
+                        "name": "Burkina Faso",
+                        "isoCode": "BF",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 84,
+                        "name": "Burundi",
+                        "isoCode": "BI",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 85,
+                        "name": "Cabo Verde",
+                        "isoCode": "CV",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 86,
+                        "name": "Cameroon",
+                        "isoCode": "CM",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 87,
+                        "name": "Central African Republic",
+                        "isoCode": "CF",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 88,
+                        "name": "Chad",
+                        "isoCode": "TD",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 89,
+                        "name": "Comoros",
+                        "isoCode": "KM",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 90,
+                        "name": "Democratic Republic of the Congo",
+                        "isoCode": "CD",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 91,
+                        "name": "Republic of the Congo",
+                        "isoCode": "CG",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 92,
+                        "name": "Cote d’Ivoire",
+                        "isoCode": "CI",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 93,
+                        "name": "Djibouti",
+                        "isoCode": "DJ",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 94,
+                        "name": "Equatorial Guinea",
+                        "isoCode": "GQ",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 95,
+                        "name": "Eritrea",
+                        "isoCode": "ER",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 96,
+                        "name": "Eswatini",
+                        "isoCode": "SZ",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 97,
+                        "name": "Ethiopia",
+                        "isoCode": "ET",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 98,
+                        "name": "Gabon",
+                        "isoCode": "GA",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 99,
+                        "name": "Gambia",
+                        "isoCode": "GM",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 100,
+                        "name": "Ghana",
+                        "isoCode": "GH",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 101,
+                        "name": "Guinea",
+                        "isoCode": "GN",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 102,
+                        "name": "Guinea-Bissau",
+                        "isoCode": "GW",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 103,
+                        "name": "Kenya",
+                        "isoCode": "KE",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 104,
+                        "name": "Lesotho",
+                        "isoCode": "LS",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 105,
+                        "name": "Liberia",
+                        "isoCode": "LR",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 106,
+                        "name": "Libya",
+                        "isoCode": "LY",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 107,
+                        "name": "Madagascar",
+                        "isoCode": "MG",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 108,
+                        "name": "Malawi",
+                        "isoCode": "MW",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 109,
+                        "name": "Mali",
+                        "isoCode": "ML",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 110,
+                        "name": "Mauritania",
+                        "isoCode": "MR",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 111,
+                        "name": "Mauritius",
+                        "isoCode": "MU",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 112,
+                        "name": "Morocco",
+                        "isoCode": "MA",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 113,
+                        "name": "Mozambique",
+                        "isoCode": "MZ",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 114,
+                        "name": "Namibia",
+                        "isoCode": "NA",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 115,
+                        "name": "Niger",
+                        "isoCode": "NE",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 116,
+                        "name": "Nigeria",
+                        "isoCode": "NG",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 117,
+                        "name": "Rwanda",
+                        "isoCode": "RW",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 118,
+                        "name": "Sao Tome and Principe",
+                        "isoCode": "ST",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 119,
+                        "name": "Senegal",
+                        "isoCode": "SN",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 120,
+                        "name": "Seychelles",
+                        "isoCode": "SC",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 121,
+                        "name": "Sierra Leone",
+                        "isoCode": "SL",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 122,
+                        "name": "Somalia",
+                        "isoCode": "SO",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 123,
+                        "name": "South Sudan",
+                        "isoCode": "SS",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 124,
+                        "name": "Sudan",
+                        "isoCode": "SD",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 125,
+                        "name": "Tanzania",
+                        "isoCode": "TZ",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 126,
+                        "name": "Togo",
+                        "isoCode": "TG",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 127,
+                        "name": "Tunisia",
+                        "isoCode": "TN",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 128,
+                        "name": "Uganda",
+                        "isoCode": "UG",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 129,
+                        "name": "Zambia",
+                        "isoCode": "ZM",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 130,
+                        "name": "Zimbabwe",
+                        "isoCode": "ZW",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 228,
+                        "name": "Réunion",
+                        "isoCode": "RE",
+                        "regionId": 13
+                    },
+                    {
+                        "id": 229,
+                        "name": "Mayotte",
+                        "isoCode": "YT",
+                        "regionId": 13
+                    }
+                ]
+            },
+            {
+                "id": 14,
+                "name": "South Africa",
+                "countries": [
+                    {
+                        "id": 131,
+                        "name": "South African Republic",
+                        "isoCode": "ZA",
+                        "regionId": 14
+                    }
+                ]
+            },
+            {
+                "id": 15,
+                "name": "Central Asia",
+                "countries": [
+                    {
+                        "id": 132,
+                        "name": "Kazakhstan",
+                        "isoCode": "KZ",
+                        "regionId": 15
+                    },
+                    {
+                        "id": 133,
+                        "name": "Kyrgyzstan",
+                        "isoCode": "KG",
+                        "regionId": 15
+                    },
+                    {
+                        "id": 134,
+                        "name": "Tajikistan",
+                        "isoCode": "TJ",
+                        "regionId": 15
+                    },
+                    {
+                        "id": 135,
+                        "name": "Turkmenistan",
+                        "isoCode": "TM",
+                        "regionId": 15
+                    },
+                    {
+                        "id": 136,
+                        "name": "Uzbekistan",
+                        "isoCode": "UZ",
+                        "regionId": 15
+                    }
+                ]
+            },
+            {
+                "id": 16,
+                "name": "East Asia",
+                "countries": [
+                    {
+                        "id": 137,
+                        "name": "Mongolia",
+                        "isoCode": "MN",
+                        "regionId": 16
+                    },
+                    {
+                        "id": 138,
+                        "name": "North Korea",
+                        "isoCode": "KP",
+                        "regionId": 16
+                    },
+                    {
+                        "id": 139,
+                        "name": "South Korea",
+                        "isoCode": "KR",
+                        "regionId": 16
+                    },
+                    {
+                        "id": 140,
+                        "name": "Taiwan",
+                        "isoCode": "TW",
+                        "regionId": 16
+                    }
+                ]
+            },
+            {
+                "id": 17,
+                "name": "Middle East",
+                "countries": [
+                    {
+                        "id": 141,
+                        "name": "Bahrain",
+                        "isoCode": "BH",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 142,
+                        "name": "Cyprus",
+                        "isoCode": "CY",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 143,
+                        "name": "Egypt",
+                        "isoCode": "EG",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 144,
+                        "name": "Iran",
+                        "isoCode": "IR",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 145,
+                        "name": "Iraq",
+                        "isoCode": "IQ",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 146,
+                        "name": "Israel",
+                        "isoCode": "IL",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 147,
+                        "name": "Jordan",
+                        "isoCode": "JO",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 148,
+                        "name": "Kuwait",
+                        "isoCode": "KW",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 149,
+                        "name": "Lebanon",
+                        "isoCode": "LB",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 150,
+                        "name": "Oman",
+                        "isoCode": "OM",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 151,
+                        "name": "Qatar",
+                        "isoCode": "QA",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 152,
+                        "name": "Saudi Arabia",
+                        "isoCode": "SA",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 153,
+                        "name": "Syria",
+                        "isoCode": "SY",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 154,
+                        "name": "Turkey",
+                        "isoCode": "TR",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 155,
+                        "name": "United Arab Emirates",
+                        "isoCode": "AE",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 156,
+                        "name": "Yemen",
+                        "isoCode": "YE",
+                        "regionId": 17
+                    },
+                    {
+                        "id": 157,
+                        "name": "Palestine",
+                        "isoCode": "PS",
+                        "regionId": 17
+                    }
+                ]
+            },
+            {
+                "id": 18,
+                "name": "South Asia",
+                "countries": [
+                    {
+                        "id": 158,
+                        "name": "Afghanistan",
+                        "isoCode": "AF",
+                        "regionId": 18
+                    },
+                    {
+                        "id": 159,
+                        "name": "Bangladesh",
+                        "isoCode": "BD",
+                        "regionId": 18
+                    },
+                    {
+                        "id": 160,
+                        "name": "Bhutan",
+                        "isoCode": "BT",
+                        "regionId": 18
+                    },
+                    {
+                        "id": 161,
+                        "name": "India",
+                        "isoCode": "IN",
+                        "regionId": 18
+                    },
+                    {
+                        "id": 162,
+                        "name": "Maldives",
+                        "isoCode": "MV",
+                        "regionId": 18
+                    },
+                    {
+                        "id": 163,
+                        "name": "Nepal",
+                        "isoCode": "NP",
+                        "regionId": 18
+                    },
+                    {
+                        "id": 164,
+                        "name": "Pakistan",
+                        "isoCode": "PK",
+                        "regionId": 18
+                    },
+                    {
+                        "id": 165,
+                        "name": "Sri Lanka",
+                        "isoCode": "LK",
+                        "regionId": 18
+                    }
+                ]
+            },
+            {
+                "id": 19,
+                "name": "Southeast Asia",
+                "countries": [
+                    {
+                        "id": 169,
+                        "name": "Indonesia",
+                        "isoCode": "ID",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 166,
+                        "name": "Brunei",
+                        "isoCode": "BN",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 167,
+                        "name": "Cambodia",
+                        "isoCode": "KH",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 168,
+                        "name": "East Timor",
+                        "isoCode": "TL",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 170,
+                        "name": "Laos",
+                        "isoCode": "LA",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 171,
+                        "name": "Malaysia",
+                        "isoCode": "MY",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 172,
+                        "name": "Myanmar",
+                        "isoCode": "MM",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 173,
+                        "name": "Philippines",
+                        "isoCode": "PH",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 174,
+                        "name": "Singapore",
+                        "isoCode": "SG",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 175,
+                        "name": "Thailand",
+                        "isoCode": "TH",
+                        "regionId": 19
+                    },
+                    {
+                        "id": 176,
+                        "name": "Vietnam",
+                        "isoCode": "VN",
+                        "regionId": 19
+                    }
+                ]
+            },
+            {
+                "id": 20,
+                "name": "Greenland",
+                "countries": [
+                    {
+                        "id": 177,
+                        "name": "Greenland",
+                        "isoCode": "GL",
+                        "regionId": 20
+                    }
+                ]
+            }
+        ]
+    },
+    "timestamp": 1795023278528
+}
