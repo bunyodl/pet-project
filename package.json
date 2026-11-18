@@ -19,7 +19,9 @@
         "test:coverage": "jest --coverage",
         "verify": "node scripts/verify.mjs",
         "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:timezone",
-        "prepare": "node scripts/install-hooks.mjs"
+        "prepare": "node scripts/install-hooks.mjs",
+        "contract:check": "node scripts/contract/check.mjs",
+        "contract:types": "node scripts/contract/types.mjs"
     },
     "dependencies": {
         "@expo-google-fonts/inter": "0.4.2",
