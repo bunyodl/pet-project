@@ -1,3 +1,4 @@
+import { hydrate } from '@tanstack/react-query';
 import { act, screen, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
@@ -53,9 +54,12 @@ async function renderSignedIn() {
     return { ...view, queryClient };
 }
 
+const rawSaved = async () =>
+    (await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY)) ?? '{}';
+
 /** The saved copy as `{ '<query key>': data }`. */
 async function savedQueries() {
-    const raw = await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY);
+    const raw = await rawSaved();
     const saved = JSON.parse(raw ?? '{}') as {
         clientState: {
             queries: { queryKey: unknown; state: { data: unknown } }[];
@@ -96,6 +100,32 @@ describe('SessionProvider', () => {
         // Lets a listener that is wrongly still there finish its work.
         await new Promise(resolve => setTimeout(resolve, 0));
         expect(queryClient.getQueryData(['user', 'me'])).toEqual(user);
+    });
+
+    it('clears a saved user whose cookie is gone, once the copy is back', async () => {
+        const saved = createTestQueryClient();
+        saved.setQueryData(['user', 'me'], user);
+        saved.setQueryData(['prediction', 'profile', 'me'], { level: 3 });
+        saved.setQueryData(['event', 'list'], ['UFC 300']);
+        await saveQueryCacheNow(saved);
+        // The restore step of the real app, without a stored cookie.
+        const queryClient = createTestQueryClient();
+        hydrate(queryClient, JSON.parse(await rawSaved()).clientState);
+
+        await renderWithProviders(
+            <SessionProvider>
+                <CurrentUser />
+            </SessionProvider>,
+            { queryClient },
+        );
+
+        await waitFor(() =>
+            expect(screen.getByText('signed out')).toBeOnTheScreen(),
+        );
+        expect(await savedQueries()).toEqual(AFTER_SESSION_END);
+        expect(
+            queryClient.getQueryData(['prediction', 'profile', 'me']),
+        ).toBeUndefined();
     });
 
     it('clears private data when an API call finds the session gone', async () => {
