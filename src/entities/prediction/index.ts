@@ -3,17 +3,35 @@ export { getUserPredictionProfile } from './api/get-user-prediction-profile.api'
 export { PICKS_TABS, type UserPicksStatus } from './config/picks-tabs.config';
 export type { PredictedMethod } from './config/predicted-methods';
 export { PREDICTION_TIER_CONFIG } from './config/prediction-tier.config';
+export {
+    buildCommunityPredictionView,
+    type CommunityPredictionUserPick,
+    getWinProbability,
+} from './lib/build-community-prediction-view';
 export { formatAccuracy } from './lib/format-accuracy';
 export { formatRecord } from './lib/format-record';
+export { getPredictionPerFight } from './lib/get-prediction-per-fight';
 export {
     trackPredictionModeOn,
     trackPredictionPickStart,
     trackPredictionSubmit,
 } from './lib/prediction-analytics';
 export {
+    type FightPredictionAvailability,
+    getFightPredictionAvailability,
+    getPredictionCenterAction,
+    getPredictionLockDate,
+    getPredictionReadOnlyMessage,
+    isPredictionsLocked,
+    PREDICTION_CLOSED_MESSAGE,
+    PREDICTION_FINISHED_MESSAGE,
+    PREDICTION_LOCK_MESSAGE,
+} from './lib/prediction-lock';
+export {
     PICKS_COUNT_DEFAULTS,
     PREDICTION_PROFILE_DEFAULTS,
 } from './lib/prediction-profile-defaults';
+export { toPredictionFightCardFromEvent } from './lib/to-prediction-fight-card-from-event';
 export { useCreatePrediction } from './model/hooks/use-create-prediction';
 export {
     refreshEventPredictionStats,
