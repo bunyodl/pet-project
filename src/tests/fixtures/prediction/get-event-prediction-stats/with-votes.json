@@ -1,0 +1,531 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "eventId": 59935,
+        "fights": [
+            {
+                "fightId": 517962,
+                "fighter1Id": 80678,
+                "fighter1Name": "Jared Gordon",
+                "fighter2Id": 60940,
+                "fighter2Name": "Johnny Walker",
+                "fightType": null,
+                "rounds": "5",
+                "result": "Submission",
+                "winnerId": 60940,
+                "predictionStats": {
+                    "fightId": 517962,
+                    "totalPredictions": 5,
+                    "outcomes": [
+                        {
+                            "predictedWinnerId": 80678,
+                            "predictedMethod": "KO/TKO",
+                            "count": 4,
+                            "percentage": 80
+                        },
+                        {
+                            "predictedWinnerId": 60940,
+                            "predictedMethod": "Decision",
+                            "count": 1,
+                            "percentage": 20
+                        }
+                    ],
+                    "topPrediction": {
+                        "predictedWinnerId": 80678,
+                        "predictedMethod": "KO/TKO",
+                        "count": 4,
+                        "percentage": 80,
+                        "isTied": false
+                    },
+                    "winnerVotes": {
+                        "fighter1Id": 80678,
+                        "fighter1Votes": 4,
+                        "fighter1Percentage": 80,
+                        "fighter2Id": 60940,
+                        "fighter2Votes": 1,
+                        "fighter2Percentage": 20
+                    },
+                    "underdogFighterId": null,
+                    "winProbability": {
+                        "fighter1Percentage": 80,
+                        "fighter2Percentage": 20
+                    },
+                    "topOutcomes": [
+                        {
+                            "predictedWinnerId": 80678,
+                            "predictedMethod": "KO/TKO"
+                        }
+                    ],
+                    "resultOutcome": {
+                        "predictedWinnerId": 60940,
+                        "predictedMethod": "Submission"
+                    },
+                    "communityAccuracy": "incorrect"
+                }
+            },
+            {
+                "fightId": 517963,
+                "fighter1Id": 48559,
+                "fighter1Name": "Sharabutdin Magomedov",
+                "fighter2Id": 60944,
+                "fighter2Name": "Ihor Potieria",
+                "fightType": null,
+                "rounds": "3",
+                "result": "Decision",
+                "winnerId": 60944,
+                "predictionStats": {
+                    "fightId": 517963,
+                    "totalPredictions": 5,
+                    "outcomes": [
+                        {
+                            "predictedWinnerId": 60944,
+                            "predictedMethod": "Decision",
+                            "count": 4,
+                            "percentage": 80
+                        },
+                        {
+                            "predictedWinnerId": 48559,
+                            "predictedMethod": "KO/TKO",
+                            "count": 1,
+                            "percentage": 20
+                        }
+                    ],
+                    "topPrediction": {
+                        "predictedWinnerId": 60944,
+                        "predictedMethod": "Decision",
+                        "count": 4,
+                        "percentage": 80,
+                        "isTied": false
+                    },
+                    "winnerVotes": {
+                        "fighter1Id": 48559,
+                        "fighter1Votes": 1,
+                        "fighter1Percentage": 20,
+                        "fighter2Id": 60944,
+                        "fighter2Votes": 4,
+                        "fighter2Percentage": 80
+                    },
+                    "underdogFighterId": null,
+                    "winProbability": {
+                        "fighter1Percentage": 20,
+                        "fighter2Percentage": 80
+                    },
+                    "topOutcomes": [
+                        {
+                            "predictedWinnerId": 60944,
+                            "predictedMethod": "Decision"
+                        }
+                    ],
+                    "resultOutcome": {
+                        "predictedWinnerId": 60944,
+                        "predictedMethod": "Decision"
+                    },
+                    "communityAccuracy": "correct"
+                }
+            },
+            {
+                "fightId": 517964,
+                "fighter1Id": 64333,
+                "fighter1Name": "Kelvin Gastelum",
+                "fighter2Id": 84332,
+                "fighter2Name": "Said Nurmagomedov",
+                "fightType": null,
+                "rounds": "3",
+                "result": "Submission",
+                "winnerId": 64333,
+                "predictionStats": {
+                    "fightId": 517964,
+                    "totalPredictions": 6,
+                    "outcomes": [
+                        {
+                            "predictedWinnerId": 64333,
+                            "predictedMethod": "KO/TKO",
+                            "count": 3,
+                            "percentage": 50
+                        },
+                        {
+                            "predictedWinnerId": 84332,
+                            "predictedMethod": "Decision",
+                            "count": 2,
+                            "percentage": 33
+                        },
+                        {
+                            "predictedWinnerId": 64333,
+                            "predictedMethod": "Submission",
+                            "count": 1,
+                            "percentage": 17
+                        }
+                    ],
+                    "topPrediction": {
+                        "predictedWinnerId": 64333,
+                        "predictedMethod": "KO/TKO",
+                        "count": 3,
+                        "percentage": 50,
+                        "isTied": false
+                    },
+                    "winnerVotes": {
+                        "fighter1Id": 64333,
+                        "fighter1Votes": 4,
+                        "fighter1Percentage": 66.66666666666666,
+                        "fighter2Id": 84332,
+                        "fighter2Votes": 2,
+                        "fighter2Percentage": 33.33333333333333
+                    },
+                    "underdogFighterId": null,
+                    "winProbability": {
+                        "fighter1Percentage": 67,
+                        "fighter2Percentage": 33
+                    },
+                    "topOutcomes": [
+                        {
+                            "predictedWinnerId": 64333,
+                            "predictedMethod": "KO/TKO"
+                        }
+                    ],
+                    "resultOutcome": {
+                        "predictedWinnerId": 64333,
+                        "predictedMethod": "Submission"
+                    },
+                    "communityAccuracy": "winner-correct-method-wrong"
+                }
+            },
+            {
+                "fightId": 517965,
+                "fighter1Id": 56319,
+                "fighter1Name": "Rinat Fakhretdinov",
+                "fighter2Id": 57987,
+                "fighter2Name": "Nicolas Dalby",
+                "fightType": null,
+                "rounds": "3",
+                "result": "KO/TKO",
+                "winnerId": 57987,
+                "predictionStats": {
+                    "fightId": 517965,
+                    "totalPredictions": 5,
+                    "outcomes": [
+                        {
+                            "predictedWinnerId": 57987,
+                            "predictedMethod": "KO/TKO",
+                            "count": 3,
+                            "percentage": 60
+                        },
+                        {
+                            "predictedWinnerId": 56319,
+                            "predictedMethod": "KO/TKO",
+                            "count": 2,
+                            "percentage": 40
+                        }
+                    ],
+                    "topPrediction": {
+                        "predictedWinnerId": 57987,
+                        "predictedMethod": "KO/TKO",
+                        "count": 3,
+                        "percentage": 60,
+                        "isTied": false
+                    },
+                    "winnerVotes": {
+                        "fighter1Id": 56319,
+                        "fighter1Votes": 2,
+                        "fighter1Percentage": 40,
+                        "fighter2Id": 57987,
+                        "fighter2Votes": 3,
+                        "fighter2Percentage": 60
+                    },
+                    "underdogFighterId": null,
+                    "winProbability": {
+                        "fighter1Percentage": 40,
+                        "fighter2Percentage": 60
+                    },
+                    "topOutcomes": [
+                        {
+                            "predictedWinnerId": 57987,
+                            "predictedMethod": "KO/TKO"
+                        }
+                    ],
+                    "resultOutcome": {
+                        "predictedWinnerId": 57987,
+                        "predictedMethod": "KO/TKO"
+                    },
+                    "communityAccuracy": "correct"
+                }
+            },
+            {
+                "fightId": 517966,
+                "fighter1Id": 7356,
+                "fighter1Name": "Brendson Ribeiro",
+                "fighter2Id": 22731,
+                "fighter2Name": "Muhammad Naimov",
+                "fightType": null,
+                "rounds": "3",
+                "result": "Draw",
+                "winnerId": null,
+                "predictionStats": {
+                    "fightId": 517966,
+                    "totalPredictions": 4,
+                    "outcomes": [
+                        {
+                            "predictedWinnerId": 7356,
+                            "predictedMethod": "Decision",
+                            "count": 3,
+                            "percentage": 75
+                        },
+                        {
+                            "predictedWinnerId": 22731,
+                            "predictedMethod": "Decision",
+                            "count": 1,
+                            "percentage": 25
+                        }
+                    ],
+                    "topPrediction": {
+                        "predictedWinnerId": 7356,
+                        "predictedMethod": "Decision",
+                        "count": 3,
+                        "percentage": 75,
+                        "isTied": false
+                    },
+                    "winnerVotes": {
+                        "fighter1Id": 7356,
+                        "fighter1Votes": 3,
+                        "fighter1Percentage": 75,
+                        "fighter2Id": 22731,
+                        "fighter2Votes": 1,
+                        "fighter2Percentage": 25
+                    },
+                    "underdogFighterId": null,
+                    "winProbability": {
+                        "fighter1Percentage": 75,
+                        "fighter2Percentage": 25
+                    },
+                    "topOutcomes": [
+                        {
+                            "predictedWinnerId": 7356,
+                            "predictedMethod": "Decision"
+                        }
+                    ],
+                    "resultOutcome": {
+                        "predictedWinnerId": null,
+                        "predictedMethod": "Draw"
+                    },
+                    "communityAccuracy": "incorrect"
+                }
+            },
+            {
+                "fightId": 517967,
+                "fighter1Id": 75930,
+                "fighter1Name": "Gillian Robertson",
+                "fighter2Id": 73086,
+                "fighter2Name": "Amanda Lemos",
+                "fightType": null,
+                "rounds": "3",
+                "result": "Result Unspecified",
+                "winnerId": 75930,
+                "predictionStats": {
+                    "fightId": 517967,
+                    "totalPredictions": 4,
+                    "outcomes": [
+                        {
+                            "predictedWinnerId": 75930,
+                            "predictedMethod": "KO/TKO",
+                            "count": 2,
+                            "percentage": 50
+                        },
+                        {
+                            "predictedWinnerId": 73086,
+                            "predictedMethod": "Submission",
+                            "count": 2,
+                            "percentage": 50
+                        }
+                    ],
+                    "topPrediction": {
+                        "predictedWinnerId": 75930,
+                        "predictedMethod": "KO/TKO",
+                        "count": 2,
+                        "percentage": 50,
+                        "isTied": true
+                    },
+                    "winnerVotes": {
+                        "fighter1Id": 75930,
+                        "fighter1Votes": 2,
+                        "fighter1Percentage": 50,
+                        "fighter2Id": 73086,
+                        "fighter2Votes": 2,
+                        "fighter2Percentage": 50
+                    },
+                    "underdogFighterId": null,
+                    "winProbability": {
+                        "fighter1Percentage": 50,
+                        "fighter2Percentage": 50
+                    },
+                    "topOutcomes": [
+                        {
+                            "predictedWinnerId": 75930,
+                            "predictedMethod": "KO/TKO"
+                        },
+                        {
+                            "predictedWinnerId": 73086,
+                            "predictedMethod": "Submission"
+                        }
+                    ],
+                    "resultOutcome": null,
+                    "communityAccuracy": null
+                }
+            },
+            {
+                "fightId": 517968,
+                "fighter1Id": 75922,
+                "fighter1Name": "Andre Fili",
+                "fighter2Id": 76321,
+                "fighter2Name": "Ion Cutelaba",
+                "fightType": null,
+                "rounds": "3",
+                "result": null,
+                "winnerId": null,
+                "predictionStats": {
+                    "fightId": 517968,
+                    "totalPredictions": 4,
+                    "outcomes": [
+                        {
+                            "predictedWinnerId": 75922,
+                            "predictedMethod": "Submission",
+                            "count": 3,
+                            "percentage": 75
+                        },
+                        {
+                            "predictedWinnerId": 76321,
+                            "predictedMethod": "KO/TKO",
+                            "count": 1,
+                            "percentage": 25
+                        }
+                    ],
+                    "topPrediction": {
+                        "predictedWinnerId": 75922,
+                        "predictedMethod": "Submission",
+                        "count": 3,
+                        "percentage": 75,
+                        "isTied": false
+                    },
+                    "winnerVotes": {
+                        "fighter1Id": 75922,
+                        "fighter1Votes": 3,
+                        "fighter1Percentage": 75,
+                        "fighter2Id": 76321,
+                        "fighter2Votes": 1,
+                        "fighter2Percentage": 25
+                    },
+                    "underdogFighterId": null,
+                    "winProbability": {
+                        "fighter1Percentage": 75,
+                        "fighter2Percentage": 25
+                    },
+                    "topOutcomes": [
+                        {
+                            "predictedWinnerId": 75922,
+                            "predictedMethod": "Submission"
+                        }
+                    ],
+                    "resultOutcome": null,
+                    "communityAccuracy": null
+                }
+            },
+            {
+                "fightId": 517969,
+                "fighter1Id": 62505,
+                "fighter1Name": "Charles Johnson",
+                "fighter2Id": 4815,
+                "fighter2Name": "Myktybek Orolbay",
+                "fightType": null,
+                "rounds": "3",
+                "result": "KO/TKO",
+                "winnerId": 62505,
+                "predictionStats": {
+                    "fightId": 517969,
+                    "totalPredictions": 0,
+                    "outcomes": [],
+                    "topPrediction": null,
+                    "winnerVotes": {
+                        "fighter1Id": 62505,
+                        "fighter1Votes": 0,
+                        "fighter1Percentage": 0,
+                        "fighter2Id": 4815,
+                        "fighter2Votes": 0,
+                        "fighter2Percentage": 0
+                    },
+                    "underdogFighterId": null,
+                    "winProbability": null,
+                    "topOutcomes": [],
+                    "resultOutcome": {
+                        "predictedWinnerId": 62505,
+                        "predictedMethod": "KO/TKO"
+                    },
+                    "communityAccuracy": null
+                }
+            },
+            {
+                "fightId": 517970,
+                "fighter1Id": 58845,
+                "fighter1Name": "Chris Curtis",
+                "fighter2Id": 71175,
+                "fighter2Name": "Sergei Pavlovich",
+                "fightType": null,
+                "rounds": "3",
+                "result": "Disqualification",
+                "winnerId": 58845,
+                "predictionStats": {
+                    "fightId": 517970,
+                    "totalPredictions": 4,
+                    "outcomes": [
+                        {
+                            "predictedWinnerId": 58845,
+                            "predictedMethod": "Disqualification",
+                            "count": 2,
+                            "percentage": 50
+                        },
+                        {
+                            "predictedWinnerId": 71175,
+                            "predictedMethod": "KO/TKO",
+                            "count": 2,
+                            "percentage": 50
+                        }
+                    ],
+                    "topPrediction": {
+                        "predictedWinnerId": 58845,
+                        "predictedMethod": "Disqualification",
+                        "count": 2,
+                        "percentage": 50,
+                        "isTied": true
+                    },
+                    "winnerVotes": {
+                        "fighter1Id": 58845,
+                        "fighter1Votes": 2,
+                        "fighter1Percentage": 50,
+                        "fighter2Id": 71175,
+                        "fighter2Votes": 2,
+                        "fighter2Percentage": 50
+                    },
+                    "underdogFighterId": null,
+                    "winProbability": {
+                        "fighter1Percentage": 50,
+                        "fighter2Percentage": 50
+                    },
+                    "topOutcomes": [
+                        {
+                            "predictedWinnerId": 58845,
+                            "predictedMethod": "Disqualification"
+                        },
+                        {
+                            "predictedWinnerId": 71175,
+                            "predictedMethod": "KO/TKO"
+                        }
+                    ],
+                    "resultOutcome": {
+                        "predictedWinnerId": 58845,
+                        "predictedMethod": "Disqualification"
+                    },
+                    "communityAccuracy": "split"
+                }
+            }
+        ]
+    },
+    "timestamp": 1795023279187
+}

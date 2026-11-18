@@ -1,0 +1,44 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "events": [
+            {
+                "id": 59858,
+                "slug": "ufc-fight-night-59858",
+                "fullName": "UFC Fight Night",
+                "name": "UFC Fight Night",
+                "title": "Strickland vs Hernandez",
+                "date": "2026-02-21",
+                "time": null,
+                "timezone": null,
+                "startsAt": "2026-02-21T05:00:00.000Z",
+                "status": "cancelled",
+                "location": "Houston, Texas, United States",
+                "posterURI": "https://greyball-uploaded-files.s3.amazonaws.com/events/posters/01KHSR3FYTM9ZM1G67SM95JRW8.jpg",
+                "bannerURI": "https://greyball-uploaded-files.s3.amazonaws.com/events/banners/01KHSR3GWFQYSTWEXTYQS6RP9Y.png",
+                "ticketingURI": null,
+                "mediaLinks": [
+                    {
+                        "linkURI": "https://www.paramountplus.com/it/",
+                        "platform": "watch"
+                    },
+                    {
+                        "linkURI": "Paramount",
+                        "platform": "stream"
+                    },
+                    {
+                        "linkURI": "https://www.ufc.com/tickets",
+                        "platform": "tickets"
+                    },
+                    {
+                        "linkURI": "https://www.sherdog.com/organizations/Ultimate-Fighting-Championship-UFC-2",
+                        "platform": "tapology"
+                    }
+                ]
+            }
+        ],
+        "eventsCount": 1
+    },
+    "timestamp": 1795023276563
+}

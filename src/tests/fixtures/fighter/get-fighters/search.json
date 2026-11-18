@@ -1,0 +1,68 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "fighters": [
+            {
+                "id": 51748,
+                "slug": "abdullakh-chimaev-51748",
+                "fullName": "Abdullakh Chimaev",
+                "nickname": null,
+                "profilePicURI": null,
+                "hasScrapedProfilePic": false,
+                "fightPicURI": null,
+                "dateOfBirth": null,
+                "regionId": 1,
+                "regionName": "Russia",
+                "country": null,
+                "fightingRecord": {
+                    "fighterId": 51748,
+                    "discipline": "MMA",
+                    "isPro": true,
+                    "weightClass": "Lightweight",
+                    "fightPicURI": null,
+                    "organizationId": null,
+                    "organizationName": null,
+                    "organizationSlug": null
+                },
+                "status": "ACTIVE",
+                "archivedAt": null,
+                "archivedBy": null,
+                "tapologyId": "342569-abdullakh-chimaev",
+                "updatedAt": "2023-09-29T13:34:41.988Z",
+                "lastFightAt": "2021-09-15T04:00:00.000Z"
+            },
+            {
+                "id": 76318,
+                "slug": "khamzat-chimaev-76318",
+                "fullName": "Khamzat Chimaev",
+                "nickname": "Borz",
+                "profilePicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HD0H7TYBH4MJWHS1MBQN70RG.jpeg",
+                "hasScrapedProfilePic": false,
+                "fightPicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HD0H7VE019WJ26S8DAJV44BT.jpeg",
+                "dateOfBirth": "1994-05-01",
+                "regionId": 17,
+                "regionName": "Middle East",
+                "country": null,
+                "fightingRecord": {
+                    "fighterId": 76318,
+                    "discipline": "MMA",
+                    "isPro": false,
+                    "weightClass": null,
+                    "fightPicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HD0H7VE019WJ26S8DAJV44BT.jpeg",
+                    "organizationId": null,
+                    "organizationName": null,
+                    "organizationSlug": null
+                },
+                "status": "ACTIVE",
+                "archivedAt": null,
+                "archivedBy": null,
+                "tapologyId": "188143-khamzat-girikhanov",
+                "updatedAt": "2026-07-07T02:49:56.059Z",
+                "lastFightAt": "2026-08-01T16:00:00.000Z"
+            }
+        ],
+        "fightersCount": 2
+    },
+    "timestamp": 1795023271683
+}

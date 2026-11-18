@@ -31,15 +31,17 @@
         "domains": {
             "project": "recommended",
             "react": "recommended",
+            "reactNative": "recommended",
             "tailwind": "recommended"
         },
         "rules": {
             "preset": "recommended",
             "correctness": {
-                "useExhaustiveDependencies": "warn"
-            },
-            "security": {
-                "noDangerouslySetInnerHtml": "off"
+                "useExhaustiveDependencies": "warn",
+                "noReactNativeRawText": {
+                    "level": "error",
+                    "options": { "skip": ["Link"] }
+                }
             },
             "style": {
                 "noRestrictedImports": "warn",
@@ -64,6 +66,7 @@
     },
     "json": {
         "formatter": {
+            "enabled": false,
             "trailingCommas": "none"
         }
     },

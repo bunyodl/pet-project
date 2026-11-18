@@ -1,0 +1,181 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "event": {
+            "id": 59934,
+            "fullName": "QA Community Predictions: Before the Fight",
+            "slug": "qa-community-predictions-before-the-fight-59934",
+            "name": "QA Community",
+            "title": "Before the Fight",
+            "date": "2026-12-12",
+            "time": "20:00:00",
+            "timezone": "Europe/Rome",
+            "startsAt": "2026-12-12T19:00:00.000Z",
+            "status": "scheduled",
+            "location": "QA Test Location",
+            "venue": "QA Arena",
+            "posterUri": null,
+            "ticketingUri": null,
+            "bannerUri": null,
+            "featured": false,
+            "predictionsEnabled": true,
+            "tapologyId": null,
+            "mediaLinks": [],
+            "organization": {
+                "id": 20,
+                "logoUri": "https://greyball-files.s3.amazonaws.com/organizations/01HPHFJT58QZF9BBN6FHC1S966.png",
+                "name": "Ultimate Fighting Championship",
+                "slug": "ultimate-fighting-championship-20"
+            },
+            "fightCards": [
+                {
+                    "cardType": "Main Event",
+                    "fights": [
+                        {
+                            "id": 517959,
+                            "eventId": 59934,
+                            "eventSlug": "qa-community-predictions-before-the-fight-59934",
+                            "discipline": "MMA",
+                            "isPro": true,
+                            "rounds": "5",
+                            "minutesPerRound": "5",
+                            "fightNumber": 1,
+                            "lead": null,
+                            "finishedAtRound": null,
+                            "finishedAtTime": null,
+                            "cardType": "Main Event",
+                            "type": null,
+                            "isExhibition": false,
+                            "status": "scheduled",
+                            "isForTitle": false,
+                            "title": null,
+                            "weight": null,
+                            "weightClass": "Middleweight",
+                            "result": null,
+                            "winnerId": null,
+                            "fighter1Card": {
+                                "id": 97289,
+                                "slug": "robert-whittaker-97289",
+                                "fullName": "Robert Whittaker",
+                                "nickname": "THE REAPER",
+                                "recordBeforeFight": "18-7-0",
+                                "fightPicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HNKJM62VRNCSDWKN1GZFM7NE.jpeg",
+                                "countryFlagURI": null
+                            },
+                            "fighter2Card": {
+                                "id": 76318,
+                                "slug": "khamzat-chimaev-76318",
+                                "fullName": "Khamzat Chimaev",
+                                "nickname": "Borz",
+                                "recordBeforeFight": "13-1-0",
+                                "fightPicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HD0H7VE019WJ26S8DAJV44BT.jpeg",
+                                "countryFlagURI": null
+                            },
+                            "mediaLinks": []
+                        }
+                    ]
+                },
+                {
+                    "cardType": "Co-Main Event",
+                    "fights": [
+                        {
+                            "id": 517960,
+                            "eventId": 59934,
+                            "eventSlug": "qa-community-predictions-before-the-fight-59934",
+                            "discipline": "MMA",
+                            "isPro": true,
+                            "rounds": "3",
+                            "minutesPerRound": "5",
+                            "fightNumber": 2,
+                            "lead": null,
+                            "finishedAtRound": null,
+                            "finishedAtTime": null,
+                            "cardType": "Co-Main Event",
+                            "type": null,
+                            "isExhibition": false,
+                            "status": "scheduled",
+                            "isForTitle": false,
+                            "title": null,
+                            "weight": null,
+                            "weightClass": "Lightweight",
+                            "result": null,
+                            "winnerId": null,
+                            "fighter1Card": {
+                                "id": 78495,
+                                "slug": "max-holloway-78495",
+                                "fullName": "Max Holloway",
+                                "nickname": "Blessed",
+                                "recordBeforeFight": "25-8-0",
+                                "fightPicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HRYT3THQ5PCQZ0GKT6BGEG6F.false",
+                                "countryFlagURI": null
+                            },
+                            "fighter2Card": {
+                                "id": 58836,
+                                "slug": "charles-oliveira-58836",
+                                "fullName": "Charles Oliveira",
+                                "nickname": "do Bronx",
+                                "recordBeforeFight": "22-10-0",
+                                "fightPicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HC2SDYEE7TDXTZDXVM3QAG1A.jpeg",
+                                "countryFlagURI": null
+                            },
+                            "mediaLinks": []
+                        }
+                    ]
+                },
+                {
+                    "cardType": "Main Card",
+                    "fights": [
+                        {
+                            "id": 517961,
+                            "eventId": 59934,
+                            "eventSlug": "qa-community-predictions-before-the-fight-59934",
+                            "discipline": "MMA",
+                            "isPro": true,
+                            "rounds": "3",
+                            "minutesPerRound": "5",
+                            "fightNumber": 3,
+                            "lead": null,
+                            "finishedAtRound": null,
+                            "finishedAtTime": null,
+                            "cardType": "Main Card",
+                            "type": null,
+                            "isExhibition": false,
+                            "status": "scheduled",
+                            "isForTitle": false,
+                            "title": null,
+                            "weight": null,
+                            "weightClass": "Flyweight",
+                            "result": null,
+                            "winnerId": null,
+                            "fighter1Card": {
+                                "id": 744,
+                                "slug": "muin-gafurov-744",
+                                "fullName": "Muin Gafurov",
+                                "nickname": "Tajik",
+                                "recordBeforeFight": "18-5-0",
+                                "fightPicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HD0KASKAA5Z1HDJ4NVQ2S5W4.jpeg",
+                                "countryFlagURI": null
+                            },
+                            "fighter2Card": {
+                                "id": 57991,
+                                "slug": "kyung-ho-kang-57991",
+                                "fullName": "Kyung Ho Kang",
+                                "nickname": "Mr. Perfect",
+                                "recordBeforeFight": "17-8-0",
+                                "fightPicURI": "https://greyball-files.s3.amazonaws.com/fighters/01HDAAMV2NK5AWNJDGXDF76162.jpeg",
+                                "countryFlagURI": null
+                            },
+                            "mediaLinks": []
+                        }
+                    ]
+                }
+            ],
+            "cancelledFights": [],
+            "bannerURI": null,
+            "ticketingURI": null,
+            "posterURI": null
+        }
+    },
+    "timestamp": 1795023265840
+}
