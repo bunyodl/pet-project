@@ -66,6 +66,48 @@
             "path": "/events/*/mediaLinks/*/updatedAt",
             "kind": "missing-required",
             "note": "DIFF.md row 8: EventMediaLinkDTO in organization events carries only linkURI and platform; the spec also requires id, eventId, createdAt, updatedAt"
+        },
+        {
+            "fixture": "auth-sign-in-email/success",
+            "path": "/user/banned",
+            "kind": "nullable",
+            "note": "GM-011a recording: Better Auth admin-plugin field, null for a normal user though the spec says non-null. Not read by the app."
+        },
+        {
+            "fixture": "auth-get-session/signed-in",
+            "path": "/user/banned",
+            "kind": "nullable",
+            "note": "GM-011a recording: Better Auth admin-plugin field, null for a normal user though the spec says non-null. Not read by the app."
+        },
+        {
+            "fixture": "auth-sign-in-email/success",
+            "path": "/user/banReason",
+            "kind": "nullable",
+            "note": "GM-011a recording: Better Auth admin-plugin field, null for a normal user though the spec says non-null. Not read by the app."
+        },
+        {
+            "fixture": "auth-get-session/signed-in",
+            "path": "/user/banReason",
+            "kind": "nullable",
+            "note": "GM-011a recording: Better Auth admin-plugin field, null for a normal user though the spec says non-null. Not read by the app."
+        },
+        {
+            "fixture": "auth-sign-in-email/success",
+            "path": "/user/banExpires",
+            "kind": "nullable",
+            "note": "GM-011a recording: Better Auth admin-plugin field, null for a normal user though the spec says non-null. Not read by the app."
+        },
+        {
+            "fixture": "auth-get-session/signed-in",
+            "path": "/user/banExpires",
+            "kind": "nullable",
+            "note": "GM-011a recording: Better Auth admin-plugin field, null for a normal user though the spec says non-null. Not read by the app."
+        },
+        {
+            "fixture": "auth-get-session/signed-in",
+            "path": "/session/impersonatedBy",
+            "kind": "nullable",
+            "note": "GM-011a recording: Better Auth admin-plugin field, null for a normal user though the spec says non-null. Not read by the app."
         }
     ]
 }
