@@ -22,7 +22,7 @@ All six, every round; each ends when every item has a recorded result.
 3. **Standards pass**: diff vs `CODING_STANDARDS.md` section by section, then `CLAUDE.md` conventions. Cite rule per finding. Leave to Biome what Biome enforces. `code-review` skill smell baseline may add findings, always `note`.
 4. **Security pass**:
    - Secrets: no token/password/cookie value/key/real person data in code, tests, fixtures, logs, errors; no `.env` but `.env.example` in diff; no secret in `EXPO_PUBLIC_*`.
-   - Session cookie: only in `src/shared/lib/session`, secure storage; absent from persisted query cache, MMKV, logs, error reports.
+   - Session cookie: only in `src/shared/lib/session`, secure storage; absent from persisted query cache (MMKV / AsyncStorage), logs, error reports.
    - Prod API: search diff `(^|[^.])api\.greyball\.com|stage\.api\.greyball\.com` (prod + stage hosts; `dev.api.greyball.com` expected; website origins/external links are not API hosts). Hit = blocker unless in `CLAUDE.md`-allowed file (`eas.json`, contract scripts, generated types, env validation, their tests). `src/tests/unit/contract-prod-host.spec.ts` holds list.
    - Contract: endpoint missing from prod spec = blocker. Field failing both conditions in `CLAUDE.md` (API contract) = blocker.
    - Links/uploads: API-data links and every `mailto:` only via `openLink`/`getOpenableUrl` (`@/shared/lib/open-link`), no `Linking.openURL` in slices; uploads checked for type + size before send.

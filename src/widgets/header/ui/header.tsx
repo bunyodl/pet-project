@@ -1,10 +1,9 @@
-import { Menu as MenuIcon } from 'lucide-react-native';
+import { Menu } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
-import { withUniwind } from 'uniwind';
+
+import { Icon } from '@/shared/ui/icon';
 
 import { Logo } from './logo';
-
-const Menu = withUniwind(MenuIcon);
 
 /** Phone header: menu button + logo. The menu sheet and auth buttons come in GM-016b. */
 export function Header() {
@@ -18,7 +17,7 @@ export function Header() {
                         className="p-2"
                         hitSlop={8}
                     >
-                        <Menu size={24} colorClassName="accent-secondary" />
+                        <Icon as={Menu} className="text-secondary size-6" />
                     </Pressable>
                     <Logo />
                 </View>

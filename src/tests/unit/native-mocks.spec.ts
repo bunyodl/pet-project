@@ -1,7 +1,7 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import { focusManager, onlineManager } from '@tanstack/react-query';
 import * as SecureStore from 'expo-secure-store';
-import { createMMKV } from 'react-native-mmkv';
 
 import { __failNextRead } from '@/tests/mocks/expo-secure-store';
 
@@ -33,37 +33,18 @@ describe('expo-secure-store mock', () => {
         expect(await SecureStore.getItemAsync('key')).toBeNull();
     });
 
-    it('writes state for the next test', () => {
+    it('writes state for the next test', async () => {
         SecureStore.setItem('carried', 'over');
-        createMMKV({ id: 'a' }).set('carried', 'over');
+        await AsyncStorage.setItem('carried', 'over');
         onlineManager.setOnline(false);
         focusManager.setFocused(false);
     });
 
-    it('starts every test empty and online', () => {
+    it('starts every test empty and online', async () => {
         expect(SecureStore.getItem('carried')).toBeNull();
-        expect(createMMKV({ id: 'a' }).contains('carried')).toBe(false);
+        expect(await AsyncStorage.getItem('carried')).toBeNull();
         expect(onlineManager.isOnline()).toBe(true);
         expect(focusManager.isFocused()).toBe(true);
-    });
-});
-
-describe('react-native-mmkv mock', () => {
-    it('keeps one store per id', () => {
-        const a = createMMKV({ id: 'a' });
-        const b = createMMKV({ id: 'b' });
-        a.set('key', 'from a');
-
-        expect(b.contains('key')).toBe(false);
-        expect(b.getString('key')).toBeUndefined();
-        expect(createMMKV({ id: 'a' }).getString('key')).toBe('from a');
-        expect(a.getAllKeys()).toEqual(['key']);
-
-        a.remove('key');
-        expect(a.contains('key')).toBe(false);
-        b.set('one', 1);
-        b.clearAll();
-        expect(b.getAllKeys()).toEqual([]);
     });
 });
 

@@ -29,7 +29,7 @@ Builders read before final `pnpm verify`; reviewers judge diff by it. `CLAUDE.md
 - Input validated with the zod schema shared by form and request.
 
 ## Security
-- Credentials only in secure storage. MMKV and saved query cache are plain: readable by anyone holding phone.
+- Credentials only in secure storage. MMKV and AsyncStorage (saved query cache; AsyncStorage only in Expo Go) are plain: readable by anyone holding phone.
 - Every external link (Watch, Attend, tickets, socials, any API URL) opens via `openLink` from `@/shared/lib/open-link`; `getOpenableUrl` decides if value is a link. Rejected value (API sometimes sends text like `Paramount`) shown as text, as web does. No direct `Linking.openURL` or `expo-web-browser`; no second helper. Helper unmerged → report need.
 - Uploads checked for type and size before send, by web's file rules.
 - Dependency task pins exact versions, except Expo-managed packages (Expo's `~`, so `npx expo install --check` passes). Check each new package for known vulnerabilities and maintenance.

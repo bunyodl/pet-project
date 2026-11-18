@@ -93,18 +93,17 @@ describe('saved query cache', () => {
         client.setQueryData(['public-event'], 'event');
 
         client.removeQueries({ queryKey: ['private-prediction'] });
-        saveQueryCacheNow(client);
+        await saveQueryCacheNow(client);
 
-        const stored = () =>
-            queryCacheStorage.getString(QUERY_CACHE_STORAGE_KEY);
-        expect(stored()).not.toContain('private-prediction');
-        expect(stored()).toContain('public-event');
+        const stored = () => queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY);
+        expect(await stored()).not.toContain('private-prediction');
+        expect(await stored()).toContain('public-event');
 
         await new Promise(resolve => setTimeout(resolve, 1500));
         stop();
 
-        expect(stored()).not.toContain('private-prediction');
-        expect(stored()).toContain('public-event');
+        expect(await stored()).not.toContain('private-prediction');
+        expect(await stored()).toContain('public-event');
         expect(await persister.restoreClient()).toBeDefined();
     });
 });

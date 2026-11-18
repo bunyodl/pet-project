@@ -60,7 +60,7 @@ describe('QueryProvider offline behaviour', () => {
         saved.setQueryData(['saved-event'], 'saved copy', {
             updatedAt: Date.now() - 10 * 60_000,
         });
-        saveQueryCacheNow(saved);
+        await saveQueryCacheNow(saved);
         onlineManager.setOnline(false);
         const queryFn = jest.fn().mockResolvedValue('fresh copy');
 

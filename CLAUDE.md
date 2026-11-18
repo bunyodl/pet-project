@@ -4,7 +4,7 @@ Greyball Mobile: iOS/Android app (events, fighters, organizations, predictions, 
 Agents build in parallel: one task (`GM-###`, task file) per agent, own branch, own worktree. Orchestrator (session that started you) assigns, installs deps, pushes, merges. Task files, board, lessons, reference: work folder `greyball-mobile-work` (beside repo, outside git; brief gives path). "Report it" = leave untouched, finish what does not depend on it, say so in final message.
 
 ## Stack
-Expo SDK 58 (expo-router, New Arch, React Compiler) · RN 0.88 · React 19.3 · TS 6.0 strict · Uniwind + Tailwind 4 · RN Reusables (`@rn-primitives`) · TanStack Query 5 + MMKV cache · React Hook Form + Zod 4 · Jest 30 (jest-expo) + RNTL · Biome 2. Node 26.13.1 exact (`.nvmrc`), pnpm 12.21.0 exact (`packageManager`).
+Expo SDK 58 (expo-router, New Arch, React Compiler) · RN 0.88 · React 19.3 · TS 6.0 strict · Uniwind + Tailwind 4 · RN Reusables (`@rn-primitives`) · TanStack Query 5 + MMKV cache (AsyncStorage in Expo Go) · React Hook Form + Zod 4 · Jest 30 (jest-expo) + RNTL · Biome 2. Node 26.13.1 exact (`.nvmrc`), pnpm 12.21.0 exact (`packageManager`).
 
 ## Commands
 `pnpm -v` not 12.21.0 → `npx pnpm@12.21.0 <cmd>`. `node -v` not `v26.13.1` → report; never switch Node.
@@ -19,7 +19,7 @@ Expo SDK 58 (expo-router, New Arch, React Compiler) · RN 0.88 · React 19.3 · 
 | `pnpm contract:types` | Regenerates `src/shared/api/generated/`. Orchestrator/named task only |
 | `pnpm test:live` | Live suite vs dev API (`*.live.ts`). Only if task names it |
 | `pnpm preview:export` · `preview:shot` | Browser preview + screenshots (`visual-check` skill) |
-| `pnpm dev` | Metro for Greyball Dev app (dev build, not Expo Go) |
+| `pnpm dev` | Metro. Owner tests in Expo Go on iPhone: only native modules Expo Go ships (`expo/bundledNativeModules.json`; `pnpm smoke` checks) |
 | `pnpm install --frozen-lockfile` | CI/orchestrator only, unless task says |
 - `verify`/`test:timezone` wait for slot (max 3 check runs; silent wait normal), Jest max 2 workers. Bare `test` and `check` skip slot: use these two.
 - Never start Metro/export (`dev`, `preview:export`, `expo export`) unless task says; one bundle at a time: `node scripts/with-slot.mjs bundle 1 -- <command>`.

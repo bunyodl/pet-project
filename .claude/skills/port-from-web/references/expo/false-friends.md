@@ -71,7 +71,7 @@ This is the single source of truth for the mapping; the SKILL.md steps name a fe
 
 | Web | Native | Gotcha |
 |---|---|---|
-| `localStorage` / `sessionStorage` | MMKV, or secure storage for anything sensitive | **No `sessionStorage` equivalent**: native has no session concept, so the task file decides. |
+| `localStorage` / `sessionStorage` | MMKV (AsyncStorage in Expo Go), or secure storage for anything sensitive | **No `sessionStorage` equivalent**: native has no session concept, so the task file decides. |
 | Cookies / `document.cookie` | the session module | There is no cookie jar to script. The session cookie is kept in secure storage by `src/shared/lib/session`; only that module and the authenticated client send it. Every write carries the website `Origin`, added by the three clients (`api-client.ts`, the session module's `authClient`, the authenticated client); no other code sets `Cookie` or `Origin`. |
 | Auth via session cookie | the same cookie, through the session module | The app keeps the session cookie of the API; nothing is redesigned around bearer tokens. |
 | In-memory React state | same | `useState`/`useReducer`/`useContext` transfer unchanged. |
