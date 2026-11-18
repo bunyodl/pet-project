@@ -4,6 +4,7 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { Uniwind } from 'uniwind';
 
 import { FontsProvider } from './fonts-provider';
+import { OverlayProvider } from './overlay-provider';
 import { QueryProvider } from './query-provider';
 import { SafeAreaProvider } from './safe-area-provider';
 
@@ -17,10 +18,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
                 <FontsProvider>
                     <KeyboardProvider>
                         <QueryProvider>
-                            {/* Next, each directly around children,
-                                outermost first: session (GM-011b), overlay
-                                host and toaster (GM-013a). */}
-                            {children}
+                            {/* Session (GM-011b) goes between query and
+                                overlay, directly around it. */}
+                            <OverlayProvider>{children}</OverlayProvider>
                         </QueryProvider>
                     </KeyboardProvider>
                 </FontsProvider>
