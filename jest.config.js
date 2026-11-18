@@ -40,6 +40,7 @@ const config = {
     ],
     moduleNameMapper: {
         '^@/(.*)$': '<rootDir>/src/$1',
+        '\.css$': '<rootDir>/src/tests/mocks/style-mock.js',
     },
     moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'mjs', 'json'],
     transform: {
