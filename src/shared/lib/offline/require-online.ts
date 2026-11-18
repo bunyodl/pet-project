@@ -7,9 +7,10 @@ export const OFFLINE_ACTION_MESSAGE =
 
 const subscribe = (onChange: () => void) => onlineManager.subscribe(onChange);
 const getSnapshot = () => onlineManager.isOnline();
+const getServerSnapshot = () => true;
 
 export function useIsOnline(): boolean {
-    return useSyncExternalStore(subscribe, getSnapshot);
+    return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
 export function requireOnline(): boolean {
