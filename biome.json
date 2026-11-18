@@ -1,0 +1,309 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+    "root": true,
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "ignoreUnknown": false,
+        "includes": [
+            "**",
+            "!**/dist",
+            "!**/.expo",
+            "!**/coverage",
+            "!src/shared/api/generated",
+            "!assets/expo.icon",
+            "!**/*.md",
+            "!.claude"
+        ]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 80,
+        "lineEnding": "lf"
+    },
+    "linter": {
+        "enabled": true,
+        "domains": {
+            "project": "recommended",
+            "react": "recommended",
+            "reactNative": "recommended",
+            "tailwind": "recommended"
+        },
+        "rules": {
+            "preset": "recommended",
+            "correctness": {
+                "useExhaustiveDependencies": "warn",
+                "noReactNativeRawText": {
+                    "level": "error",
+                    "options": { "skip": ["Link"] }
+                }
+            },
+            "style": {
+                "noRestrictedImports": "warn",
+                "useImportType": "warn"
+            },
+            "suspicious": {
+                "noArrayIndexKey": "warn"
+            },
+            "nursery": {
+                "useTailwindSortedClasses": { "level": "info", "fix": "safe" }
+            }
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "jsxQuoteStyle": "double",
+            "semicolons": "always",
+            "trailingCommas": "all",
+            "arrowParentheses": "asNeeded"
+        }
+    },
+    "json": {
+        "formatter": {
+            "trailingCommas": "none"
+        }
+    },
+    "yaml": {
+        "formatter": {
+            "enabled": false
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        }
+    },
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "source": {
+                "organizeImports": {
+                    "level": "on",
+                    "options": {
+                        "groups": [
+                            [":BUN:", ":NODE:"],
+                            ":BLANK_LINE:",
+                            [":PACKAGE:", ":PACKAGE_WITH_PROTOCOL:"],
+                            ":BLANK_LINE:",
+                            "@/app-shell/**",
+                            ":BLANK_LINE:",
+                            "@/views/**",
+                            ":BLANK_LINE:",
+                            "@/widgets/**",
+                            ":BLANK_LINE:",
+                            "@/features/**",
+                            ":BLANK_LINE:",
+                            "@/entities/**",
+                            ":BLANK_LINE:",
+                            "@/shared/**",
+                            ":BLANK_LINE:",
+                            [":ALIAS:", ":PATH:"]
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["src/shared/**/*.{ts,tsx}"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": [
+                                            "@/entities/**",
+                                            "@/features/**",
+                                            "@/widgets/**",
+                                            "@/views/**",
+                                            "@/app-shell/**"
+                                        ],
+                                        "message": "FSD: shared must not import higher layers."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/entities/**/*.{ts,tsx}"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": [
+                                            "@/features/**",
+                                            "@/widgets/**",
+                                            "@/views/**",
+                                            "@/app-shell/**"
+                                        ],
+                                        "message": "FSD: entities must not import higher layers."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/features/**/*.{ts,tsx}"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": [
+                                            "@/widgets/**",
+                                            "@/views/**",
+                                            "@/app-shell/**"
+                                        ],
+                                        "message": "FSD: features must not import higher layers."
+                                    },
+                                    {
+                                        "group": [
+                                            "@/entities/*/api/**",
+                                            "@/entities/*/lib/**",
+                                            "@/entities/*/hooks/**",
+                                            "@/entities/*/types/**",
+                                            "@/entities/*/ui/**",
+                                            "@/entities/*/model/**"
+                                        ],
+                                        "message": "FSD: import from the entity public API (@/entities/<slice>) instead of deep paths."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/widgets/**/*.{ts,tsx}"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": [
+                                            "@/views/**",
+                                            "@/app-shell/**"
+                                        ],
+                                        "message": "FSD: widgets must not import higher layers."
+                                    },
+                                    {
+                                        "group": [
+                                            "@/entities/*/api/**",
+                                            "@/entities/*/lib/**",
+                                            "@/entities/*/hooks/**",
+                                            "@/entities/*/types/**",
+                                            "@/entities/*/ui/**",
+                                            "@/entities/*/model/**",
+                                            "@/features/*/api/**",
+                                            "@/features/*/lib/**",
+                                            "@/features/*/model/**",
+                                            "@/features/*/ui/**"
+                                        ],
+                                        "message": "FSD: import from slice public APIs instead of deep paths."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/views/**/*.{ts,tsx}"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["@/app-shell/**"],
+                                        "message": "FSD: views must not import higher layers."
+                                    },
+                                    {
+                                        "group": [
+                                            "@/entities/*/api/**",
+                                            "@/entities/*/lib/**",
+                                            "@/entities/*/hooks/**",
+                                            "@/entities/*/types/**",
+                                            "@/entities/*/ui/**",
+                                            "@/entities/*/model/**",
+                                            "@/features/*/api/**",
+                                            "@/features/*/lib/**",
+                                            "@/features/*/model/**",
+                                            "@/features/*/ui/**",
+                                            "@/widgets/*/ui/**",
+                                            "@/widgets/*/model/**"
+                                        ],
+                                        "message": "FSD: import from slice public APIs instead of deep paths."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["app/**/*.{ts,tsx}"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": [
+                                            "@/entities/*/api/**",
+                                            "@/entities/*/lib/**",
+                                            "@/entities/*/hooks/**",
+                                            "@/entities/*/types/**",
+                                            "@/entities/*/ui/**",
+                                            "@/entities/*/model/**",
+                                            "@/features/*/api/**",
+                                            "@/features/*/lib/**",
+                                            "@/features/*/model/**",
+                                            "@/features/*/ui/**",
+                                            "@/widgets/*/ui/**",
+                                            "@/widgets/*/model/**"
+                                        ],
+                                        "message": "FSD: import from slice public APIs instead of deep paths."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

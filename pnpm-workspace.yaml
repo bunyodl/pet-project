@@ -10,3 +10,11 @@ nodeLinker: hoisted
 allowBuilds:
   '@parcel/watcher': false
   lefthook: false
+# Fixed versions for two moderate advisories in build and test tooling
+# (GHSA-3g3m-2fjr-6pw4 in glob, GHSA-g3hv-75wg-m249 in minimatch), pulled in by
+# Jest's coverage reporter and Expo's build fingerprint.
+overrides:
+  'glob@^10.0.0': 14.0.6
+  'glob@^13.0.0': 14.0.6
+  'minimatch@^9.0.0': 11.0.9
+  'minimatch@^10.0.0': 11.0.9

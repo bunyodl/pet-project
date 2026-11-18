@@ -1,0 +1,12 @@
+# Git hooks, installed by the `prepare` script (scripts/install-hooks.mjs).
+# No bare `pnpm`: a global pnpm of another major version cannot switch to
+# the pinned one (packageManager), so pre-push names the pinned version.
+pre-commit:
+  jobs:
+    - name: biome
+      run: node_modules/.bin/biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+
+pre-push:
+  jobs:
+    - name: typecheck
+      run: npx pnpm@12.21.0 typecheck

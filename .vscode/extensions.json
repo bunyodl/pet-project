@@ -1,1 +1,7 @@
-{ "recommendations": ["expo.vscode-expo-tools"] }
+{
+    "recommendations": [
+        "biomejs.biome",
+        "expo.vscode-expo-tools",
+        "streetsidesoftware.code-spell-checker"
+    ]
+}
