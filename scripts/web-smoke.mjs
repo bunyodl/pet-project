@@ -67,13 +67,17 @@ const exported = spawnSync(
         encoding: 'utf8',
     },
 );
-if (exported.status !== 0) {
-    const log = `${exported.stdout}\n${exported.stderr}`;
-    const errorLines = log
-        .split('\n')
-        .filter(line => /error|exception|overflow/i.test(line))
-        .slice(0, 10);
-    problems.push(`web export failed:\n  ${errorLines.join('\n  ')}`);
+// Node sometimes crashes on exit after a complete export (Windows
+// 0xC0000005), so the output decides, not the exit code.
+const log = `${exported.stdout}\n${exported.stderr}`;
+if (
+    !log.includes('Exported:') ||
+    !fs.existsSync(path.join(OUT, 'index.html'))
+) {
+    const tail = log.trimEnd().split('\n').slice(-15);
+    problems.push(
+        `web export failed (exit ${exported.status}):\n  ${tail.join('\n  ')}`,
+    );
     console.log('web export: FAILED');
     finish();
 }
