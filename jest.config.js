@@ -41,8 +41,6 @@ const config = {
     moduleNameMapper: {
         '^@/(.*)$': '<rootDir>/src/$1',
         '\.css$': '<rootDir>/src/tests/mocks/style-mock.js',
-        '^react-native-keyboard-controller$':
-            'react-native-keyboard-controller/jest',
     },
     moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'mjs', 'json'],
     transform: {
