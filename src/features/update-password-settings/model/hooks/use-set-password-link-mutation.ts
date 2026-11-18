@@ -1,0 +1,11 @@
+import { useMutation } from '@tanstack/react-query';
+
+import { requestPasswordReset } from '@/entities/user';
+
+/** Emails a Google-only user a reset link, which sets their first password. */
+export function useSetPasswordLinkMutation() {
+    return useMutation({
+        mutationFn: ({ email }: { email: string }) =>
+            requestPasswordReset(email),
+    });
+}
