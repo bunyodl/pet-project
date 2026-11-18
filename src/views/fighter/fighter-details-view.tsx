@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { FighterDetailsCard } from '@/widgets/fighter-details-card';
 
 import {
+    FighterDetailsFights,
     type FighterDetailsResponse,
     type FightingRecordDetailsResponse,
     getFightingRecordKey,
@@ -40,11 +41,21 @@ export function FighterDetailsView({
         getDefaultDisciplineKey(fighterDetails.fightingRecords),
     );
 
+    const currentFightingRecord = fighterDetails.fightingRecords.find(
+        record => getFightingRecordKey(record) === selectedDiscipline,
+    );
+
     return (
-        <FighterDetailsCard
-            fighterDetails={fighterDetails}
-            selectedDiscipline={selectedDiscipline}
-            onDisciplineChange={setSelectedDiscipline}
-        />
+        <>
+            <FighterDetailsCard
+                fighterDetails={fighterDetails}
+                selectedDiscipline={selectedDiscipline}
+                onDisciplineChange={setSelectedDiscipline}
+            />
+
+            {currentFightingRecord && (
+                <FighterDetailsFights fightingRecord={currentFightingRecord} />
+            )}
+        </>
     );
 }
