@@ -16,12 +16,15 @@
         "typecheck": "tsc --noEmit",
         "test": "jest",
         "test:timezone": "node scripts/with-slot.mjs checks 3 -- node scripts/run-timezone-tests.js",
+        "test:live": "node scripts/run-live-tests.mjs",
         "test:coverage": "jest --coverage",
         "verify": "node scripts/verify.mjs",
         "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:timezone",
         "prepare": "node scripts/install-hooks.mjs",
         "contract:check": "node scripts/contract/check.mjs",
-        "contract:types": "node scripts/contract/types.mjs"
+        "contract:types": "node scripts/contract/types.mjs",
+        "preview:export": "node scripts/preview-export.mjs",
+        "preview:shot": "node scripts/preview-shot.mjs"
     },
     "dependencies": {
         "@expo-google-fonts/inter": "0.4.2",
