@@ -5,6 +5,9 @@ web-build/
 *.tsbuildinfo
 .env
 .env*.local
+.env.*
+!.env.example
+secrets.env
 *.pem
 *.jks
 *.p8

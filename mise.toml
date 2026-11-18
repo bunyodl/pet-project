@@ -1,0 +1,28 @@
+[tools]
+actionlint = "1.7.12"
+gitleaks = "8.30.1"
+osv-scanner = "2.7.0"
+
+[tasks.pnpm-check]
+description = "Format, lint, types and timezone tests (pnpm check)"
+run = "pnpm run check"
+
+[tasks.actionlint]
+run = "actionlint"
+
+[tasks.secrets]
+run = 'gitleaks git --no-banner --redact --log-opts="${GITLEAKS_LOG_OPTS:-origin/main..HEAD}" .'
+
+[tasks.secrets-all]
+run = "gitleaks git --no-banner --redact ."
+
+[tasks.osv]
+run = "osv-scanner scan source --lockfile=pnpm-lock.yaml"
+
+[tasks.check]
+description = "Run every quality gate (same as CI)"
+depends = ["pnpm-check", "actionlint", "secrets"]
+
+[tasks.fix]
+description = "Apply safe autofixes"
+run = "pnpm run format"
