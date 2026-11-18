@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { EventsHubPage } from '@/views/events-hub';
 
 export default function EventsHubRoute() {
-    return <PlaceholderView title="Events hub" />;
+    return <EventsHubPage />;
 }
