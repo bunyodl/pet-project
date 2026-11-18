@@ -14,7 +14,9 @@
             "!**/.expo",
             "!**/coverage",
             "!src/shared/api/generated",
-            "!assets/expo.icon"
+            "!assets/expo.icon",
+            "!**/*.md",
+            "!.claude"
         ]
     },
     "formatter": {
