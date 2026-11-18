@@ -6,6 +6,9 @@ const STORE_KEY = 'greyball.session-cookie';
 // store write, so the latest call always wins.
 let current: string | null | undefined;
 let queue: Promise<unknown> = Promise.resolve();
+// Counts ended sessions. A response read it before its request left; if the
+// session ended while it was in flight, its cookie is stale and is dropped.
+let epoch = 0;
 const listeners = new Set<() => void>();
 
 // Secure-store reads, writes and deletes run one after another in call
@@ -34,7 +37,18 @@ export function getSessionCookie(): Promise<string | null> {
     });
 }
 
-export function setSessionCookie(cookie: string): Promise<void> {
+export function getSessionEpoch(): number {
+    return epoch;
+}
+
+/** With `sinceEpoch`, does nothing when the session ended after that. */
+export function setSessionCookie(
+    cookie: string,
+    options?: { sinceEpoch?: number },
+): Promise<void> {
+    if (options?.sinceEpoch !== undefined && options.sinceEpoch !== epoch) {
+        return Promise.resolve();
+    }
     current = cookie;
     return enqueue(() => SecureStore.setItemAsync(STORE_KEY, cookie));
 }
@@ -43,6 +57,7 @@ export function setSessionCookie(cookie: string): Promise<void> {
 export function endSession(): Promise<void> {
     const previous = current;
     current = null;
+    epoch += 1;
     return enqueue(async () => {
         const hadCookie =
             previous === undefined

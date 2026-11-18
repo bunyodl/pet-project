@@ -11,6 +11,7 @@ import { readSessionCookieChange } from '@/shared/lib/session/session-cookie';
 import {
     endSession,
     getSessionCookie,
+    getSessionEpoch,
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
 import { sessionFetch } from '@/shared/lib/session/transport';
@@ -95,7 +96,8 @@ function asRecord(value: unknown): Record<string, unknown> {
 
 /**
  * One call to an /auth route (bare JSON, no envelope). Applies the cookie
- * change the response carries. A network failure rejects.
+ * change the response carries. A network failure rejects. Sign-in and
+ * sign-up go through `authClient`: this returns the raw body, with `token`.
  */
 export async function authRequest<T>(
     path: string,
@@ -103,6 +105,7 @@ export async function authRequest<T>(
 ): Promise<AuthResult<T>> {
     const method = options.method ?? 'GET';
     const headers = new Headers(options.headers);
+    const epoch = getSessionEpoch();
 
     const cookie = await getSessionCookie();
     if (cookie) headers.set('Cookie', cookie);
@@ -122,7 +125,8 @@ export async function authRequest<T>(
     });
 
     const change = readSessionCookieChange(response.headers);
-    if (change.kind === 'set') await setSessionCookie(change.cookie);
+    if (change.kind === 'set')
+        await setSessionCookie(change.cookie, { sinceEpoch: epoch });
     if (change.kind === 'cleared') await endSession();
 
     const json = await readJson(response);

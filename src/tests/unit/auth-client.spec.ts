@@ -154,4 +154,28 @@ describe('authClient', () => {
         expect(String(failure.message)).not.toContain('fake-token');
         expect(await store.getSessionCookie()).toBe(FAKE_COOKIE);
     });
+
+    it('drops a cookie from a response that arrives after the session ended', async () => {
+        const { client, store } = load();
+        await store.setSessionCookie(FAKE_COOKIE);
+        let release: () => void = () => undefined;
+        const gate = new Promise<void>(resolve => {
+            release = resolve;
+        });
+        mockApi().on('GET', '/auth/get-session', async () => {
+            await gate;
+            return {
+                json: { user: FAKE_USER, session: { expiresAt: 'x' } },
+                headers: { 'set-cookie': `${FAKE_COOKIE}; Max-Age=604800` },
+            };
+        });
+
+        const pending = client.authClient.getSession();
+        await Promise.resolve();
+        await store.endSession();
+        release();
+        await pending;
+
+        expect(await store.getSessionCookie()).toBeNull();
+    });
 });
