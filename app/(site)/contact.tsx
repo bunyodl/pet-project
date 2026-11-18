@@ -1,9 +1,5 @@
-import { Text, View } from 'react-native';
+import { PlaceholderView } from '@/views/placeholder';
 
-export default function ContactScreen() {
-    return (
-        <View className="flex-1 items-center justify-center">
-            <Text className="text-foreground">Contact</Text>
-        </View>
-    );
+export default function ContactRoute() {
+    return <PlaceholderView title="Contact" />;
 }
