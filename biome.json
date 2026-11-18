@@ -42,7 +42,7 @@
                 "noReactNativeRawText": {
                     "level": "error",
                     "options": {
-                        "skip": ["Link", "Text", "Button", "Badge", "Label", "CardTitle", "AvatarFallback", "BreadcrumbLink", "BreadcrumbPage", "Typography", "TypographyH1", "TypographyH2", "TypographyH3", "TypographyH4", "TypographyH5", "TypographyH6", "TypographyP", "TypographySmall", "TypographySpan"]
+                        "skip": ["Link", "Text", "Button", "Badge", "Label", "CardTitle", "AvatarFallback", "BreadcrumbLink", "BreadcrumbPage", "Typography", "TypographyH1", "TypographyH2", "TypographyH3", "TypographyH4", "TypographyH5", "TypographyH6", "TypographyP", "TypographySmall", "TypographySpan", "TabsTrigger", "AccordionTrigger", "AccordionContent", "AlertTitle", "AlertDescription"]
                     }
                 }
             },
