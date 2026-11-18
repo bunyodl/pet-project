@@ -18,6 +18,8 @@ export function useUpdatePasswordSettingsMutation() {
     const queryClient = useQueryClient();
 
     return useMutation({
+        // The form shows the failure itself.
+        meta: { silentError: true },
         mutationFn: async (payload: UpdatePasswordSettingsPayload) => {
             let result: Awaited<ReturnType<typeof authClient.changePassword>>;
             try {

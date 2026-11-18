@@ -1,14 +1,18 @@
 import { act, waitFor } from '@testing-library/react-native';
+import { toast } from 'sonner-native';
 
 import { useUpdatePasswordSettingsMutation } from '@/features/update-password-settings';
 
 import { userQueryKeys } from '@/entities/user';
 
 import type { SessionUser } from '@/shared/lib/session/auth-client';
+import { makeQueryClient } from '@/shared/utils/query-client';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
+
+jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
 
 const PAYLOAD = { currentPassword: 'Old-pass-1!', newPassword: 'New-pass-2!' };
 const SIGNED_IN = fixture<{ user: SessionUser }>(
@@ -72,8 +76,10 @@ describe('useUpdatePasswordSettingsMutation', () => {
             status: 400,
             json: { code: 'INVALID_PASSWORD', message: 'Invalid password' },
         });
-        const { result } = await renderHookWithProviders(() =>
-            useUpdatePasswordSettingsMutation(),
+        const { result } = await renderHookWithProviders(
+            () => useUpdatePasswordSettingsMutation(),
+            // The app's client, whose global handler toasts failures.
+            { queryClient: makeQueryClient() },
         );
 
         await change(result);
@@ -81,6 +87,7 @@ describe('useUpdatePasswordSettingsMutation', () => {
         await waitFor(() =>
             expect(result.current.error?.message).toBe('Invalid password'),
         );
+        expect(toast.error).not.toHaveBeenCalled();
     });
 
     it('fails with the fallback when nothing answers', async () => {
