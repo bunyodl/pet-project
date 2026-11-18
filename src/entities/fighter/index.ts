@@ -12,8 +12,18 @@ export type {
 export { getFighterDetails } from './api/get-fighter-details.api';
 export { getFighters } from './api/get-fighters.api';
 // Hooks
+export { useFighterDetailsCardStats } from './hooks/use-fighter-details-card-stats';
 export { useGetFighterDetails } from './hooks/use-get-fighter-details';
 // Lib
+export {
+    buildFighterDetailRows,
+    type FighterDetailRow,
+} from './lib/build-fighter-detail-rows';
+export {
+    buildRoundSegments,
+    getSegmentOpacity,
+    type RoundSegment,
+} from './lib/build-round-segments';
 export { convertLbsToKg } from './lib/convert-lbs-to-kg';
 export {
     getCountryCode,
@@ -25,7 +35,6 @@ export { getFighterDisplayName } from './lib/get-fighter-display-name';
 export { getFightingRecordKey } from './lib/get-fighting-record-key';
 export { parseFightWeight } from './lib/parse-fight-weight';
 export { fighterQueryKeys } from './model/query-keys';
-// Types
 export type { FightDetailsResponse } from './types/fight-details-response.type';
 export type { FightDiscipline } from './types/fight-discipline.type';
 export type { FightFighterCardResponse } from './types/fight-fighter-card-response.type';
@@ -35,6 +44,11 @@ export type { FightStatus } from './types/fight-status.type';
 export type { FighterDetailsResponse } from './types/fighter-details-response.type';
 export type { FighterMediaLinkDetailsResponse } from './types/fighter-media-link-details-response.type';
 export type { FighterProfileResponse } from './types/fighter-profile-response.type';
+// Types
+export type {
+    DisciplineOption,
+    StatsTab,
+} from './types/fighter-stats-card.types';
 export type {
     CancelledFightingRecordFightResponse,
     FightingRecordDetailsResponse,
@@ -48,4 +62,8 @@ export type {
     ScheduledFighterFightResponse,
 } from './types/fighting-record-details-response.type';
 // UI
+export { FighterDetailsCardMobileHeader } from './ui/fighter-details-card/fighter-details-card-mobile-header';
+export { FighterDetailsCardStatsTabs } from './ui/fighter-details-card/fighter-details-card-stats-tabs';
+export { FighterDetailsMobileContent } from './ui/fighter-details-card/fighter-details-mobile-content';
+export { FighterStatsBarChart } from './ui/fighter-details-card/fighter-stats-bar-chart';
 export { FighterFlag } from './ui/fighter-flag';
