@@ -4,6 +4,7 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { Uniwind } from 'uniwind';
 
 import { FontsProvider } from './fonts-provider';
+import { QueryProvider } from './query-provider';
 import { SafeAreaProvider } from './safe-area-provider';
 
 // The app is light only, whatever the phone's setting.
@@ -15,10 +16,12 @@ export function AppProviders({ children }: { children: ReactNode }) {
             <SafeAreaProvider>
                 <FontsProvider>
                     <KeyboardProvider>
-                        {/* Next, each directly around children, outermost
-                            first: query (GM-010), session (GM-011b),
-                            overlay host and toaster (GM-013a). */}
-                        {children}
+                        <QueryProvider>
+                            {/* Next, each directly around children,
+                                outermost first: session (GM-011b), overlay
+                                host and toaster (GM-013a). */}
+                            {children}
+                        </QueryProvider>
                     </KeyboardProvider>
                 </FontsProvider>
             </SafeAreaProvider>
