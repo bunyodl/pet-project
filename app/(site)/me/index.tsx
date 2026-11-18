@@ -1,5 +1,11 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { ProfilePage, ProfilePageSkeleton } from '@/views/me';
+
+import { RequireSession } from '@/entities/user';
 
 export default function ProfileRoute() {
-    return <PlaceholderView title="Profile" />;
+    return (
+        <RequireSession fallback={<ProfilePageSkeleton />}>
+            <ProfilePage />
+        </RequireSession>
+    );
 }
