@@ -1,9 +1,9 @@
 // `pnpm smoke`: checks the app the owner runs (Expo Go on a phone, the web
 // page on localhost:8081) before a merge.
 // 1. Every dependency with native code is one Expo Go ships.
-// 2. A web export renders every route on the server (a render error fails it).
-// 3. Each exported route, opened in headless Chrome, throws nothing and logs
-//    no console error.
+// 2. The web export (single page: one index.html) builds.
+// 3. Each route under app/, opened in headless Chrome, throws nothing and
+//    logs no console error.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -44,7 +44,7 @@ for (const name of Object.keys(dependencies)) {
 }
 console.log(`native modules: ${problems.length ? 'FAILED' : 'ok'}`);
 
-// 2. Web export (server render of every route).
+// 2. Web export.
 fs.rmSync(OUT, { recursive: true, force: true });
 const exported = spawnSync(
     process.execPath,
@@ -79,14 +79,27 @@ if (exported.status !== 0) {
 }
 console.log('web export: ok');
 
-// 3. Every route in Chrome.
-const routes = fs
-    .readdirSync(OUT, { recursive: true })
-    .map(file => String(file).replaceAll('\\', '/'))
-    .filter(file => file.endsWith('.html'))
-    .filter(file => !/[([+_]/.test(file))
-    .map(file => `/${file.replace(/(index)?\.html$/, '')}`.replace(/\/$/, ''))
-    .map(route => route || '/');
+// 3. Every route in Chrome. Routes come from the files under app/ (expo-router
+// lists routes only inside a Metro bundle): layouts and `+` files skipped,
+// groups `(x)` stripped, dynamic `[x]` routes skipped (no id to open).
+const routes = [
+    ...new Set(
+        fs
+            .readdirSync(path.join(root, 'app'), { recursive: true })
+            .map(file => String(file).replaceAll('\\', '/'))
+            .filter(file => /\.[jt]sx?$/.test(file))
+            .filter(file => !/(^|\/)[_+]|\[/.test(file))
+            .map(file =>
+                file
+                    .replace(/\.[jt]sx?$/, '')
+                    .split('/')
+                    .filter(segment => !/^\(.*\)$/.test(segment))
+                    .join('/')
+                    .replace(/(^|\/)index$/, ''),
+            )
+            .map(route => `/${route}`),
+    ),
+];
 fs.writeFileSync(path.join(OUT, 'routes.json'), JSON.stringify(routes));
 
 const server = await startStaticServer(OUT);
@@ -118,17 +131,22 @@ async function openRoute(webSocketUrl, url) {
     const errors = [];
     const pending = new Map();
     let nextId = 1;
-    let loaded;
-    const loadedPromise = new Promise(resolve => {
-        loaded = resolve;
-    });
+    // Loader ids of navigations whose network went idle.
+    const idle = new Set();
+    let onIdle = () => {};
     socket.addEventListener('message', ({ data }) => {
         const message = JSON.parse(String(data));
         if (message.id) {
             pending.get(message.id)?.(message.result);
             return;
         }
-        if (message.method === 'Page.loadEventFired') loaded();
+        if (
+            message.method === 'Page.lifecycleEvent' &&
+            message.params.name === 'networkIdle'
+        ) {
+            idle.add(message.params.loaderId);
+            onIdle();
+        }
         if (message.method === 'Runtime.exceptionThrown') {
             const details = message.params.exceptionDetails;
             errors.push(
@@ -154,6 +172,7 @@ async function openRoute(webSocketUrl, url) {
             socket.send(JSON.stringify({ id, method, params }));
         });
     await send('Page.enable');
+    await send('Page.setLifecycleEventsEnabled', { enabled: true });
     await send('Runtime.enable');
     await send('Emulation.setDeviceMetricsOverride', {
         width: 390,
@@ -161,12 +180,16 @@ async function openRoute(webSocketUrl, url) {
         deviceScaleFactor: 1,
         mobile: true,
     });
-    await send('Page.navigate', { url });
+    const { loaderId } = await send('Page.navigate', { url });
+    // Single-page export: the route's code chunk loads after the page load.
     await Promise.race([
-        loadedPromise,
+        new Promise(resolve => {
+            onIdle = () => idle.has(loaderId) && resolve();
+            onIdle();
+        }),
         new Promise(resolve => setTimeout(resolve, 15_000)),
     ]);
-    // Effects and first queries run after load.
+    // Effects run after the last request.
     await new Promise(resolve => setTimeout(resolve, 2000));
     await send('Page.navigate', { url: 'about:blank' });
     socket.close();

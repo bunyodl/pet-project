@@ -5,6 +5,7 @@ import {
     endSession,
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
+import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
 import {
     useRedirectIfSignedIn,
     useRequireSessionPage,
@@ -79,12 +80,13 @@ describe('useRedirectIfSignedIn', () => {
     });
 
     it('leaves the redirect to the form when the user signs in here', async () => {
-        const { queryClient } = await renderHookWithProviders(() =>
-            useRedirectIfSignedIn(),
-        );
-        await waitFor(() =>
-            expect(queryClient.getQueryData(userQueryKeys.me())).toBeNull(),
-        );
+        const { result, queryClient } = await renderHookWithProviders(() => {
+            useRedirectIfSignedIn();
+            return useGetCurrentUser().data;
+        });
+        // Waits for the screen to have seen "signed out", not just the
+        // cache: TanStack tells observers in a later batch.
+        await waitFor(() => expect(result.current).toBeNull());
 
         await act(async () => {
             queryClient.setQueryData(userQueryKeys.me(), { id: '42' });

@@ -13,8 +13,6 @@ const expected = [
     'event/get-event-details/error-unknown-slug',
     'event/get-event-details/finished',
     'event/get-event-details/scheduled-predictions',
-    'event/get-event/by-id',
-    'event/get-event/error-unknown-id',
     'event/get-events/featured',
     'event/get-events/finished',
     'event/get-events/no-pagination',
@@ -71,7 +69,7 @@ describe('fixtures', () => {
     });
 
     it('answers unknown ids with 422 and core code 1000', () => {
-        expect(unknownIdErrors).toHaveLength(6);
+        expect(unknownIdErrors).toHaveLength(5);
         for (const id of unknownIdErrors) {
             expect(fixture(id)).toMatchObject({
                 code: 422,
