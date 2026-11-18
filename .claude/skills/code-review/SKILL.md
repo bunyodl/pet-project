@@ -3,6 +3,8 @@ name: code-review
 description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
+<!-- greyball-mobile: vendored from mattpocock/skills@5863806 (skills/engineering/code-review), MIT licence, text in ../LICENSES/mattpocock-skills.LICENSE. Local changes carry a "greyball-mobile:" comment. -->
+
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
@@ -10,13 +12,17 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+<!-- greyball-mobile: the issue-tracker setup line was replaced; this project has no tracker. -->
+
+This is the two-axis core of a review. A reviewer judging a finished task runs the project's `review` skill, which adds the security pass, the owned-paths check and the findings file around these two axes.
 
 ## Process
 
 ### 1. Pin the fixed point
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+<!-- greyball-mobile: default fixed point added. -->
+
+Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). For a task branch in this repo the fixed point is `main`. If none was given and you are not on a task branch, ask for it.
 
 Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
 
@@ -24,16 +30,17 @@ Before going further, confirm the fixed point resolves (`git rev-parse <fixed-po
 
 ### 2. Identify the spec source
 
-Look for the originating spec, in this order:
+<!-- greyball-mobile: spec lookup replaced; the spec is the task file. -->
 
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
-2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+The spec is the task file: `GM-###-<name>.md` in the work folder's `tasks/` (the folder `greyball-mobile-work` beside the repo; your brief gives the path). Its **Acceptance criteria** are the requirements and its **Owned paths** bound the diff. The branch name carries the id (`feat/gm-016-…` → `GM-016`).
+
+If you were given no task file and cannot find one for the branch, ask where the spec is. If there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 
 ### 3. Identify the standards sources
 
-Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
+<!-- greyball-mobile: standards sources fixed to this repo's two files. -->
+
+The standards sources are this repo's `CODING_STANDARDS.md` (the review-time judgement calls) and `CLAUDE.md` (architecture, conventions, guardrails), both at the repo root. Read both in full; both are always on the list.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 

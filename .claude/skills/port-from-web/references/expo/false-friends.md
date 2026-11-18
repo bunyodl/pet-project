@@ -1,6 +1,10 @@
 # False Friends: web idioms → native
 
-Disclosed reference for [`expo-web-to-native`](../SKILL.md). A *false friend* is a web idiom that looks portable but isn't - it compiles in your head, then breaks (or silently no-ops) on native. Each row is `web idiom → native equivalent → the gotcha`. Reach for this in steps 3–5 of a migration, and whenever you're learning native after the web.
+<!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-web-to-native/references/false-friends.md), MIT licence, text in ../../../LICENSES/expo-skills.LICENSE. Only this note and the next paragraph were added; the link to the upstream SKILL.md, which is not vendored, was dropped. -->
+
+> **In this repo** read this for the *gotcha* column. For the *native* column `../../SKILL.md` (the `port-from-web` skill) wins wherever both name a replacement: classes stay classes (Uniwind), the session stays a cookie handled by the session module, `localStorage` becomes MMKV or secure storage, the keyboard is handled by `react-native-keyboard-controller`, and no package is installed outside a dependency task. Skills named below that are not in `.claude/skills/` are not available.
+
+Disclosed reference of the upstream `expo-web-to-native` skill. A *false friend* is a web idiom that looks portable but isn't - it compiles in your head, then breaks (or silently no-ops) on native. Each row is `web idiom → native equivalent → the gotcha`. Reach for this in steps 3–5 of a migration, and whenever you're learning native after the web.
 
 This is the single source of truth for the mapping; the SKILL.md steps name a few high-traffic swaps but defer the full list here.
 

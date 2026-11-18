@@ -1,3 +1,7 @@
+<!-- greyball-mobile: note added. -->
+
+> **In this repo:** the app has no 3D or WebGPU feature, so nothing here is to be run: not the `npm install … --legacy-peer-deps` commands, not the `metro.config.js` change, not `expo prebuild`. If a task ever needs this, the need goes in your final message.
+
 # WebGPU & Three.js for Expo
 
 **Use this skill for ANY 3D graphics, games, GPU compute, or Three.js features in React Native.**

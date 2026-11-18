@@ -130,6 +130,9 @@
       "installMode": "copy"
     }
   },
+  "localChanges": {
+    "note": "The copies under .claude/skills/ are fixed and edited for this repo; every edit is marked in the file with a 'greyball-mobile:' comment. Hashes and commits in this file describe the upstream content as fetched (commit eef6637 holds it unedited). Do not run 'skills update' or 'skills experimental_install --force': they would overwrite the edits."
+  },
   "vendoredFiles": {
     "port-from-web/references/expo": {
       "note": "Copied by hand (git clone --depth 1), not by the skills tool: only the references/ notes of expo-web-to-native are vendored, not the skill. Hashes are sha256 of each file as fetched.",
@@ -140,6 +143,7 @@
       "installedPath": ".claude/skills/port-from-web/references/expo",
       "fetchedAt": "2026-11-18",
       "licence": "MIT",
+      "removedLocally": ["run-as-goal.md", "verify-on-device.md"],
       "files": {
         "false-friends.md": "a6e526bee7e26651ac505e515f3be0aa87a9f71b1f8fb4ccba770fd708d1829a",
         "native-patterns.md": "ca222d56944858c7608b941a4b4623ab537abfd4f6a3b9473fd15e8e96bf80a3",

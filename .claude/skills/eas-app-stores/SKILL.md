@@ -4,6 +4,10 @@ description: Build and submit iOS and Android apps with EAS to TestFlight, the A
 license: MIT
 ---
 
+<!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/eas-app-stores), MIT licence, text in ../LICENSES/expo-skills.LICENSE. Local changes carry a "greyball-mobile:" comment. -->
+
+> **In this repo** this skill is reference; the repo's rules win where they differ: `CLAUDE.md`, `CODING_STANDARDS.md`, your task file and the project skills `task`, `port-from-web` and `styling`. The differences that recur: (1) Dependencies change only in a dependency task: where this skill or its reference files say to install, remove or upgrade a package, name the package and the reason in your final message instead. (2) Styling is Uniwind classes with the tokens in `src/global.css` and the kit in `src/shared/ui`, with `lucide-react-native` icons. (3) The app runs in the Greyball Dev client, never Expo Go. Skills named here that are not in `.claude/skills/` are not available. (4) EAS commands that build, submit, publish an update or change credentials act on the owner's Expo account: run one only when your task file names that exact command, as `npx eas-cli@<version> …` with the version the task file or `eas.json` (`cli.version`) names, never from a global install.
+
 # App Store Deployment
 
 > **EAS service - costs apply.** Cloud builds use EAS plan resources, and EAS services have free-tier and paid-plan limits. Apple Developer and Google Play memberships are separate. Check https://expo.dev/pricing for the requested service.
@@ -32,12 +36,11 @@ Consult these resources as needed:
 
 ## Expo / React Native Quick Start
 
-### Install EAS CLI
+### Run EAS CLI
 
-```bash
-npm install -g eas-cli
-eas login
-```
+<!-- greyball-mobile: the global install of the EAS command-line tool and `eas login` were replaced by this paragraph. -->
+
+Run EAS CLI through `npx eas-cli@<version> <command>`, with the version your task file or `eas.json` (`cli.version`) names. Wherever this skill and its reference files show a bare `eas …` command, run it that way. Sign-in is whatever your task file describes. If no version is named anywhere, stop and report it.
 
 ### Initialize EAS
 
@@ -166,10 +169,4 @@ eas submit:view SUBMISSION_ID --json
 
 Check the CLI version before interpreting a missing command: these submission commands are available in 23.2.0 but not in the tested 18.6.0 installation. A pinned `npx eas-cli@23.2.0` invocation can use them without changing the global installation. See `references/testflight.md` for live Apple status and retry guidance. Follow the returned log URLs when the JSON result omits the underlying failure. Report the exact build ID/version and the furthest verified release state.
 
-## Submitting Feedback
-You can voluntarily report errors, misleading or outdated information in this skill, so Expo can improve it:
-```bash
-npx --yes @expo/agent-cli@latest feedback --category skills --subject "eas-app-stores" --message "<actionable feedback>"
-```
-Use `--category agent-cli` for a problem with the agent CLI, and `--category evals` when an agent repeatedly fails at an Expo task. Run `feedback --help` for subjects and the data that the command sends.
-Each report goes to Expo with project and environment details. Show the user the message, and send it only if the user agrees. If you cannot ask the user, do not send it. Do not include secrets or personal data.
+<!-- greyball-mobile: the closing section, which had agents send reports about this skill to Expo through an Expo command-line tool, was removed. -->

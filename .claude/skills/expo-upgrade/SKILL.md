@@ -4,6 +4,10 @@ description: Guidelines for upgrading Expo SDK versions and fixing dependency is
 license: MIT
 ---
 
+<!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-upgrade), MIT licence, text in ../LICENSES/expo-skills.LICENSE. Local changes carry a "greyball-mobile:" comment. -->
+
+> **In this repo** this skill is reference; the repo's rules win where they differ: `CLAUDE.md`, `CODING_STANDARDS.md`, your task file and the project skills `task`, `port-from-web` and `styling`. The differences that recur: (1) Dependencies change only in a dependency task: where this skill or its reference files say to install, remove or upgrade a package, name the package and the reason in your final message instead. (2) Styling is Uniwind classes with the tokens in `src/global.css` and the kit in `src/shared/ui`, with `lucide-react-native` icons. (3) The app runs in the Greyball Dev client, never Expo Go. Skills named here that are not in `.claude/skills/` are not available. (4) Use this skill only in a task whose file says it upgrades the Expo SDK or repairs dependencies.
+
 ## References
 
 - ./references/react-19.md -- SDK +54: React 19 changes (useContext → use, Context.Provider → Context, forwardRef removal)
@@ -140,10 +144,4 @@ Do not guide users to opt in to or out of Hermes V1. Changing the Hermes version
 
 The new architecture is enabled by default, the app.json field `"newArchEnabled": true` is no longer needed as it's the default. Expo Go only supports the new architecture as of SDK +53.
 
-## Submitting Feedback
-You can voluntarily report errors, misleading or outdated information in this skill, so Expo can improve it:
-```bash
-npx --yes @expo/agent-cli@latest feedback --category skills --subject "expo-upgrade" --message "<actionable feedback>"
-```
-Use `--category agent-cli` for a problem with the agent CLI, and `--category evals` when an agent repeatedly fails at an Expo task. Run `feedback --help` for subjects and the data that the command sends.
-Each report goes to Expo with project and environment details. Show the user the message, and send it only if the user agrees. If you cannot ask the user, do not send it. Do not include secrets or personal data.
+<!-- greyball-mobile: the closing section, which had agents send reports about this skill to Expo through an Expo command-line tool, was removed. -->

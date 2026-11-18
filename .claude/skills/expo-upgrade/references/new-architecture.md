@@ -69,7 +69,7 @@ import { Platform } from "react-native";
 const isNewArch = global._IS_FABRIC !== undefined;
 ```
 
-Verify from the command line if the currently running app uses the New Architecture: `bunx xcobra expo eval "_IS_FABRIC"` -> `true`
+<!-- greyball-mobile: a command that downloaded and ran an unpinned third-party package to print the same flag was removed; use the check above. -->
 
 ## Troubleshooting
 

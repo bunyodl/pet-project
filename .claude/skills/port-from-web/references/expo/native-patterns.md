@@ -1,6 +1,10 @@
 # Native patterns: redesigning web UX for native
 
-Disclosed reference for [`expo-web-to-native`](../SKILL.md), step 4. `false-friends.md` translates *idioms* (`div` → `View`); this translates *UX patterns* - a web interaction into its native equivalent. Step 4 isn't a port, it's this redesign.
+<!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-web-to-native/references/native-patterns.md), MIT licence, text in ../../../LICENSES/expo-skills.LICENSE. Only this note and the next paragraph were added; the link to the upstream SKILL.md, which is not vendored, was dropped. -->
+
+> **In this repo** the app keeps the look and layout of production greyball.com at phone width, built with the kit in `src/shared/ui`. So the table below is not our mapping, and its closing test ("redesign until it could pass for a screen the OS shipped") is the opposite of our product rule: the mapping to follow is in `../../SKILL.md` (the `port-from-web` skill). What applies here is the section **Feel — beyond the components**, within the native behaviour the app adds to the site: swipe-back and native stack transitions, pull-to-refresh, safe areas, native keyboard handling. Anything beyond that, the task file decides.
+
+Disclosed reference of the upstream `expo-web-to-native` skill, step 4. `false-friends.md` translates *idioms* (`div` → `View`); this translates *UX patterns* - a web interaction into its native equivalent. Step 4 isn't a port, it's this redesign.
 
 **Reach for `@expo/ui` first.** It renders real SwiftUI (iOS) and Jetpack Compose (Android), so its components look and feel *exactly* like the OS — the difference between "native-ish RN" and "indistinguishable from an app Apple/Google shipped." See the `expo-ui` skill. Drop to styled RN primitives only for what `@expo/ui` doesn't cover: custom layouts (chat bubbles, bespoke cards) and **large data lists** (`@expo/ui` `List` is a JS-thread node per item — use `FlashList`/`FlatList` for feeds). `@expo/ui` runs in **Expo Go** (SDK 56+) — no dev build needed; reach for a dev build (the `expo-dev-client` skill) only for *custom* native modules.
 

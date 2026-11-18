@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
+description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges and owned paths, written as local task files in greyball-mobile-work/tasks/ after the owner approves the breakdown.
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,11 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+<!-- greyball-mobile: vendored from mattpocock/skills@5863806 (skills/engineering/to-tickets), MIT licence, text in ../LICENSES/mattpocock-skills.LICENSE. Local changes carry a "greyball-mobile:" comment. -->
+
+<!-- greyball-mobile: tracker setup replaced. Tickets are local task files; approval comes from the owner through the orchestrator. -->
+
+In this project a ticket is a **task file**: one markdown file per ticket in the work folder's `tasks/` (the folder `greyball-mobile-work` beside the repo, outside git; your brief gives the path), written in the format of `templates/task-file.md` in that same work folder. The board is `tasks/README.md`. The project has no issue tracker and is private to the owner: tickets stay in local files.
 
 ## Process
 
@@ -39,67 +43,32 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
-### 4. Quiz the user
+<!-- greyball-mobile: steps 4 and 5 rewritten. Approval comes from the owner through the orchestrator; tickets are published as local task files; the tracker and issue templates were removed. -->
+
+### 4. Get the breakdown approved
 
 Present the proposed breakdown as a numbered list. For each ticket, show:
 
 - **Title**: short descriptive name
+- **Points**: 1, 2, 3, 5 or 8; a ticket that comes out at 13 is split
 - **Blocked by**: which other tickets (if any) must complete first
+- **Owned paths**: the folders and files only this ticket may change
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
-Ask the user:
+The owner approves the breakdown, and he is reached only through the orchestrator. If you are the orchestrator, put the list to the owner and iterate until he approves. If you are a planner agent, end your run with the list in your final message; the orchestrator takes it to the owner and sends back his changes. State in the list what you are unsure of: granularity (too coarse / too fine), whether each blocking edge genuinely gates its ticket, and tickets that could be merged or split.
 
-- Does the granularity feel right? (too coarse / too fine)
-- Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
-- Should any tickets be merged or split further?
+A task file for a ticket is written only after the breakdown containing it is approved.
 
-Iterate until the user approves the breakdown.
+### 5. Publish the tickets as task files
 
-### 5. Publish the tickets to the configured tracker
+For each approved ticket, write one file `tasks/GM-###-<short-name>.md` in the work folder, following `templates/task-file.md` section for section. Write them in dependency order (blockers first), so every `Depends on` row can name real ids.
 
-Publish the approved tickets. **How** depends on the tracker `/setup-matt-pocock-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
-
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+- **Id**: the id the plan's task list gives the ticket; for a ticket the plan does not list, the next free number in its milestone's range on the board.
+- **Blocking edges** go in the `Depends on` row.
+- **Owned paths** of two tickets that can run at the same time never overlap; check `tasks/OWNERSHIP.md` for the shared files and who owns them.
+- **Acceptance criteria** are numbered, and each one is checkable by a command, a test or a named comparison.
+- **Status** starts as `planned`. The orchestrator adds the row to the board `tasks/README.md`.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
-Do NOT close or modify any parent issue.
-
-<local-ticket-template>
-
-# <NN>: <Ticket title>
-
-**What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
-
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
-
-**Status:** ready-for-agent
-
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
-
-</local-ticket-template>
-
-<issue-template>
-
-## Parent
-
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
-
-## What to build
-
-The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
-
-## Acceptance criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-
-## Blocked by
-
-- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
-
-</issue-template>
-
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+A task file names its owned paths and the web files to port from; both are required. Beyond those, keep code snippets out: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
