@@ -7,6 +7,7 @@ import { FontsProvider } from './fonts-provider';
 import { OverlayProvider } from './overlay-provider';
 import { QueryProvider } from './query-provider';
 import { SafeAreaProvider } from './safe-area-provider';
+import { SessionProvider } from './session-provider';
 
 // The app is light only, whatever the phone's setting.
 Uniwind.setTheme('light');
@@ -18,9 +19,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
                 <FontsProvider>
                     <KeyboardProvider>
                         <QueryProvider>
-                            {/* Session (GM-011b) goes between query and
-                                overlay, directly around it. */}
-                            <OverlayProvider>{children}</OverlayProvider>
+                            <SessionProvider>
+                                <OverlayProvider>{children}</OverlayProvider>
+                            </SessionProvider>
                         </QueryProvider>
                     </KeyboardProvider>
                 </FontsProvider>

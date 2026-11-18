@@ -68,6 +68,7 @@ async function click(cdp, selector, settle) {
 
 async function shoot(options, origin, cdp) {
     await cdp.send('Page.enable');
+    await cdp.send('Page.setLifecycleEventsEnabled', { enabled: true });
     await cdp.send('Emulation.setDeviceMetricsOverride', {
         width: WIDTH,
         height: HEIGHT,
@@ -76,8 +77,18 @@ async function shoot(options, origin, cdp) {
     });
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
     await cdp.send('Emulation.setUserAgentOverride', { userAgent: USER_AGENT });
-    await cdp.send('Page.navigate', { url: origin + options.route });
-    await cdp.waitFor('Page.loadEventFired');
+    const { loaderId } = await cdp.send('Page.navigate', {
+        url: origin + options.route,
+    });
+    // Single-page export: the route's code chunk loads after the page load,
+    // so wait for this navigation's network idle (not about:blank's).
+    let lifecycle;
+    do {
+        lifecycle = await cdp.waitFor('Page.lifecycleEvent');
+    } while (
+        lifecycle.name !== 'networkIdle' ||
+        lifecycle.loaderId !== loaderId
+    );
     await evaluate(cdp, 'document.fonts.ready.then(() => true)');
     await sleep(options.settle);
     if (options.offline) {

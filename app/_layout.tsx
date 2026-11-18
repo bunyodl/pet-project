@@ -6,7 +6,12 @@ import '../src/global.css';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { installGlobalErrorHandler } from '@/app-shell/error';
 import { AppProviders } from '@/app-shell/providers';
+
+export { ErrorBoundary } from '@/app-shell/error';
+
+installGlobalErrorHandler();
 
 export default function RootLayout() {
     return (
