@@ -1,6 +1,6 @@
 ---
 name: styling
-description: Uniwind conventions for the greyball-mobile app - tokens, the radius scale, cn() and cva, fonts, the greyball corner shape, shadows and glows, and what Uniwind does not support on native. Use before writing or porting any className, colour, radius, font or shadow.
+description: Uniwind conventions for the greyball-mobile app - tokens, container and text classes, the radius scale, cn() and cva, fonts, the greyball corner shape, shadows and glows, and what Uniwind ignores on native. Use before writing or porting any className, colour, radius, font or shadow.
 ---
 
 # Styling: Uniwind with the web's tokens
@@ -16,7 +16,8 @@ greyball.com at phone width, light theme only.
   `text-foreground`, `bg-primary`, `border-border`, `text-tone-4`, `bg-surface-3`, `border-line-1`,
   `text-fighter-won`, and so on.
 - `src/global.css` belongs to GM-007. Read it; never edit it in a feature or kit task. A token the
-  web has and `src/global.css` lacks is a line in NOTES.
+  web has and `src/global.css` lacks is a line in NOTES. It carries `@source '../app'`, because the
+  routes live in the root `app/` folder, outside `src/`.
 - The colour that counts is the rendered OKLCH value in the web's `:root`. The hex in the comment
   beside it can be stale.
 - Light only: skip `dark:` variants and the web's `.dark` block.
@@ -24,9 +25,19 @@ greyball.com at phone width, light theme only.
 ## No hard-coded colours
 
 Every colour is a token class. No hex, `rgb()` or `oklch()` in a `className` (`text-[#9DA3AE]`), in a
-`style` prop or in a constant. When a prop needs a colour value instead of a class (an icon's `color`,
-a library prop), read it from the token: Uniwind documents `useCSSVariable('--color-primary')` for
-this (unverified in this app until GM-007).
+`style` prop or in a constant. An icon takes its colour from a `text-*` class on the kit's `Icon`.
+
+## Two class props: container and text
+
+Styles do not inherit on native: a `text-*` or `font-*` class on a `View` never reaches the `Text`
+inside it. So every kit component splits its classes:
+
+- `className` styles the container: layout, size, background, border, radius, shadow.
+- `textClassName` styles the text inside: colour, size, weight.
+
+Text is always the kit's `Text` (`@/shared/ui/text`), icons the kit's `Icon` (`@/shared/ui/icon`, with
+a `lucide-react-native` icon in `as`). When you port a web class string, sort each class into one of
+the two props.
 
 ## Radius: the web overrides the scale
 
@@ -54,26 +65,25 @@ from four radius classes.
 ## Composing classes
 
 - Merge with `cn()` from `@/shared/utils/cn` (clsx + tailwind-merge), caller's `className` last:
-  `cn('rounded-lg bg-card p-4', className)`.
+  `cn('rounded-lg bg-card p-4', className)`. It also resolves the font classes below against each
+  other (the last one wins) and `rounded-*` against `rounded-none greyball-border`.
+- Between other custom utilities and Tailwind classes, the CSS cascade decides, not the order of
+  classes in `className`.
 - Variants are `cva` definitions, as in the web's shadcn files: `variant`, `size`, `shape` with
   `defaultVariants`. A new look for a kit component is a new variant in the kit (`src/shared/ui`, a
   kit task), never a pile of overrides at the call site. A feature task that needs a missing variant
   reports it.
-- Styles do not inherit on native: a `text-*` or `font-*` class on a `View` does not reach the `Text`
-  inside it. Put text classes on the `Text`.
 
 ## Fonts
 
-- **Inter** is the default for all text. **Manrope** (`font-manrope`) is used for one paragraph on
-  the About page.
-- On native a font family is one font file, with no fallback list. Uniwind's docs give each weight
-  its own family token (`--font-sans`, `--font-sans-bold`), named exactly like the font file. Use the
-  font classes `src/global.css` defines (GM-007 sets the names) rather than a `fontFamily` of your
-  own.
-- Only Inter and Manrope are bundled. The web's `font-verdana` on the masked password dots is not
-  ported: the native secure text field draws its own dots. Raleway is declared on the web but unused
-  (the logo is an SVG). Any other font family you find in a web class is reported in NOTES, never
-  substituted.
+- Only Inter and Manrope are bundled. The weight class selects the font file, and nothing sets
+  `fontWeight`: `font-normal` (Inter 400, the default), `font-medium` (500), `font-semibold` (600),
+  `font-bold` (700), `font-bold-italic` (Inter 700 italic) and `font-manrope` (Manrope 400, one
+  paragraph on the About page). GM-007 defines these classes.
+- `font-inter` is not defined: drop it from a ported class string.
+- The web's `font-verdana` on the masked password dots is not ported: the native secure text field
+  draws its own dots. Raleway is declared on the web but unused (the logo is an SVG). Any other font
+  family you find in a web class is reported in NOTES, never substituted.
 
 ## Shadows and glows
 
@@ -86,35 +96,25 @@ The web uses these, and each must come from a class, not from `shadow*`/`elevati
   (on the web these two apply only below 768 px, so they apply here), and the XP / NP badges
   `badge-success` and `badge-error` (gradient fill, gradient edge and glow in one utility).
 
-Use the same class names; `src/global.css` defines the utilities. GM-007 proves how each renders.
+Use the same class names; `src/global.css` defines the utilities.
 
-## What Uniwind does not support on native
+## What Uniwind ignores on native
 
-**Read in Uniwind's docs** (context7 `/uni-stack/uniwind`, 2026-11-18; not yet run in this app, and
-the installed version's own docs win):
+Uniwind's free tier ignores these on a phone, silently. Use the replacement:
 
-- Silently ignored: `hover:`, `visited:`, `before:`, `after:`, `placeholder:`, `float-*`, `clear-*`,
-  `columns-*`, `break-*`, `print:`, `screen:`. For press feedback use `active:` on a `Pressable`.
-- No CSS grid, floats or pseudo-elements: layout is flexbox, column by default.
-- No style inheritance (see "Composing classes").
-- State variants that work: `active:`, `focus:`, `disabled:` and `data-*` attribute variants. Other
-  selector conditions (for example `aria-disabled:`) are dropped.
-- Two classes setting the same property resolve by the CSS cascade, not by their order in
-  `className`, and `cn()` cannot resolve a custom utility against a Tailwind one.
-- Documented as supported: OKLCH colours in the theme, custom `@utility` classes including
-  `box-shadow`, custom breakpoints, `bg-gradient-to-*` gradients, and `className` on third-party
-  components wrapped once with `withUniwind`.
+| Ignored | Use instead |
+|---|---|
+| `animate-*`, `transition-*` | Reanimated, in `style` |
+| `hover:`, `group-*` | `active:`, `disabled:`, `focus:`, or `data-[state=…]:` |
+| `grid` | flex layouts |
+| `before:`, `after:`, `placeholder:`, `backdrop-*` | no class does this: a real element or a kit prop |
 
-**Unverified until GM-007** (the styling spike proves or replaces each on the phone; until then, use
-the web's class and name it in NOTES if your task depends on it):
+Breakpoints: keep `xs:`, `min-[…]:` and `max-md:` as the web wrote them, and drop `sm:` and wider
+(the `port-from-web` skill has the full rule for a ported class string).
 
-- `color-mix()` and the two-layer background (`background-clip`, `background-origin`) inside
-  `badge-success` / `badge-error`;
-- glows and arbitrary-value shadows that read a CSS variable; how the `shadow-*` scale looks on
-  Android;
-- `backdrop-blur-*` and `drop-shadow-*`;
-- `calc()` in the radius tokens (`calc(var(--radius) - 4px)`);
-- opacity modifiers on OKLCH tokens (`outline-ring/50`) and 0.5 px borders;
-- the `xs:` breakpoint and `min-[350px]:` on native;
-- `group-*` variants (documented under Uniwind Pro);
-- the web's CSS animations (`animate-marquee`, `tw-animate-css`): expect Reanimated instead.
+**Still to be proven on a phone by GM-007** (until its report says otherwise, use the web's class and
+name it in NOTES if your task depends on it):
+
+- how the `shadow-*` scale, the arbitrary-value shadows and the glows render, on Android above all;
+- the two-layer gradient and `color-mix()` inside `badge-success` / `badge-error`;
+- opacity modifiers on OKLCH tokens (`outline-ring/50`) and 0.5 px borders.

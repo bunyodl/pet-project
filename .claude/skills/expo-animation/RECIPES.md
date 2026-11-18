@@ -6,11 +6,9 @@ Ready-to-build implementations for the cases that come up most in a React Native
 
 ## Setup the recipes assume
 
-```bash
-npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler expo-haptics
-```
+<!-- greyball-mobile: the install commands in this file were replaced by the package names. -->
 
-(`react-native-keyboard-controller` only for the keyboard recipe.) `expo install`, not `npm install` — it resolves the versions that match the SDK. The worklets Babel plugin is configured by `babel-preset-expo` automatically.
+The recipes use `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler` and `expo-haptics` (`react-native-keyboard-controller` only for the keyboard recipe). In this repo the dependency task installs them; a missing one is reported, never installed. The worklets Babel plugin is configured by `babel-preset-expo` automatically.
 
 `GestureHandlerRootView` wraps the app once — in Expo Router, the root `_layout`:
 
@@ -254,9 +252,7 @@ Entrance animations are for content the user asked for and is waiting on. A list
 
 Needs its own module and a one-time provider ([Expo keyboard guide](https://docs.expo.dev/guides/keyboard-handling/)):
 
-```bash
-npx expo install react-native-keyboard-controller
-```
+The module is `react-native-keyboard-controller` (installed by the dependency task).
 
 ```jsx
 import { KeyboardProvider } from 'react-native-keyboard-controller';

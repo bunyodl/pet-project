@@ -1,5 +1,7 @@
 # Submitting to Google Play Store
 
+<!-- greyball-mobile: every EAS command in this file was rewritten from an unpinned or globally installed form to `npx eas-cli@<version> …`. -->
+
 ## Prerequisites
 
 1. **Google Play Console Account** - Register at [play.google.com/console](https://play.google.com/console)
@@ -55,7 +57,7 @@ EXPO_ANDROID_SERVICE_ACCOUNT_KEY_BASE64=...
 Or use EAS Secrets:
 
 ```bash
-eas secret:create --name GOOGLE_SERVICE_ACCOUNT --value "$(cat google-service-account.json)" --type file
+npx eas-cli@<version> secret:create --name GOOGLE_SERVICE_ACCOUNT --value "$(cat google-service-account.json)" --type file
 ```
 
 Then reference in `eas.json`:
@@ -133,13 +135,13 @@ This releases to 10% of users. Increase via Play Console or subsequent submissio
 
 ```bash
 # Build and submit to internal track
-eas build -p android --profile production --auto-submit
+npx eas-cli@<version> build -p android --profile production --auto-submit
 
 # Submit existing build to Play Store
-eas submit -p android --latest
+npx eas-cli@<version> submit -p android --latest
 
 # Submit specific build
-eas submit -p android --id BUILD_ID
+npx eas-cli@<version> submit -p android --id BUILD_ID
 ```
 
 ## App Signing
@@ -155,7 +157,7 @@ EAS uses Google Play App Signing by default:
 ### Checking Signing Status
 
 ```bash
-eas credentials -p android
+npx eas-cli@<version> credentials -p android
 ```
 
 ## Version Codes
@@ -222,7 +224,7 @@ For quick internal distribution without Play Store:
 
 ```bash
 # Build with internal distribution
-eas build -p android --profile development
+npx eas-cli@<version> build -p android --profile development
 
 # Share the APK link with testers
 ```

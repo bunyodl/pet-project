@@ -1,5 +1,7 @@
 # Submitting to iOS App Store
 
+<!-- greyball-mobile: every EAS command in this file was rewritten from an unpinned or globally installed form to `npx eas-cli@<version> …`. The TestFlight shortcut command, an unpinned package, was removed. -->
+
 For native SwiftUI/UIKit apps without a React Native runtime, configure the Xcode/EAS path in [native-ios.md](native-ios.md) first. The signing, App Store Connect, and review stages below apply to both native Swift and Expo/React Native apps.
 
 ## Contents
@@ -30,7 +32,7 @@ For native SwiftUI/UIKit apps without a React Native runtime, configure the Xcod
 ### Using EAS Credentials
 
 ```bash
-eas credentials -p ios
+npx eas-cli@<version> credentials -p ios
 ```
 
 This interactive flow helps you:
@@ -78,13 +80,10 @@ The app-specific password is for the upload flow. Interactive Apple Developer si
 
 ```bash
 # Build and submit to App Store Connect
-eas build -p ios --profile production --auto-submit
+npx eas-cli@<version> build -p ios --profile production --auto-submit
 
 # Submit the verified build
-eas submit -p ios --profile production --id BUILD_ID
-
-# Expo / React Native TestFlight shortcut
-npx testflight
+npx eas-cli@<version> submit -p ios --profile production --id BUILD_ID
 ```
 
 ## App Store Connect Configuration
@@ -284,7 +283,7 @@ Rollout: Day 1 (1%) → Day 2 (2%) → Day 3 (5%) → Day 4 (10%) → Day 5 (20%
 ### Check Current Credentials
 
 ```bash
-eas credentials -p ios
+npx eas-cli@<version> credentials -p ios
 ```
 
 ## App Store Metadata
@@ -293,10 +292,10 @@ Use EAS Metadata to manage App Store listing from code:
 
 ```bash
 # Pull existing metadata
-eas metadata:pull
+npx eas-cli@<version> metadata:pull
 
 # Push changes
-eas metadata:push
+npx eas-cli@<version> metadata:push
 ```
 
 See ./app-store-metadata.md for detailed configuration.
@@ -332,7 +331,7 @@ For a checked-in Swift app, the equivalent declaration belongs in its native Inf
 ### "Invalid provisioning profile"
 
 ```bash
-eas credentials -p ios
+npx eas-cli@<version> credentials -p ios
 ```
 
 ### Build stuck in "Processing"

@@ -1,5 +1,7 @@
 # App Store Metadata
 
+<!-- greyball-mobile: every EAS command in this file was rewritten from an unpinned or globally installed form to `npx eas-cli@<version> …`. -->
+
 Manage App Store metadata and optimize for ASO using EAS Metadata.
 
 ## Contents
@@ -33,7 +35,7 @@ EAS Metadata automates App Store presence management from the command line using
 If your app is already published, pull current metadata:
 
 ```bash
-eas metadata:pull
+npx eas-cli@<version> metadata:pull
 ```
 
 This creates `store.config.json` with your current App Store configuration.
@@ -43,7 +45,7 @@ This creates `store.config.json` with your current App Store configuration.
 After editing your config, push changes:
 
 ```bash
-eas metadata:push
+npx eas-cli@<version> metadata:push
 ```
 
 **Important:** You must submit a binary via `eas submit` before pushing metadata for new apps.

@@ -6,9 +6,9 @@ license: MIT
 
 <!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/eas-update), MIT licence, text in ../LICENSES/expo-skills.LICENSE. Local changes carry a "greyball-mobile:" comment. -->
 
-<!-- greyball-mobile: the frontmatter line `allowed-tools`, which pre-approved every `npx expo`, `eas-cli` and `eas` command without a prompt, was removed. -->
+<!-- greyball-mobile: the frontmatter line that pre-approved every `npx expo`, `eas-cli` and `eas` command without a prompt was removed. -->
 
-> **In this repo** this skill is reference; the repo's rules win where they differ: `CLAUDE.md`, `CODING_STANDARDS.md`, your task file and the project skills `task`, `port-from-web` and `styling`. The differences that recur: (1) Dependencies change only in a dependency task: where this skill or its reference files say to install, remove or upgrade a package, name the package and the reason in your final message instead. (2) Styling is Uniwind classes with the tokens in `src/global.css` and the kit in `src/shared/ui`, with `lucide-react-native` icons. (3) The app runs in the Greyball Dev client, never Expo Go. Skills named here that are not in `.claude/skills/` are not available. (4) EAS commands that build, submit, publish an update or change credentials act on the owner's Expo account: run one only when your task file names that exact command, as `npx eas-cli@<version> …` with the version the task file or `eas.json` (`cli.version`) names, never from a global install.
+> **In this repo** this skill is reference; the repo's rules win where they differ: `CLAUDE.md`, `CODING_STANDARDS.md`, your task file and the project skills `task`, `port-from-web` and `styling`. The differences that recur: (1) Dependencies change only in a dependency task: outside one, never run `npx expo install` or any other command that installs, removes or upgrades a package; name the package and the reason in your final message instead. (2) Styling is Uniwind classes with the tokens in `src/global.css`. Components come from the kit in `src/shared/ui` (`@expo/ui` is not a dependency of this app) and icons from `lucide-react-native`. (3) The app runs in the Greyball Dev client, a development build, never Expo Go; Metro or an export is started only when your task file says so. (4) Routes live in the root `app/` folder; never create `src/app/`. Skills named here that are not in `.claude/skills/` are not available. (5) EAS commands are written `npx eas-cli@<version> …`, with the version your task file names, and are run only when the task file lists that exact command: they act on the owner's Expo account.
 
 # EAS Update
 
@@ -16,34 +16,11 @@ license: MIT
 
 Use EAS Update to deliver compatible JavaScript, styling, and asset changes to installed apps without submitting a new native binary. Native-code changes still require a new build.
 
-## Start with the supported configuration path
+## Configuration in this repo
 
-Before changing anything, inspect `package.json`, the Expo app config, `eas.json` if present, and whether `ios/` or `android/` are tracked. Use what you find when reviewing the CLI's changes:
+<!-- greyball-mobile: the upstream section "Start with the supported configuration path" (install `expo-updates`, run `update:configure`, never write the configuration by hand) was replaced by this one. Commands below were rewritten from `npx eas-cli@<version> …` to `npx eas-cli@<version> …`. -->
 
-- Preserve existing dynamic or platform-specific app configuration.
-- If `eas.json` exists, preserve its profiles and existing channel assignments. The CLI adds a channel matching the profile name only to build profiles that do not already have one.
-- If `eas.json` is absent, do not create it by hand. The CLI may direct the user to run `eas build:configure` separately.
-- With tracked native projects, expect the CLI to synchronize the platform's native Update configuration. Without them, expect Continuous Native Generation to apply the native configuration during a later build.
-
-Detect the Expo SDK version before installing packages or interpreting version-specific behavior.
-
-If `expo-updates` is not installed, install the SDK-compatible version:
-
-```bash
-npx expo install expo-updates
-```
-
-Configure from the project root:
-
-```bash
-npx eas-cli@latest update:configure
-```
-
-Use `eas update:configure` rather than manually inventing `updates.url`, `runtimeVersion`, native metadata, or build-profile channels. The command understands EAS project linking, Continuous Native Generation, and projects with committed native directories. Review and explain its resulting diff.
-
-If the command cannot proceed because the project is not linked or the user has not authorized the required remote operation, stop after any independently valid package installation and explain what remains. Do not partially reproduce `update:configure` by adding a runtime-version policy, config plugin, update URL, or channels by hand.
-
-For dynamic app config, non-EAS builds, or a command that cannot complete automatically, follow the current setup documentation instead of guessing: https://docs.expo.dev/eas-update/getting-started.md.
+In this repo the updates configuration (`updates`, `runtimeVersion`, the channels in `eas.json`) is written by the environments task (GM-006) exactly as its task file says. `expo-updates` is installed by the dependency task. Run `update:configure`, `update` or any other command that publishes or changes remote state only when your task file lists that exact command.
 
 ## Keep the model straight
 
@@ -79,13 +56,13 @@ Do not change the project's runtime-version policy as an incidental fix. Explain
 Check the current CLI help before relying on remembered flags:
 
 ```bash
-npx eas-cli@latest update --help
+npx eas-cli@<version> update --help
 ```
 
 For the common channel-based flow:
 
 ```bash
-npx eas-cli@latest update \
+npx eas-cli@<version> update \
   --channel <channel> \
   --message "<message>" \
   --environment <environment>

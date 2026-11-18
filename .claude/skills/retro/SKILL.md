@@ -39,8 +39,8 @@ results, and what the owner said about it. List the events that qualify as a sou
 - a `LEARNED:` line worth keeping: it names something concrete that cost time and would cost the next
   agent the same.
 
-A clean task has none of these and writes nothing. General advice ("write good tests") and anything
-you cannot tie to one of these events is not a lesson.
+A clean task has none of these and writes nothing; a rough one yields at most a few lessons. General
+advice ("write good tests") and anything you cannot tie to one of these events is not a lesson.
 
 ### 2. Decide who gets each lesson
 

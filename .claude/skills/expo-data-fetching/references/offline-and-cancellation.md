@@ -2,6 +2,10 @@
 
 Companion reference for `expo-data-fetching`.
 
+<!-- greyball-mobile: note added. -->
+
+> **In this repo** this wiring already exists in `src/shared/lib/offline` (online manager, banner, refetch on reconnect); read this file to understand it, and use that module. Requests go through the API client, never a bare `fetch` as in the cancellation example.
+
 ## Offline Support
 
 **Check network status**:

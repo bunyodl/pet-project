@@ -6,7 +6,9 @@ license: MIT
 
 <!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-dev-client), MIT licence, text in ../LICENSES/expo-skills.LICENSE. Local changes carry a "greyball-mobile:" comment. -->
 
-> **In this repo** this skill is reference; the repo's rules win where they differ: `CLAUDE.md`, `CODING_STANDARDS.md`, your task file and the project skills `task`, `port-from-web` and `styling`. The differences that recur: (1) Dependencies change only in a dependency task: where this skill or its reference files say to install, remove or upgrade a package, name the package and the reason in your final message instead. (2) Styling is Uniwind classes with the tokens in `src/global.css` and the kit in `src/shared/ui`, with `lucide-react-native` icons. (3) The app runs in the Greyball Dev client, never Expo Go. Skills named here that are not in `.claude/skills/` are not available. (4) EAS commands that build, submit, publish an update or change credentials act on the owner's Expo account: run one only when your task file names that exact command, as `npx eas-cli@<version> …` with the version the task file or `eas.json` (`cli.version`) names, never from a global install.
+> **In this repo** this skill is reference; the repo's rules win where they differ: `CLAUDE.md`, `CODING_STANDARDS.md`, your task file and the project skills `task`, `port-from-web` and `styling`. The differences that recur: (1) Dependencies change only in a dependency task: outside one, never run `npx expo install` or any other command that installs, removes or upgrades a package; name the package and the reason in your final message instead. (2) Styling is Uniwind classes with the tokens in `src/global.css`. Components come from the kit in `src/shared/ui` (`@expo/ui` is not a dependency of this app) and icons from `lucide-react-native`. (3) The app runs in the Greyball Dev client, a development build, never Expo Go; Metro or an export is started only when your task file says so. (4) Routes live in the root `app/` folder; never create `src/app/`. Skills named here that are not in `.claude/skills/` are not available. (5) EAS commands are written `npx eas-cli@<version> …`, with the version your task file names, and are run only when the task file lists that exact command: they act on the owner's Expo account.
+
+<!-- greyball-mobile: every EAS command in this file was rewritten from an unpinned or globally installed form to `npx eas-cli@<version> …`. -->
 
 Use EAS Build to create development clients for testing native code changes on physical devices. Use this for creating custom Expo Go clients for testing branches of your app.
 
@@ -60,7 +62,7 @@ Key settings:
 Build iOS dev client and submit to TestFlight in one command:
 
 ```bash
-eas build -p ios --profile development --submit
+npx eas-cli@<version> build -p ios --profile development --submit
 ```
 
 This will:
@@ -81,10 +83,10 @@ Build a development client on your machine:
 
 ```bash
 # iOS (requires Xcode)
-eas build -p ios --profile development --local
+npx eas-cli@<version> build -p ios --profile development --local
 
 # Android
-eas build -p android --profile development --local
+npx eas-cli@<version> build -p android --profile development --local
 ```
 
 Local builds output:
@@ -119,23 +121,23 @@ adb install build.apk
 
 ```bash
 # iOS only
-eas build -p ios --profile development
+npx eas-cli@<version> build -p ios --profile development
 
 # Android only
-eas build -p android --profile development
+npx eas-cli@<version> build -p android --profile development
 
 # Both platforms
-eas build --profile development
+npx eas-cli@<version> build --profile development
 ```
 
 ## Checking Build Status
 
 ```bash
 # List recent builds
-eas build:list
+npx eas-cli@<version> build:list
 
 # View build details
-eas build:view
+npx eas-cli@<version> build:view
 ```
 
 ## Using the Dev Client
@@ -146,7 +148,7 @@ Once installed, the dev client provides:
 - **Build information** - View native build details
 - **Launcher UI** - Switch between development servers
 
-Connect to local development:
+Connect to local development (in this repo, start Metro only when your task file says so, through `node scripts/with-slot.mjs bundle 1 -- <command>`):
 
 ```bash
 # Start Metro bundler
@@ -164,20 +166,21 @@ When you launch the dev client yourself to screenshot or drive it, skip the onbo
 **Build fails with signing errors:**
 
 ```bash
-eas credentials
+npx eas-cli@<version> credentials
 ```
 
 **Clear build cache:**
 
 ```bash
-eas build -p ios --profile development --clear-cache
+npx eas-cli@<version> build -p ios --profile development --clear-cache
 ```
 
 **Check EAS CLI version:**
 
+<!-- greyball-mobile: `eas update` was removed from this block: it publishes an update, it does not check a version. -->
+
 ```bash
-eas --version
-eas update
+npx eas-cli@<version> --version
 ```
 
 <!-- greyball-mobile: the closing section, which had agents send reports about this skill to Expo through an Expo command-line tool, was removed. -->

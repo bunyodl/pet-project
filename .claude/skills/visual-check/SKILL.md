@@ -24,12 +24,18 @@ the orchestrator captures it.
 
 ## Preview command (filled by GM-017b)
 
-Not available yet. GM-017b adds the preview scripts (`preview:export` and `preview:shot` in
-`package.json`) and replaces this section with the exact commands, the URL the preview is served at
-and how routes map to URLs.
+Not available yet. GM-017b adds the preview scripts (`pnpm preview:export` and `pnpm preview:shot`)
+and replaces this section with the exact commands, the URL the preview is served at and how routes
+map to URLs.
 
-Until this section holds a command, the preview cannot be rendered: write the finding
-`blocker · visual check not run: preview tooling missing (GM-017b)` and end the visual check there.
+Until those scripts exist in `package.json`:
+
+- If your task file names its own preview command, use that one for step 1.
+- Otherwise the comparison cannot be made yet. Write the finding
+  `note · visual check not possible yet: preview tooling (GM-017b) not merged` and end the visual
+  check there; the orchestrator schedules the comparison later.
+
+Once the scripts exist, a screen task whose visual check was not run is a `blocker`.
 
 ## One bundle at a time
 
@@ -46,7 +52,9 @@ Run the preview command above for the route of your screen. Done when the previe
 
 ### 2. Take the screenshots
 
-Use the chrome-devtools MCP (load its tools with ToolSearch if they are deferred):
+When the Preview command section gives a screenshot command (`pnpm preview:shot`), use it and skip to
+step 3. Otherwise use the chrome-devtools MCP (load its tools with ToolSearch if they are deferred;
+if it cannot connect, say so in the finding instead of guessing):
 
 1. Open a new page on the preview URL.
 2. Emulate the reference: viewport 390×844, the device pixel ratio `INDEX.md` records, mobile and

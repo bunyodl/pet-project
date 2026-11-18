@@ -31,7 +31,9 @@ Third-party services (Stripe, Twilio, etc.) you don't control. The deepened modu
 
 ## Testing strategy: replace, don't layer
 
-- Old unit tests on shallow modules become waste once tests at the deepened module's interface exist; delete them.
+<!-- greyball-mobile: the first bullet told agents to delete old tests; rewritten. -->
+
+- Old unit tests on shallow modules become redundant once tests at the deepened module's interface exist. In this repo a builder never deletes or weakens a test unless the task file says so: keep them, and name them in NOTES as candidates for removal.
 - Write new tests at the deepened module's interface. The **interface is the test surface**.
 - Tests assert on observable outcomes through the interface, not internal state.
 - Tests should survive internal refactors, since they describe behaviour, not implementation. If a test has to change when the implementation changes, it's testing past the interface.

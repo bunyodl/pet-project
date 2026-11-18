@@ -2,7 +2,9 @@
 
 Native iOS controls provide built-in haptics, accessibility, and platform-appropriate styling.
 
-> **Prefer `@expo/ui` for these controls.** Its `Slider`, `Switch`, `DateTimePicker`, `Menu`, and segmented pickers render as real SwiftUI / Jetpack Compose and follow platform design conventions automatically — recommended over the React Native controls below. See the **`expo-ui`** skill; use the React Native controls below as a fallback when you're not using `@expo/ui`.
+<!-- greyball-mobile: a paragraph preferring `@expo/ui` controls was removed; that package is not a dependency of this app. -->
+
+> **In this repo** switches, selects and other form controls come from the kit in `src/shared/ui`. Use the controls below only when your task file asks for a native control the kit does not have.
 
 ## Switch
 

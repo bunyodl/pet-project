@@ -28,6 +28,7 @@
             "Bash(npx pnpm@12.21.0 preview:export *)",
             "Bash(npx pnpm@12.21.0 preview:shot *)",
             "Bash(npx pnpm@12.21.0 exec biome *)",
+            "Bash(node scripts/with-slot.mjs *)",
             "Bash(git status *)",
             "Bash(git diff *)",
             "Bash(git log *)",
@@ -56,7 +57,14 @@
             "Bash(git push * --force *)",
             "Bash(git push * -f *)",
             "Bash(git push *--force-with-lease*)",
-            "Bash(git push * +*)"
+            "Bash(git push * +*)",
+            "Bash(git -C * push *--force*)",
+            "Bash(git -C * push * -f *)",
+            "Bash(git -C * push -f *)",
+            "Bash(git -C * push * +*)",
+            "Bash(git diff --no-index *)",
+            "Bash(git diff * --no-index *)",
+            "Bash(git * --output*)"
         ]
     }
 }

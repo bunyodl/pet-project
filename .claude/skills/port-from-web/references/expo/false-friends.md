@@ -1,12 +1,14 @@
 # False Friends: web idioms → native
 
-<!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-web-to-native/references/false-friends.md), MIT licence, text in ../../../LICENSES/expo-skills.LICENSE. Only this note and the next paragraph were added; the link to the upstream SKILL.md, which is not vendored, was dropped. -->
+<!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-web-to-native/references/false-friends.md), MIT licence, text in ../../../LICENSES/expo-skills.LICENSE. Changed here: the next paragraph was added, six table rows were rewritten (marked below), and the link to the upstream SKILL.md, which is not vendored, was dropped. -->
 
-> **In this repo** read this for the *gotcha* column. For the *native* column `../../SKILL.md` (the `port-from-web` skill) wins wherever both name a replacement: classes stay classes (Uniwind), the session stays a cookie handled by the session module, `localStorage` becomes MMKV or secure storage, the keyboard is handled by `react-native-keyboard-controller`, and no package is installed outside a dependency task. Skills named below that are not in `.claude/skills/` are not available.
+> **In this repo** the rows on classes, server cookies, storage, sign-in and the keyboard were rewritten to say what this app does (marked below). For every other row, read the *gotcha* column; where its *native* column names a different replacement than `../../SKILL.md` (the `port-from-web` skill), that skill wins. No package is installed outside a dependency task, and skills named below that are not in `.claude/skills/` are not available.
 
 Disclosed reference of the upstream `expo-web-to-native` skill. A *false friend* is a web idiom that looks portable but isn't - it compiles in your head, then breaks (or silently no-ops) on native. Each row is `web idiom → native equivalent → the gotcha`. Reach for this in steps 3–5 of a migration, and whenever you're learning native after the web.
 
 This is the single source of truth for the mapping; the SKILL.md steps name a few high-traffic swaps but defer the full list here.
+
+<!-- greyball-mobile: six rows below were rewritten for this repo: `className`, `cookies()` / `headers()`, `localStorage` / `sessionStorage`, `document.cookie`, "Auth via session cookie" and "Keyboard overlaps inputs". -->
 
 ## Elements & text
 
@@ -33,7 +35,7 @@ This is the single source of truth for the mapping; the SKILL.md steps name a fe
 
 | Web | Native | Gotcha |
 |---|---|---|
-| `className` / CSS files | `StyleSheet.create` or NativeWind | Plain RN has no className. For Tailwind muscle memory use NativeWind. |
+| `className` / CSS files | `className` through Uniwind | The same Tailwind classes as the web, within the limits the `styling` skill lists. |
 | CSS cascade & inheritance | none | Styles don't inherit (except a few `Text` props like `color`/`fontSize` to nested `Text`). Style each node. |
 | `display: flex` opt-in, default `row` | flex always on, default **`column`** | Biggest layout surprise: flex is the only layout model and the main axis is vertical by default. |
 | `px`, `rem`, `%` | unitless numbers (dp) | `padding: 16` = density-independent pixels. `%` works in some props; no `rem`/`em`/`vh`. |
@@ -60,7 +62,7 @@ This is the single source of truth for the mapping; the SKILL.md steps name a fe
 |---|---|---|
 | Async Server Component (`async function Page()`) | client component + data fetch | No RSC on native (Expo's is experimental and different). Split into a client component that fetches via the API + a presentational child *before* porting. |
 | Server actions (`'use server'`) | API route + `fetch` | No server actions. Expose an endpoint and call it. |
-| `cookies()` / `headers()` (server) | token in `expo-secure-store` | Server-only. Auth moves to a bearer token sent as a header. |
+| `cookies()` / `headers()` (server) | the session module | Server-only on the web. Here the session cookie is handled only by `src/shared/lib/session`. |
 | ORM / DB client in a page (Drizzle, Prisma) | server only - call over HTTP | The device never talks to the DB. Keep the backend deployed, or move routes to EAS Hosting (`eas-hosting`); the app fetches. |
 | `next/navigation` (`notFound`, `redirect`) | `expo-router` | `redirect()` → `router.replace`; `notFound()` → a native `+not-found` route. |
 | `_layout` as a DOM component | always native | Layout routes can't be DOM components — they *are* the native shell. Rewrite web-only layout logic (theme scripts, providers) with native APIs. |
@@ -69,9 +71,9 @@ This is the single source of truth for the mapping; the SKILL.md steps name a fe
 
 | Web | Native | Gotcha |
 |---|---|---|
-| `localStorage` / `sessionStorage` | `expo-sqlite` (`globalThis.localStorage`) | `import 'expo-sqlite/localStorage/install';` polyfills the global `localStorage`, so existing code works as-is (or `expo-sqlite/kv-store`). **No `sessionStorage` equivalent** — native has no session concept. |
-| Cookies / `document.cookie` | `expo-secure-store` + headers | No cookie jar by default. Store tokens in SecureStore; send as auth headers. |
-| Auth via session cookie | token in SecureStore | Redesign auth around bearer tokens, not browser sessions. |
+| `localStorage` / `sessionStorage` | MMKV, or secure storage for anything sensitive | **No `sessionStorage` equivalent**: native has no session concept, so the task file decides. |
+| Cookies / `document.cookie` | the session module | There is no cookie jar to script. The session cookie is kept in secure storage and sent only by `src/shared/lib/session`. |
+| Auth via session cookie | the same cookie, through the session module | The app keeps the session cookie of the API; nothing is redesigned around bearer tokens. |
 | In-memory React state | same | `useState`/`useReducer`/`useContext` transfer unchanged. |
 
 ## Browser & platform APIs
@@ -118,6 +120,6 @@ Browser SDKs don't run on native — each needs a native equivalent. The canonic
 |---|---|---|
 | Body scrolls by default | `<ScrollView>` / `<FlatList>` | Nothing scrolls unless you make it. Wrap overflowing content explicitly. |
 | `overflow: scroll` | `<ScrollView>` | Don't nest a `ScrollView` inside a `FlatList` of the same axis. |
-| Keyboard overlaps inputs | `KeyboardAvoidingView` | The keyboard covers inputs by default; wrap forms to push content up. |
+| Keyboard overlaps inputs | `react-native-keyboard-controller` | The keyboard covers inputs by default; a form must stay usable with it open. |
 | Notch / status bar | `react-native-safe-area-context` | Content flows under the notch/home indicator unless you apply safe-area insets. |
 | `:focus` ring, tab order | manual | No automatic focus management; wire `ref`/`focus()` and `returnKeyType`. |

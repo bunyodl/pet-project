@@ -9,17 +9,17 @@ You are a **reviewer** with **fresh eyes**: you judge only from the inputs below
 builder's Verification section as claims to check, never as evidence. You change no code and make no
 commit. Your product is one findings file with a verdict. A task gets at most 3 rounds. You run every
 check yourself, one after another, in your own context: only the orchestrator starts sub-agents (the
-laptop has an agent cap), whatever another skill suggests. The **work folder** is
-`greyball-mobile-work`, beside the repo and outside git; your brief gives its path, the task id, the
-worktree and the round number.
+laptop has an agent cap). The **work folder** is `greyball-mobile-work`, beside the repo and outside
+git; your brief gives its path, the task id, the worktree and the round number.
 
 ## Inputs, read in this order
 
 1. `lessons/reviewer.md` in the work folder.
 2. The task file `tasks/GM-###-<name>.md`: Owned paths, Acceptance criteria, Verification.
-3. `CODING_STANDARDS.md` and `CLAUDE.md` at the repo root, in full.
-4. The change, from the task's worktree: `git log main..HEAD --oneline`,
-   `git diff --name-only main...HEAD`, then `git diff main...HEAD`.
+3. `CODING_STANDARDS.md` and `CLAUDE.md` at the repo root, in full. If they are not there yet,
+   `AGENT-RULES.md` in the work folder has the interim conventions.
+4. The change. Start with `cd <the task's worktree root>`, then plain commands from there:
+   `git log main..HEAD --oneline`, `git diff --name-only main...HEAD`, `git diff main...HEAD`.
 5. Round 2 or 3 only: the earlier `reviews/GM-###-round-*.md`. Start by re-checking every earlier
    finding with its own "Verify the fix" line; then review the new commits as fully as round 1.
 
@@ -56,19 +56,23 @@ skill may add findings; those are always severity `note`.
   logs or error messages; no `.env` file but `.env.example` in the diff; no secret in an `EXPO_PUBLIC_*`.
 - **Session cookie:** read and written only in the session module (`src/shared/lib/session`), kept in
   secure storage, absent from the persisted query cache, MMKV, logs and error reports.
-- **Production API:** search the diff for `api.greyball.com`. Outside the variant configuration and
-  the contract scripts in `scripts/contract/` (which fetch the OpenAPI documents), any host other
-  than the dev API is a blocker; so is an endpoint or field the production spec lacks.
-- **Links and uploads:** a URL that comes from API data passes the URL validator before it is opened;
-  an upload is checked for type and size before it is sent.
+- **Production API:** search the diff with `(^|[^.])api\.greyball\.com|stage\.api\.greyball\.com`.
+  These two are the hosts that count: the production and the stage API. `dev.api.greyball.com` is the
+  dev API and is expected; website origins and external links are not API hosts. A hit outside the
+  variant configuration and the contract scripts in `scripts/contract/` is a blocker; so is an
+  endpoint or field the production spec lacks.
+- **Links and uploads:** a link from API data, and every `mailto:`, opens only through `openLink` /
+  `getOpenableUrl` from `@/shared/lib/open-link`, never `Linking.openURL` in a slice; an upload is
+  checked for type and size before it is sent.
 - **Dependencies:** `git diff main...HEAD -- package.json pnpm-lock.yaml pnpm-workspace.yaml` is empty
   unless the task owns those files; then versions are exact and the task file names every new package.
 
 ### 5. Tests
 
 `git diff main...HEAD -- src/tests` shows no weakened or deleted test: no removed spec file or
-assertion, no loosened expectation, no `.skip`, `.only` or `todo` left behind, no fixture bent to fit
-the code. New logic has tests that would fail with the feature removed.
+assertion, no loosened expectation, no `.skip`, `.only` or `todo` left behind, no committed fixture
+edited to fit the code (a fixture built by hand carries the `constructed-` prefix). New logic has
+tests that would fail with the feature removed.
 
 ### 6. Visual check
 

@@ -6,15 +6,17 @@ license: MIT
 
 <!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-native-ui), MIT licence, text in ../LICENSES/expo-skills.LICENSE. Local changes carry a "greyball-mobile:" comment. -->
 
-> **In this repo** this skill is reference; the repo's rules win where they differ: `CLAUDE.md`, `CODING_STANDARDS.md`, your task file and the project skills `task`, `port-from-web` and `styling`. The differences that recur: (1) Dependencies change only in a dependency task: where this skill or its reference files say to install, remove or upgrade a package, name the package and the reason in your final message instead. (2) Styling is Uniwind classes with the tokens in `src/global.css` and the kit in `src/shared/ui`, with `lucide-react-native` icons. (3) The app runs in the Greyball Dev client, never Expo Go. Skills named here that are not in `.claude/skills/` are not available.
+> **In this repo** this skill is reference; the repo's rules win where they differ: `CLAUDE.md`, `CODING_STANDARDS.md`, your task file and the project skills `task`, `port-from-web` and `styling`. The differences that recur: (1) Dependencies change only in a dependency task: outside one, never run `npx expo install` or any other command that installs, removes or upgrades a package; name the package and the reason in your final message instead. (2) Styling is Uniwind classes with the tokens in `src/global.css`. Components come from the kit in `src/shared/ui` (`@expo/ui` is not a dependency of this app) and icons from `lucide-react-native`. (3) The app runs in the Greyball Dev client, a development build, never Expo Go; Metro or an export is started only when your task file says so. (4) Routes live in the root `app/` folder; never create `src/app/`. Skills named here that are not in `.claude/skills/` are not available.
 
 # Expo Native UI Guidelines
 
 For routes, links, stacks, tabs, modals, sheets, and headers, use the `expo-router` skill. For any motion — entering/exiting, gestures, springs, keyboard-driven UI — use the `expo-animation` skill.
 
-> **Before picking any UI component, check `expo-ui` first.** `@expo/ui` provides native equivalents — BottomSheet, Button, Picker, Slider, Menu, Section, Switch, SegmentedControl, and more — rendered as real SwiftUI on iOS and Jetpack Compose on Android, available in Expo Go on SDK 56+ with no custom build. Load the **`expo-ui`** skill to find the right component before falling back to React Native built-ins or community libraries. This skill (`expo-native-ui`) covers the surrounding structure: Expo Router navigation, layout, styling, and visual effects.
+<!-- greyball-mobile: a paragraph telling agents to pick components from `@expo/ui` first was removed; that package is not a dependency of this app and the `expo-ui` skill is not vendored. -->
 
 ## References
+
+<!-- greyball-mobile: `storage.md` (the app stores plain values in MMKV and sensitive ones in secure storage, through its own modules) and `webgpu-three.md` (the app has no 3D) were removed. -->
 
 Consult these resources as needed:
 
@@ -24,39 +26,14 @@ references/
   gradients.md           CSS gradients via experimental_backgroundImage (New Arch only)
   icons.md               SF Symbols via expo-symbols SymbolView: names, weights, animations; Material icons on Android
   media.md               Camera, audio, video, and file saving
-  storage.md             SQLite, AsyncStorage, SecureStore
   visual-effects.md      Blur (expo-blur) and liquid glass (expo-glass-effect)
-  webgpu-three.md        3D graphics, games, GPU visualizations with WebGPU and Three.js
 ```
 
 ## Running the App
 
-**CRITICAL: Always try Expo Go first before creating custom builds.**
+<!-- greyball-mobile: the upstream section ("always try Expo Go first", `npx expo start`, when custom builds are required) was replaced by this paragraph. -->
 
-Most Expo apps work in Expo Go without any custom native code. Before running `npx expo run:ios` or `npx expo run:android`:
-
-1. **Start with Expo Go**: Run `npx expo start` and scan the QR code with Expo Go
-2. **Check if features work**: Test your app thoroughly in Expo Go
-3. **Only create custom builds when required** - see below
-
-### When Custom Builds Are Required
-
-You need `npx expo run:ios/android` or `eas build` ONLY when using:
-
-- **Local Expo modules** (custom native code in `modules/`)
-- **Apple targets** (widgets, app clips, extensions via `@bacons/apple-targets`)
-- **Third-party native modules** not included in Expo Go
-- **Custom native configuration** that can't be expressed in `app.json`
-
-### When Expo Go Works
-
-Expo Go supports a wide range of features out of the box:
-
-- Most `expo-*` packages (camera, location, sensors, sqlite, etc.) — but not all: remote push notifications don't work in Expo Go on Android since SDK 53, and some packages need native capabilities Expo Go doesn't bundle (e.g. WebGPU — see `references/webgpu-three.md`)
-- Expo Router navigation and deep links
-- Most UI libraries (reanimated, gesture handler, etc.)
-
-**If you're unsure, try Expo Go first.** Creating custom builds adds complexity, slower iteration, and requires Xcode/Android Studio setup.
+In this repo the app runs only in the Greyball Dev client, a development build. Start Metro or an export only when your task file says so, through `node scripts/with-slot.mjs bundle 1 -- <command>`: one bundle may run on this laptop at a time.
 
 ## Code Style
 
@@ -68,18 +45,19 @@ Expo Go supports a wide range of features out of the box:
 
 ## Library Preferences
 
-- **For any sheet, picker, slider, toggle, menu, or grouped-form section: use `@expo/ui` (see `expo-ui` skill) before reaching for a React Native built-in or community library** — it renders native SwiftUI/Compose and works in Expo Go on SDK 56+. For grouped/settings-style rows (short, fixed-length), use `@expo/ui`'s `List` + `ListItem`. For large or unknown-length scrolling lists (feeds, search results, catalogs), use `FlatList` or `FlashList` — `@expo/ui`'s `List` is not virtualized.
+<!-- greyball-mobile: the bullets on `@expo/ui`, SF Symbols and the `Color` API were replaced or removed: the kit, lucide icons and colour tokens are what this app uses. -->
+
+- Sheets, dialogs, switches, menus, pickers and every other control come from the kit in `src/shared/ui`. For long or growing lists use `FlashList`.
 - Never use modules removed from React Native such as Picker, WebView, SafeAreaView, or AsyncStorage
 - Never use legacy expo-permissions
 - `expo-audio` not `expo-av`
 - `expo-video` not `expo-av`
-- `expo-symbols` (`SymbolView`) for SF Symbols on iOS, not `@expo/vector-icons` — see `references/icons.md`. SF Symbols are Apple-only: on Android every icon needs a Material source (`md` prop on NativeTabs triggers; in-screen options under "Android: Material Icons" in icons.md), never SF-only iconography
+- Icons are `lucide-react-native`.
 - `react-native-safe-area-context` not react-native SafeAreaView
 - `process.env.EXPO_OS` not `Platform.OS`
 - `React.use` not `React.useContext`
 - `expo-image` Image component instead of intrinsic element `img`
 - `expo-glass-effect` for liquid glass backdrops
-- `Color` from `expo-router` for native semantic colors, not raw `PlatformColor` (type-safe, auto-adapts to light/dark)
 - In SDK 56+, never import from `@react-navigation/*` directly — use `expo-router/react-navigation` instead (covers `@react-navigation/native`, `/core`, `/elements`, `/routers`)
 
 ## Responsiveness
@@ -112,73 +90,23 @@ Follow each platform's own design language: Apple Human Interface Guidelines on 
 
 ## General Styling Rules
 
+<!-- greyball-mobile: "use inline styles" and "CSS and Tailwind are not supported" were replaced by the Uniwind rule at the end of this list. -->
+
 - Prefer flex gap over margin and padding styles
 - Prefer padding over margin where possible
 - Always account for safe area, either with stack headers, tabs, or ScrollView/FlatList `contentInsetAdjustmentBehavior="automatic"`
 - Ensure both top and bottom safe area insets are accounted for
-- Inline styles not StyleSheet.create unless reusing styles is faster
 - For any motion or animation work, load the `expo-animation` skill — it owns the animate-or-not decision, timing values, and interruption rules
 - Use `{ borderCurve: 'continuous' }` for rounded corners unless creating a capsule shape
 - ALWAYS use a navigation stack title instead of a custom text element on the page
 - When padding a ScrollView, use `contentContainerStyle` padding and gap instead of padding on the ScrollView itself (reduces clipping)
-- CSS and Tailwind are not supported - use inline styles
+- Styling is Uniwind classes with the tokens in `src/global.css`: load the `styling` skill before writing a class
 
 ## Colors
 
-Use the `Color` API from `expo-router` for native semantic colors. It is a type-safe wrapper over `PlatformColor` that exposes iOS UIKit colors through `Color.ios.*` and Android Material 3 colors through `Color.android.material.*` (static) or `Color.android.dynamic.*` (adapts to the user's wallpaper on Android 12+). These resolve on-device and automatically adapt to light/dark mode and accessibility settings, so you no longer maintain separate light/dark hex tables or a `colors.web.ts` file.
+<!-- greyball-mobile: the upstream section (platform semantic colours through the `Color` API, a `theme/colors.ts` palette with hex fallbacks) was replaced by this paragraph. -->
 
-`Color` is platform-specific, so wrap each value in `Platform.select` with a `default` hex fallback for web. Centralize the palette in `theme/colors.ts` and import `colors` everywhere:
-
-```tsx
-// theme/colors.ts
-import { Platform } from "react-native";
-import { Color } from "expo-router";
-
-export const colors = {
-  label: Platform.select({
-    ios: Color.ios.label,
-    android: Color.android.dynamic.onSurface,
-    default: "#000000",
-  })!,
-  secondaryLabel: Platform.select({
-    ios: Color.ios.secondaryLabel,
-    android: Color.android.dynamic.onSurfaceVariant,
-    default: "#3c3c43",
-  })!,
-  separator: Platform.select({
-    ios: Color.ios.separator,
-    android: Color.android.dynamic.outlineVariant,
-    default: "#c6c6c8",
-  })!,
-  systemBackground: Platform.select({
-    ios: Color.ios.systemBackground,
-    android: Color.android.dynamic.surface,
-    default: "#ffffff",
-  })!,
-  secondarySystemBackground: Platform.select({
-    ios: Color.ios.secondarySystemBackground,
-    android: Color.android.dynamic.surfaceVariant,
-    default: "#f2f2f7",
-  })!,
-  systemBlue: Platform.select({
-    ios: Color.ios.systemBlue,
-    android: Color.android.dynamic.primary,
-    default: "#007aff",
-  })!,
-};
-```
-
-```tsx
-import { colors } from "@/theme/colors";
-
-<View style={{ backgroundColor: colors.systemBackground }}>
-  <Text style={{ color: colors.label }}>Title</Text>
-</View>;
-```
-
-- iOS re-resolves these colors automatically when the system theme changes. On Android, call `useColorScheme()` inside any component that renders them so it re-renders when the theme flips (required when React Compiler memoizes the component).
-- Don't pass `Color` / `PlatformColor` values into Reanimated styles — they are opaque native color objects, not strings; use static colors there.
-- `Platform.select({...})!` returns `string | OpaqueColorValue`. Most React Native style props accept `ColorValue` (`string | OpaqueColorValue`) so this works fine. But some third-party props only accept `string` (e.g. `tintColor` on `expo-image`). Cast when needed: `colors.label as string`.
+In this repo every colour is a token class from `src/global.css`, the same names as on the website (`bg-background`, `text-foreground`, `border-border`). No hex values, no palette file, light theme only. See the `styling` skill.
 
 ## Text Styling
 
@@ -187,12 +115,8 @@ import { colors } from "@/theme/colors";
 
 ## Shadows
 
-Use CSS `boxShadow` style prop. NEVER use legacy React Native shadow or elevation styles.
+<!-- greyball-mobile: the upstream section (inline `boxShadow` style values) was replaced by this paragraph. -->
 
-```tsx
-<View style={{ boxShadow: "0 1px 2px rgba(0, 0, 0, 0.05)" }} />
-```
-
-'inset' shadows are supported.
+Shadows and glows come from classes (`shadow-sm`, `your-pick-glow`, …; see the `styling` skill). Never use the legacy React Native shadow or elevation style props.
 
 <!-- greyball-mobile: the closing section, which had agents send reports about this skill to Expo through an Expo command-line tool, was removed. -->

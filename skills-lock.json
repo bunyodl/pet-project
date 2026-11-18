@@ -73,28 +73,12 @@
       "computedHash": "500813b2c531ea88b2cc72206ff395c4453a15cc679b14cd78bf5116923ad541",
       "installMode": "copy"
     },
-    "expo-project-structure": {
-      "source": "expo/skills",
-      "commit": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "sourceType": "github",
-      "skillPath": "plugins/expo/skills/expo-project-structure/SKILL.md",
-      "computedHash": "1d8d0089c3f367cda801f2b675d8df6b773806b62ffb8d88b390bed9f10fa607",
-      "installMode": "copy"
-    },
     "expo-router": {
       "source": "expo/skills",
       "commit": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-router/SKILL.md",
       "computedHash": "9c3a05a145ceec25ccca5c733b9403b03c7174c60c48c017009c2c5a1a68c8cb",
-      "installMode": "copy"
-    },
-    "expo-ui": {
-      "source": "expo/skills",
-      "commit": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "sourceType": "github",
-      "skillPath": "plugins/expo/skills/expo-ui/SKILL.md",
-      "computedHash": "7cc34e3ee3d44ee6f754f4cc57bf64d18225ec8d8993d9540a33b9779c540de4",
       "installMode": "copy"
     },
     "expo-upgrade": {
@@ -131,7 +115,31 @@
     }
   },
   "localChanges": {
-    "note": "The copies under .claude/skills/ are fixed and edited for this repo; every edit is marked in the file with a 'greyball-mobile:' comment. Hashes and commits in this file describe the upstream content as fetched (commit eef6637 holds it unedited). Do not run 'skills update' or 'skills experimental_install --force': they would overwrite the edits."
+    "note": "The copies under .claude/skills/ are fixed and edited for this repo; every edit is marked in the file with a 'greyball-mobile:' comment. Hashes and commits in this file describe the upstream content as fetched (commit eef6637 holds it unedited, including the two skills and two files listed below as removed). Do not run 'skills update' or 'skills experimental_install': they would overwrite the edits and restore what was removed.",
+    "removedSkills": {
+      "expo-project-structure": {
+        "source": "expo/skills",
+        "commit": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
+        "sourceType": "github",
+        "skillPath": "plugins/expo/skills/expo-project-structure/SKILL.md",
+        "computedHash": "1d8d0089c3f367cda801f2b675d8df6b773806b62ffb8d88b390bed9f10fa607",
+        "installMode": "copy",
+        "reason": "Removed on purpose after review (GM-005, ruling R29): it prescribes src/app/ as the router folder, tests next to source and .web.tsx files, all against this repo's layout. Structure comes from CLAUDE.md and tasks/OWNERSHIP.md."
+      },
+      "expo-ui": {
+        "source": "expo/skills",
+        "commit": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
+        "sourceType": "github",
+        "skillPath": "plugins/expo/skills/expo-ui/SKILL.md",
+        "computedHash": "7cc34e3ee3d44ee6f754f4cc57bf64d18225ec8d8993d9540a33b9779c540de4",
+        "installMode": "copy",
+        "reason": "Removed on purpose after review (GM-005, ruling R29): it tells agents to default to @expo/ui, which is not a dependency of this app, and its frontmatter pre-approved commands. Components come from the kit in src/shared/ui."
+      }
+    },
+    "removedFiles": {
+      "expo-native-ui/references/webgpu-three.md": "The app has no 3D; the file told agents to install packages while ignoring peer-dependency conflicts.",
+      "expo-native-ui/references/storage.md": "It prescribes a localStorage polyfill over expo-sqlite; this app stores plain values in MMKV and sensitive ones in secure storage."
+    }
   },
   "vendoredFiles": {
     "port-from-web/references/expo": {
@@ -143,7 +151,10 @@
       "installedPath": ".claude/skills/port-from-web/references/expo",
       "fetchedAt": "2026-11-18",
       "licence": "MIT",
-      "removedLocally": ["run-as-goal.md", "verify-on-device.md"],
+      "removedLocally": [
+        "run-as-goal.md",
+        "verify-on-device.md"
+      ],
       "files": {
         "false-friends.md": "a6e526bee7e26651ac505e515f3be0aa87a9f71b1f8fb4ccba770fd708d1829a",
         "native-patterns.md": "ca222d56944858c7608b941a4b4623ab537abfd4f6a3b9473fd15e8e96bf80a3",

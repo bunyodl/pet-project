@@ -1,5 +1,7 @@
 # Native Swift iOS apps on EAS
 
+<!-- greyball-mobile: every EAS command in this file was rewritten from an unpinned or globally installed form to `npx eas-cli@<version> …`. -->
+
 Use this path when the app runs SwiftUI or UIKit and the task is to build or distribute it with EAS. Adding React Native screens is a different task. [EAS Build supports native projects without Expo or React Native](https://docs.expo.dev/build/introduction/), but the main setup tutorials assume a React Native project.
 
 ## Keep the delivery wrapper small
@@ -145,15 +147,15 @@ Check privacy usage descriptions against the features used by the app. Set the e
 Reuse established EAS/Apple credentials. For a new setup, configure signing with `eas credentials -p ios` and select the correct team. An App Store Connect API key supports unattended submission without changing the app's owner or bundle ID.
 
 ```bash
-eas build --platform ios --profile testflight --no-wait --non-interactive
+npx eas-cli@<version> build --platform ios --profile testflight --no-wait --non-interactive
 # Record the returned build ID; verify its result and source revision.
-eas submit --platform ios --profile testflight --id BUILD_ID --non-interactive
+npx eas-cli@<version> submit --platform ios --profile testflight --id BUILD_ID --non-interactive
 ```
 
 For an IPA exported elsewhere:
 
 ```bash
-eas submit --platform ios --profile testflight --path /path/to/MyApp.ipa
+npx eas-cli@<version> submit --platform ios --profile testflight --path /path/to/MyApp.ipa
 ```
 
 Use the explicit ID when multiple builds exist. Keep the distribution scope the user requested. Follow the submission's worker logs through Apple processing, then check tester availability in App Store Connect. A successful upload does not create tester access or release the app publicly.

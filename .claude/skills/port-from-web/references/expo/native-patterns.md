@@ -1,38 +1,14 @@
 # Native patterns: redesigning web UX for native
 
-<!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-web-to-native/references/native-patterns.md), MIT licence, text in ../../../LICENSES/expo-skills.LICENSE. Only this note and the next paragraph were added; the link to the upstream SKILL.md, which is not vendored, was dropped. -->
+<!-- greyball-mobile: vendored from expo/skills@dfdebcc (plugins/expo/skills/expo-web-to-native/references/native-patterns.md), MIT licence, text in ../../../LICENSES/expo-skills.LICENSE. Changed here: the next paragraph was added; the pattern table, the paragraph before it and the test after it were removed; the introduction was shortened. -->
 
-> **In this repo** the app keeps the look and layout of production greyball.com at phone width, built with the kit in `src/shared/ui`. So the table below is not our mapping, and its closing test ("redesign until it could pass for a screen the OS shipped") is the opposite of our product rule: the mapping to follow is in `../../SKILL.md` (the `port-from-web` skill). What applies here is the section **Feel — beyond the components**, within the native behaviour the app adds to the site: swipe-back and native stack transitions, pull-to-refresh, safe areas, native keyboard handling. Anything beyond that, the task file decides.
+> **In this repo** the app keeps the look and layout of production greyball.com at phone width, built with the kit in `src/shared/ui`. Upstream, this file was a table that replaced each web pattern with an OS-styled `@expo/ui` component, ending in the test "redesign until it could pass for a screen the OS shipped". That table and its test were removed: they are the opposite of our product rule, and `@expo/ui` is not a dependency of this app. The mapping to follow is in `../../SKILL.md` (the `port-from-web` skill). What remains is the section on feel, within the native behaviour the app adds to the site: swipe-back and native stack transitions, pull-to-refresh, safe areas, native keyboard handling. Anything beyond that, the task file decides.
 
-Disclosed reference of the upstream `expo-web-to-native` skill, step 4. `false-friends.md` translates *idioms* (`div` → `View`); this translates *UX patterns* - a web interaction into its native equivalent. Step 4 isn't a port, it's this redesign.
-
-**Reach for `@expo/ui` first.** It renders real SwiftUI (iOS) and Jetpack Compose (Android), so its components look and feel *exactly* like the OS — the difference between "native-ish RN" and "indistinguishable from an app Apple/Google shipped." See the `expo-ui` skill. Drop to styled RN primitives only for what `@expo/ui` doesn't cover: custom layouts (chat bubbles, bespoke cards) and **large data lists** (`@expo/ui` `List` is a JS-thread node per item — use `FlashList`/`FlatList` for feeds). `@expo/ui` runs in **Expo Go** (SDK 56+) — no dev build needed; reach for a dev build (the `expo-dev-client` skill) only for *custom* native modules.
-
-| Web pattern | Native redesign — reach for first | Why |
-|---|---|---|
-| Top tab bar / nav links | **NativeTabs** - bottom, liquid glass on iOS 26 (`expo-router`) | Thumb-reachable, OS-native bar |
-| Page header / breadcrumb | **large-title** Stack header + header **search field** (`expo-router`) | The native screen frame |
-| In-page tabs / toggle group | **SegmentedControl** — `@expo/ui` (`community/segmented-control`) | Native segmented switch |
-| Modal / dialog | **BottomSheet** — `@expo/ui` | Sheets *are* the native modal |
-| `<select>` / dropdown | **Picker**, or long-press **MenuView** — `@expo/ui` (`community/menu`) | Native wheel / menu, no popover |
-| Accordion / "show more" | **Collapsible** — `@expo/ui` | Native disclosure |
-| Settings / short list | **List** + **FieldGroup** rows (Switch / Picker / TextInput) — `@expo/ui` | The Settings-app look |
-| Data feed / table / long list | **FlashList** / `FlatList`, virtualized + momentum | Tables don't exist on mobile; `@expo/ui` `List` isn't for big data |
-| Checkbox / toggle | **Switch** (on/off) or **Checkbox** (multi-select) — `@expo/ui` | Native control, not a styled box |
-| Date / time input | **DateTimePicker** — `@expo/ui` (`community/datetime-picker`) | Native wheel / calendar |
-| Range slider | **Slider** — `@expo/ui` | |
-| Onboarding / carousel / swipe pages | **PagerView** — `@expo/ui` (`community/pager-view`) | Native paging, not a scroll strip |
-| Refresh button / auto-poll | pull-to-refresh (`RefreshControl`) | The native refresh gesture |
-| Hover menu / tooltip | long-press **MenuView** context menu — `@expo/ui` (`community/menu`) | No hover on touch |
-| Toast / snackbar | native banner + **haptic** (`expo-haptics`) | |
-| Buttons | `@expo/ui` **Button**; `Pressable` for custom | Native press + haptics |
-| Multi-column layout | single column + tabs / stack | One thing at a time on a phone |
-
-**The test:** if a screenshot of the native screen could pass for the web version, you reskinned it. Redesign until it could pass for a screen the OS shipped.
+Reference from the upstream `expo-web-to-native` skill; only its section on feel is kept.
 
 ## Feel — beyond the components
 
-The table gets the right *components*; "native" also lives in *motion and touch* - and a web port arrives with almost none, so you must add it. The tooling is in `expo-router` (navigation/transitions) and `expo-native-ui` (motion/effects); reach for it, don't hand-roll:
+"Native" also lives in *motion and touch* - and a web port arrives with almost none, so you must add it. The tooling is in `expo-router` (navigation/transitions) and `expo-native-ui` (motion/effects); reach for it, don't hand-roll:
 
 - **Transitions for free** - use Expo Router's native-stack so push/pop, modals, and sheets animate with real platform physics; shared-element zoom via `expo-router` `zoom-transitions.md`.
 - **Motion** - Reanimated (`withSpring`/`withTiming`) + `react-native-gesture-handler` for swipes/drags → load the `expo-animation` skill (purpose gate, timing values, interruption).
