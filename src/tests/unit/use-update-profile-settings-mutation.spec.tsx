@@ -11,6 +11,17 @@ jest.mock('expo-image-manipulator', () => ({
     SaveFormat: { PNG: 'png' },
 }));
 
+const FILE_BYTES = new Uint8Array([137, 80, 78, 71]);
+
+// The native file module is absent under Jest: a fake File reading the bytes.
+jest.mock('expo-file-system', () => ({
+    File: class {
+        bytes() {
+            return Promise.resolve(new Uint8Array([137, 80, 78, 71]));
+        }
+    },
+}));
+
 const AVATAR = {
     uri: 'file:///cache/me.png',
     name: 'me.png',
@@ -65,11 +76,17 @@ describe('useUpdateProfileSettingsMutation', () => {
 
         const upload = api.callsTo('POST', '/file-management/files')[0];
         expect(upload?.body).toBeInstanceOf(FormData);
-        expect(append).toHaveBeenCalledWith('file', {
-            uri: AVATAR.uri,
+        const filePart = append.mock.calls.find(
+            ([name]) => name === 'file',
+        )?.[1];
+        expect(filePart).toEqual({
             name: 'me.png',
             type: 'image/png',
+            bytes: expect.any(Function),
         });
+        expect(
+            await (filePart as { bytes(): Promise<Uint8Array> }).bytes(),
+        ).toEqual(FILE_BYTES);
         expect(append).toHaveBeenCalledWith('destination', 'profile');
         expect(api.callsTo('POST', '/auth/update-user')[0]?.body).toEqual({
             image: UPLOADED_URL,

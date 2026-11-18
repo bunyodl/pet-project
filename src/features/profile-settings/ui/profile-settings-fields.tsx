@@ -1,4 +1,3 @@
-// biome-ignore-all lint/correctness/noReactNativeRawText: FormLabel takes string children like Label; it belongs in biome.json's skip list (GM-211 NOTES)
 import { useFormContext } from 'react-hook-form';
 import { View } from 'react-native';
 
