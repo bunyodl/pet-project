@@ -160,7 +160,7 @@ describe('submitting and editing a prediction', () => {
         api.on(
             'POST',
             '/predictions',
-            jsonFixture('prediction/create-prediction/constructed-created'),
+            jsonFixture('prediction/post-predictions/constructed-created'),
         );
         const body = {
             fightId: 910001,
@@ -178,7 +178,7 @@ describe('submitting and editing a prediction', () => {
         api.on(
             'PUT',
             '/predictions/7',
-            jsonFixture('prediction/update-prediction/constructed-updated'),
+            jsonFixture('prediction/put-prediction/constructed-updated'),
         );
         const body = {
             predictedWinnerId: 810002,
@@ -225,7 +225,7 @@ describe('signed-in reads', () => {
         api.on(
             'GET',
             PICKS_PATH,
-            jsonFixture('prediction/get-user-picks/constructed-past'),
+            jsonFixture('prediction/get-predictions-me-picks/constructed-past'),
         );
 
         const picks = await getUserPicks({
@@ -265,12 +265,14 @@ describe('signed-in reads', () => {
             'GET',
             `/predictions/event/${EVENT_SLUG}/me`,
             jsonFixture(
-                'prediction/get-user-event-predictions/constructed-two-picks',
+                'prediction/get-predictions-event-me/constructed-two-picks',
             ),
         ).on(
             'GET',
             PICKS_PATH,
-            jsonFixture('prediction/get-user-picks/constructed-empty'),
+            jsonFixture(
+                'prediction/get-predictions-me-picks/constructed-empty',
+            ),
         );
 
         const { result } = await renderHookWithProviders(() => ({
@@ -289,7 +291,7 @@ describe('signed-in reads', () => {
     it('pages picks by the number of events already received', async () => {
         await signIn();
         const active = fixture<Envelope<GetUserPicksResponse>>(
-            'prediction/get-user-picks/constructed-active',
+            'prediction/get-predictions-me-picks/constructed-active',
         );
         // The API holds three events; each answer gives the next ones.
         api.on('GET', PICKS_PATH, call => ({

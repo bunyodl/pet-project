@@ -91,7 +91,7 @@ describeSignedIn('predictions on dev', () => {
             [past, 'past'],
         ] as const) {
             const model = data(
-                `prediction/get-user-picks/constructed-${
+                `prediction/get-predictions-me-picks/constructed-${
                     response.events.length > 0 ? name : 'empty'
                 }`,
             );
@@ -117,7 +117,7 @@ describeSignedIn('predictions on dev', () => {
             shapeDiffs(
                 mine,
                 data(
-                    'prediction/get-user-event-predictions/constructed-two-picks',
+                    'prediction/get-predictions-event-me/constructed-two-picks',
                 ),
             ),
         ).toEqual([]);
