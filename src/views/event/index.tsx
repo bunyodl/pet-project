@@ -1,0 +1,62 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { RefreshControl, ScrollView, View } from 'react-native';
+
+import {
+    EventCancellationBanner,
+    EventDetailsCard,
+    type EventDetailsResponse,
+    eventQueryKeys,
+    useGetEventDetails,
+} from '@/entities/event';
+
+import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
+import { HeroBackgroundDecor } from '@/shared/ui/hero-background-decor';
+
+import { EventDetailsPageSkeleton } from './skeleton';
+
+interface EventDetailsPageProps {
+    event: EventDetailsResponse;
+}
+
+export function EventDetailsPage({ event }: EventDetailsPageProps) {
+    const queryClient = useQueryClient();
+    const refetchEvent = () =>
+        queryClient.refetchQueries({
+            queryKey: eventQueryKeys.detailsBySlug(event.slug),
+        });
+    const { refreshing, onRefresh } = usePullToRefresh(refetchEvent);
+
+    return (
+        <ScrollView
+            className="bg-background"
+            contentContainerClassName="z-20 flex-col gap-10 px-6"
+            refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
+        >
+            <View className="relative">
+                <HeroBackgroundDecor className="-top-48 left-1/2 -z-10 w-full max-w-100 shrink-0 -translate-x-1/2 overflow-visible" />
+                {event.status === 'cancelled' && <EventCancellationBanner />}
+                <EventDetailsCard eventDetails={event} />
+            </View>
+        </ScrollView>
+    );
+}
+
+interface EventDetailsDataProps {
+    slug: string;
+}
+
+export function EventDetailsData({ slug }: EventDetailsDataProps) {
+    const { data, error } = useGetEventDetails(slug);
+
+    // Saved or fresh data wins: a failed background refetch keeps it shown.
+    if (data) return <EventDetailsPage event={data.event} />;
+
+    // NotFoundView and RouteErrorView (GM-016) are not in the repo yet: until
+    // they land, a failed first load goes to the root error boundary (GM-023),
+    // as the web throws to its error page.
+    if (error) throw error;
+
+    return <EventDetailsPageSkeleton />;
+}

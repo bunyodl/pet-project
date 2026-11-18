@@ -1,0 +1,22 @@
+import { useQuery } from '@tanstack/react-query';
+
+import { useGetCurrentUser } from '@/entities/user';
+
+import { getUserPredictionProfile } from '../../api/get-user-prediction-profile.api';
+import { predictionQueryKeys } from '../query-keys';
+
+interface UseGetUserPredictionProfileOptions {
+    enabled?: boolean;
+}
+
+export function useGetUserPredictionProfile({
+    enabled = true,
+}: UseGetUserPredictionProfileOptions = {}) {
+    const { data: currentUser } = useGetCurrentUser();
+
+    return useQuery({
+        queryKey: predictionQueryKeys.profile(),
+        queryFn: getUserPredictionProfile,
+        enabled: enabled && Boolean(currentUser),
+    });
+}
