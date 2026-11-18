@@ -4,11 +4,6 @@ import { Text } from 'react-native';
 
 import { AppProviders } from '@/app-shell/providers';
 
-// The library's own Jest mock: its native module is not linked under Jest.
-jest.mock('react-native-keyboard-controller', () =>
-    require('react-native-keyboard-controller/jest'),
-);
-
 jest.mock('expo-font', () => ({
     ...jest.requireActual('expo-font'),
     useFonts: jest.fn(),

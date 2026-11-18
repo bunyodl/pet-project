@@ -22,5 +22,15 @@ setBaselineFetch(globalThis.fetch);
 jest.mock('@react-native-community/netinfo', () =>
     require('@react-native-community/netinfo/jest/netinfo-mock.js'),
 );
+// Gesture Handler's own mocks; and under the Reanimated resolver worklets is
+// its web build, whose UI runtime getter throws when Gesture Handler loads.
+require('react-native-gesture-handler/jestSetup');
+jest.mock('react-native-worklets', () => ({
+    ...jest.requireActual('react-native-worklets'),
+    getUIRuntimeHolder: () => undefined,
+}));
+jest.mock('react-native-keyboard-controller', () =>
+    require('react-native-keyboard-controller/jest'),
+);
 jest.mock('expo-secure-store', () => require('./mocks/expo-secure-store'));
 jest.mock('react-native-mmkv', () => require('./mocks/react-native-mmkv'));
