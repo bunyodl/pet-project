@@ -1,0 +1,43 @@
+import { onlineManager } from '@tanstack/react-query';
+import { renderHook } from '@testing-library/react-native';
+import { toast } from 'sonner-native';
+
+import {
+    OFFLINE_ACTION_MESSAGE,
+    requireOnline,
+    useOnlineAction,
+} from '@/shared/lib/offline/require-online';
+
+jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
+
+const toastError = jest.mocked(toast.error);
+
+describe('refusing actions offline', () => {
+    beforeEach(() => toastError.mockClear());
+
+    it('lets the action through online without a toast', () => {
+        expect(requireOnline()).toBe(true);
+        expect(toastError).not.toHaveBeenCalled();
+    });
+
+    it('refuses offline with the offline message once', () => {
+        onlineManager.setOnline(false);
+
+        expect(requireOnline()).toBe(false);
+        expect(toastError).toHaveBeenCalledTimes(1);
+        expect(toastError).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE);
+    });
+
+    it('runs the wrapped action with its arguments online only', async () => {
+        const action = jest.fn();
+        const { result } = await renderHook(() => useOnlineAction(action));
+
+        result.current('pick', 2);
+        expect(action).toHaveBeenCalledWith('pick', 2);
+
+        onlineManager.setOnline(false);
+        result.current('pick', 3);
+        expect(action).toHaveBeenCalledTimes(1);
+        expect(toastError).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE);
+    });
+});
