@@ -46,6 +46,8 @@ const result = spawnSync(
         process.execPath,
         jestBin,
         '--runInBand',
+        '--testEnvironment',
+        path.resolve(import.meta.dirname, 'live-environment.cjs'),
         '--testMatch',
         '**/src/tests/**/*.live.ts',
         '--testTimeout=30000',

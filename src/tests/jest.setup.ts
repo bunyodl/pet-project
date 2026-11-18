@@ -7,7 +7,17 @@ process.env.EXPO_PUBLIC_APP_VARIANT ??= 'development';
 
 // Runs after jest-expo's setup, so only fetch is replaced and React Native's
 // other polyfills stay. The live suite (GM_LIVE=1) keeps the real fetch.
-if (process.env.GM_LIVE !== '1') {
+const nodeFetch = (globalThis as { __nodeFetch?: typeof fetch }).__nodeFetch;
+if (process.env.GM_LIVE === '1' && nodeFetch) {
+    // Live suite: Node's fetch, not expo/fetch (stubbed under Jest). Locked,
+    // because Expo re-installs its fetch when a module imports it (it then
+    // logs 'fetch is not configurable' once and keeps this one).
+    Object.defineProperty(globalThis, 'fetch', {
+        value: nodeFetch,
+        writable: false,
+        configurable: false,
+    });
+} else if (process.env.GM_LIVE !== '1') {
     globalThis.fetch = (input, init) =>
         Promise.reject(
             new Error(
@@ -21,6 +31,16 @@ setBaselineFetch(globalThis.fetch);
 
 jest.mock('@react-native-community/netinfo', () =>
     require('@react-native-community/netinfo/jest/netinfo-mock.js'),
+);
+// Gesture Handler's own mocks; and under the Reanimated resolver worklets is
+// its web build, whose UI runtime getter throws when Gesture Handler loads.
+require('react-native-gesture-handler/jestSetup');
+jest.mock('react-native-worklets', () => ({
+    ...jest.requireActual('react-native-worklets'),
+    getUIRuntimeHolder: () => undefined,
+}));
+jest.mock('react-native-keyboard-controller', () =>
+    require('react-native-keyboard-controller/jest'),
 );
 jest.mock('expo-secure-store', () => require('./mocks/expo-secure-store'));
 jest.mock('react-native-mmkv', () => require('./mocks/react-native-mmkv'));
