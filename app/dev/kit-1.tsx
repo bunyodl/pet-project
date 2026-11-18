@@ -1,4 +1,4 @@
-// biome-ignore-all lint/correctness/noReactNativeRawText: the kit wraps string children of Button, Badge, Typography, ... in Text, but biome.json cannot know that yet (orchestrator: add them to the rule skip list)
+// biome-ignore-all lint/correctness/noReactNativeRawText: demo-only Caption helper wraps its children in Text
 import { Bell, ChevronRight, Plus, Trophy } from 'lucide-react-native';
 import { type ReactNode, useState } from 'react';
 import { ScrollView, View } from 'react-native';
