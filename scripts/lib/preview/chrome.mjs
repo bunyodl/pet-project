@@ -109,7 +109,16 @@ export async function launchChrome(chromePath) {
                 }
             });
         }
-        fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10 });
+        try {
+            fs.rmSync(profile, {
+                recursive: true,
+                force: true,
+                maxRetries: 10,
+            });
+        } catch {
+            // A Windows file lock (EPERM) leaves a temp folder behind; the
+            // run itself has finished, so it must not fail.
+        }
     };
     try {
         const port = await waitFor(
