@@ -1,9 +1,5 @@
-import { Text, View } from 'react-native';
+import { HomePlaceholderView } from '@/views/placeholder';
 
-export default function HomeScreen() {
-    return (
-        <View className="flex-1 items-center justify-center">
-            <Text className="text-foreground">Home</Text>
-        </View>
-    );
+export default function HomeRoute() {
+    return <HomePlaceholderView />;
 }
