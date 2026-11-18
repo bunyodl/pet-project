@@ -64,7 +64,9 @@ export type { EventResultsStatus } from './types/event-results-status.type';
 export type { EventStatus } from './types/event-status.type';
 export type { EventSummaryResponse } from './types/event-summary-response.type';
 // UI
+export { EventCancellationBanner } from './ui/event-cancellation-banner';
 export { EventDateBadge } from './ui/event-date-badge';
+export { EventDetailsCard } from './ui/event-details/event-details-card';
 export { EventsSliderCard } from './ui/events-slider-card';
 export {
     EventsEmptyState,
