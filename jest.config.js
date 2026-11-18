@@ -31,6 +31,8 @@ const transpiledPackages = [
 /** @type {import('jest').Config} */
 const config = {
     preset: 'jest-expo',
+    // Reanimated 4 needs its resolver, or importing it loads native worklets.
+    resolver: 'react-native-reanimated/jest/resolver',
     setupFiles: ['<rootDir>/src/tests/jest.setup.ts'],
     setupFilesAfterEnv: ['<rootDir>/src/tests/jest.setup-after-env.ts'],
     roots: ['<rootDir>/src'],
@@ -40,7 +42,7 @@ const config = {
     ],
     moduleNameMapper: {
         '^@/(.*)$': '<rootDir>/src/$1',
-        '\.css$': '<rootDir>/src/tests/mocks/style-mock.js',
+        '\\.css$': '<rootDir>/src/tests/mocks/style-mock.js',
     },
     moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'mjs', 'json'],
     transform: {
