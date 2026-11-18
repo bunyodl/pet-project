@@ -1,5 +1,18 @@
+// Declares `*.css` for this import. Expo's git-ignored expo-env.d.ts gives the
+// same, but only after Metro has run once; the typecheck runs without it.
+/// <reference types="expo/types" />
+import '../src/global.css';
+
 import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+
+import { AppProviders } from '@/app-shell/providers';
 
 export default function RootLayout() {
-    return <Stack screenOptions={{ headerShown: false }} />;
+    return (
+        <AppProviders>
+            <Stack screenOptions={{ headerShown: false }} />
+            <StatusBar style="dark" />
+        </AppProviders>
+    );
 }

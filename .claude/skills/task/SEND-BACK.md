@@ -1,20 +1,12 @@
-# Send-back: a reviewed task comes back to you
+# Send-back: reviewed task returns
 
-The branch of the [`task`](SKILL.md) skill for a builder whose task was reviewed with the verdict
-`changes-requested`. Everything in `SKILL.md` still applies; this adds what a send-back needs.
+Branch of [`task`](SKILL.md) for verdict `changes-requested`. `SKILL.md` still applies.
 
-1. **Read every round.** In the work folder, read each `reviews/GM-###-round-N.md` of your task, the
-   newest last, before touching code. The findings are your worklist.
-2. **Fix every blocker and every should-fix.** A `note` is fixed when it is cheap and in your owned
-   paths; otherwise say why not.
-3. **Use the finding's own check.** Each finding has a "Verify the fix" line: run it, or make the
-   observation it names, after your change. The next round runs the same line.
-4. **Answer, never argue with the code.** A finding you believe is wrong gets an answer with the
-   reason and the evidence. A test is never deleted, skipped or weakened to make a finding go away,
-   and a finding that needs a path outside your owned paths is reported, not patched.
-5. **Record it.** In the task file's Verification section add one line per finding id: fixed (the
-   change, and the check that shows it), fixed differently (what you did instead, and why), or not
-   fixed (why). Put the same list, one line per finding, in NOTES of your final message.
-6. **Commit** as further commits on the same branch. Earlier commits stay as they are.
+1. **Read every round**: each `reviews/GM-###-round-N.md` (work folder), newest last, before code. Findings = worklist.
+2. **Fix every blocker and should-fix.** `note`: fix if cheap and in owned paths, else say why not.
+3. **Use finding's own check**: run its "Verify the fix" line after change. Next round runs same line.
+4. **Answer, never argue with code.** Finding you think wrong → answer with reason + evidence. Never delete/skip/weaken test to clear a finding. Finding needing path outside owned paths → report, not patch.
+5. **Record**: task file Verification, one line per finding id: fixed (change + check), fixed differently (what + why), or not fixed (why). Same list in NOTES of final message.
+6. **Commit** as further commits on same branch; earlier commits stay.
 
-Done when every finding id of every round has a line, and `pnpm verify` passes on the final tree.
+Done when every finding id of every round has a line and `pnpm verify` passes on final tree.
