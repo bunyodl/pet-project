@@ -1,10 +1,14 @@
+import { SignInPage } from '@/views/auth/sign-in';
 import { AuthScreen } from '@/views/auth-shell';
-import { PlaceholderView } from '@/views/placeholder';
+
+import { RedirectIfSignedIn } from '@/entities/user';
 
 export default function SignInRoute() {
     return (
-        <AuthScreen>
-            <PlaceholderView title="Sign in" />
-        </AuthScreen>
+        <RedirectIfSignedIn>
+            <AuthScreen>
+                <SignInPage />
+            </AuthScreen>
+        </RedirectIfSignedIn>
     );
 }
