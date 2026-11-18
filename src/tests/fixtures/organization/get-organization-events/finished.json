@@ -1,0 +1,61 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "events": [
+            {
+                "id": 59928,
+                "slug": "stats-test-event-59928",
+                "fullName": "STATS TEST EVENT",
+                "name": "STATS TEST EVENT",
+                "title": null,
+                "date": null,
+                "time": null,
+                "timezone": null,
+                "startsAt": null,
+                "status": "finished",
+                "location": null,
+                "posterURI": null,
+                "bannerURI": null,
+                "ticketingURI": null,
+                "mediaLinks": []
+            },
+            {
+                "id": 59935,
+                "slug": "qa-community-predictions-results-59935",
+                "fullName": "QA Community Predictions: Results",
+                "name": "QA Community",
+                "title": "Results",
+                "date": "2026-10-04",
+                "time": "20:00:00",
+                "timezone": "Europe/Rome",
+                "startsAt": "2026-10-04T18:00:00.000Z",
+                "status": "finished",
+                "location": "QA Test Location",
+                "posterURI": null,
+                "bannerURI": null,
+                "ticketingURI": null,
+                "mediaLinks": []
+            },
+            {
+                "id": 59927,
+                "slug": "ufc-330-59927",
+                "fullName": "UFC 330",
+                "name": "UFC 330",
+                "title": "Makhachev vs. Machado Garry",
+                "date": "2026-08-15",
+                "time": "17:30:00",
+                "timezone": "America/New_York",
+                "startsAt": "2026-08-15T21:30:00.000Z",
+                "status": "finished",
+                "location": "Philadelphia, Pennsylvania, US",
+                "posterURI": null,
+                "bannerURI": null,
+                "ticketingURI": null,
+                "mediaLinks": []
+            }
+        ],
+        "eventsCount": 698
+    },
+    "timestamp": 1795023275881
+}
