@@ -1,0 +1,1 @@
+export { EventHubTable } from './ui';
