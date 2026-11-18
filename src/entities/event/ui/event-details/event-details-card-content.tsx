@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { Card } from '@/shared/ui/card';
+import { SuggestEditDialog } from '@/shared/ui/suggest-edit-dialog';
 import { TypographySmall } from '@/shared/ui/typography';
 import { cn } from '@/shared/utils/cn';
 
@@ -75,7 +76,14 @@ export function EventDetailsCardContent({
     // so the kit card's 1 px border is removed by width instead.
     return (
         <Card className="bg-surface-2 relative w-full gap-3 border-0 px-3 py-4 shadow-none">
-            {/* GM-163 adds the suggest-edit pencil here */}
+            <View className="absolute -top-3 right-4">
+                <SuggestEditDialog
+                    entityType="events"
+                    entityId={eventDetails.id}
+                    entityName={eventDetails.fullName}
+                    triggerAriaLabel="Suggest an edit for this event"
+                />
+            </View>
             <View className="flex-col gap-2">
                 {visibleRows.map((row, index) => (
                     <EventDetailsRow
