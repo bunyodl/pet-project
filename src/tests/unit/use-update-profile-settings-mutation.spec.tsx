@@ -1,0 +1,100 @@
+import { act } from '@testing-library/react-native';
+
+import { useUpdateProfileSettingsMutation } from '@/features/profile-settings';
+
+import { envelope, mockApi } from '@/tests/mocks/mock-api';
+import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
+
+jest.mock('expo-image-picker', () => ({ launchImageLibraryAsync: jest.fn() }));
+jest.mock('expo-image-manipulator', () => ({
+    ImageManipulator: { manipulate: jest.fn() },
+    SaveFormat: { PNG: 'png' },
+}));
+
+const AVATAR = {
+    uri: 'file:///cache/me.png',
+    name: 'me.png',
+    type: 'image/png' as const,
+    size: 1024,
+};
+const UPLOADED_URL =
+    'https://greyball-uploaded-files.s3.amazonaws.com/profile/me.png';
+
+function mockUpload(uploadedFileURI: string) {
+    // No recording of file-management/files yet.
+    return mockApi()
+        .on('POST', '/file-management/files', {
+            json: envelope({ uploadedFileURI }),
+        })
+        .on('POST', '/auth/update-user', { json: { status: true } });
+}
+
+async function run(
+    input: Parameters<
+        ReturnType<typeof useUpdateProfileSettingsMutation>['mutateAsync']
+    >[0],
+) {
+    const { result } = await renderHookWithProviders(() =>
+        useUpdateProfileSettingsMutation(),
+    );
+    await act(async () => {
+        await result.current.mutateAsync(input).catch(() => undefined);
+    });
+    return result.current;
+}
+
+describe('useUpdateProfileSettingsMutation', () => {
+    afterEach(() => jest.restoreAllMocks());
+
+    it('sends a nickname alone to update-user, with no upload', async () => {
+        const api = mockUpload(UPLOADED_URL);
+
+        await run({ username: 'new_name' });
+
+        expect(api.callsTo('POST', '/file-management/files')).toHaveLength(0);
+        const calls = api.callsTo('POST', '/auth/update-user');
+        expect(calls).toHaveLength(1);
+        expect(calls[0]?.body).toEqual({ username: 'new_name' });
+    });
+
+    it('uploads the avatar, then saves the returned URL', async () => {
+        const append = jest.spyOn(FormData.prototype, 'append');
+        const api = mockUpload(UPLOADED_URL);
+
+        await run({ avatar: AVATAR });
+
+        const upload = api.callsTo('POST', '/file-management/files')[0];
+        expect(upload?.body).toBeInstanceOf(FormData);
+        expect(append).toHaveBeenCalledWith('file', {
+            uri: AVATAR.uri,
+            name: 'me.png',
+            type: 'image/png',
+        });
+        expect(append).toHaveBeenCalledWith('destination', 'profile');
+        expect(api.callsTo('POST', '/auth/update-user')[0]?.body).toEqual({
+            image: UPLOADED_URL,
+        });
+    });
+
+    it('refuses an uploaded URL on a foreign host and saves nothing', async () => {
+        const api = mockUpload('https://evil.example/profile/me.png');
+
+        const mutation = await run({ avatar: AVATAR });
+
+        expect(mutation.error?.message).toBe(
+            'We could not process your profile picture. Please try uploading it again.',
+        );
+        expect(api.callsTo('POST', '/auth/update-user')).toHaveLength(0);
+    });
+
+    it('shows the message of a rejected update', async () => {
+        mockApi().on('POST', '/auth/update-user', {
+            status: 400,
+            json: { code: 'USERNAME_IS_ALREADY_TAKEN', message: 'Taken' },
+        });
+
+        const mutation = await run({ username: 'taken' });
+
+        expect(mutation.error?.message).toBe('Taken');
+    });
+});
