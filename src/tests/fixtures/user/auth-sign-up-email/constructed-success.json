@@ -1,0 +1,12 @@
+{
+    "token": "redacted",
+    "user": {
+        "id": "42",
+        "email": "ace@example.com",
+        "name": "Ace Fan",
+        "image": null,
+        "emailVerified": false,
+        "createdAt": "2026-11-18T20:05:16.155Z",
+        "updatedAt": "2026-11-18T20:05:16.155Z"
+    }
+}
