@@ -1,0 +1,9 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "eventsCount": 0,
+        "events": []
+    },
+    "timestamp": 1795023281721
+}

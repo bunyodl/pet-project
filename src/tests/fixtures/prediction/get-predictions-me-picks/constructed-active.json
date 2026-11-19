@@ -1,0 +1,206 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "eventsCount": 2,
+        "events": [
+            {
+                "id": 710001,
+                "name": "Constructed Fight Night 1",
+                "slug": "constructed-fight-night-1",
+                "date": "2026-12-12",
+                "time": "19:00:00",
+                "predictionsEnabled": true,
+                "fights": [
+                    {
+                        "id": 910001,
+                        "type": "Main Event",
+                        "lead": null,
+                        "finishedAtRound": null,
+                        "finishedAtTime": null,
+                        "fightResult": null,
+                        "winnerId": null,
+                        "predictionsEnabled": true,
+                        "fighter1Card": {
+                            "id": 810001,
+                            "fullName": "Test Fighter One",
+                            "slug": "test-fighter-one-810001",
+                            "nickname": null,
+                            "fightPicURI": "https://greyball-files.s3.amazonaws.com/fighters/constructed-810001.jpeg",
+                            "stats": {
+                                "wins": 8,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "fighter2Card": {
+                            "id": 810002,
+                            "fullName": "Test Fighter Two",
+                            "slug": "test-fighter-two-810002",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 6,
+                                "losses": 2,
+                                "draws": 1
+                            }
+                        },
+                        "prediction": {
+                            "predictedWinnerId": 810001,
+                            "predictedMethod": "KO/TKO",
+                            "isWinnerCorrect": null,
+                            "isMethodCorrect": null,
+                            "isUnderdogPick": null,
+                            "xpEarned": 0,
+                            "isVoided": false,
+                            "resolvedAt": null
+                        }
+                    },
+                    {
+                        "id": 910002,
+                        "type": "Main Card",
+                        "lead": null,
+                        "finishedAtRound": null,
+                        "finishedAtTime": null,
+                        "fightResult": null,
+                        "winnerId": null,
+                        "predictionsEnabled": false,
+                        "fighter1Card": {
+                            "id": 810003,
+                            "fullName": "Test Fighter Three",
+                            "slug": "test-fighter-three-810003",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 5,
+                                "losses": 5,
+                                "draws": 0
+                            }
+                        },
+                        "fighter2Card": {
+                            "id": 810004,
+                            "fullName": "Test Fighter Four",
+                            "slug": "test-fighter-four-810004",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 4,
+                                "losses": 3,
+                                "draws": 0
+                            }
+                        },
+                        "prediction": {
+                            "predictedWinnerId": 810004,
+                            "predictedMethod": "Decision",
+                            "isWinnerCorrect": null,
+                            "isMethodCorrect": null,
+                            "isUnderdogPick": null,
+                            "xpEarned": 0,
+                            "isVoided": false,
+                            "resolvedAt": null
+                        }
+                    },
+                    {
+                        "id": 910003,
+                        "type": "Preliminary Card",
+                        "lead": "Opponent withdrew",
+                        "finishedAtRound": null,
+                        "finishedAtTime": null,
+                        "fightResult": "Cancelled",
+                        "winnerId": null,
+                        "predictionsEnabled": true,
+                        "fighter1Card": {
+                            "id": 810005,
+                            "fullName": "Test Fighter Five",
+                            "slug": "test-fighter-five-810005",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 3,
+                                "losses": 0,
+                                "draws": 0
+                            }
+                        },
+                        "fighter2Card": {
+                            "id": 810006,
+                            "fullName": "Test Fighter Six",
+                            "slug": "test-fighter-six-810006",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 2,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "prediction": {
+                            "predictedWinnerId": 810005,
+                            "predictedMethod": "Submission",
+                            "isWinnerCorrect": null,
+                            "isMethodCorrect": null,
+                            "isUnderdogPick": null,
+                            "xpEarned": 0,
+                            "isVoided": false,
+                            "resolvedAt": null
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 710002,
+                "name": "Constructed Fight Night 0",
+                "slug": "constructed-fight-night-0",
+                "date": "2026-11-21",
+                "time": null,
+                "predictionsEnabled": false,
+                "fights": [
+                    {
+                        "id": 910004,
+                        "type": "Main Event",
+                        "lead": null,
+                        "finishedAtRound": null,
+                        "finishedAtTime": null,
+                        "fightResult": null,
+                        "winnerId": null,
+                        "predictionsEnabled": false,
+                        "fighter1Card": {
+                            "id": 810007,
+                            "fullName": "Test Fighter Seven",
+                            "slug": "test-fighter-seven-810007",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 10,
+                                "losses": 4,
+                                "draws": 2
+                            }
+                        },
+                        "fighter2Card": {
+                            "id": 810008,
+                            "fullName": "Test Fighter Eight",
+                            "slug": "test-fighter-eight-810008",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 9,
+                                "losses": 4,
+                                "draws": 0
+                            }
+                        },
+                        "prediction": {
+                            "predictedWinnerId": null,
+                            "predictedMethod": "Draw",
+                            "isWinnerCorrect": null,
+                            "isMethodCorrect": null,
+                            "isUnderdogPick": null,
+                            "xpEarned": 0,
+                            "isVoided": false,
+                            "resolvedAt": null
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "timestamp": 1795023281721
+}

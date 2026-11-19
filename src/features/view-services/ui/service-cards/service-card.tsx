@@ -1,7 +1,8 @@
+import type { ComponentType } from 'react';
 import { View } from 'react-native';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
-import { Icon, type IconProps } from '@/shared/ui/icon';
+import { Icon } from '@/shared/ui/icon';
 import {
     AthletesIcon,
     CoachesIcon,
@@ -14,15 +15,13 @@ import { cn } from '@/shared/utils/cn';
 
 import type { Service } from '../../model/services-data';
 
-// Kit `Icon` types `size` as number | string, the shared icons as number; it
-// hands them the number `size-6` resolves to.
-const iconMap = {
+const iconMap: Record<string, ComponentType<{ size?: number }>> = {
     users: AthletesIcon,
     trophy: EventOrganizersIcon,
     whistle: CoachesIcon,
     monitor: DesktopIcon,
     megaphone: MiscellaneousIcon,
-} as Record<string, IconProps['as']>;
+};
 
 interface ServiceCardProps {
     service: Service;

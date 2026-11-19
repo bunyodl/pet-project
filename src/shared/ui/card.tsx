@@ -1,4 +1,4 @@
-import type * as React from 'react';
+import * as React from 'react';
 import { View } from 'react-native';
 
 import { TextClassContext, wrapTextChildren } from '@/shared/ui/text';
@@ -22,8 +22,20 @@ function Card({ className, ...props }: CardProps) {
     );
 }
 
-function CardHeader({ className, ...props }: CardProps) {
-    return <View className={cn('flex-col gap-2 px-6', className)} {...props} />;
+// Web is a two-row grid, so a title-only header keeps an empty 8px row.
+function CardHeader({ className, children, ...props }: CardProps) {
+    return (
+        <View
+            className={cn(
+                'flex-col gap-2 px-6',
+                React.Children.count(children) === 1 && 'pb-2',
+                className,
+            )}
+            {...props}
+        >
+            {children}
+        </View>
+    );
 }
 
 function CardTitle({
