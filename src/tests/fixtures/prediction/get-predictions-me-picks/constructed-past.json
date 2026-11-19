@@ -1,0 +1,240 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "eventsCount": 1,
+        "events": [
+            {
+                "id": 710003,
+                "name": "Constructed Fight Night -1",
+                "slug": "constructed-fight-night-minus-1",
+                "date": "2026-10-10",
+                "time": "19:00:00",
+                "predictionsEnabled": false,
+                "fights": [
+                    {
+                        "id": 920001,
+                        "type": "Main Event",
+                        "lead": "KO/TKO, Punches",
+                        "finishedAtRound": 2,
+                        "finishedAtTime": "03:30",
+                        "fightResult": "KO/TKO",
+                        "winnerId": 820001,
+                        "predictionsEnabled": false,
+                        "fighter1Card": {
+                            "id": 820001,
+                            "fullName": "Test Fighter 1",
+                            "slug": "test-fighter-1-820001",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 1,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "fighter2Card": {
+                            "id": 820002,
+                            "fullName": "Test Fighter 2",
+                            "slug": "test-fighter-2-820002",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 2,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "prediction": {
+                            "predictedWinnerId": 820001,
+                            "predictedMethod": "KO/TKO",
+                            "isWinnerCorrect": true,
+                            "isMethodCorrect": true,
+                            "isUnderdogPick": false,
+                            "xpEarned": 25,
+                            "isVoided": false,
+                            "resolvedAt": "2026-10-11T04:30:00.000Z"
+                        }
+                    },
+                    {
+                        "id": 920002,
+                        "type": "Co-Main Event",
+                        "lead": "Decision, Points",
+                        "finishedAtRound": 3,
+                        "finishedAtTime": null,
+                        "fightResult": "Decision",
+                        "winnerId": 820003,
+                        "predictionsEnabled": false,
+                        "fighter1Card": {
+                            "id": 820003,
+                            "fullName": "Test Fighter 3",
+                            "slug": "test-fighter-3-820003",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 3,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "fighter2Card": {
+                            "id": 820004,
+                            "fullName": "Test Fighter 4",
+                            "slug": "test-fighter-4-820004",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 4,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "prediction": {
+                            "predictedWinnerId": 820003,
+                            "predictedMethod": "Submission",
+                            "isWinnerCorrect": true,
+                            "isMethodCorrect": false,
+                            "isUnderdogPick": true,
+                            "xpEarned": 10,
+                            "isVoided": false,
+                            "resolvedAt": "2026-10-11T04:30:00.000Z"
+                        }
+                    },
+                    {
+                        "id": 920003,
+                        "type": "Main Card",
+                        "lead": "Submission, Anaconda Choke",
+                        "finishedAtRound": 2,
+                        "finishedAtTime": "03:30",
+                        "fightResult": "Submission",
+                        "winnerId": 820006,
+                        "predictionsEnabled": false,
+                        "fighter1Card": {
+                            "id": 820005,
+                            "fullName": "Test Fighter 5",
+                            "slug": "test-fighter-5-820005",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 5,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "fighter2Card": {
+                            "id": 820006,
+                            "fullName": "Test Fighter 6",
+                            "slug": "test-fighter-6-820006",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 6,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "prediction": {
+                            "predictedWinnerId": 820005,
+                            "predictedMethod": "Decision",
+                            "isWinnerCorrect": false,
+                            "isMethodCorrect": false,
+                            "isUnderdogPick": false,
+                            "xpEarned": 0,
+                            "isVoided": false,
+                            "resolvedAt": "2026-10-11T04:30:00.000Z"
+                        }
+                    },
+                    {
+                        "id": 920004,
+                        "type": "Main Card",
+                        "lead": "Accidental eye poke",
+                        "finishedAtRound": 2,
+                        "finishedAtTime": "03:30",
+                        "fightResult": "No Contest",
+                        "winnerId": null,
+                        "predictionsEnabled": false,
+                        "fighter1Card": {
+                            "id": 820007,
+                            "fullName": "Test Fighter 7",
+                            "slug": "test-fighter-7-820007",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 7,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "fighter2Card": {
+                            "id": 820008,
+                            "fullName": "Test Fighter 8",
+                            "slug": "test-fighter-8-820008",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 8,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "prediction": {
+                            "predictedWinnerId": 820007,
+                            "predictedMethod": "KO/TKO",
+                            "isWinnerCorrect": null,
+                            "isMethodCorrect": null,
+                            "isUnderdogPick": null,
+                            "xpEarned": 0,
+                            "isVoided": true,
+                            "resolvedAt": "2026-10-11T04:30:00.000Z"
+                        }
+                    },
+                    {
+                        "id": 920005,
+                        "type": "Preliminary Card",
+                        "lead": "Decision, Draw",
+                        "finishedAtRound": 3,
+                        "finishedAtTime": null,
+                        "fightResult": "Draw",
+                        "winnerId": null,
+                        "predictionsEnabled": false,
+                        "fighter1Card": {
+                            "id": 820009,
+                            "fullName": "Test Fighter 9",
+                            "slug": "test-fighter-9-820009",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 9,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "fighter2Card": {
+                            "id": 820010,
+                            "fullName": "Test Fighter 10",
+                            "slug": "test-fighter-10-820010",
+                            "nickname": null,
+                            "fightPicURI": null,
+                            "stats": {
+                                "wins": 10,
+                                "losses": 1,
+                                "draws": 0
+                            }
+                        },
+                        "prediction": {
+                            "predictedWinnerId": 820010,
+                            "predictedMethod": "Decision",
+                            "isWinnerCorrect": false,
+                            "isMethodCorrect": false,
+                            "isUnderdogPick": false,
+                            "xpEarned": 0,
+                            "isVoided": false,
+                            "resolvedAt": "2026-10-11T04:30:00.000Z"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "timestamp": 1795023281721
+}

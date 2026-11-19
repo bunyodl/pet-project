@@ -1,12 +1,11 @@
 import { useLocalSearchParams } from 'expo-router';
 
-import { PlaceholderView } from '@/views/placeholder';
+import { OrganizationDetailsPage } from '@/views/organization';
 
 export default function OrganizationRoute() {
     const { organizationSlug } = useLocalSearchParams<{
         organizationSlug: string;
     }>();
-    return (
-        <PlaceholderView title="Organization" params={{ organizationSlug }} />
-    );
+
+    return <OrganizationDetailsPage slug={organizationSlug} />;
 }

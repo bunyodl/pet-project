@@ -1,5 +1,5 @@
-import { HomePlaceholderView } from '@/views/placeholder';
+import { HomePage } from '@/views/home';
 
 export default function HomeRoute() {
-    return <HomePlaceholderView />;
+    return <HomePage />;
 }
