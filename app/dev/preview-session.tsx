@@ -16,6 +16,7 @@ import { View } from 'react-native';
 
 import type { components, operations } from '@/shared/api/generated/api.prod';
 import type { UserDetails } from '@/shared/lib/session/auth-client';
+import { markPreviewSession } from '@/shared/lib/session/preview-session';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 import { getSafeRedirectPath } from '@/shared/utils/get-safe-redirect-path';
 
@@ -113,6 +114,8 @@ export default function PreviewSession() {
     useEffect(() => {
         // The saved cache restores first, so it cannot land over the seed.
         if (isRestoring) return;
+        // Before the seed: the start-up cleanup skips a marked preview.
+        markPreviewSession();
         seed(queryClient, { streak, google, avatar });
         router.replace(targetPath(to) as Href);
     }, [isRestoring, queryClient, router, to, streak, google, avatar]);
