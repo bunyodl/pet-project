@@ -1,0 +1,23 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "updatedPrediction": {
+            "id": 5001,
+            "userId": 42,
+            "eventId": 710001,
+            "fightId": 910001,
+            "predictedWinnerId": 810002,
+            "predictedMethod": "Submission",
+            "isWinnerCorrect": null,
+            "isMethodCorrect": null,
+            "isUnderdogPick": null,
+            "xpEarned": 0,
+            "resolvedAt": null,
+            "voidedAt": null,
+            "createdAt": "2026-11-19T10:00:00.000Z",
+            "updatedAt": "2026-11-19T10:05:00.000Z"
+        }
+    },
+    "timestamp": 1795023281721
+}

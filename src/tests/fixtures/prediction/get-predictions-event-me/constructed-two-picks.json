@@ -1,0 +1,22 @@
+{
+    "code": 200,
+    "message": "Success.",
+    "data": {
+        "eventId": 710001,
+        "predictions": [
+            {
+                "predictionId": 5001,
+                "fightId": 910001,
+                "predictedWinnerId": 810001,
+                "predictedMethod": "KO/TKO"
+            },
+            {
+                "predictionId": 5002,
+                "fightId": 910002,
+                "predictedWinnerId": 810004,
+                "predictedMethod": "Decision"
+            }
+        ]
+    },
+    "timestamp": 1795023281721
+}
