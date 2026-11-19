@@ -10,6 +10,7 @@ import {
     QUERY_CACHE_STORAGE_KEY,
     saveQueryCacheNow,
 } from '@/shared/lib/offline/query-persistence';
+import { markPreviewSession } from '@/shared/lib/session/preview-session';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
     endSession,
@@ -150,5 +151,24 @@ describe('SessionProvider', () => {
             expect(screen.getByText('signed out')).toBeOnTheScreen(),
         );
         expect(await savedQueries()).toEqual(AFTER_SESSION_END);
+    });
+
+    // Last on purpose: the preview mark lasts for the rest of the file.
+    it('keeps a marked preview user that has no cookie', async () => {
+        const queryClient = createTestQueryClient();
+        queryClient.setQueryData(['user', 'me'], user);
+        markPreviewSession();
+
+        await renderWithProviders(
+            <SessionProvider>
+                <CurrentUser />
+            </SessionProvider>,
+            { queryClient },
+        );
+        // Lets a wrongly running cleanup finish its work.
+        await new Promise(resolve => setTimeout(resolve, 0));
+
+        expect(screen.getByText(user.username)).toBeOnTheScreen();
+        expect(queryClient.getQueryData(['user', 'me'])).toEqual(user);
     });
 });

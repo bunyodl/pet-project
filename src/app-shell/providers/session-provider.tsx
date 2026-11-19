@@ -3,6 +3,7 @@ import { type ReactNode, useEffect } from 'react';
 
 import { reportError } from '@/shared/lib/error-reporter';
 import { clearPrivateData } from '@/shared/lib/session/clear-private-data';
+import { isPreviewSession } from '@/shared/lib/session/preview-session';
 import {
     getSessionCookie,
     onSessionEnded,
@@ -31,7 +32,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         let cancelled = false;
         void getSessionCookie()
             .then(cookie => {
-                if (cancelled || cookie) return;
+                if (cancelled || cookie || isPreviewSession()) return;
                 if (!queryClient.getQueryData(userQueryKeys.me())) return;
                 return clearPrivateData(queryClient);
             })
