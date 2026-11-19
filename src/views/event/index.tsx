@@ -1,6 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
+import { NotFoundView } from '@/views/not-found';
+import { RouteErrorView } from '@/views/route-error';
+
 import { EventFightsResultList } from '@/widgets/prediction/event-list';
 
 import {
@@ -13,6 +16,7 @@ import {
 
 import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
 import { HeroBackgroundDecor } from '@/shared/ui/hero-background-decor';
+import { isNotFoundError } from '@/shared/utils/handle-api-error';
 
 import { EventDetailsPageSkeleton } from './skeleton';
 
@@ -51,15 +55,16 @@ interface EventDetailsDataProps {
 }
 
 export function EventDetailsData({ slug }: EventDetailsDataProps) {
-    const { data, error } = useGetEventDetails(slug);
+    const { data, error, refetch } = useGetEventDetails(slug);
 
     // Saved or fresh data wins: a failed background refetch keeps it shown.
     if (data) return <EventDetailsPage event={data.event} />;
 
-    // NotFoundView and RouteErrorView (GM-016) are not in the repo yet: until
-    // they land, a failed first load goes to the root error boundary (GM-023),
-    // as the web throws to its error page.
-    if (error) throw error;
+    if (error) {
+        if (isNotFoundError(error)) return <NotFoundView />;
+
+        return <RouteErrorView onRetry={() => void refetch()} />;
+    }
 
     return <EventDetailsPageSkeleton />;
 }
