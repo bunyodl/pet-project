@@ -19,6 +19,8 @@ export { getOrganizations } from './api/get-organizations.api';
 export { useGetOrganizationDetails } from './hooks/use-get-organization-details';
 export { useGetOrganizationEvents } from './hooks/use-get-organization-events';
 export { useGetOrganizationEventsInfinite } from './hooks/use-get-organization-events-infinite';
+// Lib
+export { buildOrganizationAboutText } from './lib/build-organization-description';
 export { organizationQueryKeys } from './model/query-keys';
 // Types
 export type { OrganizationDetailsResponse } from './types/organization-details-response.type';
@@ -27,3 +29,7 @@ export type {
     OrganizationEventResponse,
 } from './types/organization-event-responses.type';
 export type { OrganizationMediaLinkResponse } from './types/organization-media-link-response.type';
+// UI
+export { OrganizationEventsSlider } from './ui/organization-events-slider';
+export { OrganizationHeader } from './ui/organization-header';
+export { OrganizationUpcomingEventsSlider } from './ui/organization-upcoming-events-slider';
