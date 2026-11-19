@@ -34,6 +34,7 @@ export {
 export { getFighterDisplayName } from './lib/get-fighter-display-name';
 export { getFightingRecordKey } from './lib/get-fighting-record-key';
 export { parseFightWeight } from './lib/parse-fight-weight';
+export { sortFightsByDateDesc } from './lib/sort-fights-by-date-desc';
 export { fighterQueryKeys } from './model/query-keys';
 export type { FightDetailsResponse } from './types/fight-details-response.type';
 export type { FightDiscipline } from './types/fight-discipline.type';
@@ -66,4 +67,8 @@ export { FighterDetailsCardMobileHeader } from './ui/fighter-details-card/fighte
 export { FighterDetailsCardStatsTabs } from './ui/fighter-details-card/fighter-details-card-stats-tabs';
 export { FighterDetailsMobileContent } from './ui/fighter-details-card/fighter-details-mobile-content';
 export { FighterStatsBarChart } from './ui/fighter-details-card/fighter-stats-bar-chart';
+export { FighterDetailsFights } from './ui/fighter-details-fights/fighter-details-fights';
+export { FighterDetailsMediaLink } from './ui/fighter-details-fights/fighter-details-media-link';
+export { FighterDetailsPreviousFights } from './ui/fighter-details-fights/fighter-details-previous-fights';
+export { FighterDetailsScheduledFight } from './ui/fighter-details-fights/fighter-details-scheduled-fight';
 export { FighterFlag } from './ui/fighter-flag';
