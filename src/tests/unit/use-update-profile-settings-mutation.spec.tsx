@@ -1,4 +1,4 @@
-import { act } from '@testing-library/react-native';
+import { act, waitFor } from '@testing-library/react-native';
 
 import { useUpdateProfileSettingsMutation } from '@/features/profile-settings';
 
@@ -51,7 +51,7 @@ async function run(
     await act(async () => {
         await result.current.mutateAsync(input).catch(() => undefined);
     });
-    return result.current;
+    return result;
 }
 
 describe('useUpdateProfileSettingsMutation', () => {
@@ -98,8 +98,10 @@ describe('useUpdateProfileSettingsMutation', () => {
 
         const mutation = await run({ avatar: AVATAR });
 
-        expect(mutation.error?.message).toBe(
-            'We could not process your profile picture. Please try uploading it again.',
+        await waitFor(() =>
+            expect(mutation.current.error?.message).toBe(
+                'We could not process your profile picture. Please try uploading it again.',
+            ),
         );
         expect(api.callsTo('POST', '/auth/update-user')).toHaveLength(0);
     });
@@ -112,6 +114,8 @@ describe('useUpdateProfileSettingsMutation', () => {
 
         const mutation = await run({ username: 'taken' });
 
-        expect(mutation.error?.message).toBe('Taken');
+        await waitFor(() =>
+            expect(mutation.current.error?.message).toBe('Taken'),
+        );
     });
 });
