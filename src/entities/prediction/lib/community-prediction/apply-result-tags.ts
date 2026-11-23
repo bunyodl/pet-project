@@ -6,7 +6,6 @@ import type { PredictionOutcomeKey } from '../../types/prediction-outcome-key.ty
 import type { CommunityPredictionUserPick } from './community-prediction-user-pick';
 import { getOutcomeOptionId } from './get-outcome-option-id';
 
-// Without a result outcome (Result Unspecified) the pick is shown neutral.
 function getPickGrade({
     resultOutcome,
     isResultOption,
@@ -42,7 +41,6 @@ export function applyResultTags({
               },
           })
         : null;
-    // A tied community (more than one top outcome) has no single pick to tag
     const [singleTopOutcome] = prediction.topOutcomes;
     const communityOptionId =
         prediction.topOutcomes.length === 1 && singleTopOutcome

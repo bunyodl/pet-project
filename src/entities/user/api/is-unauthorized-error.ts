@@ -1,4 +1,3 @@
-/** Detects a 401 surfaced as a thrown error by the API client. */
 export function isUnauthorizedError(error: unknown): boolean {
     return Boolean(
         error &&

@@ -57,9 +57,7 @@ interface SearchResultsPopoverProps {
     onActiveTabChange: (tab: TabValue) => void;
     isOpen: boolean;
     onOpenChange: (open: boolean) => void;
-    /** Whether user has typed enough characters to search */
     hasSearchQuery?: boolean;
-    /** The search box the panel opens under */
     children: ReactNode;
 }
 
@@ -72,9 +70,7 @@ function measureInto(
     });
 }
 
-// Web: a non-modal Radix popover anchored to the search box. The app draws
-// the panel in the portal host, placed from the box's window frame. Four
-// press layers around the box close it, so the box keeps focus and keyboard.
+// Four press layers around the box close the panel, so the box keeps focus and the keyboard.
 export function SearchResultsPopover({
     isOpen,
     onOpenChange,

@@ -45,7 +45,7 @@ function Skeleton({
         <Animated.View
             aria-hidden
             style={[pulse, style]}
-            className={cn('bg-accent rounded-md', className)}
+            className={cn('bg-surface rounded-md', className)}
             {...props}
         />
     );

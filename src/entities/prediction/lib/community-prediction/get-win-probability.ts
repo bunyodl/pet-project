@@ -3,7 +3,6 @@ import type { FightDetailsResponse } from '@/entities/fighter';
 import type { CommunityPredictionWinProbability } from '../../model/community-prediction-view';
 import type { CommunityPrediction } from '../../types/community-prediction.type';
 
-// The API may list the two fighters in either order.
 export function getWinProbability({
     fight,
     prediction,

@@ -5,13 +5,6 @@ interface ShouldReduceFighterOpacityParams {
     border: FighterBorderMode;
 }
 
-/**
- * Half opacity for a fighter column.
- *
- * Before a result, the fighter the user did not pick is dimmed. After a
- * result, only the fighter who lost stays dimmed so the winner returns to
- * full opacity. Draw and no contest leave both columns full.
- */
 export function shouldReduceFighterOpacity({
     isDimmed,
     border,

@@ -13,7 +13,6 @@ interface UseGetOrganizationEventsOptions {
     enabled?: boolean;
 }
 
-// One page of organization events; web loads it in a server component.
 export function useGetOrganizationEvents(
     params: GetOrganizationEventsRequest,
     options?: UseGetOrganizationEventsOptions,

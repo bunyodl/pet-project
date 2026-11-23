@@ -8,10 +8,6 @@ export interface FighterDetailField {
     formatter?: (value: string | null) => string | null;
 }
 
-/**
- * Configuration for fighter detail fields to display.
- * Order determines display order in the card.
- */
 export const FIGHTER_DETAIL_FIELDS: FighterDetailField[] = [
     { label: 'Nickname', key: 'nickname' },
     { label: 'Age', key: 'age' },
