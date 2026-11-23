@@ -1,8 +1,6 @@
 {
     "src/shared/hooks/use-carousel-near-end-infinite-scroll.ts": "shared",
-    "src/shared/hooks/use-feature.ts": "shared",
     "src/shared/hooks/use-intro-seen.ts": "views/launch",
-    "src/shared/hooks/use-is-online.ts": "shared",
     "src/shared/hooks/use-mark-intro-seen-on-exit.ts": "views/launch",
     "src/shared/hooks/use-online-action.ts": "features/auth-google",
     "src/shared/hooks/use-password-validation.ts": "shared",

@@ -16,7 +16,6 @@
     ],
     "hook-location": [
         "src/shared/ui/floating-label-input/lib/hooks/use-floating-label.ts",
-        "src/widgets/event-hub-table/model/use-events-hub-filters.ts",
         "src/widgets/scheduled-events-section/lib/use-fightweek-events-bootstrap.ts"
     ],
     "lib-tsx": [],

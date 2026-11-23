@@ -10,8 +10,7 @@
         "src/shared/assets/svg/tier-champion.tsx": 156,
         "src/shared/assets/svg/tier-hall-of-famer.tsx": 230,
         "src/views/fighter/skeleton.tsx": 168,
-        "src/views/organization/index.tsx": 190,
-        "src/widgets/event-hub-table/ui/event-hub-table-mobile.tsx": 154
+        "src/views/organization/index.tsx": 190
     },
     "app": {
         "app/(site)/_layout.tsx": 51
