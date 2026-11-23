@@ -81,7 +81,6 @@ interface TrackPredictionModeOnParams {
     isAuthenticated: boolean;
 }
 
-/** User activated Prediction Mode on an event page. */
 export function trackPredictionModeOn({
     eventId,
     status,
@@ -103,7 +102,6 @@ interface TrackPredictionPickStartParams {
     isAuthenticated: boolean;
 }
 
-/** User opened the prediction picker for a fight. */
 export function trackPredictionPickStart({
     eventId,
     fightId,
@@ -130,7 +128,6 @@ interface TrackPredictionSubmitParams {
     isAuthenticated: boolean;
 }
 
-/** Prediction was successfully saved (created or updated). */
 export function trackPredictionSubmit({
     eventId,
     fightId,

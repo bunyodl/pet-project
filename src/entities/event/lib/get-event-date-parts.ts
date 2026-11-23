@@ -2,9 +2,7 @@ import { getDateOnlyParts } from '@/shared/utils/date-only';
 
 export interface EventDateTimeSource {
     date: string | null;
-    /** Event start time as recorded by the API; null when the start time is TBA. */
     time: string | null;
-    /** Absolute start instant in UTC. When `time` is null it only marks the event day. */
     startsAt: string | null;
 }
 
@@ -14,13 +12,6 @@ export interface EventDateParts {
     day: number;
 }
 
-/**
- * Year/short-month/day of an event's start in the viewer's timezone, for the
- * date badge. Falls back to the announced calendar date when the start time is
- * TBA, so the badge day always matches what formatEventDateTime shows.
- *
- * `timeZone` overrides the runtime timezone (used in tests).
- */
 export function getEventDateParts(
     event: EventDateTimeSource,
     timeZone?: string,

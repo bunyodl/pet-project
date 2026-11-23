@@ -17,9 +17,6 @@ function formatOrganizationName(
     return alias && alias !== fullName ? `${fullName} (${alias})` : fullName;
 }
 
-/**
- * Descriptive phrases about the organization, e.g. "based in Las Vegas".
- */
 function buildOrganizationFacts({
     headquarters,
     foundedOn,
@@ -46,12 +43,6 @@ function buildOrganizationFacts({
     return facts;
 }
 
-/**
- * Builds visible about copy for the organization page body.
- *
- * Returns null when the API exposes no distinguishing facts, so pages are not
- * filled with boilerplate that repeats across every organization.
- */
 export function buildOrganizationAboutText({
     fullName,
     alias,
