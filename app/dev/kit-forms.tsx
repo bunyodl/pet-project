@@ -164,7 +164,7 @@ function Checks() {
                 checked={trust}
                 onCheckedChange={setTrust}
             />
-            <Button size="2xl" shape="greyball" disabled={!saved}>
+            <Button size="cta" disabled={!saved}>
                 Continue
             </Button>
         </View>
