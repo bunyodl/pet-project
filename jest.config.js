@@ -31,6 +31,7 @@ const transpiledPackages = [
 /** @type {import('jest').Config} */
 const config = {
     preset: 'jest-expo',
+    clearMocks: true,
     // Reanimated 4 needs its resolver, or importing it loads native worklets.
     resolver: 'react-native-reanimated/jest/resolver',
     setupFiles: ['<rootDir>/src/tests/jest.setup.ts'],

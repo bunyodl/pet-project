@@ -5,6 +5,8 @@ import {
     timeoutManager,
 } from '@tanstack/react-query';
 
+import { __reset as resetClipboard } from './mocks/expo-clipboard';
+import { __reset as resetNotifications } from './mocks/expo-notifications';
 import { __reset as resetSecureStore } from './mocks/expo-secure-store';
 import { resetMockApi } from './mocks/mock-api';
 import { __reset as resetMmkv } from './mocks/react-native-mmkv';
@@ -23,6 +25,8 @@ timeoutManager.setTimeoutProvider({
 afterEach(async () => {
     resetMockApi();
     resetSecureStore();
+    resetClipboard();
+    resetNotifications();
     resetMmkv();
     await AsyncStorage.clear();
     onlineManager.setOnline(true);
