@@ -10,7 +10,7 @@
     "scripts": {
         "dev": "expo start",
         "start": "expo start",
-        "lint": "biome lint .",
+        "lint": "biome lint --error-on-warnings .",
         "format": "biome check --write .",
         "format:check": "biome check .",
         "typecheck": "tsc --noEmit",
