@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 // Every class is written out in full: Tailwind compiles only the class names
 // it finds literally in the source.

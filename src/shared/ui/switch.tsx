@@ -7,8 +7,8 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { easing, motion } from '@/shared/config/motion';
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type SwitchProps = {
     checked: boolean;

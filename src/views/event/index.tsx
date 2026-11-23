@@ -13,10 +13,10 @@ import {
     useGetEventDetails,
 } from '@/entities/event';
 
+import { isNotFoundError } from '@/shared/api/handle-api-error';
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { HeroBackgroundDecor } from '@/shared/ui/hero-background-decor';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
-import { isNotFoundError } from '@/shared/utils/handle-api-error';
 
 import { EventDetailsPageSkeleton } from './skeleton';
 

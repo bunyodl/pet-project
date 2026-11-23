@@ -14,9 +14,9 @@ import {
     type UseInfiniteEntityQueryResult,
     useInfiniteEntityQuery,
 } from '@/shared/hooks/use-infinite-entity-query';
-import { formatCompactDateTime } from '@/shared/utils/date-formatters';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
+import { formatCompactDateTime } from '../../lib/date-formatters';
 import type { SearchResultEntity } from '../../types/search-result-entity.type';
 
 const MIN_QUERY_LENGTH = 2;

@@ -15,8 +15,8 @@ import { Text } from 'react-native';
 
 import { QueryProvider } from '@/app-shell/providers/query-provider';
 
+import { getQueryClient, makeQueryClient } from '@/shared/api/query-client';
 import { saveQueryCacheNow } from '@/shared/lib/offline/query-persistence';
-import { getQueryClient, makeQueryClient } from '@/shared/utils/query-client';
 
 function SavedEvent({ queryFn }: { queryFn: () => Promise<string> }) {
     const { data, fetchStatus } = useQuery({

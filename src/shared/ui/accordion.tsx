@@ -11,13 +11,13 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import {
     TextClassContext,
     TextStateContext,
     wrapTextChildren,
 } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 // Rows slide to their new place over 200 ms when an item opens or closes.
 function Accordion({

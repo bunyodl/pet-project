@@ -5,6 +5,7 @@ import {
     useInfiniteFighters,
     useInfiniteOrganizations,
 } from '@/features/search-results';
+import { formatCompactDateTime } from '@/features/search-results/lib/date-formatters';
 
 import { eventQueryKeys, type GetEventsResponse } from '@/entities/event';
 import { fighterQueryKeys, type GetFightersResponse } from '@/entities/fighter';
@@ -13,8 +14,7 @@ import {
     organizationQueryKeys,
 } from '@/entities/organization';
 
-import { formatCompactDateTime } from '@/shared/utils/date-formatters';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
 import { type Envelope, fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, type MockApi, mockApi } from '@/tests/mocks/mock-api';
