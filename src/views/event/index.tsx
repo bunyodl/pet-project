@@ -1,10 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
-import { NotFoundView } from '@/views/not-found';
-import { RouteErrorView } from '@/views/route-error';
-
+import { NotFoundView } from '@/widgets/not-found';
 import { EventFightsResultList } from '@/widgets/prediction/event-list';
+import { RouteErrorView } from '@/widgets/route-error';
 
 import {
     EventCancellationBanner,

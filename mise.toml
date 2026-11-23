@@ -20,7 +20,7 @@ run = "gitleaks git --no-banner --redact ."
 run = "osv-scanner scan source --lockfile=pnpm-lock.yaml"
 
 [tasks.check]
-description = "Run every quality gate (same as CI)"
+description = "Run every local quality gate (CI runs the same checks as parallel jobs)"
 depends = ["pnpm-check", "actionlint", "secrets"]
 
 [tasks.fix]
