@@ -11,6 +11,7 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { toTextInputProps } from '@/shared/ui/form';
 import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
+import { TextField } from '@/shared/ui/text-field';
 
 import { useSignInMutation } from '../model/hooks/use-sign-in-mutation';
 import { useSignInReturnTo } from '../model/hooks/use-sign-in-return-to';
@@ -18,7 +19,6 @@ import {
     type SignInFormData,
     signInFormSchema,
 } from '../model/schemas/sign-in-form.schema';
-import { SignInField } from './sign-in-field';
 import { SignInHeading } from './sign-in-heading';
 import { SignInPasswordField } from './sign-in-password-field';
 
@@ -64,8 +64,10 @@ export function SignInForm({ socialSignIn }: SignInFormProps) {
                     control={form.control}
                     name="identifier"
                     render={({ field, fieldState }) => (
-                        <SignInField
+                        <TextField
                             label="Email"
+                            containerClassName="gap-2"
+                            labelClassName="leading-[1.21]"
                             error={fieldState.error?.message}
                             invalid={signIn.isError}
                             keyboardType="email-address"
