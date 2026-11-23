@@ -14,6 +14,7 @@ type BoutBigBodyProps = {
     onPredict?: () => void;
     onOpenFight?: () => void;
     dark?: boolean;
+    main?: boolean;
 };
 
 function BoutBigBody({
@@ -24,6 +25,7 @@ function BoutBigBody({
     onPredict,
     onOpenFight,
     dark,
+    main,
 }: BoutBigBodyProps) {
     return (
         <>
@@ -43,7 +45,7 @@ function BoutBigBody({
                 </Text>
             </Pressable>
             <View className="flex-row items-center gap-2">
-                <BoutFighterColumn fighter={fighterA} dark={dark} />
+                <BoutFighterColumn fighter={fighterA} dark={dark} main={main} />
                 <Text
                     className={cn(
                         'text-caption w-8 text-center font-semibold',
@@ -52,7 +54,7 @@ function BoutBigBody({
                 >
                     VS
                 </Text>
-                <BoutFighterColumn fighter={fighterB} dark={dark} />
+                <BoutFighterColumn fighter={fighterB} dark={dark} main={main} />
             </View>
             {predictLabel ? (
                 <BoutPredictButton label={predictLabel} onPress={onPredict} />

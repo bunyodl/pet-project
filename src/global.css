@@ -75,8 +75,12 @@
     --text-number-xl--letter-spacing: -1.5px;
     --text-number-lg: 30px;
     --text-number-lg--line-height: 1;
+    --text-number-split: 26px;
+    --text-number-split--line-height: 1;
     --text-number-md: 24px;
     --text-number-md--line-height: 1;
+    --text-number-cell: 22px;
+    --text-number-cell--line-height: 1.1;
     --text-number-sm: 17px;
     --text-number-sm--line-height: 1.1;
 
