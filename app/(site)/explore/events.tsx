@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { ExploreEventsView } from '@/views/explore-events';
 
 export default function ExploreEventsRoute() {
-    return <PlaceholderView title="Explore Events" />;
+    return <ExploreEventsView />;
 }

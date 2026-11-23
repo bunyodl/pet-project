@@ -96,6 +96,20 @@ describe('useSignInMutation', () => {
         });
     });
 
+    it('uses the design copy for a 401 without a message', async () => {
+        const api = mockApi().on('POST', '/auth/sign-in/email', {
+            status: 401,
+            json: {},
+        });
+        const { run } = await signIn('ace@example.com', api);
+
+        await act(async () => {
+            await expect(run()).rejects.toThrow(
+                "That email and password don't match. Try again or reset your password.",
+            );
+        });
+    });
+
     it('tells a rate-limited user to wait', async () => {
         // No recording of a 429 yet.
         const api = mockApi().on('POST', '/auth/sign-in/email', {

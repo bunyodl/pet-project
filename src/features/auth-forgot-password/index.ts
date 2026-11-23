@@ -1,1 +1,1 @@
-export { ForgotPasswordForm } from './ui/forgot-password-form';
+export { ForgotPasswordFlow } from './ui/forgot-password-flow';
