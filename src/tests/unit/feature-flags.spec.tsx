@@ -9,7 +9,7 @@ import {
     type FeatureName,
     featureFlags,
 } from '@/shared/config/feature-flags/registry';
-import { useFeature } from '@/shared/config/feature-flags/use-feature';
+import { useFeature } from '@/shared/hooks/use-feature';
 
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
 

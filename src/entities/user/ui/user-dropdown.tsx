@@ -6,7 +6,6 @@ import { Pressable, View } from 'react-native';
 import { AccountSettingsIcon } from '@/shared/assets/svg/account-settings-icon';
 import { YourPredictionsIcon } from '@/shared/assets/svg/your-predictions-icon';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
-import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -16,32 +15,11 @@ import {
 } from '@/shared/ui/dropdown-menu';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
+
+import { UserAvatar } from './user-avatar';
 
 interface UserDropdownProps {
     signOutSlot: ReactNode;
-}
-
-interface UserAvatarProps {
-    username: string;
-    image?: string | null;
-    className: string;
-}
-
-function UserAvatar({ username, image, className }: UserAvatarProps) {
-    return (
-        <Avatar className={className}>
-            {image ? (
-                <AvatarImage src={image} alt={`${username} avatar`} />
-            ) : null}
-            <AvatarFallback
-                className="bg-primary"
-                textClassName="text-primary-foreground"
-            >
-                {initialsFormatter(username)}
-            </AvatarFallback>
-        </Avatar>
-    );
 }
 
 export function UserDropdown({ signOutSlot }: UserDropdownProps) {
