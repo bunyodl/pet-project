@@ -6,7 +6,7 @@ import { Header } from '@/widgets/header';
 import { NavigationProgress } from '@/widgets/navigation-progress';
 import { TabBar } from '@/widgets/tab-bar';
 
-import { OfflineBanner } from '@/shared/lib/offline/offline-banner';
+import { OfflineBanner } from '@/shared/ui/offline-banner';
 
 export default function SiteLayout() {
     const { backgroundColor } = useResolveClassNames('bg-background');

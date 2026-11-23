@@ -10,20 +10,19 @@ import {
 import { cn } from '@/shared/utils/cn';
 
 const badgeVariants = cva(
-    'shrink-0 flex-row items-center justify-center gap-1 self-start overflow-hidden rounded-md border px-2 py-0.5',
+    'shrink-0 flex-row items-center justify-center gap-1 self-start overflow-hidden rounded-sm border px-2 py-0.5',
     {
         variants: {
             variant: {
                 default: 'bg-primary border-transparent',
                 secondary: 'bg-secondary border-transparent',
                 destructive:
-                    'border-destructive-strong bg-destructive-strong/10 rounded-[20px] px-2.5 py-[3px]',
+                    'rounded-pill bg-loss-bg border-transparent px-2.5 py-[3px]',
                 outline: 'bg-background border-transparent',
                 inline: 'border-0 bg-transparent px-0 py-0 shadow-none',
-                success:
-                    'badge-success overflow-visible rounded-full border-transparent px-2 py-0.5',
-                info: 'bg-primary/10 rounded-full border-transparent px-2.5 py-1',
-                error: 'badge-error overflow-visible rounded-full border-transparent px-2 py-0.5',
+                success: 'rounded-pill bg-win-bg border-transparent',
+                info: 'rounded-pill bg-primary-soft border-transparent px-2.5 py-1',
+                error: 'rounded-pill bg-loss-bg border-transparent',
             },
         },
         defaultVariants: { variant: 'default' },
@@ -31,17 +30,17 @@ const badgeVariants = cva(
 );
 
 // Native text does not inherit from the container: these reach the label.
-const badgeTextVariants = cva('shrink text-xs font-medium', {
+const badgeTextVariants = cva('text-micro shrink font-semibold', {
     variants: {
         variant: {
             default: 'text-primary-foreground',
             secondary: 'text-secondary-foreground',
-            destructive: 'text-destructive-strong',
+            destructive: 'text-loss',
             outline: 'text-foreground',
-            inline: 'text-muted-foreground font-medium',
-            success: 'text-badge-glow-foreground font-bold',
-            info: 'text-primary',
-            error: 'text-badge-glow-foreground font-bold',
+            inline: 'text-text-muted font-medium',
+            success: 'text-win',
+            info: 'text-primary-text',
+            error: 'text-loss',
         },
     },
     defaultVariants: { variant: 'default' },
