@@ -138,6 +138,7 @@ jobs:
           key: jest-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ matrix.shard }}-${{ github.sha }}
           restore-keys: |
             jest-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ matrix.shard }}-
+            jest-${{ runner.os }}-
 
       - name: Jest
         run: pnpm exec jest --shard=${{ matrix.shard }}/2 --maxWorkers=2 --cacheDirectory="$RUNNER_TEMP/jest-cache"
@@ -165,6 +166,7 @@ jobs:
           key: jest-tz-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
           restore-keys: |
             jest-tz-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            jest-tz-${{ runner.os }}-
 
       - name: Jest in UTC, Los Angeles, New York and Rome
         run: pnpm test:timezone --cacheDirectory="$RUNNER_TEMP/jest-cache"
@@ -220,6 +222,7 @@ jobs:
           key: metro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
           restore-keys: |
             metro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            metro-${{ runner.os }}-
 
       - name: Chrome on the runner
         run: google-chrome --version
