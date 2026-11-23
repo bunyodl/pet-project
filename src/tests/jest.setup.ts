@@ -47,3 +47,12 @@ jest.mock('react-native-mmkv', () => require('./mocks/react-native-mmkv'));
 jest.mock('@react-native-async-storage/async-storage', () =>
     require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
+jest.mock('expo-clipboard', () => require('./mocks/expo-clipboard'));
+jest.mock('expo-sharing', () => require('./mocks/expo-sharing'));
+jest.mock('react-native-view-shot', () =>
+    require('./mocks/react-native-view-shot'),
+);
+jest.mock('expo-local-authentication', () =>
+    require('./mocks/expo-local-authentication'),
+);
+jest.mock('expo-notifications', () => require('./mocks/expo-notifications'));
