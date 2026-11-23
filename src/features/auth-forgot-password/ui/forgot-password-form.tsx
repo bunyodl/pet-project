@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'expo-router';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
@@ -23,27 +22,9 @@ import {
     type ForgotPasswordFormData,
     forgotPasswordFormSchema,
 } from '../model/schemas/forgot-password-form.schema';
+import { SignInLine } from './sign-in-line';
 
 const SEND_FAILED_MESSAGE = 'Failed to send reset link. Please try again.';
-
-function SignInLine() {
-    return (
-        <View className="flex-row flex-wrap items-center justify-center">
-            <Text className="text-secondary text-sm leading-[20px] font-normal tracking-[0.28px]">
-                Already have an account?{' '}
-            </Text>
-            <Link href="/sign-in" replace asChild>
-                <Button
-                    variant="link"
-                    className="h-auto p-0"
-                    textClassName="font-semibold"
-                >
-                    Sign In
-                </Button>
-            </Link>
-        </View>
-    );
-}
 
 export function ForgotPasswordForm() {
     const [submitError, setSubmitError] = useState<string | null>(null);

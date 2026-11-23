@@ -2,10 +2,9 @@ import { type UseQueryResult, useQueryClient } from '@tanstack/react-query';
 import type { ReactElement } from 'react';
 import { RefreshControl, View } from 'react-native';
 
-import { NotFoundView } from '@/views/not-found';
-import { RouteErrorView } from '@/views/route-error';
-
+import { NotFoundView } from '@/widgets/not-found';
 import { OrganizationPreviousEventsTable } from '@/widgets/organization-previous-events-table';
+import { RouteErrorView } from '@/widgets/route-error';
 
 import { isWithinFightweek } from '@/entities/event';
 import {

@@ -1,18 +1,9 @@
 {
     "sameLayerImports": [
-        "src/views/event/index.tsx -> src/views/not-found",
-        "src/views/event/index.tsx -> src/views/route-error",
-        "src/views/fighter/index.tsx -> src/views/not-found",
-        "src/views/fighter/index.tsx -> src/views/route-error",
-        "src/views/organization/index.tsx -> src/views/not-found",
-        "src/views/organization/index.tsx -> src/views/route-error",
         "src/widgets/scheduled-events-section/index.tsx -> src/widgets/fight-week-events-slider"
     ],
     "leavingRelativeImports": [],
-    "missingRoots": [
-        "src/views/auth",
-        "src/widgets/prediction"
-    ],
+    "missingRoots": [],
     "unusedBarrelExports": [
         "src/entities/event: EVENT_RESULT_OUTCOME_COLOR_MAP",
         "src/entities/event: EventCancelledFightCard",
@@ -143,7 +134,6 @@
         "src/views/event: EventDetailsPage",
         "src/views/me: ProfilePageSkeleton",
         "src/views/placeholder: HomePlaceholderView",
-        "src/widgets/header: Logo",
-        "src/widgets/prediction/profile-picks: PicksCounts"
+        "src/widgets/header: Logo"
     ]
 }
