@@ -11,7 +11,6 @@ export { fetchEventDetails } from './api/get-event-details.api';
 export { getEventFight } from './api/get-event-fight.api';
 export { getEvents } from './api/get-events.api';
 export { getWatchStreamMediaLink } from './lib/client-links/get-watch-stream-media-link';
-export { getWatchStreamProviderName } from './lib/client-links/get-watch-stream-provider-name';
 export { findOpenFightIndex } from './lib/find-open-fight-index';
 export {
     formatEventDateTime,
