@@ -1,12 +1,12 @@
+import { View } from 'react-native';
+
+import { SignOutDialogHeader } from '@/features/auth-sign-out/ui/sign-out-dialog-header';
+
 import {
     AlertDialog,
     AlertDialogAction,
     AlertDialogCancel,
     AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
 } from '@/shared/ui/alert-dialog';
 
 type SignOutDialogProps = {
@@ -22,20 +22,25 @@ export function SignOutDialog({
 }: SignOutDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent>
-                <AlertDialogHeader>
-                    <AlertDialogTitle>Sign Out?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        Your follows and saved events stay in your account. You
-                        can keep browsing as a guest.
-                    </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction variant="ink" onPress={onConfirm}>
+            <AlertDialogContent className="gap-3.5 p-6">
+                <SignOutDialogHeader />
+                <View className="mt-1.5 gap-2">
+                    <AlertDialogAction
+                        variant="ink"
+                        size="default"
+                        className="w-full flex-none"
+                        onPress={onConfirm}
+                    >
                         Sign Out
                     </AlertDialogAction>
-                </AlertDialogFooter>
+                    <AlertDialogCancel
+                        shape="default"
+                        className="w-full flex-none rounded-lg"
+                        textClassName="text-body font-medium"
+                    >
+                        Cancel
+                    </AlertDialogCancel>
+                </View>
             </AlertDialogContent>
         </AlertDialog>
     );
