@@ -5,8 +5,7 @@ export function useCurrentPath(): string {
     const params = useGlobalSearchParams();
     const segments: string[] = useSegments();
 
-    // Dynamic segments such as [eventSlug] are already in the pathname.
-    const dynamicKeys = new Set(
+    const keysInPathname = new Set(
         segments.flatMap(segment => {
             const match = /^\[(?:\.\.\.)?(.+)\]$/.exec(segment);
             return match?.[1] ? [match[1]] : [];
@@ -15,7 +14,7 @@ export function useCurrentPath(): string {
 
     const search = new URLSearchParams();
     for (const [key, value] of Object.entries(params)) {
-        if (dynamicKeys.has(key) || value === undefined) continue;
+        if (keysInPathname.has(key) || value === undefined) continue;
         for (const item of Array.isArray(value) ? value : [value]) {
             search.append(key, item);
         }

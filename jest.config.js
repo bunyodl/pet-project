@@ -57,7 +57,7 @@ const config = {
     collectCoverageFrom: [
         'src/shared/lib/**/*.{ts,tsx}',
         'src/shared/config/**/*.{ts,tsx}',
-        'src/shared/utils/**/*.{ts,tsx}',
+        'src/shared/api/*.{ts,tsx}',
         '!src/**/*.d.ts',
         '!src/**/index.ts',
     ],

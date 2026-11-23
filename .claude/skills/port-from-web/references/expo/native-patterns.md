@@ -10,7 +10,7 @@ Reference from the upstream `expo-web-to-native` skill; only its section on feel
 
 <!-- greyball-mobile: this section was rewritten. Upstream told agents to add haptics, large-title headers and other native touches to every ported screen, and to verify motion with simulator recordings. In this repo a task adds only what its task file names. -->
 
-Where your task file asks for native behaviour, these are the tools. Nothing here is added on your own initiative (`CLAUDE.md`, Scope):
+Where your task file asks for native behaviour, these are the tools. Nothing here is added on your own initiative (`docs/guardrails.md`, Scope):
 
 - **Transitions** - the native stack of Expo Router animates push, pop and modals with platform physics; they are never hand-rolled.
 - **Motion** - Reanimated and `react-native-gesture-handler`; load the `expo-animation` skill.

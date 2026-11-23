@@ -10,7 +10,6 @@ import * as SplashScreen from 'expo-splash-screen';
 import { type ReactNode, useEffect } from 'react';
 
 // The keys are the family names the font utilities in src/global.css use.
-// Each face is imported from its own file so only these seven are bundled.
 const FONTS = {
     Inter_400Regular,
     Inter_500Medium,

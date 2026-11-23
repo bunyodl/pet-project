@@ -76,7 +76,7 @@ When a component's props start describing *content* (`leftIcon`, `subtitle`, `fo
 
 A view earns a place in the kit (`src/shared/ui`) when **all** of these hold:
 
-1. It appears (or is about to appear) in **two or more screens**. Until then it stays inside the slice that uses it (this repo's layers are in `CLAUDE.md`).
+1. It appears (or is about to appear) in **two or more screens**. Until then it stays inside the slice that uses it (this repo's layers are in `docs/architecture.md`).
 2. It has a **nameable role** ("Card", "EmptyState", "Badge") - not "the thing on the profile screen".
 3. Its API is **smaller than its implementation**. If the props would just re-expose every internal style, it isn't a reusable component yet - it's a screen fragment.
 

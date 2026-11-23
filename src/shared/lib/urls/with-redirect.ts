@@ -1,9 +1,5 @@
 import { AUTH_REDIRECT_QUERY_PARAM } from '@/shared/config/auth';
 
-/**
- * `target` with `?redirect=<currentPath>`, or `target` alone when that would
- * lead home anyway.
- */
 export function withRedirect(target: string, currentPath: string): string {
     const normalizedCurrentPath = currentPath.startsWith('/')
         ? currentPath
