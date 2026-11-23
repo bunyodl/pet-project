@@ -20,6 +20,17 @@ const OFF: FeatureSources = {
 };
 
 export const featureFlags = {
+    events: REAL_API,
+    eventDetails: REAL_API,
+    fighters: REAL_API,
+    organizations: REAL_API,
+    search: REAL_API,
+    explore: REAL_API,
+    profile: REAL_API,
+    profileSettings: REAL_API,
+    signIn: REAL_API,
+    signUp: REAL_API,
+    forgotPassword: REAL_API,
     predictions: REAL_API,
     roundScoring: MOCK_IN_DEV,
     fansVsJudges: MOCK_IN_DEV,
@@ -35,6 +46,9 @@ export const featureFlags = {
     wrapped: MOCK_IN_DEV,
     shareCards: MOCK_IN_DEV,
     googleSignIn: OFF,
+    appleSignIn: OFF,
+    personalize: MOCK_IN_DEV,
+    notificationsFeed: MOCK_IN_DEV,
     sharedTransitions: OFF,
 };
 

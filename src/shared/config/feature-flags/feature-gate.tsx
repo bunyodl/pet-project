@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import type { FeatureName } from '@/shared/config/feature-flags/registry';
-import { useFeature } from '@/shared/config/feature-flags/use-feature';
 
 export function FeatureGate({
     name,
@@ -10,5 +10,5 @@ export function FeatureGate({
     name: FeatureName;
     children: ReactNode;
 }) {
-    return useFeature(name).enabled ? children : null;
+    return isFeatureEnabled(name) ? children : null;
 }
