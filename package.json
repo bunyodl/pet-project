@@ -19,6 +19,7 @@
         "test:live": "node scripts/run-live-tests.mjs",
         "test:coverage": "jest --coverage",
         "verify": "node scripts/verify.mjs",
+        "check:native": "node scripts/check-native.mjs",
         "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:timezone",
         "prepare": "node scripts/install-hooks.mjs",
         "contract:check": "node scripts/contract/check.mjs",

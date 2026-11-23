@@ -73,7 +73,6 @@ const taskIdFiles = [
     'app/dev/past-events.tsx',
     'src/tests/unit/auth-client.spec.ts',
     'src/tests/unit/fixtures.spec.ts',
-    'src/tests/unit/use-sign-up-mutation.spec.tsx',
     'src/tests/unit/with-slot.spec.ts',
     'src/views/me/profile-page-skeleton.tsx',
 ];
