@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { isErrorResponse } from '@/shared/utils/is-error-response';
+import { unwrap } from '@/shared/api/unwrap';
 
 import type { GetEventFightResponse } from '../../api/contracts/get-event-fight.contract';
 import { getEventFight } from '../../api/get-event-fight.api';
@@ -12,13 +12,7 @@ export function useGetEventFight(fightId: number) {
         queryFn: async () => {
             const response = await getEventFight(fightId);
 
-            if (isErrorResponse(response)) {
-                throw new Error(
-                    response.message || 'Failed to fetch event fight',
-                );
-            }
-
-            return response.data;
+            return unwrap(response, 'Failed to fetch event fight');
         },
         staleTime: 1000 * 60 * 5,
         enabled: Boolean(fightId),

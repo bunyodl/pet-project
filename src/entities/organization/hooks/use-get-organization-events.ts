@@ -1,6 +1,6 @@
 import { type UseQueryResult, useQuery } from '@tanstack/react-query';
 
-import { isErrorResponse } from '@/shared/utils/is-error-response';
+import { unwrap } from '@/shared/api/unwrap';
 
 import type {
     GetOrganizationEventsRequest,
@@ -23,13 +23,7 @@ export function useGetOrganizationEvents(
         queryFn: async () => {
             const response = await getOrganizationEvents(params);
 
-            if (isErrorResponse(response)) {
-                throw new Error(
-                    response.message || 'Failed to fetch organization events',
-                );
-            }
-
-            return response.data;
+            return unwrap(response, 'Failed to fetch organization events');
         },
         enabled: (options?.enabled ?? true) && Boolean(params.organizationSlug),
         staleTime: 1000 * 60 * 5, // 5 minutes

@@ -1,7 +1,7 @@
 import { authenticatedApiClient } from '@/entities/user';
 
+import { unwrap } from '@/shared/api/unwrap';
 import type { APIResponse } from '@/shared/types/api-response';
-import { isErrorResponse } from '@/shared/utils/is-error-response';
 
 import type {
     GetUserPicksQuery,
@@ -14,9 +14,5 @@ export async function getUserPicks(query: GetUserPicksQuery) {
         GetUserPicksQuery
     >('/predictions/me/picks', { method: 'GET', params: query });
 
-    if (isErrorResponse(response)) {
-        throw new Error(response.message || 'Failed to load user picks');
-    }
-
-    return response.data;
+    return unwrap(response, 'Failed to load user picks');
 }

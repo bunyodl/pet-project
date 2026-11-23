@@ -1,6 +1,8 @@
-export { useInfiniteEvents } from './lib/hooks/use-infinite-events';
-export { useInfiniteFighters } from './lib/hooks/use-infinite-fighters';
-export { useInfiniteOrganizations } from './lib/hooks/use-infinite-organizations';
+export {
+    useInfiniteEvents,
+    useInfiniteFighters,
+    useInfiniteOrganizations,
+} from './lib/use-infinite-search';
 export {
     SearchResultsPopover,
     type TabValue,

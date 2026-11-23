@@ -1,6 +1,6 @@
 import { type UseQueryResult, useQuery } from '@tanstack/react-query';
 
-import { isErrorResponse } from '@/shared/utils/is-error-response';
+import { unwrap } from '@/shared/api/unwrap';
 
 import type {
     GetOrganizationDetailsRequest,
@@ -17,13 +17,7 @@ export function useGetOrganizationDetails(
         queryFn: async () => {
             const response = await getOrganizationDetails(params);
 
-            if (isErrorResponse(response)) {
-                throw new Error(
-                    response.message || 'Failed to fetch organization details',
-                );
-            }
-
-            return response.data;
+            return unwrap(response, 'Failed to fetch organization details');
         },
         enabled: Boolean(params.organizationSlug),
         staleTime: 1000 * 60 * 5, // 5 minutes
