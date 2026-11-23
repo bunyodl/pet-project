@@ -2,6 +2,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView } from 'react-native';
 
 import { HomeFeaturedEvent } from '@/widgets/home-featured-event';
+import { ScheduledEventsSection } from '@/widgets/scheduled-events-section';
+import { GlobalUpcomingEventsSlider } from '@/widgets/upcoming-events-slider';
 
 import { eventQueryKeys } from '@/entities/event';
 
@@ -33,6 +35,8 @@ export function HomePage() {
                 <HomeHeader />
                 <HomeSearch />
                 <HomeFeaturedEvent />
+                <ScheduledEventsSection />
+                <GlobalUpcomingEventsSlider />
             </ScrollView>
         </ScreenEnter>
     );
