@@ -1,14 +1,5 @@
 import type { MethodPrediction } from '../types/community-prediction.type';
 
-/**
- * Builds progress rows for the supported prediction methods.
- *
- * Missing methods are included with 0% values so the UI can render a stable set
- * of rows even when the API has no votes for a method.
- *
- * @param predictionMethods - Optional method predictions returned by the API.
- * @returns KO/TKO, Decision, and Submission rows populated with available percentages.
- */
 export function buildPredictionProgressRowData(
     predictionMethods: MethodPrediction[] | undefined,
 ): MethodPrediction[] {

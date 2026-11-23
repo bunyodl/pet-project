@@ -5,11 +5,6 @@ import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 
 import { userQueryKeys } from '../model/query-keys';
 
-/**
- * How the signed-in user can sign in: with a password (Better Auth's
- * `credential` account) and with Google (the `google` account, whose record
- * `id` is what unlinking takes). Account data stays out of the saved cache.
- */
 export function useSignInMethods() {
     return useQuery({
         queryKey: userQueryKeys.accounts(),

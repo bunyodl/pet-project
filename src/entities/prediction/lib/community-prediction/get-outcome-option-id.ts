@@ -6,7 +6,6 @@ import {
     type CommunityPredictionOutcomeTemplate,
 } from '../../model/community-prediction-outcome-templates';
 
-// Null for legacy Draw / No Contest or a winner who is not in this fight.
 export function getOutcomeOptionId({
     fight,
     outcome,

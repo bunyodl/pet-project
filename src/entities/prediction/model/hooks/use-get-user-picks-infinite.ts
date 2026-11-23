@@ -8,28 +8,18 @@ import { predictionQueryKeys } from '../query-keys';
 import type { UserPicksEvent } from '../types/user-picks-event.type';
 
 interface UseGetUserPicksInfiniteOptions {
-    /** Whether the query should execute */
     enabled?: boolean;
-    /** Number of items to fetch on first page */
     initialPageSize?: number;
-    /** Number of items to fetch on subsequent pages */
     pageSize?: number;
 }
 
 interface UseGetUserPicksInfiniteResult {
-    /** Flattened array of all fetched pick events */
     data: UserPicksEvent[];
-    /** Whether the initial fetch is loading */
     isLoading: boolean;
-    /** Whether fetching next page */
     isFetchingNextPage: boolean;
-    /** Whether there are more pages to fetch */
     hasNextPage: boolean;
-    /** Function to fetch next page */
     fetchNextPage: () => void;
-    /** Any error that occurred */
     error: Error | null;
-    /** Whether the query is currently fetching (initial or next page) */
     isFetching: boolean;
 }
 

@@ -12,7 +12,6 @@ interface EventDateTimeSource {
     startsAt: string | null;
 }
 
-/** Event date/time in the device time zone. */
 export function useLocalEventDateTime(
     event: EventDateTimeSource,
 ): EventDateTime {
@@ -24,7 +23,6 @@ export function useLocalEventDateTime(
     );
 }
 
-/** String variant of `useLocalEventDateTime`, with the " (your time)" suffix when localized. */
 export function useEventDateTime(event: EventDateTimeSource): string | null {
     return withLocalTimeSuffix(useLocalEventDateTime(event));
 }

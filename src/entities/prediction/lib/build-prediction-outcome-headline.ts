@@ -1,9 +1,7 @@
 import type { CommunityPrediction } from '../types/community-prediction.type';
 
-/** Top community outcome below this share is labeled a slight favorite (plurality, not majority). */
 export const SLIGHT_FAVORITE_THRESHOLD_PERCENT = 50;
 
-/** Shown when the community is tied on the top outcome and no majority can be determined. */
 export const COMMUNITY_SPLIT_HEADLINE = 'The community was split on this one';
 
 interface BuildPredictionOutcomeHeadlineParams {
@@ -11,13 +9,6 @@ interface BuildPredictionOutcomeHeadlineParams {
     prediction: CommunityPrediction | null;
 }
 
-/**
- * Builds the community prediction headline shown in the header pill.
- *
- * Returns a fallback CTA when there are no votes yet, preserves standalone
- * outcomes like Draw / No Contest, and formats winner-based predictions as
- * "{winner} wins by {method}".
- */
 export function buildPredictionOutcomeHeadline({
     hasVotes,
     prediction,

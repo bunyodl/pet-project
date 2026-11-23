@@ -54,7 +54,6 @@ function useInfiniteSearch<TParams>(
         enabled: enabled && query.length >= MIN_QUERY_LENGTH,
         initialPageSize,
         pageSize,
-        // Search results are not saved on the phone (R71).
         meta: { persist: false },
     });
 }

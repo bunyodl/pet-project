@@ -1,6 +1,5 @@
 import type { CommunityAccuracy } from '../types/community-accuracy.type';
 
-/** Copy for the community accuracy verdict, which the API computes. */
 export function getPredictionAccuracyMessage(
     status: CommunityAccuracy,
 ): string {
