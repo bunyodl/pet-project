@@ -1,85 +1,51 @@
-import { LogOut } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { toast } from 'sonner-native';
 
-import { cn } from '@/shared/lib/class-names/cn';
-import { requireOnline } from '@/shared/lib/offline/require-online';
-import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-} from '@/shared/ui/alert-dialog';
+import { useLogoutMutation } from '@/features/auth-sign-out/model/hooks/use-logout-mutation';
+import { SignOutDialog } from '@/features/auth-sign-out/ui/sign-out-dialog';
+
+import { routes } from '@/shared/config/routes';
+import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
+import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { Button } from '@/shared/ui/button';
-import { DropdownMenuItem } from '@/shared/ui/dropdown-menu';
-import { Icon } from '@/shared/ui/icon';
+import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
 
-import { useLogoutMutation } from '../model/hooks/use-logout-mutation';
-
-interface SignOutButtonProps {
-    className?: string;
-    variant: 'mobile' | 'dropdown';
-}
-
-export function SignOutButton({ className, variant }: SignOutButtonProps) {
+export function SignOutButton() {
+    const router = useRouter();
+    const online = useIsOnline();
+    const [open, setOpen] = useState(false);
     const { mutateAsync, isPending } = useLogoutMutation();
+    useHardwareBack(open, () => setOpen(false));
 
     // Not `mutate(..., { onError })`: that stays silent once this button has
-    // unmounted, such as when its menu closed while the request ran.
-    const handleSignOut = () => {
-        if (!requireOnline()) return;
-        mutateAsync().catch((error: Error) => toast.error(error.message));
+    // unmounted, such as when the signed-out page was replaced.
+    const signOut = () => {
+        if (isPending) return;
+        mutateAsync()
+            .then(() => router.replace(routes.me))
+            .catch((error: Error) => toast.error(error.message));
     };
 
+    if (!online) return <OfflineDisabledButton label="Sign Out" />;
+
     return (
-        <AlertDialog>
-            <AlertDialogTrigger asChild>
-                {variant === 'dropdown' ? (
-                    <DropdownMenuItem
-                        closeOnPress={false}
-                        disabled={isPending}
-                        className={cn('gap-2 px-5 py-5', className)}
-                        textClassName="font-medium"
-                    >
-                        <Icon as={LogOut} className="text-foreground size-5" />
-                        Sign out
-                    </DropdownMenuItem>
-                ) : (
-                    <Button
-                        variant="secondary"
-                        disabled={isPending}
-                        className={cn('h-8', className)}
-                        textClassName="text-xs leading-[1.6] font-semibold"
-                    >
-                        <Icon as={LogOut} className="size-4" />
-                        Sign out
-                    </Button>
-                )}
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-                <AlertDialogHeader>
-                    <AlertDialogTitle>
-                        Are you sure you want to logout?
-                    </AlertDialogTitle>
-                    <AlertDialogDescription>
-                        You will be signed out of your account. You can sign in
-                        again at any time.
-                    </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction
-                        onPress={handleSignOut}
-                        disabled={isPending}
-                    >
-                        {isPending ? 'Signing out...' : 'Sign out'}
-                    </AlertDialogAction>
-                </AlertDialogFooter>
-            </AlertDialogContent>
-        </AlertDialog>
+        <>
+            <Button
+                variant="outline"
+                shape="default"
+                loading={isPending}
+                className="w-full rounded-lg"
+                textClassName="font-medium"
+                onPress={() => setOpen(true)}
+            >
+                Sign Out
+            </Button>
+            <SignOutDialog
+                open={open}
+                onOpenChange={setOpen}
+                onConfirm={signOut}
+            />
+        </>
     );
 }
