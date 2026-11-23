@@ -1,5 +1,5 @@
-import { getOrdinalSuffix } from '@/shared/utils/get-ordinal-suffix';
-import { pluralize } from '@/shared/utils/pluralize';
+import { getOrdinalSuffix } from '@/entities/fighter/lib/get-ordinal-suffix';
+import { pluralize } from '@/entities/fighter/lib/pluralize';
 
 import type { MethodStatsResponse } from '../types/fighting-record-details-response.type';
 

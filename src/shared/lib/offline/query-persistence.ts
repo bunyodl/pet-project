@@ -3,7 +3,7 @@ import { dehydrate, type Query, type QueryClient } from '@tanstack/react-query';
 import type { PersistQueryClientProviderProps } from '@tanstack/react-query-persist-client';
 import Constants from 'expo-constants';
 
-import { queryCacheStorage } from '@/shared/lib/storage/storage';
+import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import { QUERY_CACHE_MAX_AGE_MS } from '@/shared/utils/query-client';
 
 export const CACHE_SCHEMA_VERSION = '1';

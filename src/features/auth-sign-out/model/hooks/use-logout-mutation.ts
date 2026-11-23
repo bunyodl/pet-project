@@ -14,7 +14,6 @@ export function useLogoutMutation() {
 
     return useMutation<void, Error, void>({
         mutationFn: async () => {
-            // A network failure rejects, with a message the user can't use.
             const { error } = await authClient.signOut().catch(() => {
                 throw new Error(SIGN_OUT_FAILED);
             });
@@ -23,8 +22,6 @@ export function useLogoutMutation() {
             }
         },
         onSuccess: async () => {
-            // The session is over by now: a failing disk write must not read
-            // as a failed sign-out.
             try {
                 await clearPrivateData(queryClient);
             } catch (error) {
