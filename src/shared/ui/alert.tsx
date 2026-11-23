@@ -7,14 +7,14 @@ import { TextClassContext, wrapTextChildren } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
 const alertVariants = cva(
-    'relative w-full flex-row items-start gap-x-3 rounded-lg border px-4 py-3',
+    'relative w-full flex-row items-start gap-x-3 rounded-xl border px-4 py-3',
     {
         variants: {
             variant: {
                 default: 'border-border bg-card',
-                destructive: 'bg-destructive/10 border-0',
-                error: 'bg-destructive/10 border-0',
-                success: 'bg-success/80 border-0',
+                destructive: 'bg-loss-bg border-0',
+                error: 'bg-loss-bg border-0',
+                success: 'bg-win-bg border-0',
             },
         },
         defaultVariants: { variant: 'default' },
@@ -27,15 +27,15 @@ type AlertVariant = NonNullable<VariantProps<typeof alertVariants>['variant']>;
 // description's own colour by the variant context below.
 const TITLE_TEXT: Record<AlertVariant, string> = {
     default: 'text-card-foreground',
-    destructive: 'text-destructive',
-    error: 'text-destructive',
-    success: 'text-success-foreground',
+    destructive: 'text-loss',
+    error: 'text-loss',
+    success: 'text-win',
 };
 const DESCRIPTION_TEXT: Record<AlertVariant, string> = {
-    default: 'text-muted-foreground',
-    destructive: 'text-destructive/90',
-    error: 'text-destructive/90',
-    success: 'text-success-foreground/90',
+    default: 'text-text-muted',
+    destructive: 'text-foreground',
+    error: 'text-foreground',
+    success: 'text-foreground',
 };
 const LIVE_REGION = {
     polite: 'polite',
@@ -96,10 +96,7 @@ function AlertTitle({
         <View className={cn('min-h-4', className)} {...props}>
             {wrapTextChildren(children, {
                 numberOfLines: 1,
-                className: cn(
-                    'text-sm font-medium tracking-tight',
-                    textClassName,
-                ),
+                className: cn('text-body-sm font-bold', textClassName),
             })}
         </View>
     );
@@ -116,7 +113,7 @@ function AlertDescription({
     return (
         <TextClassContext.Provider
             value={cn(
-                'text-sm leading-relaxed',
+                'text-body-sm leading-normal',
                 DESCRIPTION_TEXT[kind],
                 textClassName,
             )}

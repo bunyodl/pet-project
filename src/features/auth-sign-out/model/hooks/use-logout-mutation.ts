@@ -1,10 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { reportError } from '@/shared/lib/error-reporter';
-import {
-    authClient,
-    getAuthErrorMessage,
-} from '@/shared/lib/session/auth-client';
+import { authClient } from '@/shared/lib/session/auth-client';
+import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import { clearPrivateData } from '@/shared/lib/session/clear-private-data';
 
 const SIGN_OUT_FAILED = 'Failed to sign out';

@@ -1,13 +1,8 @@
-import { type Href, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 
-import { AUTH_REDIRECT_QUERY_PARAM } from '@/shared/config/auth';
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
+import { signInHref } from '@/shared/lib/session/sign-in-href';
 import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
-
-// The sign-in route is not in the typed route list yet.
-function signInHref(redirectPath: string): Href {
-    return `/sign-in?${AUTH_REDIRECT_QUERY_PARAM}=${encodeURIComponent(redirectPath)}` as Href;
-}
 
 export function useRequireAuth() {
     const router = useRouter();

@@ -32,25 +32,20 @@ Expo SDK 58 (expo-router, New Arch, React Compiler) · RN 0.88 · React 19.3 · 
 - Never add/remove/upgrade dependency or `npx expo install <pkg>` (dependency task only; on build laptop it runs global pnpm, fails). Report package + why.
 
 ## Architecture: Feature-Sliced Design
-Layer imports only below; Biome `noRestrictedImports` (`biome.json`) errors.
+Layers, top to bottom; a layer imports only from layers below it (Biome `noRestrictedImports` and `architecture.spec.ts` enforce it).
 ```
-app/              expo-router routes only: thin files rendering a view
-  (site)/         screens with top bar, menu, bottom bar
-  (auth)/         sign-in, sign-up, forgot-password (no bars)
-  dev/            dev-only demo routes (tokens, kit)
-src/app-shell/    app-wide providers
-src/views/        screen compositions, one per route
-src/widgets/      composite sections (header, menu, bottom bar, sliders, lists)
-src/features/     user actions (auth-*, predict-fight, ...)
-src/entities/     event, fighter, organization, prediction, region, user
-src/shared/       api, config, hooks, lib, schemas, types, ui (kit), utils, assets
-src/tests/        unit/ (every spec), fixtures/, mocks/, live/
+app/                   routes only: thin files rendering one view; (site)/ (auth)/ dev/
+src/app-shell/         providers/ (one file per provider), error/
+src/views/<screen>/    index.tsx wires; ui/ (screen parts, skeleton); model/ if state
+src/widgets/<name>/    index.ts public API; ui/ model/ lib/; a grouping folder holds slices, each with its own index.ts
+src/features/<verb-noun>/  index.ts; api/ model/ ui/ lib/ config/ types/
+src/entities/<noun>/   index.ts; api/ (+ api/contracts/) model/ (query-keys.ts, hooks/, state) ui/ lib/ config/ types/
+src/shared/            api/ config/ hooks/ lib/ schemas/ types/ ui/ (kit) assets/; no index files
+src/tests/             unit/ (specs, architecture-*.spec.ts) helpers/ fixtures/ mocks/ live/
 ```
 - **Never create `src/app/`**: expo-router takes it as route root, `app/` routes vanish. Providers: `src/app-shell/` (`@/app-shell/...`).
-- `@/` = `./src/`. Import slice via root barrel `index.ts` (`@/entities/event`). `shared` no barrels: import file (`@/shared/utils/cn`).
-- One slice layout: `api/` (+ `api/contracts/`), `model/` (query keys, hooks, state), `ui/`, `lib/` (pure functions only), `config/`. Types sit next to the code that owns them. Folders by job, one job per file; the top-level file only wires.
-- Code used by one slice lives in that slice; `shared/` holds only what two or more slices use. No barrels in `shared/`; no entity imports another entity.
-- Writing rules (comments, effects, timers, size): `CODING_STANDARDS.md` and `docs/comments.md`. `src/tests/unit/architecture.spec.ts` checks what a machine can.
+- Imports: downward only; no same-layer cross-slice import (a view never imports a view, an entity never imports an entity); a relative import never leaves its slice; other slices only through the root `index.ts` (`@/entities/event`); `index.ts` exports only what another slice imports; `shared` has no `index` files (`@/shared/utils/cn`) and imports nothing above it. `@/` = `./src/`.
+- Segments exactly `api model ui lib config types`; hooks only in `model/hooks/`; `lib/` pure. Code used by one slice lives in it; `shared/` holds only what two or more slices use. Detail: `CODING_STANDARDS.md` (layout and naming), `docs/comments.md`.
 - Key files: `src/shared/api/api-client.ts` · `src/shared/api/generated/` · `src/shared/config/env.ts` · `src/shared/lib/session/` cookie, `authClient`, hooks · `src/entities/user/api/authenticated-api-client.ts` · `src/shared/utils/query-client.ts` + `src/shared/lib/offline/` · `src/shared/lib/open-link.ts` opens every external link · `src/tests/mocks/mock-api.ts` · `src/global.css` tokens · `src/app-shell/providers/index.tsx`.
 
 ## Conventions

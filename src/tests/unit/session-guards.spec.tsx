@@ -1,4 +1,8 @@
-import { act, waitFor } from '@testing-library/react-native';
+import { act, screen, waitFor } from '@testing-library/react-native';
+import { Text } from 'react-native';
+
+import { SessionGate } from '@/entities/user/ui/session-gate';
+import { SignedOutOnly } from '@/entities/user/ui/signed-out-only';
 
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
@@ -6,26 +10,28 @@ import {
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
 import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
-import {
-    useRedirectIfSignedIn,
-    useRequireSessionPage,
-} from '@/shared/lib/session/use-session-guards';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
-import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
+import { renderWithProviders } from '@/tests/mocks/render-with-providers';
 
-const mockRouter = {
-    replace: jest.fn(),
-    push: jest.fn(),
-    back: jest.fn(),
-    canGoBack: jest.fn(),
-};
+const mockRedirect = jest.fn();
 
-jest.mock('expo-router', () => ({ useRouter: () => mockRouter }));
+jest.mock('expo-router', () => ({
+    Redirect: ({ href }: { href: string }) => {
+        mockRedirect(href);
+        return null;
+    },
+}));
 jest.mock('@/shared/hooks/use-current-path', () => ({
     useCurrentPath: () => '/me/settings?tab=password',
 }));
+
+function SessionProbe() {
+    const { data } = useGetCurrentUser();
+    if (data === undefined) return null;
+    return <Text>{data === null ? 'signed out' : 'signed in'}</Text>;
+}
 
 const FAKE_COOKIE = `${SESSION_COOKIE_NAME}=fake-token.fake-signature`;
 
@@ -44,55 +50,73 @@ beforeEach(async () => {
     await endSession();
 });
 
-describe('useRequireSessionPage', () => {
+describe('SessionGate', () => {
     it('sends a signed-out visitor to sign-in with the current path', async () => {
-        const { result } = await renderHookWithProviders(() =>
-            useRequireSessionPage(),
+        await renderWithProviders(
+            <SessionGate required fallback={<Text>checking</Text>}>
+                <Text>private</Text>
+            </SessionGate>,
         );
 
         await waitFor(() =>
-            expect(mockRouter.replace).toHaveBeenCalledWith(
+            expect(mockRedirect).toHaveBeenCalledWith(
                 '/sign-in?redirect=%2Fme%2Fsettings%3Ftab%3Dpassword',
             ),
         );
-        expect(result.current.state).toBe('pending');
+        expect(screen.queryByText('private')).toBeNull();
     });
 
-    it('renders the screen for a signed-in user', async () => {
+    it('shows the fallback while the session is being checked', async () => {
         await signIn();
-        const { result } = await renderHookWithProviders(() =>
-            useRequireSessionPage(),
+        await renderWithProviders(
+            <SessionGate required fallback={<Text>checking</Text>}>
+                <Text>private</Text>
+            </SessionGate>,
         );
 
-        await waitFor(() => expect(result.current.state).toBe('signed-in'));
-        expect(mockRouter.replace).not.toHaveBeenCalled();
+        expect(screen.getByText('checking')).toBeOnTheScreen();
+        expect(mockRedirect).not.toHaveBeenCalled();
+        expect(await screen.findByText('private')).toBeOnTheScreen();
+    });
+
+    it('lets a signed-out visitor see a public route', async () => {
+        await renderWithProviders(
+            <SessionGate required={false}>
+                <Text>public</Text>
+            </SessionGate>,
+        );
+
+        expect(screen.getByText('public')).toBeOnTheScreen();
+        expect(mockRedirect).not.toHaveBeenCalled();
     });
 });
 
-describe('useRedirectIfSignedIn', () => {
-    it('sends a visitor signed in on arrival back', async () => {
+describe('SignedOutOnly', () => {
+    it('sends a visitor signed in on arrival away', async () => {
         await signIn();
-        mockRouter.canGoBack.mockReturnValue(true);
-        await renderHookWithProviders(() => useRedirectIfSignedIn());
+        await renderWithProviders(
+            <SignedOutOnly>
+                <Text>form</Text>
+            </SignedOutOnly>,
+        );
 
-        await waitFor(() => expect(mockRouter.back).toHaveBeenCalled());
-        expect(mockRouter.replace).not.toHaveBeenCalled();
+        await waitFor(() => expect(mockRedirect).toHaveBeenCalledWith('/'));
     });
 
     it('leaves the redirect to the form when the user signs in here', async () => {
-        const { result, queryClient } = await renderHookWithProviders(() => {
-            useRedirectIfSignedIn();
-            return useGetCurrentUser().data;
-        });
-        // Waits for the screen to have seen "signed out", not just the
-        // cache: TanStack tells observers in a later batch.
-        await waitFor(() => expect(result.current).toBeNull());
+        const { queryClient } = await renderWithProviders(
+            <SignedOutOnly>
+                <SessionProbe />
+            </SignedOutOnly>,
+        );
+        // The first answer reached the screen: signed out.
+        expect(await screen.findByText('signed out')).toBeOnTheScreen();
 
         await act(async () => {
             queryClient.setQueryData(userQueryKeys.me(), { id: '42' });
         });
 
-        expect(mockRouter.back).not.toHaveBeenCalled();
-        expect(mockRouter.replace).not.toHaveBeenCalled();
+        expect(await screen.findByText('signed in')).toBeOnTheScreen();
+        expect(mockRedirect).not.toHaveBeenCalled();
     });
 });
