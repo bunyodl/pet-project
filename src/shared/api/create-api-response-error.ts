@@ -1,5 +1,5 @@
+import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
 import type { APIErrorResponse } from '@/shared/types/api-response';
-import { extractApiErrorMessage } from '@/shared/utils/extract-api-error';
 
 export function createAPIResponseError(
     response: APIErrorResponse,

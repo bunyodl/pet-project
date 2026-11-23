@@ -1,7 +1,7 @@
 import { Pressable, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 import { type BoutFighter, BoutFighterColumn } from './bout-fighter';
 import { BoutPredictButton } from './bout-predict-button';

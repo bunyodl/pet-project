@@ -1,4 +1,4 @@
-import { formatCompactDateTime } from '@/shared/utils/date-formatters';
+import { formatCompactDateTime } from '@/features/search-results/lib/date-formatters';
 
 // Only the month token comes from Intl (`toLocaleDateString`); the
 // separators, the hour and AM/PM are built by the function itself, so the

@@ -1,12 +1,12 @@
 import { SquareArrowOutUpRight } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import type { FloatingSelectOption } from '@/shared/ui/floating-label-select/model/types';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 interface SelectOptionProps {
     option: FloatingSelectOption;

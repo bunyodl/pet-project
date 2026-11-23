@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner-native';
 
+import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
 import { requireOnline } from '@/shared/lib/offline/require-online';
-import { extractApiErrorMessage } from '@/shared/utils/extract-api-error';
 
 import {
     type PasswordSettingsFormData,

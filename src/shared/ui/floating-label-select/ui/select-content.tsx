@@ -3,6 +3,7 @@ import { Search } from 'lucide-react-native';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import type { FloatingSelectOption } from '@/shared/ui/floating-label-select/model/types';
 import { SelectOption } from '@/shared/ui/floating-label-select/ui/select-option';
 import { Icon } from '@/shared/ui/icon';
@@ -10,7 +11,6 @@ import { Input } from '@/shared/ui/input';
 import { PopoverContent } from '@/shared/ui/popover';
 import { Spinner } from '@/shared/ui/spinner';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const SCROLL_THRESHOLD = 100; // pixels from bottom to trigger load more
 // Web's disabled `CommandItem` (spinner icons there are muted).

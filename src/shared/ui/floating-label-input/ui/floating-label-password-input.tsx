@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { usePasswordValidation } from '@/shared/hooks/use-password-validation';
+import { cn } from '@/shared/lib/class-names/cn';
 import { Button } from '@/shared/ui/button';
 import { useFloatingLabel } from '@/shared/ui/floating-label-input/lib/hooks/use-floating-label';
 import { FloatingLabel } from '@/shared/ui/floating-label-input/ui/floating-label';
 import { Icon } from '@/shared/ui/icon';
 import { Input, type InputProps } from '@/shared/ui/input';
 import { PasswordRequirementsPopup } from '@/shared/ui/password-requirements';
-import { cn } from '@/shared/utils/cn';
 
 type FloatingLabelPasswordInputProps = Omit<
     InputProps,
