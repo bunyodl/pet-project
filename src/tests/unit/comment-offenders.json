@@ -41,7 +41,7 @@
     "src/entities/user/index.ts::banner": 4,
     "src/entities/user/index.ts::barrel-comment": 5,
     "src/entities/user/index.ts::ruling-id": 1,
-    "src/entities/user/ui/octagon-avatar.tsx::web-prod": 1,
+    "src/entities/user/ui/octagon-clip.tsx::web-prod": 1,
     "src/shared/api/api-client.ts::block-length": 2,
     "src/shared/api/api-client.ts::jsdoc-tag": 1,
     "src/shared/api/api-client.ts::ruling-id": 1,
