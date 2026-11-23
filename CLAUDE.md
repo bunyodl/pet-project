@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Greyball Mobile: iOS/Android app (events, fighters, organizations, predictions, profiles). RN (Expo) over Greyball REST API (`greyball-api` repo, backend team). Copy of prod greyball.com (web repo `greyball-landing`, `main`) at phone width, slice for slice, plus native behaviour.
+Greyball Mobile: iOS/Android app (events, fighters, organizations, predictions, profiles). RN (Expo) over Greyball REST API (`greyball-api` repo, backend team). Built to the owner's redesign (see `docs/redesign.md`), not as a copy of greyball.com.
 Agents build in parallel: one task (`GM-###`, task file) per agent, own branch, own worktree. Orchestrator (session that started you) assigns, installs deps, pushes, merges. Task files, board, lessons, reference: work folder `greyball-mobile-work` (beside repo, outside git; brief gives path). "Report it" = leave untouched, finish what does not depend on it, say so in final message.
 
 ## Stack
@@ -48,15 +48,16 @@ src/tests/        unit/ (every spec), fixtures/, mocks/, live/
 ```
 - **Never create `src/app/`**: expo-router takes it as route root, `app/` routes vanish. Providers: `src/app-shell/` (`@/app-shell/...`).
 - `@/` = `./src/`. Import slice via root barrel `index.ts` (`@/entities/event`). `shared` no barrels: import file (`@/shared/utils/cn`).
-- Slice folders (as web slice): `api/` (+ `api/contracts/`), `model/` (query keys, hooks, state), `hooks/`, `ui/`, `types/`, `lib/`, `config/`.
-- Porting: same path in `reference/web` (read-only), keep file names. Web `src/app/` → `src/app-shell/`; web `src/shared/shadcn-ui/<name>` → `src/shared/ui/<name>`. Map: `port-from-web` skill.
-- Key files: `src/shared/api/api-client.ts` (GM-009) · `src/shared/api/generated/` (GM-008) · `src/shared/config/env.ts` (GM-006) · `src/shared/lib/session/` cookie, `authClient`, hooks (GM-011a/b) · `src/entities/user/api/authenticated-api-client.ts` (GM-011a) · `src/shared/utils/query-client.ts` + `src/shared/lib/offline/` (GM-010) · `src/shared/lib/open-link.ts` opens every external link (GM-019b) · `src/tests/mocks/mock-api.ts` (GM-018a) · `src/global.css` tokens (GM-007) · `src/app-shell/providers/index.tsx`.
+- One slice layout: `api/` (+ `api/contracts/`), `model/` (query keys, hooks, state), `ui/`, `lib/` (pure functions only), `config/`. Types sit next to the code that owns them. Folders by job, one job per file; the top-level file only wires.
+- Code used by one slice lives in that slice; `shared/` holds only what two or more slices use. No barrels in `shared/`; no entity imports another entity.
+- Writing rules (comments, effects, timers, size): `CODING_STANDARDS.md` and `docs/comments.md`. `src/tests/unit/architecture.spec.ts` checks what a machine can.
+- Key files: `src/shared/api/api-client.ts` · `src/shared/api/generated/` · `src/shared/config/env.ts` · `src/shared/lib/session/` cookie, `authClient`, hooks · `src/entities/user/api/authenticated-api-client.ts` · `src/shared/utils/query-client.ts` + `src/shared/lib/offline/` · `src/shared/lib/open-link.ts` opens every external link · `src/tests/mocks/mock-api.ts` · `src/global.css` tokens · `src/app-shell/providers/index.tsx`.
 
 ## Conventions
 - **Format**: Biome: 4-space, single quotes, semicolons, 80 cols, LF. Biome formats code only, never Markdown or JSON. Fix all lint errors/warnings before commit.
 - **TS**: `unknown` over `any`; cross-slice types in `shared/types/`. Lookups maybe undefined (`noUncheckedIndexedAccess`): handle, never assert.
-- **Components**: <~100 lines. Use kit `src/shared/ui` by file (`@/shared/ui/button`). Only kit tasks add components/variants; missing → report, never write own. `cn()` merges classes. Repeated JSX maps → card/item components in `entities/{entity}/ui/`.
-- **Styling**: Uniwind + tokens in `src/global.css`; no hard-coded colours. Keep web base classes + variants below 768 px (`xs:`, `min-[...px]:`, `max-md:`); drop `md:`+. Missing token → report. Percentage line height unitless: `leading-[140%]` → `leading-[1.4]` (RN ignores % `lineHeight`). `styling` skill.
+- **Components**: one job and one component per file (kit families excepted). Use kit `src/shared/ui` by file (`@/shared/ui/button`). Only kit tasks add components/variants; missing → report, never write own. `cn()` merges classes. Repeated JSX maps → card/item components in `entities/{entity}/ui/`.
+- **Styling**: Uniwind + tokens in `src/global.css`; no hard-coded colours. Phone width only: base classes, no `md:`+. Missing token → report. Percentage line height unitless: `leading-[140%]` → `leading-[1.4]` (RN ignores % `lineHeight`). `styling` skill.
 - **Native**: safe areas; API item lists `FlashList` (short fixed list may map); images `expo-image`; pull-to-refresh on every list screen; inputs usable with keyboard open; touch targets 44 pt via `hitSlop`, not visible size.
 - **Loading**: skeletons matching real size for screen content; spinners only secondary.
 - **Data**: TanStack defaults (60 s stale, 1 retry) in `query-client.ts`. Persister (`src/shared/lib/offline`) saves successful queries (`meta: { persist: false }` opts out): viewed screens render offline under offline banner, refresh on reconnect. Credentials/cookies/passwords never in cache. Actions (picks, edits, forms, sign-in) need connection, say so offline, never queued. Sign-out clears cache.
@@ -71,7 +72,7 @@ Settings `EXPO_PUBLIC_*` in `.env.example` (committed, public Dev values), valid
 
 ## API contract
 - **Prod API = contract; dev API = where calls go.** Endpoint only if prod spec has it. Field only if prod spec lists it for that operation, or prod web code reads it and recorded dev fixture shows server sends it. Dev-only shapes unused. Breaking difference → report, no workaround.
-- Types generated in `src/shared/api/generated/`, never hand-edit. Slice contracts `entities/{entity}/api/contracts/` built on them. Recording disagrees with spec → contract follows recording, safer way (nullable, defensive parse), `// spec gap: ...` comment + test on that fixture. Rulings/notes: `reference/api/DECISIONS.md`, `NOTES.md`, `DIFF.md` (work folder).
+- Types generated in `src/shared/api/generated/`, never hand-edit. Slice contracts `entities/{entity}/api/contracts/` built on them. Recording disagrees with spec → contract follows recording, safer way (nullable, defensive parse), a named type or the fixture test says so (a one-line issue link at most). Rulings/notes: `reference/api/DECISIONS.md`, `NOTES.md`, `DIFF.md` (work folder).
 - Non-auth responses wrapped `{code, message, data, timestamp}`; `apiClient` returns envelope as is. List endpoints need `limit` and `offset`. Not found usually 422 (code 1000), not 404: use `isNotFoundError` from `@/shared/utils/handle-api-error`.
 - **Code, tests, scripts call only dev API** (`https://dev.api.greyball.com/api/v1`). Exceptions, read OpenAPI docs only: `scripts/contract/`, read-only `greyball-swagger-*` MCP (`greyball-swagger-prod` for spec). Stage/prod API URLs only in `eas.json` + EAS environments. Prod host elsewhere only in contract-check-allowed files: contract scripts, generated types, env validation refusing it outside Production, their tests. Unit test enforces list; additions = orchestrator.
 - Dev = shared DB. Live tests/manual checks use only existing dev test login. No automated sign-ups; no dev writes except task-named.
@@ -83,8 +84,8 @@ One long-lived branch `main`. Task branch `feat|fix|chore/gm-###-<slug>`. Commit
 
 ## Guardrails
 - **Parallel**: one agent per task; brief's task only, own worktree/branch; change only task file's Owned paths, else report. Foreign uncommitted work in worktree, or task marked built by someone else → stop, report. Builders/reviewers never start sub-agents; orchestrator does, logging on board (`tasks/README.md`, work folder) first.
-- **Shared files** change only in owning task: `package.json`, lockfile, `pnpm-workspace.yaml`; root config (`app.json`, `app.config.ts`, `eas.json`, `tsconfig.json`, `biome.json`, `jest.config.js`, `metro.config.js`, `babel.config.js`, `lefthook.yml`, `mise.toml`); `scripts/**`, `.github/**`, `.claude/**`; `src/global.css`, `src/shared/ui/**`, `src/shared/api/**`, other Key files; `src/tests/jest.setup*.ts`, `src/tests/mocks/**`; `app/_layout.tsx`; this file, `CODING_STANDARDS.md`. Map: `tasks/OWNERSHIP.md`, `tasks/RULINGS.md` (work folder).
-- **Scope**: only features prod greyball.com has. No add/redesign/"improve" unless task says.
+- **Shared files** change only in owning task: `package.json`, lockfile, `pnpm-workspace.yaml`; root config (`app.json`, `app.config.ts`, `eas.json`, `tsconfig.json`, `biome.json`, `jest.config.js`, `metro.config.js`, `babel.config.js`, `lefthook.yml`, `mise.toml`); `scripts/**`, `.github/**`, `.claude/**`; `src/global.css`, `src/shared/ui/**`, `src/shared/api/**`, other Key files; `src/tests/jest.setup*.ts`, `src/tests/mocks/**`; `app/_layout.tsx`; this file, `CODING_STANDARDS.md`, `docs/`. Map: `tasks/OWNERSHIP.md`, `tasks/RULINGS.md` (work folder).
+- **Scope**: what the redesign specifies (`docs/redesign.md`), nothing else. No "improve" unless task says.
 - **Simple** (owner rule): make feature work, match site, stop. No extra abstractions, options, impossible-case defence, doc files unless task is a doc.
 - **Never assume**: task file, web code, API disagree, or unclear after lookup → report.
 - **Backend**: no code in `greyball-api`. API change needed → draft request: what, why, endpoints, acceptance criteria.
@@ -93,4 +94,4 @@ One long-lived branch `main`. Task branch `feat|fix|chore/gm-###-<slug>`. Commit
 - **Secrets**: never read/print/commit env or secrets files (`.env*`, `*.env`, token files) except `.env.example` and files your task lets you load named variables from. Credentials (swagger headers, dev test login) come only as env variables; missing → report, never search files/projects/context. No token/password/cookie value in code, tests, fixtures, docs, logs, messages.
 
 ## Keeping current
-Only orchestrator edits this file and `CODING_STANDARDS.md`; script/path/variable change updates them in same merge. Point to docs by path. Review judgement → `CODING_STANDARDS.md`; machine-checkable → `biome.json`, hook, CI; workflow → `.claude/skills/`.
+Only orchestrator edits this file, `CODING_STANDARDS.md` and `docs/`; script/path/variable change updates them in same merge. Point to docs by path. Review judgement → `CODING_STANDARDS.md`; machine-checkable → `biome.json`, `architecture.spec.ts`, hook, CI (a repeated mistake becomes a check first, prose last); workflow → `.claude/skills/`.
