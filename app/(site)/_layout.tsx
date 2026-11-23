@@ -8,7 +8,8 @@ import { TabBar } from '@/widgets/tab-bar';
 
 import { SessionGate } from '@/entities/user';
 
-import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { renderGatedScreens } from '@/shared/config/route-gates/render-gated-screens';
+import { SITE_GATES } from '@/shared/config/route-gates/site-gates';
 import { OfflineBanner } from '@/shared/ui/offline-banner';
 import { Spinner } from '@/shared/ui/spinner';
 
@@ -39,48 +40,7 @@ export default function SiteLayout() {
                             contentStyle: { backgroundColor },
                         }}
                     >
-                        <Stack.Protected
-                            guard={isFeatureEnabled('events')}
-                            redirectTo="/"
-                        >
-                            <Stack.Screen name="events-hub" />
-                        </Stack.Protected>
-                        <Stack.Protected
-                            guard={isFeatureEnabled('eventDetails')}
-                            redirectTo="/"
-                        >
-                            <Stack.Screen name="events/[eventSlug]" />
-                        </Stack.Protected>
-                        <Stack.Protected
-                            guard={isFeatureEnabled('fighters')}
-                            redirectTo="/"
-                        >
-                            <Stack.Screen name="fighters/[fighterSlug]" />
-                        </Stack.Protected>
-                        <Stack.Protected
-                            guard={isFeatureEnabled('organizations')}
-                            redirectTo="/"
-                        >
-                            <Stack.Screen name="organizations/[organizationSlug]" />
-                        </Stack.Protected>
-                        <Stack.Protected
-                            guard={isFeatureEnabled('explore')}
-                            redirectTo="/"
-                        >
-                            <Stack.Screen name="explore" />
-                        </Stack.Protected>
-                        <Stack.Protected
-                            guard={isFeatureEnabled('profile')}
-                            redirectTo="/"
-                        >
-                            <Stack.Screen name="me/index" />
-                        </Stack.Protected>
-                        <Stack.Protected
-                            guard={isFeatureEnabled('profileSettings')}
-                            redirectTo="/"
-                        >
-                            <Stack.Screen name="me/settings" />
-                        </Stack.Protected>
+                        {renderGatedScreens(SITE_GATES)}
                     </Stack>
                 </SessionGate>
             </View>

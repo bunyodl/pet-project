@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { markNotifPrimeAsked } from '@/views/onboarding/lib/notif-prime-storage';
 import { requestAlertPermission } from '@/views/onboarding/model/notif-prime/request-alert-permission';
 
+import { routes } from '@/shared/config/routes';
+
 export function useNotifPrimeActions() {
     const router = useRouter();
     const [busy, setBusy] = useState(false);
@@ -12,7 +14,7 @@ export function useNotifPrimeActions() {
         setBusy(true);
         await markNotifPrimeAsked();
         if (askSystem) await requestAlertPermission();
-        router.replace('/');
+        router.replace(routes.home);
     };
 
     return {

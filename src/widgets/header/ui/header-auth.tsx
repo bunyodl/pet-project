@@ -1,6 +1,7 @@
 import { type Href, router } from 'expo-router';
 import { View } from 'react-native';
 
+import { routes } from '@/shared/config/routes';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
 import { Button } from '@/shared/ui/button';
 import { Skeleton } from '@/shared/ui/skeleton';
@@ -46,7 +47,9 @@ export function HeaderAuth({
                         shape="greyball"
                         className="h-8"
                         textClassName={AUTH_TEXT}
-                        onPress={() => router.navigate(signUpHref as Href)}
+                        onPress={() =>
+                            router.navigate(routes.fromPath(signUpHref))
+                        }
                     >
                         Sign up
                     </Button>

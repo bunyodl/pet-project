@@ -1,6 +1,7 @@
-import { type Href, Link } from 'expo-router';
+import { Link } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
+import { routes } from '@/shared/config/routes';
 import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
@@ -19,7 +20,7 @@ export function SearchResultItem({
     const imageSrc = getValidImageSrc(result.imageUrl);
 
     return (
-        <Link href={result.link as Href} onPress={onItemClick} asChild>
+        <Link href={routes.fromPath(result.link)} onPress={onItemClick} asChild>
             <Pressable
                 role="link"
                 aria-label={result.title}

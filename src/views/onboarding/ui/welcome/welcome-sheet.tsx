@@ -13,7 +13,7 @@ import {
 
 import { useGoogleSignIn } from '@/features/auth-google';
 
-import { withRedirect } from '@/shared/lib/urls/with-redirect';
+import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 
 export function WelcomeSheet() {
@@ -33,7 +33,7 @@ export function WelcomeSheet() {
                     <OrDivider />
                 </>
             )}
-            <Link href={withRedirect('/sign-up', redirect)} asChild>
+            <Link href={routes.signUp(redirect)} asChild>
                 <Button size="cta">Sign Up with Email</Button>
             </Link>
             <MemberSignInLink redirect={redirect} />
