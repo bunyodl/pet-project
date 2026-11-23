@@ -1,0 +1,5 @@
+[
+    "src/shared/api/mock/with-latency.ts",
+    "src/shared/hooks/use-debounce.ts",
+    "src/shared/hooks/use-now.ts"
+]
