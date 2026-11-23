@@ -66,7 +66,6 @@ describe('architecture repo workflows', () => {
                 .split('\n')
                 .map(line => /^\s*(?:-\s*)?uses:\s*(\S+)/.exec(line)?.[1])
                 .filter((action): action is string => action !== undefined)
-                .filter(action => !action.startsWith('./'))
                 .filter(action => !pinnedAction.test(action))
                 .map(
                     action =>
