@@ -70,7 +70,6 @@ function mapEventFighter(
         slug: fighter.slug,
         nickname: fighter.nickname,
         imageURI: fighter.fightPicURI,
-        // Records are shown only on non-prediction events (EventFightResultCard)
         record: null,
     };
 }

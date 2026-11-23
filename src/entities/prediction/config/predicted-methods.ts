@@ -9,5 +9,4 @@ export const PREDICTED_METHODS = {
     NO_CONTEST: 'No Contest',
 } as const;
 
-/** Draw and No Contest stay for old picks and community outcomes: nobody can pick them now. */
 export type PredictedMethod = ValueOf<typeof PREDICTED_METHODS>;

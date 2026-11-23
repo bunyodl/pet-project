@@ -15,9 +15,13 @@ type IconRenderProps = Omit<SvgProps, 'color'> & {
     strokeWidth?: number | string;
 };
 
+// The kit's two stroke widths; without one the icon keeps its own (2).
+const STROKE = { light: 1.8, regular: 2 };
+
 type IconProps = IconRenderProps & {
     as: React.ComponentType<IconRenderProps>;
     className?: string;
+    stroke?: keyof typeof STROKE;
 };
 
 function IconImpl({
@@ -34,7 +38,7 @@ const StyledIcon = withUniwind(IconImpl, {
     color: { fromClassName: 'className', styleProperty: 'color' },
 });
 
-function Icon({ className, ...props }: IconProps) {
+function Icon({ className, stroke, ...props }: IconProps) {
     const iconClass = React.useContext(IconClassContext);
     const textClass = React.useContext(TextClassContext);
     const state = React.useContext(TextStateContext);
@@ -43,8 +47,9 @@ function Icon({ className, ...props }: IconProps) {
         <StyledIcon
             data-state={state}
             aria-hidden={props['aria-label'] === undefined}
+            strokeWidth={stroke ? STROKE[stroke] : undefined}
             className={cn(
-                'text-foreground size-6',
+                'text-foreground size-5',
                 iconClass,
                 textClass,
                 className,
