@@ -1,6 +1,6 @@
 import { useControllableState } from '@rn-primitives/hooks';
 import * as TabsPrimitive from '@rn-primitives/tabs';
-import type * as React from 'react';
+import * as React from 'react';
 import { Pressable, View } from 'react-native';
 
 import {
@@ -11,24 +11,44 @@ import {
 } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
-// Every part renders the primitive with `asChild` around its own View /
-// Pressable, so the Uniwind className reaches the element on native and web.
+type TabsVariant = 'underline' | 'segment';
+
+const TabsVariantContext = React.createContext<TabsVariant>('underline');
+
+const listClassNames = {
+    underline: 'border-border gap-6 self-stretch border-b',
+    segment: 'gap-[5px] self-stretch',
+};
+
+const triggerClassNames = {
+    underline:
+        'data-[state=active]:border-primary -mb-px h-12 gap-1.5 border-b-2 border-transparent',
+    segment:
+        'data-[state=active]:bg-foreground data-[state=active]:border-foreground border-border bg-background h-9 flex-1 rounded-pill border px-2',
+};
+
+const triggerTextClassNames = {
+    underline:
+        'text-body text-text-muted data-[state=active]:text-foreground font-medium data-[state=active]:font-semibold',
+    segment:
+        'text-caption text-foreground data-[state=active]:text-on-dark font-semibold',
+};
 
 type TabsProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
     children?: React.ReactNode;
     value?: string;
     defaultValue?: string;
     onValueChange?: (value: string) => void;
+    variant?: TabsVariant;
     className?: string;
 };
 
-// The native primitive is controlled only: this holds the value when the
-// caller passes none.
 function Tabs({
     className,
     value,
     defaultValue,
     onValueChange,
+    variant = 'underline',
     ...props
 }: TabsProps) {
     const [current, setCurrent] = useControllableState({
@@ -38,13 +58,15 @@ function Tabs({
     });
 
     return (
-        <TabsPrimitive.Root
-            asChild
-            value={current ?? ''}
-            onValueChange={setCurrent}
-        >
-            <View className={cn('flex-col gap-2', className)} {...props} />
-        </TabsPrimitive.Root>
+        <TabsVariantContext.Provider value={variant}>
+            <TabsPrimitive.Root
+                asChild
+                value={current ?? ''}
+                onValueChange={setCurrent}
+            >
+                <View className={cn('flex-col gap-2', className)} {...props} />
+            </TabsPrimitive.Root>
+        </TabsVariantContext.Provider>
     );
 }
 
@@ -52,12 +74,15 @@ function TabsList({
     className,
     ...props
 }: React.ComponentProps<typeof View> & { className?: string }) {
+    const variant = React.useContext(TabsVariantContext);
+
     return (
         <TabsPrimitive.List asChild>
             <View
                 role="tablist"
                 className={cn(
-                    'bg-muted h-9 flex-row items-center justify-center self-start rounded-lg p-[3px]',
+                    'flex-row items-center',
+                    listClassNames[variant],
                     className,
                 )}
                 {...props}
@@ -74,6 +99,7 @@ type TabsTriggerProps = Omit<
     children?: React.ReactNode;
     className?: string;
     textClassName?: string;
+    live?: boolean;
 };
 
 function TabsTrigger({
@@ -82,17 +108,16 @@ function TabsTrigger({
     children,
     value: tabValue,
     disabled,
+    live,
     ...props
 }: TabsTriggerProps) {
     const { value } = TabsPrimitive.useRootContext();
+    const variant = React.useContext(TabsVariantContext);
     const state = value === tabValue ? 'active' : 'inactive';
 
     return (
         <TextClassContext.Provider
-            value={cn(
-                'text-foreground data-[state=active]:text-primary-foreground text-sm font-medium',
-                textClassName,
-            )}
+            value={cn(triggerTextClassNames[variant], textClassName)}
         >
             <IconClassContext.Provider value="size-4">
                 <TextStateContext.Provider value={state}>
@@ -104,12 +129,20 @@ function TabsTrigger({
                         <Pressable
                             data-state={state}
                             disabled={disabled}
+                            hitSlop={variant === 'segment' ? 4 : undefined}
                             className={cn(
-                                'data-[state=active]:bg-primary flex-1 flex-row items-center justify-center gap-1.5 self-stretch rounded-md border border-transparent px-2 py-1 disabled:opacity-50',
+                                'flex-row items-center justify-center disabled:opacity-50',
+                                triggerClassNames[variant],
                                 className,
                             )}
                             {...props}
                         >
+                            {live ? (
+                                <View
+                                    aria-hidden
+                                    className="bg-live rounded-pill size-[7px]"
+                                />
+                            ) : null}
                             {wrapTextChildren(children, { numberOfLines: 1 })}
                         </Pressable>
                     </TabsPrimitive.Trigger>
