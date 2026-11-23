@@ -1,8 +1,8 @@
 import { ScrollView, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Card, CardContent } from '@/shared/ui/card';
 import { Skeleton } from '@/shared/ui/skeleton';
-import { cn } from '@/shared/utils/cn';
 
 /**
  * Skeleton loader for the organization page, shaped like the loaded screen.

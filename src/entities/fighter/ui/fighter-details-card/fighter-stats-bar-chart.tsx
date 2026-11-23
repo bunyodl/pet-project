@@ -84,12 +84,6 @@ function StatBar({
     );
 }
 
-/**
- * Horizontal bars for the KO/TKO, submission and decision share of wins or
- * losses. KO/TKO and submission bars split into per-round segments whose
- * opacity fades with the round. Disqualifications and "other" are not drawn
- * (as on the web), so the percentages may sum to less than 100.
- */
 export function FighterStatsBarChart({
     stats,
     total,

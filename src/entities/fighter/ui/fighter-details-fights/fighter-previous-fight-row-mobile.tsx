@@ -3,12 +3,12 @@ import { ChevronDown } from 'lucide-react-native';
 import { type ReactNode, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
+import { formatFightTime } from '@/shared/lib/strings/format-fight-time';
+import { formatResultLead } from '@/shared/lib/strings/format-result-lead';
 import { Collapsible, CollapsibleContent } from '@/shared/ui/collapsible';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
-import { formatFightTime } from '@/shared/utils/format-fight-time';
-import { formatResultLead } from '@/shared/utils/format-result-lead';
 
 import type { FightRowResult } from '../../types/fight-row-result.type';
 import type { FightingRecordFightResponse } from '../../types/fighting-record-details-response.type';
@@ -23,7 +23,6 @@ interface FighterPreviousFightRowMobileProps {
     isCancelled: boolean;
 }
 
-/** A previous fight row; pressing it (not a link) expands the details. */
 export function FighterPreviousFightRowMobile({
     fight,
     result,

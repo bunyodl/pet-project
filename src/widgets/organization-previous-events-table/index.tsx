@@ -10,10 +10,10 @@ import {
 } from '@/entities/organization';
 
 import { useListEndReached } from '@/shared/hooks/use-list-end-reached';
+import { cn } from '@/shared/lib/class-names/cn';
 import { Spinner } from '@/shared/ui/spinner';
 import { Text } from '@/shared/ui/text';
 import { TypographyP, TypographySmall } from '@/shared/ui/typography';
-import { cn } from '@/shared/utils/cn';
 
 interface OrganizationPreviousEventsTableProps {
     organizationSlug: string;

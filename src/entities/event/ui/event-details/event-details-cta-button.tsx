@@ -16,7 +16,6 @@ export function EventDetailsCTAButton({
     text,
     href,
 }: EventDetailsCTAButtonProps) {
-    // If link is not received (or is not a web link), then we do not show button
     if (!href || !getOpenableUrl(href)) return null;
 
     return (

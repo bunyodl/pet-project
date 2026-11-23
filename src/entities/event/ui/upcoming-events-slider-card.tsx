@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { Pressable } from 'react-native';
 
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { Card, CardContent } from '@/shared/ui/card';
 import { ImageWithBlurryBackground } from '@/shared/ui/image-with-blurry-background';
 import {
@@ -9,9 +10,8 @@ import {
     TypographyH6,
     TypographySmall,
 } from '@/shared/ui/typography';
-import { withDateTBA } from '@/shared/utils/date-only/with-date-tba';
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
+import { withDateTBA } from '../lib/with-date-tba';
 import { useEventDateTime } from '../model/hooks/use-event-date-time';
 import type { EventSummaryResponse } from '../types/event-summary-response.type';
 
@@ -19,9 +19,6 @@ interface UpcomingEventsSliderCardProps {
     event: EventSummaryResponse;
 }
 
-/**
- * Card component for displaying a single event in the upcoming events slider
- */
 export function UpcomingEventsSliderCard({
     event,
 }: UpcomingEventsSliderCardProps) {

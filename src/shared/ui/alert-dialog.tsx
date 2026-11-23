@@ -1,6 +1,7 @@
 import * as AlertDialogPrimitive from '@rn-primitives/alert-dialog';
 import type * as React from 'react';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Button, type ButtonProps } from '@/shared/ui/button';
 import {
     DialogDescription,
@@ -13,7 +14,6 @@ import {
 } from '@/shared/ui/dialog';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
 import { Text, type TextProps } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const AlertDialog = AlertDialogPrimitive.Root;
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger;

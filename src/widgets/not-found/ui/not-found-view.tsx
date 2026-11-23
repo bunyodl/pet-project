@@ -4,8 +4,6 @@ import { View } from 'react-native';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
-// Centred, no insets: shown full screen (unknown route) and inside a screen
-// under the header (entity not found).
 export function NotFoundView() {
     return (
         <View className="bg-background flex-1 items-center justify-center gap-6 px-6">

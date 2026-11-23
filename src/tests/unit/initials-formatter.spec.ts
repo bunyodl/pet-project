@@ -1,4 +1,4 @@
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
 describe('initialsFormatter', () => {
     it('takes the first letter of each word', () => {

@@ -18,11 +18,9 @@ export async function getSession(): Promise<AuthResult<SessionData | null>> {
     } | null>('/get-session');
     if (result.error) return result;
     if (!result.data) {
-        // The API no longer knows the cookie it was sent.
         await endSession();
         return { data: null, error: null };
     }
-    // The raw session also holds its token, which stays here.
     const { user, session } = result.data;
     return {
         data: { user, session: { expiresAt: session.expiresAt } },

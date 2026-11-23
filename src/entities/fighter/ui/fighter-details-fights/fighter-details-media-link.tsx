@@ -2,9 +2,9 @@ import { Play } from 'lucide-react-native';
 import { Pressable } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { getOpenableUrl, openLink } from '@/shared/lib/open-link';
 import { Icon } from '@/shared/ui/icon';
-import { cn } from '@/shared/utils/cn';
 
 interface FighterDetailsMediaLinkProps {
     mediaLink: { linkURI: string } | null;
@@ -12,10 +12,6 @@ interface FighterDetailsMediaLinkProps {
     className?: string;
 }
 
-/**
- * Play button for a fight's video: opens the link in the in-app browser, or
- * shows a disabled state when there is no link that can be opened.
- */
 export function FighterDetailsMediaLink({
     mediaLink,
     ariaLabel,

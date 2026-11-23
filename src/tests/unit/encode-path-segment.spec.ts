@@ -1,4 +1,4 @@
-import { encodePathSegment } from '@/shared/utils/encode-path-segment';
+import { encodePathSegment } from '@/shared/lib/urls/encode-path-segment';
 
 describe('encodePathSegment', () => {
     it('keeps a plain slug unchanged', () => {

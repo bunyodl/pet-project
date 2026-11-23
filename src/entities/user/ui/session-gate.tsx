@@ -3,16 +3,15 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
-import { useSessionPageState } from '@/shared/hooks/use-session-guards';
 import { signInHref } from '@/shared/lib/session/sign-in-href';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
+import { useSessionPageState } from '../model/hooks/use-session-guards';
+
 interface SessionGateProps {
     children: ReactNode;
-    /** Only signed-in visitors see the children; the rest pass through. */
     required: boolean;
-    /** Shown while the session check runs, e.g. the page's skeleton. */
     fallback?: ReactNode;
 }
 

@@ -1,16 +1,14 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Card } from '@/shared/ui/card';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 import { useEventDateParts } from '../model/hooks/use-event-date-parts';
 
 interface EventDateBadgeProps {
     dateStr: string | null | undefined;
-    /** Event start time as recorded by the API; omit/null when the start time is TBA. */
     time?: string | null;
-    /** Absolute start instant in UTC; with `time`, the badge shows the device's day. */
     startsAt?: string | null;
     className?: string;
 }

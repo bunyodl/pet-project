@@ -75,19 +75,11 @@ const entityCrossImports = [
 const taskIdFiles = [
     'app/dev/home-parts.tsx',
     'app/dev/past-events.tsx',
-    'src/app-shell/error/install-global-error-handler.ts',
-    'src/shared/api/api-client.ts',
-    'src/shared/lib/error-reporter.ts',
-    'src/shared/lib/session/transport.ts',
     'src/tests/unit/auth-client.spec.ts',
     'src/tests/unit/fixtures.spec.ts',
-    'src/tests/unit/use-sign-up-mutation.spec.tsx',
     'src/tests/unit/with-slot.spec.ts',
     'src/views/event/skeleton.tsx',
     'src/views/me/profile-page-skeleton.tsx',
-    'src/widgets/header/ui/header-auth.tsx',
-    'src/widgets/prediction/profile-picks/model/hooks/use-profile-picks-tab.ts',
-    'src/widgets/prediction/profile-picks/ui/profile-picks-content.tsx',
 ];
 
 const taskIdPattern = /GM-\d+/;

@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import type { FightDetailsResponse } from '@/entities/fighter';
 
 import { TitleBeltIcon } from '@/shared/assets/svg/title-belt-icon';
+import { cn } from '@/shared/lib/class-names/cn';
 import { TypographyH4, TypographySpan } from '@/shared/ui/typography';
-import { cn } from '@/shared/utils/cn';
 
 import {
     formatFightResult,
@@ -19,7 +19,6 @@ interface EventFightResultContentProps {
     resultOutcome: ResultOutcome;
 }
 
-/** Centre of the fighters row: `VS` and the result text. */
 export function EventFightResultContent({
     fight,
     resultOutcome,

@@ -1,0 +1,54 @@
+import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner-native';
+
+import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
+
+export const QUERY_STALE_TIME_MS = 60_000;
+export const QUERY_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+const ACTION_FAILED_MESSAGE = 'Something went wrong. Please try again.';
+
+declare module '@tanstack/react-query' {
+    interface Register {
+        queryMeta: { persist?: boolean; errorToast?: string };
+        mutationMeta: { silentError?: boolean };
+    }
+}
+
+export function makeQueryClient(): QueryClient {
+    return new QueryClient({
+        queryCache: new QueryCache({
+            onError: (error, query) => {
+                const fallback = query.meta?.errorToast;
+                if (fallback)
+                    toast.error(extractApiErrorMessage(error, fallback));
+            },
+        }),
+        mutationCache: new MutationCache({
+            onError: (error, _variables, _onMutateResult, mutation) => {
+                if (mutation.options.onError || mutation.meta?.silentError) {
+                    return;
+                }
+                toast.error(
+                    extractApiErrorMessage(error, ACTION_FAILED_MESSAGE),
+                );
+            },
+        }),
+        defaultOptions: {
+            queries: {
+                staleTime: QUERY_STALE_TIME_MS,
+                retry: 1,
+                gcTime: QUERY_CACHE_MAX_AGE_MS,
+            },
+            // 'always': offline, an action fails at once instead of waiting in TanStack's paused queue.
+            mutations: { networkMode: 'always', retry: 0 },
+        },
+    });
+}
+
+let appQueryClient: QueryClient | undefined;
+
+export function getQueryClient(): QueryClient {
+    appQueryClient ??= makeQueryClient();
+    return appQueryClient;
+}

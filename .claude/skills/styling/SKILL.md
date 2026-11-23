@@ -1,74 +1,77 @@
 ---
 name: styling
-description: Uniwind conventions for the greyball-mobile app - tokens, container and text classes, the radius scale, cn() and cva, fonts, the greyball corner shape, shadows and glows, and what Uniwind ignores on native. Use before writing or porting any className, colour, radius, font or shadow.
+description: Uniwind conventions for the greyball-mobile app - tokens, container and text classes, the kit radius scale, type styles, cn() and cva, fonts, corner shapes, shadows, and what Uniwind ignores on native. Use before writing or porting any className, colour, radius, font or shadow.
 ---
 
-# Styling: Uniwind + web's tokens
+# Styling: Uniwind + the UI kit's tokens
 
-Tailwind classes via Uniwind, same token names as website: web class means same here. Goal: prod greyball.com look at phone width, light theme only.
+Tailwind classes via Uniwind. The values are the owner's UI kit (see `docs/redesign.md`), phone width only, light theme only.
 
 ## Tokens
-- All in `src/global.css`, ported from `reference/web/app/globals.css` (work folder). Web class names: `bg-background`, `text-foreground`, `bg-primary`, `border-border`, `text-tone-4`, `bg-surface-3`, `border-line-1`, `text-fighter-won`, ...
-- `src/global.css` belongs to GM-007: read, never edit in feature/kit task. Token web has and it lacks → line in NOTES. Has `@source '../app'` (routes in root `app/`, outside `src/`).
-- Colour that counts = rendered OKLCH value in web `:root`; hex in comment may be stale.
-- Light only: skip `dark:` and web `.dark` block.
+- All in `src/global.css` (`@theme`). `app/dev/tokens.tsx` renders every token: look there for the current names instead of copying a list.
+- The kit's names win (`bg-primary`, `text-primary-text`, `bg-ink`, `text-text-muted`, `bg-surface`, `border-divider`, `text-win`, `text-loss`, `bg-scrim`, `text-on-dark`): the block "UI kit colours" in `src/global.css` has them all.
+- Old scales (`surface-1..14`, `line-*`, `tone-*`, `community-*`, `prediction-*`) are legacy: use a kit token, never a new legacy one.
+- A needed token that does not exist: report it; `src/global.css` is edited only by a token task. Light only: no `dark:` classes.
+- A token change goes with `src/tests/unit/global-css-tokens.spec.ts` in the same commit. A new `--text-*` token also goes into `TYPE_STYLES` in `src/shared/lib/class-names/cn.ts`, `src/shared/ui/typography-comp.tsx` and `app/dev/tokens.tsx`.
 
 ## No hard-coded colours
-Every colour a token class. No hex/`rgb()`/`oklch()` in `className` (`text-[#9DA3AE]`), `style` prop or constant. Icon colour from `text-*` class on kit `Icon`.
+Every colour is a token class. No hex, `rgb()` or `oklch()` in `className` (`text-[#9DA3AE]`), `style` or a constant. Icon colour comes from a `text-*` class on kit `Icon`. Native needs the value (a lucide `fill`): read the token with `useCSSVariable` and pass it.
 
 ## Container vs text classes
-Native styles do not inherit: `text-*`/`font-*` on a `View` never reaches inner `Text`. Kit components split:
+Native styles do not inherit: `text-*` and `font-*` on a `View` never reach the inner `Text`. Kit components split the classes:
 - `className`: container (layout, size, background, border, radius, shadow).
-- `textClassName`: inner text (colour, size, weight).
-Text = kit `Text` (`@/shared/ui/text`); icons = kit `Icon` (`@/shared/ui/icon`, `lucide-react-native` icon in `as`). Porting: sort each class into one prop.
+- `textClassName`: inner text (colour, size, weight), where the component has it.
+Text is kit `Text` (`@/shared/ui/text`) or `Typography` (`@/shared/ui/typography-comp`); icons are kit `Icon` (`@/shared/ui/icon`, a `lucide-react-native` icon in `as`).
 
-## Line height
-Percentage line heights unitless: `leading-[140%]` → `leading-[1.4]` (RN ignores % `lineHeight`).
+## Type styles
+- Sizes are the `--text-*` tokens in `src/global.css` (`text-body`, `text-caption`, `text-page-title`, `text-number-lg`, ...). Each carries its line height and tracking.
+- `Typography` variants pair a type style with a face (`variant="page-title"`); prefer them over loose classes. A new line height is a ratio: `leading-[1.4]`, never `leading-[140%]` (RN ignores a percentage).
 
-## Radius (web overrides scale)
-`--radius: 1rem`, four derived steps; larger than Tailwind defaults:
-| Class | Radius |
-|---|---|
-| `rounded-sm` | 12 |
-| `rounded-md` | 14 |
-| `rounded-lg` | 16 |
-| `rounded-xl` | 20 |
-| `rounded-2xl` | 16 (not overridden; smaller than `rounded-xl`) |
-Copy web's radius class as written; "fixing" `rounded-xl` to `rounded-2xl` shrinks corner.
+## Radius (the kit scale)
+| Class | Radius | Use |
+|---|---|---|
+| `rounded-xs` | 4 | bars, tiny tags |
+| `rounded-sm` | 6 | tags |
+| `rounded-md` | 12 | tiles, OTP box, sheet inputs |
+| `rounded-lg` | 14 | option rows, toasts, inputs, score rows |
+| `rounded-xl` | 16 | content cards, banners, settings group |
+| `rounded-2xl` | 20 | sheet top corners, dialog |
+| `rounded-pill` / `rounded-full` | full | chips, pills, avatars, switches |
+The scale replaced Tailwind's defaults: a class from an old screen or from the web means something else now. Take the radius from the kit spec, not from the class name.
 
-## Greyball corner shape
-Asymmetric: top-left 12, top-right 4, bottom-left 4, bottom-right 12 at phone width (web's 16 px version starts at 768 px, not ours). Web utility `greyball-border`, via button `shape="greyball"` (`rounded-none greyball-border`). Use kit button `greyball` shape, or `greyball-border` class elsewhere. Never rebuild from four radius classes.
+## Greyball corner shapes
+Asymmetric corners, utilities in `src/global.css`:
+- `greyball-border`: 12 / 4 / 4 / 12 (top-left, top-right, bottom-left, bottom-right). Kit button `shape="greyball"` applies it with `rounded-none`.
+- `greyball-hero-border`: 20 / 6 / 6 / 20, for share cards and the Wrapped title.
+- `greyball-tile-border`: 18 / 6 / 6 / 18, for the empty-state tile.
+Never rebuild a shape from four radius classes.
 
 ## Composing
-- `cn()` from `@/shared/utils/cn` (clsx + tailwind-merge), caller's `className` last: `cn('rounded-lg bg-card p-4', className)`. Resolves font classes (last wins) and `rounded-*` vs `rounded-none greyball-border`.
-- Custom utility vs Tailwind class: CSS cascade decides, not class order.
-- Variants = `cva` as web shadcn files: `variant`, `size`, `shape`, `defaultVariants`. New look for kit component = new kit variant (`src/shared/ui`, kit task), never override pile at call site. Feature task needing missing variant → report.
+- `cn()` from `@/shared/lib/class-names/cn` (clsx + tailwind-merge), the caller's `className` last: `cn('rounded-lg bg-card p-4', className)`. It resolves font classes (last wins), type styles against colours, and `rounded-*` against the greyball shapes.
+- A custom utility against a Tailwind class: the CSS cascade decides, not the class order.
+- Variants are `cva`: `variant`, `size`, `shape`, `defaultVariants`. A new look for a kit component is a new kit variant (kit task), never a pile of overrides at the call site. A feature task that needs a missing variant reports it.
 
 ## Fonts
-- Only Inter and Manrope bundled. Weight class picks font file; nothing sets `fontWeight`: `font-normal` (Inter 400, default), `font-medium` (500), `font-semibold` (600), `font-bold` (700), `font-bold-italic` (Inter 700 italic), `font-manrope` (Manrope 400, one About-page paragraph). GM-007 defines them.
-- `font-inter` undefined: drop from ported strings.
-- Web `font-verdana` on masked password dots not ported (native secure field draws own). Raleway declared on web, unused (logo = SVG). Other font family in a web class → NOTES, never substitute.
+- Inter and Manrope are bundled. The weight class picks the font file and nothing sets `fontWeight`.
+- `font-normal` (Inter 400, default), `font-medium` (500), `font-semibold` (600), `font-bold` (700), `font-bold-italic` (Inter 700 italic), `font-manrope` (Manrope 400), `font-display` (Manrope 800, the kit's numbers and display text).
+- `font-inter` does not exist: drop it. Any other family is reported, never substituted.
 
 ## Shadows and glows
-From classes, not `shadow*`/`elevation` style props:
-- Tailwind scale: `shadow-xs`, `shadow-sm`, `shadow-md`, `shadow-lg`.
-- Token arbitrary shadows: `shadow-[0px_1px_2px_0px_var(--shadow-soft)]`, `shadow-[0px_4px_50px_0px_var(--shadow-overlay)]`.
-- Glows: `your-pick-glow`, `prediction-banner-success-glow`, `prediction-banner-error-glow` (web applies the two only below 768 px, so they apply here), XP/NP badges `badge-success`, `badge-error` (gradient fill + edge + glow in one utility).
-Same class names; `src/global.css` defines utilities.
+From classes, not `shadow*` or `elevation` style props:
+- Kit shadows (`@theme static`): `shadow-card`, `shadow-toast`, `shadow-sheet`, `shadow-dialog`, `shadow-knob`, `shadow-focus`, `shadow-selected`. Surfaces are flat and bordered: shadows only on floating things.
+- Tailwind scale (`shadow-xs` to `shadow-lg`) and token arbitrary shadows (`shadow-[0px_1px_2px_0px_var(--shadow-soft)]`) still work.
+- Glows: `your-pick-glow`, `prediction-banner-success-glow`, `prediction-banner-error-glow`; XP and NP badges `badge-success`, `badge-error` (gradient fill and glow in one utility).
 
 ## Ignored on native (Uniwind free tier, silently)
 | Ignored | Use |
 |---|---|
 | `animate-*`, `transition-*` | Reanimated in `style` |
-| `hover:`, `group-*`, `peer-*` | `active:`, `disabled:`, `focus:`, `data-[state=...]:` on same component |
-| `has-[...]`, `[&_svg]:...` | prop/context of kit component (button `hasIcon`, icon size it hands down) |
+| `hover:`, `group-*`, `peer-*` | `active:`, `disabled:`, `focus:`, `data-[state=...]:` on the same component |
+| `has-[...]`, `[&_svg]:...` | a prop or context of the kit component (button `hasIcon`, the icon size it hands down) |
 | `grid` | flex |
 | `whitespace-nowrap`, `select-none` | `numberOfLines={1}` on `Text`; drop `select-none` |
-| `before:`, `after:`, `placeholder:`, `backdrop-blur-*` | no class: real element or kit prop |
+| `before:`, `after:`, `placeholder:`, `backdrop-blur-*` | no class: a real element or a kit prop |
 
-Breakpoints: keep `xs:`, `min-[...]:`, `max-md:`; drop `sm:`+ (`port-from-web` has the full rule).
+Breakpoints: keep `xs:`, `min-[...]:`, `max-md:`; drop `sm:` and up (`port-from-web` has the full rule).
 
-**Proven where**: GM-007 proves each class in browser preview + compiled native style (proof table); phone confirms at first device build (GM-020). Until then use web's class and name it in NOTES if your task depends on:
-- `shadow-*` scale, arbitrary shadows, glows rendering (Android above all);
-- two-layer gradient + `color-mix()` in `badge-success`/`badge-error`;
-- opacity modifiers on OKLCH tokens (`outline-ring/50`), 0.5 px borders.
+Not yet proven on a phone: the shadow scale and glows on Android, the two-layer gradient with `color-mix()` in `badge-success` / `badge-error`, opacity modifiers on OKLCH tokens (`outline-ring/50`), 0.5 px borders. Name one in the report when your task depends on it.

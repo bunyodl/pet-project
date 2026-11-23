@@ -3,10 +3,10 @@ import { View } from 'react-native';
 import { AttendEventIcon } from '@/shared/assets/svg/attend-event-icon';
 import { WatchStreamIcon } from '@/shared/assets/svg/watch-stream-icon';
 import { TypographyH1, TypographyH3 } from '@/shared/ui/typography';
-import { withDateTBA } from '@/shared/utils/date-only/with-date-tba';
 
 import { getAttendEventLink } from '../../lib/client-links/get-attend-event-link';
 import { getWatchStreamLink } from '../../lib/client-links/get-watch-stream-link';
+import { withDateTBA } from '../../lib/with-date-tba';
 import { useLocalEventDateTime } from '../../model/hooks/use-event-date-time';
 import type { EventDetailsResponse } from '../../types/event-details-response.type';
 import { StatusBadge } from '../status-badge';
@@ -38,8 +38,6 @@ export function EventDetailsCard({ eventDetails }: EventDetailsCardProps) {
                         {title}
                     </TypographyH1>
                     {eventDetails.status === 'cancelled' && (
-                        // The kit badge sizes to its content with `self-start`;
-                        // centred here as the web's `w-fit` badge is.
                         <StatusBadge className="shrink-0 self-center">
                             Cancelled
                         </StatusBadge>

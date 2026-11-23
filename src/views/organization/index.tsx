@@ -19,10 +19,10 @@ import {
     useGetOrganizationEvents,
 } from '@/entities/organization';
 
+import { isNotFoundError } from '@/shared/api/handle-api-error';
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
-import { isNotFoundError } from '@/shared/utils/handle-api-error';
 
 import { OrganizationDetailsSkeleton } from './skeleton';
 

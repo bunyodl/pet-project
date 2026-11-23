@@ -1,13 +1,13 @@
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import type { ReactNode } from 'react';
 
-import { startFocusManager } from '@/shared/lib/offline/focus-manager';
-import { startOnlineManager } from '@/shared/lib/offline/online-manager';
-import { queryPersistOptions } from '@/shared/lib/offline/query-persistence';
-import { dropStaleSession } from '@/shared/lib/session/drop-stale-session';
-import { getQueryClient } from '@/shared/utils/query-client';
+import { dropStaleSession } from '@/app-shell/providers/drop-stale-session';
+import { startFocusManager } from '@/app-shell/providers/focus-manager';
+import { startOnlineManager } from '@/app-shell/providers/online-manager';
 
-// Both listen for the life of the app.
+import { getQueryClient } from '@/shared/api/query-client';
+import { queryPersistOptions } from '@/shared/lib/offline/query-persistence';
+
 startOnlineManager();
 startFocusManager();
 

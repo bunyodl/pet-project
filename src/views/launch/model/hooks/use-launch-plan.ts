@@ -7,7 +7,8 @@ import {
 } from '@/views/launch/lib/resolve-launch-plan';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { useIntroSeen } from '@/shared/hooks/use-intro-seen';
+
+import { useIntroSeen } from './use-intro-seen';
 
 export function useLaunchPlan(): LaunchPlan | null {
     const initialUrl = useQuery({

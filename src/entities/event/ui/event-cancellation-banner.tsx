@@ -1,17 +1,14 @@
 import { Ban } from 'lucide-react-native';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 interface EventCancellationBannerProps {
     className?: string;
 }
 
-/**
- * Full-width notice shown on the event detail page when the event is cancelled.
- */
 export function EventCancellationBanner({
     className,
 }: EventCancellationBannerProps) {
