@@ -41,7 +41,7 @@ Also React Hook Form with Zod 4, Jest 30 (jest-expo) with React Native Testing L
 
 ## CI
 
-One workflow, `.github/workflows/ci.yml`, with a shared setup action (`.github/actions/setup`: pinned pnpm and Node, pnpm store cache, frozen-lockfile install). Jobs run in parallel and none repeats another's work:
+One workflow, `.github/workflows/ci.yml`, with a shared setup action (pinned pnpm and Node, pnpm store cache, frozen-lockfile install). Jobs run in parallel and none repeats another's work:
 
 - Format and lint: `format:check` and `lint`.
 - Types: `typecheck`.
@@ -51,4 +51,4 @@ One workflow, `.github/workflows/ci.yml`, with a shared setup action (`.github/a
 - Smoke: `pnpm smoke` on Linux with Chrome.
 - `all-green` needs every job above and is the single required status: it passes only when each needed job succeeded, or the time-zone job was skipped because no date code changed. A failed or cancelled job fails it.
 
-Every action is pinned to a full commit SHA of the newest stable release (`src/tests/unit/architecture-repo.spec.ts` checks the form). Caches are restored everywhere and saved on `main` only, so a PR run is warm after a push to `main` has saved them. The contract check does not run in CI.
+Every action is pinned to a full commit SHA of the newest stable release (an architecture spec checks the form). Caches are restored everywhere and saved on `main` only, so a PR run is warm after a push to `main` has saved them. The contract check does not run in CI.
