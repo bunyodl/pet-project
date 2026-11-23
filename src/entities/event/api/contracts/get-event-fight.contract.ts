@@ -35,7 +35,6 @@ export interface FightWithFighterStats {
     lead: string | null;
     finishedAtRound: number | null;
     finishedAtTime: string | null;
-    // Contracted fight weight in pounds (catch weight / weight limit for the bout)
     weight: number | null;
     weightClass: string | null;
     isForTitle: boolean;
