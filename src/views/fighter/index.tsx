@@ -8,8 +8,8 @@ import {
     useGetFighterDetails,
 } from '@/entities/fighter';
 
+import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
-import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { isNotFoundError } from '@/shared/utils/handle-api-error';
 

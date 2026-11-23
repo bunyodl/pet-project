@@ -16,12 +16,12 @@ import { getEventPredictionStats } from '@/entities/prediction/api/get-event-pre
 import { getUserPicks } from '@/entities/prediction/api/get-user-picks.api';
 import type { updatePrediction } from '@/entities/prediction/api/update-prediction.api';
 
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
     endSession,
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
-import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
 
 import { type Envelope, fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, type MockApi, mockApi } from '@/tests/mocks/mock-api';

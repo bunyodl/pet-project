@@ -29,13 +29,8 @@
         "src/entities/region/hooks/use-get-regions.ts",
         "src/entities/user/hooks/use-leave-auth-flow.ts",
         "src/entities/user/hooks/use-sign-in-methods.ts",
-        "src/features/search-results/lib/use-infinite-search.ts",
         "src/shared/api/mock/season-leaderboard/use-season-leaderboard.ts",
         "src/shared/config/feature-flags/use-feature.ts",
-        "src/shared/lib/offline/use-pull-to-refresh.ts",
-        "src/shared/lib/session/use-get-current-user.ts",
-        "src/shared/lib/session/use-require-auth.ts",
-        "src/shared/lib/session/use-session-guards.ts",
         "src/shared/ui/floating-label-input/lib/hooks/use-floating-label.ts",
         "src/widgets/event-hub-table/model/use-events-hub-filters.ts",
         "src/widgets/scheduled-events-section/lib/use-fightweek-events-bootstrap.ts"
@@ -43,9 +38,7 @@
     "lib-tsx": [
         "src/entities/fighter/lib/build-fighter-detail-rows.tsx"
     ],
-    "lib-hook-import": [
-        "src/shared/lib/offline/require-online.ts"
-    ],
+    "lib-hook-import": [],
     "type-location": [
         "src/entities/prediction/model/types/fighter-pick-stats.type.ts",
         "src/entities/prediction/model/types/pick-fighter-card.type.ts",
@@ -54,9 +47,7 @@
         "src/entities/prediction/model/types/prediction-tier.type.ts",
         "src/entities/prediction/model/types/user-pick-prediction.type.ts",
         "src/entities/prediction/model/types/user-picks-event.type.ts",
-        "src/entities/prediction/model/types/user-picks-fight.type.ts",
-        "src/features/profile-settings/model/types/picked-avatar.type.ts",
-        "src/features/search-results/model/types/index.ts"
+        "src/entities/prediction/model/types/user-picks-fight.type.ts"
     ],
     "contract-location": [],
     "name-case": [

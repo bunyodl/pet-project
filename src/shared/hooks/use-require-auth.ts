@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
 
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { signInHref } from '@/shared/lib/session/sign-in-href';
-import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
 
 export function useRequireAuth() {
     const router = useRouter();

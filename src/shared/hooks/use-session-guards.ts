@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 export type SessionPageState = 'pending' | 'signed-in' | 'signed-out' | 'error';
 
