@@ -13,8 +13,8 @@ import {
 
 import { useGoogleSignIn } from '@/features/auth-google';
 
+import { withRedirect } from '@/shared/lib/urls/with-redirect';
 import { Button } from '@/shared/ui/button';
-import { withRedirect } from '@/shared/utils/with-redirect';
 
 export function WelcomeSheet() {
     const redirect = useWelcomeRedirect();

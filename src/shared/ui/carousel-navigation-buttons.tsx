@@ -1,9 +1,9 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Button, type ButtonProps } from '@/shared/ui/button';
 import { useCarousel } from '@/shared/ui/carousel';
 import { Icon } from '@/shared/ui/icon';
-import { cn } from '@/shared/utils/cn';
 
 type CarouselNavigationButtonsProps = {
     prevButtonClassName?: string;

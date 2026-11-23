@@ -1,4 +1,4 @@
-import { formatResultLead } from '@/shared/utils/format-result-lead';
+import { formatResultLead } from '@/shared/lib/strings/format-result-lead';
 
 describe('formatResultLead', () => {
     it.each([

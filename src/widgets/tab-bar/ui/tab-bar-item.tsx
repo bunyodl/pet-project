@@ -7,9 +7,9 @@ import Animated, {
 
 import type { Tab } from '@/widgets/tab-bar/config/tabs';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const PRESSED_OPACITY = 0.7;
 const PRESS_MS = 100;

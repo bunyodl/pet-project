@@ -1,9 +1,9 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { useFloatingLabel } from '@/shared/ui/floating-label-input/lib/hooks/use-floating-label';
 import { FloatingLabel } from '@/shared/ui/floating-label-input/ui/floating-label';
 import { Textarea, type TextareaProps } from '@/shared/ui/textarea';
-import { cn } from '@/shared/utils/cn';
 
 type FloatingLabelTextareaProps = Omit<TextareaProps, 'placeholder'> & {
     label: string;

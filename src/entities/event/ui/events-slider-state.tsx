@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { TypographyH5, TypographySmall } from '@/shared/ui/typography';
-import { cn } from '@/shared/utils/cn';
 
 interface EventsLoadingStateProps {
     className?: string;

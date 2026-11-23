@@ -1,5 +1,5 @@
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 interface UserAvatarProps {
     username: string;

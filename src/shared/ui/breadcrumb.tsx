@@ -2,6 +2,7 @@ import { ChevronRight } from 'lucide-react-native';
 import type * as React from 'react';
 import { Pressable, View, type ViewProps } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import {
     IconClassContext,
@@ -10,7 +11,6 @@ import {
     type TextProps,
     wrapTextChildren,
 } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type WithClassName<T> = T & { className?: string };
 

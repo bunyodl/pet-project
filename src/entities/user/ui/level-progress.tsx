@@ -2,9 +2,9 @@ import { View } from 'react-native';
 
 import { clampLevelProgress } from '@/entities/user/lib/clamp-level-progress';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Progress } from '@/shared/ui/progress';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const ROW_CLASS = 'flex-row items-center justify-between';
 const LABEL_CLASS = 'text-xs font-medium text-muted-foreground';

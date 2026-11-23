@@ -1,8 +1,8 @@
 import { type ReactNode, useState } from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { ShowMoreLessButton } from '@/shared/ui/show-more-less-button';
-import { cn } from '@/shared/utils/cn';
 
 type ExpandableListProps = {
     children: ReactNode[];

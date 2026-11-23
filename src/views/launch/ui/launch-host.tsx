@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useLaunchPlan } from '@/views/launch/model/hooks/use-launch-plan';
 import { LaunchOverlay } from '@/views/launch/ui/launch-overlay';
 
-import { useMarkIntroSeenOnExit } from '@/shared/hooks/use-mark-intro-seen-on-exit';
+import { useMarkIntroSeenOnExit } from '../model/hooks/use-mark-intro-seen-on-exit';
 
 export function LaunchHost() {
     const plan = useLaunchPlan();

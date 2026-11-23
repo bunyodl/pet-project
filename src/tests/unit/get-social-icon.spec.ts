@@ -1,4 +1,4 @@
-import { getSocialIcon } from '@/shared/utils/get-social-icon';
+import { getSocialIcon } from '@/shared/lib/social/get-social-icon';
 
 const DEFAULT_ICON = 'placeholder';
 
