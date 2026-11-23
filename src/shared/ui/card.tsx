@@ -1,41 +1,46 @@
-import * as React from 'react';
+import { cva, type VariantProps } from 'class-variance-authority';
+import type * as React from 'react';
 import { View } from 'react-native';
 
 import { TextClassContext, wrapTextChildren } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
+const cardVariants = cva('flex-col gap-3 border p-4', {
+    variants: {
+        variant: {
+            default: 'border-border bg-background rounded-xl',
+            main: 'border-primary-tint-border bg-primary-tint greyball-border rounded-none',
+            cancelled:
+                'border-border bg-surface-subtle rounded-xl border-dashed',
+            dark: 'bg-navy greyball-border rounded-none border-0',
+        },
+    },
+    defaultVariants: { variant: 'default' },
+});
+
 type CardProps = React.ComponentProps<typeof View> & {
     className?: string;
 };
 
-function Card({ className, ...props }: CardProps) {
+function Card({
+    className,
+    variant,
+    ...props
+}: CardProps & VariantProps<typeof cardVariants>) {
     return (
-        <TextClassContext.Provider value="text-card-foreground">
+        <TextClassContext.Provider
+            value={variant === 'dark' ? 'text-on-dark' : 'text-foreground'}
+        >
             <View
-                className={cn(
-                    'border-border bg-card flex-col gap-6 rounded-xl border py-6 shadow-sm',
-                    className,
-                )}
+                className={cn(cardVariants({ variant }), className)}
                 {...props}
             />
         </TextClassContext.Provider>
     );
 }
 
-// Web is a two-row grid, so a title-only header keeps an empty 8px row.
-function CardHeader({ className, children, ...props }: CardProps) {
-    return (
-        <View
-            className={cn(
-                'flex-col gap-2 px-6',
-                React.Children.count(children) === 1 && 'pb-2',
-                className,
-            )}
-            {...props}
-        >
-            {children}
-        </View>
-    );
+function CardHeader({ className, ...props }: CardProps) {
+    return <View className={cn('flex-col gap-2', className)} {...props} />;
 }
 
 function CardTitle({
@@ -54,7 +59,7 @@ function CardTitle({
 }
 
 function CardContent({ className, ...props }: CardProps) {
-    return <View className={cn('px-6', className)} {...props} />;
+    return <View className={className} {...props} />;
 }
 
 export { Card, CardContent, CardHeader, CardTitle };
