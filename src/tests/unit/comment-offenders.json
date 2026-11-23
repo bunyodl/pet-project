@@ -74,7 +74,6 @@
     "src/widgets/fight-week-events-slider/index.tsx::web-prod": 1,
     "src/widgets/header/ui/header-auth.tsx::task-id": 1,
     "src/widgets/header/ui/header-auth.tsx::web-prod": 1,
-    "src/widgets/home-hero/index.tsx::web-prod": 1,
     "src/widgets/navigation-progress/ui/navigation-progress.tsx::web-prod": 1,
     "src/widgets/organization-previous-events-table/index.tsx::web-prod": 1,
     "src/widgets/prediction/event-list/ui/event-fights-card-type-title.tsx::web-prod": 1,

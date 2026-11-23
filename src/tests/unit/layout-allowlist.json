@@ -8,8 +8,7 @@
         "src/views/fighter/skeleton.tsx",
         "src/views/me/profile-page-skeleton.tsx",
         "src/views/me/profile-page.tsx",
-        "src/views/organization/skeleton.tsx",
-        "src/widgets/home-intro/home-intro.tsx"
+        "src/views/organization/skeleton.tsx"
     ],
     "shared-top-level": [
         "src/shared/utils"
