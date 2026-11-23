@@ -65,7 +65,7 @@
     "src/entities/prediction/types/prediction-outcome-key.type.ts": 1,
     "src/entities/region/model/hooks/use-get-regions.ts": 1,
     "src/entities/user/api/authenticated-api-client.ts": 1,
-    "src/entities/user/index.ts": 5,
+    "src/entities/user/index.ts": 4,
     "src/entities/user/ui/octagon-clip.tsx": 1,
     "src/entities/user/ui/session-gate.tsx": 2,
     "src/entities/user/ui/signed-out-only.tsx": 1,
