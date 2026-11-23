@@ -4,7 +4,7 @@ import { toast } from 'sonner-native';
 
 import { ConnectedAccounts } from '@/features/auth-google';
 
-import { featureFlags } from '@/shared/config/feature-flags';
+import { featureFlags } from '@/shared/config/feature-flags/registry';
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
@@ -15,6 +15,12 @@ jest.mock('expo-router', () => ({
     useLocalSearchParams: () => ({}),
 }));
 jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
+
+const REAL_API = {
+    development: 'api',
+    preview: 'api',
+    production: 'api',
+} as const;
 
 const LIST = jsonFixture('user/auth-list-accounts/constructed-google-only');
 
@@ -35,7 +41,7 @@ describe('ConnectedAccounts', () => {
 
     describe('flag on', () => {
         beforeEach(() =>
-            jest.replaceProperty(featureFlags, 'googleSignIn', true),
+            jest.replaceProperty(featureFlags, 'googleSignIn', REAL_API),
         );
 
         it('disconnects Google and loads the accounts again', async () => {

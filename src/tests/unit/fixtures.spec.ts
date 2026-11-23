@@ -8,7 +8,6 @@ import {
 // The recordings in reference/api/fixtures (GM-008a, GM-018a; RULINGS R58,
 // R64), by entity.
 const expected = [
-    'contact/post-support-request/success',
     'event/get-event-details/cancelled',
     'event/get-event-details/error-unknown-slug',
     'event/get-event-details/finished',

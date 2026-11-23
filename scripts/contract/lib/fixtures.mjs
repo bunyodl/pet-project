@@ -18,7 +18,6 @@ export const ENTITIES = [
     'region',
     'prediction',
     'user',
-    'contact',
 ];
 
 /**

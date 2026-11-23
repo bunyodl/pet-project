@@ -39,43 +39,11 @@ interface SignUpFormProps {
     socialSignIn?: ReactNode;
 }
 
-const TERMS_LINK_TEXT =
-    'text-secondary text-sm leading-[20px] font-medium underline';
-
 function TermsSentence() {
     return (
-        <View className="flex-row flex-wrap items-center justify-center">
-            <Text className="text-secondary text-center text-sm leading-[20px] font-medium">
-                By signing up, you agree to our{' '}
-            </Text>
-            <Link href="/terms" asChild>
-                <Button
-                    role="link"
-                    variant="link"
-                    className="h-auto p-0"
-                    textClassName={TERMS_LINK_TEXT}
-                >
-                    Terms & Conditions
-                </Button>
-            </Link>
-            <Text className="text-secondary text-center text-sm leading-[20px] font-medium">
-                {' '}
-                and{' '}
-            </Text>
-            <Link href="/privacy-policy" asChild>
-                <Button
-                    role="link"
-                    variant="link"
-                    className="h-auto p-0"
-                    textClassName={TERMS_LINK_TEXT}
-                >
-                    Privacy Policy
-                </Button>
-            </Link>
-            <Text className="text-secondary text-center text-sm leading-[20px] font-medium">
-                .
-            </Text>
-        </View>
+        <Text className="text-secondary text-center text-sm leading-[20px] font-medium">
+            By signing up, you agree to the Terms of Service and Privacy Policy.
+        </Text>
     );
 }
 
