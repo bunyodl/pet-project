@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
 import { Header } from '@/widgets/header';
-import { MobileStickyBottomNavBar } from '@/widgets/mobile-sticky-bottom-nav-bar';
 import { NavigationProgress } from '@/widgets/navigation-progress';
+import { TabBar } from '@/widgets/tab-bar';
 
 import { OfflineBanner } from '@/shared/lib/offline/offline-banner';
 
@@ -18,12 +18,13 @@ export default function SiteLayout() {
             <View className="flex-1">
                 <Stack
                     screenOptions={{
+                        animation: 'none',
                         headerShown: false,
                         contentStyle: { backgroundColor },
                     }}
                 />
             </View>
-            <MobileStickyBottomNavBar />
+            <TabBar />
             <NavigationProgress />
         </View>
     );
