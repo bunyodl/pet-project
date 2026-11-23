@@ -24,7 +24,6 @@ export function useUpdateProfileSettingsMutation() {
     const queryClient = useQueryClient();
 
     return useMutation({
-        // The form shows the failure itself, inline and as a toast.
         meta: { silentError: true },
         mutationFn: async (payload: UpdateProfileSettingsMutationInput) => {
             const image = payload.avatar

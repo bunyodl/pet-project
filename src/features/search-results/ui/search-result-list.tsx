@@ -11,21 +11,15 @@ import { SearchResultItem } from './search-result-item';
 
 interface SearchResultListProps {
     results: SearchResultEntity[];
-    /** Whether the initial fetch is loading */
     isLoading: boolean;
     emptyMessage: string;
     tabValue: string;
-    /** Whether fetching next page */
     isFetchingNextPage?: boolean;
-    /** Whether there are more pages to fetch */
     hasNextPage?: boolean;
-    /** Function to fetch next page */
     onLoadMore?: () => void;
-    /** Callback when an item is clicked */
     onItemClick?: () => void;
 }
 
-// Web loads more within 100 px of the bottom of its 400 px list.
 const END_REACHED_THRESHOLD = 100 / 400;
 const SKELETON_ROWS = Array.from({ length: 10 }, (_, index) => index);
 
@@ -110,7 +104,6 @@ export function SearchResultList({
     );
 }
 
-// `mt-2`: the web list's `gap-2` also sits above its footer.
 function ListFooter({
     isFetchingNextPage,
     hasNextPage,
