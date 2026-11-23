@@ -1,0 +1,30 @@
+import type { DISCIPLINE_FILTERS } from '../config/explore-events-config';
+
+export type DisciplineFilter = (typeof DISCIPLINE_FILTERS)[number]['value'];
+
+export type ExploreEventItem = {
+    kind: 'event';
+    key: string;
+    slug: string;
+    name: string;
+    title: string;
+    when: string;
+    organization: string;
+    location: string | null;
+    posterUri: string | null;
+};
+
+export type ExploreWeekItem = {
+    kind: 'week';
+    key: string;
+    label: string;
+};
+
+export type ExploreListItem = ExploreWeekItem | ExploreEventItem;
+
+export type ExploreMonth = {
+    key: string;
+    year: string;
+    label: string;
+    itemIndex: number;
+};
