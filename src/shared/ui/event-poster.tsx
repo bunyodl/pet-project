@@ -3,9 +3,9 @@ import { type ReactNode, useState } from 'react';
 import { View } from 'react-native';
 import { withUniwind } from 'uniwind';
 
+import { cn } from '@/shared/lib/class-names/cn';
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
 const StyledImage = withUniwind(ExpoImage);
 

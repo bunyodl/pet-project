@@ -1,8 +1,8 @@
 import { type Href, Link } from 'expo-router';
 import { Pressable } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type SkipPillProps = { href: Href; tone?: 'dark' | 'light' };
 

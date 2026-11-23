@@ -6,3 +6,6 @@
 *.ttf binary
 *.otf binary
 *.woff2 binary
+src/tests/unit/*-allowlist.json merge=allowlist
+src/tests/unit/comment-budget.json merge=allowlist
+src/tests/unit/comment-offenders.json merge=allowlist

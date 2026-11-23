@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Icon } from '@/shared/ui/icon';
 import {
@@ -11,7 +12,6 @@ import {
     MiscellaneousIcon,
 } from '@/shared/ui/icons';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 import type { Service } from '../../model/services-data';
 

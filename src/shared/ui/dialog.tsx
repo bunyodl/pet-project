@@ -11,10 +11,10 @@ import {
 } from 'react-native-reanimated';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
 import { Text, TextClassContext, type TextProps } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 // Parts render the primitive with `asChild` around the kit's own element:
 // classes on the primitive's own elements are lost in the web preview.

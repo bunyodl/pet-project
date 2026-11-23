@@ -1,5 +1,5 @@
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { CountryFlag } from '@/shared/ui/country-flag';
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
 import {
     getFighterCountryFlagUrl,

@@ -26,7 +26,6 @@ export function useSignInMutation() {
     return useMutation<SessionUser, Error, { data: SignInFormData }>({
         meta: { silentError: true },
         mutationFn: async ({ data }) => {
-            // A request with no answer rejects with a TypeError, not a message.
             const result = await signInRequest(data).catch(() => {
                 throw new Error(SIGN_IN_FAILED_MESSAGE);
             });

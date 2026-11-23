@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 // React Native has no clip-path: two overflow-hidden views, one turned 45°, cut the corners.
 const DIAMOND_RATIO = 0.7 * Math.SQRT2;

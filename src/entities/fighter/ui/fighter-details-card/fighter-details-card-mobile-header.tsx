@@ -3,6 +3,8 @@ import { ChevronDown } from 'lucide-react-native';
 import { View } from 'react-native';
 import { withUniwind } from 'uniwind';
 
+import { cn } from '@/shared/lib/class-names/cn';
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { Button } from '@/shared/ui/button';
 import {
     DropdownMenu,
@@ -12,8 +14,6 @@ import {
 } from '@/shared/ui/dropdown-menu';
 import { Icon } from '@/shared/ui/icon';
 import { TypographyH1, TypographySpan } from '@/shared/ui/typography';
-import { cn } from '@/shared/utils/cn';
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
 import { useFighterDetailsCardStats } from '../../model/hooks/use-fighter-details-card-stats';
 import type { FighterProfileResponse } from '../../types/fighter-profile-response.type';

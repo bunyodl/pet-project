@@ -26,6 +26,8 @@ import { SignInLine } from './sign-in-line';
 
 const SEND_FAILED_MESSAGE = 'Failed to send reset link. Please try again.';
 
+const isNoAnswer = (error: Error): boolean => error instanceof TypeError;
+
 export function ForgotPasswordForm() {
     const [submitError, setSubmitError] = useState<string | null>(null);
     const [isSuccess, setIsSuccess] = useState(false);
@@ -49,12 +51,9 @@ export function ForgotPasswordForm() {
                     setIsSuccess(true);
                     form.reset();
                 },
-                // A request with no answer rejects with a TypeError, not a message.
                 onError: error =>
                     setSubmitError(
-                        error instanceof TypeError
-                            ? SEND_FAILED_MESSAGE
-                            : error.message,
+                        isNoAnswer(error) ? SEND_FAILED_MESSAGE : error.message,
                     ),
             },
         );

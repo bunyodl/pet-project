@@ -3,10 +3,10 @@ import { ChevronDown } from 'lucide-react-native';
 import { Pressable } from 'react-native';
 
 import type { UserDetails } from '@/shared/lib/session/auth-types';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 export function UserMenuPlaceholder({ user }: { user: UserDetails }) {
     return (

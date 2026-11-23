@@ -2,9 +2,9 @@ import { Pressable, View } from 'react-native';
 
 import { PICKS_TABS, type UserPicksStatus } from '@/entities/prediction';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Badge } from '@/shared/ui/badge';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 export interface PicksCounts {
     activePicksCount: number;

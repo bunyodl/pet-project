@@ -2,12 +2,12 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import {
     IconClassContext,
     TextClassContext,
     wrapTextChildren,
 } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const badgeVariants = cva(
     'shrink-0 flex-row items-center justify-center gap-1 self-start overflow-hidden rounded-sm border px-2 py-0.5',

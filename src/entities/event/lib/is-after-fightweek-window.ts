@@ -1,4 +1,4 @@
-import { parseDateOnly } from '@/shared/utils/date-only/parse-date-only';
+import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
 
 import { getFightweekBounds } from './get-fightweek-bounds';
 

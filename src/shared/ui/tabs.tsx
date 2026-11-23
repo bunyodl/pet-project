@@ -3,13 +3,13 @@ import * as TabsPrimitive from '@rn-primitives/tabs';
 import * as React from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import {
     IconClassContext,
     TextClassContext,
     TextStateContext,
     wrapTextChildren,
 } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type TabsVariant = 'underline' | 'segment';
 

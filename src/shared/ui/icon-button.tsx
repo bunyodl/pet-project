@@ -3,9 +3,9 @@ import type * as React from 'react';
 import { Pressable } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon, type IconProps } from '@/shared/ui/icon';
 import { IconClassContext, TextClassContext } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const iconButtonVariants = cva(
     'size-11 shrink-0 items-center justify-center rounded-full',
