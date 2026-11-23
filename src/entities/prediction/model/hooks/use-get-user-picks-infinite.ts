@@ -4,8 +4,8 @@ import { useInfiniteEntityQuery } from '@/shared/hooks/use-infinite-entity-query
 
 import { getUserPicks } from '../../api/get-user-picks.api';
 import type { UserPicksStatus } from '../../config/picks-tabs.config';
+import type { UserPicksEvent } from '../../types/user-picks-event.type';
 import { predictionQueryKeys } from '../query-keys';
-import type { UserPicksEvent } from '../types/user-picks-event.type';
 
 interface UseGetUserPicksInfiniteOptions {
     enabled?: boolean;

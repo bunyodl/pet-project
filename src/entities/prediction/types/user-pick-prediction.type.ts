@@ -1,4 +1,4 @@
-import type { Prediction } from '../../types/prediction.type';
+import type { Prediction } from './prediction.type';
 
 export interface UserPickPrediction
     extends Pick<

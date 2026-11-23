@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-import { getFightingRecordKey } from '../lib/get-fighting-record-key';
+import { getFightingRecordKey } from '../../lib/get-fighting-record-key';
 import type {
     DisciplineOption,
     StatsTab,
-} from '../types/fighter-stats-card.types';
+} from '../../types/fighter-stats-card.types';
 import type {
     FightingRecordDetailsResponse,
     FightingRecordStatsResponse,
-} from '../types/fighting-record-details-response.type';
+} from '../../types/fighting-record-details-response.type';
 
 interface UseFighterDetailsCardStatsProps {
     fightingRecords: FightingRecordDetailsResponse[];

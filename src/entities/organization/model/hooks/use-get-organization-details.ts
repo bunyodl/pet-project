@@ -5,9 +5,9 @@ import { unwrap } from '@/shared/api/unwrap';
 import type {
     GetOrganizationDetailsRequest,
     GetOrganizationDetailsResponse,
-} from '../api/contracts/get-organization-details.contract';
-import { getOrganizationDetails } from '../api/get-organization-details.api';
-import { organizationQueryKeys } from '../model/query-keys';
+} from '../../api/contracts/get-organization-details.contract';
+import { getOrganizationDetails } from '../../api/get-organization-details.api';
+import { organizationQueryKeys } from '../query-keys';
 
 export function useGetOrganizationDetails(
     params: GetOrganizationDetailsRequest,

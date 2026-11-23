@@ -1,4 +1,4 @@
-import type { PredictionProfile } from '../../model/types/prediction-profile.type';
+import type { PredictionProfile } from '../../types/prediction-profile.type';
 
 interface PredictionProfileUser {
     id: number;

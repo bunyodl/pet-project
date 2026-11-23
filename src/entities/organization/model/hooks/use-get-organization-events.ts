@@ -5,9 +5,9 @@ import { unwrap } from '@/shared/api/unwrap';
 import type {
     GetOrganizationEventsRequest,
     GetOrganizationEventsResponse,
-} from '../api/contracts/get-organization-events.contract';
-import { getOrganizationEvents } from '../api/get-organization-events.api';
-import { organizationQueryKeys } from '../model/query-keys';
+} from '../../api/contracts/get-organization-events.contract';
+import { getOrganizationEvents } from '../../api/get-organization-events.api';
+import { organizationQueryKeys } from '../query-keys';
 
 interface UseGetOrganizationEventsOptions {
     enabled?: boolean;

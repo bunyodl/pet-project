@@ -1,6 +1,6 @@
 import type { FightOutcome, ResultOutcome } from '@/entities/event';
 
-import type { PredictedMethod } from '../../config/predicted-methods';
+import type { PredictedMethod } from '../config/predicted-methods';
 
 export interface PredictionFightCardFighter {
     id: number;
