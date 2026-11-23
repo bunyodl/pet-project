@@ -3,6 +3,7 @@ import {
     cancelAnimation,
     Easing,
     type EasingFunction,
+    type EasingFunctionFactory,
     useReducedMotion,
     useSharedValue,
     withDelay,
@@ -15,7 +16,7 @@ type LoopAnimationOptions = {
     to: number;
     duration: number;
     reverse?: boolean;
-    easing?: EasingFunction;
+    easing?: EasingFunction | EasingFunctionFactory;
     delay?: number;
 };
 

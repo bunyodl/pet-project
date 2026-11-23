@@ -1,14 +1,7 @@
-import { useEffect } from 'react';
-import Animated, {
-    cancelAnimation,
-    ReduceMotion,
-    useAnimatedStyle,
-    useSharedValue,
-    withRepeat,
-    withTiming,
-} from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { easing, motion, pulseLowOpacity } from '@/shared/config/motion';
+import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
 import { cn } from '@/shared/utils/cn';
 
 type PulseDotProps = {
@@ -16,24 +9,12 @@ type PulseDotProps = {
 };
 
 function PulseDot({ className }: PulseDotProps) {
-    const opacity = useSharedValue(1);
-
-    useEffect(() => {
-        opacity.set(
-            withRepeat(
-                withTiming(pulseLowOpacity, {
-                    duration: motion.pulse / 2,
-                    easing: easing.pulse,
-                    reduceMotion: ReduceMotion.System,
-                }),
-                -1,
-                true,
-                undefined,
-                ReduceMotion.System,
-            ),
-        );
-        return () => cancelAnimation(opacity);
-    }, [opacity]);
+    const opacity = useLoopAnimation({
+        from: 1,
+        to: pulseLowOpacity,
+        duration: motion.pulse / 2,
+        easing: easing.pulse,
+    });
 
     const pulse = useAnimatedStyle(() => ({ opacity: opacity.get() }));
 
