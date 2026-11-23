@@ -9,12 +9,6 @@ export type SvgAssetProps = Omit<SvgProps, 'width' | 'height'> & {
 
 export type SvgAsset = (props: SvgAssetProps) => ReactElement;
 
-/**
- * Props for the root `Svg` of an asset with intrinsic size `w` x `h`.
- * Only one of width / height given: the other follows the viewBox ratio.
- * Both given: the art is drawn inside that box, ratio kept.
- * Hidden from screen readers unless the caller passes `aria-label`.
- */
 export function svgAssetProps(
     { width, height, 'aria-label': label, ...rest }: SvgAssetProps,
     w: number,

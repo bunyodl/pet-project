@@ -7,7 +7,7 @@ The prod API is the contract; the dev API is where calls go. The `greyball-api` 
 - An endpoint is used only if the prod spec has it. A field is used only if the prod spec lists it for that operation, or the prod web code reads it and a recorded dev fixture shows the server sends it. Dev-only shapes stay unused. A breaking difference is reported, never worked around.
 - Types are generated in `src/shared/api/generated/` and never edited by hand. Slice contracts in `entities/<noun>/api/contracts/` are built on them.
 - A recording disagrees with the spec: the contract follows the recording in the safer way (nullable, defensive parse), and a named type or the fixture test says so (a one-line issue link at most). Rulings and notes: `reference/api/DECISIONS.md`, `NOTES.md`, `DIFF.md` in the work folder.
-- Non-auth responses are wrapped as `{code, message, data, timestamp}`; `apiClient` returns the envelope as is. List endpoints need `limit` and `offset`. Not found is usually 422 (code 1000), not 404: use `isNotFoundError` from `@/shared/utils/handle-api-error`.
+- Non-auth responses are wrapped as `{code, message, data, timestamp}`; `apiClient` returns the envelope as is. List endpoints need `limit` and `offset`. Not found is usually 422 (code 1000), not 404: use `isNotFoundError` from `@/shared/api/handle-api-error`.
 
 ## Which API code may call
 
@@ -26,7 +26,7 @@ The prod API is the contract; the dev API is where calls go. The `greyball-api` 
 
 ## Data and offline
 
-- TanStack Query defaults (60 s stale, 1 retry) are set in `src/shared/utils/query-client.ts`. The persister in `src/shared/lib/offline` saves successful queries; `meta: { persist: false }` opts one out. Viewed screens render offline under the offline banner and refresh on reconnect.
+- TanStack Query defaults (60 s stale, 1 retry) are set in `src/shared/api/query-client.ts`. The persister in `src/shared/lib/offline` saves successful queries; `meta: { persist: false }` opts one out. Viewed screens render offline under the offline banner and refresh on reconnect.
 - Credentials, cookies and passwords never enter the cache. Actions (picks, edits, forms, sign-in) need a connection, say so when offline, and are never queued. Sign-out clears the cache.
 - Server state, query keys and error display: `CODING_STANDARDS.md` (Data and errors).
 

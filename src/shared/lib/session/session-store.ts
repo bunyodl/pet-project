@@ -2,25 +2,18 @@ import * as SecureStore from 'expo-secure-store';
 
 const STORE_KEY = 'greyball.session-cookie';
 
-// undefined = not read yet. Updated at call time, before the slower secure
-// store write, so the latest call always wins.
 let current: string | null | undefined;
 let queue: Promise<unknown> = Promise.resolve();
-// Counts ended sessions. A response read it before its request left; if the
-// session ended while it was in flight, its cookie is stale and is dropped.
 let epoch = 0;
 const listeners = new Set<() => void>();
 
-// Secure-store reads, writes and deletes run one after another in call
-// order: a late response cannot bring back a cookie a newer call removed.
 function enqueue<T>(task: () => Promise<T>): Promise<T> {
     const run = queue.then(task);
     queue = run.catch(() => undefined);
     return run;
 }
 
-// A failing read counts as "no session": the user signs in again.
-async function readStored(): Promise<string | null> {
+async function readStoredOrNull(): Promise<string | null> {
     try {
         return await SecureStore.getItemAsync(STORE_KEY);
     } catch {
@@ -31,8 +24,7 @@ async function readStored(): Promise<string | null> {
 export function getSessionCookie(): Promise<string | null> {
     if (current !== undefined) return Promise.resolve(current);
     return enqueue(async () => {
-        // A set or end that ran meanwhile already filled `current`.
-        if (current === undefined) current = await readStored();
+        if (current === undefined) current = await readStoredOrNull();
         return current ?? null;
     });
 }
@@ -41,7 +33,6 @@ export function getSessionEpoch(): number {
     return epoch;
 }
 
-/** With `sinceEpoch`, does nothing when the session ended after that. */
 export function setSessionCookie(
     cookie: string,
     options?: { sinceEpoch?: number },
@@ -53,7 +44,6 @@ export function setSessionCookie(
     return enqueue(() => SecureStore.setItemAsync(STORE_KEY, cookie));
 }
 
-/** Removes the cookie, then tells listeners; nobody when none was stored. */
 export function endSession(): Promise<void> {
     const previous = current;
     current = null;
@@ -61,7 +51,7 @@ export function endSession(): Promise<void> {
     return enqueue(async () => {
         const hadCookie =
             previous === undefined
-                ? (await readStored()) !== null
+                ? (await readStoredOrNull()) !== null
                 : previous !== null;
         try {
             await SecureStore.deleteItemAsync(STORE_KEY);

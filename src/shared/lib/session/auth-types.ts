@@ -12,7 +12,6 @@ export type AuthResult<T> =
 
 type ApiUser = components['schemas']['User'];
 
-// The API sends null for these when unset.
 export type SessionUser = Omit<ApiUser, 'image' | 'username'> & {
     image?: string | null;
     username?: string | null;
