@@ -6,14 +6,8 @@
     "missingRoots": [],
     "unusedBarrelExports": [
         "src/entities/event: EVENT_RESULT_OUTCOME_COLOR_MAP",
-        "src/entities/event: EventCancelledFightCard",
         "src/entities/event: EventDateParts",
         "src/entities/event: EventFightCardResponse",
-        "src/entities/event: EventFightResultContent",
-        "src/entities/event: EventFightResultContentResult",
-        "src/entities/event: EventFightResultContentRounds",
-        "src/entities/event: EventFightResultContentTitle",
-        "src/entities/event: EventFighterCard",
         "src/entities/event: EventMediaLinkResponse",
         "src/entities/event: EventResultsStatus",
         "src/entities/event: GetEventDetailsRequest",
@@ -87,7 +81,6 @@
         "src/entities/prediction: PREDICTION_LOCK_MESSAGE",
         "src/entities/prediction: PredictedMethod",
         "src/entities/prediction: Prediction",
-        "src/entities/prediction: UserPicksEvent",
         "src/entities/prediction: UserPicksFight",
         "src/entities/prediction: buildCommunityPredictionView",
         "src/entities/prediction: getFightPredictionAvailability",
@@ -103,7 +96,6 @@
         "src/entities/prediction: trackPredictionPickStart",
         "src/entities/prediction: trackPredictionSubmit",
         "src/entities/prediction: useCreatePrediction",
-        "src/entities/prediction: useGetUserPicks",
         "src/entities/prediction: useGetUserPicksInfinite",
         "src/entities/prediction: useUpdatePrediction",
         "src/entities/region: CountryDetailsResponse",
@@ -122,7 +114,6 @@
         "src/features/update-password-settings: PasswordSettingsFormData",
         "src/features/update-password-settings: passwordSettingsSchema",
         "src/features/update-password-settings: useUpdatePasswordSettingsMutation",
-        "src/views/event: EventDetailsPage",
         "src/views/me: ProfilePageSkeleton",
         "src/widgets/header: Logo"
     ]
