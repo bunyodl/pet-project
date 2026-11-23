@@ -31,10 +31,6 @@ const entityCrossImports = [
     'event/lib/group-fight-cards.ts -> fighter',
     'event/types/event-details-response.type.ts -> fighter',
     'event/types/event-fight-card-response.type.ts -> fighter',
-    'event/ui/event-fights/event-cancelled-fight-list.tsx -> fighter',
-    'event/ui/event-fights/event-fight-result-card.tsx -> fighter',
-    'event/ui/event-fights/event-fight-result-content.tsx -> fighter',
-    'event/ui/event-fights/event-fighter-card.tsx -> fighter',
     'fighter/types/fight-details-response.type.ts -> event',
     'fighter/ui/fighter-details-fights/fighter-details-scheduled-fight.tsx -> event',
     'fighter/ui/fighter-details-fights/fighter-fight-date.tsx -> event',
@@ -77,9 +73,7 @@ const taskIdFiles = [
     'app/dev/past-events.tsx',
     'src/tests/unit/auth-client.spec.ts',
     'src/tests/unit/fixtures.spec.ts',
-    'src/tests/unit/use-sign-up-mutation.spec.tsx',
     'src/tests/unit/with-slot.spec.ts',
-    'src/views/event/skeleton.tsx',
     'src/views/me/profile-page-skeleton.tsx',
 ];
 

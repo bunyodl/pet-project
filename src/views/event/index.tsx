@@ -1,77 +1,29 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { RefreshControl, ScrollView, View } from 'react-native';
-
 import { NotFoundView } from '@/widgets/not-found';
-import { EventFightsResultList } from '@/widgets/prediction/event-list';
-import { RouteErrorView } from '@/widgets/route-error';
 
-import {
-    EventCancellationBanner,
-    EventDetailsCard,
-    type EventDetailsResponse,
-    eventQueryKeys,
-    useGetEventDetails,
-} from '@/entities/event';
+import { useGetEventDetails } from '@/entities/event';
 
 import { isNotFoundError } from '@/shared/api/handle-api-error';
-import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
-import { HeroBackgroundDecor } from '@/shared/ui/hero-background-decor';
-import { ScreenEnter } from '@/shared/ui/screen-enter';
 
-import { EventDetailsPageSkeleton } from './skeleton';
+import { EventScreen } from './ui/event-screen';
+import { EventSkeleton } from './ui/event-skeleton';
+import { EventUnavailable } from './ui/event-unavailable';
 
-interface EventDetailsPageProps {
-    event: EventDetailsResponse;
-}
+export function EventPage({ slug }: { slug: string }) {
+    const { data, error, fetchStatus, refetch } = useGetEventDetails(slug);
 
-export function EventDetailsPage({ event }: EventDetailsPageProps) {
-    const queryClient = useQueryClient();
-    const refetchEvent = () =>
-        queryClient.refetchQueries({
-            queryKey: eventQueryKeys.detailsBySlug(event.slug),
-        });
-    const { refreshing, onRefresh } = usePullToRefresh(refetchEvent);
+    if (data) return <EventScreen event={data.event} />;
 
-    return (
-        <ScreenEnter>
-            <ScrollView
-                className="bg-background"
-                contentContainerClassName="z-20 flex-col gap-10 px-6"
-                refreshControl={
-                    <RefreshControl
-                        refreshing={refreshing}
-                        onRefresh={onRefresh}
-                    />
-                }
-            >
-                <View className="relative">
-                    <HeroBackgroundDecor className="-top-48 left-1/2 -z-10 w-full max-w-100 shrink-0 -translate-x-1/2 overflow-visible" />
-                    {event.status === 'cancelled' && (
-                        <EventCancellationBanner />
-                    )}
-                    <EventDetailsCard eventDetails={event} />
-                </View>
-                <EventFightsResultList event={event} />
-            </ScrollView>
-        </ScreenEnter>
-    );
-}
+    if (error && isNotFoundError(error)) return <NotFoundView />;
 
-interface EventDetailsDataProps {
-    slug: string;
-}
-
-export function EventDetailsData({ slug }: EventDetailsDataProps) {
-    const { data, error, refetch } = useGetEventDetails(slug);
-
-    // Saved or fresh data wins: a failed background refetch keeps it shown.
-    if (data) return <EventDetailsPage event={data.event} />;
-
-    if (error) {
-        if (isNotFoundError(error)) return <NotFoundView />;
-
-        return <RouteErrorView onRetry={() => void refetch()} />;
+    if (error || fetchStatus === 'paused') {
+        return (
+            <EventUnavailable
+                offline={!error}
+                error={error}
+                onRetry={() => void refetch()}
+            />
+        );
     }
 
-    return <EventDetailsPageSkeleton />;
+    return <EventSkeleton />;
 }
