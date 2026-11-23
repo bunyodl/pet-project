@@ -1,7 +1,4 @@
-// The web sends the browser to Google, which returns it signed in. The app
-// cannot: the session cookie would land in the browser, not the app. So both
-// Google actions go through this seam, which rejects until the native flow
-// (GM-506) replaces the body; callers then show the flow's fallback message.
+// Native Google flow not built yet: both actions reject; callers show their fallback.
 import type { AuthClientError } from '@/shared/lib/session/auth-types';
 
 export async function startGoogleFlow(

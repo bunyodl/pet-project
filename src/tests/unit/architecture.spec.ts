@@ -70,7 +70,6 @@ const taskIdFiles = [
     'app/dev/past-events.tsx',
     'src/app-shell/error/install-global-error-handler.ts',
     'src/entities/user/api/authenticated-api-client.ts',
-    'src/features/auth-google/lib/start-google-flow.ts',
     'src/shared/api/api-client.ts',
     'src/shared/lib/error-reporter.ts',
     'src/shared/lib/session/transport.ts',
@@ -81,7 +80,6 @@ const taskIdFiles = [
     'src/views/event/skeleton.tsx',
     'src/views/me/profile-page-skeleton.tsx',
     'src/widgets/header/ui/header-auth.tsx',
-    'src/widgets/header/ui/menu-auth-button.tsx',
     'src/widgets/prediction/profile-picks/model/hooks/use-profile-picks-tab.ts',
     'src/widgets/prediction/profile-picks/ui/profile-picks-content.tsx',
 ];

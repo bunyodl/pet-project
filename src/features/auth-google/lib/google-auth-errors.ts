@@ -3,7 +3,6 @@ import type { AuthClientError } from '@/shared/lib/session/auth-types';
 
 export type GoogleFlow = 'signIn' | 'connect' | 'disconnect';
 
-/** Better Auth codes of the Google flows, from a call or a return `error`. */
 const GOOGLE_ERROR_MESSAGES: Record<string, string> = {
     BANNED_USER: 'This account has been suspended.',
     account_not_linked:
@@ -22,11 +21,6 @@ const FALLBACK_MESSAGES: Record<GoogleFlow, string> = {
     disconnect: "We couldn't disconnect Google. Please try again.",
 };
 
-/**
- * Runs a call of a Google flow and throws an Error with readable text: a
- * known code, else the usual auth message, else (a rejected call) the flow's
- * fallback.
- */
 export async function runGoogleAuthCall(
     flow: GoogleFlow,
     call: () => Promise<{ error: AuthClientError | null }>,
@@ -49,7 +43,6 @@ export async function runGoogleAuthCall(
     }
 }
 
-/** Text for the `error=<code>` Better Auth adds when Google sends us back. */
 export function getGoogleReturnErrorMessage(
     code: string,
     flow: GoogleFlow,

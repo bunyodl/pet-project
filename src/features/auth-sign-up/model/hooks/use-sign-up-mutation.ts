@@ -15,13 +15,9 @@ export function useSignUpMutation() {
     const queryClient = useQueryClient();
 
     return useMutation<SessionUser, Error, { data: SignUpFormData }>({
-        // The form shows the message under its fields.
         meta: { silentError: true },
         mutationFn: async ({ data }) => {
-            // `name` is the display name, kept apart from the username; sending
-            // the username is OK. `confirmPassword` never leaves the form.
-            // A request that got no answer rejects with the runtime's own
-            // text; the user reads the form's fallback instead.
+            // A request with no answer rejects with a TypeError, not a message.
             const result = await authClient.signUp
                 .email({
                     name: data.username,
@@ -42,8 +38,6 @@ export function useSignUpMutation() {
             return result.data.user;
         },
         onSuccess: user => {
-            // Drop any prior user's private predictions before seeding the
-            // new session.
             queryClient.removeQueries({ queryKey: predictionQueryKeys.all });
             queryClient.setQueryData(userQueryKeys.me(), user);
         },
