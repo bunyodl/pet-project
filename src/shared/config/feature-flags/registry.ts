@@ -21,6 +21,7 @@ const OFF: FeatureSources = {
 
 export const featureFlags = {
     predictions: REAL_API,
+    onboarding: REAL_API,
     roundScoring: MOCK_IN_DEV,
     fansVsJudges: MOCK_IN_DEV,
     penalties: OFF,
