@@ -2,9 +2,6 @@ import type { DateTimeString } from '@/shared/types/branded.type';
 
 import type { FightDiscipline } from '../../types/fight-discipline.type';
 
-/**
- * Request parameters for listing fighters.
- */
 export interface GetFightersRequest {
     name?: string | null;
     nickname?: string | null;
@@ -12,10 +9,6 @@ export interface GetFightersRequest {
     offset?: number;
 }
 
-/**
- * Summary of a fighter's record in a specific discipline.
- * Matches FightingRecordSummaryDTO from the OpenAPI spec.
- */
 export interface FightingRecordSummaryResponse {
     fighterId: number;
     discipline: FightDiscipline;
@@ -27,10 +20,6 @@ export interface FightingRecordSummaryResponse {
     organizationSlug: string | null;
 }
 
-/**
- * Summary information for a fighter in list views.
- * Matches FighterSummaryDTO from the OpenAPI spec.
- */
 export interface FighterSummaryResponse {
     id: number;
     slug: string;
@@ -42,14 +31,9 @@ export interface FighterSummaryResponse {
     regionName: string | null;
     fightingRecord: FightingRecordSummaryResponse | null;
     updatedAt: DateTimeString | null;
-    /** Start of the most recent bout whose event has already started. */
     lastFightAt: DateTimeString | null;
 }
 
-/**
- * Response from the fighters list API.
- * Matches ListFightersResponseDTO from the OpenAPI spec.
- */
 export interface GetFightersResponse {
     fighters: FighterSummaryResponse[];
     fightersCount: number;

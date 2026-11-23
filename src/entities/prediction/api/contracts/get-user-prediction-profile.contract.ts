@@ -1,6 +1,5 @@
 import type { PredictionProfile } from '../../model/types/prediction-profile.type';
 
-/** The API's user DTO, not the Better Auth session user. */
 interface PredictionProfileUser {
     id: number;
     username: string;

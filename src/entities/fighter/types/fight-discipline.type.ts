@@ -1,7 +1,3 @@
-/**
- * Combat sport disciplines supported by the platform.
- * Matches the discipline enum from the Greyball API.
- */
 export type FightDiscipline =
     | 'Bare Knuck Box'
     | 'Bare Knuck MMA'

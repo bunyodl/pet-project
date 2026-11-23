@@ -1,6 +1,6 @@
 import { type UseQueryResult, useQuery } from '@tanstack/react-query';
 
-import { isErrorResponse } from '@/shared/utils/is-error-response';
+import { unwrap } from '@/shared/api/unwrap';
 
 import type {
     GetFighterDetailsRequest,
@@ -17,13 +17,7 @@ export function useGetFighterDetails(
         queryFn: async () => {
             const response = await getFighterDetails(params);
 
-            if (isErrorResponse(response)) {
-                throw new Error(
-                    response.message || 'Failed to fetch fighter details',
-                );
-            }
-
-            return response.data;
+            return unwrap(response, 'Failed to fetch fighter details');
         },
         enabled: Boolean(params.fighterSlug),
         staleTime: 1000 * 60 * 5, // 5 minutes
