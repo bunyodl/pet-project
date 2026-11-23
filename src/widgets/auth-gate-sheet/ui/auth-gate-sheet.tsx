@@ -1,0 +1,55 @@
+import { type Href, useRouter } from 'expo-router';
+
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { routes } from '@/shared/config/routes';
+import { useCurrentPath } from '@/shared/hooks/use-current-path';
+import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
+import { BottomSheet } from '@/shared/ui/bottom-sheet';
+
+import { type AuthGateIntent, getAuthGateCopy } from '../config/auth-gate-copy';
+import { AuthGateActions } from './auth-gate-actions';
+import { AuthGatePredictActions } from './auth-gate-predict-actions';
+
+type AuthGateSheetProps = {
+    intent: AuthGateIntent | null;
+    open: boolean;
+    onClose: () => void;
+};
+
+export function AuthGateSheet({ intent, open, onClose }: AuthGateSheetProps) {
+    const router = useRouter();
+    const returnTo = useCurrentPath();
+    useHardwareBack(open, onClose);
+
+    if (!intent) return null;
+    const copy = getAuthGateCopy(intent);
+
+    function leaveTo(href: Href) {
+        onClose();
+        router.push(href);
+    }
+    const onSignUp = isFeatureEnabled('signUp')
+        ? () => leaveTo(routes.signUp(returnTo))
+        : undefined;
+    const onSignIn = isFeatureEnabled('signIn')
+        ? () => leaveTo(routes.signIn(returnTo))
+        : undefined;
+    const actionProps = { ...copy, onSignUp, onSignIn, onDismiss: onClose };
+
+    return (
+        <BottomSheet
+            open={open}
+            onOpenChange={next => {
+                if (!next) onClose();
+            }}
+            title={copy.title}
+            subtitle={copy.body}
+        >
+            {intent.kind === 'predict' ? (
+                <AuthGatePredictActions {...actionProps} returnTo={returnTo} />
+            ) : (
+                <AuthGateActions {...actionProps} />
+            )}
+        </BottomSheet>
+    );
+}
