@@ -6,10 +6,10 @@ import { RecentSearches, useSearchHistory } from '@/features/search-history';
 import { MIN_QUERY_LENGTH, SearchResults } from '@/features/search-results';
 
 import { routes } from '@/shared/config/routes';
-import { useDebounce } from '@/shared/hooks/use-debounce';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 import { SEARCH_DEBOUNCE_MS } from './config/search-debounce';
+import { useDebounce } from './model/hooks/use-debounce';
 import { SearchTopBar } from './ui/search-top-bar';
 
 function leaveSearch() {
