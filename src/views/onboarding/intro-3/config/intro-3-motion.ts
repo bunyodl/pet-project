@@ -1,19 +1,32 @@
 import { cubicBezier } from 'react-native-reanimated';
 
-import type { FlashDot } from '@/views/onboarding/intro-3/ui/flash-dots';
+import {
+    BRAND_BLUE,
+    WHITE,
+} from '@/views/onboarding/shared/config/onboarding-style';
+import type { FlashDot } from '@/views/onboarding/shared/ui/flash-dots';
+import type { SweepBeamsConfig } from '@/views/onboarding/shared/ui/sweep-beams';
 
-export const FLASH_DOTS: readonly FlashDot[] = [
-    { x: 52, y: 250, delayMs: 400 },
-    { x: 118, y: 232, delayMs: 2200 },
-    { x: 176, y: 262, delayMs: 1100 },
-    { x: 236, y: 238, delayMs: 3000 },
-    { x: 298, y: 256, delayMs: 900 },
-    { x: 350, y: 236, delayMs: 2600 },
-    { x: 88, y: 286, delayMs: 3600 },
-    { x: 262, y: 284, delayMs: 1700 },
-];
+const FLASH_POINTS = [
+    [52, 250, 400],
+    [118, 232, 2200],
+    [176, 262, 1100],
+    [236, 238, 3000],
+    [298, 256, 900],
+    [350, 236, 2600],
+    [88, 286, 3600],
+    [262, 284, 1700],
+] as const;
 
-export const FLASH = {
+const FLASH_SIZE = 5;
+
+export const FLASH_DOTS: readonly FlashDot[] = FLASH_POINTS.map(
+    ([x, y, delayMs]) => ({ x, y, delayMs, size: FLASH_SIZE }),
+);
+
+export const FLASH_GLOW = '0 0 10px 3px rgba(255, 255, 255, 0.6)';
+
+export const FLASH_MOTION = {
     animationName: {
         '0%': { opacity: 0 },
         '2%': { opacity: 1 },
@@ -25,20 +38,15 @@ export const FLASH = {
     animationIterationCount: 'infinite',
 } as const;
 
-const beamSweep = (from: number, to: number) =>
-    ({
-        animationName: {
-            '0%': { transform: [{ rotate: `${from}deg` }] },
-            '50%': { transform: [{ rotate: `${to}deg` }] },
-            '100%': { transform: [{ rotate: `${from}deg` }] },
-        },
-        animationDuration: 9000,
-        animationTimingFunction: 'ease-in-out',
-        animationIterationCount: 'infinite',
-    }) as const;
-
-export const BEAM_LEFT_MOTION = beamSweep(-20, 6);
-export const BEAM_RIGHT_MOTION = beamSweep(20, -6);
+export const SWEEP_BEAMS: SweepBeamsConfig = {
+    width: 190,
+    height: 520,
+    top: -40,
+    edgeOffset: -20,
+    durationMs: 9000,
+    left: { color: BRAND_BLUE, opacity: 0.13, fromDeg: -20, toDeg: 6 },
+    right: { color: WHITE, opacity: 0.07, fromDeg: 20, toDeg: -6 },
+};
 
 export const BOB = {
     animationName: {

@@ -1,23 +1,65 @@
 import { Easing } from 'react-native-reanimated';
 
+import {
+    BRAND_BLUE,
+    WHITE,
+} from '@/views/onboarding/shared/config/onboarding-style';
 import type { FlashDot } from '@/views/onboarding/shared/ui/flash-dots';
+import type { SweepBeamsConfig } from '@/views/onboarding/shared/ui/sweep-beams';
 
-export const FLASH_DOTS: readonly FlashDot[] = [
-    { x: 38, y: 92, delayMs: 200 },
-    { x: 82, y: 128, delayMs: 1100 },
-    { x: 126, y: 84, delayMs: 2300 },
-    { x: 171, y: 118, delayMs: 700 },
-    { x: 214, y: 96, delayMs: 1800 },
-    { x: 262, y: 132, delayMs: 2900 },
-    { x: 304, y: 88, delayMs: 400 },
-    { x: 348, y: 120, delayMs: 1500 },
-    { x: 60, y: 176, delayMs: 2600 },
-    { x: 110, y: 206, delayMs: 900 },
-    { x: 284, y: 190, delayMs: 2100 },
-    { x: 330, y: 214, delayMs: 3300 },
-    { x: 150, y: 60, delayMs: 3700 },
-    { x: 240, y: 58, delayMs: 1300 },
-];
+const FLASH_POINTS = [
+    [38, 92, 200],
+    [82, 128, 1100],
+    [126, 84, 2300],
+    [171, 118, 700],
+    [214, 96, 1800],
+    [262, 132, 2900],
+    [304, 88, 400],
+    [348, 120, 1500],
+    [60, 176, 2600],
+    [110, 206, 900],
+    [284, 190, 2100],
+    [330, 214, 3300],
+    [150, 60, 3700],
+    [240, 58, 1300],
+] as const;
+
+const LARGE_DOT_EVERY = 3;
+const LARGE_DOT = 6;
+const SMALL_DOT = 4;
+
+export const FLASH_DOTS: readonly FlashDot[] = FLASH_POINTS.map(
+    ([x, y, delayMs], index) => ({
+        x,
+        y,
+        delayMs,
+        size: index % LARGE_DOT_EVERY === 0 ? LARGE_DOT : SMALL_DOT,
+    }),
+);
+
+export const FLASH_GLOW = '0 0 10px 3px rgba(255, 255, 255, 0.55)';
+
+export const FLASH_MOTION = {
+    animationName: {
+        '0%': { opacity: 0, transform: [{ scale: 0.4 }] },
+        '3%': { opacity: 1, transform: [{ scale: 1 }] },
+        '9%': { opacity: 0, transform: [{ scale: 0.6 }] },
+        '100%': { opacity: 0, transform: [{ scale: 0.4 }] },
+    },
+    animationDuration: 4000,
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+} as const;
+
+export const SWEEP_BEAMS: SweepBeamsConfig = {
+    width: 170,
+    height: 540,
+    top: -30,
+    edgeOffset: -10,
+    durationMs: 7000,
+    left: { color: WHITE, opacity: 0.07, fromDeg: -16, toDeg: 9 },
+    right: { color: BRAND_BLUE, opacity: 0.12, fromDeg: 16, toDeg: -9 },
+};
 
 export const STAT_LINES = [
     '4,800+ Fighters',

@@ -2,7 +2,12 @@ import { Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 
-import { FLASH_DOTS } from '@/views/onboarding/intro-1/config/intro-1-motion';
+import {
+    FLASH_DOTS,
+    FLASH_GLOW,
+    FLASH_MOTION,
+    SWEEP_BEAMS,
+} from '@/views/onboarding/intro-1/config/intro-1-motion';
 import { OctagonFloor } from '@/views/onboarding/intro-1/ui/octagon-floor';
 import { StatCycle } from '@/views/onboarding/intro-1/ui/stat-cycle';
 import {
@@ -22,9 +27,13 @@ export function Intro1View() {
     return (
         <View className="bg-background flex-1">
             <StatusBar style="light" />
-            <HeroFrame skipHref="/intro-3">
-                <SweepBeams />
-                <FlashDots dots={FLASH_DOTS} />
+            <HeroFrame tone="navy" height={470} skipHref="/intro-3">
+                <SweepBeams config={SWEEP_BEAMS} />
+                <FlashDots
+                    dots={FLASH_DOTS}
+                    glow={FLASH_GLOW}
+                    motion={FLASH_MOTION}
+                />
                 <OctagonFloor />
                 <StatCycle />
             </HeroFrame>

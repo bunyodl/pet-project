@@ -1,59 +1,64 @@
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 import Svg, { Polygon } from 'react-native-svg';
 
-import {
-    BRAND_BLUE,
-    WHITE,
-} from '@/views/onboarding/shared/config/onboarding-style';
+type BeamSide = {
+    color: string;
+    opacity: number;
+    fromDeg: number;
+    toDeg: number;
+};
 
-const BEAM_POINTS = '78.2,0 91.8,0 170,540 0,540';
+export type SweepBeamsConfig = {
+    width: number;
+    height: number;
+    top: number;
+    edgeOffset: number;
+    durationMs: number;
+    left: BeamSide;
+    right: BeamSide;
+};
+
 const BEAM_ORIGIN = '50% 0%';
+const TIP_START = 0.46;
+const TIP_END = 0.54;
 
-const sweep = (from: number, to: number) =>
+const sweep = ({ fromDeg, toDeg }: BeamSide, durationMs: number) =>
     ({
         animationName: {
-            '0%': { transform: [{ rotate: `${from}deg` }] },
-            '50%': { transform: [{ rotate: `${to}deg` }] },
-            '100%': { transform: [{ rotate: `${from}deg` }] },
+            '0%': { transform: [{ rotate: `${fromDeg}deg` }] },
+            '50%': { transform: [{ rotate: `${toDeg}deg` }] },
+            '100%': { transform: [{ rotate: `${fromDeg}deg` }] },
         },
-        animationDuration: 7000,
+        animationDuration: durationMs,
         animationTimingFunction: 'ease-in-out',
         animationIterationCount: 'infinite',
     }) as const;
 
-const BEAMS = [
-    {
-        side: 'left-[-10px]',
-        color: WHITE,
-        opacity: 0.07,
-        motion: sweep(-16, 9),
-    },
-    {
-        side: 'right-[-10px]',
-        color: BRAND_BLUE,
-        opacity: 0.12,
-        motion: sweep(16, -9),
-    },
-] as const;
-
-export function SweepBeams() {
+export function SweepBeams({ config }: { config: SweepBeamsConfig }) {
     const reduced = useReducedMotion();
+    const { width, height, top, edgeOffset, durationMs } = config;
+    const points = `${width * TIP_START},0 ${width * TIP_END},0 ${width},${height} 0,${height}`;
+    const beams = [
+        { edge: 'left', side: config.left },
+        { edge: 'right', side: config.right },
+    ] as const;
 
-    return BEAMS.map(({ side, color, opacity, motion }) => (
+    return beams.map(({ edge, side }) => (
         <Animated.View
-            key={side}
+            key={edge}
             aria-hidden
-            className={`absolute top-[-30px] h-[540px] w-[170px] ${side}`}
+            className="absolute"
             style={[
+                { top, width, height, [edge]: edgeOffset },
                 { transformOrigin: BEAM_ORIGIN },
-                reduced ? undefined : motion,
+                reduced ? undefined : sweep(side, durationMs),
             ]}
         >
-            <Svg width={170} height={540}>
+            <Svg width={width} height={height}>
                 <Polygon
-                    points={BEAM_POINTS}
-                    fill={color}
-                    fillOpacity={opacity}
+                    points={points}
+                    fill={side.color}
+                    fillOpacity={side.opacity}
                 />
             </Svg>
         </Animated.View>
