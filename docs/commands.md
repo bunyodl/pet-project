@@ -41,7 +41,7 @@ Also React Hook Form with Zod 4, Jest 30 (jest-expo) with React Native Testing L
 
 ## CI
 
-One workflow, `.github/workflows/ci.yml`, with a shared setup action (pinned pnpm and Node, pnpm store cache, frozen-lockfile install). Jobs run in parallel and none repeats another's work:
+One workflow, `.github/workflows/ci.yml`, with a shared setup action (`.github/actions/setup`: pinned pnpm and Node, pnpm store cache, frozen-lockfile install). Jobs run in parallel and none repeats another's work:
 
 - Format and lint: `format:check` and `lint`.
 - Types: `typecheck`.
