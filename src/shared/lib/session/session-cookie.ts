@@ -5,12 +5,7 @@ export type SessionCookieChange =
     | { kind: 'cleared' }
     | { kind: 'none' };
 
-/**
- * Splits several `Set-Cookie` values joined with commas (what iOS and the
- * fetch `Headers` polyfill hand to JS). A comma starts a new cookie only
- * when a `name=` follows; the one inside `Expires=Wed, 25 Nov 2026 ...`
- * is followed by a day number and a space instead.
- */
+// A comma starts a new cookie only when a `name=` follows; the one in `Expires=Wed, 25 Nov 2026` does not.
 export function splitSetCookieHeader(value: string): string[] {
     return value
         .split(/,(?=\s*[^;,\s=]+=)/)
@@ -26,11 +21,6 @@ function setCookieValues(headers: Headers): string[] {
     return splitSetCookieHeader(headers.get('set-cookie') ?? '');
 }
 
-/**
- * What the response does to the session cookie. Only the token cookie
- * counts: `session_data` (a 5-minute cache of the user) is dropped on
- * purpose. The last token cookie in the response wins.
- */
 export function readSessionCookieChange(headers: Headers): SessionCookieChange {
     let change: SessionCookieChange = { kind: 'none' };
 

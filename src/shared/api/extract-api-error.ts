@@ -1,9 +1,5 @@
 import type { APIErrorResponse } from '@/shared/types/api-response';
 
-/**
- * Extracts the message to show from an API error, preferring the nested
- * `data.message` over the envelope's top-level `message`.
- */
 export function extractApiErrorMessage(
     error: unknown,
     fallbackMessage: string,

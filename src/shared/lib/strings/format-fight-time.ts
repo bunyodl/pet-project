@@ -1,12 +1,3 @@
-/**
- * Formats the structured fight finish fields for display.
- *
- * @param finishedAtRound - Round in which the fight ended (e.g., 2).
- * @param finishedAtTime - Elapsed time into that round as zero-padded mm:ss
- * (e.g., "04:59").
- * @returns Formatted string such as "R2 4:59", "R4" for round-only
- * stoppages, or null without a round.
- */
 export function formatFightTime(
     finishedAtRound: number | null | undefined,
     finishedAtTime: string | null | undefined,
@@ -21,8 +12,7 @@ export function formatFightTime(
         return `R${finishedAtRound} ${finishedAtTime}`;
     }
 
-    // Remove leading zero from minutes
-    const formattedMinutes = parseInt(minutes, 10);
+    const minutesWithoutLeadingZero = parseInt(minutes, 10);
 
-    return `R${finishedAtRound} ${String(formattedMinutes)}:${seconds}`;
+    return `R${finishedAtRound} ${String(minutesWithoutLeadingZero)}:${seconds}`;
 }

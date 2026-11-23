@@ -11,7 +11,6 @@ export const QUERY_CACHE_STORAGE_KEY = 'greyball-query-cache';
 
 const serialize = JSON.stringify;
 
-// A new app version or a new saved format drops the old copy.
 export function getCacheBuster(): string {
     return `${Constants.expoConfig?.version ?? 'unknown'}-${CACHE_SCHEMA_VERSION}`;
 }
@@ -40,8 +39,6 @@ export const queryPersistOptions: PersistQueryClientProviderProps['persistOption
         dehydrateOptions,
     };
 
-// For session end: the throttled persister may still be waiting to write, so
-// the private data must leave the disk now, in the persister's own format.
 export async function saveQueryCacheNow(
     queryClient: QueryClient,
 ): Promise<void> {

@@ -13,6 +13,8 @@ import {
 } from '../schemas/sign-in-form.schema';
 
 const SIGN_IN_FAILED_MESSAGE = 'Failed to sign in. Please try again.';
+const WRONG_CREDENTIALS_MESSAGE =
+    "That email and password don't match. Try again or reset your password.";
 
 function signInRequest({ identifier, password }: SignInFormData) {
     return isEmailIdentifier(identifier)
@@ -32,7 +34,12 @@ export function useSignInMutation() {
 
             if (result.error) {
                 throw new Error(
-                    getAuthErrorMessage(result.error, SIGN_IN_FAILED_MESSAGE),
+                    getAuthErrorMessage(
+                        result.error,
+                        result.error.status === 401
+                            ? WRONG_CREDENTIALS_MESSAGE
+                            : SIGN_IN_FAILED_MESSAGE,
+                    ),
                 );
             }
 

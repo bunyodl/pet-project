@@ -12,7 +12,6 @@ export interface APIErrorResponse {
         name: string;
         code: number;
         message: string;
-        // A validation error (code 1002) nests its field errors here.
         data?: unknown;
     } | null;
     timestamp: number;
