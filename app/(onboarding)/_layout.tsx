@@ -19,6 +19,7 @@ export default function OnboardingLayout() {
                 redirectTo="/"
             >
                 <Stack.Screen name="intro-1" />
+                <Stack.Screen name="intro-2" />
             </Stack.Protected>
         </Stack>
     );
