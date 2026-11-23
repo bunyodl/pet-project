@@ -3,6 +3,7 @@ export { useRequireAuth } from '@/shared/hooks/use-require-auth';
 
 export { authenticatedApiClient } from './api/authenticated-api-client';
 export { requestPasswordReset } from './api/request-password-reset';
+export { ResetLinkRejectedError, resetPassword } from './api/reset-password';
 export { useLeaveAuthFlow } from './model/hooks/use-leave-auth-flow';
 export { useSignInMethods } from './model/hooks/use-sign-in-methods';
 export type { UserDetails } from './types/user-details.type';

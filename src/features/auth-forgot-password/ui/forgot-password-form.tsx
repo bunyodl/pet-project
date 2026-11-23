@@ -1,139 +1,102 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
 
+import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { requireOnline } from '@/shared/lib/offline/require-online';
+import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
-import { FloatingLabelInput } from '@/shared/ui/floating-label-input';
-import {
-    Form,
-    FormControl,
-    FormField,
-    FormItem,
-    FormMessage,
-    toTextInputProps,
-} from '@/shared/ui/form';
-import { Text } from '@/shared/ui/text';
+import { KeyboardAwareScrollView } from '@/shared/ui/keyboard-aware-scroll-view';
+import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
+import { TextField } from '@/shared/ui/text-field';
 import { Typography } from '@/shared/ui/typography-comp';
 
 import { useForgotPasswordMutation } from '../model/hooks/use-forgot-password-mutation';
 import {
-    type ForgotPasswordFormData,
     forgotPasswordFormSchema,
+    INVALID_EMAIL_MESSAGE,
 } from '../model/schemas/forgot-password-form.schema';
-import { SignInLine } from './sign-in-line';
 
-const SEND_FAILED_MESSAGE = 'Failed to send reset link. Please try again.';
+type ForgotPasswordFormProps = {
+    email: string;
+    onEmailChange: (email: string) => void;
+    onSent: (email: string) => void;
+};
 
-export function ForgotPasswordForm() {
-    const [submitError, setSubmitError] = useState<string | null>(null);
-    const [isSuccess, setIsSuccess] = useState(false);
+const SEND_LABEL = 'Send Reset Link';
+
+export function ForgotPasswordForm({
+    email,
+    onEmailChange,
+    onSent,
+}: ForgotPasswordFormProps) {
+    const [attempted, setAttempted] = useState(false);
+    const online = useIsOnline();
     const forgotPassword = useForgotPasswordMutation();
 
-    const form = useForm<ForgotPasswordFormData>({
-        resolver: zodResolver(forgotPasswordFormSchema),
-        defaultValues: { email: '' },
-        shouldFocusError: false,
-    });
+    const trimmed = email.trim();
+    const valid = forgotPasswordFormSchema.safeParse({
+        email: trimmed,
+    }).success;
 
-    const onSubmit = (data: ForgotPasswordFormData) => {
-        setSubmitError(null);
-        setIsSuccess(false);
-        if (forgotPassword.isPending || !requireOnline()) return;
-
-        forgotPassword.mutate(
-            { data },
-            {
-                onSuccess: () => {
-                    setIsSuccess(true);
-                    form.reset();
-                },
-                // A request with no answer rejects with a TypeError, not a message.
-                onError: error =>
-                    setSubmitError(
-                        error instanceof TypeError
-                            ? SEND_FAILED_MESSAGE
-                            : error.message,
-                    ),
-            },
-        );
+    const submit = () => {
+        setAttempted(true);
+        if (!valid || forgotPassword.isPending || !requireOnline()) return;
+        forgotPassword.mutate(trimmed, { onSuccess: () => onSent(trimmed) });
     };
-    const submit = form.handleSubmit(onSubmit);
-
-    if (isSuccess) {
-        return (
-            <View className="w-full max-w-[380px] flex-col gap-6">
-                <View className="flex-col gap-1">
-                    <Typography as="h1" className="text-start">
-                        Recover your password
-                    </Typography>
-                    <Typography as="p" className="text-dust">
-                        Password reset link has been sent to your email. Please
-                        check your inbox.
-                    </Typography>
-                </View>
-                <SignInLine />
-            </View>
-        );
-    }
 
     return (
-        <Form {...form}>
-            <View className="w-full max-w-[380px] flex-col gap-6">
-                <View className="flex-col gap-1">
-                    <Typography as="h1" className="text-start">
-                        Recover your password
+        <View className="flex-1">
+            <KeyboardAwareScrollView contentContainerClassName="gap-6 px-6 pt-7 pb-6">
+                <View className="gap-2">
+                    <Typography variant="title" as="h1">
+                        Reset Your Password
                     </Typography>
-                    <Typography as="p" className="text-dust">
-                        Enter the email that you used when you signed up to
-                        recover your password. You will receive a password reset
-                        link.
+                    <Typography
+                        variant="body-lg"
+                        className="text-text-secondary"
+                    >
+                        Enter the email you signed up with and we'll send you a
+                        link to set a new password.
                     </Typography>
                 </View>
-
-                <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormControl>
-                                <FloatingLabelInput
-                                    label="E-mail"
-                                    keyboardType="email-address"
-                                    autoCapitalize="none"
-                                    autoCorrect={false}
-                                    autoComplete="off"
-                                    returnKeyType="send"
-                                    onSubmitEditing={() => void submit()}
-                                    {...toTextInputProps(field)}
-                                />
-                            </FormControl>
-                            <FormMessage className="px-6" />
-                        </FormItem>
-                    )}
-                />
-
-                {submitError ? (
-                    <Text
-                        role="alert"
-                        className="text-destructive text-[14px] leading-[20px]"
-                    >
-                        {submitError}
-                    </Text>
+                {forgotPassword.isError ? (
+                    <Banner
+                        variant="error"
+                        message={forgotPassword.error.message}
+                    />
                 ) : null}
-
-                <Button
-                    size="2xl"
-                    shape="greyball"
-                    disabled={forgotPassword.isPending}
-                    onPress={() => void submit()}
-                >
-                    {forgotPassword.isPending ? 'Sending...' : 'Send link'}
-                </Button>
-
-                <SignInLine />
-            </View>
-        </Form>
+                <TextField
+                    label="Email"
+                    value={email}
+                    onChangeText={onEmailChange}
+                    error={
+                        attempted && !valid ? INVALID_EMAIL_MESSAGE : undefined
+                    }
+                    keyboardType="email-address"
+                    autoComplete="email"
+                    textContentType="emailAddress"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    returnKeyType="send"
+                    onSubmitEditing={submit}
+                />
+            </KeyboardAwareScrollView>
+            <KeyboardStickyView>
+                <View className="px-6 pb-10">
+                    {online ? (
+                        <Button
+                            size="cta"
+                            loading={forgotPassword.isPending}
+                            onPress={submit}
+                        >
+                            {SEND_LABEL}
+                        </Button>
+                    ) : (
+                        <OfflineDisabledButton label={SEND_LABEL} />
+                    )}
+                </View>
+            </KeyboardStickyView>
+        </View>
     );
 }
