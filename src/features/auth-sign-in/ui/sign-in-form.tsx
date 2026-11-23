@@ -32,7 +32,6 @@ import {
 } from '../model/schemas/sign-in-form.schema';
 
 interface SignInFormProps {
-    /** Other sign-in methods (Google), shown above the email form. */
     socialSignIn?: ReactNode;
 }
 
@@ -48,7 +47,6 @@ export function SignInForm({ socialSignIn }: SignInFormProps) {
     const form = useForm<SignInFormData>({
         resolver: zodResolver(signInFormSchema),
         defaultValues: { identifier: '', password: '' },
-        // Tapping Sign in on an empty form shows the messages, not the keyboard.
         shouldFocusError: false,
     });
 
@@ -56,7 +54,6 @@ export function SignInForm({ socialSignIn }: SignInFormProps) {
         setSubmitError(null);
         if (signIn.isPending || !requireOnline()) return;
 
-        // Per-call callbacks are dropped when the screen is already gone.
         signIn.mutate(
             { data },
             {
@@ -103,7 +100,6 @@ export function SignInForm({ socialSignIn }: SignInFormProps) {
                                     autoCorrect={false}
                                     spellCheck={false}
                                     returnKeyType="next"
-                                    // Keeps the keyboard open for the next field.
                                     submitBehavior="submit"
                                     onSubmitEditing={() =>
                                         form.setFocus('password')

@@ -10,6 +10,7 @@ export default function AuthLayout() {
         <AuthShell>
             <Stack
                 screenOptions={{
+                    animation: 'none',
                     headerShown: false,
                     contentStyle: { backgroundColor },
                 }}

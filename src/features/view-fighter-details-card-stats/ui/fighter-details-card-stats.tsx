@@ -17,10 +17,6 @@ interface FighterDetailsCardStatsProps {
     affiliation?: string | null;
 }
 
-/**
- * The combined stats card: Wins / Losses tabs with method bars, then the
- * fighter detail rows.
- */
 export function FighterDetailsCardStats({
     fighterProfile,
     fightingRecords,

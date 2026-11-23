@@ -35,7 +35,6 @@ import {
 import { UsernameAvailabilityHint } from './username-availability-hint';
 
 interface SignUpFormProps {
-    /** Other sign-in methods (Google), shown above the email form. */
     socialSignIn?: ReactNode;
 }
 
@@ -68,7 +67,6 @@ export function SignUpForm({ socialSignIn }: SignUpFormProps) {
             password: '',
             confirmPassword: '',
         },
-        // Tapping Sign up on an empty form shows the messages, not the keyboard.
         shouldFocusError: false,
     });
 
@@ -88,7 +86,6 @@ export function SignUpForm({ socialSignIn }: SignUpFormProps) {
         }
         if (!requireOnline()) return;
 
-        // Per-call callbacks are dropped when the screen is already gone.
         signUp.mutate(
             { data },
             {
@@ -127,7 +124,6 @@ export function SignUpForm({ socialSignIn }: SignUpFormProps) {
                                     autoCorrect={false}
                                     spellCheck={false}
                                     returnKeyType="next"
-                                    // Keeps the keyboard open for the next field.
                                     submitBehavior="submit"
                                     onSubmitEditing={() =>
                                         form.setFocus('email')
