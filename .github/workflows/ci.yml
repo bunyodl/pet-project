@@ -47,7 +47,7 @@ jobs:
           PUSH_AFTER: ${{ github.sha }}
         run: |
           set -euo pipefail
-          patterns='^(src/shared/utils/(date-formatters\.ts|format-fight-time\.ts|date-only/)|src/shared/hooks/use-now\.ts|src/entities/prediction/lib/|src/entities/event/lib/|src/tests/unit/(date-formatters|date-only|prediction-lock)\.spec\.ts|src/tests/jest\.setup[^/]*\.ts|scripts/run-timezone-tests\.js|jest\.config\.js|package\.json|pnpm-lock\.yaml|\.github/workflows/ci\.yml|\.github/actions/)'
+          patterns='^(src/shared/utils/(date-formatters\.ts|format-fight-time\.ts|date-only/)|src/shared/hooks/use-now\.ts|src/shared/lib/offline/|src/entities/(event|fighter|organization|prediction)/|src/features/search-results/|src/tests/(fixtures|mocks)/|src/tests/unit/(date-formatters|date-only|format-fight-time|prediction-lock|format-event-date-time|get-event-date-parts|search-results-hooks|events-hub-view|use-events-hub-filters|query-persistence|query-provider)\.spec\.tsx?|src/tests/jest\.setup[^/]*\.ts|scripts/run-timezone-tests\.js|jest\.config\.js|\.nvmrc|package\.json|pnpm-lock\.yaml|\.github/workflows/ci\.yml|\.github/actions/)'
           decide() {
             echo "timezone=$1" >> "$GITHUB_OUTPUT"
             echo "timezone run: $1 ($2)"
@@ -87,6 +87,20 @@ jobs:
 
       - name: Setup
         uses: ./.github/actions/setup
+
+      # CI runs the steps of `pnpm check` as separate jobs; a new step in
+      # that script must get its own job, or it never runs in CI.
+      - name: Check script matches the CI jobs
+        env:
+          EXPECTED: pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:timezone
+        run: |
+          actual=$(node -p "require('./package.json').scripts.check")
+          if [ "$actual" != "$EXPECTED" ]; then
+            echo "::error file=package.json::The check script changed. Add the new step as a job in .github/workflows/ci.yml (and to all-green needs), then update EXPECTED in the 'Check script matches the CI jobs' step."
+            echo "package.json check: $actual"
+            echo "CI runs:            $EXPECTED"
+            exit 1
+          fi
 
       - name: Biome format and import check
         run: pnpm format:check
@@ -132,7 +146,8 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Restore Jest cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: jest-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/jest-cache
           key: jest-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ matrix.shard }}-${{ github.sha }}
@@ -142,6 +157,13 @@ jobs:
 
       - name: Jest
         run: pnpm exec jest --shard=${{ matrix.shard }}/2 --maxWorkers=2 --cacheDirectory="$RUNNER_TEMP/jest-cache"
+
+      - name: Save jest cache (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/jest-cache
+          key: ${{ steps.jest-cache.outputs.cache-primary-key }}
 
   timezone:
     name: Jest (four time zones)
@@ -160,7 +182,8 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Restore Jest cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: jest-tz-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/jest-cache
           key: jest-tz-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
@@ -170,6 +193,13 @@ jobs:
 
       - name: Jest in UTC, Los Angeles, New York and Rome
         run: pnpm test:timezone --cacheDirectory="$RUNNER_TEMP/jest-cache"
+
+      - name: Save jest-tz cache (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/jest-cache
+          key: ${{ steps.jest-tz-cache.outputs.cache-primary-key }}
 
   security:
     name: Secrets, workflows, dependencies
@@ -216,7 +246,8 @@ jobs:
       # Metro keeps transformed files in /tmp/metro-cache, keyed by file
       # content, so a stale entry is never reused for changed code.
       - name: Restore Metro cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: metro-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /tmp/metro-cache
           key: metro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
@@ -229,6 +260,13 @@ jobs:
 
       - name: Smoke
         run: pnpm smoke
+
+      - name: Save metro cache (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/metro-cache
+          key: ${{ steps.metro-cache.outputs.cache-primary-key }}
 
   all-green:
     name: all-green
