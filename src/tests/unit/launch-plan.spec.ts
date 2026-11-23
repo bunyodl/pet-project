@@ -1,9 +1,8 @@
-import { resolveLaunchPlan } from '@/views/launch/lib/resolve-launch-plan';
-
 import {
     markIntroSeen,
     readIntroSeen,
-} from '@/shared/lib/first-run/intro-seen-storage';
+} from '@/views/launch/lib/intro-seen-storage';
+import { resolveLaunchPlan } from '@/views/launch/lib/resolve-launch-plan';
 
 const PLAIN_START = {
     onboardingEnabled: true,

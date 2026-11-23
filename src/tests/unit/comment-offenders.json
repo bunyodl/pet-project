@@ -50,7 +50,6 @@
     "src/shared/assets/svg/types.ts::block-length": 1,
     "src/shared/lib/error-reporter.ts::task-id": 1,
     "src/shared/lib/error-reporter.ts::web-prod": 1,
-    "src/shared/lib/offline/focus-manager.ts::web-prod": 1,
     "src/shared/lib/offline/storage.ts::block-length": 1,
     "src/shared/lib/offline/storage.ts::web-prod": 1,
     "src/shared/lib/open-link.ts::web-prod": 1,
@@ -112,5 +111,6 @@
     "src/shared/api/handle-api-error.ts::web-prod": 2,
     "src/shared/lib/strings/initials-formatter.ts::block-length": 1,
     "src/shared/lib/strings/initials-formatter.ts::jsdoc-tag": 1,
-    "src/shared/api/query-client.ts::commented-out-code": 1
+    "src/shared/api/query-client.ts::commented-out-code": 1,
+    "src/app-shell/providers/focus-manager.ts::web-prod": 1
 }

@@ -3,7 +3,6 @@ import { View } from 'react-native';
 
 import { AUTH_REDIRECT_QUERY_PARAM } from '@/shared/config/auth';
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
-import { useOnlineAction } from '@/shared/hooks/use-online-action';
 import { getSafeRedirectPath } from '@/shared/lib/urls/get-safe-redirect-path';
 import { Button } from '@/shared/ui/button';
 import { GoogleIcon } from '@/shared/ui/icons';
@@ -11,6 +10,7 @@ import { Text } from '@/shared/ui/text';
 
 import { useGoogleReturnError } from '../model/hooks/use-google-return-error';
 import { useGoogleSignInMutation } from '../model/hooks/use-google-sign-in-mutation';
+import { useOnlineAction } from '../model/hooks/use-online-action';
 
 export function GoogleSignInButton() {
     return (

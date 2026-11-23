@@ -99,11 +99,8 @@
     "src/shared/hooks/use-list-end-reached.ts": 1,
     "src/shared/hooks/use-loop-animation.ts": 1,
     "src/shared/hooks/use-now.ts": 1,
-    "src/shared/hooks/use-session-guards.ts": 1,
     "src/shared/lib/dev-routes.ts": 2,
     "src/shared/lib/error-reporter.ts": 2,
-    "src/shared/lib/offline/focus-manager.ts": 1,
-    "src/shared/lib/offline/online-manager.ts": 1,
     "src/shared/lib/offline/query-persistence.ts": 2,
     "src/shared/lib/offline/storage.ts": 2,
     "src/shared/lib/open-link.ts": 2,
@@ -111,7 +108,6 @@
     "src/shared/lib/session/auth-request.ts": 4,
     "src/shared/lib/session/auth-types.ts": 1,
     "src/shared/lib/session/clear-private-data.ts": 4,
-    "src/shared/lib/session/drop-stale-session.ts": 1,
     "src/shared/lib/session/preview-session.ts": 1,
     "src/shared/lib/session/session-cookie.ts": 2,
     "src/shared/lib/session/session-store.ts": 7,
@@ -211,5 +207,9 @@
     "src/shared/lib/strings/initials-formatter.ts": 1,
     "src/shared/api/is-error-response.ts": 1,
     "src/shared/api/query-client.ts": 5,
-    "src/shared/lib/urls/with-redirect.ts": 1
+    "src/shared/lib/urls/with-redirect.ts": 1,
+    "src/entities/user/model/hooks/use-session-guards.ts": 1,
+    "src/app-shell/providers/focus-manager.ts": 1,
+    "src/app-shell/providers/online-manager.ts": 1,
+    "src/app-shell/providers/drop-stale-session.ts": 1
 }

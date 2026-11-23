@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import { useSignInMethods } from '@/entities/user';
 
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
-import { useOnlineAction } from '@/shared/hooks/use-online-action';
 import { Button } from '@/shared/ui/button';
 import { GoogleIcon } from '@/shared/ui/icons';
 import { Text } from '@/shared/ui/text';
@@ -11,6 +10,7 @@ import { Text } from '@/shared/ui/text';
 import { useConnectGoogleMutation } from '../model/hooks/use-connect-google-mutation';
 import { useDisconnectGoogleMutation } from '../model/hooks/use-disconnect-google-mutation';
 import { useGoogleReturnError } from '../model/hooks/use-google-return-error';
+import { useOnlineAction } from '../model/hooks/use-online-action';
 
 export function ConnectedAccounts() {
     return (
