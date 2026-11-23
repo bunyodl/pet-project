@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { authClient, type UserDetails } from '@/shared/lib/session/auth-client';
+import { authClient } from '@/shared/lib/session/auth-client';
+import type { UserDetails } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 interface UseGetCurrentUserOptions {

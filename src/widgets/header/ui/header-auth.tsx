@@ -2,7 +2,7 @@ import { type Href, router } from 'expo-router';
 import { ChevronDown } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
-import type { UserDetails } from '@/shared/lib/session/auth-client';
+import type { UserDetails } from '@/shared/lib/session/auth-types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
@@ -15,7 +15,7 @@ const AUTH_TEXT = 'text-xs leading-[1.6] font-semibold';
 type HeaderAuthProps = {
     user: UserDetails | null | undefined;
     isPending: boolean;
-    signInHref: string;
+    signInHref: Href;
     signUpHref: string;
 };
 
@@ -41,7 +41,7 @@ export function HeaderAuth({
                         variant="text"
                         className="h-8 px-0"
                         textClassName={AUTH_TEXT}
-                        onPress={() => router.navigate(signInHref as Href)}
+                        onPress={() => router.navigate(signInHref)}
                     >
                         Sign in
                     </Button>

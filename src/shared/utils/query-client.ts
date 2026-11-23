@@ -1,4 +1,4 @@
-import { MutationCache, QueryClient } from '@tanstack/react-query';
+import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner-native';
 
 import { extractApiErrorMessage } from '@/shared/utils/extract-api-error';
@@ -11,7 +11,7 @@ const ACTION_FAILED_MESSAGE = 'Something went wrong. Please try again.';
 declare module '@tanstack/react-query' {
     interface Register {
         // `persist: false` keeps a query out of the saved copy on the phone.
-        queryMeta: { persist?: boolean };
+        queryMeta: { persist?: boolean; errorToast?: string };
         // `silentError: true`: the caller shows the failure itself.
         mutationMeta: { silentError?: boolean };
     }
@@ -20,7 +20,15 @@ declare module '@tanstack/react-query' {
 export function makeQueryClient(): QueryClient {
     return new QueryClient({
         // A failed action always tells the user, unless the mutation handles
-        // its own error. Failed queries show their screen's error state.
+        // its own error. A failed query toasts only with `meta.errorToast`;
+        // others show their screen's error state.
+        queryCache: new QueryCache({
+            onError: (error, query) => {
+                const fallback = query.meta?.errorToast;
+                if (fallback)
+                    toast.error(extractApiErrorMessage(error, fallback));
+            },
+        }),
         mutationCache: new MutationCache({
             onError: (error, _variables, _onMutateResult, mutation) => {
                 if (mutation.options.onError || mutation.meta?.silentError) {

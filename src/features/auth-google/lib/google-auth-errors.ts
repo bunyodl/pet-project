@@ -1,7 +1,5 @@
-import {
-    type AuthClientError,
-    getAuthErrorMessage,
-} from '@/shared/lib/session/auth-client';
+import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
+import type { AuthClientError } from '@/shared/lib/session/auth-types';
 
 export type GoogleFlow = 'signIn' | 'connect' | 'disconnect';
 
