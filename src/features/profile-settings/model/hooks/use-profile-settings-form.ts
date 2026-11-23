@@ -6,8 +6,8 @@ import { toast } from 'sonner-native';
 
 import { useGetCurrentUser } from '@/entities/user';
 
+import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
 import { requireOnline } from '@/shared/lib/offline/require-online';
-import { extractApiErrorMessage } from '@/shared/utils/extract-api-error';
 
 import {
     type ProfileSettingsFormData,

@@ -1,7 +1,7 @@
 import type * as React from 'react';
 import { TextInput } from 'react-native';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 type TextareaProps = React.ComponentProps<typeof TextInput> & {
     className?: string;

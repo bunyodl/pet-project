@@ -2,12 +2,12 @@ import * as React from 'react';
 import type { SvgProps } from 'react-native-svg';
 import { withUniwind } from 'uniwind';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import {
     IconClassContext,
     TextClassContext,
     TextStateContext,
 } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type IconRenderProps = Omit<SvgProps, 'color'> & {
     size?: number;

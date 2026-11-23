@@ -11,9 +11,7 @@
         "src/views/organization/skeleton.tsx",
         "src/widgets/home-intro/home-intro.tsx"
     ],
-    "shared-top-level": [
-        "src/shared/utils"
-    ],
+    "shared-top-level": [],
     "hook-location": [
         "src/shared/api/mock/season-leaderboard/use-season-leaderboard.ts",
         "src/shared/config/feature-flags/use-feature.ts",

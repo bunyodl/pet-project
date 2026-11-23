@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 import type { FighterProfileResponse } from '../../types/fighter-profile-response.type';
 import { buildFighterDetailRows } from '../build-fighter-detail-rows';

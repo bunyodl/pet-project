@@ -2,9 +2,9 @@ import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 const SIZES = {
     sm: { box: 32, text: 'text-xs', gap: 2, content: 4 },

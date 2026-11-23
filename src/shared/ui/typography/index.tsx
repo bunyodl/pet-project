@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 import { typographyVariants } from '@/shared/ui/typography-comp';
-import { cn } from '@/shared/utils/cn';
 
 type TypographyProps = {
     children: ReactNode;

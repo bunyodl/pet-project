@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { TypographyH4, TypographySpan } from '@/shared/ui/typography';
-import { cn } from '@/shared/utils/cn';
 
 interface EventCancelledFightCardProps {
     fighter1Name: string;

@@ -7,7 +7,7 @@ import { SocialWebsite } from '@/shared/assets/svg/social-website';
 import { SocialX } from '@/shared/assets/svg/social-x';
 import { SocialYoutube } from '@/shared/assets/svg/social-youtube';
 import type { SvgAsset } from '@/shared/assets/svg/types';
-import type { SocialIconName } from '@/shared/utils/get-social-icon';
+import type { SocialIconName } from '@/shared/lib/social/get-social-icon';
 
 const ICONS: Record<SocialIconName, SvgAsset> = {
     facebook: SocialFacebook,

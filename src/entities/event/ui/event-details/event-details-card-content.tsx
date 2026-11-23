@@ -2,9 +2,9 @@ import { Link } from 'expo-router';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Card } from '@/shared/ui/card';
 import { TypographySmall } from '@/shared/ui/typography';
-import { cn } from '@/shared/utils/cn';
 
 import type { EventDetailsResponse } from '../../types/event-details-response.type';
 

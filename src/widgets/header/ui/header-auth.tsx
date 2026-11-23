@@ -3,12 +3,12 @@ import { ChevronDown } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
 import type { UserDetails } from '@/shared/lib/session/auth-types';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { Text } from '@/shared/ui/text';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 const AUTH_TEXT = 'text-xs leading-[1.6] font-semibold';
 

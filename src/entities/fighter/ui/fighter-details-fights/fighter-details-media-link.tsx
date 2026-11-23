@@ -2,9 +2,9 @@ import { Play } from 'lucide-react-native';
 import { Pressable } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { getOpenableUrl, openLink } from '@/shared/lib/open-link';
 import { Icon } from '@/shared/ui/icon';
-import { cn } from '@/shared/utils/cn';
 
 interface FighterDetailsMediaLinkProps {
     mediaLink: { linkURI: string } | null;

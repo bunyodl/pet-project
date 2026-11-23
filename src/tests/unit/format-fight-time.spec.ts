@@ -1,4 +1,4 @@
-import { formatFightTime } from '@/shared/utils/format-fight-time';
+import { formatFightTime } from '@/shared/lib/strings/format-fight-time';
 
 describe('formatFightTime', () => {
     it('formats round and padded time with de-padded minutes', () => {
