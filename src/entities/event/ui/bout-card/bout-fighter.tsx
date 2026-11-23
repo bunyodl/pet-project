@@ -14,16 +14,17 @@ type BoutFighter = {
 type BoutFighterProps = {
     fighter: BoutFighter;
     dark?: boolean;
+    main?: boolean;
 };
 
-function BoutFighterColumn({ fighter, dark }: BoutFighterProps) {
+function BoutFighterColumn({ fighter, dark, main }: BoutFighterProps) {
     return (
         <View className="min-w-0 flex-1 items-center gap-1.5">
             <Avatar size="lg">
                 {fighter.imageUrl ? (
                     <AvatarImage src={fighter.imageUrl} alt={fighter.name} />
                 ) : null}
-                <AvatarFallback>
+                <AvatarFallback className={cn(main && 'bg-white')}>
                     {initialsFormatter(fighter.name)}
                 </AvatarFallback>
             </Avatar>

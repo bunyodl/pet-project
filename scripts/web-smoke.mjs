@@ -17,6 +17,7 @@ const require = createRequire(import.meta.url);
 const root = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(root, 'dist-smoke');
 const problems = [];
+const PAGES = 4;
 // Native packages the app loads only outside Expo Go (see
 // src/shared/lib/storage/storage.ts: Expo Go falls back to AsyncStorage).
 const OUTSIDE_EXPO_GO = new Set([
@@ -109,13 +110,31 @@ fs.writeFileSync(path.join(OUT, 'routes.json'), JSON.stringify(routes));
 const server = await startStaticServer(OUT);
 const chrome = await launchChrome(findChrome());
 try {
-    for (const route of routes) {
-        const errors = await openRoute(
-            chrome.webSocketUrl,
-            server.origin + route,
-        );
-        for (const error of errors) problems.push(`${route}: ${error}`);
+    // PAGES tabs of one Chrome take routes from a shared queue.
+    const queue = [...routes];
+    const tabs = [chrome.webSocketUrl];
+    const port = new URL(chrome.webSocketUrl).port;
+    while (tabs.length < Math.min(PAGES, routes.length)) {
+        const tab = await (
+            await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {
+                method: 'PUT',
+            })
+        ).json();
+        tabs.push(tab.webSocketDebuggerUrl);
     }
+    await Promise.all(
+        tabs.map(async webSocketUrl => {
+            for (let route = queue.shift(); route; route = queue.shift()) {
+                const errors = await openRoute(
+                    webSocketUrl,
+                    server.origin + route,
+                );
+                for (const error of errors) {
+                    problems.push(`${route}: ${error}`);
+                }
+            }
+        }),
+    );
 } finally {
     await chrome.close();
     await server.close();

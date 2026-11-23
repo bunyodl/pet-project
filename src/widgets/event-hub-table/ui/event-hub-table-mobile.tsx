@@ -7,8 +7,8 @@ import { eventQueryKeys, useGetEventsInfinite } from '@/entities/event';
 import { regionQueryKeys } from '@/entities/region';
 
 import { useListEndReached } from '@/shared/hooks/use-list-end-reached';
+import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
-import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
 import { Button } from '@/shared/ui/button';
 import { Spinner } from '@/shared/ui/spinner';
 import { Text } from '@/shared/ui/text';

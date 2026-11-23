@@ -1,15 +1,15 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { predictionQueryKeys } from '@/entities/prediction';
-import { userQueryKeys } from '@/entities/user';
 
 import { authClient } from '@/shared/lib/session/auth-client';
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
+import { userQueryKeys } from '@/shared/lib/user-query-keys';
 import { exists } from '@/shared/utils/exists';
 
 import { uploadAvatar } from '../../api/upload-avatar.api';
 import { isAllowedUploadedFileUrl } from '../../config/uploaded-file-hosts';
-import type { PickedAvatar } from '../types/picked-avatar.type';
+import type { PickedAvatar } from '../../types/picked-avatar.type';
 
 export interface UpdateProfileSettingsMutationInput {
     username?: string;

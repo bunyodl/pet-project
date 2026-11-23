@@ -55,7 +55,7 @@ function OTPInput({
                                     invalid && 'border-loss border-2',
                                 )}
                             >
-                                <Text className="font-display text-foreground text-[26px] leading-none">
+                                <Text className="font-display text-foreground text-number-split">
                                     {value[index] ?? ''}
                                 </Text>
                             </View>

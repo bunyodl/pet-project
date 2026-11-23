@@ -4,12 +4,12 @@ import { Text } from 'react-native';
 import { SessionGate } from '@/entities/user/ui/session-gate';
 import { SignedOutOnly } from '@/entities/user/ui/signed-out-only';
 
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
     endSession,
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
-import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';

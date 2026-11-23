@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
 import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
-import type { SearchResultEntity } from '../model/types';
+import type { SearchResultEntity } from '../types/search-result-entity.type';
 
 interface SearchResultItemProps {
     result: SearchResultEntity;

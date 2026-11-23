@@ -12,7 +12,7 @@ import {
 import { withDateTBA } from '@/shared/utils/date-only/with-date-tba';
 import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
-import { useEventDateTime } from '../lib/use-event-date-time';
+import { useEventDateTime } from '../model/hooks/use-event-date-time';
 import type { EventSummaryResponse } from '../types/event-summary-response.type';
 
 interface UpcomingEventsSliderCardProps {

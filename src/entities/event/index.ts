@@ -43,11 +43,11 @@ export {
     EVENT_RESULT_OUTCOME_COLOR_MAP,
     RESULT_OUTCOME_COLOR_MAP,
 } from './lib/result-outcome-color-map';
-export { useEventDateParts } from './lib/use-event-date-parts';
+export { useEventDateParts } from './model/hooks/use-event-date-parts';
 export {
     useEventDateTime,
     useLocalEventDateTime,
-} from './lib/use-event-date-time';
+} from './model/hooks/use-event-date-time';
 // Hooks
 export { useGetEventDetails } from './model/hooks/use-get-event-details';
 export { useGetEventFight } from './model/hooks/use-get-event-fight';

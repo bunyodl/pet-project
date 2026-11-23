@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import { Text } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
-import { buildFighterDetailRows } from '../../lib/build-fighter-detail-rows';
 import type { FighterProfileResponse } from '../../types/fighter-profile-response.type';
+import { buildFighterDetailRows } from '../build-fighter-detail-rows';
 
 interface FighterDetailsMobileContentProps {
     fighterProfile: FighterProfileResponse;

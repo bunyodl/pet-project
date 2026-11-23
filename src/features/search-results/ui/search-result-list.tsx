@@ -6,7 +6,7 @@ import { Skeleton } from '@/shared/ui/skeleton';
 import { Spinner } from '@/shared/ui/spinner';
 import { TypographySmall } from '@/shared/ui/typography';
 
-import type { SearchResultEntity } from '../model/types';
+import type { SearchResultEntity } from '../types/search-result-entity.type';
 import { SearchResultItem } from './search-result-item';
 
 interface SearchResultListProps {

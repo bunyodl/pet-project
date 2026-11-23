@@ -15,12 +15,12 @@ export type {
 export { getOrganizationDetails } from './api/get-organization-details.api';
 export { getOrganizationEvents } from './api/get-organization-events.api';
 export { getOrganizations } from './api/get-organizations.api';
-// Hooks
-export { useGetOrganizationDetails } from './hooks/use-get-organization-details';
-export { useGetOrganizationEvents } from './hooks/use-get-organization-events';
-export { useGetOrganizationEventsInfinite } from './hooks/use-get-organization-events-infinite';
 // Lib
 export { buildOrganizationAboutText } from './lib/build-organization-description';
+// Hooks
+export { useGetOrganizationDetails } from './model/hooks/use-get-organization-details';
+export { useGetOrganizationEvents } from './model/hooks/use-get-organization-events';
+export { useGetOrganizationEventsInfinite } from './model/hooks/use-get-organization-events-infinite';
 export { organizationQueryKeys } from './model/query-keys';
 // Types
 export type { OrganizationDetailsResponse } from './types/organization-details-response.type';
