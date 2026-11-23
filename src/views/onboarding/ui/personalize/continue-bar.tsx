@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
+import type { Favourites } from '@/views/onboarding/lib/favourites-storage';
 import { continueLabel } from '@/views/onboarding/model/personalize/continue-label';
 
-import type { Favourites } from '@/shared/lib/preferences/favourites-storage';
 import { Button } from '@/shared/ui/button';
 
 type ContinueBarProps = {

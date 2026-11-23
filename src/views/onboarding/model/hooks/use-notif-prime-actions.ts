@@ -1,9 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
+import { markNotifPrimeAsked } from '@/views/onboarding/lib/notif-prime-storage';
 import { requestAlertPermission } from '@/views/onboarding/model/notif-prime/request-alert-permission';
-
-import { markNotifPrimeAsked } from '@/shared/lib/preferences/notif-prime-storage';
 
 export function useNotifPrimeActions() {
     const router = useRouter();

@@ -2,14 +2,14 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
-import { SAVED_FAVOURITES_KEY } from '@/views/onboarding/model/hooks/use-saved-favourites';
-
-import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import {
     type Favourites,
     writeFavourites,
-} from '@/shared/lib/preferences/favourites-storage';
-import { readNotifPrimeAsked } from '@/shared/lib/preferences/notif-prime-storage';
+} from '@/views/onboarding/lib/favourites-storage';
+import { readNotifPrimeAsked } from '@/views/onboarding/lib/notif-prime-storage';
+import { SAVED_FAVOURITES_KEY } from '@/views/onboarding/model/hooks/use-saved-favourites';
+
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 
 export function useFinishPersonalize() {
     const router = useRouter();

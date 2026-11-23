@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { getPersonalize } from '@/shared/api/mock/personalize/get-personalize';
-import { useFeature } from '@/shared/config/feature-flags/use-feature';
+import { useFeature } from '@/shared/hooks/use-feature';
 
 export function usePersonalizeOptions() {
     const { enabled } = useFeature('personalize');

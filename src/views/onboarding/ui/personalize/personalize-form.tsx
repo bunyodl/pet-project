@@ -1,5 +1,6 @@
 import { ScrollView, View } from 'react-native';
 
+import type { Favourites } from '@/views/onboarding/lib/favourites-storage';
 import { useFavouritesSelection } from '@/views/onboarding/model/hooks/use-favourites-selection';
 import { useFinishPersonalize } from '@/views/onboarding/model/hooks/use-finish-personalize';
 import { ContinueBar } from '@/views/onboarding/ui/personalize/continue-bar';
@@ -10,7 +11,6 @@ import { PersonalizeIntro } from '@/views/onboarding/ui/personalize/personalize-
 import { SportsSection } from '@/views/onboarding/ui/personalize/sports-section';
 
 import type { PersonalizeOptions } from '@/shared/api/mock/personalize/personalize';
-import type { Favourites } from '@/shared/lib/preferences/favourites-storage';
 
 type PersonalizeFormProps = {
     options: PersonalizeOptions;

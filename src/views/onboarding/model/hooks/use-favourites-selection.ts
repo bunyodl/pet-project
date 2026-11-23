@@ -1,8 +1,7 @@
 import { useState } from 'react';
 
+import type { Favourites } from '@/views/onboarding/lib/favourites-storage';
 import { toggleId } from '@/views/onboarding/model/personalize/toggle-id';
-
-import type { Favourites } from '@/shared/lib/preferences/favourites-storage';
 
 export function useFavouritesSelection(initial: Favourites) {
     const [favourites, setFavourites] = useState(initial);

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { readFavourites } from '@/shared/lib/preferences/favourites-storage';
+import { readFavourites } from '@/views/onboarding/lib/favourites-storage';
 
 export const SAVED_FAVOURITES_KEY = ['preferences', 'favourites'] as const;
 

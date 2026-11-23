@@ -1,4 +1,4 @@
-import type { Favourites } from '@/shared/lib/preferences/favourites-storage';
+import type { Favourites } from '@/views/onboarding/lib/favourites-storage';
 
 export function countSelected(favourites: Favourites): number {
     return (
