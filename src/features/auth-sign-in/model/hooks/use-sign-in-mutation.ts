@@ -3,11 +3,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { predictionQueryKeys } from '@/entities/prediction';
 import { userQueryKeys } from '@/entities/user';
 
-import {
-    authClient,
-    getAuthErrorMessage,
-    type SessionUser,
-} from '@/shared/lib/session/auth-client';
+import { authClient } from '@/shared/lib/session/auth-client';
+import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
+import type { SessionUser } from '@/shared/lib/session/auth-types';
 
 import {
     isEmailIdentifier,
