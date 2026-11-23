@@ -1,9 +1,9 @@
 import { Pressable, View } from 'react-native';
 
 import type { PersonalizeOption } from '@/shared/api/mock/personalize/personalize';
+import { cn } from '@/shared/lib/class-names/cn';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type FighterTileProps = {
     fighter: PersonalizeOption;

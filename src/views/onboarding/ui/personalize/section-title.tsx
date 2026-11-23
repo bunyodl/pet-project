@@ -1,7 +1,7 @@
 import { SECTION_TITLE_CLASS } from '@/views/onboarding/config/personalize/personalize-style';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type SectionTitleProps = { title: string; className?: string };
 

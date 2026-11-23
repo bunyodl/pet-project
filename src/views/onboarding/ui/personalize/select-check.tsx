@@ -1,8 +1,8 @@
 import { Check } from 'lucide-react-native';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
-import { cn } from '@/shared/utils/cn';
 
 export function SelectCheck({ on }: { on: boolean }) {
     return (
