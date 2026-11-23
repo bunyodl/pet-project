@@ -3,7 +3,7 @@ import { act } from '@testing-library/react-native';
 
 import { useSignInMutation } from '@/features/auth-sign-in/model/hooks/use-sign-in-mutation';
 
-import { userQueryKeys } from '@/entities/user';
+import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';

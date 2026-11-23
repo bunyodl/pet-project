@@ -1,9 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { userQueryKeys } from '@/entities/user';
-
 import { authClient } from '@/shared/lib/session/auth-client';
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
+import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 const DEFAULT_ERROR_MESSAGE = 'Failed to update password. Please try again.';
 

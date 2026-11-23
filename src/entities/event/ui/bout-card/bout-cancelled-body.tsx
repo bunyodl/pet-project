@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { Tag } from '@/shared/ui/tag';
 import { Text } from '@/shared/ui/text';
 
 import { BoutCompactBody } from './bout-compact-body';
@@ -27,11 +28,7 @@ function BoutCancelledBody({
                 fighterB={fighterB}
             />
             <View className="flex-row items-center gap-2">
-                <View className="bg-loss-bg h-5.5 justify-center rounded-sm px-2">
-                    <Text className="text-tab-label text-loss font-bold tracking-[0.3px]">
-                        CANCELLED
-                    </Text>
-                </View>
+                <Tag variant="loss" label="CANCELLED" />
                 {reason ? (
                     <Text className="text-caption text-text-muted flex-1">
                         {reason}

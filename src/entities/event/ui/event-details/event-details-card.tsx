@@ -7,7 +7,7 @@ import { withDateTBA } from '@/shared/utils/date-only/with-date-tba';
 
 import { getAttendEventLink } from '../../lib/client-links/get-attend-event-link';
 import { getWatchStreamLink } from '../../lib/client-links/get-watch-stream-link';
-import { useLocalEventDateTime } from '../../lib/use-event-date-time';
+import { useLocalEventDateTime } from '../../model/hooks/use-event-date-time';
 import type { EventDetailsResponse } from '../../types/event-details-response.type';
 import { StatusBadge } from '../status-badge';
 import { EventDetailsCardContent } from './event-details-card-content';

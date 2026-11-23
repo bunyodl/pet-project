@@ -4,7 +4,7 @@ import { Card } from '@/shared/ui/card';
 import { Text } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
-import { useEventDateParts } from '../lib/use-event-date-parts';
+import { useEventDateParts } from '../model/hooks/use-event-date-parts';
 
 interface EventDateBadgeProps {
     dateStr: string | null | undefined;

@@ -18,7 +18,7 @@ jest.mock('expo-router', () => ({
     router: { setParams: jest.fn() },
     useLocalSearchParams: () => mockParams,
 }));
-jest.mock('@/entities/user/hooks/use-leave-auth-flow', () => ({
+jest.mock('@/entities/user/model/hooks/use-leave-auth-flow', () => ({
     useLeaveAuthFlow: () => mockLeave,
 }));
 jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));

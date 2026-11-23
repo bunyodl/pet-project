@@ -1,4 +1,4 @@
-import type { FighterBorderMode } from '../model/types/prediction-fight-card-data.type';
+import type { FighterBorderMode } from '../types/prediction-fight-card-data.type';
 
 interface ShouldReduceFighterOpacityParams {
     isDimmed: boolean;
