@@ -74,6 +74,7 @@ function BoutCard({
         <Card variant={BIG_CARD_VARIANT[variant]} className={className}>
             <BoutBigBody
                 dark={variant === 'dark'}
+                main={variant === 'main'}
                 label={label}
                 fighterA={fighterA}
                 fighterB={fighterB}

@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Text, type TextProps } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
-// The kit's 17 type styles; the weight is a face class, size and line height
+// The kit's type styles; the weight is a face class, size and line height
 // come from the `text-*` type class in global.css.
 const kitStyles = {
     display: 'text-display font-bold',
@@ -21,7 +21,9 @@ const kitStyles = {
     'number-hero': 'text-number-hero font-display',
     'number-xl': 'text-number-xl font-display',
     'number-lg': 'text-number-lg font-display',
+    'number-split': 'text-number-split font-display',
     'number-md': 'text-number-md font-display',
+    'number-cell': 'text-number-cell font-display',
     'number-sm': 'text-number-sm font-display',
 };
 

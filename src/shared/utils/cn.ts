@@ -19,7 +19,9 @@ const TYPE_STYLES = [
     'number-hero',
     'number-xl',
     'number-lg',
+    'number-split',
     'number-md',
+    'number-cell',
     'number-sm',
 ];
 
