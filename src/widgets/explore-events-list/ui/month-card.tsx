@@ -1,0 +1,44 @@
+import { Pressable } from 'react-native';
+
+import { cn } from '@/shared/lib/class-names/cn';
+import { Text } from '@/shared/ui/text';
+
+import type { ExploreMonth } from '../types/explore-events.type';
+
+type MonthCardProps = {
+    month: ExploreMonth;
+    selected: boolean;
+    onPress: () => void;
+};
+
+export function MonthCard({ month, selected, onPress }: MonthCardProps) {
+    return (
+        <Pressable
+            role="tab"
+            aria-selected={selected}
+            aria-label={`${month.label} ${month.year}`}
+            onPress={onPress}
+            className={cn(
+                'h-18 w-18 items-center justify-center rounded-lg',
+                selected ? 'bg-navy' : 'border-border bg-background border',
+            )}
+        >
+            <Text
+                className={cn(
+                    'text-micro font-semibold opacity-70',
+                    selected ? 'text-on-dark' : 'text-foreground',
+                )}
+            >
+                {month.year}
+            </Text>
+            <Text
+                className={cn(
+                    'text-body-lg font-bold',
+                    selected ? 'text-on-dark' : 'text-foreground',
+                )}
+            >
+                {month.label}
+            </Text>
+        </Pressable>
+    );
+}
