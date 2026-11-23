@@ -37,7 +37,6 @@ export { parseFightWeight } from './lib/parse-fight-weight';
 export { sortFightsByDateDesc } from './lib/sort-fights-by-date-desc';
 export { fighterQueryKeys } from './model/query-keys';
 export type { FightDetailsResponse } from './types/fight-details-response.type';
-export type { FightDiscipline } from './types/fight-discipline.type';
 export type { FightFighterCardResponse } from './types/fight-fighter-card-response.type';
 export type { FightMediaLinkDetailsResponse } from './types/fight-media-link-details-response.type';
 export type { FightResult } from './types/fight-result.type';
