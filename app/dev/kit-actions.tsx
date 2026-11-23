@@ -1,4 +1,3 @@
-// biome-ignore-all lint/correctness/noReactNativeRawText: Pill takes string children like Button, not yet in biome.json
 import {
     Bell,
     Bookmark,
@@ -29,8 +28,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     );
 }
 
-function Caption({ children }: { children: string }) {
-    return <Text className="text-caption text-text-muted">{children}</Text>;
+function Caption({ text }: { text: string }) {
+    return <Text className="text-caption text-text-muted">{text}</Text>;
 }
 
 function Row({ children }: { children: ReactNode }) {
@@ -46,7 +45,7 @@ function Buttons() {
 
     return (
         <Section title="Button">
-            <Caption>default 52: primary, ink, outline, ghost, danger</Caption>
+            <Caption text="default 52: primary, ink, outline, ghost, danger" />
             <Row>
                 {VARIANTS.map(variant => (
                     <Button key={variant} variant={variant}>
@@ -54,7 +53,7 @@ function Buttons() {
                     </Button>
                 ))}
             </Row>
-            <Caption>icon before the label (18), external-link after</Caption>
+            <Caption text="icon before the label (18), external-link after" />
             <Row>
                 <Button>
                     <Icon as={Ticket} strokeWidth={2} />
@@ -66,9 +65,9 @@ function Buttons() {
                     Follow
                 </Button>
             </Row>
-            <Caption>cta 56, full width</Caption>
+            <Caption text="cta 56, full width" />
             <Button size="cta">Lock In Reyes by Decision</Button>
-            <Caption>48 (dialogs, profile Follow)</Caption>
+            <Caption text="48 (dialogs, profile Follow)" />
             <Row>
                 <Button size="xl" variant="outline">
                     Cancel
@@ -77,7 +76,7 @@ function Buttons() {
                     Clear
                 </Button>
             </Row>
-            <Caption>disabled: surface ground, text-disabled label</Caption>
+            <Caption text="disabled: surface ground, text-disabled label" />
             <Row>
                 {VARIANTS.map(variant => (
                     <Button key={variant} variant={variant} disabled>
@@ -85,7 +84,7 @@ function Buttons() {
                     </Button>
                 ))}
             </Row>
-            <Caption>loading: width kept, tap to toggle</Caption>
+            <Caption text="loading: width kept, tap to toggle" />
             <Row>
                 <Button loading={loading} onPress={() => setLoading(v => !v)}>
                     Set Reminder
@@ -105,7 +104,7 @@ function Buttons() {
                     Copy
                 </Button>
             </Row>
-            <Caption>white, on navy</Caption>
+            <Caption text="white, on navy" />
             <View className="bg-navy gap-3 rounded-lg p-4">
                 <Button variant="white" size="cta">
                     <Icon as={Share} strokeWidth={2} />
@@ -124,13 +123,13 @@ function Pills() {
 
     return (
         <Section title="Pill">
-            <Caption>36: primary, off, outline</Caption>
+            <Caption text="36: primary, off, outline" />
             <Row>
                 <Pill>Follow</Pill>
                 <Pill variant="off">Following</Pill>
                 <Pill variant="outline">Paste Code</Pill>
             </Row>
-            <Caption>30: Set Up</Caption>
+            <Caption text="30: Set Up" />
             <Row>
                 <Pill size="sm">Set Up</Pill>
                 <Pill size="sm" variant="off">
@@ -140,14 +139,14 @@ function Pills() {
                     Set Up
                 </Pill>
             </Row>
-            <Caption>44: Predict, and disabled offline (full width)</Caption>
+            <Caption text="44: Predict, and disabled offline (full width)" />
             <Pill size="lg" className="w-full">
                 Predict · 72% Reyes
             </Pill>
             <Pill size="lg" variant="off" disabled className="w-full">
                 Predict · needs a connection
             </Pill>
-            <Caption>toggle: tap</Caption>
+            <Caption text="toggle: tap" />
             <Row>
                 <Pill
                     variant={following ? 'off' : 'primary'}
@@ -167,13 +166,13 @@ function IconButtons() {
 
     return (
         <Section title="IconButton">
-            <Caption>44 on white</Caption>
+            <Caption text="44 on white" />
             <Row>
                 <IconButton icon={ChevronLeft} label="Back" />
                 <IconButton icon={Share} label="Share" />
                 <IconButton icon={Bell} label="Notifications" />
             </Row>
-            <Caption>dark and saved, on navy (tap the last to toggle)</Caption>
+            <Caption text="dark and saved, on navy (tap the last to toggle)" />
             <View className="bg-navy flex-row items-center gap-3 rounded-lg p-3">
                 <IconButton icon={Share} label="Share event" variant="dark" />
                 <IconButton icon={Bookmark} label="Save event" variant="dark" />
