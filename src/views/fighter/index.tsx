@@ -8,10 +8,10 @@ import {
     useGetFighterDetails,
 } from '@/entities/fighter';
 
+import { isNotFoundError } from '@/shared/api/handle-api-error';
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
-import { isNotFoundError } from '@/shared/utils/handle-api-error';
 
 import { FighterDetailsView } from './fighter-details-view';
 import { FighterDetailsSkeleton } from './skeleton';

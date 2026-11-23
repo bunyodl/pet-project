@@ -1,4 +1,4 @@
-import { formatDateOnly } from '@/shared/utils/date-only/format-date-only';
+import { formatDateOnly } from '@/shared/lib/dates/format-date-only';
 
 interface EventDateTimeSource {
     date: string | null;

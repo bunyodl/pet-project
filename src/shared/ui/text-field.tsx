@@ -3,11 +3,11 @@ import * as React from 'react';
 import type { TextInput } from 'react-native';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Input, type InputProps } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type TextFieldProps = Omit<InputProps, 'aria-invalid' | 'secureTextEntry'> & {
     label: string;

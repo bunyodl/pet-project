@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 import { RESULT_CONFIG } from '../../config/fighter-details-result-badge-config';
 import type { FightRowResult } from '../../types/fight-row-result.type';

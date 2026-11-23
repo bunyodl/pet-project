@@ -1,4 +1,4 @@
-import { withRedirect } from '@/shared/utils/with-redirect';
+import { withRedirect } from '@/shared/lib/urls/with-redirect';
 
 describe('withRedirect', () => {
     it('returns the target alone when the current path is home', () => {

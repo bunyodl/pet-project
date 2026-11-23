@@ -10,7 +10,7 @@ import {
     POP_SCALE_FROM,
 } from '@/views/onboarding/config/intro-2/intro-2-motion';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 type FloatingCardProps = {
     motion: Intro2CardMotion;

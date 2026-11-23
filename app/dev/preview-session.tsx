@@ -17,8 +17,8 @@ import { View } from 'react-native';
 import type { components, operations } from '@/shared/api/generated/api.prod';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
 import { markPreviewSession } from '@/shared/lib/session/preview-session';
+import { getSafeRedirectPath } from '@/shared/lib/urls/get-safe-redirect-path';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
-import { getSafeRedirectPath } from '@/shared/utils/get-safe-redirect-path';
 
 type Accounts =
     operations['listUserAccounts']['responses'][200]['content']['application/json'];

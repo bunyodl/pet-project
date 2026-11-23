@@ -2,15 +2,15 @@ import { Image } from 'expo-image';
 import { Pressable, View } from 'react-native';
 import { withUniwind } from 'uniwind';
 
+import { cn } from '@/shared/lib/class-names/cn';
+import { getDateOnlyParts } from '@/shared/lib/dates/get-date-only-parts';
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { getOpenableUrl, openLink } from '@/shared/lib/open-link';
+import { getSocialIcon } from '@/shared/lib/social/get-social-icon';
 import { Card } from '@/shared/ui/card';
 import { SocialIcon } from '@/shared/ui/social-icon';
 import { Text } from '@/shared/ui/text';
 import { TypographyH2, TypographyP } from '@/shared/ui/typography';
-import { cn } from '@/shared/utils/cn';
-import { getDateOnlyParts } from '@/shared/utils/date-only/get-date-only-parts';
-import { getSocialIcon } from '@/shared/utils/get-social-icon';
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
 import { isAllowedSocialPlatform } from '../lib/is-allowed-social-platform';
 import type { OrganizationDetailsResponse } from '../types/organization-details-response.type';

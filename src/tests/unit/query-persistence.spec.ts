@@ -5,13 +5,13 @@ import {
     persistQueryClientSubscribe,
 } from '@tanstack/react-query-persist-client';
 
+import { makeQueryClient } from '@/shared/api/query-client';
 import {
     QUERY_CACHE_STORAGE_KEY,
     queryPersistOptions,
     saveQueryCacheNow,
 } from '@/shared/lib/offline/query-persistence';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
-import { makeQueryClient } from '@/shared/utils/query-client';
 
 const { persister } = queryPersistOptions;
 

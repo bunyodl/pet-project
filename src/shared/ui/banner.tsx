@@ -3,9 +3,9 @@ import { WifiOff, X } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const bannerVariants = cva('flex-row gap-2.5', {
     variants: {
