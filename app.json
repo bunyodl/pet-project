@@ -35,6 +35,13 @@
             ],
             "expo-secure-store",
             "expo-build-properties",
+            "expo-notifications",
+            [
+                "expo-local-authentication",
+                {
+                    "faceIDPermission": "Unlock Greyball with Face ID."
+                }
+            ],
             [
                 "expo-image-picker",
                 {
