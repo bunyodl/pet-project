@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Spinner } from '@/shared/ui/spinner';
 import {
@@ -9,7 +10,6 @@ import {
     TextClassContext,
     wrapTextChildren,
 } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const KIT_VARIANTS = [
     'default',

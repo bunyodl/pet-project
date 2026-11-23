@@ -1,4 +1,4 @@
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 describe('cn', () => {
     it('keeps the last of two conflicting utilities', () => {

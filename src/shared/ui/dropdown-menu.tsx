@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { FullWindowOverlay } from '@/shared/ui/dialog';
 import { Icon } from '@/shared/ui/icon';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
@@ -18,7 +19,6 @@ import {
     TextClassContext,
     wrapTextChildren,
 } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 // Based on React Native Reusables' Uniwind dropdown menu: only the parts the
 // phone layout uses (no label, checkbox / radio items, shortcut, sub-menus).

@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 type LiveProgressProps = { done: number; total: number };
 

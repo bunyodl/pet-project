@@ -30,6 +30,5 @@ export function useProfilePicksTab(): {
         [updateSearchParam],
     );
 
-    // Milestone 3 (GM-308) returns the real counts.
     return { activeTab, setActiveTab, picksCounts: undefined };
 }

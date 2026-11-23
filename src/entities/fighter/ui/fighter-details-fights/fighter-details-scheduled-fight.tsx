@@ -3,12 +3,12 @@ import { Pressable, View } from 'react-native';
 
 import { formatEventDisplayName, useEventDateTime } from '@/entities/event';
 
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Card } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 import { Text } from '@/shared/ui/text';
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 import type { FightFighterCardResponse } from '../../types/fight-fighter-card-response.type';
 import type { ScheduledFighterFightResponse } from '../../types/fighting-record-details-response.type';

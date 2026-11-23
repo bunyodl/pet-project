@@ -1,9 +1,9 @@
 import { ScrollView, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Card } from '@/shared/ui/card';
 import { HeroBackgroundDecor } from '@/shared/ui/hero-background-decor';
 import { Skeleton } from '@/shared/ui/skeleton';
-import { cn } from '@/shared/utils/cn';
 
 export function EventDetailsPageSkeleton() {
     return (

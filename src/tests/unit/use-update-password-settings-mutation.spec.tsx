@@ -3,9 +3,9 @@ import { toast } from 'sonner-native';
 
 import { useUpdatePasswordSettingsMutation } from '@/features/update-password-settings';
 
+import { makeQueryClient } from '@/shared/api/query-client';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
-import { makeQueryClient } from '@/shared/utils/query-client';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { mockApi } from '@/tests/mocks/mock-api';

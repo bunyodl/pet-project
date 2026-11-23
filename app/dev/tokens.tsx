@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 // Every class is written out in full: Tailwind compiles only the class names
 // it finds literally in the source.
@@ -307,7 +307,6 @@ const LONG_TEXT =
     'Fight week starts on Monday with open workouts, the press conference ' +
     'on Thursday and the weigh-ins on Friday morning before the main card.';
 
-// Recorded in the proof table: native support of these is checked there.
 const MISC = [
     'size-10 bg-primary',
     'flex-row gap-2',

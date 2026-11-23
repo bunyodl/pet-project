@@ -10,7 +10,7 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 // Tailwind `animate-pulse`: opacity 1 → 0.5 → 1 over 2s, ease-in-out curve.
 const PULSE_EASING = Easing.bezier(0.4, 0, 0.6, 1);

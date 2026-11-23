@@ -1,9 +1,9 @@
 import { ChevronRight } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 import { ANY_REGION } from '../config/filter-sheet-config';
 

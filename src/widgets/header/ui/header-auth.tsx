@@ -17,7 +17,6 @@ type HeaderAuthProps = {
     signUpHref: string;
 };
 
-/** Header right side: skeletons, Sign in / Sign up, or the signed-in user. */
 export function HeaderAuth({
     user,
     isPending,
@@ -32,7 +31,6 @@ export function HeaderAuth({
                     <Skeleton className="h-8 w-16 rounded-full" />
                 </>
             ) : user ? (
-                // Stands in for the web UserDropdown trigger until GM-213 mounts the menu.
                 <UserMenuPlaceholder user={user} />
             ) : (
                 <>

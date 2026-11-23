@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { z } from 'zod';
 
+import { applyServerFieldErrors } from '@/shared/api/apply-server-field-errors';
 import { passwordSchema } from '@/shared/schemas/password.schema';
 import { usernameSchema } from '@/shared/schemas/username.schema';
 import { Button } from '@/shared/ui/button';
@@ -24,7 +25,6 @@ import { KeyboardAwareScrollView } from '@/shared/ui/keyboard-aware-scroll-view'
 import { SettingsFormActions } from '@/shared/ui/settings-form-actions';
 import { SubmitButton } from '@/shared/ui/submit-button';
 import { Text } from '@/shared/ui/text';
-import { applyServerFieldErrors } from '@/shared/utils/apply-server-field-errors';
 
 const schema = z.object({
     fullName: z.string().min(1, 'Full name is required'),

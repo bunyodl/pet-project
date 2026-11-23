@@ -4,10 +4,10 @@ import { Pressable, View } from 'react-native';
 import type { EventSummaryResponse } from '@/entities/event';
 
 import { routes } from '@/shared/config/routes';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { OrgMark } from '@/shared/ui/org-mark';
 import { PulseDot } from '@/shared/ui/pulse-dot';
 import { Text } from '@/shared/ui/text';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 export function LiveCompactRow({ event }: { event: EventSummaryResponse }) {
     return (
