@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Text as RNText } from 'react-native';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 // Native text does not inherit from the parent view, so a container puts the
 // text classes its children need here and kit Text / Icon read them.

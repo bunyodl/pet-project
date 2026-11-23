@@ -1,7 +1,7 @@
 import { getEventCategory, type ResultOutcome } from '@/entities/event';
 
-import { formatFightTime } from '@/shared/utils/format-fight-time';
-import { formatResultLead } from '@/shared/utils/format-result-lead';
+import { formatFightTime } from '@/shared/lib/strings/format-fight-time';
+import { formatResultLead } from '@/shared/lib/strings/format-result-lead';
 
 import type {
     FighterBorderMode,

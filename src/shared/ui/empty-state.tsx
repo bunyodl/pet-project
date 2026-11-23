@@ -2,9 +2,9 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon, type IconProps } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const tileVariants = cva(
     'greyball-tile-border size-16 items-center justify-center',

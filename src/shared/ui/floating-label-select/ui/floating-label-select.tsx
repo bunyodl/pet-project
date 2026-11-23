@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import type { FloatingLabelSelectProps } from '@/shared/ui/floating-label-select/model/types';
 import { SelectContent } from '@/shared/ui/floating-label-select/ui/select-content';
 import { SelectTrigger } from '@/shared/ui/floating-label-select/ui/select-trigger';
 import { Popover, PopoverTrigger } from '@/shared/ui/popover';
-import { cn } from '@/shared/utils/cn';
 
 export function FloatingLabelSelect({
     label,

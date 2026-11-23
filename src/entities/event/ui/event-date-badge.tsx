@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Card } from '@/shared/ui/card';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 import { useEventDateParts } from '../model/hooks/use-event-date-parts';
 

@@ -1,6 +1,6 @@
 import apiClient from '@/shared/api/api-client';
+import { encodePathSegment } from '@/shared/lib/urls/encode-path-segment';
 import type { APIResponse } from '@/shared/types/api-response';
-import { encodePathSegment } from '@/shared/utils/encode-path-segment';
 
 import type {
     GetOrganizationEventsRequest,

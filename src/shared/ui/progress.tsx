@@ -8,7 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { motion } from '@/shared/config/motion';
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 type ProgressProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
     value?: number | null;

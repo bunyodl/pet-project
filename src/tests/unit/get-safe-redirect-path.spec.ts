@@ -1,4 +1,4 @@
-import { getSafeRedirectPath } from '@/shared/utils/get-safe-redirect-path';
+import { getSafeRedirectPath } from '@/shared/lib/urls/get-safe-redirect-path';
 
 describe('getSafeRedirectPath', () => {
     it('returns / for null', () => {

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { readIntroSeen } from '@/shared/lib/first-run/intro-seen-storage';
+import { readIntroSeen } from '../../lib/intro-seen-storage';
 
 export function useIntroSeen() {
     return useQuery({

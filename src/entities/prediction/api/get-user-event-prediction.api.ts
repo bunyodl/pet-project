@@ -1,8 +1,8 @@
 import { authenticatedApiClient } from '@/entities/user';
 
 import { unwrap } from '@/shared/api/unwrap';
+import { encodePathSegment } from '@/shared/lib/urls/encode-path-segment';
 import type { APIResponse } from '@/shared/types/api-response';
-import { encodePathSegment } from '@/shared/utils/encode-path-segment';
 
 import type { GetUserEventPredictionResponse } from './contracts/get-user-event-prediction.contract';
 

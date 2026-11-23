@@ -5,7 +5,7 @@ import {
     type KeyboardAwareScrollViewProps as KeyboardControllerScrollViewProps,
 } from 'react-native-keyboard-controller';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 type KeyboardAwareScrollViewProps = KeyboardControllerScrollViewProps & {
     className?: string;

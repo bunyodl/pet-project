@@ -1,10 +1,10 @@
 import { Check, Clock, Plus } from 'lucide-react-native';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { cn } from '@/shared/lib/class-names/cn';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Pill } from '@/shared/ui/pill';
-import { cn } from '@/shared/utils/cn';
 
 const SYNC_NOTE = ', will sync when you are back online';
 

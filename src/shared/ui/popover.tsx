@@ -13,10 +13,10 @@ import { useKeyboardState } from 'react-native-keyboard-controller';
 import { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { FullWindowOverlay } from '@/shared/ui/dialog';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
 import { TextClassContext } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 // Based on React Native Reusables' Uniwind popover. No PopoverAnchor: the
 // installed primitive (1.5.2) has no anchor part on native or web.

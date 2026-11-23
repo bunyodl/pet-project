@@ -1,10 +1,10 @@
 import { WifiOff } from 'lucide-react-native';
 import { Pressable } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { showToast } from '@/shared/ui/show-toast';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 export const NEEDS_CONNECTION_MESSAGE =
     "Needs a connection. Try again when you're back online.";

@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { TextInput, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const LENGTH = 6;
 const BOXES = ['a', 'b', 'c', 'd', 'e', 'f'];
