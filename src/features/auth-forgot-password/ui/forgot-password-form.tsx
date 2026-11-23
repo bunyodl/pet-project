@@ -53,7 +53,6 @@ export function ForgotPasswordForm() {
     const form = useForm<ForgotPasswordFormData>({
         resolver: zodResolver(forgotPasswordFormSchema),
         defaultValues: { email: '' },
-        // Tapping Send link on an empty form shows the message, not the keyboard.
         shouldFocusError: false,
     });
 
@@ -69,8 +68,7 @@ export function ForgotPasswordForm() {
                     setIsSuccess(true);
                     form.reset();
                 },
-                // A request that got no answer rejects with the runtime's own
-                // text (a TypeError); the user reads the fallback instead.
+                // A request with no answer rejects with a TypeError, not a message.
                 onError: error =>
                     setSubmitError(
                         error instanceof TypeError

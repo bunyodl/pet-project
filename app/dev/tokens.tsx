@@ -157,6 +157,87 @@ const COLORS = [
     'bg-icon-muted',
 ];
 
+const KIT_COLORS = [
+    'bg-background',
+    'bg-ink',
+    'bg-primary',
+    'bg-primary-text',
+    'bg-primary-on-dark',
+    'bg-primary-soft',
+    'bg-primary-wash',
+    'bg-primary-tint',
+    'bg-primary-tint-border',
+    'bg-navy',
+    'bg-surface',
+    'bg-surface-subtle',
+    'bg-border',
+    'bg-divider',
+    'bg-text-secondary',
+    'bg-text-muted',
+    'bg-text-disabled',
+    'bg-icon-muted',
+    'bg-control-off',
+    'bg-switch-off',
+    'bg-win',
+    'bg-win-bg',
+    'bg-win-soft',
+    'bg-loss',
+    'bg-loss-bg',
+    'bg-loss-toast',
+    'bg-live',
+    'bg-gold-text',
+    'bg-gold-bg',
+    'bg-gold-border',
+    'bg-gold-bright',
+    'bg-scrim',
+    'bg-on-dark',
+    'bg-on-dark-muted',
+    'bg-on-dark-fill',
+    'bg-on-dark-track',
+];
+
+const KIT_TYPE = [
+    'text-display font-bold',
+    'text-title font-bold',
+    'text-page-title font-semibold',
+    'text-section font-semibold',
+    'text-card-title font-semibold',
+    'text-label-caps font-semibold uppercase',
+    'text-body-lg font-normal',
+    'text-body font-normal',
+    'text-body-sm font-normal',
+    'text-caption font-normal',
+    'text-micro font-semibold',
+    'text-tab-label font-semibold',
+    'text-number-hero font-display',
+    'text-number-xl font-display',
+    'text-number-lg font-display',
+    'text-number-md font-display',
+    'text-number-sm font-display',
+];
+
+const KIT_RADII = [
+    'rounded-xs',
+    'rounded-sm',
+    'rounded-md',
+    'rounded-lg',
+    'rounded-xl',
+    'rounded-2xl',
+    'rounded-pill',
+    'greyball-hero-border',
+    'greyball-tile-border',
+];
+
+const KIT_SHADOWS = [
+    'shadow-card',
+    'shadow-toast',
+    'shadow-sheet',
+    'shadow-dialog',
+    'shadow-knob',
+    'shadow-focus',
+    'shadow-selected',
+];
+
 const RADII = [
     'rounded',
     'rounded-sm',
@@ -201,6 +282,7 @@ const FONTS = [
     'font-bold',
     'font-bold-italic',
     'font-manrope',
+    'font-display',
 ];
 
 const TYPE_RAMP = [
@@ -276,6 +358,50 @@ export default function TokensScreen() {
                         <View key={name} className="w-24 gap-1">
                             <View
                                 className={`border-line-3 h-10 rounded-md border ${name}`}
+                            />
+                            <Caption label={name} />
+                        </View>
+                    ))}
+                </View>
+            </Section>
+            <Section title="Kit colours">
+                <View className="flex-row flex-wrap gap-3">
+                    {KIT_COLORS.map(name => (
+                        <View key={name} className="w-24 gap-1">
+                            <View
+                                className={`border-border h-10 rounded-md border ${name}`}
+                            />
+                            <Caption label={name} />
+                        </View>
+                    ))}
+                </View>
+            </Section>
+            <Section title="Kit type styles">
+                {KIT_TYPE.map(name => (
+                    <View key={name} className="gap-1">
+                        <Caption label={name} />
+                        <Text className={cn('text-ink', name)}>
+                            Gut Check 42 214
+                        </Text>
+                    </View>
+                ))}
+            </Section>
+            <Section title="Kit radii">
+                <View className="flex-row flex-wrap gap-3">
+                    {KIT_RADII.map(name => (
+                        <View key={name} className="w-24 gap-1">
+                            <View className={`bg-primary h-16 ${name}`} />
+                            <Caption label={name} />
+                        </View>
+                    ))}
+                </View>
+            </Section>
+            <Section title="Kit shadows">
+                <View className="flex-row flex-wrap gap-6">
+                    {KIT_SHADOWS.map(name => (
+                        <View key={name} className="w-36 gap-2">
+                            <View
+                                className={`bg-background h-16 rounded-lg ${name}`}
                             />
                             <Caption label={name} />
                         </View>

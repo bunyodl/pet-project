@@ -1,6 +1,7 @@
 import { type Env, parseEnv } from '@/shared/config/parse-env';
 
-export type { AppVariant, Env } from '@/shared/config/parse-env';
+export type { AppVariant } from '@/shared/config/app-variant';
+export type { Env } from '@/shared/config/parse-env';
 
 // Each variable is written out as `process.env.EXPO_PUBLIC_*`: Expo inlines
 // only that exact form into the bundle.

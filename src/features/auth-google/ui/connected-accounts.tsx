@@ -12,7 +12,6 @@ import { useConnectGoogleMutation } from '../model/hooks/use-connect-google-muta
 import { useDisconnectGoogleMutation } from '../model/hooks/use-disconnect-google-mutation';
 import { useGoogleReturnError } from '../model/hooks/use-google-return-error';
 
-/** The "Connected accounts" block of the profile settings. */
 export function ConnectedAccounts() {
     return (
         <FeatureGate name="googleSignIn">
