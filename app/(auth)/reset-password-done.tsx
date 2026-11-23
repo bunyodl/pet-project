@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { ResetPasswordDonePage } from '@/views/auth/reset-password';
 
 export default function ResetPasswordDoneRoute() {
-    return <PlaceholderView title="Password Reset" />;
+    return <ResetPasswordDonePage />;
 }
