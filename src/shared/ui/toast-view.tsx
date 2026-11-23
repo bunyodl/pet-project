@@ -2,9 +2,9 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Check, CircleAlert } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon, type IconProps } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const toastVariants = cva(
     'shadow-toast mx-4 flex-row items-center gap-2.5 rounded-lg px-3.5 py-3',

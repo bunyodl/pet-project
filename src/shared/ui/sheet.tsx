@@ -12,11 +12,11 @@ import {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { FullWindowOverlay, OverlayBackdrop } from '@/shared/ui/dialog';
 import { Icon } from '@/shared/ui/icon';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 // Web sheet on the dialog primitive, left side only (the header menu is its
 // one use). Web `ease-in-out`, in 500 ms, out 300 ms; the overlay fades along.

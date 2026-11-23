@@ -2,9 +2,9 @@ import { Link } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
 import { routes } from '@/shared/config/routes';
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
 import type { SearchResultEntity } from '../types/search-result-entity.type';
 

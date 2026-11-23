@@ -1,9 +1,9 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 type BoutFighter = {
     name: string;

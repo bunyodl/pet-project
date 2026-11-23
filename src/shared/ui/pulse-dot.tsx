@@ -2,7 +2,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { easing, motion, pulseLowOpacity } from '@/shared/config/motion';
 import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 type PulseDotProps = {
     className?: string;

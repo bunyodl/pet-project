@@ -1,6 +1,7 @@
 import { waitFor } from '@testing-library/react-native';
 
-import { useRequireAuth } from '@/shared/hooks/use-require-auth';
+import { useRequireAuth } from '@/entities/user/model/hooks/use-require-auth';
+
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
     endSession,

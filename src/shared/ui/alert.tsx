@@ -2,9 +2,9 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon, type IconProps } from '@/shared/ui/icon';
 import { TextClassContext, wrapTextChildren } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const alertVariants = cva(
     'relative w-full flex-row items-start gap-x-3 rounded-xl border px-4 py-3',
