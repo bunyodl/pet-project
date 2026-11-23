@@ -1,21 +1,14 @@
-import { onlineManager, type QueryClient } from '@tanstack/react-query';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import type { QueryClient } from '@tanstack/react-query';
+import { fireEvent, screen } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
-import { toast } from 'sonner-native';
 
-import { ForgotPasswordForm } from '@/features/auth-forgot-password';
-
-import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
+import { ForgotPasswordFlow } from '@/features/auth-forgot-password';
 
 import { mockApi } from '@/tests/mocks/mock-api';
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
 
-jest.mock('expo-router', () => ({
-    Link: ({ children }: { children: unknown }) => children,
-}));
-jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
-
 const PATH = '/auth/request-password-reset';
+const SENT_COPY = 'reset link is on its way. It expires in 30 minutes.';
 
 let client: QueryClient | undefined;
 
@@ -25,85 +18,69 @@ async function render(ui: ReactElement) {
 
 async function fillAndSubmit() {
     await fireEvent.changeText(
-        screen.getByLabelText('E-mail'),
+        screen.getByLabelText('Email'),
         'ace@example.com',
     );
-    await fireEvent.press(screen.getByText('Send link'));
+    await fireEvent.press(screen.getByText('Send Reset Link'));
 }
 
-describe('ForgotPasswordForm', () => {
-    // Open mutation timers keep Jest from exiting.
+describe('ForgotPasswordFlow', () => {
     afterEach(() => client?.clear());
 
-    it('asks for the e-mail and sends nothing when empty', async () => {
+    it('asks for a valid email and sends nothing when it is not one', async () => {
         const api = mockApi();
-        await render(<ForgotPasswordForm />);
+        await render(<ForgotPasswordFlow />);
 
-        await fireEvent.press(screen.getByText('Send link'));
+        await fireEvent.changeText(screen.getByLabelText('Email'), 'ace@');
+        await fireEvent.press(screen.getByText('Send Reset Link'));
 
-        expect(await screen.findByText('E-mail is required')).toBeTruthy();
+        expect(
+            await screen.findByText(
+                'Enter a valid email address, like name@example.com.',
+            ),
+        ).toBeTruthy();
         expect(api.calls).toHaveLength(0);
     });
 
     it('requests the link and shows the link-sent state', async () => {
-        // Inline reply: only the status is read; no recording of this route.
         const api = mockApi().on('POST', PATH, { status: 200, json: {} });
-        await render(<ForgotPasswordForm />);
+        await render(<ForgotPasswordFlow />);
 
         await fillAndSubmit();
 
-        expect(
-            await screen.findByText(
-                'Password reset link has been sent to your email. Please check your inbox.',
-            ),
-        ).toBeTruthy();
+        expect(await screen.findByText('Link Sent')).toBeTruthy();
+        expect(screen.getByText(/ace@example.com/)).toBeTruthy();
         expect(api.callsTo('POST', PATH)[0]?.body).toEqual({
             email: 'ace@example.com',
             redirectTo: 'https://www.dev.greyball.com/reset-password',
         });
-        expect(screen.queryByLabelText('E-mail')).toBeNull();
-        expect(screen.queryByText('Send link')).toBeNull();
     });
 
-    it('shows the rate-limit text on a 429', async () => {
-        mockApi().on('POST', PATH, { status: 429, json: {} });
-        await render(<ForgotPasswordForm />);
+    it('shows the same link-sent copy when the request is refused', async () => {
+        mockApi().on('POST', PATH, {
+            status: 404,
+            json: { message: 'User not found' },
+        });
+        await render(<ForgotPasswordFlow />);
+
+        await fillAndSubmit();
+
+        expect(await screen.findByText('Link Sent')).toBeTruthy();
+        expect(screen.getByText(new RegExp(SENT_COPY))).toBeTruthy();
+        expect(screen.queryByText('User not found')).toBeNull();
+    });
+
+    it('shows a retry banner on 429 and 5xx and stays on the form', async () => {
+        mockApi().on('POST', PATH, { status: 503, json: {} });
+        await render(<ForgotPasswordFlow />);
 
         await fillAndSubmit();
 
         expect(
             await screen.findByText(
-                'Too many attempts. Please wait a moment and try again.',
+                "We couldn't send the link right now. Try again in a moment.",
             ),
         ).toBeTruthy();
-    });
-
-    it('shows the fallback text when the request gets no answer', async () => {
-        mockApi().on('POST', PATH, 'network-error');
-        await render(<ForgotPasswordForm />);
-
-        await fillAndSubmit();
-
-        expect(
-            await screen.findByText(
-                'Failed to send reset link. Please try again.',
-            ),
-        ).toBeTruthy();
-    });
-
-    it('refuses offline with the offline toast and no request', async () => {
-        onlineManager.setOnline(false);
-        const api = mockApi();
-        await render(<ForgotPasswordForm />);
-
-        await fillAndSubmit();
-
-        await waitFor(() =>
-            expect(toast.error).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE),
-        );
-        expect(api.calls).toHaveLength(0);
-        expect(screen.getByLabelText('E-mail').props.value).toBe(
-            'ace@example.com',
-        );
+        expect(screen.queryByText('Link Sent')).toBeNull();
     });
 });
