@@ -19,6 +19,7 @@ export function QueryProvider({ children }: { children: ReactNode }) {
             client={queryClient}
             persistOptions={queryPersistOptions}
             onSuccess={() => dropStaleSession(queryClient)}
+            onError={() => dropStaleSession(queryClient)}
         >
             {children}
         </PersistQueryClientProvider>

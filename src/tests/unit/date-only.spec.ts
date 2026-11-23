@@ -1,9 +1,7 @@
-import {
-    compareDateOnly,
-    formatDateOnly,
-    getDateOnlyParts,
-    parseDateOnly,
-} from '@/shared/utils/date-only';
+import { compareDateOnly } from '@/shared/utils/date-only/compare-date-only';
+import { formatDateOnly } from '@/shared/utils/date-only/format-date-only';
+import { getDateOnlyParts } from '@/shared/utils/date-only/get-date-only-parts';
+import { parseDateOnly } from '@/shared/utils/date-only/parse-date-only';
 
 describe('date-only helpers', () => {
     it('parses YYYY-MM-DD as the same local calendar day', () => {

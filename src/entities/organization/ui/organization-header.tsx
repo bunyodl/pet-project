@@ -8,7 +8,7 @@ import { SocialIcon } from '@/shared/ui/social-icon';
 import { Text } from '@/shared/ui/text';
 import { TypographyH2, TypographyP } from '@/shared/ui/typography';
 import { cn } from '@/shared/utils/cn';
-import { getDateOnlyParts } from '@/shared/utils/date-only';
+import { getDateOnlyParts } from '@/shared/utils/date-only/get-date-only-parts';
 import { getSocialIcon } from '@/shared/utils/get-social-icon';
 import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 

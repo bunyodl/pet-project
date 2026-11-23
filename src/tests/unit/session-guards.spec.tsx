@@ -9,6 +9,7 @@ import {
     endSession,
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
+import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
@@ -25,6 +26,12 @@ jest.mock('expo-router', () => ({
 jest.mock('@/shared/hooks/use-current-path', () => ({
     useCurrentPath: () => '/me/settings?tab=password',
 }));
+
+function SessionProbe() {
+    const { data } = useGetCurrentUser();
+    if (data === undefined) return null;
+    return <Text>{data === null ? 'signed out' : 'signed in'}</Text>;
+}
 
 const FAKE_COOKIE = `${SESSION_COOKIE_NAME}=fake-token.fake-signature`;
 
@@ -99,19 +106,17 @@ describe('SignedOutOnly', () => {
     it('leaves the redirect to the form when the user signs in here', async () => {
         const { queryClient } = await renderWithProviders(
             <SignedOutOnly>
-                <Text>form</Text>
+                <SessionProbe />
             </SignedOutOnly>,
         );
-        // Waits for the first answer: signed out.
-        await waitFor(() =>
-            expect(queryClient.getQueryData(userQueryKeys.me())).toBeNull(),
-        );
+        // The first answer reached the screen: signed out.
+        expect(await screen.findByText('signed out')).toBeOnTheScreen();
 
         await act(async () => {
             queryClient.setQueryData(userQueryKeys.me(), { id: '42' });
         });
 
+        expect(await screen.findByText('signed in')).toBeOnTheScreen();
         expect(mockRedirect).not.toHaveBeenCalled();
-        expect(screen.getByText('form')).toBeOnTheScreen();
     });
 });

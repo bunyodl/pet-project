@@ -4,12 +4,13 @@ import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { Inter_700Bold_Italic } from '@expo-google-fonts/inter/700Bold_Italic';
 import { Manrope_400Regular } from '@expo-google-fonts/manrope/400Regular';
+import { Manrope_800ExtraBold } from '@expo-google-fonts/manrope/800ExtraBold';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { type ReactNode, useEffect } from 'react';
 
 // The keys are the family names the font utilities in src/global.css use.
-// Each face is imported from its own file so only these six are bundled.
+// Each face is imported from its own file so only these seven are bundled.
 const FONTS = {
     Inter_400Regular,
     Inter_500Medium,
@@ -17,6 +18,7 @@ const FONTS = {
     Inter_700Bold,
     Inter_700Bold_Italic,
     Manrope_400Regular,
+    Manrope_800ExtraBold,
 };
 
 SplashScreen.preventAutoHideAsync();

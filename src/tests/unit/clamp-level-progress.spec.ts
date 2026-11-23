@@ -1,4 +1,4 @@
-import { clampLevelProgress } from '@/shared/lib/clamp-level-progress';
+import { clampLevelProgress } from '@/entities/user/lib/clamp-level-progress';
 
 describe('clampLevelProgress', () => {
     it.each([

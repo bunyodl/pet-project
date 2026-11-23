@@ -16,6 +16,7 @@ import {
     QUERY_CACHE_STORAGE_KEY,
     saveQueryCacheNow,
 } from '@/shared/lib/offline/query-persistence';
+import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import { markPreviewSession } from '@/shared/lib/session/preview-session';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
@@ -23,7 +24,6 @@ import {
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
 import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
-import { queryCacheStorage } from '@/shared/lib/storage/storage';
 import { getQueryClient } from '@/shared/utils/query-client';
 
 import { fixture } from '@/tests/mocks/fixtures';
@@ -132,6 +132,27 @@ describe('SessionProvider', () => {
             expect(screen.getByText('signed out')).toBeOnTheScreen(),
         );
         expect(await savedQueries()).toEqual(AFTER_SESSION_END);
+        expect(
+            getQueryClient().getQueryData(['prediction', 'profile', 'me']),
+        ).toBeUndefined();
+    });
+
+    it('clears a user left in memory when the saved copy is unreadable', async () => {
+        await queryCacheStorage.setItem(QUERY_CACHE_STORAGE_KEY, '{not json');
+        getQueryClient().setQueryData(['user', 'me'], user);
+        getQueryClient().setQueryData(['prediction', 'profile', 'me'], {
+            level: 3,
+        });
+
+        await render(
+            <QueryProvider>
+                <CurrentUser />
+            </QueryProvider>,
+        );
+
+        await waitFor(() =>
+            expect(screen.getByText('signed out')).toBeOnTheScreen(),
+        );
         expect(
             getQueryClient().getQueryData(['prediction', 'profile', 'me']),
         ).toBeUndefined();
