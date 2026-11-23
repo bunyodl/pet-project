@@ -17,11 +17,9 @@ interface BuildCommunityPredictionViewParams {
     fight: FightDetailsResponse;
     prediction: CommunityPrediction | null;
     userPick: CommunityPredictionUserPick | null;
-    /** Top-pick highlighting only applies while predictions are open */
     isPredictionOpen: boolean;
 }
 
-// Every verdict comes from the API; this only decides how to display it.
 export function buildCommunityPredictionView({
     fight,
     prediction,
