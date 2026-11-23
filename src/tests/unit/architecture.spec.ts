@@ -10,19 +10,17 @@ const repoRoot = path.resolve(__dirname, '../../..');
 // Each list holds today's violations; it only shrinks. Entries leave it when
 // the named refactor task fixes the file, and the test then forces the removal.
 
-// Removed by GM-611 (no barrels in shared/).
+// Refactor B5: no barrels in shared/.
 const sharedBarrels = [
-    'src/shared/api/support-request/index.ts',
     'src/shared/ui/floating-label-input/index.ts',
     'src/shared/ui/floating-label-select/index.ts',
     'src/shared/ui/icons/index.ts',
     'src/shared/ui/password-requirements/index.ts',
     'src/shared/ui/submit-button/index.ts',
-    'src/shared/ui/suggest-edit-dialog/index.ts',
     'src/shared/ui/typography/index.tsx',
 ];
 
-// Removed by GM-610 (break the entity import cycles, one fight slice).
+// Refactor B8: break the entity import cycles.
 const entityCrossImports = [
     'event/api/contracts/get-event-fight.contract.ts -> fighter',
     'event/lib/find-open-fight-index.ts -> fighter',
@@ -66,7 +64,7 @@ const entityCrossImports = [
     'prediction/types/fight-prediction-summary.type.ts -> fighter',
 ];
 
-// Removed by GM-612 (comment removal pass).
+// Refactor B2: comment removal pass.
 const taskIdFiles = [
     'app/dev/home-parts.tsx',
     'app/dev/past-events.tsx',

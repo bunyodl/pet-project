@@ -41,7 +41,7 @@ app/              expo-router routes only: thin files rendering a view
 src/app-shell/    app-wide providers
 src/views/        screen compositions, one per route
 src/widgets/      composite sections (header, menu, bottom bar, sliders, lists)
-src/features/     user actions (auth-*, predict-fight, submit-contact, ...)
+src/features/     user actions (auth-*, predict-fight, ...)
 src/entities/     event, fighter, organization, prediction, region, user
 src/shared/       api, config, hooks, lib, schemas, types, ui (kit), utils, assets
 src/tests/        unit/ (every spec), fixtures/, mocks/, live/
