@@ -287,7 +287,8 @@
                                             "@/widgets/*/**",
                                             "!@/widgets/prediction/*",
                                             "@/views/*/**",
-                                            "!@/views/auth/*"
+                                            "!@/views/auth/*",
+                                            "!@/views/two-factor/*"
                                         ],
                                         "message": "Import through the slice's root index (for example @/views/<slice>), not a path below it."
                                     }
