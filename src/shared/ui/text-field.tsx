@@ -9,20 +9,28 @@ import { Input, type InputProps } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Text } from '@/shared/ui/text';
 
-type TextFieldProps = Omit<InputProps, 'aria-invalid' | 'secureTextEntry'> & {
+type TextFieldProps = Omit<InputProps, 'aria-invalid'> & {
     label: string;
     help?: string;
     error?: string;
+    invalid?: boolean;
     password?: boolean;
+    labelAction?: React.ReactNode;
+    trailing?: React.ReactNode;
     containerClassName?: string;
+    labelClassName?: string;
 };
 
 function TextField({
     label,
     help,
     error,
+    invalid,
     password,
+    labelAction,
+    trailing,
     containerClassName,
+    labelClassName,
     className,
     ...props
 }: TextFieldProps) {
@@ -31,21 +39,27 @@ function TextField({
 
     return (
         <View className={cn('gap-1.5', containerClassName)}>
-            <Label
-                textClassName="text-body-sm text-foreground font-medium"
-                onPress={() => inputRef.current?.focus()}
-            >
-                {label}
-            </Label>
+            <View className="flex-row items-center justify-between">
+                <Label
+                    textClassName={cn(
+                        'text-body-sm text-foreground font-medium',
+                        labelClassName,
+                    )}
+                    onPress={() => inputRef.current?.focus()}
+                >
+                    {label}
+                </Label>
+                {labelAction}
+            </View>
             <View className="relative">
                 <Input
                     ref={inputRef}
                     aria-label={label}
-                    aria-invalid={error !== undefined}
+                    aria-invalid={invalid === true || error !== undefined}
                     secureTextEntry={password && !shown}
                     autoCapitalize={password ? 'none' : props.autoCapitalize}
                     autoCorrect={password ? false : props.autoCorrect}
-                    className={cn(password && 'pr-13', className)}
+                    className={cn((password || trailing) && 'pr-13', className)}
                     {...props}
                 />
                 {password ? (
@@ -55,6 +69,9 @@ function TextField({
                         onPress={() => setShown(value => !value)}
                         className="absolute top-1 right-1 border-0"
                     />
+                ) : null}
+                {trailing ? (
+                    <View className="absolute top-1 right-1">{trailing}</View>
                 ) : null}
             </View>
             {error !== undefined ? (

@@ -38,7 +38,7 @@ function Input({
                 onBlur?.(event);
             }}
             className={cn(
-                'bg-background text-foreground border-border text-body-lg h-13 w-full min-w-0 rounded-lg border px-4 leading-[1.2] font-normal',
+                'web:outline-none bg-background text-foreground border-border text-body-lg h-13 w-full min-w-0 rounded-lg border px-4 leading-[1.2] font-normal',
                 thick && 'border-2 px-[15px]',
                 focused && 'border-primary',
                 invalid && 'border-loss',
