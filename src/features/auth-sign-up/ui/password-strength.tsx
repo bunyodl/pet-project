@@ -26,8 +26,8 @@ export function PasswordStrength({ password }: { password: string }) {
                     <View
                         key={segment}
                         className={cn(
-                            'h-1 flex-1 rounded-full',
-                            segment < strength ? 'bg-win' : 'bg-divider',
+                            'h-1 flex-1 rounded-[2px]',
+                            segment < strength ? 'bg-fighter-won' : 'bg-border',
                         )}
                     />
                 ))}
