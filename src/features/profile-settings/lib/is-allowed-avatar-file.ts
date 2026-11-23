@@ -106,7 +106,7 @@ function getFileExtension(fileName: string) {
     return parts.length > 1 ? (parts[parts.length - 1] ?? '') : '';
 }
 
-// The only type check before the upload until the API enforces one (SCRUM-669).
+// The only type check before the upload until the API enforces one.
 export function isAllowedAvatarFile(file: { name: string; type: string }) {
     const normalizedMimeType = file.type.trim().toLowerCase();
     const extension = getFileExtension(file.name);
