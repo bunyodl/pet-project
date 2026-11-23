@@ -61,16 +61,6 @@ export { BoutCard } from './ui/bout-card/bout-card';
 export { EventCancellationBanner } from './ui/event-cancellation-banner';
 export { EventDateBadge } from './ui/event-date-badge';
 export { EventDetailsCard } from './ui/event-details/event-details-card';
-export { EventCancelledFightCard } from './ui/event-fights/event-cancelled-fight-card';
-export { EventCancelledFightList } from './ui/event-fights/event-cancelled-fight-list';
-export { EventFightResultCard } from './ui/event-fights/event-fight-result-card';
-export {
-    EventFightResultContent,
-    EventFightResultContentResult,
-    EventFightResultContentRounds,
-    EventFightResultContentTitle,
-} from './ui/event-fights/event-fight-result-content';
-export { EventFighterCard } from './ui/event-fights/event-fighter-card';
 export { EventsSliderCard } from './ui/events-slider-card';
 export {
     EventsEmptyState,
