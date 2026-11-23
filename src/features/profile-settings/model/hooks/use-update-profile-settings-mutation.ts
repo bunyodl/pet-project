@@ -34,8 +34,6 @@ export function useUpdateProfileSettingsMutation() {
                 );
             }
 
-            // A replaced avatar stays in the bucket: file deletes are
-            // admin-only on the API.
             const { error } = await authClient.updateUser({
                 ...(exists(payload.username) && {
                     username: payload.username,

@@ -23,14 +23,17 @@ const FIRST = ['Ethan', 'Travis', 'Justin', 'Blair', 'Tyler', 'Marco'];
 const LAST = ['Melisano', 'Hill', 'Jamar', 'Prince', 'Diaz', 'Rossi'];
 const NICKNAMES = ['The Sniper', 'Monster', undefined];
 
-// 60 fake athletes, served 15 at a time like a paged API.
-const ATHLETES: FloatingSelectOption[] = Array.from({ length: 60 }, (_, i) => ({
-    value: i + 1,
-    label: `${FIRST[i % 6]} ${LAST[Math.floor(i / 6) % 6]} ${i + 1}`,
-    description: NICKNAMES[i % 3],
-    imageURI: i % 4 === 0 ? LOGO : null,
-    href: `/fighters/athlete-${i + 1}`,
-}));
+const ATHLETE_COUNT = 60;
+const ATHLETES: FloatingSelectOption[] = Array.from(
+    { length: ATHLETE_COUNT },
+    (_, i) => ({
+        value: i + 1,
+        label: `${FIRST[i % 6]} ${LAST[Math.floor(i / 6) % 6]} ${i + 1}`,
+        description: NICKNAMES[i % 3],
+        imageURI: i % 4 === 0 ? LOGO : null,
+        href: `/fighters/athlete-${i + 1}`,
+    }),
+);
 const PAGE_SIZE = 15;
 
 function usePagedAthletes(search: string) {
