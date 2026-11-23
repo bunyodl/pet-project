@@ -6,7 +6,6 @@ import { usernameSchema } from '@/shared/schemas/username.schema';
 
 export type UsernameAvailability = 'idle' | 'checking' | 'available' | 'taken';
 
-/** Asks the API whether the username is free once typing pauses and the format is valid. */
 export function useUsernameAvailability(
     username: string,
 ): UsernameAvailability {
@@ -29,7 +28,6 @@ export function useUsernameAvailability(
         enabled: isValid,
         staleTime: 30_000,
         retry: false,
-        // Typed usernames stay off the phone's disk.
         meta: { persist: false },
     });
 
@@ -37,6 +35,5 @@ export function useUsernameAvailability(
     if (username !== debouncedUsername || query.isLoading) return 'checking';
     if (query.data === true) return 'available';
     if (query.data === false) return 'taken';
-    // A failed check says nothing; sign-up still reports a taken name.
     return 'idle';
 }

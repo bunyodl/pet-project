@@ -1,4 +1,4 @@
-import { compareDateOnly } from '@/shared/utils/date-only';
+import { compareDateOnly } from '@/shared/utils/date-only/compare-date-only';
 
 import type { FightingRecordFightResponse } from '../types/fighting-record-details-response.type';
 

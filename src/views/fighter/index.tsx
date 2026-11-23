@@ -10,6 +10,7 @@ import {
 
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
+import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { isNotFoundError } from '@/shared/utils/handle-api-error';
 
 import { FighterDetailsView } from './fighter-details-view';
@@ -31,16 +32,21 @@ function FighterDetailsContent({
     const { refreshing, onRefresh } = usePullToRefresh(refetch);
 
     return (
-        <ScrollView
-            className="bg-background"
-            refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-            }
-        >
-            <View className="z-20 flex-col gap-10 px-6 pb-10">
-                <FighterDetailsView fighterDetails={fighterDetails} />
-            </View>
-        </ScrollView>
+        <ScreenEnter>
+            <ScrollView
+                className="bg-background"
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                    />
+                }
+            >
+                <View className="z-20 flex-col gap-10 px-6 pb-10">
+                    <FighterDetailsView fighterDetails={fighterDetails} />
+                </View>
+            </ScrollView>
+        </ScreenEnter>
     );
 }
 

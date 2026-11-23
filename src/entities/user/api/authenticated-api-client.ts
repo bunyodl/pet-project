@@ -1,4 +1,3 @@
-// React Native has no cookie jar: the session cookie is added by hand.
 import apiClient, {
     type DefaultParams,
     type RequestConfig,

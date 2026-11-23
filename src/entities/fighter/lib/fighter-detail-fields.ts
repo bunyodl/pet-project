@@ -1,4 +1,4 @@
-import { formatDateOnly } from '@/shared/utils/date-only';
+import { formatDateOnly } from '@/shared/utils/date-only/format-date-only';
 
 import type { FighterProfileResponse } from '../types/fighter-profile-response.type';
 

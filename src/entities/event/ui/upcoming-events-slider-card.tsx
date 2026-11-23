@@ -9,7 +9,7 @@ import {
     TypographyH6,
     TypographySmall,
 } from '@/shared/ui/typography';
-import { withDateTBA } from '@/shared/utils/date-only';
+import { withDateTBA } from '@/shared/utils/date-only/with-date-tba';
 import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
 import { useEventDateTime } from '../lib/use-event-date-time';

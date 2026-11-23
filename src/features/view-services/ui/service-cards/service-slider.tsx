@@ -5,7 +5,6 @@ import { Carousel, CarouselContent, CarouselItem } from '@/shared/ui/carousel';
 import { servicesData } from '../../model/services-data';
 import { ServiceCard } from './service-card';
 
-// Web hides the arrow buttons below 768 px (`disabledOnMobile`).
 export function ServiceSlider() {
     return (
         <View className="relative w-full">
