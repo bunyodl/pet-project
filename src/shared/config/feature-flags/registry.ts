@@ -32,7 +32,6 @@ export const featureFlags = {
     signUp: REAL_API,
     forgotPassword: REAL_API,
     predictions: REAL_API,
-    onboarding: REAL_API,
     roundScoring: MOCK_IN_DEV,
     fansVsJudges: MOCK_IN_DEV,
     penalties: OFF,
