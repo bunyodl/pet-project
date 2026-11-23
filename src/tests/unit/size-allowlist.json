@@ -1,0 +1,33 @@
+{
+    "files": {
+        "src/entities/event/ui/event-fights/event-fighter-card.tsx": 155,
+        "src/entities/fighter/lib/get-country-flag.ts": 270,
+        "src/entities/fighter/types/fighting-record-details-response.type.ts": 187,
+        "src/entities/organization/ui/organization-header.tsx": 185,
+        "src/features/auth-forgot-password/ui/forgot-password-form.tsx": 158,
+        "src/features/auth-sign-in/ui/sign-in-form.tsx": 183,
+        "src/features/auth-sign-up/ui/sign-up-form.tsx": 257,
+        "src/features/search-results/ui/search-results-popover.tsx": 240,
+        "src/shared/api/api-client.ts": 204,
+        "src/shared/assets/svg/tier-champion.tsx": 156,
+        "src/shared/assets/svg/tier-hall-of-famer.tsx": 230,
+        "src/views/fighter/skeleton.tsx": 168,
+        "src/views/organization/index.tsx": 190,
+        "src/widgets/event-hub-table/ui/event-hub-table-mobile.tsx": 154
+    },
+    "app": {
+        "app/(site)/_layout.tsx": 91
+    },
+    "kit": {
+        "src/shared/ui/accordion.tsx": 163,
+        "src/shared/ui/bottom-sheet.tsx": 176,
+        "src/shared/ui/button.tsx": 245,
+        "src/shared/ui/carousel.tsx": 381,
+        "src/shared/ui/dialog.tsx": 232,
+        "src/shared/ui/dropdown-menu.tsx": 198,
+        "src/shared/ui/popover.tsx": 201,
+        "src/shared/ui/sheet.tsx": 163,
+        "src/shared/ui/story-progress.tsx": 155,
+        "src/shared/ui/tabs.tsx": 167
+    }
+}

@@ -1,0 +1,101 @@
+{
+    "segment": [
+        "src/entities/fighter/hooks",
+        "src/entities/organization/hooks",
+        "src/entities/region/hooks",
+        "src/entities/user/hooks",
+        "src/views/auth/forgot-password/forgot-password.tsx",
+        "src/views/auth/sign-in/sign-in.tsx",
+        "src/views/auth/sign-up/sign-up.tsx",
+        "src/views/event/skeleton.tsx",
+        "src/views/fighter/fighter-details-view.tsx",
+        "src/views/fighter/skeleton.tsx",
+        "src/views/me/profile-page-skeleton.tsx",
+        "src/views/me/profile-page.tsx",
+        "src/views/organization/skeleton.tsx",
+        "src/widgets/home-intro/home-intro.tsx"
+    ],
+    "shared-top-level": [
+        "src/shared/utils"
+    ],
+    "hook-location": [
+        "src/entities/event/lib/use-event-date-parts.ts",
+        "src/entities/event/lib/use-event-date-time.ts",
+        "src/entities/fighter/hooks/use-fighter-details-card-stats.ts",
+        "src/entities/fighter/hooks/use-get-fighter-details.ts",
+        "src/entities/organization/hooks/use-get-organization-details.ts",
+        "src/entities/organization/hooks/use-get-organization-events-infinite.ts",
+        "src/entities/organization/hooks/use-get-organization-events.ts",
+        "src/entities/region/hooks/use-get-regions.ts",
+        "src/entities/user/hooks/use-leave-auth-flow.ts",
+        "src/entities/user/hooks/use-sign-in-methods.ts",
+        "src/features/search-results/lib/use-infinite-search.ts",
+        "src/shared/api/mock/season-leaderboard/use-season-leaderboard.ts",
+        "src/shared/config/feature-flags/use-feature.ts",
+        "src/shared/lib/offline/use-pull-to-refresh.ts",
+        "src/shared/lib/session/use-get-current-user.ts",
+        "src/shared/lib/session/use-require-auth.ts",
+        "src/shared/lib/session/use-session-guards.ts",
+        "src/shared/ui/floating-label-input/lib/hooks/use-floating-label.ts",
+        "src/widgets/event-hub-table/model/use-events-hub-filters.ts",
+        "src/widgets/scheduled-events-section/lib/use-fightweek-events-bootstrap.ts"
+    ],
+    "lib-tsx": [
+        "src/entities/fighter/lib/build-fighter-detail-rows.tsx",
+        "src/shared/lib/offline/offline-banner.tsx"
+    ],
+    "lib-hook-import": [
+        "src/shared/lib/offline/offline-banner.tsx",
+        "src/shared/lib/offline/require-online.ts"
+    ],
+    "type-location": [
+        "src/entities/prediction/model/types/fighter-pick-stats.type.ts",
+        "src/entities/prediction/model/types/pick-fighter-card.type.ts",
+        "src/entities/prediction/model/types/prediction-fight-card-data.type.ts",
+        "src/entities/prediction/model/types/prediction-profile.type.ts",
+        "src/entities/prediction/model/types/prediction-tier.type.ts",
+        "src/entities/prediction/model/types/user-pick-prediction.type.ts",
+        "src/entities/prediction/model/types/user-picks-event.type.ts",
+        "src/entities/prediction/model/types/user-picks-fight.type.ts",
+        "src/features/profile-settings/model/types/picked-avatar.type.ts",
+        "src/features/search-results/model/types/index.ts"
+    ],
+    "contract-location": [],
+    "name-case": [
+        "src/entities/fighter/types/fighter-stats-card.types.ts",
+        "src/entities/prediction/config/picks-tabs.config.ts",
+        "src/entities/prediction/config/prediction-tier.config.ts"
+    ],
+    "hook-export": [],
+    "type-only": [],
+    "components": {
+        "src/entities/event/ui/event-details/event-details-card-content.tsx": 2,
+        "src/entities/event/ui/event-fights/event-cancelled-fight-card.tsx": 2,
+        "src/entities/event/ui/event-fights/event-fight-result-content.tsx": 4,
+        "src/entities/event/ui/event-fights/event-fighter-card.tsx": 4,
+        "src/entities/event/ui/events-slider-state.tsx": 3,
+        "src/entities/event/ui/fightweek-marquee.tsx": 2,
+        "src/entities/event/ui/upcoming-events-slider-state.tsx": 3,
+        "src/entities/fighter/ui/fighter-details-card/fighter-stats-bar-chart.tsx": 2,
+        "src/entities/fighter/ui/fighter-details-fights/fighter-details-scheduled-fight.tsx": 2,
+        "src/entities/organization/ui/organization-header.tsx": 5,
+        "src/entities/user/ui/octagon-avatar.tsx": 2,
+        "src/entities/user/ui/user-dropdown.tsx": 2,
+        "src/features/auth-forgot-password/ui/forgot-password-form.tsx": 2,
+        "src/features/auth-google/ui/connected-accounts.tsx": 2,
+        "src/features/auth-google/ui/google-sign-in-button.tsx": 2,
+        "src/features/auth-sign-up/ui/sign-up-form.tsx": 2,
+        "src/features/search-results/ui/search-result-list.tsx": 3,
+        "src/features/search-results/ui/search-results-popover.tsx": 4,
+        "src/features/update-password-settings/ui/password-settings-form.tsx": 2,
+        "src/views/event/index.tsx": 2,
+        "src/views/event/skeleton.tsx": 6,
+        "src/views/fighter/index.tsx": 2,
+        "src/views/fighter/skeleton.tsx": 7,
+        "src/views/organization/index.tsx": 2,
+        "src/views/organization/skeleton.tsx": 5,
+        "src/widgets/header/ui/header-auth.tsx": 2,
+        "src/widgets/organization-previous-events-table/index.tsx": 3,
+        "src/widgets/upcoming-events-slider/ui/upcoming-events-slider.tsx": 2
+    }
+}
