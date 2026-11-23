@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
-import { clampLevelProgress } from '@/shared/lib/clamp-level-progress';
+import { clampLevelProgress } from '@/entities/user/lib/clamp-level-progress';
+
 import { Progress } from '@/shared/ui/progress';
 import { Text } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';

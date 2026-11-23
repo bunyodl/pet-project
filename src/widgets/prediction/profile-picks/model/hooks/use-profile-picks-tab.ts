@@ -3,9 +3,8 @@ import { useCallback } from 'react';
 
 import { PICKS_TABS, type UserPicksStatus } from '@/entities/prediction';
 
-import { useUpdateSearchParam } from '@/shared/hooks/use-update-search-params';
-
 import type { PicksCounts } from '../../ui/profile-picks-tab-nav';
+import { useUpdateSearchParam } from './use-update-search-params';
 
 function isUserPicksStatus(value: string): value is UserPicksStatus {
     return PICKS_TABS.some(tab => tab.value === value);

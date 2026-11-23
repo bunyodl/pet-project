@@ -1,9 +1,11 @@
+// React Native has no cookie jar: the session cookie is added by hand.
+import { isUnauthorizedError } from '@/entities/user/api/is-unauthorized-error';
+
 import apiClient, {
     type DefaultParams,
     type RequestConfig,
 } from '@/shared/api/api-client';
 import { reportError } from '@/shared/lib/error-reporter';
-import { isUnauthorizedError } from '@/shared/lib/is-unauthorized-error';
 import { authClient } from '@/shared/lib/session/auth-client';
 import {
     endSession,
