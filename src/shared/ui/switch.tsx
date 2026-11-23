@@ -1,45 +1,55 @@
 import * as SwitchPrimitive from '@rn-primitives/switch';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Animated, {
+    ReduceMotion,
     useAnimatedStyle,
     withTiming,
 } from 'react-native-reanimated';
 
+import { easing, motion } from '@/shared/config/motion';
+import { Text } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
 type SwitchProps = {
     checked: boolean;
     onCheckedChange: (checked: boolean) => void;
     disabled?: boolean;
+    label?: string;
+    caption?: string;
     className?: string;
     'aria-label'?: string;
     nativeID?: string;
 };
 
-// The track is 18.4 pt high: 13 + 6 reach the 44 pt touch area.
-const HIT_SLOP = { top: 13, bottom: 13, left: 6, right: 6 };
-// Thumb travel: web `calc(100% - 2px)` of a 16 pt thumb.
-const THUMB_TRAVEL = 14;
+// The track is 31 high: 7 above and below reach the 44 touch height.
+const HIT_SLOP = { top: 7, bottom: 7, left: 4, right: 4 };
+// Knob travel: track 51 minus knob 27 minus two 2 px gaps.
+const KNOB_TRAVEL = 20;
 
 function Switch({
     checked,
     onCheckedChange,
     disabled,
+    label,
+    caption,
     className,
+    'aria-label': ariaLabel,
     ...props
 }: SwitchProps) {
-    const thumbStyle = useAnimatedStyle(() => ({
+    const knobStyle = useAnimatedStyle(() => ({
         transform: [
             {
-                translateX: withTiming(checked ? THUMB_TRAVEL : 0, {
-                    duration: 150,
+                translateX: withTiming(checked ? KNOB_TRAVEL : 0, {
+                    duration: motion.switchKnob,
+                    easing: easing.switchKnob,
+                    reduceMotion: ReduceMotion.System,
                 }),
             },
         ],
     }));
     const state = checked ? 'checked' : 'unchecked';
 
-    return (
+    const track = (
         <SwitchPrimitive.Root
             asChild
             checked={checked}
@@ -49,19 +59,45 @@ function Switch({
             <Pressable
                 hitSlop={HIT_SLOP}
                 data-state={state}
+                aria-label={ariaLabel ?? label}
                 className={cn(
-                    'data-[state=checked]:bg-primary data-[state=unchecked]:bg-input h-[1.15rem] w-8 shrink-0 flex-row items-center rounded-full border border-transparent shadow-xs disabled:opacity-50',
-                    className,
+                    'data-[state=checked]:bg-primary data-[state=unchecked]:bg-switch-off rounded-pill h-7.75 w-12.75 shrink-0 justify-center p-0.5 disabled:opacity-50',
+                    label === undefined && className,
                 )}
                 {...props}
             >
                 <Animated.View
                     data-state={state}
-                    className="bg-background size-4 rounded-full"
-                    style={thumbStyle}
+                    className="bg-background shadow-knob rounded-pill size-6.75"
+                    style={knobStyle}
                 />
             </Pressable>
         </SwitchPrimitive.Root>
+    );
+
+    if (label === undefined) {
+        return track;
+    }
+
+    return (
+        <View
+            className={cn(
+                'min-h-11 flex-row items-center justify-between gap-3',
+                className,
+            )}
+        >
+            <View className="flex-1 gap-0.5">
+                <Text className="text-body text-foreground font-medium">
+                    {label}
+                </Text>
+                {caption !== undefined ? (
+                    <Text className="text-caption text-text-muted">
+                        {caption}
+                    </Text>
+                ) : null}
+            </View>
+            {track}
+        </View>
     );
 }
 
