@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Card } from '@/shared/ui/card';
 import { Skeleton } from '@/shared/ui/skeleton';
-import { cn } from '@/shared/utils/cn';
 
 interface EventHubTableSkeletonRowMobileProps {
     index: number;

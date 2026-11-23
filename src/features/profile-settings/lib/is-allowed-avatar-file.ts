@@ -72,8 +72,7 @@ export function buildAvatarFormatsMessage(mimeTypes: readonly string[]) {
 
 export const ALLOWED_AVATAR_FORMATS_ERROR_MESSAGE = `Profile picture must be a valid image (${buildAvatarFormatsMessage(ALLOWED_AVATAR_MIME_TYPES)})`;
 
-/** Markup and script formats execute when served inline, so neither signal may vouch for them. */
-const DENIED_AVATAR_MIME_TYPES = [
+const SCRIPTABLE_AVATAR_MIME_TYPES = [
     'image/svg+xml',
     'image/svg',
     'text/html',
@@ -84,7 +83,7 @@ const DENIED_AVATAR_MIME_TYPES = [
     'application/javascript',
 ] as const;
 
-const DENIED_AVATAR_EXTENSIONS = [
+const SCRIPTABLE_AVATAR_EXTENSIONS = [
     'svg',
     'svgz',
     'html',
@@ -106,14 +105,13 @@ function getFileExtension(fileName: string) {
     return parts.length > 1 ? (parts[parts.length - 1] ?? '') : '';
 }
 
-// The only type check before the upload until the API enforces one.
 export function isAllowedAvatarFile(file: { name: string; type: string }) {
     const normalizedMimeType = file.type.trim().toLowerCase();
     const extension = getFileExtension(file.name);
 
     if (
-        includes(DENIED_AVATAR_MIME_TYPES, normalizedMimeType) ||
-        includes(DENIED_AVATAR_EXTENSIONS, extension)
+        includes(SCRIPTABLE_AVATAR_MIME_TYPES, normalizedMimeType) ||
+        includes(SCRIPTABLE_AVATAR_EXTENSIONS, extension)
     ) {
         return false;
     }
@@ -122,12 +120,10 @@ export function isAllowedAvatarFile(file: { name: string; type: string }) {
         return true;
     }
 
-    // A declared but unlisted type contradicts the extension, so the extension
-    // only counts when no usable type was reported.
-    if (
+    const contradictsExtension =
         normalizedMimeType !== '' &&
-        !includes(UNDETERMINED_MIME_TYPES, normalizedMimeType)
-    ) {
+        !includes(UNDETERMINED_MIME_TYPES, normalizedMimeType);
+    if (contradictsExtension) {
         return false;
     }
 

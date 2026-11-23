@@ -1,9 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { PulseDot } from '@/shared/ui/pulse-dot';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const tagVariants = cva('flex-row items-center gap-1.25 self-start px-2', {
     variants: {

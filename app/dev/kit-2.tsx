@@ -1,4 +1,3 @@
-// biome-ignore-all lint/correctness/noReactNativeRawText: demo-only; the kit-2 text parts (tabs, accordion, alert) wrap string children in Text, they are not on the lint skip list yet
 import { Portal } from '@rn-primitives/portal';
 import { CircleAlert } from 'lucide-react-native';
 import { type ReactNode, useState } from 'react';
@@ -23,7 +22,6 @@ import { Switch } from '@/shared/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { Text } from '@/shared/ui/text';
 
-// The four restyled tab bars, classes copied from the web call sites.
 const TAB_STYLES = [
     { name: 'default', list: '', trigger: '', text: '' },
     {

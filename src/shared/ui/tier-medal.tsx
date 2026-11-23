@@ -8,9 +8,9 @@ import { TierContender } from '@/shared/assets/svg/tier-contender';
 import { TierHallOfFamer } from '@/shared/assets/svg/tier-hall-of-famer';
 import { TierProspect } from '@/shared/assets/svg/tier-prospect';
 import type { SvgAsset } from '@/shared/assets/svg/types';
+import { cn } from '@/shared/lib/class-names/cn';
 import { Progress } from '@/shared/ui/progress';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const MEDALS = {
     Beginner: TierBeginner,

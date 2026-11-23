@@ -3,8 +3,8 @@ import { dehydrate, type Query, type QueryClient } from '@tanstack/react-query';
 import type { PersistQueryClientProviderProps } from '@tanstack/react-query-persist-client';
 import Constants from 'expo-constants';
 
+import { QUERY_CACHE_MAX_AGE_MS } from '@/shared/api/query-client';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
-import { QUERY_CACHE_MAX_AGE_MS } from '@/shared/utils/query-client';
 
 export const CACHE_SCHEMA_VERSION = '1';
 export const QUERY_CACHE_STORAGE_KEY = 'greyball-query-cache';

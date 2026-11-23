@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Button } from '@/shared/ui/button';
-import { cn } from '@/shared/utils/cn';
 
 type ShowMoreLessButtonProps = {
     isExpanded: boolean;

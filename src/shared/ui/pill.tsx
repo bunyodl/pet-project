@@ -2,12 +2,12 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 import { Pressable } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import {
     IconClassContext,
     TextClassContext,
     wrapTextChildren,
 } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const pillVariants = cva(
     'shrink-0 flex-row items-center justify-center gap-1.5 rounded-full px-3.5',

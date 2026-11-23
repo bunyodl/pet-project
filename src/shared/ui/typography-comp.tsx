@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text, type TextProps } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 // The kit's type styles; the weight is a face class, size and line height
 // come from the `text-*` type class in global.css.

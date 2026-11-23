@@ -1,6 +1,7 @@
 import { LogOut } from 'lucide-react-native';
 import { toast } from 'sonner-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { requireOnline } from '@/shared/lib/offline/require-online';
 import {
     AlertDialog,
@@ -16,7 +17,6 @@ import {
 import { Button } from '@/shared/ui/button';
 import { DropdownMenuItem } from '@/shared/ui/dropdown-menu';
 import { Icon } from '@/shared/ui/icon';
-import { cn } from '@/shared/utils/cn';
 
 import { useLogoutMutation } from '../model/hooks/use-logout-mutation';
 

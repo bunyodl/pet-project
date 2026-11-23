@@ -1,16 +1,16 @@
 import { isUnauthorizedError } from '@/entities/user/api/is-unauthorized-error';
 
+import { createAPIResponseError } from '@/shared/api/create-api-response-error';
+import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
+import {
+    isNotFoundError,
+    isNotFoundResponse,
+} from '@/shared/api/handle-api-error';
+import { isErrorResponse } from '@/shared/api/is-error-response';
 import type {
     APIErrorResponse,
     APIResponse,
 } from '@/shared/types/api-response';
-import { createAPIResponseError } from '@/shared/utils/create-api-response-error';
-import { extractApiErrorMessage } from '@/shared/utils/extract-api-error';
-import {
-    isNotFoundError,
-    isNotFoundResponse,
-} from '@/shared/utils/handle-api-error';
-import { isErrorResponse } from '@/shared/utils/is-error-response';
 
 // Recorded dev responses, copied verbatim from reference/api/fixtures.
 // get-event-details/error-unknown-slug.json

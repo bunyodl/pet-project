@@ -2,7 +2,8 @@ import { onlineManager } from '@tanstack/react-query';
 import { renderHook } from '@testing-library/react-native';
 import { toast } from 'sonner-native';
 
-import { useOnlineAction } from '@/shared/hooks/use-online-action';
+import { useOnlineAction } from '@/features/auth-google/model/hooks/use-online-action';
+
 import {
     OFFLINE_ACTION_MESSAGE,
     requireOnline,

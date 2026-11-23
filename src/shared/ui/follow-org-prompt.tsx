@@ -3,9 +3,9 @@ import Animated, { Keyframe, ReduceMotion } from 'react-native-reanimated';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { easing, motion, riseOffset } from '@/shared/config/motion';
+import { cn } from '@/shared/lib/class-names/cn';
 import { Pill } from '@/shared/ui/pill';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const RISE_IN = new Keyframe({
     0: { opacity: 0, transform: [{ translateY: riseOffset }] },

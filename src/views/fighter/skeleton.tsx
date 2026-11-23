@@ -1,10 +1,10 @@
 import { ScrollView, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Card } from '@/shared/ui/card';
 import { Separator } from '@/shared/ui/separator';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 function HeaderSkeleton() {
     return (

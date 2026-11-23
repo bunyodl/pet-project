@@ -1,4 +1,4 @@
-import { hasPlatformWord } from '@/shared/utils/get-social-icon';
+import { hasPlatformWord } from '@/shared/lib/social/get-social-icon';
 
 const ALLOWED_SOCIAL_PLATFORMS = ['facebook', 'instagram', 'youtube'] as const;
 

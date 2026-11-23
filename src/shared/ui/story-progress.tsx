@@ -16,7 +16,7 @@ import Animated, {
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { easing, motion } from '@/shared/config/motion';
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 const BACK_ZONE = 0.3;
 const HOLD_MS = 250;

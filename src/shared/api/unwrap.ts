@@ -1,8 +1,8 @@
+import { isErrorResponse } from '@/shared/api/is-error-response';
 import type {
     APIErrorResponse,
     APIResponse,
 } from '@/shared/types/api-response';
-import { isErrorResponse } from '@/shared/utils/is-error-response';
 
 export function unwrap<T>(
     response: APIResponse<T> | APIErrorResponse,

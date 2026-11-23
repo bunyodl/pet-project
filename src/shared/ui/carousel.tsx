@@ -27,7 +27,7 @@ import {
 } from 'react-native-reanimated-carousel';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 type CarouselApi = {
     scrollPrev: () => void;

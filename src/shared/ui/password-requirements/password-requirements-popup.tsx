@@ -5,9 +5,9 @@ import {
     type PasswordValidationResult,
     usePasswordValidation,
 } from '@/shared/hooks/use-password-validation';
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type PasswordRequirementsPopupProps = {
     password: string;

@@ -7,7 +7,7 @@ import { waitFor } from '@testing-library/react-native';
 import { toast } from 'sonner-native';
 
 import apiClient from '@/shared/api/api-client';
-import { makeQueryClient } from '@/shared/utils/query-client';
+import { makeQueryClient } from '@/shared/api/query-client';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';

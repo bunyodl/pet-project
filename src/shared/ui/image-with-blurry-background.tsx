@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { withUniwind } from 'uniwind';
 
 import { PlaceholderImage } from '@/shared/assets/svg/placeholder-image';
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 const StyledImage = withUniwind(Image);
 
