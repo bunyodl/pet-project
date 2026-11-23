@@ -1,4 +1,4 @@
-import type * as React from 'react';
+import * as React from 'react';
 import { TextInput } from 'react-native';
 
 import { cn } from '@/shared/utils/cn';
@@ -9,25 +9,39 @@ type InputProps = React.ComponentProps<typeof TextInput> & {
     disabled?: boolean;
 };
 
-// `text-[16px]` is `text-base` without its 24px line height: a line height on
-// a single-line TextInput can push the text off centre.
+// A 1 px border grows to 2 px on focus or error: the side padding gives the
+// pixel back so the text does not move. The line height stays near 1 because
+// a tall one can push the text off centre in a single-line TextInput.
 function Input({
     className,
     'aria-invalid': invalid,
     disabled,
     editable,
+    onFocus,
+    onBlur,
     ...props
 }: InputProps) {
+    const [focused, setFocused] = React.useState(false);
+    const thick = focused || invalid;
+
     return (
         <TextInput
             editable={disabled ? false : editable}
-            placeholderTextColorClassName="accent-muted-foreground"
+            placeholderTextColorClassName="accent-text-muted"
             selectionColorClassName="accent-primary"
+            onFocus={event => {
+                setFocused(true);
+                onFocus?.(event);
+            }}
+            onBlur={event => {
+                setFocused(false);
+                onBlur?.(event);
+            }}
             className={cn(
-                'border-input text-foreground h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-[16px] font-normal shadow-xs',
-                invalid
-                    ? 'border-destructive focus:border-destructive'
-                    : 'focus:border-ring',
+                'bg-background text-foreground border-border text-body-lg h-13 w-full min-w-0 rounded-lg border px-4 leading-[1.2] font-normal',
+                thick && 'border-2 px-[15px]',
+                focused && 'border-primary',
+                invalid && 'border-loss',
                 disabled && 'opacity-50',
                 className,
             )}
