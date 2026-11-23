@@ -4,9 +4,8 @@ import { toast } from 'sonner-native';
 
 import { PasswordSettings } from '@/features/update-password-settings';
 
-import { userQueryKeys } from '@/entities/user';
-
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
+import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';

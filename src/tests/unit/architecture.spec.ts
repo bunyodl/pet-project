@@ -39,7 +39,7 @@ const entityCrossImports = [
     'fighter/ui/fighter-details-fights/fighter-details-scheduled-fight.tsx -> event',
     'fighter/ui/fighter-details-fights/fighter-fight-date.tsx -> event',
     'organization/api/contracts/get-organization-events.contract.ts -> event',
-    'organization/hooks/use-get-organization-events-infinite.ts -> event',
+    'organization/model/hooks/use-get-organization-events-infinite.ts -> event',
     'organization/types/organization-event-responses.type.ts -> event',
     'organization/ui/organization-events-slider.tsx -> event',
     'organization/ui/organization-upcoming-events-slider.tsx -> event',
@@ -66,8 +66,8 @@ const entityCrossImports = [
     'prediction/model/hooks/use-get-user-picks-infinite.ts -> user',
     'prediction/model/hooks/use-get-user-picks.ts -> user',
     'prediction/model/hooks/use-get-user-prediction-profile.ts -> user',
-    'prediction/model/types/prediction-fight-card-data.type.ts -> event',
-    'prediction/model/types/user-picks-fight.type.ts -> fighter',
+    'prediction/types/prediction-fight-card-data.type.ts -> event',
+    'prediction/types/user-picks-fight.type.ts -> fighter',
     'prediction/types/fight-prediction-summary.type.ts -> fighter',
 ];
 

@@ -1,8 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { userQueryKeys } from '@/entities/user';
-
 import { authRequest } from '@/shared/lib/session/auth-request';
+import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { runGoogleAuthCall } from '../../lib/google-auth-errors';
 

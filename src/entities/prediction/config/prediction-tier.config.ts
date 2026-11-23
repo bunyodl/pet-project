@@ -6,7 +6,7 @@ import { TierHallOfFamer } from '@/shared/assets/svg/tier-hall-of-famer';
 import { TierProspect } from '@/shared/assets/svg/tier-prospect';
 import type { SvgAsset } from '@/shared/assets/svg/types';
 
-import type { PredictionTier } from '../model/types/prediction-tier.type';
+import type { PredictionTier } from '../types/prediction-tier.type';
 
 export interface PredictionTierConfig {
     Icon: SvgAsset;

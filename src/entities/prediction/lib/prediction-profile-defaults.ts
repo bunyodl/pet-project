@@ -1,4 +1,4 @@
-import type { PredictionProfile } from '../model/types/prediction-profile.type';
+import type { PredictionProfile } from '../types/prediction-profile.type';
 
 export const PREDICTION_PROFILE_DEFAULTS: PredictionProfile = {
     totalXp: 0,

@@ -1,8 +1,8 @@
 import { Link } from 'expo-router';
 import type { ReactNode } from 'react';
 
+import { FIGHTER_DETAIL_FIELDS } from '../lib/fighter-detail-fields';
 import type { FighterProfileResponse } from '../types/fighter-profile-response.type';
-import { FIGHTER_DETAIL_FIELDS } from './fighter-detail-fields';
 
 export interface FighterDetailRow {
     label: string;

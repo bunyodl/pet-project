@@ -1,6 +1,6 @@
 {
-    "src/entities/event/lib/use-event-date-parts.ts": 1,
-    "src/entities/event/lib/use-event-date-time.ts": 1,
+    "src/entities/event/model/hooks/use-event-date-parts.ts": 1,
+    "src/entities/event/model/hooks/use-event-date-time.ts": 1,
     "src/shared/hooks/use-password-validation.ts": 2,
     "src/shared/ui/carousel.tsx": 8,
     "src/widgets/prediction/profile-picks/model/hooks/use-profile-picks-tab.ts": 1,

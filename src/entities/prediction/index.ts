@@ -43,11 +43,11 @@ export { useGetUserPicksInfinite } from './model/hooks/use-get-user-picks-infini
 export { useGetUserPredictionProfile } from './model/hooks/use-get-user-prediction-profile';
 export { useUpdatePrediction } from './model/hooks/use-update-prediction';
 export { predictionQueryKeys } from './model/query-keys';
-export type { PredictionProfile } from './model/types/prediction-profile.type';
-export type { PredictionTier } from './model/types/prediction-tier.type';
-export type { UserPicksEvent } from './model/types/user-picks-event.type';
-export type { UserPicksFight } from './model/types/user-picks-fight.type';
 export type { CommunityPrediction } from './types/community-prediction.type';
 export type { FightPredictionSummary } from './types/fight-prediction-summary.type';
 export type { Prediction } from './types/prediction.type';
+export type { PredictionProfile } from './types/prediction-profile.type';
+export type { PredictionTier } from './types/prediction-tier.type';
 export type { UserEventPrediction } from './types/user-event-prediction.type';
+export type { UserPicksEvent } from './types/user-picks-event.type';
+export type { UserPicksFight } from './types/user-picks-fight.type';
