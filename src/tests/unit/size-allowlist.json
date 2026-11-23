@@ -1,6 +1,5 @@
 {
     "files": {
-        "src/entities/event/ui/event-fights/event-fighter-card.tsx": 155,
         "src/entities/fighter/lib/get-country-flag.ts": 270,
         "src/entities/fighter/types/fighting-record-details-response.type.ts": 187,
         "src/entities/organization/ui/organization-header.tsx": 185,

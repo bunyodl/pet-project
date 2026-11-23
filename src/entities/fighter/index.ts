@@ -22,7 +22,6 @@ export {
     getFighterCountryFlagUrl,
     getFlagUrlForIsoCode,
 } from './lib/get-country-flag';
-export { getFighterDisplayName } from './lib/get-fighter-display-name';
 export { getFightingRecordKey } from './lib/get-fighting-record-key';
 export { parseFightWeight } from './lib/parse-fight-weight';
 export { sortFightsByDateDesc } from './lib/sort-fights-by-date-desc';
