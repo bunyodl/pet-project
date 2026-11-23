@@ -35,7 +35,7 @@ function FanSplit({
             <View className="flex-row items-center justify-between">
                 <Text
                     className={cn(
-                        'font-display text-primary-text text-[26px] leading-none',
+                        'font-display text-primary-text text-number-split',
                         rightPercent > leftPercent && 'text-text-disabled',
                     )}
                 >
@@ -46,7 +46,7 @@ function FanSplit({
                 </Text>
                 <Text
                     className={cn(
-                        'font-display text-ink text-[26px] leading-none',
+                        'font-display text-ink text-number-split',
                         leftPercent > rightPercent && 'text-text-disabled',
                     )}
                 >

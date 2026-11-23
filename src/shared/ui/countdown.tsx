@@ -1,7 +1,7 @@
 import { View } from 'react-native';
-import Animated, { useReducedMotion } from 'react-native-reanimated';
 
-import { motion, pulseLowOpacity } from '@/shared/config/motion';
+import { PulseDot } from '@/shared/ui/pulse-dot';
+import { Tag } from '@/shared/ui/tag';
 import { Text } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
@@ -18,34 +18,7 @@ const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-const PULSE = {
-    from: { opacity: 1 },
-    '50%': { opacity: pulseLowOpacity },
-    to: { opacity: 1 },
-};
-
 const pad = (value: number) => String(value).padStart(2, '0');
-
-function PulseDot({ className }: { className: string }) {
-    const reduceMotion = useReducedMotion();
-
-    return (
-        <Animated.View
-            aria-hidden
-            className={className}
-            style={
-                reduceMotion
-                    ? undefined
-                    : {
-                          animationName: PULSE,
-                          animationDuration: motion.pulse,
-                          animationIterationCount: 'infinite',
-                          animationTimingFunction: 'ease-in-out',
-                      }
-            }
-        />
-    );
-}
 
 function Countdown({
     startsAt,
@@ -102,21 +75,20 @@ function Countdown({
         >
             {started ? (
                 <>
-                    <View className="bg-live h-6 flex-row items-center gap-1.25 self-start rounded-sm px-2">
-                        <PulseDot className="bg-on-dark rounded-pill size-1.5" />
-                        <Text className="text-micro text-on-dark font-bold tracking-[0.5px]">
-                            LIVE
-                        </Text>
-                    </View>
+                    <Tag variant="live" label="LIVE" />
                     <Text className="text-body-lg text-on-dark font-semibold">
                         {subline}
                     </Text>
                 </>
             ) : soon ? (
-                <View className="bg-primary/22 border-primary/60 flex-row items-center gap-3 rounded-lg border px-4 py-3.5">
-                    <PulseDot className="bg-primary rounded-pill shadow-focus size-2.5" />
+                <View className="bg-primary/22 flex-row items-center gap-3 rounded-lg px-4 py-3.5">
+                    <View
+                        pointerEvents="none"
+                        className="border-primary/60 absolute inset-0 rounded-lg border"
+                    />
+                    <PulseDot className="bg-primary shadow-focus size-2.5" />
                     <View className="flex-1 gap-0.5">
-                        <Text className="font-display text-on-dark text-[22px]">
+                        <Text className="font-display text-on-dark text-number-cell">
                             {`Starts in ${Math.max(1, minutes)} min`}
                         </Text>
                         {subline ? (
@@ -139,7 +111,7 @@ function Countdown({
                                 key={cell.label}
                                 className="bg-on-dark-fill flex-1 items-center gap-0.5 rounded-md py-2.5"
                             >
-                                <Text className="font-display text-on-dark text-[22px]">
+                                <Text className="font-display text-on-dark text-number-cell">
                                     {pad(cell.value)}
                                 </Text>
                                 <Text className="text-tab-label text-on-dark-muted font-normal">

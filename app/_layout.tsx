@@ -9,6 +9,8 @@ import { StatusBar } from 'expo-status-bar';
 import { installGlobalErrorHandler } from '@/app-shell/error';
 import { AppProviders } from '@/app-shell/providers';
 
+import { LaunchHost } from '@/views/launch';
+
 export { ErrorBoundary } from '@/app-shell/error';
 
 installGlobalErrorHandler();
@@ -23,6 +25,7 @@ export default function RootLayout() {
                 <Stack.Screen name="+not-found" />
             </Stack>
             <StatusBar style="dark" />
+            <LaunchHost />
         </AppProviders>
     );
 }
