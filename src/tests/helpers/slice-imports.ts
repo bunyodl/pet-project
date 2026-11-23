@@ -7,17 +7,14 @@ import * as ts from 'typescript';
 import { read, repoRoot } from './architecture';
 import { appFiles } from './call-sites';
 
-const nestedSliceLayers = ['entities', 'features', 'widgets', 'views'];
+const nestedSlice = /^src\/((?:entities|features|widgets|views)\/[^/]+)/;
 const extensions = ['.ts', '.tsx', '/index.ts', '/index.tsx'];
 
 export function sliceOf(file: string): string {
-    const [first, second, third] = file.split('/');
-    if (first === 'app') return 'app';
-    if (second === 'shared' || second === 'app-shell') return second;
-    if (nestedSliceLayers.includes(second)) {
-        return `${second}/${third}`;
-    }
-    return file;
+    if (file.startsWith('app/')) return 'app';
+    if (file.startsWith('src/shared/')) return 'shared';
+    if (file.startsWith('src/app-shell/')) return 'app-shell';
+    return nestedSlice.exec(file)?.[1] ?? file;
 }
 
 function specifiersOf(file: string): string[] {
@@ -39,13 +36,14 @@ function specifiersOf(file: string): string[] {
         }
         if (
             ts.isCallExpression(node) &&
-            node.arguments.length > 0 &&
-            ts.isStringLiteral(node.arguments[0]) &&
             (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
                 (ts.isIdentifier(node.expression) &&
                     node.expression.text === 'require'))
         ) {
-            found.push(node.arguments[0].text);
+            const [argument] = node.arguments;
+            if (argument && ts.isStringLiteral(argument)) {
+                found.push(argument.text);
+            }
         }
         ts.forEachChild(node, visit);
     };

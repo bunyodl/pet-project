@@ -23,6 +23,8 @@ function loadUsers(file: string): Record<string, string> {
     );
 }
 
+const describeUsers = (slices: string[]) => slices.join(', ') || 'none';
+
 describe('architecture shared', () => {
     const importers = slicesImportingEachFile();
     const checked = walk('src/shared').filter(
@@ -34,16 +36,15 @@ describe('architecture shared', () => {
             !exemptPaths.some(path => file.startsWith(path)),
     );
     const usersOf = (file: string) => [...(importers[file] ?? [])].sort();
-    const used = Object.fromEntries(checked.map(file => [file, usersOf(file)]));
     const allowed = loadUsers('src/tests/unit/shared-allowlist.json');
 
     it('keeps in shared only files that two or more slices import', () => {
         const offenders = checked
-            .filter(file => used[file].length < 2)
+            .filter(file => usersOf(file).length < 2)
             .filter(file => !(file in allowed))
             .map(
                 file =>
-                    `${file}: used by ${used[file].join(', ') || 'none'}; move it into the slice that uses it, or delete it if unused`,
+                    `${file}: used by ${describeUsers(usersOf(file))}; move it into the slice that uses it, or delete it if unused`,
             );
         expect(offenders).toEqual([]);
     });
@@ -52,9 +53,9 @@ describe('architecture shared', () => {
         const stale = Object.entries(allowed)
             .filter(
                 ([file, slice]) =>
-                    !(file in used) ||
-                    used[file].length > 1 ||
-                    (used[file].join(', ') || 'none') !== slice,
+                    !checked.includes(file) ||
+                    usersOf(file).length > 1 ||
+                    describeUsers(usersOf(file)) !== slice,
             )
             .map(
                 ([file]) =>
