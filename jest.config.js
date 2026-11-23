@@ -41,6 +41,8 @@ const config = {
         '<rootDir>/src/tests/**/*.spec.ts',
         '<rootDir>/src/tests/**/*.spec.tsx',
     ],
+    // The native render check has its own config (jest.native.config.js).
+    testPathIgnorePatterns: ['/node_modules/', '<rootDir>/src/tests/native/'],
     moduleNameMapper: {
         '^@/(.*)$': '<rootDir>/src/$1',
         '\\.css$': '<rootDir>/src/tests/mocks/style-mock.js',

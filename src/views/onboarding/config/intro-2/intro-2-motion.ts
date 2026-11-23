@@ -1,3 +1,5 @@
+import { cubicBezier } from 'react-native-reanimated';
+
 export type Intro2CardMotion = {
     rotation: string;
     popDelayMs: number;
@@ -11,7 +13,7 @@ export const GRID_DOT_OPACITY = 0.16;
 export const GRID_DRIFT_MS = 6000;
 
 export const POP_MS = 700;
-export const POP_EASING = 'cubic-bezier(0.2, 0.9, 0.3, 1.25)';
+export const POP_EASING = cubicBezier(0.2, 0.9, 0.3, 1.25);
 export const POP_RISE = 46;
 export const POP_SCALE_FROM = 0.9;
 export const FLOAT_RISE = 9;
