@@ -6,6 +6,8 @@ import type { GetRegionsResponse } from '../../api/contracts/get-regions.contrac
 import { getRegions } from '../../api/get-regions.api';
 import { regionQueryKeys } from '../query-keys';
 
+const STALE_TIME_MS = 1000 * 60 * 30;
+
 export function useGetRegions(): UseQueryResult<GetRegionsResponse> {
     return useQuery({
         queryKey: regionQueryKeys.list(),
@@ -14,7 +16,6 @@ export function useGetRegions(): UseQueryResult<GetRegionsResponse> {
 
             return unwrap(response, 'Failed to fetch regions');
         },
-        // Regions rarely change; saved copy is reused for 30 minutes.
-        staleTime: 1000 * 60 * 30,
+        staleTime: STALE_TIME_MS,
     });
 }

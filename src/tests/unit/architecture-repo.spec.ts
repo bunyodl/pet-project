@@ -15,7 +15,6 @@ const longMarkdownAllowed = [
     '.claude/skills/port-from-web/references/expo/false-friends.md',
 ];
 const maxLongLineLength = 300;
-const claudeLongLinesAllowed = 16;
 const exactVersion = /^\d+\.\d+\.\d+(-[\w.]+)?$/;
 const pinnedAction = /^[\w.-]+\/[\w.-]+(\/[\w./-]+)?@[0-9a-f]{40}$/;
 
@@ -99,25 +98,14 @@ describe('architecture repo markdown', () => {
         expect(stale).toEqual([]);
     });
 
-    const longLines = read('CLAUDE.md')
-        .split('\n')
-        .filter(line => line.length > maxLongLineLength).length;
-
-    it('keeps CLAUDE.md lines short, shrink only', () => {
-        const offenders =
-            longLines > claudeLongLinesAllowed
-                ? [
-                      `CLAUDE.md: ${longLines} lines over ${maxLongLineLength} characters, ${claudeLongLinesAllowed} allowed; split the long lines`,
-                  ]
-                : [];
+    it('keeps every CLAUDE.md line short', () => {
+        const offenders = read('CLAUDE.md')
+            .split('\n')
+            .filter(line => line.length > maxLongLineLength)
+            .map(
+                line =>
+                    `CLAUDE.md: a line of ${line.length} characters (limit ${maxLongLineLength}); split it: ${line.slice(0, 40)}`,
+            );
         expect(offenders).toEqual([]);
-    });
-
-    it('lowers claudeLongLinesAllowed when CLAUDE.md gets shorter lines', () => {
-        const stale =
-            longLines < claudeLongLinesAllowed
-                ? [`set claudeLongLinesAllowed to ${longLines}`]
-                : [];
-        expect(stale).toEqual([]);
     });
 });

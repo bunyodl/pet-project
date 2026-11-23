@@ -6,13 +6,6 @@ interface FighterFightDateProps {
     startsAt: string | null | undefined;
 }
 
-/**
- * Viewer-local fight date ("25 Sep 2026") for fighter record rows.
- *
- * Derives the day from the event's absolute start instant so it matches the
- * event page for viewers in other time zones; falls back to the announced
- * calendar date when the start time is TBA.
- */
 export function FighterFightDate({
     date,
     time,
