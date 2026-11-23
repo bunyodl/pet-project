@@ -1,8 +1,8 @@
 import {
     UPLOAD_DESTINATION_MAX_SIZE_BYTES,
     UPLOAD_DESTINATIONS,
-} from '@/shared/config/upload-destinations';
-import { includes } from '@/shared/utils/includes';
+} from '../config/upload-destinations';
+import { includes } from './includes';
 
 export const MAX_AVATAR_SIZE_BYTES =
     UPLOAD_DESTINATION_MAX_SIZE_BYTES[UPLOAD_DESTINATIONS.profile];

@@ -1,5 +1,5 @@
 import * as ImagePicker from 'expo-image-picker';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { toast } from 'sonner-native';
 
 import { prepareAvatar } from '../../lib/prepare-avatar';
@@ -22,26 +22,13 @@ function openPicker() {
     });
 }
 
-/**
- * The system picker with its square crop screen replaces the web's crop
- * dialog; `prepareAvatar` then makes the PNG the web uploads.
- */
 export function useAvatarCropSession({
     onChange,
     onBlur,
     disabled = false,
 }: UseAvatarCropSessionParams) {
-    const isMountedRef = useRef(true);
     const isBusyRef = useRef(false);
     const [isProcessing, setIsProcessing] = useState(false);
-
-    useEffect(() => {
-        isMountedRef.current = true;
-
-        return () => {
-            isMountedRef.current = false;
-        };
-    }, []);
 
     const pick = async () => {
         isBusyRef.current = true;
@@ -58,15 +45,11 @@ export function useAvatarCropSession({
                 return;
             }
 
-            if (isMountedRef.current) {
-                setIsProcessing(true);
-            }
+            setIsProcessing(true);
             try {
                 const avatar = await prepareAvatar(asset);
-                if (isMountedRef.current) {
-                    onChange(avatar);
-                    onBlur?.();
-                }
+                onChange(avatar);
+                onBlur?.();
             } catch (error) {
                 toast.error(
                     error instanceof Error
@@ -76,9 +59,7 @@ export function useAvatarCropSession({
             }
         } finally {
             isBusyRef.current = false;
-            if (isMountedRef.current) {
-                setIsProcessing(false);
-            }
+            setIsProcessing(false);
         }
     };
 
