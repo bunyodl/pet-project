@@ -2,15 +2,30 @@ import { type Href, Link } from 'expo-router';
 import { Pressable } from 'react-native';
 
 import { Text } from '@/shared/ui/text';
+import { cn } from '@/shared/utils/cn';
 
-export function SkipPill({ href }: { href: Href }) {
+type SkipPillProps = { href: Href; tone?: 'dark' | 'light' };
+
+const TONES = {
+    dark: { pill: 'bg-on-dark/14', label: 'text-on-dark' },
+    light: { pill: 'bg-on-dark', label: 'text-ink' },
+} as const;
+
+export function SkipPill({ href, tone = 'dark' }: SkipPillProps) {
     return (
         <Link href={href} asChild>
             <Pressable
                 role="link"
-                className="bg-on-dark/14 absolute top-[56px] right-4 min-h-11 flex-row items-center rounded-full px-3.5"
+                className={cn(
+                    'absolute top-[56px] right-4 min-h-11 flex-row items-center rounded-full px-3.5',
+                    TONES[tone].pill,
+                )}
             >
-                <Text className="text-body text-on-dark font-medium">Skip</Text>
+                <Text
+                    className={cn('text-body font-medium', TONES[tone].label)}
+                >
+                    Skip
+                </Text>
             </Pressable>
         </Link>
     );
