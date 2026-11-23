@@ -1,7 +1,7 @@
 import { authenticatedApiClient } from '@/entities/user';
 
+import { unwrap } from '@/shared/api/unwrap';
 import type { APIResponse } from '@/shared/types/api-response';
-import { isErrorResponse } from '@/shared/utils/is-error-response';
 
 import type {
     CreatePredictionRequest,
@@ -13,9 +13,5 @@ export async function createPrediction(body: CreatePredictionRequest) {
         APIResponse<CreatePredictionResponse>
     >('/predictions', { method: 'POST', body: JSON.stringify(body) });
 
-    if (isErrorResponse(response)) {
-        throw new Error(response.message || 'Failed to create prediction');
-    }
-
-    return response.data;
+    return unwrap(response, 'Failed to create prediction');
 }

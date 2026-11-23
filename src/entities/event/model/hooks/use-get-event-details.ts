@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { isErrorResponse } from '@/shared/utils/is-error-response';
+import { unwrap } from '@/shared/api/unwrap';
 
 import type { GetEventDetailsResponse } from '../../api/contracts/get-event-details.contract';
 import { fetchEventDetails } from '../../api/get-event-details.api';
@@ -12,13 +12,7 @@ export function useGetEventDetails(eventSlug: string, enabled = true) {
         queryFn: async () => {
             const response = await fetchEventDetails(eventSlug);
 
-            if (isErrorResponse(response)) {
-                throw new Error(
-                    response.message || 'Failed to fetch event details',
-                );
-            }
-
-            return response.data;
+            return unwrap(response, 'Failed to fetch event details');
         },
         staleTime: 1000 * 60 * 5,
         enabled: enabled && Boolean(eventSlug),
