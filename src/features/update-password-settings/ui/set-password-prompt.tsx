@@ -8,7 +8,6 @@ import { Text } from '@/shared/ui/text';
 
 import { useSetPasswordLinkMutation } from '../model/hooks/use-set-password-link-mutation';
 
-/** A Google-only user has no password to change, so they get a reset link to set one. */
 export function SetPasswordPrompt() {
     const { data: user } = useGetCurrentUser();
     const setPasswordLink = useSetPasswordLinkMutation();

@@ -6,7 +6,6 @@ import { authRequest } from '@/shared/lib/session/auth-client';
 
 import { runGoogleAuthCall } from '../../lib/google-auth-errors';
 
-/** `accountId` is the Google account's record `id`, not the provider name. */
 export function useDisconnectGoogleMutation() {
     const queryClient = useQueryClient();
 

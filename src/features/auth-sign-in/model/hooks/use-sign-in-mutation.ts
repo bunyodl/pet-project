@@ -26,11 +26,9 @@ export function useSignInMutation() {
     const queryClient = useQueryClient();
 
     return useMutation<SessionUser, Error, { data: SignInFormData }>({
-        // The form shows the message under its fields.
         meta: { silentError: true },
         mutationFn: async ({ data }) => {
-            // A request that got no answer rejects with the runtime's own
-            // text; the user reads the form's fallback instead.
+            // A request with no answer rejects with a TypeError, not a message.
             const result = await signInRequest(data).catch(() => {
                 throw new Error(SIGN_IN_FAILED_MESSAGE);
             });
@@ -44,8 +42,6 @@ export function useSignInMutation() {
             return result.data.user;
         },
         onSuccess: user => {
-            // Drop any prior user's private predictions before seeding the
-            // new session.
             queryClient.removeQueries({ queryKey: predictionQueryKeys.all });
             queryClient.setQueryData(userQueryKeys.me(), user);
         },

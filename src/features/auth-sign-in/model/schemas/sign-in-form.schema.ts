@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-/** An identifier with an @ is an email; anything else is a username. */
 export function isEmailIdentifier(identifier: string): boolean {
     return identifier.includes('@');
 }
@@ -10,7 +9,6 @@ export const signInFormSchema = z.object({
         .string()
         .trim()
         .min(1, 'E-mail or username is required')
-        // Only emails get a format check; the API decides whether a username exists.
         .refine(
             value =>
                 !isEmailIdentifier(value) || z.email().safeParse(value).success,
