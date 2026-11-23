@@ -1,4 +1,5 @@
 import { type Href, useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { routes } from '@/shared/config/routes';
@@ -14,9 +15,15 @@ type AuthGateSheetProps = {
     intent: AuthGateIntent | null;
     open: boolean;
     onClose: () => void;
+    socialSignIn?: ReactNode;
 };
 
-export function AuthGateSheet({ intent, open, onClose }: AuthGateSheetProps) {
+export function AuthGateSheet({
+    intent,
+    open,
+    onClose,
+    socialSignIn,
+}: AuthGateSheetProps) {
     const router = useRouter();
     const returnTo = useCurrentPath();
     useHardwareBack(open, onClose);
@@ -46,7 +53,10 @@ export function AuthGateSheet({ intent, open, onClose }: AuthGateSheetProps) {
             subtitle={copy.body}
         >
             {intent.kind === 'predict' ? (
-                <AuthGatePredictActions {...actionProps} returnTo={returnTo} />
+                <AuthGatePredictActions
+                    {...actionProps}
+                    socialSignIn={socialSignIn}
+                />
             ) : (
                 <AuthGateActions {...actionProps} />
             )}

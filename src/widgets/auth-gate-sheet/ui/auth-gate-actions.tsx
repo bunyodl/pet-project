@@ -2,7 +2,8 @@ import { View } from 'react-native';
 
 import { Button } from '@/shared/ui/button';
 
-import { DismissButton, OutlineButton } from './auth-gate-buttons';
+import { DismissButton } from './dismiss-button';
+import { OutlineButton } from './outline-button';
 
 type AuthGateActionsProps = {
     signUpLabel: string;

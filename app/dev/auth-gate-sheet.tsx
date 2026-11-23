@@ -5,6 +5,7 @@ import {
     AuthGateSheet,
     useAuthGate,
 } from '@/widgets/auth-gate-sheet';
+import { SocialSignInGroup } from '@/widgets/social-sign-in';
 
 import { Button } from '@/shared/ui/button';
 
@@ -39,7 +40,15 @@ export default function AuthGateSheetDemoScreen() {
                     {label}
                 </Button>
             ))}
-            <AuthGateSheet {...sheetProps} />
+            <AuthGateSheet
+                {...sheetProps}
+                socialSignIn={
+                    <SocialSignInGroup
+                        labelPrefix="Continue with"
+                        providers={['apple', 'google']}
+                    />
+                }
+            />
         </View>
     );
 }

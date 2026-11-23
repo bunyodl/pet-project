@@ -1,13 +1,8 @@
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
-import {
-    SocialSignInGroup,
-    useSocialProviders,
-} from '@/widgets/social-sign-in';
-
-import { useGoogleSignIn } from '@/features/auth-google';
-
-import { DismissButton, OutlineButton } from './auth-gate-buttons';
+import { DismissButton } from './dismiss-button';
+import { OutlineButton } from './outline-button';
 
 type AuthGatePredictActionsProps = {
     signUpLabel: string;
@@ -15,8 +10,8 @@ type AuthGatePredictActionsProps = {
     dismissLabel: string;
     onSignUp?: () => void;
     onSignIn?: () => void;
-    returnTo: string;
     onDismiss: () => void;
+    socialSignIn?: ReactNode;
 };
 
 export function AuthGatePredictActions({
@@ -25,21 +20,12 @@ export function AuthGatePredictActions({
     dismissLabel,
     onSignUp,
     onSignIn,
-    returnTo,
     onDismiss,
+    socialSignIn,
 }: AuthGatePredictActionsProps) {
-    const providers = useSocialProviders();
-    const signInWithGoogle = useGoogleSignIn(returnTo);
-
     return (
         <View className="gap-2.5">
-            {providers.length > 0 ? (
-                <SocialSignInGroup
-                    labelPrefix="Continue with"
-                    providers={providers}
-                    onGoogle={signInWithGoogle}
-                />
-            ) : null}
+            {socialSignIn}
             <View className="flex-row gap-2.5">
                 {onSignIn ? (
                     <OutlineButton

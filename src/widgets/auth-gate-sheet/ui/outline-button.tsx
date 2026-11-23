@@ -1,0 +1,25 @@
+import { Button } from '@/shared/ui/button';
+
+type OutlineButtonProps = {
+    label: string;
+    onPress: () => void;
+    className?: string;
+};
+
+export function OutlineButton({
+    label,
+    onPress,
+    className,
+}: OutlineButtonProps) {
+    return (
+        <Button
+            variant="outline"
+            shape="default"
+            className={className ? `rounded-lg ${className}` : 'rounded-lg'}
+            textClassName="text-body font-medium"
+            onPress={onPress}
+        >
+            {label}
+        </Button>
+    );
+}
