@@ -78,8 +78,7 @@ const ASSETS: [string, SvgAsset][] = [
     ['BlankCommunityAvatar', BlankCommunityAvatar],
 ];
 
-// Wider than a phone: drawn 340 wide; the caption has the intrinsic size.
-const WIDE: [string, string, SvgAsset, boolean][] = [
+const WIDE_ASSETS: [string, string, SvgAsset, boolean][] = [
     ['GreyballWhite', '511x430', GreyballWhite, true],
     ['HeroBackgroundDecorArt', '774x331', HeroBackgroundDecorArt, false],
     ['PlaceholderImage', '1200x1200', PlaceholderImage, false],
@@ -159,7 +158,7 @@ export default function AssetsScreen() {
             contentContainerClassName="gap-8 px-4 pt-safe pb-12"
         >
             <Section title="Wide assets (drawn 340 wide)">
-                {WIDE.map(([name, size, Asset, dark]) => (
+                {WIDE_ASSETS.map(([name, size, Asset, dark]) => (
                     <Cell key={name} label={`${name}, intrinsic ${size}`}>
                         <View className={dark ? 'bg-foreground' : ''}>
                             <Asset width={340} />

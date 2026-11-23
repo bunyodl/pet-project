@@ -1,10 +1,3 @@
-/*
- * Preview only: fills the query cache with a fake signed-in user, then opens
- * `to`, so the browser preview can capture signed-in screens. The browser
- * cannot hold the app session (the cookie is sent by hand), so nothing here
- * signs in, stores a cookie or sends a request. No session module function is
- * called: a 401 in the preview finds no cookie to end and keeps the seed.
- */
 import {
     type QueryClient,
     useIsRestoring,
@@ -27,21 +20,26 @@ type PredictionProfile =
 type Param = string | string[] | undefined;
 
 const SELF = '/dev/preview-session';
-// The prediction entity does not exist yet, and a route may not import an
-// entity's inner files; the entity's own test pins this same literal.
 const PREDICTION_PROFILE_KEY = ['prediction', 'profile', 'me'];
 const AVATAR_URL = 'https://greyball-files.s3.amazonaws.com/preview/avatar.png';
 const DATE = '2026-01-01T00:00:00.000Z';
-// Seeded data is dated a day ahead, so a screen's own staleTime counts from
-// then and nothing refetches during capture: a refetch without a cookie
-// would answer "signed out" and replace the fake user.
-const FRESH_FOR_MS = 24 * 60 * 60 * 1000;
+const ONE_DAY_AHEAD_MS = 24 * 60 * 60 * 1000;
 
 const first = (value: Param) => (Array.isArray(value) ? value[0] : value);
 
 function targetPath(to: Param): string {
     const path = getSafeRedirectPath(first(to) ?? null);
     return path.startsWith(SELF) ? '/' : path;
+}
+
+function setUnpersisted(
+    queryClient: QueryClient,
+    queryKey: readonly unknown[],
+    data: unknown,
+    updatedAt: number,
+): void {
+    queryClient.setQueryDefaults(queryKey, { meta: { persist: false } });
+    queryClient.setQueryData(queryKey, data, { updatedAt });
 }
 
 function seed(queryClient: QueryClient, params: Record<string, Param>): void {
@@ -96,11 +94,9 @@ function seed(queryClient: QueryClient, params: Record<string, Param>): void {
         [userQueryKeys.accounts(), accounts],
         [PREDICTION_PROFILE_KEY, profile],
     ];
-    const updatedAt = Date.now() + FRESH_FOR_MS;
+    const updatedAt = Date.now() + ONE_DAY_AHEAD_MS;
     for (const [queryKey, data] of entries) {
-        // Before the data: a new cache entry takes its meta from the defaults.
-        queryClient.setQueryDefaults(queryKey, { meta: { persist: false } });
-        queryClient.setQueryData(queryKey, data, { updatedAt });
+        setUnpersisted(queryClient, queryKey, data, updatedAt);
     }
 }
 
@@ -112,14 +108,11 @@ export default function PreviewSession() {
     const { to, streak, google, avatar } = params;
 
     useEffect(() => {
-        // The saved cache restores first, so it cannot land over the seed.
         if (isRestoring) return;
-        // Before the seed: the start-up cleanup skips a marked preview.
         markPreviewSession();
         seed(queryClient, { streak, google, avatar });
         router.replace(targetPath(to) as Href);
     }, [isRestoring, queryClient, router, to, streak, google, avatar]);
 
-    // Blank on purpose: an early screenshot must not show this tool.
     return <View className="bg-background flex-1" />;
 }

@@ -9,8 +9,6 @@ type RouteErrorViewProps = {
     onRetry: () => void;
 };
 
-// Web route error.tsx pages; same layout as not-found. Screens pass their own
-// copy (web: `Unable to load events`, ...).
 export function RouteErrorView({
     title = 'An unexpected error has occurred.',
     description,
