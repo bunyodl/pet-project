@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { type Href, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner-native';
 
 import { useGetCurrentUser } from '@/entities/user';
 
+import { routes } from '@/shared/config/routes';
 import { requireOnline } from '@/shared/lib/offline/require-online';
 import { extractApiErrorMessage } from '@/shared/utils/extract-api-error';
 
@@ -54,7 +55,7 @@ export function useProfileSettingsForm() {
             return;
         }
 
-        router.push('/me' as Href);
+        router.push(routes.me);
     };
 
     const onSubmit = async (data: ProfileSettingsFormData) => {

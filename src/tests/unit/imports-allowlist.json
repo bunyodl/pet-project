@@ -123,7 +123,6 @@
         "src/entities/user: useRequireAuth",
         "src/features/auth-google: ConnectedAccounts",
         "src/features/auth-sign-out: SignOutButton",
-        "src/features/profile-settings: ProfileSettingsForm",
         "src/features/profile-settings: ProfileSettingsFormData",
         "src/features/profile-settings: profileSettingsSchema",
         "src/features/profile-settings: useUpdateProfileSettingsMutation",
@@ -133,7 +132,6 @@
         "src/features/update-password-settings: useUpdatePasswordSettingsMutation",
         "src/views/event: EventDetailsPage",
         "src/views/me: ProfilePageSkeleton",
-        "src/views/placeholder: HomePlaceholderView",
         "src/widgets/header: Logo"
     ]
 }

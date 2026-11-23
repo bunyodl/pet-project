@@ -11,6 +11,7 @@ import { Intro2Hero } from '@/views/onboarding/ui/intro-2/intro-2-hero';
 import { ProgressDots } from '@/views/onboarding/ui/shared/progress-dots';
 import { RiseIn } from '@/views/onboarding/ui/shared/rise-in';
 
+import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
@@ -38,7 +39,7 @@ export function Intro2View() {
                     </Text>
                 </RiseIn>
                 <View className="mt-auto flex-row gap-2.5">
-                    <Link href="/intro-1" asChild>
+                    <Link href={routes.intro1} asChild>
                         <Button
                             variant="outline"
                             shape="default"
@@ -48,7 +49,7 @@ export function Intro2View() {
                             <Icon as={ArrowLeft} className="size-[22px]" />
                         </Button>
                     </Link>
-                    <Link href="/intro-3" asChild>
+                    <Link href={routes.intro3} asChild>
                         <Button size="cta" className="w-auto flex-1">
                             Next
                         </Button>

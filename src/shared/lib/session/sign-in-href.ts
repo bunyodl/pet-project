@@ -1,8 +1,7 @@
 import type { Href } from 'expo-router';
 
-import { withRedirect } from '@/shared/utils/with-redirect';
+import { routes } from '@/shared/config/routes';
 
-// The sign-in route is not in the typed route list yet.
 export function signInHref(returnTo: string): Href {
-    return withRedirect('/sign-in', returnTo) as Href;
+    return routes.signIn(returnTo);
 }

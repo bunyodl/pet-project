@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { type Href, Link, useLocalSearchParams } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { useLeaveAuthFlow } from '@/entities/user';
 
 import { AUTH_REDIRECT_QUERY_PARAM } from '@/shared/config/auth';
+import { routes } from '@/shared/config/routes';
 import { requireOnline } from '@/shared/lib/offline/require-online';
 import { Button } from '@/shared/ui/button';
 import {
@@ -24,7 +25,6 @@ import {
 import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
 import { getSafeRedirectPath } from '@/shared/utils/get-safe-redirect-path';
-import { withRedirect } from '@/shared/utils/with-redirect';
 
 import { useSignUpMutation } from '../model/hooks/use-sign-up-mutation';
 import { useUsernameAvailability } from '../model/hooks/use-username-availability';
@@ -230,11 +230,7 @@ export function SignUpForm({ socialSignIn }: SignUpFormProps) {
                     <Text className="text-secondary text-sm leading-[20px] font-normal tracking-[0.28px]">
                         Already have an account?{' '}
                     </Text>
-                    <Link
-                        href={withRedirect('/sign-in', redirectTo) as Href}
-                        replace
-                        asChild
-                    >
+                    <Link href={routes.signIn(redirectTo)} replace asChild>
                         <Button
                             variant="link"
                             className="h-auto p-0"
