@@ -10,20 +10,17 @@ import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
 
-const mockLeave = jest.fn();
-let mockParams: Record<string, string | string[]> = {};
+const mockReplace = jest.fn();
 
 jest.mock('expo-router', () => ({
     Link: ({ children }: { children: unknown }) => children,
-    router: { setParams: jest.fn() },
-    useLocalSearchParams: () => mockParams,
+    useRouter: () => ({ replace: mockReplace }),
 }));
 jest.mock('@/entities/user/model/hooks/use-leave-auth-flow', () => ({
-    useLeaveAuthFlow: () => mockLeave,
+    useLeaveAuthFlow: () => jest.fn(),
 }));
 jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
 
-const PASSWORD = 'Made-up-pass1!';
 const SIGN_UP = '/auth/sign-up/email';
 const CHECK = '/auth/is-username-available';
 // No recording of a sign-up answer: no test may create an account.
@@ -39,16 +36,19 @@ async function render(ui: ReactElement) {
     ({ queryClient: client } = await renderWithProviders(ui));
 }
 
-async function fill(confirm = PASSWORD) {
-    await fireEvent.changeText(screen.getByLabelText('Username'), 'ace_fan');
+async function fill(password = 'Made-up-pass1!') {
+    await fireEvent.changeText(screen.getByLabelText('Name'), 'Ace Fan');
     await fireEvent.changeText(
-        screen.getByLabelText('E-mail'),
+        screen.getByLabelText('Email'),
         'ace@example.com',
     );
-    await fireEvent.changeText(screen.getByLabelText('Password'), PASSWORD);
-    await fireEvent.changeText(
-        screen.getByLabelText('Confirm Password'),
-        confirm,
+    await fireEvent.changeText(screen.getByLabelText('Password'), password);
+}
+
+async function agreeAndSubmit() {
+    await fireEvent.press(screen.getByRole('checkbox'));
+    await fireEvent.press(
+        screen.getByRole('button', { name: 'Create Account' }),
     );
 }
 
@@ -57,80 +57,117 @@ describe('SignUpForm', () => {
     afterEach(() => client?.clear());
 
     beforeEach(() => {
-        mockParams = {};
-        mockLeave.mockClear();
+        mockReplace.mockClear();
+        onlineManager.setOnline(true);
     });
 
-    it('asks for all four fields and sends nothing when empty', async () => {
+    it('sends nothing until the terms box is ticked', async () => {
         const api = mockApi();
-        await render(<SignUpForm />);
+        await render(<SignUpForm redirectTo="/" />);
 
-        await fireEvent.press(screen.getByRole('button', { name: 'Sign up' }));
+        await fill();
+        await fireEvent.press(
+            screen.getByRole('button', { name: 'Create Account' }),
+        );
 
-        expect(await screen.findByText('Username is required')).toBeTruthy();
-        expect(screen.getByText('E-mail is required')).toBeTruthy();
-        expect(screen.getByText('Password is required')).toBeTruthy();
-        expect(screen.getByText('Please confirm your password')).toBeTruthy();
         expect(api.calls).toHaveLength(0);
     });
 
-    it('rejects passwords that differ', async () => {
-        const api = mockApi();
-        await render(<SignUpForm />);
-
-        await fill('Another-pass2?');
-        await fireEvent.press(screen.getByRole('button', { name: 'Sign up' }));
-
-        expect(await screen.findByText('Passwords do not match')).toBeTruthy();
-        expect(api.callsTo('POST', SIGN_UP)).toHaveLength(0);
-    });
-
-    it('leaves for the redirect path after signing up', async () => {
-        mockParams = { redirect: '/events/ufc-300' };
-        mockApi().on('POST', SIGN_UP, SUCCESS).on('POST', CHECK, AVAILABLE);
-        await render(<SignUpForm />);
-
-        await fill();
-        await fireEvent.press(screen.getByRole('button', { name: 'Sign up' }));
-
-        await waitFor(() =>
-            expect(mockLeave).toHaveBeenCalledWith('/events/ufc-300'),
-        );
-    });
-
-    it('reports a taken username on submit without signing up', async () => {
+    it('blocks a 7-character password and allows 8 with a letter and number', async () => {
         const api = mockApi()
-            .on('POST', SIGN_UP, SUCCESS)
-            .on('POST', CHECK, TAKEN);
-        await render(<SignUpForm />);
+            .on('POST', CHECK, AVAILABLE)
+            .on('POST', SIGN_UP, SUCCESS);
+        await render(<SignUpForm redirectTo="/" />);
 
-        await fill();
-        // The availability check answers after the typing pause.
-        await waitFor(() => expect(api.callsTo('POST', CHECK)).toHaveLength(1));
-        await screen.findByText('This username is already taken');
-        await fireEvent.press(screen.getByRole('button', { name: 'Sign up' }));
+        await fill('abcde12');
+        await agreeAndSubmit();
+
+        expect(
+            await screen.findByText('Password must be at least 8 characters'),
+        ).toBeTruthy();
+        expect(api.callsTo('POST', SIGN_UP)).toHaveLength(0);
+
+        await fireEvent.changeText(
+            screen.getByLabelText('Password'),
+            'abcdef12',
+        );
+        await fireEvent.press(
+            screen.getByRole('button', { name: 'Create Account' }),
+        );
 
         await waitFor(() =>
-            expect(
-                screen.getAllByText('This username is already taken'),
-            ).toHaveLength(1),
+            expect(mockReplace).toHaveBeenCalledWith({
+                pathname: '/verify-email',
+                params: { email: 'ace@example.com' },
+            }),
         );
-        expect(api.callsTo('POST', SIGN_UP)).toHaveLength(0);
-        expect(mockLeave).not.toHaveBeenCalled();
+        expect(api.callsTo('POST', SIGN_UP)).toHaveLength(1);
     });
 
-    it('refuses offline with the offline toast and no request', async () => {
+    it('sends one request for a double tap', async () => {
+        const api = mockApi()
+            .on('POST', CHECK, AVAILABLE)
+            .on('POST', SIGN_UP, SUCCESS);
+        await render(<SignUpForm redirectTo="/" />);
+
+        await fill();
+        await agreeAndSubmit();
+        await fireEvent.press(
+            screen.getByRole('button', { name: 'Create Account' }),
+        );
+
+        await waitFor(() => expect(mockReplace).toHaveBeenCalled());
+        expect(api.callsTo('POST', SIGN_UP)).toHaveLength(1);
+    });
+
+    it('offers sign in when the e-mail is already used', async () => {
+        mockApi()
+            .on('POST', CHECK, AVAILABLE)
+            .on('POST', SIGN_UP, {
+                status: 422,
+                json: {
+                    code: 'USER_ALREADY_EXISTS',
+                    message: 'User already exists',
+                },
+            });
+        await render(<SignUpForm redirectTo="/" />);
+
+        await fill();
+        await agreeAndSubmit();
+
+        expect(
+            await screen.findByText(
+                'That email is already in use. Sign in instead.',
+            ),
+        ).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Sign In' })).toBeTruthy();
+        expect(mockReplace).not.toHaveBeenCalled();
+    });
+
+    it('shows the retry message when no username is free', async () => {
+        mockApi().on('POST', CHECK, TAKEN);
+        await render(<SignUpForm redirectTo="/" />);
+
+        await fill();
+        await agreeAndSubmit();
+
+        expect(
+            await screen.findByText("Couldn't create your account. Try again."),
+        ).toBeTruthy();
+    });
+
+    it('refuses offline with the offline toast, keeping the values', async () => {
         onlineManager.setOnline(false);
         const api = mockApi();
-        await render(<SignUpForm />);
+        await render(<SignUpForm redirectTo="/" />);
 
         await fill();
-        await fireEvent.press(screen.getByRole('button', { name: 'Sign up' }));
+        await agreeAndSubmit();
 
         await waitFor(() =>
             expect(toast.error).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE),
         );
         expect(api.calls).toHaveLength(0);
-        expect(screen.queryByRole('alert')).toBeNull();
+        expect(screen.getByLabelText('Name').props.value).toBe('Ace Fan');
     });
 });
