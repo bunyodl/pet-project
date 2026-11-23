@@ -6,9 +6,12 @@ import type { EventDetailsResponse } from '@/entities/event';
 
 import { EventPoster } from '@/shared/ui/event-poster';
 import { IconButton } from '@/shared/ui/icon-button';
+import { useSafeTopHeight } from '@/shared/ui/safe-top';
 
 import { SQUARE_CORNERS } from '../config/square-corners';
 import { useBackOrHome } from '../model/hooks/use-back-or-home';
+
+const POSTER_PADDING = 16;
 
 type EventHeroPosterProps = {
     event: EventDetailsResponse;
@@ -17,6 +20,7 @@ type EventHeroPosterProps = {
 
 export function EventHeroPoster({ event, actions }: EventHeroPosterProps) {
     const goBack = useBackOrHome();
+    const topOffset = useSafeTopHeight() - POSTER_PADDING;
 
     return (
         <EventPoster
@@ -25,7 +29,10 @@ export function EventHeroPoster({ event, actions }: EventHeroPosterProps) {
             imageUri={event.posterURI ?? event.bannerURI}
             className={SQUARE_CORNERS}
         >
-            <View className="w-full flex-row items-center justify-between">
+            <View
+                className="w-full flex-row items-center justify-between"
+                style={{ marginTop: topOffset }}
+            >
                 <IconButton
                     variant="dark"
                     icon={ChevronLeft}

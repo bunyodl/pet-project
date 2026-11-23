@@ -11,6 +11,7 @@ import { Services } from '@/features/view-services';
 import { eventQueryKeys } from '@/entities/event';
 
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
+import { SafeTop } from '@/shared/ui/safe-top';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 export function HomePage() {
@@ -38,6 +39,7 @@ export function HomePage() {
                     />
                 }
             >
+                <SafeTop variant="large-title" />
                 <Hero />
                 <ScheduledEventsSection />
                 <GlobalUpcomingEventsSlider />
