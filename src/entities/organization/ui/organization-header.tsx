@@ -5,7 +5,6 @@ import { withUniwind } from 'uniwind';
 import { getOpenableUrl, openLink } from '@/shared/lib/open-link';
 import { Card } from '@/shared/ui/card';
 import { SocialIcon } from '@/shared/ui/social-icon';
-import { SuggestEditDialog } from '@/shared/ui/suggest-edit-dialog';
 import { Text } from '@/shared/ui/text';
 import { TypographyH2, TypographyP } from '@/shared/ui/typography';
 import { cn } from '@/shared/utils/cn';
@@ -115,15 +114,8 @@ function OrganizationSocialLinks({
 function OrganizationHeaderCard({
     organizationDetails,
 }: Pick<OrganizationHeaderProps, 'organizationDetails'>) {
-    const {
-        id,
-        fullName,
-        alias,
-        headquarters,
-        ownedBy,
-        foundedOn,
-        mediaLinks,
-    } = organizationDetails;
+    const { alias, headquarters, ownedBy, foundedOn, mediaLinks } =
+        organizationDetails;
 
     const rows = [
         { label: 'Known as', value: alias },
@@ -148,15 +140,6 @@ function OrganizationHeaderCard({
 
     return (
         <Card className="bg-surface-2 relative w-full gap-0 rounded-xl border-0 p-4 shadow-none">
-            <View className="absolute -top-3 right-4">
-                <SuggestEditDialog
-                    entityType="organizations"
-                    entityId={id}
-                    entityName={fullName}
-                    triggerAriaLabel="Suggest an edit for this organization"
-                />
-            </View>
-
             {rows.map((row, index) => (
                 <OrganizationHeaderRow
                     key={row.label}
