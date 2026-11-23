@@ -17,9 +17,6 @@ const TRIGGER_CLASS =
 const TRIGGER_TEXT_CLASS =
     'text-tone-4 data-[state=active]:text-secondary text-sm font-semibold';
 
-/**
- * Wins / Losses tabs with the method bars under each.
- */
 export function FighterDetailsCardStatsTabs({
     activeTab,
     onTabChange,

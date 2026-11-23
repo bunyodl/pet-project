@@ -7,7 +7,6 @@ import type {
 } from '@/shared/types/branded.type';
 
 export interface EventMediaLinkResponse {
-    // spec gap: the API sends only linkURI and platform here (see reference/api/DIFF.md)
     id?: number;
     platform: string;
     linkURI: URIString;
@@ -23,12 +22,8 @@ export interface OrganizationEventResponse {
     name: string;
     title?: string | null;
     date: DateString | null;
-    // spec gap: wall-clock `HH:MM:SS`, not date-time (see reference/api/DIFF.md);
-    // only tested for presence.
     time: string | null;
-    /** IANA timezone the date/time above are expressed in. Null when never recorded. */
     timezone: string | null;
-    /** Absolute start instant in UTC. When `time` is null it only marks the event day. */
     startsAt: DateTimeString | null;
     location?: string | null;
     posterURI?: URIString | null;

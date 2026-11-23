@@ -61,30 +61,25 @@ export interface FightingRecordFightResponse {
     fighterId: number;
     fighterSlug: string;
     opponentId: number;
-    /** ID of the winner (null for draws/no contests) */
     winnerId?: number | null;
     opponentName: string;
     opponentSlug: string;
     fighterRecordBeforeFight?: string | null;
     opponentRecordBeforeFight?: string | null;
     lead?: string | null;
-    /** Round in which the fight ended (null for draws/cancelled) */
     finishedAtRound?: number | null;
     finishedAtTime?: string | null;
     eventId?: number | null;
     eventName: string;
     eventSlug: string;
     result?: string | null;
-    // spec gap: sent by the API as a numeric string (see reference/api/DIFF.md)
     weight: number | string | null;
     weightClass?: string | null;
     type?: string | null;
     fighterSide1: boolean;
     date?: DateTimeString | null;
     time?: TimeString | null;
-    /** IANA timezone the date/time above are expressed in. Null when never recorded. */
     timezone?: string | null;
-    /** Absolute start instant of the event in UTC. When `time` is null it only marks the event day. */
     startsAt?: DateTimeString | null;
     organizationId?: number | null;
     organizationName?: string | null;
@@ -100,9 +95,7 @@ export interface ScheduledFighterFightResponse {
     isPro: boolean;
     date: DateTimeString | null;
     time: TimeString | DateTimeString | null;
-    /** IANA timezone the date/time above are expressed in. Null when never recorded. */
     timezone: string | null;
-    /** Absolute start instant of the event in UTC. When `time` is null it only marks the event day. */
     startsAt: DateTimeString | null;
     rounds: string | null;
     minutesPerRound: string | null;
@@ -126,31 +119,25 @@ export interface CancelledFightingRecordFightResponse {
     fighterId: number;
     fighterSlug: string;
     opponentId: number;
-    /** ID of the winner (null for cancelled fights) */
     winnerId?: number | null;
     opponentName: string;
     opponentSlug: string;
     fighterRecordBeforeFight?: string | null;
     opponentRecordBeforeFight?: string | null;
     lead?: string | null;
-    /** Always null for cancelled fights */
     finishedAtRound?: number | null;
-    /** Always null for cancelled fights */
     finishedAtTime?: string | null;
     eventId?: number | null;
     eventName: string;
     eventSlug: string;
     result?: string | null;
-    // spec gap: sent by the API as a numeric string (see reference/api/DIFF.md)
     weight?: number | string | null;
     weightClass?: string | null;
     type?: string | null;
     fighterSide1: boolean;
     date?: DateTimeString | null;
     time?: TimeString | null;
-    /** IANA timezone the date/time above are expressed in. Null when never recorded. */
     timezone?: string | null;
-    /** Absolute start instant of the event in UTC. When `time` is null it only marks the event day. */
     startsAt?: DateTimeString | null;
     organizationId?: number | null;
     organizationName?: string | null;

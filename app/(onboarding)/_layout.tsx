@@ -21,6 +21,7 @@ export default function OnboardingLayout() {
                 <Stack.Screen name="intro-1" />
                 <Stack.Screen name="intro-2" />
                 <Stack.Screen name="intro-3" />
+                <Stack.Screen name="welcome" />
             </Stack.Protected>
         </Stack>
     );
