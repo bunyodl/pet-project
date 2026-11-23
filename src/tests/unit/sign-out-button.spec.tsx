@@ -1,26 +1,28 @@
 import { PortalHost } from '@rn-primitives/portal';
 import { onlineManager } from '@tanstack/react-query';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { type ComponentRef, createRef, type ReactNode } from 'react';
-import { View } from 'react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import type { ReactNode } from 'react';
 import { toast } from 'sonner-native';
 
 import { SignOutButton } from '@/features/auth-sign-out';
 
-import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuTrigger,
-} from '@/shared/ui/dropdown-menu';
+import { routes } from '@/shared/config/routes';
 
 import { mockApi } from '@/tests/mocks/mock-api';
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
 
-jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
+const mockReplace = jest.fn();
+
+jest.mock('expo-router', () => ({
+    useRouter: () => ({ replace: mockReplace }),
+}));
+jest.mock('sonner-native', () => ({
+    toast: { error: jest.fn(), custom: jest.fn(), dismiss: jest.fn() },
+}));
 
 const toastError = jest.mocked(toast.error);
-const TITLE = 'Are you sure you want to logout?';
+const toastCustom = jest.mocked(toast.custom);
+const TITLE = 'Sign Out?';
 
 // The app's OverlayProvider also mounts the Toaster, which the toast mock
 // above leaves without parts.
@@ -34,21 +36,23 @@ function Overlays({ children }: { children: ReactNode }) {
 }
 
 const renderButton = () =>
-    renderWithProviders(<SignOutButton variant="mobile" />, {
-        wrapper: Overlays,
-    });
+    renderWithProviders(<SignOutButton />, { wrapper: Overlays });
 
 async function openDialog() {
-    await fireEvent.press(screen.getByRole('button', { name: 'Sign out' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Sign Out' }));
     expect(await screen.findByText(TITLE)).toBeOnTheScreen();
 }
 
-// The dialog's own button comes after the trigger in the tree.
+// The dialog's own button comes after the page button in the tree.
 const confirmButton = () =>
-    screen.getAllByRole('button', { name: /^Sign out|Signing out/ }).at(-1);
+    screen.getAllByRole('button', { name: 'Sign Out' }).at(-1);
 
 describe('SignOutButton', () => {
-    beforeEach(() => toastError.mockClear());
+    beforeEach(() => {
+        toastError.mockClear();
+        toastCustom.mockClear();
+        mockReplace.mockClear();
+    });
 
     it('asks first, and cancelling sends nothing', async () => {
         const api = mockApi();
@@ -57,11 +61,8 @@ describe('SignOutButton', () => {
         await openDialog();
         expect(
             screen.getByText(
-                'You will be signed out of your account. You can sign in again at any time.',
+                'Your follows and saved events stay in your account. You can keep browsing as a guest.',
             ),
-        ).toBeOnTheScreen();
-        expect(
-            screen.getByRole('button', { name: 'Cancel' }),
         ).toBeOnTheScreen();
         expect(api.calls).toHaveLength(0);
 
@@ -73,7 +74,7 @@ describe('SignOutButton', () => {
         expect(api.calls).toHaveLength(0);
     });
 
-    it('signs out once when confirmed', async () => {
+    it('signs out once when confirmed and lands on the profile', async () => {
         const api = mockApi().on('POST', '/auth/sign-out', {
             json: { success: true },
         });
@@ -88,27 +89,24 @@ describe('SignOutButton', () => {
             expect(api.callsTo('POST', '/auth/sign-out')).toHaveLength(1),
         );
         await waitFor(() =>
-            expect(screen.queryByText(TITLE)).not.toBeOnTheScreen(),
+            expect(mockReplace).toHaveBeenCalledWith(routes.me),
         );
         expect(toastError).not.toHaveBeenCalled();
     });
 
-    it('refuses offline: no request, offline message', async () => {
+    it('offline: no dialog, no request, the needs-connection toast', async () => {
         const api = mockApi();
-        onlineManager.setOnline(false);
+        await act(() => onlineManager.setOnline(false));
         await renderButton();
 
-        await openDialog();
-        const confirm = confirmButton();
-        if (confirm) await fireEvent.press(confirm);
+        await fireEvent.press(screen.getByRole('button', { name: 'Sign Out' }));
 
-        await waitFor(() =>
-            expect(toastError).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE),
-        );
+        expect(toastCustom).toHaveBeenCalledTimes(1);
+        expect(screen.queryByText(TITLE)).not.toBeOnTheScreen();
         expect(api.calls).toHaveLength(0);
     });
 
-    it('shows the error when the request fails', async () => {
+    it('shows the error and stays on the page when the request fails', async () => {
         mockApi().on('POST', '/auth/sign-out', {
             status: 500,
             json: { message: 'Server exploded' },
@@ -122,33 +120,6 @@ describe('SignOutButton', () => {
         await waitFor(() =>
             expect(toastError).toHaveBeenCalledWith('Server exploded'),
         );
-    });
-
-    it('in a menu is a menu item that opens the dialog, menu stays', async () => {
-        const probe = createRef<ComponentRef<typeof View>>();
-        await renderWithProviders(
-            <>
-                <View ref={probe} />
-                <DropdownMenu>
-                    <DropdownMenuTrigger aria-label="Open menu" />
-                    <DropdownMenuContent>
-                        <SignOutButton variant="dropdown" />
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </>,
-            { wrapper: Overlays },
-        );
-        jest.spyOn(
-            Object.getPrototypeOf(probe.current),
-            'measure',
-        ).mockImplementation((...args: unknown[]) =>
-            (args[0] as (...values: number[]) => void)(0, 0, 100, 40, 10, 100),
-        );
-
-        await fireEvent.press(screen.getByLabelText('Open menu'));
-        await fireEvent.press(await screen.findByRole('menuitem'));
-
-        expect(await screen.findByText(TITLE)).toBeOnTheScreen();
-        expect(screen.getByRole('menuitem')).toBeOnTheScreen();
+        expect(mockReplace).not.toHaveBeenCalled();
     });
 });
