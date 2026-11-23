@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type Href, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner-native';
 
@@ -32,18 +32,11 @@ export function useProfileSettingsForm() {
     const form = useForm<ProfileSettingsFormData>({
         resolver: zodResolver(profileSettingsSchema),
         defaultValues: FORM_INITIAL_VALUES,
+        values: currentUserQuery.data
+            ? { username: currentUserQuery.data.username, avatar: null }
+            : undefined,
+        resetOptions: { keepDirtyValues: true },
     });
-
-    useEffect(() => {
-        if (!currentUserQuery.data || form.formState.isDirty) {
-            return;
-        }
-
-        form.reset({
-            username: currentUserQuery.data.username,
-            avatar: null,
-        });
-    }, [currentUserQuery.data, form]);
 
     const handleCancel = () => {
         setSubmitError(null);
