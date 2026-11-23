@@ -20,8 +20,25 @@ const biomeBin = path.join(
 
 const fixtures: Record<string, string> = {
     'src/shared/lib/uses-entity.ts': "import { x } from '@/entities/x';",
-    'src/features/a/deep-import.ts': "import { x } from '@/entities/x/api/y';",
+    'src/features/a/deep-api.ts': "import { x } from '@/entities/x/api/y';",
+    'src/features/a/deep-model.ts': "import { x } from '@/entities/x/model/y';",
+    'src/features/a/deep-config.ts':
+        "import { x } from '@/entities/x/config/y';",
+    'src/features/a/deep-types.ts': "import { x } from '@/entities/x/types/y';",
     'src/features/a/barrel-import.ts': "import { x } from '@/entities/x';",
+    'src/widgets/a/deep-feature.ts': "import { x } from '@/features/x/ui/y';",
+    'src/widgets/a/barrel-feature.ts': "import { x } from '@/features/x';",
+    'src/views/a/deep-widget.ts': "import { x } from '@/widgets/x/model/y';",
+    'src/views/a/barrel-widget.ts': "import { x } from '@/widgets/x';",
+    'src/views/a/group-widget-root.ts':
+        "import { x } from '@/widgets/prediction/event-list';",
+    'src/views/a/group-widget-deep.ts':
+        "import { x } from '@/widgets/prediction/event-list/ui/y';",
+    'app/deep-view.ts': "import { x } from '@/views/x/ui/y';",
+    'app/barrel-view.ts': "import { x } from '@/views/x';",
+    'app/group-view-root.ts': "import { x } from '@/views/auth/sign-in';",
+    'app/group-view-deep.ts': "import { x } from '@/views/auth/sign-in/ui/y';",
+    'src/app-shell/a/deep-entity.ts': "import { x } from '@/entities/x/lib/y';",
 };
 
 type Diagnostic = {
@@ -67,16 +84,35 @@ afterAll(() => {
     fs.rmSync(dir, { recursive: true, force: true });
 });
 
+const blocked = [
+    'src/shared/lib/uses-entity.ts',
+    'src/features/a/deep-api.ts',
+    'src/features/a/deep-model.ts',
+    'src/features/a/deep-config.ts',
+    'src/features/a/deep-types.ts',
+    'src/widgets/a/deep-feature.ts',
+    'src/views/a/deep-widget.ts',
+    'src/views/a/group-widget-deep.ts',
+    'app/deep-view.ts',
+    'app/group-view-deep.ts',
+    'src/app-shell/a/deep-entity.ts',
+];
+
+const allowed = [
+    'src/features/a/barrel-import.ts',
+    'src/widgets/a/barrel-feature.ts',
+    'src/views/a/barrel-widget.ts',
+    'src/views/a/group-widget-root.ts',
+    'app/barrel-view.ts',
+    'app/group-view-root.ts',
+];
+
 describe('Feature-Sliced import boundaries (biome.json)', () => {
-    it('rejects shared importing an entity', () => {
-        expect(restricted).toContain('src/shared/lib/uses-entity.ts');
+    it.each(blocked)('rejects %s', file => {
+        expect(restricted).toContain(file);
     });
 
-    it('rejects a feature deep-importing an entity', () => {
-        expect(restricted).toContain('src/features/a/deep-import.ts');
-    });
-
-    it('allows a feature importing an entity barrel', () => {
-        expect(restricted).not.toContain('src/features/a/barrel-import.ts');
+    it.each(allowed)('allows %s', file => {
+        expect(restricted).not.toContain(file);
     });
 });
