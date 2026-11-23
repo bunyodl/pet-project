@@ -1,6 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView } from 'react-native';
 
+import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
+import { EventTopActions, RemindMeSlot } from '@/widgets/event-actions';
 import { EventFightCard } from '@/widgets/event-fight-card';
 import { EventHero } from '@/widgets/event-hero';
 
@@ -15,6 +17,7 @@ import { EventTabs } from './event-tabs';
 
 export function EventScreen({ event }: { event: EventDetailsResponse }) {
     const queryClient = useQueryClient();
+    const { guard, sheetProps } = useAuthGate();
     const { tab, setTab } = useEventTab(event.status === 'finished');
     const { refreshing, onRefresh } = usePullToRefresh(
         () =>
@@ -38,7 +41,11 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     />
                 }
             >
-                <EventHero event={event} />
+                <EventHero
+                    event={event}
+                    actions={<EventTopActions event={event} guard={guard} />}
+                    remindSlot={<RemindMeSlot event={event} guard={guard} />}
+                />
                 <EventTabs
                     tab={tab}
                     onTabChange={setTab}
@@ -49,6 +56,7 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     }}
                 />
             </ScrollView>
+            <AuthGateSheet {...sheetProps} />
         </ScreenEnter>
     );
 }
