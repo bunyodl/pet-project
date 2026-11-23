@@ -1,5 +1,4 @@
-import { Button } from '@/shared/ui/button';
-import { cn } from '@/shared/utils/cn';
+import { Pill } from '@/shared/ui/pill';
 
 type BoutPredictButtonProps = {
     label: string;
@@ -13,21 +12,14 @@ function BoutPredictButton({
     outline,
 }: BoutPredictButtonProps) {
     return (
-        <Button
-            shape="pill"
-            variant={outline ? 'outline' : 'default'}
+        <Pill
+            variant={outline ? 'outline' : 'primary'}
+            size={outline ? 'default' : 'lg'}
             onPress={onPress}
-            className={cn(
-                'w-full',
-                outline ? 'border-primary h-9 bg-transparent' : 'h-11',
-            )}
-            textClassName={cn(
-                'text-caption font-semibold',
-                outline ? 'text-primary-text' : 'text-on-dark',
-            )}
+            className="w-full"
         >
             {label}
-        </Button>
+        </Pill>
     );
 }
 
