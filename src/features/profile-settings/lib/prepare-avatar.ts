@@ -1,6 +1,6 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
-import type { PickedAvatar } from '../model/types/picked-avatar.type';
+import type { PickedAvatar } from '../types/picked-avatar.type';
 import {
     ALLOWED_AVATAR_FORMATS_ERROR_MESSAGE,
     getCroppedAvatarFileName,

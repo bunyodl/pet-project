@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
+import { useSessionPageState } from '@/shared/hooks/use-session-guards';
 import { signInHref } from '@/shared/lib/session/sign-in-href';
-import { useSessionPageState } from '@/shared/lib/session/use-session-guards';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 

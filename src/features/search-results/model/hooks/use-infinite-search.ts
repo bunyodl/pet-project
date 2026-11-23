@@ -17,7 +17,7 @@ import {
 import { formatCompactDateTime } from '@/shared/utils/date-formatters';
 import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
-import type { SearchResultEntity } from '../model/types';
+import type { SearchResultEntity } from '../../types/search-result-entity.type';
 
 const MIN_QUERY_LENGTH = 2;
 

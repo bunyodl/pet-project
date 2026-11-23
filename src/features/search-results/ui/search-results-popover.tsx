@@ -23,7 +23,7 @@ import { useFloatingFit } from '@/shared/ui/popover';
 import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { TypographyP, TypographySmall } from '@/shared/ui/typography';
 
-import type { SearchResultEntity } from '../model/types';
+import type { SearchResultEntity } from '../types/search-result-entity.type';
 import { SearchResultList } from './search-result-list';
 
 const TABS = [

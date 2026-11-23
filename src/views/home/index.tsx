@@ -10,7 +10,7 @@ import { Services } from '@/features/view-services';
 
 import { eventQueryKeys } from '@/entities/event';
 
-import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
+import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 export function HomePage() {
