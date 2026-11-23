@@ -6,9 +6,8 @@ export { useRequireAuth } from '@/shared/hooks/use-require-auth';
 export { authenticatedApiClient } from './api/authenticated-api-client';
 export { requestPasswordReset } from './api/request-password-reset';
 // Hooks
-export { useLeaveAuthFlow } from './hooks/use-leave-auth-flow';
-export { useSignInMethods } from './hooks/use-sign-in-methods';
-export { userQueryKeys } from './model/query-keys';
+export { useLeaveAuthFlow } from './model/hooks/use-leave-auth-flow';
+export { useSignInMethods } from './model/hooks/use-sign-in-methods';
 // Types
 export type { UserDetails } from './types/user-details.type';
 // UI

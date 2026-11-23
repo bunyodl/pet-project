@@ -5,9 +5,9 @@ import { unwrap } from '@/shared/api/unwrap';
 import type {
     GetFighterDetailsRequest,
     GetFighterDetailsResponse,
-} from '../api/contracts/get-fighter-details.contract';
-import { getFighterDetails } from '../api/get-fighter-details.api';
-import { fighterQueryKeys } from '../model/query-keys';
+} from '../../api/contracts/get-fighter-details.contract';
+import { getFighterDetails } from '../../api/get-fighter-details.api';
+import { fighterQueryKeys } from '../query-keys';
 
 export function useGetFighterDetails(
     params: GetFighterDetailsRequest,

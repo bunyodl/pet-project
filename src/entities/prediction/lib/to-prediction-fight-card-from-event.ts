@@ -10,7 +10,7 @@ import type {
     FighterBorderMode,
     PredictionFightCardData,
     PredictionFightCardFighter,
-} from '../model/types/prediction-fight-card-data.type';
+} from '../types/prediction-fight-card-data.type';
 import type { UserEventPrediction } from '../types/user-event-prediction.type';
 import { isUnchosenFighterDimmed } from './is-unchosen-fighter-dimmed';
 

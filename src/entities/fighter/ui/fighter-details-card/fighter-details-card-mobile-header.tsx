@@ -15,7 +15,7 @@ import { TypographyH1, TypographySpan } from '@/shared/ui/typography';
 import { cn } from '@/shared/utils/cn';
 import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
-import { useFighterDetailsCardStats } from '../../hooks/use-fighter-details-card-stats';
+import { useFighterDetailsCardStats } from '../../model/hooks/use-fighter-details-card-stats';
 import type { FighterProfileResponse } from '../../types/fighter-profile-response.type';
 import type { FightingRecordDetailsResponse } from '../../types/fighting-record-details-response.type';
 import { FighterFlag } from '../fighter-flag';

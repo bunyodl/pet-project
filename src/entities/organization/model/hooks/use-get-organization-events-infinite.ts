@@ -6,10 +6,10 @@ import {
     useInfiniteEntityQuery,
 } from '@/shared/hooks/use-infinite-entity-query';
 
-import type { GetOrganizationEventsRequest } from '../api/contracts/get-organization-events.contract';
-import { getOrganizationEvents } from '../api/get-organization-events.api';
-import { organizationQueryKeys } from '../model/query-keys';
-import type { OrganizationEventResponse } from '../types/organization-event-responses.type';
+import type { GetOrganizationEventsRequest } from '../../api/contracts/get-organization-events.contract';
+import { getOrganizationEvents } from '../../api/get-organization-events.api';
+import type { OrganizationEventResponse } from '../../types/organization-event-responses.type';
+import { organizationQueryKeys } from '../query-keys';
 
 interface UseGetOrganizationEventsInfiniteOptions {
     enabled?: boolean;

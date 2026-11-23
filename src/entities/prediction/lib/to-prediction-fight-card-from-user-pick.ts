@@ -7,8 +7,8 @@ import type {
     FighterBorderMode,
     PredictionFightCardData,
     PredictionFightCardFighter,
-} from '../model/types/prediction-fight-card-data.type';
-import type { UserPicksFight } from '../model/types/user-picks-fight.type';
+} from '../types/prediction-fight-card-data.type';
+import type { UserPicksFight } from '../types/user-picks-fight.type';
 import { formatFighterRecord } from './format-fighter-record';
 import { isUnchosenFighterDimmed } from './is-unchosen-fighter-dimmed';
 

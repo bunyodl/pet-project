@@ -8,9 +8,9 @@ import {
 import { ProfileOverview } from '@/widgets/profile-overview';
 
 import { predictionQueryKeys } from '@/entities/prediction';
-import { userQueryKeys } from '@/entities/user';
 
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
+import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 export function ProfilePageBody() {
     const queryClient = useQueryClient();

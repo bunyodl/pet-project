@@ -1,6 +1,6 @@
 import type { FightOutcome } from '@/entities/event';
 
-import type { FighterBorderMode } from '../model/types/prediction-fight-card-data.type';
+import type { FighterBorderMode } from '../types/prediction-fight-card-data.type';
 
 const OUTCOME_BORDER_MAP = {
     won: 'border-fighter-won',

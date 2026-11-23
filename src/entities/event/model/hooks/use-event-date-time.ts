@@ -4,7 +4,7 @@ import {
     type EventDateTime,
     getEventDateTime,
     withLocalTimeSuffix,
-} from './format-event-date-time';
+} from '../../lib/format-event-date-time';
 
 interface EventDateTimeSource {
     date: string | null;

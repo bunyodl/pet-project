@@ -2,8 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { authClient } from '@/shared/lib/session/auth-client';
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
-
-import { userQueryKeys } from '../model/query-keys';
+import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 export function useSignInMethods() {
     return useQuery({

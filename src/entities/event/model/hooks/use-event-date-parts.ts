@@ -4,7 +4,7 @@ import {
     type EventDateParts,
     type EventDateTimeSource,
     getEventDateParts,
-} from './get-event-date-parts';
+} from '../../lib/get-event-date-parts';
 
 export function useEventDateParts(
     event: EventDateTimeSource,
