@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Button } from '@/shared/ui/button';
 import { ListRow } from '@/shared/ui/list-row';
 import { OrgMark } from '@/shared/ui/org-mark';
+import { Pill } from '@/shared/ui/pill';
 import { Progress } from '@/shared/ui/progress';
 import {
     SettingsGroup,
@@ -31,14 +32,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 function FollowPill({ following }: { following: boolean }) {
     return (
-        <Button
-            size="sm"
-            shape="pill"
-            variant={following ? 'outline' : 'default'}
-            aria-pressed={following}
-        >
+        <Pill variant={following ? 'off' : 'primary'} pressed={following}>
             {following ? 'Following' : 'Follow'}
-        </Button>
+        </Pill>
     );
 }
 
