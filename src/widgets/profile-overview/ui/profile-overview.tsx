@@ -16,8 +16,9 @@ interface ProfileOverviewProps {
     footer?: ReactNode;
 }
 
-// The avatar is 70px; web raises it 22% of its height above the card.
-const AVATAR_RAISE = -0.22 * 70;
+const AVATAR_SIZE = 70;
+const AVATAR_RAISE_RATIO = 0.22;
+const AVATAR_RAISE = -AVATAR_RAISE_RATIO * AVATAR_SIZE;
 
 export function ProfileOverview({ footer }: ProfileOverviewProps) {
     const { data: predictionData } = useGetUserPredictionProfile();

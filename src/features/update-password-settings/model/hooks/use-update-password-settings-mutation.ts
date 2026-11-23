@@ -36,9 +36,8 @@ export function useUpdatePasswordSettingsMutation() {
             return result.data.user;
         },
         onSuccess: user => {
-            // The answer's user can lack `username`: the session cache
-            // needs it, so fetch the session again in that case.
-            if (user.username) {
+            const hasUsername = Boolean(user.username);
+            if (hasUsername) {
                 queryClient.setQueryData(userQueryKeys.me(), user);
             } else {
                 void queryClient.invalidateQueries({

@@ -4,8 +4,8 @@ import * as React from 'react';
 import { View } from 'react-native';
 import { withUniwind } from 'uniwind';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { wrapTextChildren } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type Status = 'idle' | 'loading' | 'loaded' | 'error';
 type Size = 'sm' | 'md' | 'lg';

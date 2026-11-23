@@ -5,6 +5,7 @@ import Animated, {
     ReduceMotion,
 } from 'react-native-reanimated';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import {
     BADGE_ICONS,
     type BadgeIconName,
@@ -15,7 +16,6 @@ import {
 } from '@/shared/ui/achievement-badge-palette';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const BURST_MS = 800;
 const BURST_EASING = Easing.bezier(0.2, 0.9, 0.3, 1.25);

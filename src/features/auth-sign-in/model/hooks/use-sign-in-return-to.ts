@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 
 import { AUTH_REDIRECT_QUERY_PARAM } from '@/shared/config/auth';
-import { getSafeRedirectPath } from '@/shared/utils/get-safe-redirect-path';
+import { getSafeRedirectPath } from '@/shared/lib/urls/get-safe-redirect-path';
 
 export function useSignInReturnTo(): string {
     const params = useLocalSearchParams<{

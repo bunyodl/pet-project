@@ -12,6 +12,7 @@ import { SessionProvider } from '@/app-shell/providers/session-provider';
 
 import { authenticatedApiClient } from '@/entities/user/api/authenticated-api-client';
 
+import { getQueryClient } from '@/shared/api/query-client';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import {
     QUERY_CACHE_STORAGE_KEY,
@@ -24,7 +25,6 @@ import {
     endSession,
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
-import { getQueryClient } from '@/shared/utils/query-client';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';

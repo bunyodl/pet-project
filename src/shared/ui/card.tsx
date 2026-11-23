@@ -2,8 +2,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { TextClassContext, wrapTextChildren } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const cardVariants = cva('flex-col gap-3 border p-4', {
     variants: {

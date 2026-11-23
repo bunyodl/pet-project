@@ -1,6 +1,6 @@
 import * as SeparatorPrimitive from '@rn-primitives/separator';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 function Separator({
     className,

@@ -1,4 +1,4 @@
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 
 describe('getValidImageSrc', () => {
     it('returns null for null', () => {

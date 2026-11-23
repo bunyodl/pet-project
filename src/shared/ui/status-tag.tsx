@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const statusTagVariants = cva(
     'rounded-pill h-6.5 flex-row items-center self-start px-2.5',

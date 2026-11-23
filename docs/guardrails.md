@@ -42,6 +42,8 @@ The ownership map is `tasks/OWNERSHIP.md`; decisions are in `tasks/RULINGS.md` (
 - One long-lived branch, `main`. A task branch is `feat|fix|chore/<task-id>-<slug>`; the brief names it. Commit on your branch only: never push, merge, rebase, switch branches or touch other worktrees.
 - The orchestrator opens a PR to `main` and merges it with a merge commit after the gates and an independent review.
 - Once the owner declares the app ready, the web flow applies: a feature branch from `main`, a PR to `dev`, the same branch to `stage`, then `main`, each feeding its variant (`docs/environment.md`).
+- The allow-list JSONs (`src/tests/unit/*-allowlist.json`, `comment-budget.json`, `comment-offenders.json`) merge through `scripts/merge-allowlist.mjs`: stricter wins, exit 1 only on a shape conflict.
+- Enable it once per clone with `git config merge.allowlist.driver "node scripts/merge-allowlist.mjs %O %A %B"` and `git config merge.allowlist.name "architecture allow-lists"`; the work-folder start and ship tools already do.
 
 ## Shell
 

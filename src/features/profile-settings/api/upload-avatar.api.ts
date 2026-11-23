@@ -2,8 +2,8 @@ import { File } from 'expo-file-system';
 
 import { authenticatedApiClient } from '@/entities/user';
 
+import { isErrorResponse } from '@/shared/api/is-error-response';
 import type { APIResponse } from '@/shared/types/api-response';
-import { isErrorResponse } from '@/shared/utils/is-error-response';
 
 import { UPLOAD_DESTINATIONS } from '../config/upload-destinations';
 import type { PickedAvatar } from '../types/picked-avatar.type';

@@ -1,6 +1,6 @@
 import * as LabelPrimitive from '@rn-primitives/label';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 type LabelProps = React.ComponentProps<typeof LabelPrimitive.Text> & {
     className?: string;

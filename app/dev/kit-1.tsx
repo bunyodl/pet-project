@@ -1,4 +1,3 @@
-// biome-ignore-all lint/correctness/noReactNativeRawText: demo-only Caption helper wraps its children in Text
 import { Bell, ChevronRight, Plus, Trophy } from 'lucide-react-native';
 import { type ReactNode, useState } from 'react';
 import { ScrollView, View } from 'react-native';
@@ -60,7 +59,6 @@ const BADGES = [
 ] as const;
 
 const BROKEN_IMAGE = 'https://invalid.example/missing.png';
-// A small inline PNG: the demo needs no network and no asset file.
 const LOCAL_IMAGE =
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAP+SURBVHgB1ZrPTxNBFMff21aspJKFEAMVTXvTSCIe5WK9oRfBg8YTJdEzP/wDhD+AX2ejlCPGKDe9ES54tCYmHrsJSevBSK0NVGxnnLdYs7Q77ezuIO3n4jq73b7v+zEzzCuCAlnOzUgJRjjCPQ48iRzigGCCTjgUxDszAJgBBtuxHtxU+Rg2u2kbvg/TnPEZ7Qa3xkLENBiwPngOLdlDUgFf9/k0q/L5UzC8HosBWxiKhtNuN10F5Ep8WcR0BtoKXIlFcbZhtH4gX+JrIs9T0IYIu9IXo6Ep55jh/A95vl2NJxAwdZQdzrG/CM+nhPFr0BHw2Vg0tEJXtoD8AY/zKt8Sl3HoDAq/fmMi0YuFoxRiMAmdYzxhdoWZPcnYEciVWBY6SwBhRyGcK1bG4QSM392rwG6hYl8PD3ZBT8QAzZiRMIyEGWJS96ufvfsOzz8Uj409udkDC3f6QCdVYOOGgXgdNLLxsdRgPEFjbuNBELbfIuePgCYoZZa2CtL7i+JescxAI3ESoG2v80p4v5b3bpDxmqNgakt/MnyxifdrkACdUdAmQMV4goxXfVYFLQLI+5Q+qlAUaJrVgRYBfjw6+/Yb6CCwAK/er7FjlWEnW4agBBYw+0buyZePLsDyRL/0/pKGWggkgDxInnTj6W0Txq52w8MbUXsVdv28higEEiDL40tm2BZQg65pzI2gUfAtYKPJolW/56GNnCyVgkbBtwCZ5yhlKHXqGU1EYOxKt6d3qeBLgMz7lCZzSfnOZOV+v+u2mqLgZyYjfAmQeczO9d6w9HNkvLM2nPhdnT0LaOb9ByJ9WkEz0mg80jDudz3xLEDm/ddTA6DKXJMoeN3oeRIg8z4VbrPUqYcK2m1toHd73W57EuDm/VaFK4Nqwa2gvW63lQXIvN+qcGXICtrrHz3KAmTeVylcGZRGwwNdDeNeoqAk4P2XfVfv02YtKPMuJxVkPH2nCiSg5QTslqtUuNcGuyAoshV6yFRKS/to0Wr1FH2JczPmt3BlLNztO+Ykej99pwIZg3G+rfLkC5EuNRGPRe76KVwZzt0rCVFdU4TtnzD/kyc52ifTLaHc/HHAtBrv5HP+EC6LdysfQyJOYHaPm2fPcDrcPe1emFesWNRIGHTGzjlfhQ5D2LxO/9qxOqwY1O3Qd1hz8lhG2EjThS2AoiA0LUCHQG3XWu/4X7VQz4l1QCqRjc6ecUObNVesiu44TkI7wvh6rCeUcg41zFf0QDtGgmyqN55wnXCHzodmRE+WGsoWnDb0IxDRViWb3G43/bEHtV9ZhaUQ8f93MYXhom+9ehg1VhKI0hkSQZFckY8zZEm7JcVFV+dkfm5j0dYmBMZmOQqZZobX+AN3xr1nX6IyBgAAAABJRU5ErkJggg==';
 
@@ -81,8 +79,8 @@ function Row({ children }: { children: ReactNode }) {
     );
 }
 
-function Caption({ children }: { children: string }) {
-    return <Text className="text-muted-foreground text-xs">{children}</Text>;
+function Caption({ text }: { text: string }) {
+    return <Text className="text-muted-foreground text-xs">{text}</Text>;
 }
 
 function Buttons() {
@@ -92,7 +90,7 @@ function Buttons() {
         <>
             {VARIANTS.map(variant => (
                 <View key={variant} className="gap-1">
-                    <Caption>{variant}</Caption>
+                    <Caption text={variant} />
                     <Row>
                         <Button variant={variant}>Default</Button>
                         <Button variant={variant} size="sm">
@@ -127,7 +125,7 @@ function Buttons() {
                     </Button>
                 </View>
             ))}
-            <Caption>shapes: default, pill, greyball (sm and default)</Caption>
+            <Caption text="shapes: default, pill, greyball (sm and default)" />
             <Row>
                 <Button variant="outline">Default</Button>
                 <Button variant="outline" shape="pill">
@@ -138,7 +136,7 @@ function Buttons() {
                     Small greyball
                 </Button>
             </Row>
-            <Caption>selectable: tap to toggle selected</Caption>
+            <Caption text="selectable: tap to toggle selected" />
             <Row>
                 <Button
                     variant="selectable"
@@ -151,7 +149,7 @@ function Buttons() {
                     Selected
                 </Button>
             </Row>
-            <Caption>disabled, with icon, with spinner, long text</Caption>
+            <Caption text="disabled, with icon, with spinner, long text" />
             <Row>
                 <Button disabled>Disabled</Button>
                 <Button variant="outline" disabled>

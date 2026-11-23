@@ -2,9 +2,9 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 import { OctagonClip } from './octagon-clip';
 

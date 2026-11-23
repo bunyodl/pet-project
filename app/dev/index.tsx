@@ -1,4 +1,3 @@
-// Way A: the list finds its routes, every app/dev/*.tsx shows up by itself.
 import { type Href, useRouter } from 'expo-router';
 import { Pressable, ScrollView, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

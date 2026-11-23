@@ -7,15 +7,15 @@ import {
     getWatchStreamProviderName,
 } from '@/entities/event';
 
+import { cn } from '@/shared/lib/class-names/cn';
+import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import {
     TypographyH4,
     TypographyH6,
     TypographySmall,
 } from '@/shared/ui/typography';
-import { cn } from '@/shared/utils/cn';
-import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
 
 import type { EventsHubMode } from '../model/use-events-hub-filters';
 

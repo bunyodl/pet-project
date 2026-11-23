@@ -1,4 +1,3 @@
-// biome-ignore-all lint/correctness/noReactNativeRawText: demo-only; StatusBadge wraps its string child in kit Badge, it is not on the lint skip list yet
 import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 
