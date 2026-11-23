@@ -21,7 +21,6 @@ interface PickedAsset {
     width: number;
 }
 
-/** Exact decoded size of a base64 string, without decoding it. */
 export function getBase64ByteLength(base64: string): number {
     const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
     return (base64.length * 3) / 4 - padding;
@@ -37,10 +36,6 @@ async function exportPng(asset: PickedAsset) {
     return image.saveAsync({ format: SaveFormat.PNG, base64: true });
 }
 
-/**
- * Turns the picked (already cropped) photo into the PNG the web uploads:
- * type checked first, at most 1024 px wide, at most 5 MB.
- */
 export async function prepareAvatar(asset: PickedAsset): Promise<PickedAvatar> {
     const name = asset.fileName ?? asset.uri.split('/').pop() ?? '';
     if (!isAllowedAvatarFile({ name, type: asset.mimeType ?? '' })) {
