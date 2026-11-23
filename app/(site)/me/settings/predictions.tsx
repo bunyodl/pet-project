@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { PredictionSettingsPage } from '@/views/prediction-settings';
 
 export default function MeSettingsPredictionsRoute() {
-    return <PlaceholderView title="Prediction Settings" />;
+    return <PredictionSettingsPage />;
 }
