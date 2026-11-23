@@ -10,10 +10,6 @@ interface OrganizationFightweekEventsSliderProps {
     events: OrganizationEventResponse[];
 }
 
-/**
- * Fight week event of the organization page: shows the first event passed in.
- * The parent filters to fight-week events.
- */
 export function OrganizationEventsSlider({
     events,
 }: OrganizationFightweekEventsSliderProps) {

@@ -53,8 +53,6 @@ export function UserDropdown({ signOutSlot }: UserDropdownProps) {
 
     const { username, email, image } = currentUser;
 
-    // The item closes the menu itself; a screen that is already the target
-    // only closes, so `/me` is never stacked twice.
     const goTo = (href: Href, path: string) => () => {
         if (pathname !== path) router.push(href);
     };

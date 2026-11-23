@@ -11,7 +11,6 @@ import { Text } from '@/shared/ui/text';
 
 import type { OrganizationEventResponse } from '../types/organization-event-responses.type';
 
-// Web `basis-[199px] pl-3`: a 187-wide card plus the 12 gap before it.
 const SLIDE_SIZE = 199;
 const SLIDE_GAP = 12;
 
@@ -20,14 +19,10 @@ interface OrganizationUpcomingEventsSliderProps {
     organizationName?: string;
 }
 
-/**
- * Scheduled events of the organization page in a horizontal carousel.
- */
 export function OrganizationUpcomingEventsSlider({
     events,
     organizationName,
 }: OrganizationUpcomingEventsSliderProps) {
-    // The first fight-week event with a banner is shown above, not here.
     const firstFightweekEvent = events.find(
         event => event.bannerURI && isWithinFightweek(event.date),
     );

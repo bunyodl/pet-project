@@ -5,8 +5,7 @@ import { unwrap } from '@/shared/api/unwrap';
 import { getEventPredictionStats } from '../../api/get-event-prediction-stats.api';
 import { predictionQueryKeys } from '../query-keys';
 
-// 60s to match the API-edge s-maxage=60; the edge copy is purged on grading, not per vote.
-const PREDICTION_STATS_STALE_TIME_MS = 1000 * 60;
+const EDGE_CACHE_MS = 1000 * 60;
 const PREDICTION_STATS_REFETCH_INTERVAL_MS = 1000 * 60 * 60;
 
 interface UseGetEventPredictionStatsParam {
@@ -33,7 +32,7 @@ export function useGetEventPredictionStats({
     return useQuery({
         queryKey: predictionQueryKeys.eventStats(eventSlug),
         queryFn: () => fetchEventPredictionStats(eventSlug),
-        staleTime: PREDICTION_STATS_STALE_TIME_MS,
+        staleTime: EDGE_CACHE_MS,
         refetchInterval: enabled ? PREDICTION_STATS_REFETCH_INTERVAL_MS : false,
         refetchIntervalInBackground: false,
         enabled,

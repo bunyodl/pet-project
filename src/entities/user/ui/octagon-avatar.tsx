@@ -20,9 +20,7 @@ const SIZES = {
     },
 } as const;
 
-// Web's octagon (corners cut at 30%) equals the square cut by a square of
-// side 0.7 × √2 × S turned 45° about the centre. React Native has no
-// clip-path, so two `overflow-hidden` views do the cut.
+// React Native has no clip-path: two overflow-hidden views, one turned 45°, cut the corners.
 const DIAMOND_RATIO = 0.7 * Math.SQRT2;
 
 interface OctagonClipProps {

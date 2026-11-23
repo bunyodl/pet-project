@@ -7,9 +7,6 @@ interface StatusBadgeProps {
     className?: string;
 }
 
-/**
- * Destructive status pill (e.g. Cancelled) with semibold label styling.
- */
 export function StatusBadge({ children, className }: StatusBadgeProps) {
     return (
         <Badge

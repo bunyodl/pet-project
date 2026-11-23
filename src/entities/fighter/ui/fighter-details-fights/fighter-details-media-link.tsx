@@ -12,10 +12,6 @@ interface FighterDetailsMediaLinkProps {
     className?: string;
 }
 
-/**
- * Play button for a fight's video: opens the link in the in-app browser, or
- * shows a disabled state when there is no link that can be opened.
- */
 export function FighterDetailsMediaLink({
     mediaLink,
     ariaLabel,

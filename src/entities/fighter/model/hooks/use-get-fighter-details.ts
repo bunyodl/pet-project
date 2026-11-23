@@ -9,6 +9,8 @@ import type {
 import { getFighterDetails } from '../../api/get-fighter-details.api';
 import { fighterQueryKeys } from '../query-keys';
 
+const STALE_TIME_MS = 1000 * 60 * 5;
+
 export function useGetFighterDetails(
     params: GetFighterDetailsRequest,
 ): UseQueryResult<GetFighterDetailsResponse> {
@@ -20,6 +22,6 @@ export function useGetFighterDetails(
             return unwrap(response, 'Failed to fetch fighter details');
         },
         enabled: Boolean(params.fighterSlug),
-        staleTime: 1000 * 60 * 5, // 5 minutes
+        staleTime: STALE_TIME_MS,
     });
 }

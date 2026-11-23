@@ -19,7 +19,6 @@ const StyledImage = withUniwind(Image);
 
 interface OrganizationHeaderProps {
     organizationDetails: OrganizationDetailsResponse;
-    /** Visible about copy for SEO / page body */
     aboutText?: string;
 }
 
@@ -130,7 +129,6 @@ function OrganizationHeaderCard({
             row.value != null && row.value !== '',
     );
 
-    // Only Facebook, Instagram, X, YouTube; a link must also be openable.
     const socialLinks = mediaLinks.filter(
         link =>
             isAllowedSocialPlatform(link.platform) &&
@@ -154,9 +152,6 @@ function OrganizationHeaderCard({
     );
 }
 
-/**
- * Logo, name, about text and details card of the organization page.
- */
 export function OrganizationHeader({
     organizationDetails,
     aboutText,
