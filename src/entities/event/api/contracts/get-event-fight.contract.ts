@@ -1,10 +1,23 @@
 import type {
-    FightDiscipline,
+    FightDetailsResponse,
+    FightingRecordDetailsResponse,
     FightingRecordStatsResponse,
-    FightResult,
 } from '@/entities/fighter';
 
-export interface FightDetailsFighter {
+export interface FightDetailsFighter
+    extends Pick<
+        FightingRecordDetailsResponse,
+        | 'record'
+        | 'stance'
+        | 'slpm'
+        | 'sapm'
+        | 'strAcc'
+        | 'strDef'
+        | 'tdAcc'
+        | 'tdDef'
+        | 'tdAvg'
+        | 'subAvg'
+    > {
     id: number;
     fullName: string | null;
     slug: string | null;
@@ -12,34 +25,27 @@ export interface FightDetailsFighter {
     profilePicURI: string | null;
     height: string | null;
     reach: string | null;
-    stance: string | null;
-    record: string | null;
-    slpm: string | null;
-    sapm: string | null;
-    strAcc: string | null;
-    strDef: string | null;
-    tdAcc: string | null;
-    tdDef: string | null;
-    tdAvg: string | null;
-    subAvg: string | null;
     stats: FightingRecordStatsResponse;
 }
 
-export interface FightWithFighterStats {
-    id: number;
-    discipline: FightDiscipline;
-    isPro: boolean;
-    type: string | null;
-    rounds: string | null;
-    minutesPerRound: string | null;
-    lead: string | null;
-    finishedAtRound: number | null;
-    finishedAtTime: string | null;
-    weight: number | null;
-    weightClass: string | null;
-    isForTitle: boolean;
-    result: FightResult | null;
-    winnerId: number | null;
+export interface FightWithFighterStats
+    extends Pick<
+        FightDetailsResponse,
+        | 'id'
+        | 'discipline'
+        | 'isPro'
+        | 'type'
+        | 'rounds'
+        | 'minutesPerRound'
+        | 'lead'
+        | 'finishedAtRound'
+        | 'finishedAtTime'
+        | 'weight'
+        | 'weightClass'
+        | 'isForTitle'
+        | 'result'
+        | 'winnerId'
+    > {
     fighter1: FightDetailsFighter;
     fighter2: FightDetailsFighter;
 }
