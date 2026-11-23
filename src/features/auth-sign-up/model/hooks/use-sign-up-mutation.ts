@@ -17,7 +17,6 @@ export function useSignUpMutation() {
     return useMutation<SessionUser, Error, { data: SignUpFormData }>({
         meta: { silentError: true },
         mutationFn: async ({ data }) => {
-            // A request with no answer rejects with a TypeError, not a message.
             const result = await authClient.signUp
                 .email({
                     name: data.username,

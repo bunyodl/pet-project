@@ -1,4 +1,3 @@
-// biome-ignore-all lint/correctness/noReactNativeRawText: demo-only; the kit overlay text parts (dialog / alert dialog / sheet titles, descriptions, actions, dropdown items) wrap string children in Text, they are not on the lint skip list yet
 import { type Href, Link } from 'expo-router';
 import {
     Bell,
@@ -65,7 +64,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     );
 }
 
-// Copy of features/auth-sign-out/ui/sign-out-button.tsx on the web.
 function SignOutContent() {
     return (
         <AlertDialogContent>
@@ -147,8 +145,6 @@ function Dialogs() {
     );
 }
 
-// The prediction modal's two cases (R66): a toast and a confirm dialog above
-// a full-screen dialog.
 function FullScreenDialog() {
     const insets = useSafeAreaInsets();
 

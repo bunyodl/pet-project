@@ -1,16 +1,19 @@
 import { Link } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
 export function AuthActions() {
+    const guestHref = isFeatureEnabled('personalize') ? '/personalize' : '/';
+
     return (
         <View className="mt-auto gap-2.5">
             <Link href="/sign-up" asChild>
                 <Button size="cta">Create an Account</Button>
             </Link>
-            <Link href="/" asChild>
+            <Link href={guestHref} asChild>
                 <Button
                     variant="outline"
                     shape="default"
