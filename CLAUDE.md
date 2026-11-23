@@ -76,7 +76,8 @@ Settings `EXPO_PUBLIC_*` in `.env.example` (committed, public Dev values), valid
 
 ## Branch flow
 One long-lived branch `main`. Task branch `feat|fix|chore/gm-###-<slug>`. Commit on it only: never push, merge, rebase, switch branches, touch other worktrees. Orchestrator opens PR to `main`, merge commit, after gates + independent review. Owner declares ready → web flow: feature branch from `main` → PR to `dev` → same branch to `stage` → `main`, each feeds its variant.
-Allow-list JSONs (`src/tests/unit/*-allowlist.json`, `comment-budget.json`, `comment-offenders.json`) merge through `scripts/merge-allowlist.mjs` (stricter wins; exit 1 only on a shape conflict). Enable once per clone: `git config merge.allowlist.driver "node scripts/merge-allowlist.mjs %O %A %B"` and `git config merge.allowlist.name "architecture allow-lists"`; the work-folder start/ship tools already do.
+Allow-list JSONs (`src/tests/unit/*-allowlist.json`, `comment-budget.json`, `comment-offenders.json`) merge through `scripts/merge-allowlist.mjs`: stricter wins, exit 1 only on a shape conflict.
+Enable once per clone: `git config merge.allowlist.driver "node scripts/merge-allowlist.mjs %O %A %B"` and `git config merge.allowlist.name "architecture allow-lists"`; the work-folder start/ship tools already do.
 
 ## Guardrails
 - **Parallel**: one agent per task; brief's task only, own worktree/branch; change only task file's Owned paths, else report. Foreign uncommitted work in worktree, or task marked built by someone else → stop, report. Builders/reviewers never start sub-agents; orchestrator does, logging on board (`tasks/README.md`, work folder) first.
