@@ -16,7 +16,7 @@ installGlobalErrorHandler();
 export default function RootLayout() {
     return (
         <AppProviders>
-            <Stack screenOptions={{ headerShown: false }}>
+            <Stack screenOptions={{ animation: 'none', headerShown: false }}>
                 <Stack.Screen name="(site)" />
                 <Stack.Screen name="(auth)" />
                 <Stack.Screen name="dev" />
