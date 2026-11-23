@@ -65,7 +65,6 @@
     "src/views/event/skeleton.tsx::web-prod": 1,
     "src/views/me/profile-page-skeleton.tsx::task-id": 1,
     "src/views/organization/index.tsx::web-prod": 1,
-    "src/views/route-error/ui/route-error-view.tsx::web-prod": 1,
     "src/widgets/event-hub-table/model/use-events-hub-filters.ts::ruling-id": 1,
     "src/widgets/event-hub-table/model/use-events-hub-filters.ts::web-prod": 2,
     "src/widgets/event-hub-table/ui/event-hub-table-mobile.tsx::block-length": 1,
@@ -82,6 +81,7 @@
     "src/widgets/prediction/profile-picks/model/hooks/use-profile-picks-tab.ts::task-id": 1,
     "src/widgets/prediction/profile-picks/ui/profile-picks-content.tsx::task-id": 1,
     "src/widgets/profile-overview/ui/profile-overview.tsx::web-prod": 1,
+    "src/widgets/route-error/ui/route-error-view.tsx::web-prod": 1,
     "src/widgets/upcoming-events-slider/ui/upcoming-events-slider.tsx::ruling-id": 1,
     "src/widgets/upcoming-events-slider/ui/upcoming-events-slider.tsx::web-prod": 2
 }

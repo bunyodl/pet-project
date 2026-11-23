@@ -1,10 +1,12 @@
 import { Image } from 'expo-image';
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 import { initialsFormatter } from '@/shared/utils/initials-formatter';
+
+import { OctagonClip } from './octagon-clip';
 
 const SIZES = {
     sm: { box: 32, text: 'text-xs', gap: 2, content: 4 },
@@ -19,55 +21,6 @@ const SIZES = {
         content: 4,
     },
 } as const;
-
-// React Native has no clip-path: two overflow-hidden views, one turned 45°, cut the corners.
-const DIAMOND_RATIO = 0.7 * Math.SQRT2;
-
-interface OctagonClipProps {
-    size: number;
-    inset: number;
-    className: string;
-    children?: ReactNode;
-}
-
-function OctagonClip({ size, inset, className, children }: OctagonClipProps) {
-    const diamond = size * DIAMOND_RATIO;
-    const diamondOffset = (size - diamond) / 2;
-
-    return (
-        <View
-            className="absolute overflow-hidden"
-            style={{ top: inset, left: inset, width: size, height: size }}
-        >
-            <View
-                className="absolute overflow-hidden"
-                style={{
-                    top: diamondOffset,
-                    left: diamondOffset,
-                    width: diamond,
-                    height: diamond,
-                    transform: [{ rotate: '45deg' }],
-                }}
-            >
-                <View
-                    className={cn(
-                        'absolute items-center justify-center',
-                        className,
-                    )}
-                    style={{
-                        top: -diamondOffset,
-                        left: -diamondOffset,
-                        width: size,
-                        height: size,
-                        transform: [{ rotate: '-45deg' }],
-                    }}
-                >
-                    {children}
-                </View>
-            </View>
-        </View>
-    );
-}
 
 interface OctagonAvatarProps {
     username: string;
