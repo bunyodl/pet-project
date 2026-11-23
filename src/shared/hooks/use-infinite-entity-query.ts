@@ -1,13 +1,8 @@
 import { type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
 
-import {
-    getLimitForPageOffset,
-    getOffsetBasedNextPageParam,
-} from '@/shared/lib/infinite-query-offset-pagination';
-
-// Default pagination sizes (used as fallbacks)
 const DEFAULT_INITIAL_PAGE_SIZE = 10;
 const DEFAULT_PAGE_SIZE = 5;
+const STALE_TIME_MS = 1000 * 60 * 5;
 
 export interface PaginationParams {
     limit: number;
@@ -15,70 +10,45 @@ export interface PaginationParams {
 }
 
 export interface InfiniteQueryPage<TItem> {
-    /** Array of items for this page */
     data: TItem[];
-    /** Total count of all items (for pagination) */
     totalCount: number;
 }
 
 export interface UseInfiniteEntityQueryOptions<TItem, TParams> {
-    /** Unique query key for caching */
     queryKey: QueryKey;
-    /** Function to fetch data - receives pagination params merged with custom params */
     queryFn: (
         params: TParams & PaginationParams,
     ) => Promise<InfiniteQueryPage<TItem>>;
-    /** Additional params to pass to queryFn (e.g., search query, filters) */
     params?: TParams;
-    /** Whether the query should execute */
     enabled?: boolean;
-    /** Number of items to fetch on first page (default: 10) */
     initialPageSize?: number;
-    /** Number of items to fetch on subsequent pages (default: 5) */
     pageSize?: number;
-    /** Passed to the query; `persist: false` keeps it out of the saved cache */
+    // `persist: false` keeps the query out of the saved cache.
     meta?: { persist?: boolean };
 }
 
 export interface UseInfiniteEntityQueryResult<TItem> {
-    /** Flattened array of all fetched items */
     data: TItem[];
-    /** Whether the initial fetch is loading */
     isLoading: boolean;
-    /** Whether fetching next page */
     isFetchingNextPage: boolean;
-    /** Whether there are more pages to fetch */
     hasNextPage: boolean;
-    /** Function to fetch next page */
     fetchNextPage: () => void;
-    /** Any error that occurred */
     error: Error | null;
-    /** Whether the query is currently fetching (initial or next page) */
     isFetching: boolean;
 }
 
-/**
- * Generic infinite query hook for offset-based pagination.
- * Reusable across different entity types (fighters, organizations, events).
- *
- * TItem is the type of individual items (e.g., SearchResultEntity).
- * The hook returns data as TItem[] (flattened from all pages).
- *
- * @example
- * ```ts
- * const { data, fetchNextPage, hasNextPage } = useInfiniteEntityQuery<SearchResultEntity, { name: string }>({
- *   queryKey: ['fighters', searchQuery],
- *   queryFn: async ({ limit, offset, name }) => {
- *     const response = await getFighters({ name, limit, offset })
- *     return { data: response.data.fighters, totalCount: response.data.fighterCount }
- *   },
- *   params: { name: searchQuery },
- *   enabled: searchQuery.length >= 2,
- *   initialPageSize: 10,
- *   pageSize: 5,
- * })
- * ```
- */
+function getNextOffset<TItem>(
+    lastPage: InfiniteQueryPage<TItem>,
+    allPages: InfiniteQueryPage<TItem>[],
+): number | undefined {
+    const totalFetched = allPages.reduce(
+        (acc, page) => acc + page.data.length,
+        0,
+    );
+
+    return totalFetched >= lastPage.totalCount ? undefined : totalFetched;
+}
+
 export function useInfiniteEntityQuery<TItem, TParams = object>({
     queryKey,
     queryFn,
@@ -93,33 +63,21 @@ export function useInfiniteEntityQuery<TItem, TParams = object>({
 >): UseInfiniteEntityQueryResult<TItem> {
     const query = useInfiniteQuery({
         queryKey,
-        queryFn: async ({ pageParam }) => {
-            const offset = pageParam;
-            const limit = getLimitForPageOffset(
-                offset,
-                initialPageSize,
-                pageSize,
-            );
-
-            return queryFn({
+        queryFn: ({ pageParam }) =>
+            queryFn({
                 ...params,
-                limit,
-                offset,
-            });
-        },
+                limit: pageParam === 0 ? initialPageSize : pageSize,
+                offset: pageParam,
+            }),
         initialPageParam: 0,
-        getNextPageParam: getOffsetBasedNextPageParam,
+        getNextPageParam: getNextOffset,
         enabled,
         meta,
-        staleTime: 1000 * 60 * 5, // 5 minutes
+        staleTime: STALE_TIME_MS,
     });
 
-    // Flatten all pages into a single array
-    const flattenedData: TItem[] =
-        query.data?.pages.flatMap(page => page.data) ?? [];
-
     return {
-        data: flattenedData,
+        data: query.data?.pages.flatMap(page => page.data) ?? [],
         isLoading: query.isLoading,
         isFetchingNextPage: query.isFetchingNextPage,
         hasNextPage: query.hasNextPage,

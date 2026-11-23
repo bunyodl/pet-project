@@ -1,6 +1,6 @@
 import { type QueryClient, useQuery } from '@tanstack/react-query';
 
-import { isErrorResponse } from '@/shared/utils/is-error-response';
+import { unwrap } from '@/shared/api/unwrap';
 
 import { getEventPredictionStats } from '../../api/get-event-prediction-stats.api';
 import { predictionQueryKeys } from '../query-keys';
@@ -23,13 +23,7 @@ async function fetchEventPredictionStats(
         bypassEdgeCache,
     });
 
-    if (isErrorResponse(response)) {
-        throw new Error(
-            response.message || 'Failed to fetch event prediction stats',
-        );
-    }
-
-    return response.data;
+    return unwrap(response, 'Failed to fetch event prediction stats');
 }
 
 export function useGetEventPredictionStats({

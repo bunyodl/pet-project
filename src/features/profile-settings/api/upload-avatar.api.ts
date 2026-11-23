@@ -2,10 +2,10 @@ import { File } from 'expo-file-system';
 
 import { authenticatedApiClient } from '@/entities/user';
 
-import { UPLOAD_DESTINATIONS } from '@/shared/config/upload-destinations';
 import type { APIResponse } from '@/shared/types/api-response';
 import { isErrorResponse } from '@/shared/utils/is-error-response';
 
+import { UPLOAD_DESTINATIONS } from '../config/upload-destinations';
 import type { PickedAvatar } from '../model/types/picked-avatar.type';
 
 const UPLOAD_ERROR_MESSAGE = 'Failed to upload file. Please try again.';

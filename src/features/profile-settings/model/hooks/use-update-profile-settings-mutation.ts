@@ -3,7 +3,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { predictionQueryKeys } from '@/entities/prediction';
 import { userQueryKeys } from '@/entities/user';
 
-import { isAllowedUploadedFileUrl } from '@/shared/config/uploaded-file-hosts';
 import {
     authClient,
     getAuthErrorMessage,
@@ -11,6 +10,7 @@ import {
 import { exists } from '@/shared/utils/exists';
 
 import { uploadAvatar } from '../../api/upload-avatar.api';
+import { isAllowedUploadedFileUrl } from '../../config/uploaded-file-hosts';
 import type { PickedAvatar } from '../types/picked-avatar.type';
 
 export interface UpdateProfileSettingsMutationInput {
