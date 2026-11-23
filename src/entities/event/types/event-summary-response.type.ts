@@ -1,31 +1,11 @@
-import type {
-    DateString,
-    DateTimeString,
-    URIString,
-} from '@/shared/types/branded.type';
+import type { DateTimeString, URIString } from '@/shared/types/branded.type';
 
+import type { EventBaseResponse } from './event-base-response.type';
 import type { EventMediaLinkResponse } from './event-media-link-response.type';
 import type { EventResultsStatus } from './event-results-status.type';
 import type { EventStatus } from './event-status.type';
 
-export interface EventSummaryResponse {
-    id: number;
-    slug: string;
-    fullName: string;
-    name: string;
-    title: string | null;
-    date: DateString | null;
-    time: DateTimeString | null;
-    /** IANA timezone the date/time above are expressed in. Null when never recorded. */
-    timezone: string | null;
-    startsAt: DateTimeString | null;
-    location: string | null;
-    venue: string | null;
-    bannerURI: URIString | null;
-    posterURI: URIString | null;
-    ticketingURI: URIString | null;
-    featured: boolean;
-    tapologyId: string | null;
+export interface EventSummaryResponse extends EventBaseResponse {
     status: EventStatus;
     organizationId: number;
     organizationLogoURI: URIString | null;
@@ -33,7 +13,6 @@ export interface EventSummaryResponse {
     organizationAlias: string;
     organizationSlug: string;
     mediaLinks: EventMediaLinkResponse[];
-    predictionsEnabled: boolean;
     resultsStatus: EventResultsStatus;
     updatedAt: DateTimeString | null;
 }
