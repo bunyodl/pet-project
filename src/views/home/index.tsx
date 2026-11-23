@@ -1,7 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView } from 'react-native';
 
-import { Hero } from '@/widgets/home-hero';
 import { HomeIntro } from '@/widgets/home-intro';
 import { ScheduledEventsSection } from '@/widgets/scheduled-events-section';
 import { GlobalUpcomingEventsSlider } from '@/widgets/upcoming-events-slider';
@@ -38,7 +37,6 @@ export function HomePage() {
                     />
                 }
             >
-                <Hero />
                 <ScheduledEventsSection />
                 <GlobalUpcomingEventsSlider />
                 <HomeIntro />

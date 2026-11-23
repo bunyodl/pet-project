@@ -14,12 +14,17 @@ import {
     type UseInfiniteEntityQueryResult,
     useInfiniteEntityQuery,
 } from '@/shared/hooks/use-infinite-entity-query';
-import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
-import { formatCompactDateTime } from '../../lib/date-formatters';
-import type { SearchResultEntity } from '../../types/search-result-entity.type';
-
-const MIN_QUERY_LENGTH = 2;
+import { MIN_QUERY_LENGTH } from '../../config/search-limits';
+import { toEventResult } from '../../lib/to-event-result';
+import { toFighterResult } from '../../lib/to-fighter-result';
+import { toOrganizationResult } from '../../lib/to-organization-result';
+import type {
+    EventSearchResult,
+    FighterSearchResult,
+    OrganizationSearchResult,
+    SearchResult,
+} from '../../types/search-result.type';
 
 interface UseInfiniteSearchOptions {
     searchQuery: string;
@@ -28,26 +33,26 @@ interface UseInfiniteSearchOptions {
     pageSize?: number;
 }
 
-interface SearchConfig<TParams> {
+interface SearchConfig<TParams, TResult extends SearchResult> {
     queryKey: (query: string) => QueryKey;
     toParams: (query: string) => TParams;
     fetchPage: (
         params: TParams & PaginationParams,
-    ) => Promise<InfiniteQueryPage<SearchResultEntity>>;
+    ) => Promise<InfiniteQueryPage<TResult>>;
 }
 
-function useInfiniteSearch<TParams>(
+function useInfiniteSearch<TParams, TResult extends SearchResult>(
     {
         searchQuery,
         enabled = true,
         initialPageSize,
         pageSize,
     }: UseInfiniteSearchOptions,
-    config: SearchConfig<TParams>,
-): UseInfiniteEntityQueryResult<SearchResultEntity> {
+    config: SearchConfig<TParams, TResult>,
+): UseInfiniteEntityQueryResult<TResult> {
     const query = searchQuery.trim();
 
-    return useInfiniteEntityQuery<SearchResultEntity, TParams>({
+    return useInfiniteEntityQuery<TResult, TParams>({
         queryKey: config.queryKey(query),
         queryFn: config.fetchPage,
         params: config.toParams(query),
@@ -58,7 +63,7 @@ function useInfiniteSearch<TParams>(
     });
 }
 
-const eventsSearch: SearchConfig<{ fullName: string }> = {
+const eventsSearch: SearchConfig<{ fullName: string }, EventSearchResult> = {
     queryKey: eventQueryKeys.search,
     toParams: fullName => ({ fullName }),
     fetchPage: async ({ fullName, limit, offset }) => {
@@ -68,28 +73,18 @@ const eventsSearch: SearchConfig<{ fullName: string }> = {
         );
 
         return {
-            data: page.events.map(event => ({
-                id: event.id,
-                slug: event.slug,
-                title: event.name,
-                subtitle: formatCompactDateTime(event.date, event.time),
-                initials: initialsFormatter(event.fullName),
-                link: `/events/${event.slug}`,
-                imageUrl: event.posterURI ?? event.bannerURI ?? '',
-            })),
+            data: page.events.map(toEventResult),
             totalCount: page.eventCount,
         };
     },
 };
 
-const nameOrNicknameParams = (query: string) => ({
-    name: query,
-    nickname: query,
-});
-
-const fightersSearch: SearchConfig<{ name: string; nickname: string }> = {
+const fightersSearch: SearchConfig<
+    { name: string; nickname: string },
+    FighterSearchResult
+> = {
     queryKey: fighterQueryKeys.search,
-    toParams: nameOrNicknameParams,
+    toParams: query => ({ name: query, nickname: query }),
     fetchPage: async ({ name, nickname, limit, offset }) => {
         const page = unwrap(
             await getFighters({ name, nickname, limit, offset }),
@@ -97,21 +92,16 @@ const fightersSearch: SearchConfig<{ name: string; nickname: string }> = {
         );
 
         return {
-            data: page.fighters.map(fighter => ({
-                id: fighter.id,
-                slug: fighter.slug,
-                title: fighter.fullName,
-                subtitle: fighter.nickname,
-                initials: initialsFormatter(fighter.fullName),
-                link: `/fighters/${fighter.slug}`,
-                imageUrl: fighter.profilePicURI ?? '',
-            })),
+            data: page.fighters.map(toFighterResult),
             totalCount: page.fightersCount,
         };
     },
 };
 
-const organizationsSearch: SearchConfig<{ name: string; alias: string }> = {
+const organizationsSearch: SearchConfig<
+    { name: string; alias: string },
+    OrganizationSearchResult
+> = {
     queryKey: organizationQueryKeys.search,
     toParams: query => ({ name: query, alias: query }),
     fetchPage: async ({ name, alias, limit, offset }) => {
@@ -121,15 +111,7 @@ const organizationsSearch: SearchConfig<{ name: string; alias: string }> = {
         );
 
         return {
-            data: page.organizations.map(org => ({
-                id: org.id,
-                slug: org.slug,
-                title: org.fullName,
-                subtitle: org.alias,
-                initials: initialsFormatter(org.fullName),
-                link: `/organizations/${org.slug}`,
-                imageUrl: org.logoURI ?? '',
-            })),
+            data: page.organizations.map(toOrganizationResult),
             totalCount: page.organizationsCount,
         };
     },

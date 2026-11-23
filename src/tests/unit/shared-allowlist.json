@@ -1,11 +1,9 @@
 {
     "src/shared/api/create-api-response-error.ts": "none",
     "src/shared/hooks/use-carousel-near-end-infinite-scroll.ts": "shared",
-    "src/shared/hooks/use-is-online.ts": "shared",
     "src/shared/hooks/use-password-validation.ts": "shared",
     "src/shared/hooks/use-season-leaderboard.ts": "none",
     "src/shared/lib/dates/month-names.ts": "shared",
-    "src/shared/lib/offline/storage.ts": "shared",
     "src/shared/lib/session/auth-account.ts": "shared",
     "src/shared/lib/session/auth-get-session.ts": "shared",
     "src/shared/lib/session/auth-password.ts": "shared",
