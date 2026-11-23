@@ -8,7 +8,7 @@ export function SignUpIntro() {
     return (
         <View className="gap-2">
             <View className="mb-2 self-start">
-                <Logo variant="wordmark" height={40} />
+                <Logo variant="g" height={40} />
             </View>
             <Typography variant="title" role="heading" aria-level={1}>
                 Create Your Account

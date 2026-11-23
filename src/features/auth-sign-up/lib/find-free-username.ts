@@ -25,7 +25,6 @@ function withSuffix(base: string, digits: string): string {
     return `${base.slice(0, USERNAME_MAX_LENGTH - SUFFIX_LENGTH)}${digits}`;
 }
 
-/** A free username derived from the e-mail, or null when every try is taken. */
 export async function findFreeUsername(
     email: string,
     isAvailable: (username: string) => Promise<boolean>,
