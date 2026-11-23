@@ -1,2 +1,2 @@
-export { ResetPasswordPage } from './reset-password';
-export { ResetPasswordDonePage } from './reset-password-done';
+export { ResetPasswordPage } from './ui/reset-password';
+export { ResetPasswordDonePage } from './ui/reset-password-done';
