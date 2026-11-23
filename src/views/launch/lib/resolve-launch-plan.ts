@@ -6,13 +6,13 @@ type LaunchFacts = {
     introSeen: boolean;
 };
 
-// Web and Expo Go addresses carry a host (exp://host:8081); an app scheme's route follows ://.
-const HOST_ADDRESS = /^(?:https?|exps?):\/\/[^/?#]*(.*)$/i;
-const APP_ADDRESS = /^[a-z][a-z0-9+.-]*:\/\/(.*)$/i;
+const URL_WITH_HOST = /^(?:https?|exps?):\/\/[^/?#]*(.*)$/i;
+const APP_SCHEME_URL = /^[a-z][a-z0-9+.-]*:\/\/(.*)$/i;
 
 function opensAPath(url: string | null): boolean {
     const rest =
-        HOST_ADDRESS.exec(url ?? '')?.[1] ?? APP_ADDRESS.exec(url ?? '')?.[1];
+        URL_WITH_HOST.exec(url ?? '')?.[1] ??
+        APP_SCHEME_URL.exec(url ?? '')?.[1];
     return Boolean(rest?.replace(/[?#].*$/, '').replaceAll('/', ''));
 }
 

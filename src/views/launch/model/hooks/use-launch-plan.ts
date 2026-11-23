@@ -7,9 +7,8 @@ import {
 } from '@/views/launch/lib/resolve-launch-plan';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { useIntroSeen } from '@/shared/lib/first-run/use-intro-seen';
+import { useIntroSeen } from '@/shared/hooks/use-intro-seen';
 
-/** `null` until the link the app opened with and the intro flag are read. */
 export function useLaunchPlan(): LaunchPlan | null {
     const initialUrl = useQuery({
         queryKey: ['launch', 'initial-url'],

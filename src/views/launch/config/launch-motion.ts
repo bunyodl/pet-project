@@ -26,44 +26,44 @@ const draw = Easing.bezierFn(0.5, 0, 0.3, 1);
 const drop = Easing.bezierFn(0.3, 0.7, 0.2, 1);
 const zoom = Easing.bezierFn(0.6, 0, 0.4, 1);
 
-// `at` is a fraction of the 3.6 s cycle; the first frame holds the start value.
-// Every track ends at 0.7, when the zoom-through is over and the cover is gone.
+const TRACKS_END = 0.7;
+
 export const tracks = {
     dashOffset: [
         { at: 0.1, value: 1000 },
         { at: 0.34, value: 0, easing: draw },
-        { at: 0.7, value: 0 },
+        { at: TRACKS_END, value: 0 },
     ],
     fillOpacity: [
         { at: 0.34, value: 0 },
         { at: 0.38, value: 0.9, easing: easeOut },
         { at: 0.48, value: 0.25, easing: easeOut },
-        { at: 0.7, value: 0.25 },
+        { at: TRACKS_END, value: 0.25 },
     ],
     dropY: [
         { at: 0.3, value: 0 },
         { at: 0.36, value: -8, easing: drop },
         { at: 0.42, value: 4, easing: drop },
         { at: 0.48, value: 0, easing: drop },
-        { at: 0.7, value: 0 },
+        { at: TRACKS_END, value: 0 },
     ],
     dropScale: [
         { at: 0.3, value: 1 },
         { at: 0.36, value: 1.06, easing: drop },
         { at: 0.42, value: 0.96, easing: drop },
         { at: 0.48, value: 1, easing: drop },
-        { at: 0.7, value: 1 },
+        { at: TRACKS_END, value: 1 },
     ],
     zoomScale: [
         { at: 0.52, value: 1 },
-        { at: 0.7, value: 24, easing: zoom },
+        { at: TRACKS_END, value: 24, easing: zoom },
     ],
     zoomOpacity: [
         { at: 0.52, value: 1 },
-        { at: 0.7, value: 0, easing: zoom },
+        { at: TRACKS_END, value: 0, easing: zoom },
     ],
     coverOpacity: [
         { at: 0.58, value: 1 },
-        { at: 0.7, value: 0, easing: linear },
+        { at: TRACKS_END, value: 0, easing: linear },
     ],
 } satisfies Record<string, Keyframe[]>;
