@@ -32,18 +32,11 @@ import {
     type SignUpFormData,
     signUpFormSchema,
 } from '../model/schemas/sign-up-form.schema';
+import { TermsSentence } from './terms-sentence';
 import { UsernameAvailabilityHint } from './username-availability-hint';
 
 interface SignUpFormProps {
     socialSignIn?: ReactNode;
-}
-
-function TermsSentence() {
-    return (
-        <Text className="text-secondary text-center text-sm leading-[20px] font-medium">
-            By signing up, you agree to the Terms of Service and Privacy Policy.
-        </Text>
-    );
 }
 
 export function SignUpForm({ socialSignIn }: SignUpFormProps) {
