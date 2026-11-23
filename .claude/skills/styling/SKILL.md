@@ -12,7 +12,7 @@ Tailwind classes via Uniwind. The values are the owner's UI kit (see `docs/redes
 - The kit's names win (`bg-primary`, `text-primary-text`, `bg-ink`, `text-text-muted`, `bg-surface`, `border-divider`, `text-win`, `text-loss`, `bg-scrim`, `text-on-dark`): the block "UI kit colours" in `src/global.css` has them all.
 - Old scales (`surface-1..14`, `line-*`, `tone-*`, `community-*`, `prediction-*`) are legacy: use a kit token, never a new legacy one.
 - A needed token that does not exist: report it; `src/global.css` is edited only by a token task. Light only: no `dark:` classes.
-- A token change goes with `src/tests/unit/global-css-tokens.spec.ts` in the same commit. A new `--text-*` token also goes into `TYPE_STYLES` in `src/shared/utils/cn.ts`, `src/shared/ui/typography-comp.tsx` and `app/dev/tokens.tsx`.
+- A token change goes with `src/tests/unit/global-css-tokens.spec.ts` in the same commit. A new `--text-*` token also goes into `TYPE_STYLES` in `src/shared/lib/class-names/cn.ts`, `src/shared/ui/typography-comp.tsx` and `app/dev/tokens.tsx`.
 
 ## No hard-coded colours
 Every colour is a token class. No hex, `rgb()` or `oklch()` in `className` (`text-[#9DA3AE]`), `style` or a constant. Icon colour comes from a `text-*` class on kit `Icon`. Native needs the value (a lucide `fill`): read the token with `useCSSVariable` and pass it.
@@ -47,7 +47,7 @@ Asymmetric corners, utilities in `src/global.css`:
 Never rebuild a shape from four radius classes.
 
 ## Composing
-- `cn()` from `@/shared/utils/cn` (clsx + tailwind-merge), the caller's `className` last: `cn('rounded-lg bg-card p-4', className)`. It resolves font classes (last wins), type styles against colours, and `rounded-*` against the greyball shapes.
+- `cn()` from `@/shared/lib/class-names/cn` (clsx + tailwind-merge), the caller's `className` last: `cn('rounded-lg bg-card p-4', className)`. It resolves font classes (last wins), type styles against colours, and `rounded-*` against the greyball shapes.
 - A custom utility against a Tailwind class: the CSS cascade decides, not the class order.
 - Variants are `cva`: `variant`, `size`, `shape`, `defaultVariants`. A new look for a kit component is a new kit variant (kit task), never a pile of overrides at the call site. A feature task that needs a missing variant reports it.
 

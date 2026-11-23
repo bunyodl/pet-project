@@ -13,6 +13,12 @@ export interface Env {
 
 const PRODUCTION_API_HOST = 'api.greyball.com';
 
+function variantIsValid(
+    issues: readonly { path?: readonly PropertyKey[] }[],
+): boolean {
+    return issues.every(issue => issue.path?.[0] !== 'EXPO_PUBLIC_APP_VARIANT');
+}
+
 const envSchema = z
     .object({
         EXPO_PUBLIC_API_URL: apiUrl,
@@ -45,12 +51,7 @@ const envSchema = z
             }
         },
         {
-            // Both rules depend on the variant only; run them even when another
-            // variable failed, so one error lists every problem.
-            when: payload =>
-                payload.issues.every(
-                    issue => issue.path?.[0] !== 'EXPO_PUBLIC_APP_VARIANT',
-                ),
+            when: payload => variantIsValid(payload.issues),
         },
     );
 

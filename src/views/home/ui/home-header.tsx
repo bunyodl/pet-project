@@ -8,7 +8,7 @@ import { BellButton } from './bell-button';
 
 export function HomeHeader() {
     return (
-        <View className="flex-row items-start justify-between gap-4 px-4 pt-15">
+        <View className="flex-row items-start justify-between gap-4 px-4">
             <View className="flex-1 gap-1">
                 <Text className="text-body-sm text-text-muted">
                     {formatHeaderDate(new Date())}

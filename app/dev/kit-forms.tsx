@@ -31,6 +31,7 @@ function TextFields() {
     const [email, setEmail] = useState('alex@example.com');
     const [password, setPassword] = useState('hunter22');
     const [wrong, setWrong] = useState('alex@');
+    const [shown, setShown] = useState(false);
 
     return (
         <View className="gap-4">
@@ -53,6 +54,34 @@ function TextFields() {
                 error="Enter a full address, like name@example.com"
                 value={wrong}
                 onChangeText={setWrong}
+            />
+            <TextField
+                label="Email"
+                invalid
+                value={wrong}
+                onChangeText={setWrong}
+            />
+            <TextField
+                label="Password"
+                labelAction={
+                    <Text className="text-body-sm text-primary-text font-medium">
+                        Forgot password?
+                    </Text>
+                }
+                trailing={
+                    <Button
+                        variant="ghost"
+                        shape="default"
+                        className="h-11 px-3"
+                        textClassName="text-body-sm text-primary-text font-medium"
+                        onPress={() => setShown(value => !value)}
+                    >
+                        {shown ? 'Hide' : 'Show'}
+                    </Button>
+                }
+                secureTextEntry={!shown}
+                value={password}
+                onChangeText={setPassword}
             />
             <TextField
                 label="Display Name"
@@ -151,6 +180,7 @@ function Options() {
 function Checks() {
     const [saved, setSaved] = useState(false);
     const [trust, setTrust] = useState(true);
+    const [agreed, setAgreed] = useState(false);
 
     return (
         <View className="gap-2">
@@ -163,6 +193,22 @@ function Checks() {
                 label="Trust this device for 30 days"
                 checked={trust}
                 onCheckedChange={setTrust}
+            />
+            <Checkbox
+                label={
+                    <Text>
+                        I agree to the{' '}
+                        <Text
+                            role="link"
+                            className="text-primary-text"
+                            onPress={() => {}}
+                        >
+                            Terms of Service
+                        </Text>
+                    </Text>
+                }
+                checked={agreed}
+                onCheckedChange={setAgreed}
             />
             <Button size="cta" disabled={!saved}>
                 Continue

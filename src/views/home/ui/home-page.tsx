@@ -6,6 +6,7 @@ import { HomeFeaturedEvent } from '@/widgets/home-featured-event';
 import { eventQueryKeys } from '@/entities/event';
 
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
+import { SafeTop } from '@/shared/ui/safe-top';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 import { HomeHeader } from './home-header';
@@ -28,6 +29,7 @@ export function HomePage() {
                     />
                 }
             >
+                <SafeTop variant="large-title" />
                 <HomeHeader />
                 <HomeSearch />
                 <HomeFeaturedEvent />

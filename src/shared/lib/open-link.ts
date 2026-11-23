@@ -2,6 +2,7 @@ import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 
 const MAILTO_PREFIX = /^mailto:/i;
+const AUTHENTICATOR_URI = /^otpauth:\/\/totp\/\S+$/;
 const SINGLE_ADDRESS = /^[^\s@?,]+@[^\s@?,]+\.[^\s@?,]+$/;
 const HAS_SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 
@@ -14,7 +15,6 @@ function toAbsoluteUrl(trimmed: string): string {
     return trimmed.startsWith('//') ? `https:${trimmed}` : `https://${trimmed}`;
 }
 
-/** The URL to open for an API value, or null when it is not a link. */
 export function getOpenableUrl(
     value: string | null | undefined,
 ): string | null {
@@ -26,6 +26,8 @@ export function getOpenableUrl(
         return SINGLE_ADDRESS.test(address) ? `mailto:${address}` : null;
     }
 
+    if (AUTHENTICATOR_URI.test(trimmed)) return trimmed;
+
     try {
         const url = new URL(toAbsoluteUrl(trimmed));
         const isWeb = url.protocol === 'http:' || url.protocol === 'https:';
@@ -35,7 +37,7 @@ export function getOpenableUrl(
     }
 }
 
-/** Opens a web link in the in-app browser, a mailto: in the mail app. */
+/** Opens a web link in the in-app browser; mailto: and otpauth://totp/ in their own apps. */
 export async function openLink(
     value: string | null | undefined,
 ): Promise<boolean> {
@@ -43,7 +45,7 @@ export async function openLink(
     if (!url) return false;
 
     try {
-        if (url.startsWith('mailto:')) {
+        if (url.startsWith('mailto:') || AUTHENTICATOR_URI.test(url)) {
             await Linking.openURL(url);
         } else {
             await WebBrowser.openBrowserAsync(url);

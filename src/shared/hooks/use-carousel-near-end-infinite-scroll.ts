@@ -22,7 +22,6 @@ export function useCarouselNearEndInfiniteScroll({
             lastVisibleIndex !== null &&
             lastVisibleIndex >= slideCount - NEAR_END_THRESHOLD;
 
-        // isFetchingNextPage is the intentional dedupe guard before fetchNextPage
         if (isNearEnd && hasNextPage && !isFetchingNextPage) {
             fetchNextPage();
         }

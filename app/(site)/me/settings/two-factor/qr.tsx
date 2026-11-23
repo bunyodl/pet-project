@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { TwoFactorQr } from '@/views/two-factor/qr';
 
 export default function SettingsTwoFactorQrRoute() {
-    return <PlaceholderView title="Two-Factor QR Code" />;
+    return <TwoFactorQr />;
 }

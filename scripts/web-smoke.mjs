@@ -19,7 +19,7 @@ const OUT = path.join(root, 'dist-smoke');
 const problems = [];
 const PAGES = 4;
 // Native packages the app loads only outside Expo Go (see
-// src/shared/lib/storage/storage.ts: Expo Go falls back to AsyncStorage).
+// src/shared/lib/offline/storage.ts: Expo Go falls back to AsyncStorage).
 const OUTSIDE_EXPO_GO = new Set([
     'react-native-mmkv',
     'react-native-nitro-modules',
