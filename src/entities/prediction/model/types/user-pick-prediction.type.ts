@@ -1,14 +1,15 @@
-import type { DateTimeString } from '@/shared/types/branded.type';
+import type { Prediction } from '../../types/prediction.type';
 
-import type { PredictedMethod } from '../../config/predicted-methods';
-
-export interface UserPickPrediction {
-    predictedWinnerId: number | null;
-    predictedMethod: PredictedMethod;
-    isWinnerCorrect: boolean | null;
-    isMethodCorrect: boolean | null;
-    isUnderdogPick: boolean | null;
-    xpEarned: number;
+export interface UserPickPrediction
+    extends Pick<
+        Prediction,
+        | 'predictedWinnerId'
+        | 'predictedMethod'
+        | 'isWinnerCorrect'
+        | 'isMethodCorrect'
+        | 'isUnderdogPick'
+        | 'xpEarned'
+        | 'resolvedAt'
+    > {
     isVoided: boolean;
-    resolvedAt: DateTimeString | null;
 }
