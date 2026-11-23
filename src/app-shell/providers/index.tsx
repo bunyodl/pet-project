@@ -9,8 +9,8 @@ import { QueryProvider } from './query-provider';
 import { SafeAreaProvider } from './safe-area-provider';
 import { SessionProvider } from './session-provider';
 
-// The app is light only, whatever the phone's setting.
-Uniwind.setTheme('light');
+const APP_THEME = 'light';
+Uniwind.setTheme(APP_THEME);
 
 export function AppProviders({ children }: { children: ReactNode }) {
     return (

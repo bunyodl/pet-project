@@ -12,7 +12,7 @@ App mirrors prod greyball.com at phone width, slice for slice. Keep slice name, 
 2. **Read all**: every slice file, its tests in `reference/web/src/tests/unit/`, shared hooks/utils it imports. Logic (lock rules, date format, validation) from this code + tests, never memory. `*-mobile.tsx` vs `*-desktop.tsx`: mobile is source. Done: you can list slice states (loading, empty, error, locked, cancelled, signed in/out) and their source.
 3. **Pictures**: screen's reference pictures (`reference/screens/`, `INDEX.md`) show what classes produce at 390 px; code alone does not.
 4. **Translate** with map below.
-5. **Port tests**: each web spec → `src/tests/unit/<same name>.spec.ts(x)`, same cases + expected values. Responses from fixtures `src/tests/fixtures/<entity>/<operation>/<case>.json`. Case impossible on native (DOM, SEO) → drop, name in NOTES. (Feature-only test rule: `CLAUDE.md`.)
+5. **Port tests**: each web spec → `src/tests/unit/<same name>.spec.ts(x)`, same cases + expected values. Responses from fixtures `src/tests/fixtures/<entity>/<operation>/<case>.json`. Case impossible on native (DOM, SEO) → drop, name in NOTES. (Feature-only test rule: `docs/guardrails.md`.)
 6. **Name every difference** beyond the map in task file Verification. Unlisted difference → question in NOTES.
 
 ## Map
@@ -25,7 +25,7 @@ App mirrors prod greyball.com at phone width, slice for slice. Keep slice name, 
 | shadcn/Radix (`@/shared/shadcn-ui/*`) | kit `src/shared/ui` (same file names), only component source; missing component/variant → report, never build in a feature |
 | Text in `<div>`, `<p>`, `<span>` | kit `Text`; SVG icons via kit `Icon` with `lucide-react-native` icon |
 | One `className` with layout + text classes | split: container classes in `className`; text classes (colour, size, weight) in `textClassName` or on `Text` |
-| `localStorage` | MMKV via `src/shared/lib/storage` (plain; AsyncStorage in Expo Go), secure storage (sensitive); `sessionStorage` no equivalent, task file decides |
+| `localStorage` | MMKV via `src/shared/lib/offline/storage.ts` (plain; AsyncStorage in Expo Go), secure storage (sensitive); `sessionStorage` no equivalent, task file decides |
 | `window`, `document`, DOM events, `matchMedia`, clipboard, browser APIs | native equivalent (RN, Expo module). No `*.web.ts(x)`, no `Platform.OS === 'web'` unless task says (preview must run phone's code) |
 | Server components, server prefetch, `Suspense` around data component | client query: entity's TanStack Query hook, skeleton = loading state |
 | Server actions (`'use server'`) | direct API call via API client, same zod schema |
@@ -51,4 +51,4 @@ Idiom not in table: `references/expo/false-friends.md` (native equivalent + gotc
 SEO/web plumbing: page metadata (`metadata`, `generateMetadata`, `buildEntityMetadata`), OpenGraph images, structured data, sitemaps, `robots`, ISR/cache revalidation (`revalidate` exports, `app/api/revalidate`), Google Tag Manager, Turnstile widget. Leave their imports/props out entirely.
 
 ## Contract
-Contract rules: `CLAUDE.md` (API contract), `reference/api/DECISIONS.md` rule 1; web repo is prod code, prod API is contract. Calls go to dev API (`EXPO_PUBLIC_API_URL`); ported code never calls `api.greyball.com` (exceptions: `task` skill rule 8). Dev-only response shapes unused; dev/prod breaking difference → NOTES, no workaround. Native has no origin: absolute base URL from config; relative `fetch('/api/...')` from web fails.
+Contract rules: `docs/api-contract.md`, `reference/api/DECISIONS.md` rule 1; web repo is prod code, prod API is contract. Calls go to dev API (`EXPO_PUBLIC_API_URL`); ported code never calls `api.greyball.com` (exceptions: `task` skill rule 8). Dev-only response shapes unused; dev/prod breaking difference → NOTES, no workaround. Native has no origin: absolute base URL from config; relative `fetch('/api/...')` from web fails.

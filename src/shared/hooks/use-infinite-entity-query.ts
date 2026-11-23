@@ -23,7 +23,6 @@ export interface UseInfiniteEntityQueryOptions<TItem, TParams> {
     enabled?: boolean;
     initialPageSize?: number;
     pageSize?: number;
-    // `persist: false` keeps the query out of the saved cache.
     meta?: { persist?: boolean };
 }
 

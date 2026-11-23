@@ -9,8 +9,6 @@ interface HermesGlobal {
     };
 }
 
-// Errors thrown outside rendering. The ErrorBoundary only sees render errors.
-// Crash reporting (GM-501) hooks in here.
 export function installGlobalErrorHandler(): void {
     if (Platform.OS === 'web') return;
 

@@ -10,18 +10,13 @@ const ACTION_FAILED_MESSAGE = 'Something went wrong. Please try again.';
 
 declare module '@tanstack/react-query' {
     interface Register {
-        // `persist: false` keeps a query out of the saved copy on the phone.
         queryMeta: { persist?: boolean; errorToast?: string };
-        // `silentError: true`: the caller shows the failure itself.
         mutationMeta: { silentError?: boolean };
     }
 }
 
 export function makeQueryClient(): QueryClient {
     return new QueryClient({
-        // A failed action always tells the user, unless the mutation handles
-        // its own error. A failed query toasts only with `meta.errorToast`;
-        // others show their screen's error state.
         queryCache: new QueryCache({
             onError: (error, query) => {
                 const fallback = query.meta?.errorToast;
@@ -43,12 +38,9 @@ export function makeQueryClient(): QueryClient {
             queries: {
                 staleTime: QUERY_STALE_TIME_MS,
                 retry: 1,
-                // Saved queries come back after a restart; the client must not
-                // collect them before the saved copy itself expires.
                 gcTime: QUERY_CACHE_MAX_AGE_MS,
             },
-            // 'always': offline, the action runs and fails at once. The
-            // default would pause it and run it later, a hidden queue.
+            // 'always': offline, an action fails at once instead of waiting in TanStack's paused queue.
             mutations: { networkMode: 'always', retry: 0 },
         },
     });

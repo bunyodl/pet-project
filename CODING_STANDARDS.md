@@ -23,10 +23,7 @@ Builders read before final `pnpm verify`; reviewers judge the diff by it. `CLAUD
 - At most 150 lines per file outside the kit. A longer file is two jobs: split it.
 
 ## Effects and timers
-- No `useEffect` for derived state (compute it in render), for events (use the handler), or for data loading (use the query layer, `QueryCache` callbacks, route guards).
-- An effect is allowed only for a real external subscription (keyboard, back button, focus, network) or an animation. Wrap each kind in one named hook and clean up listeners and timers.
-- A timer is for real time only: debounce, network timeout, backoff, schedule. Never wait for something that can signal, never patch a design mismatch, no `requestAnimationFrame` fix.
-- React Compiler is on: no manual `useMemo` or `useCallback` outside worklet code.
+- Rules for `useEffect`, timers and `useMemo` / `useCallback`: `docs/effects-and-timers.md`.
 
 ## React Native
 - Preview runs the same code as the phone: no `*.web.ts(x)`, no `Platform.OS === 'web'` unless the task says; no `window`, `document`, `localStorage`.
