@@ -5,7 +5,6 @@ import { Pressable, View } from 'react-native';
 import { GreyballLogo } from '@/shared/assets/svg/greyball-logo';
 import { OfflineBanner } from '@/shared/ui/offline-banner';
 
-/** Frame of the auth screens: no header or bar, centred logo on top. */
 export function AuthShell({ children }: { children: ReactNode }) {
     return (
         <View className="bg-background pt-safe flex-1">

@@ -307,7 +307,6 @@ const LONG_TEXT =
     'Fight week starts on Monday with open workouts, the press conference ' +
     'on Thursday and the weigh-ins on Friday morning before the main card.';
 
-// Recorded in the proof table: native support of these is checked there.
 const MISC = [
     'size-10 bg-primary',
     'flex-row gap-2',

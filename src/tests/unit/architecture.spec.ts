@@ -81,9 +81,6 @@ const taskIdFiles = [
     'src/tests/unit/with-slot.spec.ts',
     'src/views/event/skeleton.tsx',
     'src/views/me/profile-page-skeleton.tsx',
-    'src/widgets/header/ui/header-auth.tsx',
-    'src/widgets/prediction/profile-picks/model/hooks/use-profile-picks-tab.ts',
-    'src/widgets/prediction/profile-picks/ui/profile-picks-content.tsx',
 ];
 
 const taskIdPattern = /GM-\d+/;
