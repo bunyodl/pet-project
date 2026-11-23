@@ -1,7 +1,10 @@
+import * as Clipboard from 'expo-clipboard';
 import { CircleAlert } from 'lucide-react-native';
+import { Pressable } from 'react-native';
 
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
+import { showToast } from '@/shared/ui/show-toast';
 import { Text } from '@/shared/ui/text';
 
 type ServerErrorEmptyStateProps = {
@@ -15,6 +18,11 @@ function ServerErrorEmptyState({
     onRetry,
     onContactSupport,
 }: ServerErrorEmptyStateProps) {
+    const copyCode = async () => {
+        await Clipboard.setStringAsync(errorCode);
+        showToast({ message: 'Copied' });
+    };
+
     return (
         <EmptyState
             tone="error"
@@ -28,12 +36,15 @@ function ServerErrorEmptyState({
                     Contact Support
                 </Button>
             ) : null}
-            <Text
-                selectable
-                className="text-caption text-text-muted text-center"
+            <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Copy error code"
+                onPress={copyCode}
             >
-                {`Error code · ${errorCode}`}
-            </Text>
+                <Text className="text-caption text-text-muted text-center">
+                    {`Error code · ${errorCode}`}
+                </Text>
+            </Pressable>
         </EmptyState>
     );
 }
