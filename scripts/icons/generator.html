@@ -23,7 +23,7 @@
     ];
     const GLYPH_W = 380;
     const GLYPH_H = 305;
-    // The launch splash: a 150 x 120 pt white glyph on an image drawn at 200 pt wide.
+    // The launch splash: a 130 x 104 pt white glyph on an image drawn at 200 pt wide.
     const SPLASH_IMAGE_PT = 200;
     const MARK_W = 51;
     const MARK_H = 40;
@@ -93,9 +93,9 @@
         } else if (kind === 'mono') {
             drawMark(ctx, 512, 512, 420, '#ffffff');
         } else if (kind === 'splash') {
-            drawGlyph(ctx, 150, 120);
+            drawGlyph(ctx, 130, 104);
             if (variant !== 'production') {
-                drawPill(ctx, { ...PILLS[variant], fill: variant === 'dev' ? '#ffffff' : PILLS[variant].fill, text: '#130D0C' }, 915);
+                drawPill(ctx, { ...PILLS[variant], fill: variant === 'dev' ? '#ffffff' : PILLS[variant].fill, text: '#130D0C' }, 880);
             }
         } else if (variant === 'production') {
             drawMark(ctx, 512, 512, 420, BLUE);
