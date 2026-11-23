@@ -1,11 +1,12 @@
 import { type ComponentProps, useState } from 'react';
 
+import { TextField } from '@/shared/ui/text-field';
+
 import { ForgotPasswordLink } from './forgot-password-link';
 import { ShowPasswordButton } from './show-password-button';
-import { SignInField } from './sign-in-field';
 
 type SignInPasswordFieldProps = Omit<
-    ComponentProps<typeof SignInField>,
+    ComponentProps<typeof TextField>,
     'label' | 'labelAction' | 'trailing' | 'secureTextEntry'
 >;
 
@@ -13,8 +14,10 @@ export function SignInPasswordField(props: SignInPasswordFieldProps) {
     const [shown, setShown] = useState(false);
 
     return (
-        <SignInField
+        <TextField
             label="Password"
+            containerClassName="gap-2"
+            labelClassName="leading-[1.21]"
             labelAction={<ForgotPasswordLink />}
             trailing={
                 <ShowPasswordButton
@@ -28,7 +31,6 @@ export function SignInPasswordField(props: SignInPasswordFieldProps) {
             autoComplete="current-password"
             textContentType="password"
             returnKeyType="go"
-            className="pr-13"
             {...props}
         />
     );
