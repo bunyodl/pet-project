@@ -15,10 +15,6 @@ import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
 import { Text, type TextProps } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
-// Based on React Native Reusables' Uniwind alert dialog; overlay, content,
-// header and footer look like the dialog's. No close button, an overlay
-// press does nothing; Android back closes it like Cancel (the primitive).
-
 const AlertDialog = AlertDialogPrimitive.Root;
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 const AlertDialogPortal = AlertDialogPrimitive.Portal;
@@ -79,25 +75,37 @@ function AlertDialogTitle({ className, ...props }: TextProps) {
         <AlertDialogPrimitive.Title asChild>
             <Text
                 role="heading"
-                className={cn('text-lg font-semibold', className)}
+                className={cn('text-card-title font-bold', className)}
                 {...props}
             />
         </AlertDialogPrimitive.Title>
     );
 }
 
-function AlertDialogAction(props: ButtonProps) {
+function AlertDialogAction({ className, ...props }: ButtonProps) {
     return (
         <AlertDialogPrimitive.Action asChild>
-            <Button variant="secondary" {...props} />
+            <Button
+                variant="destructive"
+                size="xl"
+                shape="greyball"
+                className={cn('bg-loss active:bg-loss/90 flex-1', className)}
+                {...props}
+            />
         </AlertDialogPrimitive.Action>
     );
 }
 
-function AlertDialogCancel(props: ButtonProps) {
+function AlertDialogCancel({ className, ...props }: ButtonProps) {
     return (
         <AlertDialogPrimitive.Cancel asChild>
-            <Button variant="outline" {...props} />
+            <Button
+                variant="outline"
+                size="xl"
+                shape="greyball"
+                className={cn('flex-1 shadow-none', className)}
+                {...props}
+            />
         </AlertDialogPrimitive.Cancel>
     );
 }
