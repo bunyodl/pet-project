@@ -21,7 +21,7 @@ export function EventWatchRow({ platform, linkURI }: EventWatchRowProps) {
             onPress={() => void openLink(linkURI)}
             className="border-border min-h-11 flex-row items-center gap-3 rounded-lg border px-3.5 py-3 active:opacity-70"
         >
-            <View className="bg-surface size-10 items-center justify-center rounded-md">
+            <View className="bg-surface size-10 items-center justify-center rounded-[10px]">
                 <Icon as={Tv} className="text-ink size-5" />
             </View>
             <View className="flex-1">
