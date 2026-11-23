@@ -6,5 +6,5 @@ export default function DevLayout() {
     if (!isDevRoutesEnabled()) {
         return <Redirect href="/" />;
     }
-    return <Stack screenOptions={{ headerShown: false }} />;
+    return <Stack screenOptions={{ animation: 'none', headerShown: false }} />;
 }

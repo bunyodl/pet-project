@@ -80,7 +80,6 @@ const taskIdFiles = [
     'src/views/event/skeleton.tsx',
     'src/views/me/profile-page-skeleton.tsx',
     'src/widgets/header/ui/header-auth.tsx',
-    'src/widgets/header/ui/menu-auth-button.tsx',
     'src/widgets/prediction/profile-picks/model/hooks/use-profile-picks-tab.ts',
     'src/widgets/prediction/profile-picks/ui/profile-picks-content.tsx',
 ];

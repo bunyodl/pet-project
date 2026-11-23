@@ -16,6 +16,7 @@ import {
 
 import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
 import { HeroBackgroundDecor } from '@/shared/ui/hero-background-decor';
+import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { isNotFoundError } from '@/shared/utils/handle-api-error';
 
 import { EventDetailsPageSkeleton } from './skeleton';
@@ -33,20 +34,27 @@ export function EventDetailsPage({ event }: EventDetailsPageProps) {
     const { refreshing, onRefresh } = usePullToRefresh(refetchEvent);
 
     return (
-        <ScrollView
-            className="bg-background"
-            contentContainerClassName="z-20 flex-col gap-10 px-6"
-            refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-            }
-        >
-            <View className="relative">
-                <HeroBackgroundDecor className="-top-48 left-1/2 -z-10 w-full max-w-100 shrink-0 -translate-x-1/2 overflow-visible" />
-                {event.status === 'cancelled' && <EventCancellationBanner />}
-                <EventDetailsCard eventDetails={event} />
-            </View>
-            <EventFightsResultList event={event} />
-        </ScrollView>
+        <ScreenEnter>
+            <ScrollView
+                className="bg-background"
+                contentContainerClassName="z-20 flex-col gap-10 px-6"
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                    />
+                }
+            >
+                <View className="relative">
+                    <HeroBackgroundDecor className="-top-48 left-1/2 -z-10 w-full max-w-100 shrink-0 -translate-x-1/2 overflow-visible" />
+                    {event.status === 'cancelled' && (
+                        <EventCancellationBanner />
+                    )}
+                    <EventDetailsCard eventDetails={event} />
+                </View>
+                <EventFightsResultList event={event} />
+            </ScrollView>
+        </ScreenEnter>
     );
 }
 

@@ -22,6 +22,7 @@ import {
 
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
+import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { isNotFoundError } from '@/shared/utils/handle-api-error';
 
 import { OrganizationDetailsSkeleton } from './skeleton';
@@ -166,22 +167,24 @@ function OrganizationContent({
         }) ?? undefined;
 
     return (
-        <OrganizationPreviousEventsTable
-            organizationSlug={slug}
-            refreshControl={refreshControl}
-            ListHeaderComponent={
-                <View className="flex-col gap-8">
-                    <OrganizationHeader
-                        organizationDetails={organizationDetails}
-                        aboutText={aboutText}
-                    />
-                    <OrganizationEventsSlider events={fightweekEvents} />
-                    <OrganizationUpcomingEventsSlider
-                        events={scheduledEvents}
-                        organizationName={organizationDetails.alias}
-                    />
-                </View>
-            }
-        />
+        <ScreenEnter>
+            <OrganizationPreviousEventsTable
+                organizationSlug={slug}
+                refreshControl={refreshControl}
+                ListHeaderComponent={
+                    <View className="flex-col gap-8">
+                        <OrganizationHeader
+                            organizationDetails={organizationDetails}
+                            aboutText={aboutText}
+                        />
+                        <OrganizationEventsSlider events={fightweekEvents} />
+                        <OrganizationUpcomingEventsSlider
+                            events={scheduledEvents}
+                            organizationName={organizationDetails.alias}
+                        />
+                    </View>
+                }
+            />
+        </ScreenEnter>
     );
 }
