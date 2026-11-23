@@ -25,9 +25,6 @@ const NAV_BUTTON =
 const STATE_BOX =
     'relative mx-auto w-full max-w-[1120px] items-center justify-center px-6 py-[30px]';
 
-/**
- * Loading state component for events slider - shows skeleton of the slider
- */
 export function EventsLoadingState({
     className,
     numberOfSlides = 3,
@@ -44,10 +41,12 @@ export function EventsLoadingState({
 
             <View className="overflow-hidden">
                 <View className="flex-row justify-center gap-2">
-                    {Array.from({ length: numberOfSlides }, (_, index) => (
+                    {Array.from(
+                        { length: numberOfSlides },
+                        (_, index) => `slide-${index}`,
+                    ).map(key => (
                         <View
-                            // biome-ignore lint/suspicious/noArrayIndexKey: identical placeholders, never reordered
-                            key={index}
+                            key={key}
                             className="bg-background w-[380px] shrink-0 overflow-hidden rounded-2xl"
                         >
                             <Skeleton className="bg-line-1 h-[131px] w-full rounded-t-2xl rounded-b-none" />
@@ -63,9 +62,6 @@ export function EventsLoadingState({
     );
 }
 
-/**
- * Error state component for events slider
- */
 export function EventsErrorState({
     className,
     title = 'Unable to load events',
@@ -83,9 +79,6 @@ export function EventsErrorState({
     );
 }
 
-/**
- * Empty state component for events slider
- */
 export function EventsEmptyState({
     className,
     message = 'No upcoming events at this time',

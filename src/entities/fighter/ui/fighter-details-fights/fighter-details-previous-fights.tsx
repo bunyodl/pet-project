@@ -17,7 +17,6 @@ interface FighterDetailsPreviousFightsProps {
 
 const INITIAL_VISIBLE_FIGHTS = 12;
 
-/** A record's previous fights, newest first, 12 shown until "Show more". */
 export function FighterDetailsPreviousFights({
     title,
     fights,

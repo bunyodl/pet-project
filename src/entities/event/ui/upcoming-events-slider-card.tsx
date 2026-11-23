@@ -19,9 +19,6 @@ interface UpcomingEventsSliderCardProps {
     event: EventSummaryResponse;
 }
 
-/**
- * Card component for displaying a single event in the upcoming events slider
- */
 export function UpcomingEventsSliderCard({
     event,
 }: UpcomingEventsSliderCardProps) {

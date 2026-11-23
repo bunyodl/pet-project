@@ -16,9 +16,6 @@ interface EventsSliderCardProps {
     priority?: boolean;
 }
 
-/**
- * Card component for displaying a single event in the events slider
- */
 export function EventsSliderCard({
     event,
     priority = false,

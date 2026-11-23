@@ -1,4 +1,3 @@
-// API
 export type {
     GetEventDetailsRequest,
     GetEventDetailsResponse,
@@ -13,7 +12,6 @@ export { getEventFight } from './api/get-event-fight.api';
 export { getEvents } from './api/get-events.api';
 export { getWatchStreamMediaLink } from './lib/client-links/get-watch-stream-media-link';
 export { getWatchStreamProviderName } from './lib/client-links/get-watch-stream-provider-name';
-// Lib
 export { findOpenFightIndex } from './lib/find-open-fight-index';
 export {
     formatEventDateTime,
@@ -48,12 +46,10 @@ export {
     useEventDateTime,
     useLocalEventDateTime,
 } from './model/hooks/use-event-date-time';
-// Hooks
 export { useGetEventDetails } from './model/hooks/use-get-event-details';
 export { useGetEventFight } from './model/hooks/use-get-event-fight';
 export { useGetEventsInfinite } from './model/hooks/use-get-events-infinite';
 export { eventQueryKeys } from './model/query-keys';
-// Types
 export type { EventCardType } from './types/event-card-type.type';
 export type { EventDetailsResponse } from './types/event-details-response.type';
 export type { EventFightCardResponse } from './types/event-fight-card-response.type';
@@ -61,7 +57,6 @@ export type { EventMediaLinkResponse } from './types/event-media-link-response.t
 export type { EventResultsStatus } from './types/event-results-status.type';
 export type { EventStatus } from './types/event-status.type';
 export type { EventSummaryResponse } from './types/event-summary-response.type';
-// UI
 export { BoutCard } from './ui/bout-card/bout-card';
 export { EventCancellationBanner } from './ui/event-cancellation-banner';
 export { EventDateBadge } from './ui/event-date-badge';

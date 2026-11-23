@@ -10,9 +10,7 @@ import { Text } from '@/shared/ui/text';
 
 interface SessionGateProps {
     children: ReactNode;
-    /** Only signed-in visitors see the children; the rest pass through. */
     required: boolean;
-    /** Shown while the session check runs, e.g. the page's skeleton. */
     fallback?: ReactNode;
 }
 
