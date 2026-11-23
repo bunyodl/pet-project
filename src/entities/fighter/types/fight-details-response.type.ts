@@ -18,7 +18,6 @@ export interface FightDetailsResponse {
     isForTitle: boolean;
     title: string | null;
     lead: string | null;
-    /** Round in which the fight ended (null for draws/cancelled) */
     finishedAtRound: number | null;
     finishedAtTime: string | null;
     rounds: string | null;
@@ -28,7 +27,6 @@ export interface FightDetailsResponse {
     weight: number | null;
     weightClass: string | null;
     result: FightResult | null;
-    /** ID of the winning fighter (null for draws/no contests) */
     winnerId: number | null;
     fighter1Card: FightFighterCardResponse;
     fighter2Card: FightFighterCardResponse;

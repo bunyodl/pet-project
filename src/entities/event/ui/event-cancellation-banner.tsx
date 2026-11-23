@@ -9,9 +9,6 @@ interface EventCancellationBannerProps {
     className?: string;
 }
 
-/**
- * Full-width notice shown on the event detail page when the event is cancelled.
- */
 export function EventCancellationBanner({
     className,
 }: EventCancellationBannerProps) {

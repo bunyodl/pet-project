@@ -23,7 +23,6 @@ interface FighterPreviousFightRowMobileProps {
     isCancelled: boolean;
 }
 
-/** A previous fight row; pressing it (not a link) expands the details. */
 export function FighterPreviousFightRowMobile({
     fight,
     result,
