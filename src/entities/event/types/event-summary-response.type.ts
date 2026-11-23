@@ -18,7 +18,6 @@ export interface EventSummaryResponse {
     time: DateTimeString | null;
     /** IANA timezone the date/time above are expressed in. Null when never recorded. */
     timezone: string | null;
-    /** Absolute start instant in UTC. Derive the prediction lock from this. */
     startsAt: DateTimeString | null;
     location: string | null;
     venue: string | null;

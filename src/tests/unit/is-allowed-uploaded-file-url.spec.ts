@@ -1,4 +1,4 @@
-import { isAllowedUploadedFileUrl } from '@/shared/config/uploaded-file-hosts';
+import { isAllowedUploadedFileUrl } from '@/features/profile-settings/config/uploaded-file-hosts';
 
 describe('isAllowedUploadedFileUrl', () => {
     it('accepts https URLs from allowed Greyball S3 hosts', () => {

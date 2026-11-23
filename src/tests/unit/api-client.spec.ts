@@ -252,7 +252,7 @@ describe('apiClient Content-Type', () => {
         const fetchMock = mockFetch();
         const { apiClient } = loadClient();
 
-        await apiClient('/support-request', { method, body: '{}' });
+        await apiClient('/example-post', { method, body: '{}' });
 
         expect(sentHeaders(fetchMock).get('Content-Type')).toBe(
             'application/json',
@@ -288,7 +288,7 @@ describe('apiClient Content-Type', () => {
         const fetchMock = mockFetch();
         const { apiClient } = loadClient();
 
-        await apiClient('/support-request', {
+        await apiClient('/example-post', {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain' },
         });
@@ -304,7 +304,7 @@ describe('apiClient Origin', () => {
             const fetchMock = mockFetch();
             const { apiClient } = loadClient();
 
-            await apiClient('/support-request', { method });
+            await apiClient('/example-post', { method });
 
             expect(sentHeaders(fetchMock).get('Origin')).toBe(DEV_WEB_ORIGIN);
         },
@@ -326,7 +326,7 @@ describe('apiClient Origin', () => {
         const fetchMock = mockFetch();
         const { apiClient } = loadClient();
 
-        await apiClient('/support-request', {
+        await apiClient('/example-post', {
             method: 'POST',
             headers: { Origin: 'https://other.example.com' },
         });
@@ -342,7 +342,7 @@ describe('apiClient Origin', () => {
         const { apiClient } = loadClient();
 
         await expect(
-            apiClient('/support-request', { method: 'POST' }),
+            apiClient('/example-post', { method: 'POST' }),
         ).rejects.toThrow(
             'EXPO_PUBLIC_WEB_ORIGIN environment variable is not configured',
         );
@@ -501,12 +501,12 @@ describe('apiClient error reporting', () => {
         const { apiClient, report } = loadClient();
 
         const error = await captureError(
-            apiClient('/support-request', { method: 'POST' }),
+            apiClient('/example-post', { method: 'POST' }),
         );
 
         expect(report).toHaveBeenCalledTimes(1);
         expect(report).toHaveBeenCalledWith(error, {
-            endpoint: '/support-request',
+            endpoint: '/example-post',
             status: 500,
             method: 'POST',
         });

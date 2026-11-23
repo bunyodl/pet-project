@@ -15,11 +15,9 @@ export interface CommunityPrediction {
     totalVotes: number;
     predictedWinnerName: string | null;
     predictedMethod: string | null;
-    /** True when the top outcomes are tied and no community majority can be determined. */
     isTied: boolean;
     methods: MethodPrediction[];
     outcomes: OutcomeStats[];
-    /** Fighter IDs as the API orders them, so fighter1/fighter2 fields map to the right card */
     fighter1Id: number;
     fighter2Id: number;
     winProbability: WinProbability | null;

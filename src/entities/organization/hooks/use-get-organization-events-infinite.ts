@@ -1,10 +1,10 @@
 import type { EventStatus } from '@/entities/event';
 
+import { unwrap } from '@/shared/api/unwrap';
 import {
     type UseInfiniteEntityQueryResult,
     useInfiniteEntityQuery,
 } from '@/shared/hooks/use-infinite-entity-query';
-import { isErrorResponse } from '@/shared/utils/is-error-response';
 
 import type { GetOrganizationEventsRequest } from '../api/contracts/get-organization-events.contract';
 import { getOrganizationEvents } from '../api/get-organization-events.api';
@@ -44,22 +44,16 @@ export function useGetOrganizationEventsInfinite(
     >({
         queryKey: organizationQueryKeys.infiniteEvents(params),
         queryFn: async ({ limit, offset, ...queryParams }) => {
-            const response = await getOrganizationEvents({
-                ...queryParams,
-                limit,
-                offset,
-            });
+            const page = unwrap(
+                await getOrganizationEvents({
+                    ...queryParams,
+                    limit,
+                    offset,
+                }),
+                'Failed to fetch organization events',
+            );
 
-            if (isErrorResponse(response)) {
-                throw new Error(
-                    response.message || 'Failed to fetch organization events',
-                );
-            }
-
-            return {
-                data: response.data.events,
-                totalCount: response.data.eventsCount,
-            };
+            return { data: page.events, totalCount: page.eventsCount };
         },
         params,
         enabled: enabled && Boolean(organizationSlug),
