@@ -12,11 +12,8 @@ export interface FightPredictionStats {
     topPrediction: TopPrediction | null;
     winnerVotes: WinnerVoteStats;
     underdogFighterId: number | null;
-    /** Null when no vote names a winner */
     winProbability: WinProbability | null;
     topOutcomes: PredictionOutcomeKey[];
-    /** The published result as a prediction outcome; null before the result or when it has no outcome */
     resultOutcome: PredictionOutcomeKey | null;
-    /** Null before the result, with no votes, or when resultOutcome is null */
     communityAccuracy: CommunityAccuracy | null;
 }

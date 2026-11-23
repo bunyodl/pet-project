@@ -10,7 +10,6 @@ const DEFAULT_LIMIT = 10;
 const DEFAULT_OFFSET = 0;
 
 export async function getFighters(params: GetFightersRequest = {}) {
-    // The API answers 422 without limit and offset.
     const requestParams: GetFightersRequest = {
         limit: DEFAULT_LIMIT,
         offset: DEFAULT_OFFSET,
