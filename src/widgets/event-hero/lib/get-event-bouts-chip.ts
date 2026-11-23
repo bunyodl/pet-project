@@ -9,11 +9,12 @@ export function getEventBoutsChip(event: EventDetailsResponse): string | null {
     const count = fights.length;
     const bouts =
         count > 0 ? `${count} ${count === 1 ? 'Bout' : 'Bouts'}` : null;
-    const parts =
-        event.status === 'cancelled'
-            ? [bouts, 'Cancelled']
-            : [cards[0]?.fights[0]?.discipline, bouts];
-    const label = parts.filter(Boolean).join(' · ');
 
-    return label || null;
+    if (event.status === 'cancelled') {
+        return bouts ? `${bouts} · Cancelled` : null;
+    }
+
+    const parts = [cards[0]?.fights[0]?.discipline, bouts];
+
+    return parts.filter(Boolean).join(' · ') || null;
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 
 import { EVENT_TABS, type EventTab } from '../config/event-tabs';
 import { isEventTab } from '../lib/is-event-tab';
@@ -27,11 +27,7 @@ export function EventTabs({ tab, onTabChange, panels }: EventTabsProps) {
                     </TabsTrigger>
                 ))}
             </TabsList>
-            {EVENT_TABS.map(item => (
-                <TabsContent key={item.value} value={item.value}>
-                    {panels[item.value]}
-                </TabsContent>
-            ))}
+            {panels[tab]}
         </Tabs>
     );
 }

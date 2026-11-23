@@ -27,7 +27,11 @@ export function EventFightCard({ event }: { event: EventDetailsResponse }) {
             <EmptyState
                 icon={Swords}
                 title="No Bouts Yet"
-                message="The fight card appears here once the bouts are announced."
+                message={
+                    event.status === 'cancelled'
+                        ? 'This event was cancelled before any bouts were listed.'
+                        : 'The fight card appears here once the bouts are announced.'
+                }
                 className="pt-14"
             />
         );
