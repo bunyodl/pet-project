@@ -15,12 +15,19 @@ import {
     walk,
 } from '../helpers/architecture';
 
-const allowed: Record<string, string[]> = JSON.parse(
+type AllowLists = {
+    sameLayerImports: string[];
+    leavingRelativeImports: string[];
+    missingRoots: string[];
+    unusedBarrelExports: string[];
+};
+const allowed: AllowLists = JSON.parse(
     read('src/tests/unit/imports-allowlist.json'),
 );
 
 const sliceLayers = ['entities', 'features', 'widgets', 'views'];
 const crossSliceLayers = ['features', 'widgets', 'views'];
+const layerOf = (dir: string) => dir.split('/')[1] ?? '';
 const isTest = (file: string) => file.startsWith('src/tests/');
 const hasIndex = (dir: string) =>
     ['index.ts', 'index.tsx'].some(name =>
@@ -153,7 +160,7 @@ describe('architecture imports', () => {
         const found = new Set<string>();
         for (const file of sourceFiles) {
             const own = sliceOf(file);
-            if (!own || !crossSliceLayers.includes(own.split('/')[1])) continue;
+            if (!own || !crossSliceLayers.includes(layerOf(own))) continue;
             for (const { spec } of referencesIn(file)) {
                 const target = resolveTarget(file, spec);
                 const other =
@@ -161,11 +168,7 @@ describe('architecture imports', () => {
                     sliceDirs.find(
                         dir => target === dir || target.startsWith(`${dir}/`),
                     );
-                if (
-                    other &&
-                    other !== own &&
-                    other.split('/')[1] === own.split('/')[1]
-                ) {
+                if (other && other !== own && layerOf(other) === layerOf(own)) {
                     found.add(`${file} -> ${other}`);
                 }
             }
