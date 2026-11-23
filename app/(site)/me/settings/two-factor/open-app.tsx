@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { TwoFactorOpenApp } from '@/views/two-factor/open-app';
 
 export default function SettingsTwoFactorOpenAppRoute() {
-    return <PlaceholderView title="Two-Factor Open App" />;
+    return <TwoFactorOpenApp />;
 }
