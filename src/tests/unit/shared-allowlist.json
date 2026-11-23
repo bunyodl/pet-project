@@ -1,6 +1,8 @@
 {
     "src/shared/api/create-api-response-error.ts": "none",
     "src/shared/hooks/use-carousel-near-end-infinite-scroll.ts": "shared",
+    "src/shared/hooks/use-debounce.ts": "widgets/home-hero",
+    "src/shared/hooks/use-get-current-user.ts": "entities/user",
     "src/shared/hooks/use-season-leaderboard.ts": "none",
     "src/shared/lib/offline/storage.ts": "shared",
     "src/shared/lib/session/auth-account.ts": "shared",
@@ -11,5 +13,6 @@
     "src/shared/lib/session/auth-sign-out.ts": "shared",
     "src/shared/lib/session/auth-sign-up.ts": "shared",
     "src/shared/lib/session/session-cookie.ts": "shared",
-    "src/shared/lib/session/without-token.ts": "shared"
+    "src/shared/lib/session/without-token.ts": "shared",
+    "src/shared/lib/urls/with-redirect.ts": "shared"
 }

@@ -6,7 +6,7 @@ import { Text } from '@/shared/ui/text';
 
 export function HubHeader({ onOpenFilters }: { onOpenFilters: () => void }) {
     return (
-        <View className="flex-row items-center justify-between px-4 pt-4">
+        <View className="flex-row items-center justify-between px-4">
             <Text
                 role="heading"
                 aria-level={1}

@@ -7,6 +7,7 @@ import { EventsHubList } from '@/widgets/events-hub-list';
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { routes } from '@/shared/config/routes';
 import { FilterChips } from '@/shared/ui/filter-chips';
+import { SafeTop } from '@/shared/ui/safe-top';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { SearchField } from '@/shared/ui/search-field';
 
@@ -22,6 +23,7 @@ export function EventsHubPage() {
     return (
         <ScreenEnter>
             <View className="bg-background flex-1">
+                <SafeTop variant="large-title" />
                 <HubHeader onOpenFilters={() => hub.setSheetOpen(true)} />
                 <FeatureGate name="search">
                     <SearchField
