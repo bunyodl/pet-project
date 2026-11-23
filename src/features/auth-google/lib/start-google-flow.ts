@@ -1,5 +1,5 @@
 // Native Google flow not built yet: both actions reject; callers show their fallback.
-import type { AuthClientError } from '@/shared/lib/session/auth-client';
+import type { AuthClientError } from '@/shared/lib/session/auth-types';
 
 export async function startGoogleFlow(
     _flow: 'signIn' | 'connect',

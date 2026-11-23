@@ -1,126 +1,46 @@
-import { router, useRootNavigationState } from 'expo-router';
-import { Calendar, Compass, House, User } from 'lucide-react-native';
-import { Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useKeyboardState } from 'react-native-keyboard-controller';
-import { withUniwind } from 'uniwind';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { TABS } from '@/widgets/tab-bar/config/tabs';
+import { useLitTab } from '@/widgets/tab-bar/model/hooks/use-lit-tab';
+import { useOpenTab } from '@/widgets/tab-bar/model/hooks/use-open-tab';
+import { TabBarItem } from '@/widgets/tab-bar/ui/tab-bar-item';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import type { FeatureName } from '@/shared/config/feature-flags/registry';
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
-import { cn } from '@/shared/utils/cn';
 
-const HomeIcon = withUniwind(House);
-const EventsIcon = withUniwind(Calendar);
-const ExploreIcon = withUniwind(Compass);
-const ProfileIcon = withUniwind(User);
+const CONTENT_HEIGHT = 60;
+const MIN_BOTTOM_PADDING = 24;
 
-type TabItem = {
-    href: '/' | '/events-hub' | '/explore' | '/me';
-    // Route name inside the `(site)` stack.
-    route: string;
-    label: string;
-    Icon: typeof HomeIcon;
-    // Path prefixes of the tab's own screens, besides its href.
-    owns: string[];
-    // Without one the tab is always shown.
-    feature?: FeatureName;
-};
-
-const TABS: TabItem[] = [
-    { href: '/', route: 'index', label: 'Home', Icon: HomeIcon, owns: [] },
-    {
-        href: '/events-hub',
-        route: 'events-hub',
-        label: 'Events',
-        Icon: EventsIcon,
-        owns: ['/events'],
-        feature: 'events',
-    },
-    {
-        href: '/explore',
-        route: 'explore',
-        label: 'Explore',
-        Icon: ExploreIcon,
-        owns: ['/fighters', '/organizations'],
-        feature: 'explore',
-    },
-    {
-        href: '/me',
-        route: 'me/index',
-        label: 'Profile',
-        Icon: ProfileIcon,
-        owns: [],
-        feature: 'profile',
-    },
-];
-
-type RootState = ReturnType<typeof useRootNavigationState>;
-
-function isInSiteStack(rootState: RootState, route: string): boolean {
-    const site = rootState?.routes.find(r => r.name === '(site)');
-    return site?.state?.routes.some(r => r.name === route) ?? false;
-}
-
-// The tab's own route or anything below it, ignoring the query string.
-function isTabActive(tab: TabItem, currentPath: string): boolean {
-    const path = currentPath.split('?')[0] ?? currentPath;
-    if (path === tab.href) return true;
-    return [tab.href, ...tab.owns].some(
-        prefix => prefix !== '/' && path.startsWith(`${prefix}/`),
-    );
-}
-
-/** Phone bottom bar: Home, Events, Explore, Profile. */
 export function TabBar() {
     const currentPath = useCurrentPath();
-    const rootState = useRootNavigationState();
+    const litTab = useLitTab(currentPath);
+    const openTab = useOpenTab();
     const isKeyboardVisible = useKeyboardState(state => state.isVisible);
+    const { bottom } = useSafeAreaInsets();
 
     if (isKeyboardVisible) return null;
 
-    // One copy per screen: go back to it when it is already in the stack.
-    const open = (tab: TabItem) => {
-        if (isInSiteStack(rootState, tab.route)) router.dismissTo(tab.href);
-        else router.push(tab.href);
-    };
+    const paddingBottom = Math.max(MIN_BOTTOM_PADDING, bottom);
 
     return (
-        <View className="border-line-1 bg-background pb-safe-offset-2 flex-row border-t px-2 pt-[6px]">
+        <View
+            className="border-divider bg-background flex-row border-t px-2 pt-[6px]"
+            style={{ height: CONTENT_HEIGHT + paddingBottom, paddingBottom }}
+        >
             {TABS.filter(
                 tab => !tab.feature || isFeatureEnabled(tab.feature),
-            ).map(tab => {
-                const isActive = isTabActive(tab, currentPath);
-                return (
-                    <Pressable
-                        key={tab.href}
-                        accessibilityRole="link"
-                        accessibilityLabel={tab.label}
-                        accessibilityState={{ selected: isActive }}
-                        className="flex-1 items-center gap-1 py-[6px]"
-                        onPress={() => {
-                            if (currentPath !== tab.href) open(tab);
-                        }}
-                    >
-                        <tab.Icon
-                            size={24}
-                            strokeWidth={1.8}
-                            colorClassName={
-                                isActive ? 'accent-primary' : 'accent-tone-3'
-                            }
-                        />
-                        <Text
-                            className={cn(
-                                'text-[11px] leading-normal font-medium',
-                                isActive
-                                    ? 'text-primary font-semibold'
-                                    : 'text-tone-3',
-                            )}
-                        >
-                            {tab.label}
-                        </Text>
-                    </Pressable>
-                );
-            })}
+            ).map(tab => (
+                <TabBarItem
+                    key={tab.href}
+                    tab={tab}
+                    isActive={tab.href === litTab}
+                    onPress={() => {
+                        if (currentPath !== tab.href) openTab(tab);
+                    }}
+                />
+            ))}
         </View>
     );
 }

@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
+import { signInHref } from '@/shared/lib/session/sign-in-href';
 import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
 import { withRedirect } from '@/shared/utils/with-redirect';
 
@@ -10,7 +11,6 @@ import { Logo } from './logo';
 /** Phone header: logo and sign-in buttons or the signed-in user. */
 export function Header() {
     const currentPath = useCurrentPath();
-    const signInHref = withRedirect('/sign-in', currentPath);
     const signUpHref = withRedirect('/sign-up', currentPath);
     const { data: user, isPending } = useGetCurrentUser();
 
@@ -25,7 +25,7 @@ export function Header() {
                 <HeaderAuth
                     user={user}
                     isPending={isPending}
-                    signInHref={signInHref}
+                    signInHref={signInHref(currentPath)}
                     signUpHref={signUpHref}
                 />
             </View>
