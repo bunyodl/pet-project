@@ -16,7 +16,7 @@ function getCta(stage: CountdownStage, canPick: boolean) {
         return { label: 'Follow It Live', variant: 'white' } as const;
     }
     if (stage === 'soon' && canPick) {
-        return { label: 'Make Your Picks', variant: 'primary' } as const;
+        return { label: 'Make Your Picks', variant: 'white' } as const;
     }
     return { label: 'View Event', variant: 'white' } as const;
 }
