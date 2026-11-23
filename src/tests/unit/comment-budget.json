@@ -23,8 +23,6 @@
     "src/app-shell/providers/safe-area-provider.tsx": 1,
     "src/app-shell/providers/session-provider.tsx": 1,
     "src/entities/event/index.ts": 5,
-    "src/entities/event/types/event-details-response.type.ts": 1,
-    "src/entities/event/types/event-summary-response.type.ts": 1,
     "src/entities/event/ui/event-cancellation-banner.tsx": 1,
     "src/entities/event/ui/event-date-badge.tsx": 2,
     "src/entities/event/ui/event-details/event-details-card-content.tsx": 2,
