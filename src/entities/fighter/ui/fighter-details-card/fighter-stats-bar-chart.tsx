@@ -1,7 +1,8 @@
 import { View } from 'react-native';
 
+import { pluralize } from '@/entities/fighter/lib/pluralize';
+
 import { Text } from '@/shared/ui/text';
-import { pluralize } from '@/shared/utils/pluralize';
 
 import {
     buildRoundSegments,

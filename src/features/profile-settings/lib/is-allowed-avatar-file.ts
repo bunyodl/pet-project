@@ -95,7 +95,6 @@ const DENIED_AVATAR_EXTENSIONS = [
     'mjs',
 ] as const;
 
-/** Sent when a client cannot detect the real format. */
 const UNDETERMINED_MIME_TYPES = [
     'application/octet-stream',
     'binary/octet-stream',
@@ -107,10 +106,7 @@ function getFileExtension(fileName: string) {
     return parts.length > 1 ? (parts[parts.length - 1] ?? '') : '';
 }
 
-/**
- * The only type check before the upload until the API enforces one
- * (SCRUM-669): the file goes straight from the phone to the bucket.
- */
+// The only type check before the upload until the API enforces one.
 export function isAllowedAvatarFile(file: { name: string; type: string }) {
     const normalizedMimeType = file.type.trim().toLowerCase();
     const extension = getFileExtension(file.name);

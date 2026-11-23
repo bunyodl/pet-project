@@ -5,10 +5,6 @@ export type CommunityPredictionOutcomeTemplate = Pick<
     'id' | 'fighter' | 'method'
 >;
 
-/**
- * Every pickable outcome, in the order cards with equal votes are listed:
- * fighter 1's methods, then fighter 2's.
- */
 export const COMMUNITY_PREDICTION_OUTCOME_TEMPLATES: readonly CommunityPredictionOutcomeTemplate[] =
     [
         { id: 'fighter1-ko-tko', fighter: 'fighter1', method: 'KO/TKO' },

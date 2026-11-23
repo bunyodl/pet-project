@@ -1,4 +1,3 @@
-/** The API sends fight weight as a number or a numeric string (spec gap). */
 export function parseFightWeight(
     weight: number | string | null | undefined,
 ): number | null {

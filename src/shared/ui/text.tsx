@@ -28,7 +28,7 @@ function Text({ className, ...props }: TextProps) {
             <RNText
                 data-state={state}
                 className={cn(
-                    !inside && 'text-foreground text-base font-normal',
+                    !inside && 'text-foreground text-body-lg font-normal',
                     !inside && contextClass,
                     className,
                 )}

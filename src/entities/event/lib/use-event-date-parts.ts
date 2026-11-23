@@ -6,7 +6,6 @@ import {
     getEventDateParts,
 } from './get-event-date-parts';
 
-/** Date parts for the event date badge, in the device time zone. */
 export function useEventDateParts(
     event: EventDateTimeSource,
 ): EventDateParts | null {

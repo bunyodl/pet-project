@@ -10,12 +10,7 @@ import type { PickedAvatar } from '../model/types/picked-avatar.type';
 
 const UPLOAD_ERROR_MESSAGE = 'Failed to upload file. Please try again.';
 
-/**
- * Uploads an avatar the form already validated (type and size) and returns
- * its URL. `expo/fetch` cannot send React Native's `{ uri }` file part, so the
- * part is an object with `bytes()` read from the local file; name and type
- * are the ones the form checked, not the temp file's.
- */
+// expo/fetch cannot send a { uri } file part: send an object with bytes() read from the file.
 export async function uploadAvatar(file: PickedAvatar): Promise<string> {
     const local = new File(file.uri);
     const formData = new FormData();

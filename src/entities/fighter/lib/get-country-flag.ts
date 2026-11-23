@@ -1,6 +1,5 @@
 import { countries, name } from 'country-emoji';
 
-/** Custom exact country name aliases for names not covered by country-emoji. */
 const CUSTOM_COUNTRY_CODES: Record<string, string> = {
     england: 'GB',
     scotland: 'GB',
@@ -56,7 +55,6 @@ const EXTRA_COUNTRY_ALIASES: Record<string, string> = {
     turkiye: 'TR',
 };
 
-/** Lowercase, collapse whitespace, drop a trailing period and strip accents ("México" → "mexico"). */
 function normalize(value: string): string {
     return value
         .normalize('NFKD')
@@ -166,12 +164,6 @@ const SUBNATIONAL_TO_COUNTRY: Record<string, string> = {
     yukon: 'CA',
 };
 
-/**
- * "Georgia" is both a country and a US state. A comma-separated value whose
- * last part is Georgia and whose first part is a well-known Georgia (US) city
- * is the state; anything else ("Tbilisi, Georgia", bare "Georgia") stays the
- * country.
- */
 const GEORGIA_US_CITIES = new Set([
     'atlanta',
     'augusta',
@@ -202,7 +194,6 @@ function resolveAmbiguousRegion(
     return GEORGIA_US_CITIES.has(firstPart) ? 'US' : null;
 }
 
-/** Resolves exact country names and aliases; partial or fuzzy location matches return null. */
 export function getCountryCode(
     countryName: string | null | undefined,
 ): string | null {
@@ -210,7 +201,6 @@ export function getCountryCode(
     return COUNTRY_CODES.get(normalize(countryName)) ?? null;
 }
 
-/** Gets a country flag SVG URL from an exact country name. */
 export function getCountryFlagUrl(
     countryName: string | null | undefined,
 ): string | null {
@@ -218,10 +208,8 @@ export function getCountryFlagUrl(
     return countryCode ? flagUrlForCode(countryCode) : null;
 }
 
-/** ISO 3166-1 alpha-2, or the UK nation codes flag-icons ships ("GB-ENG"). */
 const ISO_CODE_PATTERN = /^[A-Z]{2}(-(ENG|SCT|WLS|NIR))?$/;
 
-/** Gets a flag SVG URL from an API country code; null for anything else. */
 export function getFlagUrlForIsoCode(
     isoCode: string | null | undefined,
 ): string | null {
@@ -236,9 +224,7 @@ function flagUrlForCode(countryCode: string): string {
 }
 
 interface FighterLocationDetails {
-    /** @deprecated Flag resolution uses born only. */
     fightsOutOf?: string | null;
-    /** @deprecated Flag resolution uses born only. */
     region?: string | null;
     born?: string | null;
 }
@@ -248,10 +234,6 @@ interface FighterCountryFlagResult {
     countryName: string;
 }
 
-/**
- * Resolves a fighter flag using born (exact country name, then last comma part, then US state /
- * Canadian province). The component may use countryFlagURI as its fallback.
- */
 export function getFighterCountryFlagUrl(
     details: FighterLocationDetails,
 ): FighterCountryFlagResult | null {

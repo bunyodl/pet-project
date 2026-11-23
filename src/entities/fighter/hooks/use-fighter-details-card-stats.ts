@@ -25,10 +25,6 @@ interface UseFighterDetailsCardStatsReturn {
     setActiveTab: (tab: StatsTab) => void;
 }
 
-/**
- * Manages fighter statistics card state and derived data.
- * Handles discipline selection and win/loss tab switching.
- */
 export function useFighterDetailsCardStats({
     fightingRecords,
     selectedDiscipline,
@@ -49,7 +45,6 @@ export function useFighterDetailsCardStats({
         record => getFightingRecordKey(record) === selectedDiscipline,
     );
 
-    // Record string (W-L-D)
     let recordString = '0-0-0';
     if (currentRecord?.stats) {
         const { wins, losses, draws } = currentRecord.stats;
