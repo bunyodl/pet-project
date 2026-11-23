@@ -1,46 +1,63 @@
+import { Check, CircleAlert, Info } from 'lucide-react-native';
 import { Toaster as SonnerToaster } from 'sonner-native';
 import { useResolveClassNames } from 'uniwind';
 
-// Look of web sonner 1.7.4 at phone width (its styles.css): radius 8, padding
-// 16, 0 4 12 shadow at 10%, title 13 / 500, 16 from the screen edge.
+import { Icon } from '@/shared/ui/icon';
+import { toastRiseIn } from '@/shared/ui/toast-rise-in';
+
+const TOAST_DURATION_MS = 4000;
+const TAB_BAR_HEIGHT = 84;
+const TOAST_BOTTOM_OFFSET = TAB_BAR_HEIGHT + 12;
+
+const ICON_CLASS = 'size-4.5 text-on-dark';
+
 function Toaster() {
-    // Class names, not useCSSVariable: Tailwind only emits a token's variable
-    // when a class uses it, and no class may use `popover` yet.
-    const { backgroundColor, borderColor } = useResolveClassNames(
-        'bg-popover border-border',
+    const ink = useResolveClassNames(
+        'bg-ink rounded-lg px-3.5 py-3 shadow-toast',
     );
-    const { color } = useResolveClassNames('text-popover-foreground');
+    const loss = useResolveClassNames('bg-loss-toast');
+    const title = useResolveClassNames(
+        'text-body-sm font-normal leading-[1.35] text-on-dark',
+    );
 
     return (
         <SonnerToaster
             theme="light"
             position="bottom-center"
             richColors={false}
-            offset={16}
+            offset={TOAST_BOTTOM_OFFSET}
+            duration={TOAST_DURATION_MS}
+            animation={{ enter: toastRiseIn }}
+            icons={{
+                success: (
+                    <Icon as={Check} strokeWidth={2.2} className={ICON_CLASS} />
+                ),
+                error: (
+                    <Icon
+                        as={CircleAlert}
+                        strokeWidth={2}
+                        className={ICON_CLASS}
+                    />
+                ),
+                warning: (
+                    <Icon
+                        as={CircleAlert}
+                        strokeWidth={2}
+                        className={ICON_CLASS}
+                    />
+                ),
+                info: <Icon as={Info} strokeWidth={2} className={ICON_CLASS} />,
+            }}
             style={{
-                backgroundColor: backgroundColor,
-                borderColor: borderColor,
-                borderWidth: 1,
-                borderRadius: 8,
-                padding: 16,
+                ...ink,
+                borderWidth: 0,
                 elevation: 0,
                 shadowOpacity: 0,
-                boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
             }}
             toastOptions={{
-                titleStyle: {
-                    color: color,
-                    fontFamily: 'Inter_500Medium',
-                    fontWeight: '400',
-                    fontSize: 13,
-                    lineHeight: 19.5,
-                },
-                descriptionStyle: {
-                    color: color,
-                    fontFamily: 'Inter_400Regular',
-                    fontSize: 13,
-                    lineHeight: 18.2,
-                },
+                error: loss,
+                titleStyle: title,
+                toastContentStyle: { gap: 10 },
             }}
         />
     );
