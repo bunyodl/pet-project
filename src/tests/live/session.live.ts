@@ -6,7 +6,8 @@
  */
 import { authenticatedApiClient } from '@/entities/user/api/authenticated-api-client';
 
-import { authClient, type UserDetails } from '@/shared/lib/session/auth-client';
+import { authClient } from '@/shared/lib/session/auth-client';
+import type { UserDetails } from '@/shared/lib/session/auth-types';
 import { getSessionCookie } from '@/shared/lib/session/session-store';
 
 import {
