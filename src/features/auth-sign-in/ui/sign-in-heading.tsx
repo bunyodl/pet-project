@@ -10,10 +10,10 @@ export function SignInHeading() {
             <View className="mb-2 self-start">
                 <Logo variant="g" height={40} />
             </View>
-            <Typography as="h1" variant="title">
+            <Typography as="h1" variant="title" className="leading-[1.21]">
                 Welcome Back
             </Typography>
-            <Text className="text-text-secondary">
+            <Text className="text-text-secondary leading-[1.21]">
                 Sign in to sync your fighters and saved events.
             </Text>
         </View>

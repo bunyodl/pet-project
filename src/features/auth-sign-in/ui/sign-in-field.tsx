@@ -24,7 +24,7 @@ export function SignInField({
     return (
         <View className="gap-2">
             <View className="flex-row items-center justify-between">
-                <Label textClassName="text-body-sm text-foreground font-medium">
+                <Label textClassName="text-body-sm text-foreground leading-[1.21] font-medium">
                     {label}
                 </Label>
                 {labelAction}
