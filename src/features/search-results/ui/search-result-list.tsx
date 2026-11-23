@@ -3,11 +3,12 @@ import { View } from 'react-native';
 
 import { useListEndReached } from '@/shared/hooks/use-list-end-reached';
 import { Skeleton } from '@/shared/ui/skeleton';
-import { Spinner } from '@/shared/ui/spinner';
 import { TypographySmall } from '@/shared/ui/typography';
 
 import type { SearchResultEntity } from '../types/search-result-entity.type';
 import { SearchResultItem } from './search-result-item';
+import { ListFooter } from './search-result-list/list-footer';
+import { RowGap } from './search-result-list/row-gap';
 
 interface SearchResultListProps {
     results: SearchResultEntity[];
@@ -31,10 +32,6 @@ function withoutDuplicates(results: SearchResultEntity[]) {
         seen.add(result.id);
         return true;
     });
-}
-
-function RowGap() {
-    return <View className="h-2" />;
 }
 
 export function SearchResultList({
@@ -101,27 +98,5 @@ export function SearchResultList({
                 {...endReached}
             />
         </View>
-    );
-}
-
-function ListFooter({
-    isFetchingNextPage,
-    hasNextPage,
-}: {
-    isFetchingNextPage: boolean;
-    hasNextPage: boolean;
-}) {
-    if (isFetchingNextPage) {
-        return (
-            <View className="mt-2 items-center justify-center py-4">
-                <Spinner className="text-muted-foreground size-6" />
-            </View>
-        );
-    }
-    if (hasNextPage) return null;
-    return (
-        <TypographySmall className="text-tone-1 mt-2 py-2 text-center">
-            No more results
-        </TypographySmall>
     );
 }
