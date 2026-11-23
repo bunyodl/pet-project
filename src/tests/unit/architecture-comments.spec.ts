@@ -11,7 +11,8 @@ import {
     findOffences,
     HINTS,
 } from '../../../scripts/lib/comment-offences.mjs';
-import { read, walk } from '../helpers/architecture';
+import { scopedFiles } from '../../../scripts/lib/comment-scope.mjs';
+import { read, repoRoot } from '../helpers/architecture';
 import budgetJson from './comment-budget.json';
 import offendersJson from './comment-offenders.json';
 
@@ -19,12 +20,7 @@ type Counts = Record<string, number>;
 type Offence = { file: string; rule: string; line: number; text: string };
 type Block = { startLine: number; lines: { text: string }[] };
 
-const scoped = [...walk('src'), ...walk('app')].filter(
-    file =>
-        !file.startsWith('src/shared/api/generated/') &&
-        !file.startsWith('src/tests/') &&
-        file !== 'src/uniwind-types.d.ts',
-);
+const scoped: string[] = scopedFiles(repoRoot);
 
 const budgetBlocksByFile = new Map<string, Block[]>();
 const offences: Offence[] = [];
