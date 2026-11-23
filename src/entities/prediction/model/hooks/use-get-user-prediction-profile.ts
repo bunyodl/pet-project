@@ -5,6 +5,8 @@ import { useGetCurrentUser } from '@/entities/user';
 import { getUserPredictionProfile } from '../../api/get-user-prediction-profile.api';
 import { predictionQueryKeys } from '../query-keys';
 
+const LOAD_FAILED_MESSAGE = "We couldn't load your profile. Please try again.";
+
 interface UseGetUserPredictionProfileOptions {
     enabled?: boolean;
 }
@@ -18,5 +20,6 @@ export function useGetUserPredictionProfile({
         queryKey: predictionQueryKeys.profile(),
         queryFn: getUserPredictionProfile,
         enabled: enabled && Boolean(currentUser),
+        meta: { errorToast: LOAD_FAILED_MESSAGE },
     });
 }

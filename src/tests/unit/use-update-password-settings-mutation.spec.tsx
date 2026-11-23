@@ -5,7 +5,7 @@ import { useUpdatePasswordSettingsMutation } from '@/features/update-password-se
 
 import { userQueryKeys } from '@/entities/user';
 
-import type { SessionUser } from '@/shared/lib/session/auth-client';
+import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { makeQueryClient } from '@/shared/utils/query-client';
 
 import { fixture } from '@/tests/mocks/fixtures';
