@@ -1,0 +1,19 @@
+name: Setup
+description: Pinned pnpm and Node (packageManager, .nvmrc), cached pnpm store, frozen install
+
+runs:
+  using: composite
+  steps:
+    # v6.1+ is the first release that installs pnpm 12 (packageManager).
+    - name: Setup pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - name: Setup Node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
