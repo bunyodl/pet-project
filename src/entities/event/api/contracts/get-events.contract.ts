@@ -9,7 +9,6 @@ export interface GetEventsRequest {
     organizationId?: number | null;
     featured?: boolean;
     status?: EventStatus;
-    /** Case-insensitive match against organization full name or alias */
     organization?: string | null;
     missingResults?: boolean;
     tapologyId?: string | null;
@@ -18,15 +17,7 @@ export interface GetEventsRequest {
     offset?: number;
 }
 
-/**
- * Response from `GET /events`.
- *
- * Contains the current page of event summaries plus the total number of events
- * matching the request filters.
- */
 export interface GetEventsResponse {
-    /** Event summaries returned for the requested page. */
     events: EventSummaryResponse[];
-    /** Total number of events matching the request filters. */
     eventCount: number;
 }

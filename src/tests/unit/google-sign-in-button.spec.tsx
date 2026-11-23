@@ -2,10 +2,16 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { GoogleSignInButton } from '@/features/auth-google';
 
-import { featureFlags } from '@/shared/config/feature-flags';
+import { featureFlags } from '@/shared/config/feature-flags/registry';
 
 import { mockApi } from '@/tests/mocks/mock-api';
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
+
+const REAL_API = {
+    development: 'api',
+    preview: 'api',
+    production: 'api',
+} as const;
 
 jest.mock('expo-router', () => ({
     router: { setParams: jest.fn() },
@@ -23,7 +29,7 @@ describe('GoogleSignInButton', () => {
     });
 
     it('shows the fallback message when pressed, with no request', async () => {
-        jest.replaceProperty(featureFlags, 'googleSignIn', true);
+        jest.replaceProperty(featureFlags, 'googleSignIn', REAL_API);
         const api = mockApi();
         await renderWithProviders(<GoogleSignInButton />);
 
