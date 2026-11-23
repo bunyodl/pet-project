@@ -11,6 +11,7 @@ import { Services } from '@/features/view-services';
 import { eventQueryKeys } from '@/entities/event';
 
 import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
+import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 export function HomePage() {
     const queryClient = useQueryClient();
@@ -27,17 +28,22 @@ export function HomePage() {
     const { refreshing, onRefresh } = usePullToRefresh(refetchHomeEvents);
 
     return (
-        <ScrollView
-            keyboardShouldPersistTaps="handled"
-            refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-            }
-        >
-            <Hero />
-            <ScheduledEventsSection />
-            <GlobalUpcomingEventsSlider />
-            <HomeIntro />
-            <Services />
-        </ScrollView>
+        <ScreenEnter>
+            <ScrollView
+                keyboardShouldPersistTaps="handled"
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                    />
+                }
+            >
+                <Hero />
+                <ScheduledEventsSection />
+                <GlobalUpcomingEventsSlider />
+                <HomeIntro />
+                <Services />
+            </ScrollView>
+        </ScreenEnter>
     );
 }
