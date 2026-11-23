@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { TwoFactorKey } from '@/views/two-factor/key';
 
 export default function SettingsTwoFactorKeyRoute() {
-    return <PlaceholderView title="Two-Factor Setup Key" />;
+    return <TwoFactorKey />;
 }

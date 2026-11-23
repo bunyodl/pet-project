@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react-native';
+import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
@@ -8,9 +9,10 @@ import { Text } from '@/shared/ui/text';
 type CheckboxProps = {
     checked: boolean;
     onCheckedChange: (checked: boolean) => void;
-    label: string;
+    label: ReactNode;
     disabled?: boolean;
     className?: string;
+    labelClassName?: string;
 };
 
 function Checkbox({
@@ -19,12 +21,13 @@ function Checkbox({
     label,
     disabled,
     className,
+    labelClassName,
 }: CheckboxProps) {
     return (
         <Pressable
             role="checkbox"
             aria-checked={checked}
-            aria-label={label}
+            aria-label={typeof label === 'string' ? label : undefined}
             disabled={disabled}
             onPress={() => onCheckedChange(!checked)}
             className={cn(
@@ -47,7 +50,12 @@ function Checkbox({
                     />
                 ) : null}
             </View>
-            <Text className="text-body text-foreground flex-1 font-medium">
+            <Text
+                className={cn(
+                    'text-body text-foreground flex-1 font-medium',
+                    labelClassName,
+                )}
+            >
                 {label}
             </Text>
         </Pressable>

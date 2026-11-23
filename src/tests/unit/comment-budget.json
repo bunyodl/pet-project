@@ -85,7 +85,6 @@
     "src/views/organization/skeleton.tsx": 1,
     "src/widgets/fight-week-events-slider/index.tsx": 2,
     "src/widgets/fighter-details-card/index.tsx": 1,
-    "src/widgets/header/ui/logo.tsx": 1,
     "src/widgets/home-hero/index.tsx": 2,
     "src/widgets/organization-previous-events-table/index.tsx": 4,
     "src/widgets/prediction/profile-picks/model/hooks/use-update-search-params.ts": 1,
