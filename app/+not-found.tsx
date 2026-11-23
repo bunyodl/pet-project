@@ -1,4 +1,4 @@
-import { NotFoundView } from '@/views/not-found';
+import { NotFoundView } from '@/widgets/not-found';
 
 export default function NotFoundRoute() {
     return <NotFoundView />;
