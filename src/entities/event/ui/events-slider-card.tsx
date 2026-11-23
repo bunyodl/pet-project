@@ -5,7 +5,7 @@ import { Pressable } from 'react-native';
 import { Card, CardContent } from '@/shared/ui/card';
 import { ImageWithBlurryBackground } from '@/shared/ui/image-with-blurry-background';
 import { TypographyH3, TypographySmall } from '@/shared/ui/typography';
-import { withDateTBA } from '@/shared/utils/date-only';
+import { withDateTBA } from '@/shared/utils/date-only/with-date-tba';
 import { getValidImageSrc } from '@/shared/utils/get-valid-image-src';
 
 import { useEventDateTime } from '../lib/use-event-date-time';
