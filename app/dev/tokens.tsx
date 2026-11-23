@@ -212,7 +212,9 @@ const KIT_TYPE = [
     'text-number-hero font-display',
     'text-number-xl font-display',
     'text-number-lg font-display',
+    'text-number-split font-display',
     'text-number-md font-display',
+    'text-number-cell font-display',
     'text-number-sm font-display',
 ];
 

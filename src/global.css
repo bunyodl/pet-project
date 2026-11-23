@@ -36,7 +36,7 @@
     --font-display: "Manrope_800ExtraBold";
 
     /*
-     * The kit's 17 type styles: size, then line height (ratio) and tracking.
+     * The kit's type styles: size, then line height (ratio) and tracking.
      * The weight is a face class (font-bold, font-semibold, font-display).
      */
     --text-display: 30px;
