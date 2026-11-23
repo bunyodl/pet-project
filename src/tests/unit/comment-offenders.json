@@ -15,8 +15,6 @@
     "src/app-shell/providers/safe-area-provider.tsx::web-prod": 1,
     "src/entities/event/index.ts::banner": 5,
     "src/entities/event/index.ts::barrel-comment": 5,
-    "src/entities/event/types/event-details-response.type.ts::type-file-comment": 1,
-    "src/entities/event/types/event-summary-response.type.ts::type-file-comment": 1,
     "src/entities/event/ui/event-details/event-details-card-content.tsx::web-prod": 2,
     "src/entities/event/ui/event-details/event-details-card.tsx::commented-out-code": 1,
     "src/entities/event/ui/event-details/event-details-card.tsx::web-prod": 1,
