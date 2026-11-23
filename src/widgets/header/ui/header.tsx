@@ -8,7 +8,6 @@ import { withRedirect } from '@/shared/lib/urls/with-redirect';
 import { HeaderAuth } from './header-auth';
 import { Logo } from './logo';
 
-/** Phone header: logo and sign-in buttons or the signed-in user. */
 export function Header() {
     const currentPath = useCurrentPath();
     const signUpHref = withRedirect('/sign-up', currentPath);

@@ -10,7 +10,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-// Web NextTopLoader defaults: start at 8%, 200 ms steps, CSS `ease`.
 const START = 0.08;
 const timing = {
     duration: 200,
@@ -18,7 +17,6 @@ const timing = {
     reduceMotion: ReduceMotion.System,
 };
 
-/** 3px bar over the header that runs once on every path change. */
 export function NavigationProgress() {
     const pathname = usePathname();
     const previousPath = useRef(pathname);

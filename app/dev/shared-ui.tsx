@@ -78,7 +78,6 @@ export default function SharedUiScreen() {
                     <CarouselNext className="right-2" />
                 </Slider>
             </Section>
-            {/* Above the button pair: the first "Show more" on the page. */}
             <Section title="Expandable list, 3 of 6">
                 <ExpandableList initialVisibleCount={3}>
                     {ROWS.map(row => (
