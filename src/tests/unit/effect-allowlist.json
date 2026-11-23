@@ -11,6 +11,7 @@
     "src/shared/hooks/use-debounce.ts": 1,
     "src/shared/hooks/use-hardware-back.ts": 1,
     "src/shared/hooks/use-loop-animation.ts": 1,
+    "src/shared/hooks/use-mark-intro-seen-on-exit.ts": 1,
     "src/shared/hooks/use-now.ts": 1,
     "src/shared/ui/carousel.tsx": 3,
     "src/shared/ui/dialog.tsx": 1,
@@ -19,6 +20,8 @@
     "src/shared/ui/popover.tsx": 1,
     "src/shared/ui/skeleton.tsx": 1,
     "src/shared/ui/story-progress.tsx": 1,
+    "src/views/launch/model/hooks/use-launch-motion.ts": 1,
+    "src/views/onboarding/model/hooks/use-octagon-floor.ts": 1,
     "src/widgets/navigation-progress/ui/navigation-progress.tsx": 1,
     "src/widgets/scheduled-events-section/lib/use-fightweek-events-bootstrap.ts": 1
 }
