@@ -4,6 +4,8 @@ import { Pressable, Text, View } from 'react-native';
 import { useKeyboardState } from 'react-native-keyboard-controller';
 import { withUniwind } from 'uniwind';
 
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import type { FeatureName } from '@/shared/config/feature-flags/registry';
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
 import { cn } from '@/shared/utils/cn';
 
@@ -20,6 +22,8 @@ type TabItem = {
     Icon: typeof HomeIcon;
     // Path prefixes of the tab's own screens, besides its href.
     owns: string[];
+    // Without one the tab is always shown.
+    feature?: FeatureName;
 };
 
 const TABS: TabItem[] = [
@@ -30,6 +34,7 @@ const TABS: TabItem[] = [
         label: 'Events',
         Icon: EventsIcon,
         owns: ['/events'],
+        feature: 'events',
     },
     {
         href: '/explore',
@@ -37,6 +42,7 @@ const TABS: TabItem[] = [
         label: 'Explore',
         Icon: ExploreIcon,
         owns: ['/fighters', '/organizations'],
+        feature: 'explore',
     },
     {
         href: '/me',
@@ -44,6 +50,7 @@ const TABS: TabItem[] = [
         label: 'Profile',
         Icon: ProfileIcon,
         owns: [],
+        feature: 'profile',
     },
 ];
 
@@ -79,7 +86,9 @@ export function TabBar() {
 
     return (
         <View className="border-line-1 bg-background pb-safe-offset-2 flex-row border-t px-2 pt-[6px]">
-            {TABS.map(tab => {
+            {TABS.filter(
+                tab => !tab.feature || isFeatureEnabled(tab.feature),
+            ).map(tab => {
                 const isActive = isTabActive(tab, currentPath);
                 return (
                     <Pressable
