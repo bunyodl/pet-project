@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { RankingsView } from '@/views/rankings';
 
 export default function RankingsRoute() {
-    return <PlaceholderView title="Rankings" />;
+    return <RankingsView />;
 }
