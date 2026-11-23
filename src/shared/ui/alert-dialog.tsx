@@ -86,10 +86,9 @@ function AlertDialogAction({ className, ...props }: ButtonProps) {
     return (
         <AlertDialogPrimitive.Action asChild>
             <Button
-                variant="destructive"
+                variant="danger"
                 size="xl"
-                shape="greyball"
-                className={cn('bg-loss active:bg-loss/90 flex-1', className)}
+                className={cn('flex-1', className)}
                 {...props}
             />
         </AlertDialogPrimitive.Action>
@@ -102,8 +101,7 @@ function AlertDialogCancel({ className, ...props }: ButtonProps) {
             <Button
                 variant="outline"
                 size="xl"
-                shape="greyball"
-                className={cn('flex-1 shadow-none', className)}
+                className={cn('flex-1', className)}
                 {...props}
             />
         </AlertDialogPrimitive.Cancel>

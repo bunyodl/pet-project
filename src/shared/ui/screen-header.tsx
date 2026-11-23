@@ -2,8 +2,8 @@ import { ChevronLeft } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
+import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
@@ -33,18 +33,7 @@ function BackLink({ label, onBack }: { label: string; onBack: () => void }) {
 }
 
 function BackIcon({ onBack }: { onBack: () => void }) {
-    return (
-        <Button
-            variant="outline"
-            shape="pill"
-            size="icon-lg"
-            aria-label="Back"
-            className="size-11 shadow-none"
-            onPress={onBack}
-        >
-            <Icon as={ChevronLeft} className="size-5" strokeWidth={2} />
-        </Button>
-    );
+    return <IconButton icon={ChevronLeft} label="Back" onPress={onBack} />;
 }
 
 function ScreenHeader({

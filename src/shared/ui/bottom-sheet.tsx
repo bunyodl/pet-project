@@ -22,9 +22,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { easing, motion } from '@/shared/config/motion';
-import { Button } from '@/shared/ui/button';
 import { FullWindowOverlay, OverlayBackdrop } from '@/shared/ui/dialog';
-import { Icon } from '@/shared/ui/icon';
+import { IconButton } from '@/shared/ui/icon-button';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
 import { Text } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
@@ -129,19 +128,7 @@ function SheetPanel({
                             </View>
                             {showClose ? (
                                 <DialogPrimitive.Close asChild>
-                                    <Button
-                                        variant="outline"
-                                        shape="pill"
-                                        size="icon-lg"
-                                        aria-label="Close"
-                                        className="size-11 shadow-none"
-                                    >
-                                        <Icon
-                                            as={X}
-                                            className="size-5"
-                                            strokeWidth={2}
-                                        />
-                                    </Button>
+                                    <IconButton icon={X} label="Close" />
                                 </DialogPrimitive.Close>
                             ) : null}
                         </View>

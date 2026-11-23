@@ -132,11 +132,7 @@ function SheetsDemo() {
                 title="Remind Me"
                 subtitle="Gut Check 42 · Sat, Dec 5"
                 cta={
-                    <Button
-                        size="2xl"
-                        shape="greyball"
-                        onPress={() => setRemind(false)}
-                    >
+                    <Button size="cta" onPress={() => setRemind(false)}>
                         Set Reminder
                     </Button>
                 }
@@ -157,11 +153,7 @@ function SheetsDemo() {
                 subtitle="Only you can see it"
                 showClose
                 cta={
-                    <Button
-                        size="2xl"
-                        shape="greyball"
-                        onPress={() => setForm(false)}
-                    >
+                    <Button size="cta" onPress={() => setForm(false)}>
                         Save Note
                     </Button>
                 }
