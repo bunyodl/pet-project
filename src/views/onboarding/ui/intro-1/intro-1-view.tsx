@@ -20,6 +20,7 @@ import { ProgressDots } from '@/views/onboarding/ui/shared/progress-dots';
 import { RiseIn } from '@/views/onboarding/ui/shared/rise-in';
 import { SweepBeams } from '@/views/onboarding/ui/shared/sweep-beams';
 
+import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
@@ -27,7 +28,7 @@ export function Intro1View() {
     return (
         <View className="bg-background flex-1">
             <StatusBar style="light" />
-            <HeroFrame tone="navy" height={470} skipHref="/intro-3">
+            <HeroFrame tone="navy" height={470} skipHref={routes.intro3}>
                 <SweepBeams config={SWEEP_BEAMS} />
                 <FlashDots
                     dots={FLASH_DOTS}
@@ -55,7 +56,7 @@ export function Intro1View() {
                     </Text>
                 </RiseIn>
                 <RiseIn delayMs={RISE_DELAYS_MS.action} className="mt-auto">
-                    <Link href="/intro-2" asChild>
+                    <Link href={routes.intro2} asChild>
                         <Button size="cta">Next</Button>
                     </Link>
                 </RiseIn>

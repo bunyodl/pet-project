@@ -10,6 +10,7 @@ import { readNotifPrimeAsked } from '@/views/onboarding/lib/notif-prime-storage'
 import { SAVED_FAVOURITES_KEY } from '@/views/onboarding/model/hooks/use-saved-favourites';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { routes } from '@/shared/config/routes';
 
 export function useFinishPersonalize() {
     const router = useRouter();
@@ -23,7 +24,7 @@ export function useFinishPersonalize() {
         const askForAlerts =
             isFeatureEnabled('pushNotifications') &&
             !(await readNotifPrimeAsked());
-        router.replace(askForAlerts ? '/notif-prime' : '/');
+        router.replace(askForAlerts ? routes.notifPrime : routes.home);
     };
 
     return { finish, saving };

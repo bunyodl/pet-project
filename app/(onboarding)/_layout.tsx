@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { useResolveClassNames } from 'uniwind';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { routes } from '@/shared/config/routes';
 
 export default function OnboardingLayout() {
     const { backgroundColor } = useResolveClassNames('bg-background');
@@ -15,7 +16,7 @@ export default function OnboardingLayout() {
                 contentStyle: { backgroundColor },
             }}
         >
-            <Stack.Protected guard={onboarding} redirectTo="/">
+            <Stack.Protected guard={onboarding} redirectTo={routes.home}>
                 <Stack.Screen name="intro-1" />
                 <Stack.Screen name="intro-2" />
                 <Stack.Screen name="intro-3" />
@@ -23,13 +24,13 @@ export default function OnboardingLayout() {
             </Stack.Protected>
             <Stack.Protected
                 guard={onboarding && isFeatureEnabled('personalize')}
-                redirectTo="/"
+                redirectTo={routes.home}
             >
                 <Stack.Screen name="personalize" />
             </Stack.Protected>
             <Stack.Protected
                 guard={onboarding && isFeatureEnabled('pushNotifications')}
-                redirectTo="/"
+                redirectTo={routes.home}
             >
                 <Stack.Screen name="notif-prime" />
             </Stack.Protected>
