@@ -2,10 +2,12 @@
  * @jest-environment node
  */
 /// <reference types="node" />
-import fs from 'node:fs';
-import path from 'node:path';
-
-const repoRoot = path.resolve(__dirname, '../../..');
+import {
+    newViolations,
+    read,
+    staleEntries,
+    walk,
+} from '../helpers/architecture';
 
 // Each list holds today's violations; it only shrinks. Entries leave it when
 // the named refactor task fixes the file, and the test then forces the removal.
@@ -90,31 +92,9 @@ const taskIdFiles = [
 
 const taskIdPattern = /GM-\d+/;
 
-function walk(dir: string): string[] {
-    return fs
-        .readdirSync(path.join(repoRoot, dir), { withFileTypes: true })
-        .flatMap(entry => {
-            const rel = `${dir}/${entry.name}`;
-            if (entry.isDirectory()) return walk(rel);
-            return /\.(ts|tsx)$/.test(entry.name) ? [rel] : [];
-        });
-}
-
 const files = [...walk('src'), ...walk('app')].filter(
     file => file !== 'src/tests/unit/architecture.spec.ts',
 );
-const read = (file: string) =>
-    fs.readFileSync(path.join(repoRoot, file), 'utf8');
-
-function newViolations(found: string[], allowed: string[], fix: string) {
-    return found
-        .filter(item => !allowed.includes(item))
-        .map(item => `${item}: ${fix}`);
-}
-
-function staleEntries(found: string[], allowed: string[]) {
-    return allowed.filter(item => !found.includes(item));
-}
 
 describe('architecture', () => {
     const barrels = files.filter(
