@@ -5,7 +5,10 @@ import { buildEnabledFeatures } from '@/shared/config/feature-flags/build-enable
 import { enabledFeatures } from '@/shared/config/feature-flags/enabled-features';
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { featureFlags } from '@/shared/config/feature-flags/registry';
+import {
+    type FeatureName,
+    featureFlags,
+} from '@/shared/config/feature-flags/registry';
 import { useFeature } from '@/shared/config/feature-flags/use-feature';
 
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
@@ -20,12 +23,60 @@ describe('feature flags', () => {
         }
     });
 
-    it('keeps penalties off in every variant', () => {
-        expect(Object.values(featureFlags.penalties)).toEqual([
-            'off',
-            'off',
-            'off',
-        ]);
+    it('keeps the unfinished features off in every variant', () => {
+        const offEverywhere: FeatureName[] = [
+            'penalties',
+            'googleSignIn',
+            'appleSignIn',
+        ];
+        for (const name of offEverywhere) {
+            expect(Object.values(featureFlags[name])).toEqual([
+                'off',
+                'off',
+                'off',
+            ]);
+        }
+        expect(featureFlags.sharedTransitions.preview).toBe('off');
+        expect(featureFlags.sharedTransitions.production).toBe('off');
+    });
+
+    it('uses the real api in every variant for the real features', () => {
+        const real: FeatureName[] = [
+            'events',
+            'predictions',
+            'signIn',
+            'faceId',
+            'recap',
+            'guestPrompt',
+            'securitySettings',
+            'accountDeletion',
+            'fightScreen',
+            'myPredictions',
+            'home',
+            'onboarding',
+        ];
+        for (const name of real) {
+            expect(Object.values(featureFlags[name])).toEqual([
+                'api',
+                'api',
+                'api',
+            ]);
+        }
+    });
+
+    it('enables exactly the api and mock sources', () => {
+        for (const variant of [
+            'development',
+            'preview',
+            'production',
+        ] as const) {
+            const enabled = buildEnabledFeatures(variant);
+            for (const [name, sources] of Object.entries(featureFlags)) {
+                expect(enabled[name as FeatureName]).toBe(
+                    sources[variant] === 'api' || sources[variant] === 'mock',
+                );
+            }
+        }
     });
 
     it('maps api and mock to true and off to false per variant', () => {
