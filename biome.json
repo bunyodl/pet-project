@@ -48,10 +48,16 @@
             },
             "style": {
                 "noRestrictedImports": "warn",
-                "useImportType": "warn"
+                "useImportType": "warn",
+                "useFilenamingConvention": {
+                    "level": "error",
+                    "options": { "filenameCases": ["kebab-case"] }
+                }
             },
             "suspicious": {
-                "noArrayIndexKey": "warn"
+                "noArrayIndexKey": "warn",
+                "noConsole": "error",
+                "noImportCycles": "warn"
             },
             "nursery": {
                 "useTailwindSortedClasses": { "level": "info", "fix": "safe" }
@@ -116,9 +122,21 @@
     },
     "overrides": [
         {
+            "includes": ["app/**"],
+            "linter": {
+                "rules": {
+                    "style": { "useFilenamingConvention": "off" }
+                }
+            }
+        },
+        {
             "includes": ["src/shared/**/*.{ts,tsx}"],
             "linter": {
                 "rules": {
+                    "performance": {
+                        "noBarrelFile": "error",
+                        "noReExportAll": "error"
+                    },
                     "style": {
                         "noRestrictedImports": {
                             "level": "error",
@@ -184,15 +202,8 @@
                                         "message": "FSD: features must not import higher layers."
                                     },
                                     {
-                                        "group": [
-                                            "@/entities/*/api/**",
-                                            "@/entities/*/lib/**",
-                                            "@/entities/*/hooks/**",
-                                            "@/entities/*/types/**",
-                                            "@/entities/*/ui/**",
-                                            "@/entities/*/model/**"
-                                        ],
-                                        "message": "FSD: import from the entity public API (@/entities/<slice>) instead of deep paths."
+                                        "group": ["@/entities/*/**"],
+                                        "message": "Import through the slice's root index (@/entities/<slice>), not a path below it."
                                     }
                                 ]
                             }
@@ -219,18 +230,10 @@
                                     },
                                     {
                                         "group": [
-                                            "@/entities/*/api/**",
-                                            "@/entities/*/lib/**",
-                                            "@/entities/*/hooks/**",
-                                            "@/entities/*/types/**",
-                                            "@/entities/*/ui/**",
-                                            "@/entities/*/model/**",
-                                            "@/features/*/api/**",
-                                            "@/features/*/lib/**",
-                                            "@/features/*/model/**",
-                                            "@/features/*/ui/**"
+                                            "@/entities/*/**",
+                                            "@/features/*/**"
                                         ],
-                                        "message": "FSD: import from slice public APIs instead of deep paths."
+                                        "message": "Import through the slice's root index (@/entities/<slice>, @/features/<slice>), not a path below it."
                                     }
                                 ]
                             }
@@ -254,20 +257,12 @@
                                     },
                                     {
                                         "group": [
-                                            "@/entities/*/api/**",
-                                            "@/entities/*/lib/**",
-                                            "@/entities/*/hooks/**",
-                                            "@/entities/*/types/**",
-                                            "@/entities/*/ui/**",
-                                            "@/entities/*/model/**",
-                                            "@/features/*/api/**",
-                                            "@/features/*/lib/**",
-                                            "@/features/*/model/**",
-                                            "@/features/*/ui/**",
-                                            "@/widgets/*/ui/**",
-                                            "@/widgets/*/model/**"
+                                            "@/entities/*/**",
+                                            "@/features/*/**",
+                                            "@/widgets/*/**",
+                                            "!@/widgets/prediction/*"
                                         ],
-                                        "message": "FSD: import from slice public APIs instead of deep paths."
+                                        "message": "Import through the slice's root index (for example @/widgets/<slice>), not a path below it."
                                     }
                                 ]
                             }
@@ -277,7 +272,7 @@
             }
         },
         {
-            "includes": ["app/**/*.{ts,tsx}"],
+            "includes": ["app/**/*.{ts,tsx}", "src/app-shell/**/*.{ts,tsx}"],
             "linter": {
                 "rules": {
                     "style": {
@@ -287,25 +282,63 @@
                                 "patterns": [
                                     {
                                         "group": [
-                                            "@/entities/*/api/**",
-                                            "@/entities/*/lib/**",
-                                            "@/entities/*/hooks/**",
-                                            "@/entities/*/types/**",
-                                            "@/entities/*/ui/**",
-                                            "@/entities/*/model/**",
-                                            "@/features/*/api/**",
-                                            "@/features/*/lib/**",
-                                            "@/features/*/model/**",
-                                            "@/features/*/ui/**",
-                                            "@/widgets/*/ui/**",
-                                            "@/widgets/*/model/**"
+                                            "@/entities/*/**",
+                                            "@/features/*/**",
+                                            "@/widgets/*/**",
+                                            "!@/widgets/prediction/*",
+                                            "@/views/*/**",
+                                            "!@/views/auth/*"
                                         ],
-                                        "message": "FSD: import from slice public APIs instead of deep paths."
+                                        "message": "Import through the slice's root index (for example @/views/<slice>), not a path below it."
                                     }
                                 ]
                             }
                         }
                     }
+                }
+            }
+        },
+        {
+            "includes": [
+                "src/shared/lib/error-reporter.ts",
+                "app/dev/**",
+                "scripts/**",
+                "src/app-shell/error/install-global-error-handler.ts",
+                "src/app-shell/providers/fonts-provider.tsx"
+            ],
+            "linter": {
+                "rules": {
+                    "suspicious": { "noConsole": "off" }
+                }
+            }
+        },
+        {
+            "includes": [
+                "src/shared/ui/floating-label-input/index.ts",
+                "src/shared/ui/floating-label-select/index.ts",
+                "src/shared/ui/icons/index.ts",
+                "src/shared/ui/password-requirements/index.ts",
+                "src/shared/ui/submit-button/index.ts"
+            ],
+            "linter": {
+                "rules": {
+                    "performance": { "noBarrelFile": "off" }
+                }
+            }
+        },
+        {
+            "includes": [
+                "src/entities/event/index.ts",
+                "src/entities/event/ui/event-fights/event-cancelled-fight-list.tsx",
+                "src/entities/fighter/index.ts",
+                "src/entities/fighter/ui/fighter-details-fights/fighter-details-fights.tsx",
+                "src/entities/fighter/ui/fighter-details-fights/fighter-details-previous-fights.tsx",
+                "src/entities/fighter/ui/fighter-details-fights/fighter-details-scheduled-fight.tsx",
+                "src/entities/fighter/ui/fighter-details-fights/fighter-fight-date.tsx"
+            ],
+            "linter": {
+                "rules": {
+                    "suspicious": { "noImportCycles": "off" }
                 }
             }
         }
