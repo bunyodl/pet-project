@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { View } from 'react-native';
 import { toast } from 'sonner-native';
 
 import { useGetUserPredictionProfile } from '@/entities/prediction';
 
+import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { extractApiErrorMessage } from '@/shared/utils/extract-api-error';
 
 import { ProfilePageSkeleton } from './profile-page-skeleton';
@@ -23,8 +23,8 @@ export function ProfilePage() {
     if (isPending && !error) return <ProfilePageSkeleton />;
 
     return (
-        <View className="flex-1" aria-label="My Profile">
+        <ScreenEnter>
             <ProfilePageBody />
-        </View>
+        </ScreenEnter>
     );
 }

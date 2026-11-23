@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
-export const APP_VARIANTS = ['development', 'preview', 'production'] as const;
-
-export type AppVariant = (typeof APP_VARIANTS)[number];
+import type { AppVariant } from './app-variant';
+import { apiUrl, appVariant, devRoutes, webOrigin } from './env-fields';
+import { hostOf } from './https-url';
 
 export interface Env {
     EXPO_PUBLIC_API_URL: string;
@@ -12,49 +12,6 @@ export interface Env {
 }
 
 const PRODUCTION_API_HOST = 'api.greyball.com';
-
-// Patterns instead of z.url(): URL parsing accepts what these settings must
-// not hold (a path on the origin, a query, user info, an upper-case host).
-const HTTPS_URL =
-    /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?::\d{1,5})?(?:\/[^\s?#]*)?$/;
-const HTTPS_ORIGIN = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{1,5})?$/;
-
-function hostOf(url: unknown): string | undefined {
-    return typeof url === 'string' ? HTTPS_URL.exec(url)?.[1] : undefined;
-}
-
-function isMissing(input: unknown): boolean {
-    return input === undefined || input === '';
-}
-
-const apiUrl = z
-    .string({ error: 'is required' })
-    .regex(HTTPS_URL, {
-        error: issue =>
-            isMissing(issue.input)
-                ? 'is required'
-                : 'must be an https:// URL without a query or fragment',
-    })
-    .transform(url => url.replace(/\/+$/, ''));
-
-const webOrigin = z.string({ error: 'is required' }).regex(HTTPS_ORIGIN, {
-    error: issue =>
-        isMissing(issue.input)
-            ? 'is required'
-            : 'must be a bare https:// origin (no path, query or trailing slash)',
-});
-
-const appVariant = z.enum(APP_VARIANTS, {
-    error: issue =>
-        isMissing(issue.input)
-            ? 'is required'
-            : 'must be development, preview or production',
-});
-
-const devRoutes = z
-    .enum(['', '0', '1'], { error: 'must be 1, 0 or unset' })
-    .optional()
-    .transform(value => value === '1');
 
 const envSchema = z
     .object({

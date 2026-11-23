@@ -8,8 +8,42 @@ import path from 'node:path';
 
 import webTokens from '../fixtures/design-tokens/web-tokens.json';
 
-// Colour tokens the app adds on top of the web's (none needed so far).
-const APP_ONLY_COLORS: string[] = [];
+// Colour tokens the UI kit adds on top of the web's.
+const APP_ONLY_COLORS: string[] = [
+    '--color-navy',
+    '--color-primary-text',
+    '--color-primary-on-dark',
+    '--color-primary-soft',
+    '--color-primary-wash',
+    '--color-primary-tint',
+    '--color-primary-tint-border',
+    '--color-surface-subtle',
+    '--color-divider',
+    '--color-text-secondary',
+    '--color-text-muted',
+    '--color-text-disabled',
+    '--color-control-off',
+    '--color-switch-off',
+    '--color-win',
+    '--color-win-bg',
+    '--color-win-soft',
+    '--color-loss',
+    '--color-loss-bg',
+    '--color-loss-toast',
+    '--color-live',
+    '--color-gold-text',
+    '--color-gold-bg',
+    '--color-gold-border',
+    '--color-gold-bright',
+    '--color-scrim',
+    '--color-on-dark',
+    '--color-on-dark-muted',
+    '--color-on-dark-fill',
+    '--color-on-dark-track',
+];
+
+// Web tokens the kit redefines: ink and icon-muted take the kit values.
+const KIT_OVERRIDES = ['--color-ink', '--color-icon-muted'];
 
 const css = fs.readFileSync(
     path.join(__dirname, '..', '..', 'global.css'),
@@ -34,12 +68,13 @@ describe('src/global.css tokens', () => {
         expect(Object.keys(webTokens)).toHaveLength(149);
     });
 
-    it.each(Object.entries(webTokens))(
-        'defines %s with the web value',
-        (name, value) => {
-            expect(colors.get(name)).toBe(value);
-        },
-    );
+    it.each(
+        Object.entries(webTokens).filter(
+            ([name]) => !KIT_OVERRIDES.includes(name),
+        ),
+    )('defines %s with the web value', (name, value) => {
+        expect(colors.get(name)).toBe(value);
+    });
 
     it('defines no other colour token', () => {
         const extra = [...colors.keys()].filter(
@@ -49,14 +84,17 @@ describe('src/global.css tokens', () => {
         expect(extra).toEqual([]);
     });
 
-    it('resolves the radius scale to the web values', () => {
+    it('resolves the radius scale to the kit values', () => {
         const radii = declarations('--radius-');
 
         expect(Object.fromEntries(radii)).toEqual({
-            '--radius-sm': '12px',
-            '--radius-md': '14px',
-            '--radius-lg': '16px',
-            '--radius-xl': '20px',
+            '--radius-xs': '4px',
+            '--radius-sm': '6px',
+            '--radius-md': '12px',
+            '--radius-lg': '14px',
+            '--radius-xl': '16px',
+            '--radius-2xl': '20px',
+            '--radius-pill': '9999px',
         });
     });
 });

@@ -3,12 +3,10 @@ import { View } from 'react-native';
 import { AttendEventIcon } from '@/shared/assets/svg/attend-event-icon';
 import { WatchStreamIcon } from '@/shared/assets/svg/watch-stream-icon';
 import { TypographyH1, TypographyH3 } from '@/shared/ui/typography';
-import { withDateTBA } from '@/shared/utils/date-only';
+import { withDateTBA } from '@/shared/utils/date-only/with-date-tba';
 
-import {
-    getAttendEventLink,
-    getWatchStreamLink,
-} from '../../lib/get-event-client-links';
+import { getAttendEventLink } from '../../lib/client-links/get-attend-event-link';
+import { getWatchStreamLink } from '../../lib/client-links/get-watch-stream-link';
 import { useLocalEventDateTime } from '../../lib/use-event-date-time';
 import type { EventDetailsResponse } from '../../types/event-details-response.type';
 import { StatusBadge } from '../status-badge';

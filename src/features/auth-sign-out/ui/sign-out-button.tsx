@@ -40,7 +40,6 @@ export function SignOutButton({ className, variant }: SignOutButtonProps) {
             <AlertDialogTrigger asChild>
                 {variant === 'dropdown' ? (
                     <DropdownMenuItem
-                        // The menu stays mounted while the dialog opens.
                         closeOnPress={false}
                         disabled={isPending}
                         className={cn('gap-2 px-5 py-5', className)}
