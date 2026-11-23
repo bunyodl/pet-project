@@ -2,10 +2,7 @@
  * @jest-environment node
  */
 /// <reference types="node" />
-import fs from 'node:fs';
-import path from 'node:path';
-
-import { loadAllowList, repoRoot } from '../helpers/architecture';
+import { loadAllowList } from '../helpers/architecture';
 import { callsByFile } from '../helpers/call-sites';
 
 const timerFix =
@@ -17,7 +14,6 @@ const timerNames = [
     'requestIdleCallback',
     'InteractionManager',
 ];
-const sanctionedClock = 'src/shared/hooks/use-now.ts';
 
 describe('architecture timers', () => {
     const found = Object.keys(callsByFile(timerNames));
@@ -32,12 +28,6 @@ describe('architecture timers', () => {
     });
 
     it('lists no file that stopped using a timer', () => {
-        const clockMissing = !fs.existsSync(
-            path.join(repoRoot, sanctionedClock),
-        );
-        const stale = allowed
-            .filter(file => !found.includes(file))
-            .filter(file => !(clockMissing && file === sanctionedClock));
-        expect(stale).toEqual([]);
+        expect(allowed.filter(file => !found.includes(file))).toEqual([]);
     });
 });
