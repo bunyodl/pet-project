@@ -13,7 +13,7 @@ Expo SDK 58 (expo-router, New Arch, React Compiler) · RN 0.88 · React 19.3 · 
 | `pnpm verify` | Biome check (no rewrite) + `tsc --noEmit` + Jest, queued. Before every commit. Extra args to Jest: `pnpm verify src/tests/unit/<name>.spec.ts` |
 | `pnpm test:timezone` | Jest in UTC, America/Los_Angeles, America/New_York, Europe/Rome, queued. Date code: pass changed specs |
 | `pnpm format` | `biome check --write .` whole tree. Own files: `pnpm exec biome check --write <paths>` |
-| `pnpm lint` · `format:check` · `typecheck` · `test` | `biome lint .` · `biome check .` · `tsc --noEmit` · `jest` |
+| `pnpm lint` · `format:check` · `typecheck` · `test` | `biome lint --error-on-warnings .` · `biome check .` · `tsc --noEmit` · `jest` |
 | `pnpm check` | CI: `format:check`, `lint`, `typecheck`, `test:timezone` |
 | `pnpm contract:check` | Fails if: dev/prod specs differ for used operation; fixture breaks prod schema; prod host named outside allowed files. `--specs <dir>` = offline. Else fetches with env credentials; exit 2 if missing → report |
 | `pnpm contract:types` | Regenerates `src/shared/api/generated/`. Orchestrator/named task only |
