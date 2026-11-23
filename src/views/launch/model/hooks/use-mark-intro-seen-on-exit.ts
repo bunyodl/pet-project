@@ -1,7 +1,7 @@
 import { useSegments } from 'expo-router';
 import { useEffect } from 'react';
 
-import { markIntroSeen } from '@/shared/lib/first-run/intro-seen-storage';
+import { markIntroSeen } from '../../lib/intro-seen-storage';
 
 export function useMarkIntroSeenOnExit() {
     const segments: string[] = useSegments();

@@ -10,9 +10,7 @@
         "src/views/me/profile-page.tsx",
         "src/views/organization/skeleton.tsx"
     ],
-    "shared-top-level": [
-        "src/shared/utils"
-    ],
+    "shared-top-level": [],
     "hook-location": [
         "src/shared/ui/floating-label-input/lib/hooks/use-floating-label.ts",
         "src/widgets/event-hub-table/model/use-events-hub-filters.ts",

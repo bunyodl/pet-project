@@ -14,9 +14,9 @@ import {
     type UseInfiniteEntityQueryResult,
     useInfiniteEntityQuery,
 } from '@/shared/hooks/use-infinite-entity-query';
-import { formatCompactDateTime } from '@/shared/utils/date-formatters';
-import { initialsFormatter } from '@/shared/utils/initials-formatter';
+import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
+import { formatCompactDateTime } from '../../lib/date-formatters';
 import type { SearchResultEntity } from '../../types/search-result-entity.type';
 
 const MIN_QUERY_LENGTH = 2;
@@ -82,10 +82,14 @@ const eventsSearch: SearchConfig<{ fullName: string }> = {
     },
 };
 
-// The API ORs name and nickname when both are sent, so the query goes as both.
+const nameOrNicknameParams = (query: string) => ({
+    name: query,
+    nickname: query,
+});
+
 const fightersSearch: SearchConfig<{ name: string; nickname: string }> = {
     queryKey: fighterQueryKeys.search,
-    toParams: query => ({ name: query, nickname: query }),
+    toParams: nameOrNicknameParams,
     fetchPage: async ({ name, nickname, limit, offset }) => {
         const page = unwrap(
             await getFighters({ name, nickname, limit, offset }),

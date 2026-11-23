@@ -12,9 +12,9 @@ import {
 } from 'react-hook-form';
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Label, type LabelProps } from '@/shared/ui/label';
 import { Text, type TextProps } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const Form = FormProvider;
 

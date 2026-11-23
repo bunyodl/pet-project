@@ -8,6 +8,7 @@ import { useLeaveAuthFlow } from '@/entities/user';
 
 import { AUTH_REDIRECT_QUERY_PARAM } from '@/shared/config/auth';
 import { requireOnline } from '@/shared/lib/offline/require-online';
+import { getSafeRedirectPath } from '@/shared/lib/urls/get-safe-redirect-path';
 import { Button } from '@/shared/ui/button';
 import {
     FloatingLabelInput,
@@ -23,7 +24,6 @@ import {
 } from '@/shared/ui/form';
 import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
-import { getSafeRedirectPath } from '@/shared/utils/get-safe-redirect-path';
 
 import { useSignInMutation } from '../model/hooks/use-sign-in-mutation';
 import {

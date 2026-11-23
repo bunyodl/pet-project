@@ -1,6 +1,6 @@
 import type { Href } from 'expo-router';
 
-import { withRedirect } from '@/shared/utils/with-redirect';
+import { withRedirect } from '@/shared/lib/urls/with-redirect';
 
 export type FighterTab = 'overview' | 'fights' | 'stats';
 export type FansVsJudgesView = 'overview' | 'live' | 'cards';

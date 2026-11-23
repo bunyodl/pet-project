@@ -10,9 +10,9 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type SelectTriggerProps = ComponentProps<typeof Pressable> & {
     ref?: Ref<View>;

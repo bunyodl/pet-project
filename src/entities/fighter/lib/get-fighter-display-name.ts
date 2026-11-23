@@ -1,4 +1,4 @@
-import { safeTrim } from '@/shared/utils/safe-trim';
+import { safeTrim } from '@/shared/lib/strings/safe-trim';
 
 const UNKNOWN_FIGHTER = 'Unknown Fighter';
 

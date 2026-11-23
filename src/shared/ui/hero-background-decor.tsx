@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { HeroBackgroundDecorArt } from '@/shared/assets/svg/hero-background-decor-art';
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/shared/lib/class-names/cn';
 
 type HeroBackgroundDecorProps = {
     className?: string;

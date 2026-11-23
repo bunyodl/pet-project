@@ -1,4 +1,3 @@
-// Milestone 3 seam: GM-308 renders the picks list here; keep the props.
 import type { ReactNode } from 'react';
 import { RefreshControl, ScrollView } from 'react-native';
 

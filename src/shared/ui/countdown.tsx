@@ -1,9 +1,9 @@
 import { View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { PulseDot } from '@/shared/ui/pulse-dot';
 import { Tag } from '@/shared/ui/tag';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type CountdownProps = {
     startsAt: number;

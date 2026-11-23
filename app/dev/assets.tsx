@@ -33,6 +33,7 @@ import { TitleBeltIcon } from '@/shared/assets/svg/title-belt-icon';
 import type { SvgAsset } from '@/shared/assets/svg/types';
 import { WatchStreamIcon } from '@/shared/assets/svg/watch-stream-icon';
 import { YourPredictionsIcon } from '@/shared/assets/svg/your-predictions-icon';
+import type { SocialIconName } from '@/shared/lib/social/get-social-icon';
 import { CountryFlag } from '@/shared/ui/country-flag';
 import { HeroBackgroundDecor } from '@/shared/ui/hero-background-decor';
 import {
@@ -46,7 +47,6 @@ import {
 import { EmptyPicksIcon } from '@/shared/ui/icons/empty-picks-icon';
 import { ImageWithBlurryBackground } from '@/shared/ui/image-with-blurry-background';
 import { SocialIcon } from '@/shared/ui/social-icon';
-import type { SocialIconName } from '@/shared/utils/get-social-icon';
 
 const ASSETS: [string, SvgAsset][] = [
     ['GreyballLogo', GreyballLogo],
@@ -78,8 +78,7 @@ const ASSETS: [string, SvgAsset][] = [
     ['BlankCommunityAvatar', BlankCommunityAvatar],
 ];
 
-// Wider than a phone: drawn 340 wide; the caption has the intrinsic size.
-const WIDE: [string, string, SvgAsset, boolean][] = [
+const WIDE_ASSETS: [string, string, SvgAsset, boolean][] = [
     ['GreyballWhite', '511x430', GreyballWhite, true],
     ['HeroBackgroundDecorArt', '774x331', HeroBackgroundDecorArt, false],
     ['PlaceholderImage', '1200x1200', PlaceholderImage, false],
@@ -159,7 +158,7 @@ export default function AssetsScreen() {
             contentContainerClassName="gap-8 px-4 pt-safe pb-12"
         >
             <Section title="Wide assets (drawn 340 wide)">
-                {WIDE.map(([name, size, Asset, dark]) => (
+                {WIDE_ASSETS.map(([name, size, Asset, dark]) => (
                     <Cell key={name} label={`${name}, intrinsic ${size}`}>
                         <View className={dark ? 'bg-foreground' : ''}>
                             <Asset width={340} />

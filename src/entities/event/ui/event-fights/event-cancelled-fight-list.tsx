@@ -6,9 +6,9 @@ import {
     getFighterDisplayName,
 } from '@/entities/fighter';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Separator } from '@/shared/ui/separator';
 import { ShowMoreLessButton } from '@/shared/ui/show-more-less-button';
-import { cn } from '@/shared/utils/cn';
 
 import { EventCancelledFightCard } from './event-cancelled-fight-card';
 

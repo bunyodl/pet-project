@@ -1,7 +1,7 @@
 import { Pressable, View } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 type OptionCardGroupProps = React.ComponentProps<typeof View> & {
     'aria-label': string;

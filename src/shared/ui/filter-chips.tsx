@@ -1,8 +1,8 @@
 import { type ComponentRef, useRef } from 'react';
 import { Pressable, ScrollView } from 'react-native';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const GUTTER = 16;
 

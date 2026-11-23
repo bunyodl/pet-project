@@ -4,10 +4,10 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { useGetRegions } from '@/entities/region';
 
+import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
-import { cn } from '@/shared/utils/cn';
 
 const SKELETON_WIDTHS = [
     108, 84, 76, 84, 120, 92, 105, 80, 72, 88, 144, 104, 140,

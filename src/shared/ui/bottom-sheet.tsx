@@ -22,11 +22,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { easing, motion } from '@/shared/config/motion';
+import { cn } from '@/shared/lib/class-names/cn';
 import { FullWindowOverlay, OverlayBackdrop } from '@/shared/ui/dialog';
 import { IconButton } from '@/shared/ui/icon-button';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
 import { Text } from '@/shared/ui/text';
-import { cn } from '@/shared/utils/cn';
 
 const BOTTOM_PADDING = 28;
 const CLOSE_DISTANCE = 100;
