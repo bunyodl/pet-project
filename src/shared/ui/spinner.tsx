@@ -1,17 +1,11 @@
 import { LoaderCircle } from 'lucide-react-native';
-import { useEffect } from 'react';
-import Animated, {
-    cancelAnimation,
-    Easing,
-    ReduceMotion,
-    useAnimatedStyle,
-    useSharedValue,
-    withRepeat,
-    withTiming,
-} from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle } from 'react-native-reanimated';
 
+import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
 import { Icon } from '@/shared/ui/icon';
 import { cn } from '@/shared/utils/cn';
+
+const SPINNER_MS = 1000;
 
 type SpinnerProps = {
     className?: string;
@@ -20,24 +14,13 @@ type SpinnerProps = {
 };
 
 function Spinner({ className, size, color }: SpinnerProps) {
-    const angle = useSharedValue(0);
-
-    useEffect(() => {
-        angle.set(
-            withRepeat(
-                withTiming(360, {
-                    duration: 1000,
-                    easing: Easing.linear,
-                    reduceMotion: ReduceMotion.System,
-                }),
-                -1,
-                false,
-                undefined,
-                ReduceMotion.System,
-            ),
-        );
-        return () => cancelAnimation(angle);
-    }, [angle]);
+    const angle = useLoopAnimation({
+        from: 0,
+        to: 360,
+        duration: SPINNER_MS,
+        reverse: false,
+        easing: Easing.linear,
+    });
 
     const style = useAnimatedStyle(() => ({
         transform: [{ rotate: `${angle.get()}deg` }],

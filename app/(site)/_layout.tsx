@@ -9,7 +9,7 @@ import { TabBar } from '@/widgets/tab-bar';
 import { SessionGate } from '@/entities/user';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { OfflineBanner } from '@/shared/lib/offline/offline-banner';
+import { OfflineBanner } from '@/shared/ui/offline-banner';
 import { Spinner } from '@/shared/ui/spinner';
 
 const PRIVATE_SEGMENTS = ['me'];
