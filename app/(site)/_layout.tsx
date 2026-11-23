@@ -2,7 +2,6 @@ import { Stack, useSegments } from 'expo-router';
 import { View } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
-import { Header } from '@/widgets/header';
 import { NavigationProgress } from '@/widgets/navigation-progress';
 import { TabBar } from '@/widgets/tab-bar';
 
@@ -22,7 +21,6 @@ export default function SiteLayout() {
 
     return (
         <View className="bg-background flex-1">
-            <Header />
             <OfflineBanner />
             <View className="flex-1">
                 <SessionGate

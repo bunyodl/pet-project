@@ -114,7 +114,6 @@
         "src/features/update-password-settings: PasswordSettingsFormData",
         "src/features/update-password-settings: passwordSettingsSchema",
         "src/features/update-password-settings: useUpdatePasswordSettingsMutation",
-        "src/views/me: ProfilePageSkeleton",
-        "src/widgets/header: Logo"
+        "src/views/me: ProfilePageSkeleton"
     ]
 }
