@@ -1,7 +1,8 @@
+import { getOrdinalSuffix } from '@/entities/fighter/lib/get-ordinal-suffix';
+import { pluralize } from '@/entities/fighter/lib/pluralize';
+
 import { exists } from '@/shared/utils/exists';
-import { getOrdinalSuffix } from '@/shared/utils/get-ordinal-suffix';
 import { includes } from '@/shared/utils/includes';
-import { pluralize } from '@/shared/utils/pluralize';
 import { safeTrim } from '@/shared/utils/safe-trim';
 
 describe('getOrdinalSuffix', () => {

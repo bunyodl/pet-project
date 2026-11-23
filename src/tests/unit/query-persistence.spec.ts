@@ -10,7 +10,7 @@ import {
     queryPersistOptions,
     saveQueryCacheNow,
 } from '@/shared/lib/offline/query-persistence';
-import { queryCacheStorage } from '@/shared/lib/storage/storage';
+import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import { makeQueryClient } from '@/shared/utils/query-client';
 
 const { persister } = queryPersistOptions;
