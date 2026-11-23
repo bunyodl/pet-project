@@ -2,10 +2,10 @@ import { onlineManager } from '@tanstack/react-query';
 import { renderHook } from '@testing-library/react-native';
 import { toast } from 'sonner-native';
 
+import { useOnlineAction } from '@/shared/hooks/use-online-action';
 import {
     OFFLINE_ACTION_MESSAGE,
     requireOnline,
-    useOnlineAction,
 } from '@/shared/lib/offline/require-online';
 
 jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));

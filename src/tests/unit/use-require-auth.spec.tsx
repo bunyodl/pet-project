@@ -1,11 +1,11 @@
 import { waitFor } from '@testing-library/react-native';
 
+import { useRequireAuth } from '@/shared/hooks/use-require-auth';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
     endSession,
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
-import { useRequireAuth } from '@/shared/lib/session/use-require-auth';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';

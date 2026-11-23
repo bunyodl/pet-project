@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { toast } from 'sonner-native';
 
 import { prepareAvatar } from '../../lib/prepare-avatar';
-import type { PickedAvatar } from '../types/picked-avatar.type';
+import type { PickedAvatar } from '../../types/picked-avatar.type';
 
 const PICKER_ERROR_MESSAGE = 'Failed to crop image. Please try another file.';
 

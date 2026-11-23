@@ -2,7 +2,7 @@ export {
     useInfiniteEvents,
     useInfiniteFighters,
     useInfiniteOrganizations,
-} from './lib/use-infinite-search';
+} from './model/hooks/use-infinite-search';
 export {
     SearchResultsPopover,
     type TabValue,

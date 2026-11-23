@@ -7,7 +7,7 @@ import {
     isAllowedAvatarFile,
     MAX_AVATAR_SIZE_BYTES,
 } from '../../lib/is-allowed-avatar-file';
-import type { PickedAvatar } from '../types/picked-avatar.type';
+import type { PickedAvatar } from '../../types/picked-avatar.type';
 
 function isPickedAvatar(value: unknown): value is PickedAvatar {
     if (typeof value !== 'object' || value === null) {

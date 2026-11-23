@@ -7,7 +7,7 @@ import { Text } from '@/shared/ui/text';
 import { cn } from '@/shared/utils/cn';
 
 import { useAvatarCropSession } from '../model/hooks/use-avatar-crop-session';
-import type { PickedAvatar } from '../model/types/picked-avatar.type';
+import type { PickedAvatar } from '../types/picked-avatar.type';
 
 interface AvatarUploadFieldProps {
     value?: PickedAvatar | null;

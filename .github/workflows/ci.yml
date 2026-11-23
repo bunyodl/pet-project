@@ -5,19 +5,27 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Every night at 03:00 UTC: the four-time-zone Jest run against main.
+    - cron: '0 3 * * *'
+  workflow_dispatch:
 
+# A new push to a PR cancels that PR's older run. Runs on main (push,
+# nightly, manual) each get their own group, so none is dropped.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  quality:
-    name: Quality checks
+  changes:
+    name: Detect date code
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
+    outputs:
+      timezone: ${{ steps.filter.outputs.timezone }}
 
     steps:
       - name: Checkout
@@ -26,28 +34,272 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      # v6.1+ is the first release that installs pnpm 12 (packageManager).
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # timezone=true runs the four-time-zone Jest job. Pull requests and
+      # pushes run it only when a changed file matches the list below;
+      # nightly and manual runs always run it; an unknown diff runs it too.
+      - name: Filter changed files
+        id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          patterns='^(src/shared/utils/(date-formatters\.ts|format-fight-time\.ts|date-only/)|src/shared/hooks/use-now\.ts|src/shared/lib/offline/|src/entities/(event|fighter|organization|prediction)/|src/features/search-results/|src/tests/(fixtures|mocks)/|src/tests/unit/(date-formatters|date-only|format-fight-time|prediction-lock|format-event-date-time|get-event-date-parts|search-results-hooks|events-hub-view|use-events-hub-filters|query-persistence|query-provider)\.spec\.tsx?|src/tests/jest\.setup[^/]*\.ts|scripts/run-timezone-tests\.js|jest\.config\.js|\.nvmrc|package\.json|pnpm-lock\.yaml|\.github/workflows/ci\.yml|\.github/actions/)'
+          decide() {
+            echo "timezone=$1" >> "$GITHUB_OUTPUT"
+            echo "timezone run: $1 ($2)"
+            exit 0
+          }
+          case "$EVENT" in
+            pull_request) range="$PR_BASE...$PR_HEAD" ;;
+            push)
+              if [ "$PUSH_BEFORE" = 0000000000000000000000000000000000000000 ] \
+                || ! git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+                decide true 'push range unknown'
+              fi
+              range="$PUSH_BEFORE..$PUSH_AFTER"
+              ;;
+            *) decide true "$EVENT run" ;;
+          esac
+          git diff --name-only --no-renames "$range" > changed.txt
+          echo "changed files:"
+          cat changed.txt
+          if grep -Eq "$patterns" changed.txt; then
+            echo "matching files:"
+            grep -E "$patterns" changed.txt
+            decide true 'date code changed'
+          fi
+          decide false 'no date code changed'
 
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+  lint-format:
+    name: Format and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
+          persist-credentials: false
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      # CI runs the steps of `pnpm check` as separate jobs; a new step in
+      # that script must get its own job, or it never runs in CI.
+      - name: Check script matches the CI jobs
+        env:
+          EXPECTED: pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:timezone
+        run: |
+          actual=$(node -p "require('./package.json').scripts.check")
+          if [ "$actual" != "$EXPECTED" ]; then
+            echo "::error file=package.json::The check script changed. Add the new step as a job in .github/workflows/ci.yml (and to all-green needs), then update EXPECTED in the 'Check script matches the CI jobs' step."
+            echo "package.json check: $actual"
+            echo "CI runs:            $EXPECTED"
+            exit 1
+          fi
+
+      - name: Biome format and import check
+        run: pnpm format:check
+
+      - name: Biome lint
+        run: pnpm lint
+
+  typecheck:
+    name: Types
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+  jest:
+    name: Jest (UTC, shard ${{ matrix.shard }}/2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    env:
+      TZ: UTC
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Restore Jest cache
+        id: jest-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/jest-cache
+          key: jest-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ matrix.shard }}-${{ github.sha }}
+          restore-keys: |
+            jest-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ matrix.shard }}-
+            jest-${{ runner.os }}-
+
+      - name: Jest
+        run: pnpm exec jest --shard=${{ matrix.shard }}/2 --maxWorkers=2 --cacheDirectory="$RUNNER_TEMP/jest-cache"
+
+      - name: Save jest cache (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/jest-cache
+          key: ${{ steps.jest-cache.outputs.cache-primary-key }}
+
+  timezone:
+    name: Jest (four time zones)
+    needs: changes
+    if: needs.changes.outputs.timezone == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Restore Jest cache
+        id: jest-tz-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/jest-cache
+          key: jest-tz-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            jest-tz-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            jest-tz-${{ runner.os }}-
+
+      - name: Jest in UTC, Los Angeles, New York and Rome
+        run: pnpm test:timezone --cacheDirectory="$RUNNER_TEMP/jest-cache"
+
+      - name: Save jest-tz cache (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/jest-cache
+          key: ${{ steps.jest-tz-cache.outputs.cache-primary-key }}
+
+  security:
+    name: Secrets, workflows, dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
 
       - name: Setup mise tools
-        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           install_args: actionlint gitleaks osv-scanner
 
-      - name: Check (format, lint, types, tests, workflows, secrets)
+      - name: Lint workflows
+        run: mise run actionlint
+
+      - name: Scan commits for secrets
         env:
           GITLEAKS_LOG_OPTS: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || (github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000' && format('{0}..{1}', github.event.before, github.sha)) || '-1' }}
-        run: mise run check
+        run: mise run secrets
 
       - name: Scan dependencies for known vulnerabilities
         run: mise run osv
+
+  smoke:
+    name: Smoke (web export, Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      # Metro keeps transformed files in /tmp/metro-cache, keyed by file
+      # content, so a stale entry is never reused for changed code.
+      - name: Restore Metro cache
+        id: metro-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/metro-cache
+          key: metro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            metro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            metro-${{ runner.os }}-
+
+      - name: Chrome on the runner
+        run: google-chrome --version
+
+      - name: Smoke
+        run: pnpm smoke
+
+      - name: Save metro cache (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/metro-cache
+          key: ${{ steps.metro-cache.outputs.cache-primary-key }}
+
+  all-green:
+    name: all-green
+    needs: [changes, lint-format, typecheck, jest, timezone, security, smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      # Passes only when every job succeeded. The time zone job may be
+      # skipped, and only when the filter said it was not needed.
+      - name: Require every job
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          TIMEZONE_NEEDED: ${{ needs.changes.outputs.timezone }}
+          LINT_FORMAT: ${{ needs.lint-format.result }}
+          TYPECHECK: ${{ needs.typecheck.result }}
+          JEST: ${{ needs.jest.result }}
+          TIMEZONE: ${{ needs.timezone.result }}
+          SECURITY: ${{ needs.security.result }}
+          SMOKE: ${{ needs.smoke.result }}
+        run: |
+          failed=0
+          for pair in changes=$CHANGES lint-format=$LINT_FORMAT typecheck=$TYPECHECK jest=$JEST security=$SECURITY smoke=$SMOKE; do
+            echo "${pair%%=*}: ${pair#*=}"
+            [ "${pair#*=}" = success ] || failed=1
+          done
+          echo "timezone: $TIMEZONE (needed: $TIMEZONE_NEEDED)"
+          if [ "$TIMEZONE" = success ]; then
+            :
+          elif [ "$TIMEZONE" = skipped ] && [ "$CHANGES" = success ] && [ "$TIMEZONE_NEEDED" = false ]; then
+            :
+          else
+            failed=1
+          fi
+          exit "$failed"
