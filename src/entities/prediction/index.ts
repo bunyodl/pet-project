@@ -3,11 +3,9 @@ export { getUserPredictionProfile } from './api/get-user-prediction-profile.api'
 export { PICKS_TABS, type UserPicksStatus } from './config/picks-tabs.config';
 export type { PredictedMethod } from './config/predicted-methods';
 export { PREDICTION_TIER_CONFIG } from './config/prediction-tier.config';
-export {
-    buildCommunityPredictionView,
-    type CommunityPredictionUserPick,
-    getWinProbability,
-} from './lib/build-community-prediction-view';
+export { buildCommunityPredictionView } from './lib/community-prediction/build-community-prediction-view';
+export type { CommunityPredictionUserPick } from './lib/community-prediction/community-prediction-user-pick';
+export { getWinProbability } from './lib/community-prediction/get-win-probability';
 export { formatAccuracy } from './lib/format-accuracy';
 export { formatRecord } from './lib/format-record';
 export { getPredictionPerFight } from './lib/get-prediction-per-fight';
@@ -19,14 +17,16 @@ export {
 export {
     type FightPredictionAvailability,
     getFightPredictionAvailability,
-    getPredictionCenterAction,
-    getPredictionLockDate,
+} from './lib/prediction-lock/get-fight-prediction-availability';
+export { getPredictionCenterAction } from './lib/prediction-lock/get-prediction-center-action';
+export { getPredictionLockDate } from './lib/prediction-lock/get-prediction-lock-date';
+export { isPredictionsLocked } from './lib/prediction-lock/is-predictions-locked';
+export {
     getPredictionReadOnlyMessage,
-    isPredictionsLocked,
     PREDICTION_CLOSED_MESSAGE,
     PREDICTION_FINISHED_MESSAGE,
     PREDICTION_LOCK_MESSAGE,
-} from './lib/prediction-lock';
+} from './lib/prediction-lock/prediction-messages';
 export {
     PICKS_COUNT_DEFAULTS,
     PREDICTION_PROFILE_DEFAULTS,

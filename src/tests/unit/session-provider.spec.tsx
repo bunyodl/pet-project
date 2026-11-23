@@ -10,6 +10,7 @@ import {
     QUERY_CACHE_STORAGE_KEY,
     saveQueryCacheNow,
 } from '@/shared/lib/offline/query-persistence';
+import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import { markPreviewSession } from '@/shared/lib/session/preview-session';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
@@ -17,7 +18,6 @@ import {
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
 import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
-import { queryCacheStorage } from '@/shared/lib/storage/storage';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';

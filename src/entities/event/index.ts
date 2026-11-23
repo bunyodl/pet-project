@@ -11,6 +11,8 @@ export type {
 export { fetchEventDetails } from './api/get-event-details.api';
 export { getEventFight } from './api/get-event-fight.api';
 export { getEvents } from './api/get-events.api';
+export { getWatchStreamMediaLink } from './lib/client-links/get-watch-stream-media-link';
+export { getWatchStreamProviderName } from './lib/client-links/get-watch-stream-provider-name';
 // Lib
 export { findOpenFightIndex } from './lib/find-open-fight-index';
 export {
@@ -24,10 +26,6 @@ export {
     formatRoundsLabel,
 } from './lib/format-fight-details';
 export { getEventCategory } from './lib/get-event-category';
-export {
-    getWatchStreamMediaLink,
-    getWatchStreamProviderName,
-} from './lib/get-event-client-links';
 export {
     type EventDateParts,
     getEventDateParts,

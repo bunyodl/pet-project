@@ -1,4 +1,4 @@
-import { getDateOnlyParts } from '@/shared/utils/date-only';
+import { getDateOnlyParts } from '@/shared/utils/date-only/get-date-only-parts';
 
 export interface EventDateTimeSource {
     date: string | null;

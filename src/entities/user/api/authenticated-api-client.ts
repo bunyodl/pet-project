@@ -5,12 +5,14 @@
  * user and the Sentry user, this only calls `endSession()`: the
  * `SessionProvider` (GM-011b) listens and clears private data (RULINGS R70).
  */
+
+import { isUnauthorizedError } from '@/entities/user/api/is-unauthorized-error';
+
 import apiClient, {
     type DefaultParams,
     type RequestConfig,
 } from '@/shared/api/api-client';
 import { reportError } from '@/shared/lib/error-reporter';
-import { isUnauthorizedError } from '@/shared/lib/is-unauthorized-error';
 import { authClient } from '@/shared/lib/session/auth-client';
 import {
     endSession,

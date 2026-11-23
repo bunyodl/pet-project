@@ -1,4 +1,5 @@
-import { isUnauthorizedError } from '@/shared/lib/is-unauthorized-error';
+import { isUnauthorizedError } from '@/entities/user/api/is-unauthorized-error';
+
 import type {
     APIErrorResponse,
     APIResponse,
