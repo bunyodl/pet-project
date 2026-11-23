@@ -3,10 +3,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { predictionQueryKeys } from '@/entities/prediction';
 import { userQueryKeys } from '@/entities/user';
 
-import {
-    authClient,
-    getAuthErrorMessage,
-} from '@/shared/lib/session/auth-client';
+import { authClient } from '@/shared/lib/session/auth-client';
+import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import { exists } from '@/shared/utils/exists';
 
 import { uploadAvatar } from '../../api/upload-avatar.api';

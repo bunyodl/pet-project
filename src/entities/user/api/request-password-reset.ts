@@ -1,8 +1,6 @@
 import { env } from '@/shared/config/env';
-import {
-    authClient,
-    getAuthErrorMessage,
-} from '@/shared/lib/session/auth-client';
+import { authClient } from '@/shared/lib/session/auth-client';
+import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 
 export async function requestPasswordReset(email: string): Promise<void> {
     const { error } = await authClient.requestPasswordReset({

@@ -1,7 +1,13 @@
-import { hydrate } from '@tanstack/react-query';
-import { act, screen, waitFor } from '@testing-library/react-native';
+import {
+    act,
+    cleanup,
+    render,
+    screen,
+    waitFor,
+} from '@testing-library/react-native';
 import { Text } from 'react-native';
 
+import { QueryProvider } from '@/app-shell/providers/query-provider';
 import { SessionProvider } from '@/app-shell/providers/session-provider';
 
 import { authenticatedApiClient } from '@/entities/user/api/authenticated-api-client';
@@ -18,6 +24,7 @@ import {
     setSessionCookie,
 } from '@/shared/lib/session/session-store';
 import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
+import { getQueryClient } from '@/shared/utils/query-client';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
@@ -79,6 +86,11 @@ const AFTER_SESSION_END = {
     '["event","list"]': ['UFC 300'],
 };
 
+afterEach(async () => {
+    await cleanup();
+    getQueryClient().clear();
+});
+
 describe('SessionProvider', () => {
     it('clears private data at once when the session ends', async () => {
         const { queryClient, unmount } = await renderSignedIn();
@@ -109,15 +121,11 @@ describe('SessionProvider', () => {
         saved.setQueryData(['prediction', 'profile', 'me'], { level: 3 });
         saved.setQueryData(['event', 'list'], ['UFC 300']);
         await saveQueryCacheNow(saved);
-        // The restore step of the real app, without a stored cookie.
-        const queryClient = createTestQueryClient();
-        hydrate(queryClient, JSON.parse(await rawSaved()).clientState);
 
-        await renderWithProviders(
-            <SessionProvider>
+        await render(
+            <QueryProvider>
                 <CurrentUser />
-            </SessionProvider>,
-            { queryClient },
+            </QueryProvider>,
         );
 
         await waitFor(() =>
@@ -125,7 +133,28 @@ describe('SessionProvider', () => {
         );
         expect(await savedQueries()).toEqual(AFTER_SESSION_END);
         expect(
-            queryClient.getQueryData(['prediction', 'profile', 'me']),
+            getQueryClient().getQueryData(['prediction', 'profile', 'me']),
+        ).toBeUndefined();
+    });
+
+    it('clears a user left in memory when the saved copy is unreadable', async () => {
+        await queryCacheStorage.setItem(QUERY_CACHE_STORAGE_KEY, '{not json');
+        getQueryClient().setQueryData(['user', 'me'], user);
+        getQueryClient().setQueryData(['prediction', 'profile', 'me'], {
+            level: 3,
+        });
+
+        await render(
+            <QueryProvider>
+                <CurrentUser />
+            </QueryProvider>,
+        );
+
+        await waitFor(() =>
+            expect(screen.getByText('signed out')).toBeOnTheScreen(),
+        );
+        expect(
+            getQueryClient().getQueryData(['prediction', 'profile', 'me']),
         ).toBeUndefined();
     });
 
@@ -155,20 +184,20 @@ describe('SessionProvider', () => {
 
     // Last on purpose: the preview mark lasts for the rest of the file.
     it('keeps a marked preview user that has no cookie', async () => {
-        const queryClient = createTestQueryClient();
-        queryClient.setQueryData(['user', 'me'], user);
+        const saved = createTestQueryClient();
+        saved.setQueryData(['user', 'me'], user);
+        await saveQueryCacheNow(saved);
         markPreviewSession();
 
-        await renderWithProviders(
-            <SessionProvider>
+        await render(
+            <QueryProvider>
                 <CurrentUser />
-            </SessionProvider>,
-            { queryClient },
+            </QueryProvider>,
         );
         // Lets a wrongly running cleanup finish its work.
         await new Promise(resolve => setTimeout(resolve, 0));
 
         expect(screen.getByText(user.username)).toBeOnTheScreen();
-        expect(queryClient.getQueryData(['user', 'me'])).toEqual(user);
+        expect(getQueryClient().getQueryData(['user', 'me'])).toEqual(user);
     });
 });

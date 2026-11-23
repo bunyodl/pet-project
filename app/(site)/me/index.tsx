@@ -1,11 +1,5 @@
-import { ProfilePage, ProfilePageSkeleton } from '@/views/me';
-
-import { RequireSession } from '@/entities/user';
+import { ProfilePage } from '@/views/me';
 
 export default function ProfileRoute() {
-    return (
-        <RequireSession fallback={<ProfilePageSkeleton />}>
-            <ProfilePage />
-        </RequireSession>
-    );
+    return <ProfilePage />;
 }
