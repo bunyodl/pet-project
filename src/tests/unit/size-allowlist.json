@@ -1,16 +1,13 @@
 {
     "files": {
-        "src/entities/event/ui/event-fights/event-fighter-card.tsx": 155,
         "src/entities/fighter/lib/get-country-flag.ts": 270,
         "src/entities/fighter/types/fighting-record-details-response.type.ts": 187,
         "src/entities/organization/ui/organization-header.tsx": 185,
-        "src/features/auth-sign-in/ui/sign-in-form.tsx": 183,
         "src/shared/api/api-client.ts": 204,
         "src/shared/assets/svg/tier-champion.tsx": 156,
         "src/shared/assets/svg/tier-hall-of-famer.tsx": 230,
         "src/views/fighter/skeleton.tsx": 168,
-        "src/views/organization/index.tsx": 190,
-        "src/widgets/event-hub-table/ui/event-hub-table-mobile.tsx": 154
+        "src/views/organization/index.tsx": 190
     },
     "app": {
         "app/(site)/_layout.tsx": 51
