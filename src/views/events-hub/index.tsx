@@ -35,12 +35,13 @@ export function EventsHubPage() {
                     onChange={hub.setTab}
                     liveNow={hub.liveNow}
                 />
-                <FilterChips
-                    className="mt-3.5"
-                    options={CATEGORY_OPTIONS}
-                    value={hub.category}
-                    onValueChange={hub.setCategory}
-                />
+                <View className="mt-3.5">
+                    <FilterChips
+                        options={CATEGORY_OPTIONS}
+                        value={hub.category}
+                        onValueChange={hub.setCategory}
+                    />
+                </View>
                 <EventsHubList tab={hub.tab} filters={hub.filters} />
                 <EventsFilterSheet
                     open={hub.sheetOpen}

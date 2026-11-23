@@ -34,7 +34,7 @@ export function FeaturedCard({ event, now }: FeaturedCardProps) {
                             </Text>
                         </View>
                     </EventPoster>
-                    <View className="flex-row items-center gap-3 px-4.5 pt-4 pb-4.5">
+                    <View className="bg-navy -mt-3 flex-row items-center gap-3 px-4.5 pt-7 pb-4.5">
                         <View className="flex-1 gap-1">
                             <Text
                                 numberOfLines={2}
