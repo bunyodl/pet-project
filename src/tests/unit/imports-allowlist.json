@@ -106,7 +106,6 @@
         "src/entities/user: UserDropdown",
         "src/entities/user: useRequireAuth",
         "src/features/auth-google: ConnectedAccounts",
-        "src/features/auth-sign-out: SignOutButton",
         "src/features/profile-settings: ProfileSettingsFormData",
         "src/features/profile-settings: profileSettingsSchema",
         "src/features/profile-settings: useUpdateProfileSettingsMutation",
