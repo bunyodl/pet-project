@@ -25,7 +25,8 @@
         "contract:types": "node scripts/contract/types.mjs",
         "preview:export": "node scripts/preview-export.mjs",
         "preview:shot": "node scripts/preview-shot.mjs",
-        "smoke": "node scripts/web-smoke.mjs"
+        "smoke": "node scripts/web-smoke.mjs",
+        "comments:added": "node scripts/added-comments.mjs"
     },
     "dependencies": {
         "@expo-google-fonts/inter": "0.4.2",
