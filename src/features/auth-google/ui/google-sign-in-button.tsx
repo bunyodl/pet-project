@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 
 import { AUTH_REDIRECT_QUERY_PARAM } from '@/shared/config/auth';
-import { featureFlags } from '@/shared/config/feature-flags';
+import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { useOnlineAction } from '@/shared/lib/offline/require-online';
 import { Button } from '@/shared/ui/button';
 import { GoogleIcon } from '@/shared/ui/icons';
@@ -14,7 +14,11 @@ import { useGoogleSignInMutation } from '../model/hooks/use-google-sign-in-mutat
 
 /** "Continue with Google" and the "or" divider above an email form. */
 export function GoogleSignInButton() {
-    return featureFlags.googleSignIn ? <GoogleSignInContent /> : null;
+    return (
+        <FeatureGate name="googleSignIn">
+            <GoogleSignInContent />
+        </FeatureGate>
+    );
 }
 
 function GoogleSignInContent() {

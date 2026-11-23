@@ -2,7 +2,7 @@ import { View } from 'react-native';
 
 import { useSignInMethods } from '@/entities/user';
 
-import { featureFlags } from '@/shared/config/feature-flags';
+import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { useOnlineAction } from '@/shared/lib/offline/require-online';
 import { Button } from '@/shared/ui/button';
 import { GoogleIcon } from '@/shared/ui/icons';
@@ -14,7 +14,11 @@ import { useGoogleReturnError } from '../model/hooks/use-google-return-error';
 
 /** The "Connected accounts" block of the profile settings. */
 export function ConnectedAccounts() {
-    return featureFlags.googleSignIn ? <ConnectedAccountsContent /> : null;
+    return (
+        <FeatureGate name="googleSignIn">
+            <ConnectedAccountsContent />
+        </FeatureGate>
+    );
 }
 
 function ConnectedAccountsContent() {
