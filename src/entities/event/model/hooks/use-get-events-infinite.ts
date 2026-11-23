@@ -1,8 +1,8 @@
+import { unwrap } from '@/shared/api/unwrap';
 import {
     type UseInfiniteEntityQueryResult,
     useInfiniteEntityQuery,
 } from '@/shared/hooks/use-infinite-entity-query';
-import { isErrorResponse } from '@/shared/utils/is-error-response';
 
 import type { GetEventsRequest } from '../../api/contracts/get-events.contract';
 import { getEvents } from '../../api/get-events.api';
@@ -43,20 +43,16 @@ export function useGetEventsInfinite(
     >({
         queryKey: eventQueryKeys.infiniteList(params),
         queryFn: async ({ limit, offset, ...queryParams }) => {
-            const response = await getEvents({
-                ...queryParams,
-                limit,
-                offset,
-            });
+            const page = unwrap(
+                await getEvents({
+                    ...queryParams,
+                    limit,
+                    offset,
+                }),
+                'Failed to fetch events',
+            );
 
-            if (isErrorResponse(response)) {
-                throw new Error(response.message || 'Failed to fetch events');
-            }
-
-            return {
-                data: response.data.events,
-                totalCount: response.data.eventCount,
-            };
+            return { data: page.events, totalCount: page.eventCount };
         },
         params,
         enabled,

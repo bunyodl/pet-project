@@ -14,7 +14,6 @@ export interface FightPredictionStats {
     underdogFighterId: number | null;
     /** Null when no vote names a winner */
     winProbability: WinProbability | null;
-    /** Every outcome tied for the highest vote count (one item when there is a clear top pick) */
     topOutcomes: PredictionOutcomeKey[];
     /** The published result as a prediction outcome; null before the result or when it has no outcome */
     resultOutcome: PredictionOutcomeKey | null;

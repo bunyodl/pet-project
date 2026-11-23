@@ -103,9 +103,9 @@ describe('mockApi', () => {
             status: 201,
             json: envelope({ saved: true }, 201),
         }));
-        mockApi().on('POST', '/support-request', reply);
+        mockApi().on('POST', '/example-post', reply);
 
-        const res = await fetch(`${api}/support-request`, {
+        const res = await fetch(`${api}/example-post`, {
             method: 'POST',
             headers: { Origin: 'https://www.dev.greyball.com' },
             body: JSON.stringify({ name: 'QA test' }),
@@ -115,7 +115,7 @@ describe('mockApi', () => {
         const [call] = reply.mock.calls[0] as unknown as [
             { headers: Headers; body: unknown; path: string },
         ];
-        expect(call.path).toBe('/support-request');
+        expect(call.path).toBe('/example-post');
         expect(call.headers.get('origin')).toBe('https://www.dev.greyball.com');
         expect(call.body).toEqual({ name: 'QA test' });
     });
