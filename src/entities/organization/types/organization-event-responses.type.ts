@@ -16,11 +16,6 @@ export interface EventMediaLinkResponse {
     updatedAt?: DateTimeString | null;
 }
 
-/**
- * Unified organization event type.
- * Matches OrganizationEventDTO from the OpenAPI spec.
- * Status-based filtering is done via the `status` query parameter on the API.
- */
 export interface OrganizationEventResponse {
     id: number;
     slug: string;
@@ -39,7 +34,6 @@ export interface OrganizationEventResponse {
     posterURI?: URIString | null;
     bannerURI?: URIString | null;
     ticketingURI?: URIString | null;
-    /** Present when the API includes it; used to show cancelled badge in past listings. */
     status?: EventStatus | null;
     mediaLinks: EventMediaLinkResponse[];
 }

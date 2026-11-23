@@ -11,10 +11,6 @@ import type { EventFightCardResponse } from './event-fight-card-response.type';
 import type { EventMediaLinkDetailsResponse } from './event-media-link-details-response.type';
 import type { EventStatus } from './event-status.type';
 
-/**
- * Event details as returned by the event details API.
- * Matches EventDetailsDTO from the OpenAPI spec.
- */
 export interface EventDetailsResponse {
     id: number;
     slug: string;
@@ -25,7 +21,6 @@ export interface EventDetailsResponse {
     time: DateTimeString | null;
     /** IANA timezone the date/time above are expressed in. Null when never recorded. */
     timezone: string | null;
-    /** Absolute start instant in UTC. Derive the prediction lock from this. */
     startsAt: DateTimeString | null;
     location: string | null;
     venue: string | null;
