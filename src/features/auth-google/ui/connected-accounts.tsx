@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useSignInMethods } from '@/entities/user';
 
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
-import { useOnlineAction } from '@/shared/lib/offline/require-online';
+import { useOnlineAction } from '@/shared/hooks/use-online-action';
 import { Button } from '@/shared/ui/button';
 import { GoogleIcon } from '@/shared/ui/icons';
 import { Text } from '@/shared/ui/text';

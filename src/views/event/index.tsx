@@ -14,7 +14,7 @@ import {
     useGetEventDetails,
 } from '@/entities/event';
 
-import { usePullToRefresh } from '@/shared/lib/offline/use-pull-to-refresh';
+import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { HeroBackgroundDecor } from '@/shared/ui/hero-background-decor';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { isNotFoundError } from '@/shared/utils/handle-api-error';

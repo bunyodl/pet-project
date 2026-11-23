@@ -15,25 +15,15 @@
         "src/shared/utils"
     ],
     "hook-location": [
-        "src/features/search-results/lib/use-infinite-search.ts",
         "src/shared/api/mock/season-leaderboard/use-season-leaderboard.ts",
         "src/shared/config/feature-flags/use-feature.ts",
-        "src/shared/lib/offline/use-pull-to-refresh.ts",
-        "src/shared/lib/session/use-get-current-user.ts",
-        "src/shared/lib/session/use-require-auth.ts",
-        "src/shared/lib/session/use-session-guards.ts",
         "src/shared/ui/floating-label-input/lib/hooks/use-floating-label.ts",
         "src/widgets/event-hub-table/model/use-events-hub-filters.ts",
         "src/widgets/scheduled-events-section/lib/use-fightweek-events-bootstrap.ts"
     ],
     "lib-tsx": [],
-    "lib-hook-import": [
-        "src/shared/lib/offline/require-online.ts"
-    ],
-    "type-location": [
-        "src/features/profile-settings/model/types/picked-avatar.type.ts",
-        "src/features/search-results/model/types/index.ts"
-    ],
+    "lib-hook-import": [],
+    "type-location": [],
     "contract-location": [],
     "name-case": [
         "src/entities/fighter/types/fighter-stats-card.types.ts",

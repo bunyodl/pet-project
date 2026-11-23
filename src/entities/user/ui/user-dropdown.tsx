@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 
 import { AccountSettingsIcon } from '@/shared/assets/svg/account-settings-icon';
 import { YourPredictionsIcon } from '@/shared/assets/svg/your-predictions-icon';
-import { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import {
     DropdownMenu,

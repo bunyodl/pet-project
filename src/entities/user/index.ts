@@ -1,6 +1,6 @@
 // Session hooks live in the session module (RULINGS R10)
-export { useGetCurrentUser } from '@/shared/lib/session/use-get-current-user';
-export { useRequireAuth } from '@/shared/lib/session/use-require-auth';
+export { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+export { useRequireAuth } from '@/shared/hooks/use-require-auth';
 
 // API
 export { authenticatedApiClient } from './api/authenticated-api-client';

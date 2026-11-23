@@ -1,4 +1,4 @@
-import { useIsOnline } from '@/shared/lib/offline/require-online';
+import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { Banner } from '@/shared/ui/banner';
 
 export const OFFLINE_BANNER_MESSAGE = "You're offline · showing saved pages";

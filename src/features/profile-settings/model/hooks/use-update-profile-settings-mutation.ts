@@ -9,7 +9,7 @@ import { exists } from '@/shared/utils/exists';
 
 import { uploadAvatar } from '../../api/upload-avatar.api';
 import { isAllowedUploadedFileUrl } from '../../config/uploaded-file-hosts';
-import type { PickedAvatar } from '../types/picked-avatar.type';
+import type { PickedAvatar } from '../../types/picked-avatar.type';
 
 export interface UpdateProfileSettingsMutationInput {
     username?: string;
