@@ -75,10 +75,6 @@ const entityCrossImports = [
 const taskIdFiles = [
     'app/dev/home-parts.tsx',
     'app/dev/past-events.tsx',
-    'src/app-shell/error/install-global-error-handler.ts',
-    'src/shared/api/api-client.ts',
-    'src/shared/lib/error-reporter.ts',
-    'src/shared/lib/session/transport.ts',
     'src/tests/unit/auth-client.spec.ts',
     'src/tests/unit/fixtures.spec.ts',
     'src/tests/unit/with-slot.spec.ts',

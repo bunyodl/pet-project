@@ -14,7 +14,6 @@ function toAbsoluteUrl(trimmed: string): string {
     return trimmed.startsWith('//') ? `https:${trimmed}` : `https://${trimmed}`;
 }
 
-/** The URL to open for an API value, or null when it is not a link. */
 export function getOpenableUrl(
     value: string | null | undefined,
 ): string | null {

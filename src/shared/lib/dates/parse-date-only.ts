@@ -1,7 +1,6 @@
 const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})(?:$|T(?=\d{2}:\d{2}))/;
 
-// Builds a local calendar day from the parts, so a YYYY-MM-DD value never
-// shifts to the previous day in a western timezone.
+// `new Date('YYYY-MM-DD')` is UTC and shows the previous day in western timezones; build a local day instead.
 export function parseDateOnly(date: string | null | undefined): Date | null {
     if (!date) return null;
 

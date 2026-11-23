@@ -23,8 +23,8 @@ All six, every round; each ends when every item has a recorded result.
 4. **Security pass**:
    - Secrets: no token/password/cookie value/key/real person data in code, tests, fixtures, logs, errors; no `.env` but `.env.example` in diff; no secret in `EXPO_PUBLIC_*`.
    - Session cookie: only in `src/shared/lib/session`, secure storage; absent from persisted query cache (MMKV / AsyncStorage), logs, error reports.
-   - Prod API: search diff `(^|[^.])api\.greyball\.com|stage\.api\.greyball\.com` (prod + stage hosts; `dev.api.greyball.com` expected; website origins/external links are not API hosts). Hit = blocker unless in `CLAUDE.md`-allowed file (`eas.json`, contract scripts, generated types, env validation, their tests). `src/tests/unit/contract-prod-host.spec.ts` holds list.
-   - Contract: endpoint missing from prod spec = blocker. Field failing both conditions in `CLAUDE.md` (API contract) = blocker.
+   - Prod API: search diff `(^|[^.])api\.greyball\.com|stage\.api\.greyball\.com` (prod + stage hosts; `dev.api.greyball.com` expected; website origins/external links are not API hosts). Hit = blocker unless in a file `docs/api-contract.md` allows (`eas.json`, contract scripts, generated types, env validation, their tests). `src/tests/unit/contract-prod-host.spec.ts` holds list.
+   - Contract: endpoint missing from prod spec = blocker. Field failing both conditions in `docs/api-contract.md` = blocker.
    - Links/uploads: API-data links and every `mailto:` only via `openLink`/`getOpenableUrl` (`@/shared/lib/open-link`), no `Linking.openURL` in slices; uploads checked for type + size before send.
    - Dependencies: `git diff main...HEAD -- package.json pnpm-lock.yaml pnpm-workspace.yaml` empty unless task owns them; then exact versions, task file names every new package.
 5. **Tests**: `git diff main...HEAD -- src/tests` shows no weakened/deleted test: no removed spec/assertion, loosened expectation, `.skip`/`.only`/`todo`, no committed fixture edited to fit code. Fixture = recorded scrubbed dev response; `constructed-` only for signed-in operation with no recording (R24, R25, R64). New logic has tests failing without the feature.

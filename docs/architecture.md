@@ -18,7 +18,7 @@ src/tests/             unit/ (specs, architecture-*.spec.ts) helpers/ fixtures/ 
 - **Never create `src/app/`**: expo-router takes it as the route root and the real `app/` routes vanish. Providers live in `src/app-shell/` (`@/app-shell/...`). `@/` means `./src/`.
 - Imports go downward only. No same-layer cross-slice import: a view never imports a view, an entity never imports an entity. A relative import never leaves its slice.
 - Other slices are reached only through the root `index.ts` (`@/entities/event`), and `index.ts` exports only what another slice imports.
-- `shared` has no `index` files (`@/shared/utils/cn`) and imports nothing above it. It holds only what two or more slices use; code used by one slice lives in it.
+- `shared` has no `index` files (`@/shared/lib/class-names/cn`) and imports nothing above it. It holds only what two or more slices use; code used by one slice lives in it.
 - Slice segments are exactly `api model ui lib config types`; hooks only in `model/hooks/`; `lib/` is pure. Naming and size limits: `CODING_STANDARDS.md` (Slice layout and naming). Comments: `docs/comments.md`.
 - The tree below slice level is not listed here: read the folders, and the specs `architecture-layout`, `architecture-imports` and `architecture-size` in `src/tests/unit/` for what is allowed.
 
@@ -28,7 +28,7 @@ src/tests/             unit/ (specs, architecture-*.spec.ts) helpers/ fixtures/ 
 - `src/shared/config/env.ts`: the validated environment (`docs/environment.md`).
 - `src/shared/lib/session/`: cookie handling and `authClient`.
 - `src/entities/user/api/authenticated-api-client.ts`: the signed-in client.
-- `src/shared/utils/query-client.ts` and `src/shared/lib/offline/`: query defaults and the offline cache.
+- `src/shared/api/query-client.ts` and `src/shared/lib/offline/`: query defaults and the offline cache.
 - `src/shared/lib/open-link.ts`: opens every external link.
 - `src/tests/mocks/mock-api.ts`: the fixture-backed API double for specs.
 - `src/global.css`: the design tokens (`styling` skill).

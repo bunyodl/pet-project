@@ -8,7 +8,6 @@ import { startOnlineManager } from '@/app-shell/providers/online-manager';
 import { getQueryClient } from '@/shared/api/query-client';
 import { queryPersistOptions } from '@/shared/lib/offline/query-persistence';
 
-// Both listen for the life of the app.
 startOnlineManager();
 startFocusManager();
 
