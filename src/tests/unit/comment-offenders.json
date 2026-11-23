@@ -54,8 +54,6 @@
     "src/shared/ui/sheet.tsx::web-prod": 2,
     "src/shared/ui/text.tsx::web-prod": 2,
     "src/shared/ui/typography-comp.tsx::web-prod": 2,
-    "src/views/event/skeleton.tsx::task-id": 1,
-    "src/views/event/skeleton.tsx::web-prod": 1,
     "src/views/me/profile-page-skeleton.tsx::task-id": 1,
     "src/views/organization/index.tsx::web-prod": 1,
     "src/widgets/event-hub-table/model/use-events-hub-filters.ts::ruling-id": 1,
@@ -67,7 +65,6 @@
     "src/widgets/fight-week-events-slider/index.tsx::web-prod": 1,
     "src/widgets/home-hero/index.tsx::web-prod": 1,
     "src/widgets/organization-previous-events-table/index.tsx::web-prod": 1,
-    "src/widgets/prediction/event-list/ui/event-fights-card-type-title.tsx::web-prod": 1,
     "src/widgets/upcoming-events-slider/ui/upcoming-events-slider.tsx::ruling-id": 1,
     "src/widgets/upcoming-events-slider/ui/upcoming-events-slider.tsx::web-prod": 2
 }

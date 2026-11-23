@@ -79,7 +79,6 @@ const taskIdFiles = [
     'src/tests/unit/fixtures.spec.ts',
     'src/tests/unit/use-sign-up-mutation.spec.tsx',
     'src/tests/unit/with-slot.spec.ts',
-    'src/views/event/skeleton.tsx',
     'src/views/me/profile-page-skeleton.tsx',
 ];
 
