@@ -29,8 +29,10 @@ for (const layer of sliceLayers) {
             sliceDirs.push(dir);
             continue;
         }
-        rootless.push(dir);
-        for (const child of subDirs(dir)) {
+        const children = subDirs(dir);
+        const groups = children.some(hasIndex);
+        if (!groups) rootless.push(dir);
+        for (const child of children) {
             if (hasIndex(child)) sliceDirs.push(child);
             else unrootedChildren.push(child);
         }

@@ -1,7 +1,7 @@
 import { RefreshControl, ScrollView, View } from 'react-native';
 
-import { NotFoundView } from '@/views/not-found';
-import { RouteErrorView } from '@/views/route-error';
+import { NotFoundView } from '@/widgets/not-found';
+import { RouteErrorView } from '@/widgets/route-error';
 
 import {
     type FighterDetailsResponse,
