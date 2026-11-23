@@ -10,11 +10,12 @@ import {
     useInfiniteOrganizations,
 } from '@/features/search-results';
 
-import { useDebounce } from '@/shared/hooks/use-debounce';
 import { HeroBackgroundDecor } from '@/shared/ui/hero-background-decor';
 import { Icon } from '@/shared/ui/icon';
 import { Input } from '@/shared/ui/input';
 import { TypographyH1 } from '@/shared/ui/typography';
+
+import { useDebounce } from './model/hooks/use-debounce';
 
 const INITIAL_PAGE_SIZE = 10;
 const PAGE_SIZE = 5;

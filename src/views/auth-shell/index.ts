@@ -1,2 +1,2 @@
-export { AuthScreen } from './ui/auth-screen';
+export { AuthBackHeader } from './ui/auth-back-header';
 export { AuthShell } from './ui/auth-shell';

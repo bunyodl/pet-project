@@ -1,0 +1,40 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
+
+import { clearEnrollment } from '@/features/two-factor/model/enrollment-store';
+import { twoFactorQueryKeys } from '@/features/two-factor/model/query-keys';
+
+import { verifyCode } from '@/shared/api/mock/two-factor/get-two-factor';
+import { routes } from '@/shared/config/routes';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+import { requireOnline } from '@/shared/lib/offline/require-online';
+
+type Attempt = { userId: string; code: string };
+
+export function useVerifyCode(code: string) {
+    const router = useRouter();
+    const queryClient = useQueryClient();
+    const { data: user } = useGetCurrentUser();
+    const mutation = useMutation({
+        mutationFn: ({ userId, code: attempt }: Attempt) =>
+            verifyCode(userId, attempt),
+        onSuccess: async (accepted, { userId }) => {
+            if (!accepted) return;
+            clearEnrollment();
+            await queryClient.invalidateQueries({
+                queryKey: twoFactorQueryKeys.status(userId),
+            });
+            router.replace(routes.twoFactor.backup);
+        },
+    });
+
+    return {
+        submit: () => {
+            if (user && requireOnline()) {
+                mutation.mutate({ userId: user.id, code });
+            }
+        },
+        pending: mutation.isPending,
+        wrong: mutation.data === false && mutation.variables?.code === code,
+    };
+}
