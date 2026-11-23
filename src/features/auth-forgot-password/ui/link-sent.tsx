@@ -61,7 +61,7 @@ export function LinkSent({ email, onResend }: LinkSentProps) {
                     textClassName="text-body font-medium"
                     onPress={onResend}
                 >
-                    Didn't get it? Resend
+                    Didn’t get it? Resend
                 </Button>
             </View>
         </View>

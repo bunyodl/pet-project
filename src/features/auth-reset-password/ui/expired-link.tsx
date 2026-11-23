@@ -44,7 +44,7 @@ export function ExpiredLink() {
                 </Button>
                 <Button
                     variant="link"
-                    className="min-h-12 w-full"
+                    className="h-12 w-full"
                     textClassName="text-body font-medium"
                     onPress={() => router.replace(routes.signIn())}
                 >

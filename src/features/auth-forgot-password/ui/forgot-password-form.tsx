@@ -56,7 +56,7 @@ export function ForgotPasswordForm({
                         variant="body-lg"
                         className="text-text-secondary"
                     >
-                        Enter the email you signed up with and we'll send you a
+                        Enter the email you signed up with and we’ll send you a
                         link to set a new password.
                     </Typography>
                 </View>

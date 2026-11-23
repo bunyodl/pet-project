@@ -25,7 +25,7 @@ type ResetPasswordFormProps = {
 };
 
 const SAVE_LABEL = 'Save New Password';
-const MISMATCH_MESSAGE = "Passwords don't match yet.";
+const MISMATCH_MESSAGE = 'Passwords don’t match yet.';
 
 export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
     const router = useRouter();
@@ -78,7 +78,7 @@ export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
                         className="text-text-secondary"
                     >
                         {email ? `For ${email}. ` : ''}Pick something you
-                        haven't used here before.
+                        haven’t used here before.
                     </Typography>
                 </View>
                 {serverError ? (

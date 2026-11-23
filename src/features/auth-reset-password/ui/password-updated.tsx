@@ -33,7 +33,7 @@ export function PasswordUpdated() {
                     variant="body-lg"
                     className="text-text-secondary mt-3 text-center"
                 >
-                    You're all set. Sign in with your new password. We signed
+                    You’re all set. Sign in with your new password. We signed
                     you out on other devices to keep your account safe.
                 </Typography>
             </View>
