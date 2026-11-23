@@ -10,16 +10,6 @@ interface GetPredictionPerFightParams {
     fightId: number;
 }
 
-/**
- * Selects and shapes the community prediction summary for a single fight.
- *
- * Resolves the top predicted winner name, converts outcome percentages into
- * per-fighter method rows, and preserves the raw outcomes for downstream UI.
- *
- * @param params.predictionsStats - Prediction summaries for the event fights.
- * @param params.fightId - Fight ID to select from the event prediction summaries.
- * @returns The community prediction for the fight, or null when no prediction summary exists.
- */
 export function getPredictionPerFight({
     predictionsStats,
     fightId,

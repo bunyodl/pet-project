@@ -40,10 +40,6 @@ export function useGetEventPredictionStats({
     });
 }
 
-/**
- * Refetches event stats past the edge cache, so the voter sees their own vote.
- * A plain invalidation would get the edge copy cached before the vote.
- */
 export async function refreshEventPredictionStats(
     queryClient: QueryClient,
     eventSlug: string,

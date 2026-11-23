@@ -1,9 +1,7 @@
 import type { FightDetailsResponse } from '@/entities/fighter';
 
-/** Possible outcomes for an individual fighter in a fight */
 export type FightOutcome = 'won' | 'lost' | 'draw' | 'no-contest' | 'pending';
 
-/** Possible outcomes for the fight result */
 export type ResultOutcome = 'win' | 'draw' | 'no-contest' | 'pending';
 
 export interface EventFightOutcomeResult {
@@ -12,23 +10,6 @@ export interface EventFightOutcomeResult {
     resultOutcome: ResultOutcome;
 }
 
-/**
- * Determines the outcome of a fight for both fighters.
- *
- * Analyzes the fight result string and winner ID to determine
- * whether each fighter won, lost, drew, or if the fight is pending.
- *
- * @param fight - The fight details from the API
- * @returns Outcomes for fighter1, fighter2, and the overall result
- *
- * @example
- * ```ts
- * const outcome = getEventFightOutcome(fight)
- * if (outcome.fighter1Outcome === 'won') {
- *   // Fighter 1 won
- * }
- * ```
- */
 export function getEventFightOutcome(
     fight: FightDetailsResponse,
 ): EventFightOutcomeResult {
@@ -59,7 +40,6 @@ export function getEventFightOutcome(
         };
     }
 
-    // No result yet - fight is pending/scheduled
     return {
         fighter1Outcome: 'pending',
         fighter2Outcome: 'pending',

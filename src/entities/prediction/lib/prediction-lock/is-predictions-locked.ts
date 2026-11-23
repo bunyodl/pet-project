@@ -1,9 +1,7 @@
 import { getPredictionLockDate } from './get-prediction-lock-date';
 
 export interface EventScheduleParams {
-    /** Absolute UTC start instant supplied by the API (`event.startsAt`). */
     startsAt: string | null;
-    /** Event wall-clock time (`event.time`). Only its presence matters here. */
     eventTime: string | null;
     now?: Date;
 }

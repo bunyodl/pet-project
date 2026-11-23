@@ -9,7 +9,6 @@ const TAG_ORDER: readonly CommunityPredictionTag[] = [
     'community',
 ];
 
-// Tagged first, then highlighted, then by votes; ties keep template order.
 export function compareOptions(
     a: CommunityPredictionOutcomeOption,
     b: CommunityPredictionOutcomeOption,

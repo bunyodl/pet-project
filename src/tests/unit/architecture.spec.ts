@@ -74,7 +74,6 @@ const taskIdFiles = [
     'app/dev/home-parts.tsx',
     'app/dev/past-events.tsx',
     'src/app-shell/error/install-global-error-handler.ts',
-    'src/entities/user/api/authenticated-api-client.ts',
     'src/shared/api/api-client.ts',
     'src/shared/lib/error-reporter.ts',
     'src/shared/lib/session/transport.ts',
