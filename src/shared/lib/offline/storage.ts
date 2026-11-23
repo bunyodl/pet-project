@@ -2,7 +2,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import type { MMKV } from 'react-native-mmkv';
 
-/** The string store the query cache persister writes to. */
 export interface StringStorage {
     getItem(key: string): Promise<string | null>;
     setItem(key: string, value: string): Promise<void>;
@@ -21,13 +20,8 @@ function fromMMKV(mmkv: MMKV): StringStorage {
     };
 }
 
-/**
- * MMKV in every real build (and on web, where it uses localStorage). Expo Go
- * has no MMKV native code, so there the cache lives in AsyncStorage, which
- * Expo Go ships. MMKV is required lazily so Expo Go never loads it.
- * Not encrypted: nothing secret goes in (the session cookie is in secure
- * storage).
- */
+// Expo Go has no MMKV native code: there the cache lives in AsyncStorage, and MMKV is required lazily.
+// Not encrypted: the session cookie is in secure storage, nothing secret goes here.
 function createQueryCacheStorage(): StringStorage {
     if (Constants.executionEnvironment === ExecutionEnvironment.StoreClient) {
         return AsyncStorage;

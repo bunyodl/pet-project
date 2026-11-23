@@ -18,10 +18,6 @@ interface AuthRequestOptions {
     headers?: Record<string, string>;
 }
 
-/**
- * One call to an /auth route (bare JSON, no envelope), the only code that
- * sends or stores the session cookie. A network failure rejects.
- */
 export async function authRequest<T>(
     path: string,
     options: AuthRequestOptions = {},
@@ -34,7 +30,6 @@ export async function authRequest<T>(
     if (cookie) headers.set('Cookie', cookie);
     if (method === 'POST') {
         headers.set('Content-Type', 'application/json');
-        // The API trusts writes only from its websites' origin.
         headers.set('Origin', env.EXPO_PUBLIC_WEB_ORIGIN);
     }
 
@@ -43,11 +38,10 @@ export async function authRequest<T>(
         headers,
         body:
             method === 'POST' ? JSON.stringify(options.body ?? {}) : undefined,
-        // The platform cookie jar stays out; the cookie is ours to send.
+        // The platform cookie jar stays out; the session cookie is sent by hand.
         credentials: 'omit',
     });
 
-    // A response from before a sign-out must not bring the session back.
     const change = readSessionCookieChange(response.headers);
     if (change.kind === 'set')
         await setSessionCookie(change.cookie, { sinceEpoch: epoch });
