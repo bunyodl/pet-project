@@ -9,7 +9,12 @@ import { BottomSheet } from '@/shared/ui/bottom-sheet';
 
 import { type AuthGateIntent, getAuthGateCopy } from '../config/auth-gate-copy';
 import { AuthGateActions } from './auth-gate-actions';
+import { AuthGateHeading } from './auth-gate-heading';
 import { AuthGatePredictActions } from './auth-gate-predict-actions';
+import { BookmarkBadge } from './bookmark-badge';
+
+const SHEET = 'gap-4.5';
+const PREDICT_SHEET = 'gap-4 rounded-t-[24px]';
 
 type AuthGateSheetProps = {
     intent: AuthGateIntent | null;
@@ -30,6 +35,7 @@ export function AuthGateSheet({
 
     if (!intent) return null;
     const copy = getAuthGateCopy(intent);
+    const isPredict = intent.kind === 'predict';
 
     function leaveTo(href: Href) {
         onClose();
@@ -49,10 +55,15 @@ export function AuthGateSheet({
             onOpenChange={next => {
                 if (!next) onClose();
             }}
-            title={copy.title}
-            subtitle={copy.body}
+            className={isPredict ? PREDICT_SHEET : SHEET}
         >
-            {intent.kind === 'predict' ? (
+            {intent.kind === 'save-event' ? <BookmarkBadge /> : null}
+            <AuthGateHeading
+                title={copy.title}
+                body={copy.body}
+                large={isPredict}
+            />
+            {isPredict ? (
                 <AuthGatePredictActions
                     {...actionProps}
                     socialSignIn={socialSignIn}

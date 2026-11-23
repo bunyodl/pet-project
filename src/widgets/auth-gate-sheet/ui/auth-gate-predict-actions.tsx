@@ -24,7 +24,7 @@ export function AuthGatePredictActions({
     socialSignIn,
 }: AuthGatePredictActionsProps) {
     return (
-        <View className="gap-2.5">
+        <View className="gap-4">
             {socialSignIn}
             <View className="flex-row gap-2.5">
                 {onSignIn ? (

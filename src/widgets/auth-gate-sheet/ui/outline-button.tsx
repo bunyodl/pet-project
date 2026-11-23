@@ -1,3 +1,4 @@
+import { cn } from '@/shared/lib/class-names/cn';
 import { Button } from '@/shared/ui/button';
 
 type OutlineButtonProps = {
@@ -15,7 +16,7 @@ export function OutlineButton({
         <Button
             variant="outline"
             shape="default"
-            className={className ? `rounded-lg ${className}` : 'rounded-lg'}
+            className={cn('h-12 rounded-lg', className)}
             textClassName="text-body font-medium"
             onPress={onPress}
         >
