@@ -133,7 +133,6 @@
     "src/shared/utils/query-client.ts": 5,
     "src/shared/utils/with-redirect.ts": 1,
     "src/views/auth-shell/ui/auth-screen.tsx": 1,
-    "src/views/auth-shell/ui/auth-shell.tsx": 1,
     "src/views/event/index.tsx": 1,
     "src/views/event/skeleton.tsx": 1,
     "src/views/fighter/fighter-details-view.tsx": 1,

@@ -1,183 +1,112 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link, useLocalSearchParams } from 'expo-router';
-import { type ReactNode, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import type { ReactNode } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import { View } from 'react-native';
 
 import { useLeaveAuthFlow } from '@/entities/user';
 
-import { AUTH_REDIRECT_QUERY_PARAM } from '@/shared/config/auth';
+import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { requireOnline } from '@/shared/lib/offline/require-online';
+import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
-import {
-    FloatingLabelInput,
-    FloatingLabelPasswordInput,
-} from '@/shared/ui/floating-label-input';
-import {
-    Form,
-    FormControl,
-    FormField,
-    FormItem,
-    FormMessage,
-    toTextInputProps,
-} from '@/shared/ui/form';
-import { Text } from '@/shared/ui/text';
-import { Typography } from '@/shared/ui/typography-comp';
-import { getSafeRedirectPath } from '@/shared/utils/get-safe-redirect-path';
+import { toTextInputProps } from '@/shared/ui/form';
+import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
 
 import { useSignInMutation } from '../model/hooks/use-sign-in-mutation';
+import { useSignInReturnTo } from '../model/hooks/use-sign-in-return-to';
 import {
     type SignInFormData,
     signInFormSchema,
 } from '../model/schemas/sign-in-form.schema';
+import { SignInField } from './sign-in-field';
+import { SignInHeading } from './sign-in-heading';
+import { SignInPasswordField } from './sign-in-password-field';
 
-interface SignInFormProps {
-    socialSignIn?: ReactNode;
-}
+type SignInFormProps = { socialSignIn?: ReactNode };
 
 export function SignInForm({ socialSignIn }: SignInFormProps) {
-    const params = useLocalSearchParams<{
-        [AUTH_REDIRECT_QUERY_PARAM]?: string | string[];
-    }>();
-    const redirectParam = params[AUTH_REDIRECT_QUERY_PARAM];
+    const returnTo = useSignInReturnTo();
     const leave = useLeaveAuthFlow();
-    const [submitError, setSubmitError] = useState<string | null>(null);
+    const online = useIsOnline();
     const signIn = useSignInMutation();
-
     const form = useForm<SignInFormData>({
         resolver: zodResolver(signInFormSchema),
         defaultValues: { identifier: '', password: '' },
         shouldFocusError: false,
     });
 
-    const onSubmit = (data: SignInFormData) => {
-        setSubmitError(null);
+    const submit = form.handleSubmit(data => {
         if (signIn.isPending || !requireOnline()) return;
 
         signIn.mutate(
             { data },
             {
-                onSuccess: () =>
-                    leave(
-                        getSafeRedirectPath(
-                            (Array.isArray(redirectParam)
-                                ? redirectParam[0]
-                                : redirectParam) ?? null,
-                        ),
-                    ),
-                onError: error => setSubmitError(error.message),
+                onSuccess: () => leave(returnTo),
+                onError: () => form.setValue('password', ''),
             },
         );
-    };
-    const submit = form.handleSubmit(onSubmit);
+    });
 
     return (
-        <Form {...form}>
-            <View className="w-full max-w-[380px] flex-col gap-6">
-                <View className="flex-col gap-1">
-                    <Typography as="h1" className="text-start">
-                        Welcome Back!
-                    </Typography>
-                    <Typography as="p" className="text-dust">
-                        Please sign in
-                    </Typography>
-                </View>
+        <View className="flex-1 gap-6">
+            <SignInHeading />
 
-                {socialSignIn}
+            {signIn.isError ? (
+                <Banner
+                    variant="error"
+                    message={signIn.error.message}
+                    className="rounded-lg p-3.5"
+                />
+            ) : null}
 
-                <FormField
+            <View className="gap-4.5">
+                <Controller
                     control={form.control}
                     name="identifier"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormControl>
-                                <FloatingLabelInput
-                                    label="E-mail or username"
-                                    autoComplete="username"
-                                    textContentType="username"
-                                    keyboardType="email-address"
-                                    autoCapitalize="none"
-                                    autoCorrect={false}
-                                    spellCheck={false}
-                                    returnKeyType="next"
-                                    submitBehavior="submit"
-                                    onSubmitEditing={() =>
-                                        form.setFocus('password')
-                                    }
-                                    {...toTextInputProps(field)}
-                                />
-                            </FormControl>
-                            <FormMessage className="px-6" />
-                        </FormItem>
+                    render={({ field, fieldState }) => (
+                        <SignInField
+                            label="Email"
+                            error={fieldState.error?.message}
+                            invalid={signIn.isError}
+                            keyboardType="email-address"
+                            autoComplete="email"
+                            textContentType="emailAddress"
+                            autoCapitalize="none"
+                            autoCorrect={false}
+                            returnKeyType="next"
+                            submitBehavior="submit"
+                            onSubmitEditing={() => form.setFocus('password')}
+                            {...toTextInputProps(field)}
+                        />
                     )}
                 />
-
-                <FormField
+                <Controller
                     control={form.control}
                     name="password"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormControl>
-                                <FloatingLabelPasswordInput
-                                    label="Password"
-                                    autoComplete="current-password"
-                                    textContentType="password"
-                                    showPasswordRequirements={false}
-                                    returnKeyType="go"
-                                    onSubmitEditing={() => void submit()}
-                                    {...toTextInputProps(field)}
-                                />
-                            </FormControl>
-                            <FormMessage className="px-6" />
-                        </FormItem>
+                    render={({ field, fieldState }) => (
+                        <SignInPasswordField
+                            error={fieldState.error?.message}
+                            invalid={signIn.isError}
+                            onSubmitEditing={() => void submit()}
+                            {...toTextInputProps(field)}
+                        />
                     )}
                 />
+            </View>
 
-                <View className="flex-row justify-end">
-                    <Link href="/forgot-password" replace asChild>
-                        <Button
-                            variant="link"
-                            className="h-auto p-0"
-                            textClassName="text-secondary tracking-[0.28px]"
-                        >
-                            Forgot Password
-                        </Button>
-                    </Link>
-                </View>
-
-                {submitError ? (
-                    <Text
-                        role="alert"
-                        className="text-destructive text-sm leading-[20px]"
-                    >
-                        {submitError}
-                    </Text>
-                ) : null}
-
+            {online ? (
                 <Button
-                    size="2xl"
-                    shape="greyball"
-                    disabled={signIn.isPending}
+                    size="cta"
+                    loading={signIn.isPending}
                     onPress={() => void submit()}
                 >
-                    {signIn.isPending ? 'Signing in...' : 'Sign in'}
+                    Sign In
                 </Button>
+            ) : (
+                <OfflineDisabledButton label="Sign In · needs a connection" />
+            )}
 
-                <View className="flex-row flex-wrap items-center justify-center">
-                    <Text className="text-secondary text-sm leading-[20px] font-normal tracking-[0.28px]">
-                        Don't have an account?{' '}
-                    </Text>
-                    <Link href="/sign-up" replace asChild>
-                        <Button
-                            variant="link"
-                            className="h-auto p-0"
-                            textClassName="font-semibold"
-                        >
-                            Sign Up
-                        </Button>
-                    </Link>
-                </View>
-            </View>
-        </Form>
+            {socialSignIn}
+        </View>
     );
 }
