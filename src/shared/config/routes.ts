@@ -82,4 +82,7 @@ export const routes = {
     intro1: '/intro-1',
     intro2: '/intro-2',
     intro3: '/intro-3',
+    welcome: '/welcome',
+    personalize: '/personalize',
+    notifPrime: '/notif-prime',
 } as const;
