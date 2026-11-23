@@ -9,11 +9,15 @@ import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
 
 const PASSWORD = 'Made-up-pass1!';
-const FALLBACK = 'Failed to sign up. Please try again.';
-const PATH = '/auth/sign-up/email';
+const FAILED = "Couldn't create your account. Try again.";
+const SIGN_UP = '/auth/sign-up/email';
+const CHECK = '/auth/is-username-available';
 // No recording of a sign-up answer: no test may create an account, so the
 // success body is constructed from the production schema.
 const SUCCESS = jsonFixture('user/auth-sign-up-email/constructed-success');
+const AVAILABLE = jsonFixture(
+    'user/auth-is-username-available/constructed-available',
+);
 
 const clients: QueryClient[] = [];
 
@@ -23,10 +27,10 @@ async function signUp(api = mockApi()) {
     const run = () =>
         hook.result.current.mutateAsync({
             data: {
-                username: 'ace_fan',
+                name: 'Ace Fan',
                 email: 'ace@example.com',
                 password: PASSWORD,
-                confirmPassword: PASSWORD,
+                agreed: true,
             },
         });
     return { ...hook, api, run };
@@ -38,30 +42,32 @@ describe('useSignUpMutation', () => {
         for (const client of clients.splice(0)) client.clear();
     });
 
-    it('sends the name, username, e-mail and password only', async () => {
-        const api = mockApi().on('POST', PATH, SUCCESS);
+    it('sends the name, derived username, e-mail and password', async () => {
+        const api = mockApi()
+            .on('POST', CHECK, AVAILABLE)
+            .on('POST', SIGN_UP, SUCCESS);
         const { run } = await signUp(api);
 
         await act(async () => {
             await run();
         });
 
-        expect(api.calls).toHaveLength(1);
-        expect(api.calls[0]?.body).toEqual({
-            name: 'ace_fan',
-            username: 'ace_fan',
+        expect(api.callsTo('POST', SIGN_UP)[0]?.body).toEqual({
+            name: 'Ace Fan',
+            username: 'ace',
             email: 'ace@example.com',
             password: PASSWORD,
         });
     });
 
     it('signs the user in and drops the previous private predictions', async () => {
-        const api = mockApi().on('POST', PATH, SUCCESS);
+        const api = mockApi()
+            .on('POST', CHECK, AVAILABLE)
+            .on('POST', SIGN_UP, SUCCESS);
         const { run, queryClient } = await signUp(api);
         queryClient.setQueryData(['prediction', 'profile', 'me'], {
             old: true,
         });
-        queryClient.setQueryData(['event', 'x'], { keep: true });
 
         let user: unknown;
         await act(async () => {
@@ -73,36 +79,39 @@ describe('useSignUpMutation', () => {
         expect(
             queryClient.getQueryData(['prediction', 'profile', 'me']),
         ).toBeUndefined();
-        expect(queryClient.getQueryData(['event', 'x'])).toEqual({
-            keep: true,
-        });
     });
 
-    it('shows the API message for a taken username as sent', async () => {
-        // No recording of this answer yet (GM-290 records it): the code and
-        // status come from the backend's own tests.
-        const api = mockApi().on('POST', PATH, {
-            status: 400,
-            json: {
-                code: 'USERNAME_IS_ALREADY_TAKEN',
-                message: 'Username is already taken. Please try another.',
-            },
-        });
+    it('maps a taken e-mail to the e-mail field', async () => {
+        const api = mockApi()
+            .on('POST', CHECK, AVAILABLE)
+            .on('POST', SIGN_UP, {
+                status: 422,
+                json: {
+                    code: 'USER_ALREADY_EXISTS',
+                    message: 'User already exists',
+                },
+            });
         const { run } = await signUp(api);
 
         await act(async () => {
-            await expect(run()).rejects.toThrow(
-                'Username is already taken. Please try another.',
-            );
+            await expect(run()).rejects.toMatchObject({
+                field: 'email',
+                emailTaken: true,
+            });
         });
     });
 
-    it('shows the fallback when the request gets no answer', async () => {
-        const api = mockApi().on('POST', PATH, 'network-error');
+    it('never shows the server text for a 5xx', async () => {
+        const api = mockApi()
+            .on('POST', CHECK, AVAILABLE)
+            .on('POST', SIGN_UP, {
+                status: 500,
+                json: { message: 'database exploded at host db-3' },
+            });
         const { run } = await signUp(api);
 
         await act(async () => {
-            await expect(run()).rejects.toThrow(FALLBACK);
+            await expect(run()).rejects.toThrow(FAILED);
         });
     });
 });
