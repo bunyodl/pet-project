@@ -2,8 +2,6 @@ import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 
-import { AboutMission } from '@/shared/assets/svg/about-mission';
-import { AboutRocket } from '@/shared/assets/svg/about-rocket';
 import { AccountSettingsIcon } from '@/shared/assets/svg/account-settings-icon';
 import { AttendEventIcon } from '@/shared/assets/svg/attend-event-icon';
 import { BlankCommunityAvatar } from '@/shared/assets/svg/blank-community-avatar';
@@ -53,8 +51,6 @@ import type { SocialIconName } from '@/shared/utils/get-social-icon';
 const ASSETS: [string, SvgAsset][] = [
     ['GreyballLogo', GreyballLogo],
     ['GreyballMark', GreyballMark],
-    ['AboutMission', AboutMission],
-    ['AboutRocket', AboutRocket],
     ['PlaceholderLogo', PlaceholderLogo],
     ['TierBeginner', TierBeginner],
     ['TierProspect', TierProspect],
