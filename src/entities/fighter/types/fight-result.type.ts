@@ -1,6 +1,3 @@
-/**
- * Possible outcomes for a fight result.
- */
 export type FightResult =
     | 'Draw'
     | 'Decision'
