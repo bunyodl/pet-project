@@ -20,7 +20,6 @@ type LoopAnimationOptions = {
     delay?: number;
 };
 
-// A shared value that loops from `from` to `to` forever; it stays at `from` with reduced motion.
 export function useLoopAnimation({
     from,
     to,

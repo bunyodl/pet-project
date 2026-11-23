@@ -1,26 +1,7 @@
-/*
- * Port of the web's src/shared/api/api-client.ts. Deliberate differences:
- * - The base URL is `process.env.EXPO_PUBLIC_API_URL` (web:
- *   NEXT_PUBLIC_API_URL), read at module load in that exact form because Expo
- *   inlines only the static form. Like the web's client it reads its env
- *   directly and does not import the env module (RULINGS R14).
- * - No `next` option (`revalidate`, `tags`): there is no Next.js data cache.
- * - `credentials: 'omit'` unless the caller passes another value: React
- *   Native has its own cookie jar, and a cookie on a write makes the API
- *   demand a trusted Origin (403). Only the session module sends cookies.
- * - Every POST / PUT / PATCH / DELETE carries
- *   `Origin: process.env.EXPO_PUBLIC_WEB_ORIGIN`, signed in or not, because
- *   the API trusts writes only from its websites' origins (a browser adds
- *   it on the web). Read at module load for the same reason as the URL.
- * - `config.fetchImpl ?? globalThis.fetch`, looked up at call time: the
- *   session module may need Expo's fetch, and tests replace the global.
- * - `reportError` from the error-reporter module replaces
- *   `Sentry.captureException`; crash reporting arrives in GM-501.
- * - A typed `ApiError` replaces the `@ts-expect-error` assignments.
- */
 import { reportError } from '@/shared/lib/error-reporter';
 import type { APIErrorResponse } from '@/shared/types/api-response';
 
+// Written as `process.env.EXPO_PUBLIC_*`: Expo inlines only that exact form.
 const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
 const WEB_ORIGIN = process.env.EXPO_PUBLIC_WEB_ORIGIN;
 
@@ -32,7 +13,6 @@ export type DefaultParams = Record<string, ParamValue | ParamValue[]>;
 
 export interface RequestConfig<P = DefaultParams> extends RequestInit {
     params?: P;
-    /** `false` keeps 401s out of error reports: the caller checks them. */
     reportUnauthorized?: boolean;
     fetchImpl?: typeof fetch;
 }
@@ -50,15 +30,7 @@ export function isApiError(error: unknown): error is ApiError {
     );
 }
 
-/**
- * Type-safe API client. Resolves to the parsed JSON body (the envelope as
- * the API sends it) and rejects with an `ApiError` on a non-2xx answer.
- *
- * @example
- * const response = await apiClient<APIResponse<Event>>('/events/slug', {
- *     params: { limit: 10, offset: 0 },
- * });
- */
+/** Resolves to the parsed JSON body; rejects with an `ApiError` on a non-2xx answer. */
 async function apiClient<T, P = DefaultParams>(
     endpoint: string,
     config: RequestConfig<P> = {},
@@ -76,8 +48,6 @@ async function apiClient<T, P = DefaultParams>(
         );
     }
 
-    // fetch upper-cases standard verbs itself, so `post` still goes out as
-    // POST; compare the same way or such a write would lose its Origin.
     const method = fetchConfig.method?.toUpperCase();
     const isWrite = method !== undefined && WRITE_METHODS.includes(method);
 
@@ -103,11 +73,11 @@ async function apiClient<T, P = DefaultParams>(
 
     const headers = new Headers();
 
-    // FormData sets its own Content-Type with the multipart boundary.
+    const sendsFormData = fetchConfig.body instanceof FormData;
     if (
         method !== undefined &&
         JSON_BODY_METHODS.includes(method) &&
-        !(fetchConfig.body instanceof FormData)
+        !sendsFormData
     ) {
         headers.set('Content-Type', 'application/json');
     }
@@ -125,15 +95,12 @@ async function apiClient<T, P = DefaultParams>(
     const doFetch = fetchImpl ?? globalThis.fetch;
     const response = await doFetch(url.toString(), {
         ...fetchConfig,
-        // An explicit `undefined` from a caller must not bring back the
-        // platform default, which sends the native cookie jar.
+        // Omit unless asked: the platform default sends the native cookie jar.
         credentials: fetchConfig.credentials ?? 'omit',
         headers,
     });
 
     if (!response.ok) {
-        // 404/422 mean "resource doesn't exist" and screens resolve them to
-        // a not-found state, so they stay out of error reports.
         const isExpectedError =
             response.status === 404 ||
             response.status === 422 ||

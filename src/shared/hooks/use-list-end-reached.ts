@@ -7,7 +7,6 @@ interface UseListEndReachedOptions {
     threshold?: number;
 }
 
-/** Props for a FlashList that loads the next page near its end. */
 export function useListEndReached({
     hasNextPage,
     isFetchingNextPage,

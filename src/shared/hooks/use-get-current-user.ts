@@ -8,7 +8,6 @@ interface UseGetCurrentUserOptions {
     enabled?: boolean;
 }
 
-/** `null` when signed out; `undefined` while the first answer is pending. */
 export function useGetCurrentUser({
     enabled = true,
 }: UseGetCurrentUserOptions = {}) {

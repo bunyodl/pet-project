@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 
-// The current time in ms, refreshed every stepMs while the app is in the foreground.
 export function useNow(stepMs: number) {
     const [now, setNow] = useState(Date.now);
 
