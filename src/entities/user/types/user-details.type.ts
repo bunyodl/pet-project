@@ -1,1 +1,1 @@
-export type { UserDetails } from '@/shared/lib/session/auth-client';
+export type { UserDetails } from '@/shared/lib/session/auth-types';

@@ -1,8 +1,6 @@
 import { env } from '@/shared/config/env';
-import {
-    authClient,
-    getAuthErrorMessage,
-} from '@/shared/lib/session/auth-client';
+import { authClient } from '@/shared/lib/session/auth-client';
+import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 
 /**
  * Emails `email` a link to `/reset-password`. A Google-only user gets their
