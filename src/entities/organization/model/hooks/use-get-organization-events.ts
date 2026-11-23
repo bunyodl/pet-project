@@ -9,6 +9,8 @@ import type {
 import { getOrganizationEvents } from '../../api/get-organization-events.api';
 import { organizationQueryKeys } from '../query-keys';
 
+const STALE_TIME_MS = 1000 * 60 * 5;
+
 interface UseGetOrganizationEventsOptions {
     enabled?: boolean;
 }
@@ -25,6 +27,6 @@ export function useGetOrganizationEvents(
             return unwrap(response, 'Failed to fetch organization events');
         },
         enabled: (options?.enabled ?? true) && Boolean(params.organizationSlug),
-        staleTime: 1000 * 60 * 5, // 5 minutes
+        staleTime: STALE_TIME_MS,
     });
 }

@@ -21,22 +21,18 @@ interface UpcomingEventsEmptyStateProps {
 
 const STATE_BOX = 'relative w-full items-center justify-center';
 const BAR = 'rounded-md bg-line-1';
+const SKELETON_KEYS = Array.from({ length: 6 }, (_, index) => `slide-${index}`);
 
-/**
- * Loading state component for upcoming events slider - shows skeleton of the slider
- */
 export function UpcomingEventsLoadingState({
     className,
 }: UpcomingEventsLoadingStateProps) {
-    // Web's two nav-button skeletons are `hidden` below 768 px: not rendered.
     return (
         <View className={cn('relative w-full overflow-hidden', className)}>
             <View className="mx-0 pr-10">
                 <View className="flex-row gap-3">
-                    {Array.from({ length: 6 }, (_, index) => (
+                    {SKELETON_KEYS.map(key => (
                         <View
-                            // biome-ignore lint/suspicious/noArrayIndexKey: identical placeholders, never reordered
-                            key={index}
+                            key={key}
                             className="border-line-1 bg-surface-1 w-[185px] shrink-0 overflow-hidden rounded-2xl border"
                         >
                             <Skeleton className="bg-line-1 h-[212px] w-full rounded-t-2xl rounded-b-none" />
@@ -59,9 +55,6 @@ export function UpcomingEventsLoadingState({
     );
 }
 
-/**
- * Error state component for upcoming events slider
- */
 export function UpcomingEventsErrorState({
     className,
     title = 'Unable to load events',
@@ -79,9 +72,6 @@ export function UpcomingEventsErrorState({
     );
 }
 
-/**
- * Empty state component for upcoming events slider
- */
 export function UpcomingEventsEmptyState({
     className,
     message = 'No upcoming events at this time',

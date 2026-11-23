@@ -19,7 +19,6 @@ interface EventFightResultContentProps {
     resultOutcome: ResultOutcome;
 }
 
-/** Centre of the fighters row: `VS` and the result text. */
 export function EventFightResultContent({
     fight,
     resultOutcome,

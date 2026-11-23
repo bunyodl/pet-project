@@ -38,8 +38,6 @@ export function EventDetailsCard({ eventDetails }: EventDetailsCardProps) {
                         {title}
                     </TypographyH1>
                     {eventDetails.status === 'cancelled' && (
-                        // The kit badge sizes to its content with `self-start`;
-                        // centred here as the web's `w-fit` badge is.
                         <StatusBadge className="shrink-0 self-center">
                             Cancelled
                         </StatusBadge>

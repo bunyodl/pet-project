@@ -19,9 +19,7 @@ interface LeftCellProps {
     children: React.ReactNode;
 }
 
-// Web's grid column is as wide as its widest text. Uniwind has no grid, so
-// both left cells measure their text and take the larger width (+1 px so
-// a fractional width never wraps the text).
+// Uniwind has no grid: both left cells take the wider measured width, +1 px against wrapping.
 function LeftCell({ width, onWidth, align, children }: LeftCellProps) {
     return (
         <View className={align} style={{ width }}>

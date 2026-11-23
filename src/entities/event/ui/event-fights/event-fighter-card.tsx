@@ -109,7 +109,6 @@ function EventFighterCardInfo({ fighter, isRight }: EventFighterCardInfoProps) {
 
     return (
         <View className={cn('flex-col', isRight && 'items-end')}>
-            {/* Non-breaking space keeps the line, so names stay level. */}
             <TypographySmall
                 className={cn(
                     'text-fighter-nickname line-clamp-1 text-xs font-semibold',

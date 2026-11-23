@@ -13,9 +13,6 @@ interface FighterDetailsMobileContentProps {
     affiliation?: string | null;
 }
 
-/**
- * Label / value rows inside the combined stats card.
- */
 export function FighterDetailsMobileContent({
     fighterProfile,
     organizationName,

@@ -12,7 +12,6 @@ import Animated, {
 
 import { TypographyH3 } from '@/shared/ui/typography';
 
-// Web: `marquee 20s linear infinite`, translateX(0) → translateX(-50%).
 const MARQUEE_DURATION_MS = 20_000;
 const MARQUEE_ITEMS = Array.from({ length: 10 }, (_, i) => `item-${i}`);
 
@@ -42,10 +41,6 @@ function FightweekMarqueeRow({ offset, onLayout }: FightweekMarqueeRowProps) {
     );
 }
 
-/**
- * Animated marquee banner displaying "Fightweek" text.
- * Parent component is responsible for determining visibility.
- */
 export function FightweekMarquee() {
     const [rowWidth, setRowWidth] = useState(0);
     const offset = useSharedValue(0);

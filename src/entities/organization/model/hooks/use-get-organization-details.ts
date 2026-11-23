@@ -9,6 +9,8 @@ import type {
 import { getOrganizationDetails } from '../../api/get-organization-details.api';
 import { organizationQueryKeys } from '../query-keys';
 
+const STALE_TIME_MS = 1000 * 60 * 5;
+
 export function useGetOrganizationDetails(
     params: GetOrganizationDetailsRequest,
 ): UseQueryResult<GetOrganizationDetailsResponse> {
@@ -20,6 +22,6 @@ export function useGetOrganizationDetails(
             return unwrap(response, 'Failed to fetch organization details');
         },
         enabled: Boolean(params.organizationSlug),
-        staleTime: 1000 * 60 * 5, // 5 minutes
+        staleTime: STALE_TIME_MS,
     });
 }

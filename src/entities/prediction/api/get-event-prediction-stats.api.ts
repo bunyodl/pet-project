@@ -18,7 +18,6 @@ export async function getEventPredictionStats({
 }: GetEventPredictionStatsParams): Promise<
     APIResponse<GetEventPredictionStatsResponse> | APIErrorResponse
 > {
-    // Cloudflare caches by query string: a unique `fresh` skips its copy.
     return await apiClient<APIResponse<GetEventPredictionStatsResponse>>(
         `/predictions/events/${encodePathSegment(eventSlug)}/stats`,
         {

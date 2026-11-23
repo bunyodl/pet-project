@@ -17,13 +17,11 @@ function getFightingRecordTitle(record: FightingRecordDetailsResponse): string {
     return `${record.isPro ? 'Pro' : 'Amateur'} ${record.discipline} Record`;
 }
 
-/** Scheduled fights, then the pro and amateur records of one discipline. */
 export function FighterDetailsFights({
     fightingRecord,
 }: FighterDetailsFightsProps) {
     const { fights, fighterId } = fightingRecord;
 
-    // Cancelled fights are pro fights; their row shows a `C` result.
     const allProFights: FightingRecordFightResponse[] = [
         ...(fights?.proFights ?? []),
         ...(fights?.cancelledFights ?? []).map(fight => ({

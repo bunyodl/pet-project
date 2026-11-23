@@ -65,14 +65,10 @@ export function EventDetailsCardContent({
         { label: 'Number of bouts', value: numberOfBouts },
     ];
 
-    // Web drops only empty values here; a 0 bout count still counts as the
-    // last row and then renders nothing, so "Location" keeps its border.
     const visibleRows = rows.filter(
         row => row.value != null && row.value !== '',
     );
 
-    // Web `border-none` is a border style; React Native has no `none` style,
-    // so the kit card's 1 px border is removed by width instead.
     return (
         <Card className="bg-surface-2 relative w-full gap-3 border-0 px-3 py-4 shadow-none">
             <View className="flex-col gap-2">
