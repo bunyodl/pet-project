@@ -211,6 +211,16 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
+      # Metro keeps transformed files in /tmp/metro-cache, keyed by file
+      # content, so a stale entry is never reused for changed code.
+      - name: Restore Metro cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/metro-cache
+          key: metro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            metro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
       - name: Chrome on the runner
         run: google-chrome --version
 
