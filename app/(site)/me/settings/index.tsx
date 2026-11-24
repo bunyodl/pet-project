@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { SettingsView } from '@/views/settings';
 
 export default function MeSettingsRoute() {
-    return <PlaceholderView title="Settings" />;
+    return <SettingsView />;
 }
