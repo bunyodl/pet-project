@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { SignInCodePage } from '@/views/auth/sign-in-code';
 
 export default function SignInCodeRoute() {
-    return <PlaceholderView title="Sign In Code" />;
+    return <SignInCodePage />;
 }
