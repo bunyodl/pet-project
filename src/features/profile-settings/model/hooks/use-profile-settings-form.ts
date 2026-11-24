@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'expo-router';
 import { useRef } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 
 import { routes } from '@/shared/config/routes';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
@@ -42,7 +42,7 @@ export function useProfileSettingsForm({ user, extras, saveExtras }: Params) {
     const { isDirty, isValid, dirtyFields } = form.formState;
     const availability = useUsernameAvailability(
         user.username,
-        form.watch('username'),
+        useWatch({ control: form.control, name: 'username' }),
     );
 
     const goBack = () => {
@@ -91,7 +91,6 @@ export function useProfileSettingsForm({ user, extras, saveExtras }: Params) {
         goBack,
         isDirty,
         isSaving: mutation.isPending,
-        avatarChosen: Boolean(form.watch('avatar')),
         bannerMessage,
         canSave:
             isDirty &&
@@ -100,6 +99,6 @@ export function useProfileSettingsForm({ user, extras, saveExtras }: Params) {
             availability.status !== 'taken' &&
             availability.status !== 'checking',
         usernameStatus: availability.status,
-        onUsernameEndEditing: availability.onEndEditing,
+        onUsernameLeave: availability.onLeave,
     };
 }

@@ -45,7 +45,7 @@ export function useUsernameAvailability(current: string, typed: string) {
         else if (query.data === true) status = 'available';
     }
 
-    const onEndEditing = () => setChecked(typed);
+    const onLeave = () => setChecked(typed);
 
     const verify = async (): Promise<boolean> => {
         if (!worthChecking) return true;
@@ -61,5 +61,5 @@ export function useUsernameAvailability(current: string, typed: string) {
         }
     };
 
-    return { status, onEndEditing, verify };
+    return { status, onLeave, verify };
 }

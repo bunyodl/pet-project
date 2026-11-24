@@ -28,6 +28,7 @@ export function ProfileTextField({
                 <TextField
                     label={label}
                     containerClassName="gap-2"
+                    labelClassName="leading-[1.2]"
                     autoCapitalize="words"
                     autoComplete={autoComplete}
                     disabled={disabled}

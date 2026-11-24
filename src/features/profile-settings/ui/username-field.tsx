@@ -11,13 +11,13 @@ import { UsernameStatusIcon } from './username-status-icon';
 type UsernameFieldProps = {
     status: UsernameStatus;
     disabled: boolean;
-    onEndEditing: () => void;
+    onLeave: () => void;
 };
 
 export function UsernameField({
     status,
     disabled,
-    onEndEditing,
+    onLeave,
 }: UsernameFieldProps) {
     const { control } = useFormContext<ProfileSettingsFormData>();
     const showsIcon = status === 'checking' || status === 'available';
@@ -30,6 +30,7 @@ export function UsernameField({
                 <TextField
                     label="Username"
                     containerClassName="gap-2"
+                    labelClassName="leading-[1.2]"
                     autoCapitalize="none"
                     autoComplete="username"
                     autoCorrect={false}
@@ -52,8 +53,10 @@ export function UsernameField({
                     }
                     value={field.value}
                     onChangeText={field.onChange}
-                    onEndEditing={onEndEditing}
-                    onBlur={field.onBlur}
+                    onBlur={() => {
+                        field.onBlur();
+                        onLeave();
+                    }}
                 />
             )}
         />

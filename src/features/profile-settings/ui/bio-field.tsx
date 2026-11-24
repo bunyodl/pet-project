@@ -22,6 +22,7 @@ export function BioField({ disabled }: { disabled: boolean }) {
                     <TextField
                         label="About you"
                         containerClassName="gap-2"
+                        labelClassName="leading-[1.2]"
                         className="h-25 py-3.5 leading-[1.5]"
                         multiline
                         numberOfLines={3}

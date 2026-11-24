@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useWatch } from 'react-hook-form';
 import { View } from 'react-native';
 
 import { useFeature } from '@/shared/hooks/use-feature';
@@ -54,8 +55,10 @@ export function EditProfileForm({
         return true;
     });
 
-    const name = form.watch('name');
-    const picked = form.watch('avatar');
+    const [name, picked] = useWatch({
+        control: form.control,
+        name: ['name', 'avatar'],
+    });
     const fieldsOff = !online || profile.isSaving;
 
     return (
@@ -91,7 +94,7 @@ export function EditProfileForm({
                     <UsernameField
                         status={profile.usernameStatus}
                         disabled={fieldsOff}
-                        onEndEditing={profile.onUsernameEndEditing}
+                        onLeave={profile.onUsernameLeave}
                     />
                     {showCityBio ? (
                         <>
