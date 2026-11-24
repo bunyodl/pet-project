@@ -18,6 +18,8 @@ const MONTH_NAMES = [
     'December',
 ];
 
+const SIZE_CLASS = { xl: 'size-21', lg: 'size-16', sm: 'size-12' } as const;
+
 function readDate(month: string, day: string) {
     const prefix = month.slice(0, 3).toLowerCase();
     const name = MONTH_NAMES.find(
@@ -29,7 +31,7 @@ function readDate(month: string, day: string) {
 type DateTileProps = {
     month: string;
     day: string;
-    size: 'lg' | 'sm';
+    size: 'xl' | 'lg' | 'sm';
     className?: string;
 };
 
@@ -40,16 +42,21 @@ function DateTile({ month, day, size, className }: DateTileProps) {
             aria-label={readDate(month, day)}
             className={cn(
                 'bg-navy greyball-border shrink-0 items-center justify-center rounded-none',
-                size === 'lg' ? 'size-16' : 'size-12',
+                SIZE_CLASS[size],
                 className,
             )}
         >
-            {size === 'lg' ? (
+            {size !== 'sm' ? (
                 <>
                     <Text className="text-on-dark-muted text-[11px] leading-[1.1] font-semibold">
                         {month}
                     </Text>
-                    <Text className="text-on-dark font-display text-[22px] leading-[1.1]">
+                    <Text
+                        className={cn(
+                            'text-on-dark font-display leading-[1.1]',
+                            size === 'xl' ? 'text-number-split' : 'text-[22px]',
+                        )}
+                    >
                         {day}
                     </Text>
                 </>

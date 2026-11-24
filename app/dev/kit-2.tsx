@@ -92,6 +92,24 @@ function TabBars() {
     ));
 }
 
+function TrackTabs() {
+    return (
+        <Tabs defaultValue="live" variant="track">
+            <TabsList>
+                <TabsTrigger value="upcoming" className="flex-1">
+                    Upcoming
+                </TabsTrigger>
+                <TabsTrigger value="live" className="flex-1" live>
+                    Live
+                </TabsTrigger>
+                <TabsTrigger value="past" className="flex-1">
+                    Past
+                </TabsTrigger>
+            </TabsList>
+        </Tabs>
+    );
+}
+
 function Switches() {
     const [on, setOn] = useState(true);
     const [off, setOff] = useState(false);
@@ -158,6 +176,9 @@ export default function Kit2() {
         >
             <Section title="Tabs">
                 <TabBars />
+            </Section>
+            <Section title="Tabs (track, live dot)">
+                <TrackTabs />
             </Section>
             <Section title="Accordion (multiple)">
                 <Accordion type="multiple" defaultValue={['a']}>
