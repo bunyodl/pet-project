@@ -1,6 +1,6 @@
 import { act, waitFor } from '@testing-library/react-native';
 
-import { useUpdateProfileSettingsMutation } from '@/features/profile-settings';
+import { useUpdateProfileSettingsMutation } from '@/features/profile-settings/model/hooks/use-update-profile-settings-mutation';
 
 import { envelope, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
@@ -57,15 +57,18 @@ async function run(
 describe('useUpdateProfileSettingsMutation', () => {
     afterEach(() => jest.restoreAllMocks());
 
-    it('sends a nickname alone to update-user, with no upload', async () => {
+    it('sends the changed fields alone to update-user, with no upload', async () => {
         const api = mockUpload(UPLOADED_URL);
 
-        await run({ username: 'new_name' });
+        await run({ name: 'New Name', username: 'new_name' });
 
         expect(api.callsTo('POST', '/file-management/files')).toHaveLength(0);
         const calls = api.callsTo('POST', '/auth/update-user');
         expect(calls).toHaveLength(1);
-        expect(calls[0]?.body).toEqual({ username: 'new_name' });
+        expect(calls[0]?.body).toEqual({
+            name: 'New Name',
+            username: 'new_name',
+        });
     });
 
     it('uploads the avatar, then saves the returned URL', async () => {
@@ -106,7 +109,7 @@ describe('useUpdateProfileSettingsMutation', () => {
         expect(api.callsTo('POST', '/auth/update-user')).toHaveLength(0);
     });
 
-    it('shows the message of a rejected update', async () => {
+    it('names the username field when the name is taken', async () => {
         mockApi().on('POST', '/auth/update-user', {
             status: 400,
             json: { code: 'USERNAME_IS_ALREADY_TAKEN', message: 'Taken' },
@@ -115,7 +118,10 @@ describe('useUpdateProfileSettingsMutation', () => {
         const mutation = await run({ username: 'taken' });
 
         await waitFor(() =>
-            expect(mutation.current.error?.message).toBe('Taken'),
+            expect(mutation.current.error).toMatchObject({
+                message: 'That username is taken.',
+                field: 'username',
+            }),
         );
     });
 });
