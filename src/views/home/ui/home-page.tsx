@@ -1,9 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { RefreshControl, ScrollView } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 
+import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { HomeFeaturedEvent } from '@/widgets/home-featured-event';
-import { ScheduledEventsSection } from '@/widgets/scheduled-events-section';
-import { GlobalUpcomingEventsSlider } from '@/widgets/upcoming-events-slider';
+import { HomeFeaturedOrganizations } from '@/widgets/home-featured-organizations';
+import { HomeFightingThisWeek } from '@/widgets/home-fighting-this-week';
+import { HomeGuestPrompt } from '@/widgets/home-guest-prompt';
+import { HomeQuickLinks } from '@/widgets/home-quick-links';
+import { HomeRecentResults } from '@/widgets/home-recent-results';
+import { HomeUpcomingEvents } from '@/widgets/home-upcoming-events';
 
 import { eventQueryKeys } from '@/entities/event';
 
@@ -14,8 +19,11 @@ import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { HomeHeader } from './home-header';
 import { HomeSearch } from './home-search';
 
+const BOTTOM_SPACE = 'h-8';
+
 export function HomePage() {
     const queryClient = useQueryClient();
+    const { guard, sheetProps } = useAuthGate();
     const { refreshing, onRefresh } = usePullToRefresh(() =>
         queryClient.refetchQueries({ queryKey: eventQueryKeys.all }),
     );
@@ -35,9 +43,15 @@ export function HomePage() {
                 <HomeHeader />
                 <HomeSearch />
                 <HomeFeaturedEvent />
-                <ScheduledEventsSection />
-                <GlobalUpcomingEventsSlider />
+                <HomeQuickLinks />
+                <HomeUpcomingEvents />
+                <HomeRecentResults />
+                <HomeFightingThisWeek />
+                <HomeFeaturedOrganizations guard={guard} />
+                <HomeGuestPrompt />
+                <View className={BOTTOM_SPACE} />
             </ScrollView>
+            <AuthGateSheet {...sheetProps} />
         </ScreenEnter>
     );
 }
