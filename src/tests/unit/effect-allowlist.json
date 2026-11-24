@@ -8,6 +8,7 @@
     "src/features/auth-google/model/hooks/use-google-return-error.ts": 1,
     "src/features/recently-viewed/model/hooks/use-record-recent-view.ts": 1,
     "src/shared/hooks/use-carousel-near-end-infinite-scroll.ts": 1,
+    "src/views/search/model/hooks/use-debounce.ts": 1,
     "src/shared/hooks/use-hardware-back.ts": 1,
     "src/shared/hooks/use-loop-animation.ts": 1,
     "src/shared/hooks/use-now.ts": 1,

@@ -1,53 +1,57 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-
-import { predictionQueryKeys } from '@/entities/prediction';
-
-import { authClient } from '@/shared/lib/session/auth-client';
-import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
-import type { SessionUser } from '@/shared/lib/session/auth-types';
-import { userQueryKeys } from '@/shared/lib/user-query-keys';
+import type { MutateOptions } from '@tanstack/react-query';
+import { router } from 'expo-router';
 
 import {
-    isEmailIdentifier,
-    type SignInFormData,
-} from '../schemas/sign-in-form.schema';
+    isTrustedDevice,
+    wantsSignInCode,
+} from '@/shared/api/mock/sign-in-code/get-sign-in-code';
+import {
+    getPendingSignIn,
+    setPendingSignIn,
+} from '@/shared/api/mock/sign-in-code/pending-sign-in';
+import { routes } from '@/shared/config/routes';
+import type { SessionUser } from '@/shared/lib/session/auth-types';
 
-const SIGN_IN_FAILED_MESSAGE = 'Failed to sign in. Please try again.';
-const WRONG_CREDENTIALS_MESSAGE =
-    "That email and password don't match. Try again or reset your password.";
+import type { SignInFormData } from '../schemas/sign-in-form.schema';
+import { useSignInRequest } from './use-sign-in-request';
 
-function signInRequest({ identifier, password }: SignInFormData) {
-    return isEmailIdentifier(identifier)
-        ? authClient.signIn.email({ email: identifier, password })
-        : authClient.signIn.username({ username: identifier, password });
-}
+type Variables = { data: SignInFormData };
+type Options = MutateOptions<SessionUser, Error, Variables>;
 
 export function useSignInMutation() {
-    const queryClient = useQueryClient();
+    const request = useSignInRequest();
 
-    return useMutation<SessionUser, Error, { data: SignInFormData }>({
-        meta: { silentError: true },
-        mutationFn: async ({ data }) => {
-            const result = await signInRequest(data).catch(() => {
-                throw new Error(SIGN_IN_FAILED_MESSAGE);
-            });
-
-            if (result.error) {
-                throw new Error(
-                    getAuthErrorMessage(
-                        result.error,
-                        result.error.status === 401
-                            ? WRONG_CREDENTIALS_MESSAGE
-                            : SIGN_IN_FAILED_MESSAGE,
-                    ),
-                );
+    const mutate = (variables: Variables, options?: Options) => {
+        const { identifier } = variables.data;
+        if (!wantsSignInCode(identifier)) {
+            request.mutate(variables, options);
+            return;
+        }
+        if (getPendingSignIn() !== null) return;
+        void isTrustedDevice(identifier).then(trusted => {
+            if (trusted) {
+                request.mutate(variables, options);
+                return;
             }
+            setPendingSignIn({
+                identifier,
+                resume: () =>
+                    new Promise(resolve =>
+                        request.mutate(variables, {
+                            onSuccess: (...args) => {
+                                options?.onSuccess?.(...args);
+                                resolve(true);
+                            },
+                            onError: (...args) => {
+                                options?.onError?.(...args);
+                                resolve(false);
+                            },
+                        }),
+                    ),
+            });
+            router.push(routes.signInCode);
+        });
+    };
 
-            return result.data.user;
-        },
-        onSuccess: user => {
-            queryClient.removeQueries({ queryKey: predictionQueryKeys.all });
-            queryClient.setQueryData(userQueryKeys.me(), user);
-        },
-    });
+    return { ...request, mutate };
 }
