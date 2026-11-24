@@ -35,12 +35,18 @@ function SessionProbe() {
 
 const FAKE_COOKIE = `${SESSION_COOKIE_NAME}=fake-token.fake-signature`;
 
-async function signIn() {
+async function signIn(gate?: Promise<void>) {
     await setSessionCookie(FAKE_COOKIE);
+    const reply = jsonFixture('user/auth-get-session/signed-in');
     mockApi().on(
         'GET',
         '/auth/get-session',
-        jsonFixture('user/auth-get-session/signed-in'),
+        gate
+            ? async () => {
+                  await gate;
+                  return reply;
+              }
+            : reply,
     );
 }
 
@@ -67,7 +73,8 @@ describe('SessionGate', () => {
     });
 
     it('shows the fallback while the session is being checked', async () => {
-        await signIn();
+        let release = () => {};
+        await signIn(new Promise<void>(resolve => (release = resolve)));
         await renderWithProviders(
             <SessionGate required fallback={<Text>checking</Text>}>
                 <Text>private</Text>
@@ -76,6 +83,7 @@ describe('SessionGate', () => {
 
         expect(screen.getByText('checking')).toBeOnTheScreen();
         expect(mockRedirect).not.toHaveBeenCalled();
+        release();
         expect(await screen.findByText('private')).toBeOnTheScreen();
     });
 
