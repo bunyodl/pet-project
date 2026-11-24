@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { TwoFactorBackup } from '@/views/two-factor/backup';
 
 export default function SettingsTwoFactorBackupRoute() {
-    return <PlaceholderView title="Two-Factor Backup Codes" />;
+    return <TwoFactorBackup />;
 }
