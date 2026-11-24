@@ -1,48 +1,35 @@
-import { View } from 'react-native';
+import { useFeature } from '@/shared/hooks/use-feature';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
-import { Form } from '@/shared/ui/form';
-import { SettingsFormActions } from '@/shared/ui/settings-form-actions';
-import { Text } from '@/shared/ui/text';
+import { useProfileExtras } from '../model/hooks/use-profile-extras';
+import { EditProfileForm } from './edit-profile-form';
+import { ProfileFormSkeleton } from './profile-form-skeleton';
+import { ProfileLoadError } from './profile-load-error';
 
-import { useProfileSettingsForm } from '../model/hooks/use-profile-settings-form';
-import { ProfileSettingsFields } from './profile-settings-fields';
+const NO_EXTRAS = { city: '', bio: '' };
 
 export function ProfileSettingsForm() {
-    const {
-        form,
-        submitError,
-        onSubmit,
-        handleCancel,
-        isPending,
-        isLoadingUser,
-        userEmail,
-        currentProfilePictureUrl,
-    } = useProfileSettingsForm();
+    const userQuery = useGetCurrentUser();
+    const user = userQuery.data;
+    const showCityBio = useFeature('profileCityBio').enabled;
+    const extras = useProfileExtras(user?.id, showCityBio);
+
+    if (!user && userQuery.isError) {
+        return (
+            <ProfileLoadError
+                error={userQuery.error}
+                onRetry={() => void userQuery.refetch()}
+            />
+        );
+    }
+    if (!user || extras.isLoading) return <ProfileFormSkeleton />;
 
     return (
-        <Form {...form}>
-            <View className="flex-col gap-5">
-                <ProfileSettingsFields
-                    isPending={isPending}
-                    userEmail={userEmail}
-                    currentProfilePictureUrl={currentProfilePictureUrl}
-                />
-
-                {submitError && (
-                    <Text className="text-destructive text-sm leading-[20px]">
-                        {submitError}
-                    </Text>
-                )}
-
-                <SettingsFormActions
-                    onCancel={handleCancel}
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    isPending={isPending}
-                    isSubmitDisabled={
-                        !form.formState.isDirty || isPending || isLoadingUser
-                    }
-                />
-            </View>
-        </Form>
+        <EditProfileForm
+            key={user.id}
+            user={user}
+            extras={extras.extras ?? NO_EXTRAS}
+            saveExtras={extras.save}
+        />
     );
 }
