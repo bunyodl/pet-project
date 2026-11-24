@@ -112,7 +112,12 @@ describe('follow data', () => {
 
         await act(() => result.current.toggle(MARCO));
         await act(() => result.current.toggle(GUT_CHECK));
-        expect(result.current.marco).toEqual({ following: true, queued: true });
+        await waitFor(() =>
+            expect(result.current.marco).toEqual({
+                following: true,
+                queued: true,
+            }),
+        );
 
         await act(async () => onlineManager.setOnline(true));
         await waitFor(() => expect(result.current.marco.queued).toBe(false));
