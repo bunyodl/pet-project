@@ -9,6 +9,7 @@ const USER_KEYS_IN_QUERY_CACHE_STORAGE = [
     (userId: string) => `greyball.follow.${userId}`,
     (userId: string) => `greyball.prediction-settings.${userId}`,
     (userId: string) => `greyball.two-factor.status.${userId}`,
+    (userId: string) => `greyball.profile-extras.${userId}`,
 ];
 
 export async function clearLocalUserData(userId: string): Promise<void> {

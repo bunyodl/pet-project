@@ -1,16 +1,17 @@
 import { UserMinus } from 'lucide-react-native';
 
+import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
 import {
-    AlertDialog,
     AlertDialogAction,
     AlertDialogCancel,
-    AlertDialogContent,
+} from '@/shared/ui/alert-dialog-buttons';
+import {
     AlertDialogDescription,
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogIcon,
     AlertDialogTitle,
-} from '@/shared/ui/alert-dialog';
+} from '@/shared/ui/alert-dialog-sections';
 
 type UnfollowDialogProps = {
     name: string;

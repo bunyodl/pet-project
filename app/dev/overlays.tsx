@@ -14,15 +14,19 @@ import { toast } from 'sonner-native';
 
 import {
     AlertDialog,
+    AlertDialogContent,
+    AlertDialogTrigger,
+} from '@/shared/ui/alert-dialog';
+import {
     AlertDialogAction,
     AlertDialogCancel,
-    AlertDialogContent,
+} from '@/shared/ui/alert-dialog-buttons';
+import {
     AlertDialogDescription,
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle,
-    AlertDialogTrigger,
-} from '@/shared/ui/alert-dialog';
+} from '@/shared/ui/alert-dialog-sections';
 import { Button } from '@/shared/ui/button';
 import {
     Dialog,

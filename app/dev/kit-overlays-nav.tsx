@@ -5,16 +5,20 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
     AlertDialog,
+    AlertDialogContent,
+    AlertDialogTrigger,
+} from '@/shared/ui/alert-dialog';
+import {
     AlertDialogAction,
     AlertDialogCancel,
-    AlertDialogContent,
+} from '@/shared/ui/alert-dialog-buttons';
+import {
     AlertDialogDescription,
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogIcon,
     AlertDialogTitle,
-    AlertDialogTrigger,
-} from '@/shared/ui/alert-dialog';
+} from '@/shared/ui/alert-dialog-sections';
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
 import { Button } from '@/shared/ui/button';
 import { FilterChips } from '@/shared/ui/filter-chips';

@@ -8,17 +8,18 @@ import {
 } from '@/features/delete-account/lib/is-delete-confirmed';
 import { DeleteFailureBanner } from '@/features/delete-account/ui/delete-failure-banner';
 
+import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
 import {
-    AlertDialog,
     AlertDialogAction,
     AlertDialogCancel,
-    AlertDialogContent,
+} from '@/shared/ui/alert-dialog-buttons';
+import {
     AlertDialogDescription,
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogIcon,
     AlertDialogTitle,
-} from '@/shared/ui/alert-dialog';
+} from '@/shared/ui/alert-dialog-sections';
 import { TextField } from '@/shared/ui/text-field';
 
 type DeleteAccountDialogProps = {
