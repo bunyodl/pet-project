@@ -1,3 +1,4 @@
+import { LogOut, Trash2 } from 'lucide-react-native';
 import { type ReactNode, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,6 +11,7 @@ import {
     AlertDialogDescription,
     AlertDialogFooter,
     AlertDialogHeader,
+    AlertDialogIcon,
     AlertDialogTitle,
     AlertDialogTrigger,
 } from '@/shared/ui/alert-dialog';
@@ -184,6 +186,56 @@ function DialogDemo() {
                     <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
                         <AlertDialogAction>Clear</AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+            <AlertDialog>
+                <AlertDialogTrigger asChild>
+                    <Button
+                        variant="outline"
+                        aria-label="Open designed confirm dialog"
+                    >
+                        Open Designed Dialog
+                    </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent variant="designed">
+                    <AlertDialogHeader>
+                        <AlertDialogIcon as={LogOut} />
+                        <AlertDialogTitle>Sign Out?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            Your follows and saved events stay in your account.
+                            You can keep browsing as a guest.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogAction>Sign Out</AlertDialogAction>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+            <AlertDialog>
+                <AlertDialogTrigger asChild>
+                    <Button
+                        variant="outline"
+                        aria-label="Open designed destructive dialog"
+                    >
+                        Open Designed Destructive
+                    </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent variant="designed" destructive>
+                    <AlertDialogHeader>
+                        <AlertDialogIcon as={Trash2} />
+                        <AlertDialogTitle>
+                            Delete Your Account?
+                        </AlertDialogTitle>
+                        <AlertDialogDescription>
+                            This permanently removes your profile, follows,
+                            saved events and reminders. It can't be undone.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogAction>Delete Account</AlertDialogAction>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
