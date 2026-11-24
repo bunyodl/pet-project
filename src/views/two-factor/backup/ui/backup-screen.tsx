@@ -11,6 +11,7 @@ import {
 } from '@/features/two-factor';
 
 import { routes } from '@/shared/config/routes';
+import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { Button } from '@/shared/ui/button';
 import { Checkbox } from '@/shared/ui/checkbox';
 import { Text } from '@/shared/ui/text';
@@ -29,15 +30,13 @@ export function BackupScreen({ codes, setup }: BackupScreenProps) {
         go(href);
     };
     const backTo = (href: Href) => leave(router.dismissTo, href);
+    const toManage = () => backTo(routes.twoFactor.manage);
+    useHardwareBack(true, toManage);
 
     return (
         <StepScreen
             backLabel="Back"
-            onBack={() =>
-                backTo(
-                    setup ? routes.twoFactor.verify : routes.twoFactor.manage,
-                )
-            }
+            onBack={toManage}
             step={setup ? 3 : undefined}
             footer={
                 setup ? (
@@ -51,10 +50,7 @@ export function BackupScreen({ codes, setup }: BackupScreenProps) {
                         Finish
                     </Button>
                 ) : (
-                    <Button
-                        size="cta"
-                        onPress={() => backTo(routes.twoFactor.manage)}
-                    >
+                    <Button size="cta" onPress={toManage}>
                         Done
                     </Button>
                 )
