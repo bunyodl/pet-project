@@ -13,7 +13,6 @@ function toFeatured(org: OrganizationSummaryResponse): FeaturedOrganization {
         name: org.fullName,
         initials: initialsFormatter(org.fullName),
         headquarters: org.headquarters,
-        logoUri: org.logoURI,
     };
 }
 

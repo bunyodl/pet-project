@@ -1,7 +1,5 @@
 import { View } from 'react-native';
 
-import type { FollowGuard } from '@/features/follow';
-
 import { Text } from '@/shared/ui/text';
 
 import { useFeaturedOrganizations } from '../model/hooks/use-featured-organizations';
@@ -9,13 +7,7 @@ import { FeaturedOrganizationsError } from './featured-organizations-error';
 import { FeaturedOrganizationsLoading } from './featured-organizations-loading';
 import { OrganizationRow } from './organization-row';
 
-type FeaturedOrganizationsSectionProps = {
-    guard: FollowGuard;
-};
-
-export function FeaturedOrganizationsSection({
-    guard,
-}: FeaturedOrganizationsSectionProps) {
+export function FeaturedOrganizationsSection() {
     const state = useFeaturedOrganizations();
 
     if (state.status === 'empty') {
@@ -46,7 +38,6 @@ export function FeaturedOrganizationsSection({
                       <OrganizationRow
                           key={organization.slug}
                           organization={organization}
-                          guard={guard}
                       />
                   ))
                 : null}

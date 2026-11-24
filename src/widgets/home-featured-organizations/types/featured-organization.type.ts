@@ -3,5 +3,4 @@ export type FeaturedOrganization = {
     name: string;
     initials: string;
     headquarters: string | null;
-    logoUri: string | null;
 };
