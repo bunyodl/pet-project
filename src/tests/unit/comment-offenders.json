@@ -1,12 +1,9 @@
 {
-    "app/dev/home-parts.tsx::task-id": 1,
     "app/dev/past-events.tsx::task-id": 1,
     "src/app-shell/error/install-global-error-handler.ts::commented-out-code": 1,
     "src/app-shell/providers/focus-manager.ts::web-prod": 1,
     "src/features/profile-settings/lib/exists.ts::block-length": 1,
     "src/features/profile-settings/lib/exists.ts::jsdoc-tag": 1,
-    "src/features/search-results/lib/date-formatters.ts::block-length": 1,
-    "src/features/search-results/lib/date-formatters.ts::jsdoc-tag": 1,
     "src/shared/lib/open-link.ts::web-prod": 1,
     "src/shared/ui/carousel-navigation-buttons.tsx::web-prod": 1,
     "src/shared/ui/carousel.tsx::web-prod": 3,
@@ -27,7 +24,6 @@
     "src/views/me/profile-page-skeleton.tsx::task-id": 1,
     "src/views/organization/index.tsx::web-prod": 1,
     "src/widgets/fight-week-events-slider/index.tsx::web-prod": 1,
-    "src/widgets/home-hero/index.tsx::web-prod": 1,
     "src/widgets/organization-previous-events-table/index.tsx::web-prod": 1,
     "src/widgets/upcoming-events-slider/ui/upcoming-events-slider.tsx::ruling-id": 1,
     "src/widgets/upcoming-events-slider/ui/upcoming-events-slider.tsx::web-prod": 2

@@ -1,14 +1,30 @@
 import {
+    BACKUP_CODE_COUNT,
+    createRandomBackupCodes,
+    createSeedBackupCodes,
+    normalizeBackupCode,
+} from '@/shared/api/mock/two-factor/backup-codes';
+import {
+    deleteBackupCodes,
+    readBackupCodes,
+    writeBackupCodes,
+} from '@/shared/api/mock/two-factor/backup-codes-storage';
+import {
     buildOtpauthUri,
     createSetupKey,
     formatSetupKey,
 } from '@/shared/api/mock/two-factor/setup-key';
+import {
+    createTrustedDevices,
+    thisDeviceName,
+} from '@/shared/api/mock/two-factor/trusted-devices';
 import type {
     TwoFactorEnrollment,
     TwoFactorStatus,
 } from '@/shared/api/mock/two-factor/two-factor';
 import {
     readStatus,
+    STATUS_OFF,
     writeStatus,
 } from '@/shared/api/mock/two-factor/two-factor-status-storage';
 import { withLatency } from '@/shared/api/mock/with-latency';
@@ -47,10 +63,70 @@ export async function verifyCode(
     requireMock();
     await withLatency(null);
     if (code !== ACCEPTED_CODE) return false;
+    const current = await readStatus(userId);
+    if (!current.enabled) {
+        await writeBackupCodes(userId, createSeedBackupCodes());
+    }
     await writeStatus(userId, {
         enabled: true,
-        enrolledAt: new Date().toISOString(),
+        enrolledAt: current.enrolledAt ?? new Date().toISOString(),
         method: 'authenticator',
+        deviceName: thisDeviceName(),
+        codesLeft: current.enabled ? current.codesLeft : BACKUP_CODE_COUNT,
+        trustedDevices: current.enabled
+            ? current.trustedDevices
+            : createTrustedDevices(),
     });
+    return true;
+}
+
+export async function getBackupCodes(userId: string): Promise<string[]> {
+    requireMock();
+    await withLatency(null);
+    return readBackupCodes(userId);
+}
+
+export async function regenerateBackupCodes(userId: string): Promise<string[]> {
+    requireMock();
+    await withLatency(null);
+    const codes = createRandomBackupCodes();
+    await writeBackupCodes(userId, codes);
+    await writeStatus(userId, {
+        ...(await readStatus(userId)),
+        codesLeft: codes.length,
+    });
+    return codes;
+}
+
+export async function removeTrustedDevice(
+    userId: string,
+    deviceId: string,
+): Promise<void> {
+    requireMock();
+    await withLatency(null);
+    const status = await readStatus(userId);
+    await writeStatus(userId, {
+        ...status,
+        trustedDevices: status.trustedDevices.filter(
+            device => device.id !== deviceId,
+        ),
+    });
+}
+
+export async function turnOffTwoFactor(
+    userId: string,
+    code: string,
+): Promise<boolean> {
+    requireMock();
+    await withLatency(null);
+    const backup = normalizeBackupCode(code);
+    const accepted =
+        code === ACCEPTED_CODE ||
+        (await readBackupCodes(userId)).some(
+            unused => normalizeBackupCode(unused) === backup,
+        );
+    if (!accepted) return false;
+    await writeStatus(userId, STATUS_OFF);
+    await deleteBackupCodes(userId);
     return true;
 }
