@@ -44,7 +44,6 @@ function Overlays({ children }: { children: ReactNode }) {
     );
 }
 
-// The signed-in recording: name `Ace Fan`, username `ace_fan`.
 async function renderForm() {
     await setSessionCookie(`${SESSION_COOKIE_NAME}=fake-token.fake-signature`);
     const api = mockApi()
