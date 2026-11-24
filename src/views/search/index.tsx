@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
@@ -18,7 +18,8 @@ function leaveSearch() {
 }
 
 export function SearchView() {
-    const [text, setText] = useState('');
+    const { q } = useLocalSearchParams<{ q?: string }>();
+    const [text, setText] = useState(q ?? '');
     const history = useSearchHistory();
     const query = text.trim();
     const debouncedQuery = useDebounce(query, SEARCH_DEBOUNCE_MS);
