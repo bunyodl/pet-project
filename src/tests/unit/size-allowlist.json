@@ -21,7 +21,6 @@
         "src/shared/ui/dropdown-menu.tsx": 198,
         "src/shared/ui/popover.tsx": 201,
         "src/shared/ui/sheet.tsx": 163,
-        "src/shared/ui/story-progress.tsx": 155,
-        "src/shared/ui/tabs.tsx": 167
+        "src/shared/ui/story-progress.tsx": 155
     }
 }
