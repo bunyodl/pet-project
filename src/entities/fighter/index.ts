@@ -9,6 +9,7 @@ export type {
     GetFightersResponse,
 } from './api/contracts/get-fighters.contract';
 export { getFighterDetails } from './api/get-fighter-details.api';
+export { getFighters } from './api/get-fighters.api';
 export {
     buildRoundSegments,
     getSegmentOpacity,
@@ -26,6 +27,7 @@ export { parseFightWeight } from './lib/parse-fight-weight';
 export { sortFightsByDateDesc } from './lib/sort-fights-by-date-desc';
 export { useFighterDetailsCardStats } from './model/hooks/use-fighter-details-card-stats';
 export { useGetFighterDetails } from './model/hooks/use-get-fighter-details';
+export { fighterQueryKeys } from './model/query-keys';
 export type { FightDetailsResponse } from './types/fight-details-response.type';
 export type { FightFighterCardResponse } from './types/fight-fighter-card-response.type';
 export type { FightMediaLinkDetailsResponse } from './types/fight-media-link-details-response.type';
