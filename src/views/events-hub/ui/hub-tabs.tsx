@@ -16,6 +16,7 @@ export function HubTabs({ value, onChange, liveNow }: HubTabsProps) {
     return (
         <View className="px-4 pt-4">
             <Tabs
+                variant="track"
                 value={value}
                 onValueChange={next => {
                     const tab = TAB_OPTIONS.find(

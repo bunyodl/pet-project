@@ -4,10 +4,15 @@ import { View } from 'react-native';
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { routes } from '@/shared/config/routes';
 import { ScreenHeader } from '@/shared/ui/screen-header';
+import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { Text } from '@/shared/ui/text';
 
 import type { RankingsKind } from '../types/rankings-kind.type';
-import { RankingsSegment } from './rankings-segment';
+
+const OPTIONS: { value: RankingsKind; label: string }[] = [
+    { value: 'fans', label: 'Fans' },
+    { value: 'fighters', label: 'Fighters' },
+];
 
 type RankingsHeaderProps = { active: RankingsKind };
 
@@ -30,16 +35,30 @@ export function RankingsHeader({ active }: RankingsHeaderProps) {
                     Rankings
                 </Text>
                 <FeatureGate name="seasonLeaderboard">
-                    <RankingsSegment
-                        active={active}
-                        onSelect={kind =>
+                    <Tabs
+                        variant="track"
+                        value={active}
+                        onValueChange={kind => {
+                            if (kind === active) return;
                             router.replace(
                                 kind === 'fans'
                                     ? routes.leaderboard
                                     : routes.rankings,
-                            )
-                        }
-                    />
+                            );
+                        }}
+                    >
+                        <TabsList aria-label="Rankings type">
+                            {OPTIONS.map(option => (
+                                <TabsTrigger
+                                    key={option.value}
+                                    value={option.value}
+                                    className="flex-1"
+                                >
+                                    {option.label}
+                                </TabsTrigger>
+                            ))}
+                        </TabsList>
+                    </Tabs>
                 </FeatureGate>
             </View>
         </>

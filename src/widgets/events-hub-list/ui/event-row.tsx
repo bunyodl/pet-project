@@ -28,7 +28,7 @@ export function EventRow({ event, mode }: EventRowProps) {
                     aria-label={event.fullName}
                     className="border-divider flex-row items-center gap-3.5 border-b py-3.5 active:opacity-70"
                 >
-                    <DateTile month={month} day={day} size="lg" />
+                    <DateTile month={month} day={day} size="xl" />
                     <View className="min-w-0 flex-1 gap-1">
                         <Text
                             numberOfLines={2}
