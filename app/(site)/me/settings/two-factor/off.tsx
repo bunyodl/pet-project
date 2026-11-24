@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { TwoFactorOff } from '@/views/two-factor/off';
 
 export default function SettingsTwoFactorOffRoute() {
-    return <PlaceholderView title="Two-Factor Off" />;
+    return <TwoFactorOff />;
 }
