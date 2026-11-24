@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Pressable, View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
+import * as styles from '@/shared/ui/tabs-variants';
 import {
     IconClassContext,
     TextClassContext,
@@ -11,35 +12,12 @@ import {
     wrapTextChildren,
 } from '@/shared/ui/text';
 
-type TabsVariant = 'underline' | 'segment';
-
-const TabsVariantContext = React.createContext<TabsVariant>('underline');
-
-const listClassNames = {
-    underline: 'border-border gap-6 self-stretch border-b',
-    segment: 'gap-[5px] self-stretch',
-};
-
-const triggerClassNames = {
-    underline:
-        'data-[state=active]:border-primary -mb-px h-12 gap-1.5 border-b-2 border-transparent',
-    segment:
-        'data-[state=active]:bg-foreground data-[state=active]:border-foreground border-border bg-background h-9 flex-1 rounded-pill border px-2',
-};
-
-const triggerTextClassNames = {
-    underline:
-        'text-body text-text-muted data-[state=active]:text-foreground font-medium data-[state=active]:font-semibold',
-    segment:
-        'text-caption text-foreground data-[state=active]:text-on-dark font-semibold',
-};
-
 type TabsProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
     children?: React.ReactNode;
     value?: string;
     defaultValue?: string;
     onValueChange?: (value: string) => void;
-    variant?: TabsVariant;
+    variant?: styles.TabsVariant;
     className?: string;
 };
 
@@ -58,7 +36,7 @@ function Tabs({
     });
 
     return (
-        <TabsVariantContext.Provider value={variant}>
+        <styles.TabsVariantContext.Provider value={variant}>
             <TabsPrimitive.Root
                 asChild
                 value={current ?? ''}
@@ -66,7 +44,7 @@ function Tabs({
             >
                 <View className={cn('flex-col gap-2', className)} {...props} />
             </TabsPrimitive.Root>
-        </TabsVariantContext.Provider>
+        </styles.TabsVariantContext.Provider>
     );
 }
 
@@ -74,7 +52,7 @@ function TabsList({
     className,
     ...props
 }: React.ComponentProps<typeof View> & { className?: string }) {
-    const variant = React.useContext(TabsVariantContext);
+    const variant = React.useContext(styles.TabsVariantContext);
 
     return (
         <TabsPrimitive.List asChild>
@@ -82,7 +60,7 @@ function TabsList({
                 role="tablist"
                 className={cn(
                     'flex-row items-center',
-                    listClassNames[variant],
+                    styles.listClassNames[variant],
                     className,
                 )}
                 {...props}
@@ -112,12 +90,12 @@ function TabsTrigger({
     ...props
 }: TabsTriggerProps) {
     const { value } = TabsPrimitive.useRootContext();
-    const variant = React.useContext(TabsVariantContext);
+    const variant = React.useContext(styles.TabsVariantContext);
     const state = value === tabValue ? 'active' : 'inactive';
 
     return (
         <TextClassContext.Provider
-            value={cn(triggerTextClassNames[variant], textClassName)}
+            value={cn(styles.triggerTextClassNames[variant], textClassName)}
         >
             <IconClassContext.Provider value="size-4">
                 <TextStateContext.Provider value={state}>
@@ -132,7 +110,7 @@ function TabsTrigger({
                             hitSlop={variant === 'segment' ? 4 : undefined}
                             className={cn(
                                 'flex-row items-center justify-center disabled:opacity-50',
-                                triggerClassNames[variant],
+                                styles.triggerClassNames[variant],
                                 className,
                             )}
                             {...props}
@@ -140,7 +118,7 @@ function TabsTrigger({
                             {live ? (
                                 <View
                                     aria-hidden
-                                    className="bg-live rounded-pill size-[7px]"
+                                    className="bg-destructive rounded-pill size-2"
                                 />
                             ) : null}
                             {wrapTextChildren(children, { numberOfLines: 1 })}
