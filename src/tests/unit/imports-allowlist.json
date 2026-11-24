@@ -7,8 +7,6 @@
     "unusedBarrelExports": [
         "src/entities/event: EVENT_RESULT_OUTCOME_COLOR_MAP",
         "src/entities/event: EventDateParts",
-        "src/entities/event: EventFightCardResponse",
-        "src/entities/event: EventMediaLinkResponse",
         "src/entities/event: EventResultsStatus",
         "src/entities/event: GetEventDetailsRequest",
         "src/entities/event: GetEventsRequest",
@@ -106,7 +104,6 @@
         "src/entities/user: UserDropdown",
         "src/entities/user: useRequireAuth",
         "src/features/auth-google: ConnectedAccounts",
-        "src/features/auth-sign-out: SignOutButton",
         "src/features/update-password-settings: PasswordSettings",
         "src/features/update-password-settings: PasswordSettingsFormData",
         "src/features/update-password-settings: passwordSettingsSchema",

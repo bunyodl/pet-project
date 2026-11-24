@@ -1,8 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView } from 'react-native';
 
+import { EventDetailsTab } from '@/widgets/event-details-tab';
 import { EventFightCard } from '@/widgets/event-fight-card';
 import { EventHero } from '@/widgets/event-hero';
+import { EventResultsTab } from '@/widgets/event-results-tab';
 
 import { type EventDetailsResponse, eventQueryKeys } from '@/entities/event';
 import { predictionQueryKeys } from '@/entities/prediction';
@@ -11,6 +13,7 @@ import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 import { useEventTab } from '../model/hooks/use-event-tab';
+import { EventCancelledBanner } from './event-cancelled-banner';
 import { EventTabs } from './event-tabs';
 
 export function EventScreen({ event }: { event: EventDetailsResponse }) {
@@ -39,13 +42,16 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                 }
             >
                 <EventHero event={event} />
+                {event.status === 'cancelled' ? (
+                    <EventCancelledBanner event={event} />
+                ) : null}
                 <EventTabs
                     tab={tab}
                     onTabChange={setTab}
                     panels={{
                         card: <EventFightCard event={event} />,
-                        details: null,
-                        results: null,
+                        details: <EventDetailsTab event={event} />,
+                        results: <EventResultsTab event={event} />,
                     }}
                 />
             </ScrollView>
