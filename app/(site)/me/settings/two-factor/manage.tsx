@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { TwoFactorManage } from '@/views/two-factor/manage';
 
 export default function SettingsTwoFactorManageRoute() {
-    return <PlaceholderView title="Two-Factor Manage" />;
+    return <TwoFactorManage />;
 }
