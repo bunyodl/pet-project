@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { SearchView } from '@/views/search';
 
 export default function SearchRoute() {
-    return <PlaceholderView title="Search" />;
+    return <SearchView />;
 }

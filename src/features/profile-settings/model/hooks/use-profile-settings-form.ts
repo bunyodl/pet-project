@@ -1,112 +1,104 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner-native';
+import { useRef } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 
-import { useGetCurrentUser } from '@/entities/user';
-
-import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
 import { routes } from '@/shared/config/routes';
-import { requireOnline } from '@/shared/lib/offline/require-online';
+import type { UserDetails } from '@/shared/lib/session/auth-types';
+import { showToast } from '@/shared/ui/show-toast';
 
+import { toUpdatePayload } from '../../lib/to-update-payload';
+import { UpdateProfileError } from '../../lib/update-profile-error';
+import type { ProfileExtras } from '../../types/profile-extras.type';
 import {
     type ProfileSettingsFormData,
     profileSettingsSchema,
 } from '../schemas/profile-settings.schema';
-import {
-    type UpdateProfileSettingsMutationInput,
-    useUpdateProfileSettingsMutation,
-} from './use-update-profile-settings-mutation';
+import { useUpdateProfileSettingsMutation } from './use-update-profile-settings-mutation';
+import { useUsernameAvailability } from './use-username-availability';
 
-const FORM_INITIAL_VALUES: ProfileSettingsFormData = {
-    username: '',
-    avatar: null,
+type Params = {
+    user: UserDetails;
+    extras: ProfileExtras;
+    saveExtras: (extras: ProfileExtras) => Promise<void>;
 };
 
-export function useProfileSettingsForm() {
+export function useProfileSettingsForm({ user, extras, saveExtras }: Params) {
     const router = useRouter();
-    const [submitError, setSubmitError] = useState<string | null>(null);
-    const currentUserQuery = useGetCurrentUser();
-    const updateProfileSettingsMutation = useUpdateProfileSettingsMutation();
+    const mutation = useUpdateProfileSettingsMutation();
+    const sending = useRef(false);
 
     const form = useForm<ProfileSettingsFormData>({
         resolver: zodResolver(profileSettingsSchema),
-        defaultValues: FORM_INITIAL_VALUES,
-        values: currentUserQuery.data
-            ? { username: currentUserQuery.data.username, avatar: null }
-            : undefined,
-        resetOptions: { keepDirtyValues: true },
+        mode: 'onChange',
+        defaultValues: {
+            name: user.name,
+            username: user.username,
+            city: extras.city,
+            bio: extras.bio,
+            avatar: null,
+        },
     });
+    const { isDirty, isValid, dirtyFields } = form.formState;
+    const availability = useUsernameAvailability(
+        user.username,
+        useWatch({ control: form.control, name: 'username' }),
+    );
 
-    const handleCancel = () => {
-        setSubmitError(null);
-
-        if (currentUserQuery.data) {
-            form.reset({
-                username: currentUserQuery.data.username,
-                avatar: null,
-            });
-            return;
-        }
-
+    const goBack = () => {
         if (router.canGoBack()) {
             router.back();
-            return;
+        } else {
+            router.replace(routes.me);
         }
-
-        router.push(routes.me);
     };
 
-    const onSubmit = async (data: ProfileSettingsFormData) => {
-        setSubmitError(null);
-
-        const dirtyFields = form.formState.dirtyFields;
-        const payload: UpdateProfileSettingsMutationInput = {};
-
-        if (dirtyFields.username) {
-            payload.username = data.username;
-        }
-
-        if (dirtyFields.avatar && data.avatar) {
-            payload.avatar = data.avatar;
-        }
-
-        if (Object.keys(payload).length === 0) {
-            return;
-        }
-
-        if (!requireOnline()) {
-            return;
-        }
-
+    const submit = form.handleSubmit(async data => {
+        if (sending.current) return;
+        sending.current = true;
         try {
-            await updateProfileSettingsMutation.mutateAsync(payload);
+            if (!(await availability.verify())) return;
+            const payload = toUpdatePayload(dirtyFields, data);
+            if (Object.keys(payload).length > 0) {
+                await mutation.mutateAsync(payload);
+            }
+            if (dirtyFields.city || dirtyFields.bio) {
+                await saveExtras({ city: data.city, bio: data.bio });
+            }
+            showToast({ message: 'Profile updated' });
+            goBack();
         } catch (error) {
-            const errorMessage = extractApiErrorMessage(
-                error,
-                'Failed to update profile. Please try again.',
-            );
-            setSubmitError(errorMessage);
-            toast.error(errorMessage);
-            return;
+            if (error instanceof UpdateProfileError && error.field) {
+                form.setError(error.field, {
+                    type: 'server',
+                    message: error.message,
+                });
+            }
+        } finally {
+            sending.current = false;
         }
+    });
 
-        toast.success('Profile updated');
-        form.reset({
-            username: data.username,
-            avatar: null,
-        });
-    };
+    const serverError = mutation.error;
+    const bannerMessage =
+        serverError instanceof UpdateProfileError && serverError.field
+            ? null
+            : (serverError?.message ?? null);
 
     return {
         form,
-        submitError,
-        onSubmit,
-        handleCancel,
-        isPending: updateProfileSettingsMutation.isPending,
-        isLoadingUser: currentUserQuery.isLoading,
-        userEmail: currentUserQuery.data?.email ?? '',
-        currentProfilePictureUrl: currentUserQuery.data?.image,
+        submit,
+        goBack,
+        isDirty,
+        isSaving: mutation.isPending,
+        bannerMessage,
+        canSave:
+            isDirty &&
+            isValid &&
+            !mutation.isPending &&
+            availability.status !== 'taken' &&
+            availability.status !== 'checking',
+        usernameStatus: availability.status,
+        onUsernameLeave: availability.onLeave,
     };
 }

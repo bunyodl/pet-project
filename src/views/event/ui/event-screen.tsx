@@ -6,6 +6,8 @@ import { EventFightCard } from '@/widgets/event-fight-card';
 import { EventHero } from '@/widgets/event-hero';
 import { EventResultsTab } from '@/widgets/event-results-tab';
 
+import { useRecordRecentView } from '@/features/recently-viewed';
+
 import { type EventDetailsResponse, eventQueryKeys } from '@/entities/event';
 import { predictionQueryKeys } from '@/entities/prediction';
 
@@ -18,6 +20,11 @@ import { EventTabs } from './event-tabs';
 
 export function EventScreen({ event }: { event: EventDetailsResponse }) {
     const queryClient = useQueryClient();
+    useRecordRecentView({
+        kind: 'event',
+        slug: event.slug,
+        name: event.name,
+    });
     const { tab, setTab } = useEventTab(event.status === 'finished');
     const { refreshing, onRefresh } = usePullToRefresh(
         () =>
