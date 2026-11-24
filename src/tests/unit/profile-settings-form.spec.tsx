@@ -1,10 +1,12 @@
+import { PortalHost } from '@rn-primitives/portal';
 import { onlineManager } from '@tanstack/react-query';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import type { ReactNode } from 'react';
 import { toast } from 'sonner-native';
 
 import { ProfileSettingsForm } from '@/features/profile-settings';
 
-import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
+import { enabledFeatures } from '@/shared/config/feature-flags/enabled-features';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
     endSession,
@@ -14,15 +16,18 @@ import {
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
 
+const mockBack = jest.fn();
+
 jest.mock('expo-router', () => ({
+    Link: ({ children }: { children: ReactNode }) => children,
     useRouter: () => ({
-        back: jest.fn(),
-        canGoBack: jest.fn(),
-        push: jest.fn(),
+        back: mockBack,
+        canGoBack: () => true,
+        replace: jest.fn(),
     }),
 }));
 jest.mock('sonner-native', () => ({
-    toast: { error: jest.fn(), success: jest.fn() },
+    toast: { error: jest.fn(), custom: jest.fn(), dismiss: jest.fn() },
 }));
 jest.mock('expo-image-picker', () => ({ launchImageLibraryAsync: jest.fn() }));
 jest.mock('expo-image-manipulator', () => ({
@@ -30,7 +35,15 @@ jest.mock('expo-image-manipulator', () => ({
     SaveFormat: { PNG: 'png' },
 }));
 
-// The signed-in recording: nickname `ace_fan`, e-mail `ace@example.com`.
+function Overlays({ children }: { children: ReactNode }) {
+    return (
+        <>
+            {children}
+            <PortalHost />
+        </>
+    );
+}
+
 async function renderForm() {
     await setSessionCookie(`${SESSION_COOKIE_NAME}=fake-token.fake-signature`);
     const api = mockApi()
@@ -39,10 +52,15 @@ async function renderForm() {
             '/auth/get-session',
             jsonFixture('user/auth-get-session/signed-in'),
         )
+        .on(
+            'POST',
+            '/auth/is-username-available',
+            jsonFixture('user/auth-is-username-available/constructed-taken'),
+        )
         // No recording of update-user yet.
         .on('POST', '/auth/update-user', { json: { status: true } });
-    await renderWithProviders(<ProfileSettingsForm />);
-    await screen.findByDisplayValue('ace_fan');
+    await renderWithProviders(<ProfileSettingsForm />, { wrapper: Overlays });
+    await screen.findByDisplayValue('Ace Fan');
     return api;
 }
 
@@ -50,66 +68,76 @@ const saveButton = () => screen.getByRole('button', { name: 'Save' });
 
 beforeEach(async () => {
     jest.clearAllMocks();
+    jest.replaceProperty(enabledFeatures, 'profileCityBio', false);
     await endSession();
 });
 
-afterEach(() => onlineManager.setOnline(true));
+afterEach(() => {
+    jest.restoreAllMocks();
+    onlineManager.setOnline(true);
+});
 
 describe('ProfileSettingsForm', () => {
-    it('shows the nickname and a read-only e-mail', async () => {
-        await renderForm();
-
-        expect(screen.getByDisplayValue('ace@example.com')).toBeTruthy();
-        expect(screen.getByLabelText('Email').props.editable).toBe(false);
-    });
-
-    it('enables Save once the nickname changes and sends only that', async () => {
+    it('sends only the changed fields and goes back', async () => {
         const api = await renderForm();
         expect(saveButton()).toBeDisabled();
 
         await fireEvent.changeText(
-            screen.getByLabelText('Nickname'),
-            'new_name',
+            screen.getByLabelText('Display name'),
+            'Ace Fan Jr',
         );
+        await waitFor(() => expect(saveButton()).toBeEnabled());
         await fireEvent.press(saveButton());
 
-        await waitFor(() =>
-            expect(toast.success).toHaveBeenCalledWith('Profile updated'),
-        );
+        await waitFor(() => expect(mockBack).toHaveBeenCalled());
         expect(api.callsTo('POST', '/auth/update-user')[0]?.body).toEqual({
-            username: 'new_name',
+            name: 'Ace Fan Jr',
         });
         expect(api.callsTo('POST', '/file-management/files')).toHaveLength(0);
+        expect(toast.custom).toHaveBeenCalled();
     });
 
-    it('shows the reason a save failed inline', async () => {
+    it('blocks Save when the username turns out taken', async () => {
         const api = await renderForm();
-        api.on('POST', '/auth/update-user', {
-            status: 400,
-            json: { message: 'Username is already taken' },
-        });
-
-        await fireEvent.changeText(screen.getByLabelText('Nickname'), 'taken');
-        await fireEvent.press(saveButton());
-
-        expect(
-            await screen.findByText('Username is already taken'),
-        ).toBeTruthy();
-    });
-
-    it('sends nothing offline and shows the offline toast', async () => {
-        const api = await renderForm();
-        onlineManager.setOnline(false);
-
         await fireEvent.changeText(
-            screen.getByLabelText('Nickname'),
-            'new_name',
+            screen.getByLabelText('Username'),
+            'taken_one',
         );
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+
         await fireEvent.press(saveButton());
 
-        await waitFor(() =>
-            expect(toast.error).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE),
-        );
+        expect(await screen.findByText('That username is taken.')).toBeTruthy();
+        await waitFor(() => expect(saveButton()).toBeDisabled());
+        expect(api.callsTo('POST', '/auth/update-user')).toHaveLength(0);
+    });
+
+    it('asks before discarding only when the form is dirty', async () => {
+        await renderForm();
+
+        await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+        expect(mockBack).toHaveBeenCalledTimes(1);
+        expect(screen.queryByText('Discard changes?')).toBeNull();
+
+        await fireEvent.changeText(screen.getByLabelText('Display name'), 'X');
+        await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+        expect(await screen.findByText('Discard changes?')).toBeTruthy();
+        expect(mockBack).toHaveBeenCalledTimes(1);
+
+        await fireEvent.press(screen.getByRole('button', { name: 'Discard' }));
+        expect(mockBack).toHaveBeenCalledTimes(2);
+    });
+
+    it('sends nothing offline and says it needs a connection', async () => {
+        const api = await renderForm();
+        await fireEvent.changeText(screen.getByLabelText('Display name'), 'X');
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+        await act(async () => onlineManager.setOnline(false));
+        await waitFor(() => expect(saveButton()).toBeDisabled());
+
+        await fireEvent.press(saveButton());
+
+        await waitFor(() => expect(toast.custom).toHaveBeenCalled());
         expect(api.callsTo('POST', '/auth/update-user')).toHaveLength(0);
     });
 });

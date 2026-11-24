@@ -1,5 +1,4 @@
 {
-    "app/dev/home-parts.tsx::task-id": 1,
     "app/dev/past-events.tsx::task-id": 1,
     "src/app-shell/error/install-global-error-handler.ts::commented-out-code": 1,
     "src/app-shell/providers/focus-manager.ts::web-prod": 1,

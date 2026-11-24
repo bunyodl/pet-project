@@ -69,7 +69,6 @@ const entityCrossImports = [
 
 // Refactor B2: comment removal pass.
 const taskIdFiles = [
-    'app/dev/home-parts.tsx',
     'app/dev/past-events.tsx',
     'src/tests/unit/auth-client.spec.ts',
     'src/tests/unit/fixtures.spec.ts',
