@@ -14,6 +14,7 @@ export type {
 export { getOrganizationDetails } from './api/get-organization-details.api';
 export { getOrganizationEvents } from './api/get-organization-events.api';
 export { getOrganizations } from './api/get-organizations.api';
+export { buildOrganizationAboutText } from './lib/build-organization-description';
 export { useGetOrganizationDetails } from './model/hooks/use-get-organization-details';
 export { useGetOrganizationEvents } from './model/hooks/use-get-organization-events';
 export { useGetOrganizationEventsInfinite } from './model/hooks/use-get-organization-events-infinite';

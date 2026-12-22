@@ -46,6 +46,7 @@
         "src/entities/organization: GetOrganizationDetailsRequest",
         "src/entities/organization: GetOrganizationDetailsResponse",
         "src/entities/organization: GetOrganizationEventsRequest",
+        "src/entities/organization: GetOrganizationEventsResponse",
         "src/entities/organization: GetOrganizationsRequest",
         "src/entities/organization: GetOrganizationsResponse",
         "src/entities/organization: getOrganizationEvents",
@@ -84,6 +85,7 @@
         "src/features/update-password-settings: PasswordSettingsFormData",
         "src/features/update-password-settings: passwordSettingsSchema",
         "src/features/update-password-settings: useUpdatePasswordSettingsMutation",
-        "src/views/me: ProfilePageSkeleton"
+        "src/views/me: ProfilePageSkeleton",
+        "src/widgets/route-error: RouteErrorView"
     ]
 }

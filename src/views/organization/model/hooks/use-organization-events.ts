@@ -5,11 +5,7 @@ import {
     useGetOrganizationEvents,
 } from '@/entities/organization';
 
-import {
-    COUNTED_STATUSES,
-    PAST_STATUS,
-    SCHEDULED_LIMIT,
-} from '../../config/organization-config';
+import { PAST_STATUS, SCHEDULED_LIMIT } from '../../config/organization-config';
 
 export function useOrganizationEvents(organizationSlug: string) {
     const queryClient = useQueryClient();
@@ -18,13 +14,13 @@ export function useOrganizationEvents(organizationSlug: string) {
         status: 'scheduled',
         limit: SCHEDULED_LIMIT,
     });
-    const counted = useGetOrganizationEvents({
+    const past = useGetOrganizationEvents({
         organizationSlug,
-        status: [...COUNTED_STATUSES],
+        status: PAST_STATUS,
         limit: 1,
     });
 
-    const refetchPast = () =>
+    const refetchPastList = () =>
         queryClient.refetchQueries({
             queryKey: organizationQueryKeys.infiniteEvents({
                 organizationSlug,
@@ -34,7 +30,7 @@ export function useOrganizationEvents(organizationSlug: string) {
 
     return {
         scheduled,
-        counted,
-        refetchers: [scheduled.refetch, counted.refetch, refetchPast],
+        past,
+        refetchers: [scheduled.refetch, past.refetch, refetchPastList],
     };
 }

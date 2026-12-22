@@ -24,6 +24,7 @@ export const featureFlags = {
     eventDetails: REAL_API,
     fighters: REAL_API,
     organizations: REAL_API,
+    organizationRoster: MOCK_IN_DEV,
     search: REAL_API,
     explore: REAL_API,
     profile: REAL_API,

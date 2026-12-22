@@ -12,16 +12,17 @@ import { OrganizationUnavailable } from './ui/organization-unavailable';
 
 export function OrganizationPage({ slug }: { slug: string }) {
     const details = useGetOrganizationDetails({ organizationSlug: slug });
-    const { scheduled, counted, refetchers } = useOrganizationEvents(slug);
+    const { scheduled, past, refetchers } = useOrganizationEvents(slug);
     const organizationDetails = details.data?.organizationDetails;
 
-    if (organizationDetails && isSettled(scheduled) && isSettled(counted)) {
+    if (organizationDetails && isSettled(scheduled) && isSettled(past)) {
         return (
             <OrganizationScreen
                 slug={slug}
                 details={organizationDetails}
-                scheduled={scheduled.data}
-                eventsCount={counted.data?.eventsCount}
+                scheduled={scheduled.data?.events ?? []}
+                upcomingCount={scheduled.data?.eventsCount}
+                pastCount={past.data?.eventsCount}
                 refetchers={[details.refetch, ...refetchers]}
             />
         );

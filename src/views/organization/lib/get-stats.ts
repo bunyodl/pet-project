@@ -1,20 +1,27 @@
+import type { OrganizationRoster } from '@/shared/api/mock/organization-roster/organization-roster';
 import { getDateOnlyParts } from '@/shared/lib/dates/get-date-only-parts';
 
 export type OrganizationStat = { label: string; value: string };
 
-export function getStats(
-    eventsCount: number | undefined,
-    foundedOn: string | null,
-): OrganizationStat[] {
-    const foundedYear = getDateOnlyParts(foundedOn)?.year;
-    const stats: (OrganizationStat | null)[] = [
-        eventsCount === undefined
-            ? null
-            : { label: 'Events', value: String(eventsCount) },
-        foundedYear === undefined
-            ? null
-            : { label: 'Founded', value: String(foundedYear) },
-    ];
+type StatsSource = {
+    eventsCount: number | undefined;
+    roster: OrganizationRoster | undefined;
+    foundedOn: string | null;
+};
 
-    return stats.filter((stat): stat is OrganizationStat => stat !== null);
+function stat(label: string, value: number | undefined) {
+    return value === undefined ? null : { label, value: String(value) };
+}
+
+export function getStats({
+    eventsCount,
+    roster,
+    foundedOn,
+}: StatsSource): OrganizationStat[] {
+    return [
+        stat('Events', eventsCount),
+        stat('Fighters', roster?.fightersCount),
+        stat('Cities', roster?.citiesCount),
+        stat('Founded', getDateOnlyParts(foundedOn)?.year),
+    ].filter((item): item is OrganizationStat => item !== null);
 }
