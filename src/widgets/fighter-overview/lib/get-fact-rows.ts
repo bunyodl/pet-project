@@ -3,18 +3,26 @@ import type {
     FightingRecordDetailsResponse,
 } from '@/entities/fighter';
 
+import {
+    formatHeight,
+    formatReach,
+    formatWeightClass,
+} from '@/shared/lib/units/format-units';
+import type { UnitSystem } from '@/shared/lib/units/unit-system';
+
 export type FactRow = { label: string; value: string };
 
 export function getFactRows(
     profile: FighterProfileResponse,
     record: FightingRecordDetailsResponse | undefined,
+    units: UnitSystem,
 ): FactRow[] {
     const rows: Array<[string, string | number | null | undefined]> = [
         ['Age', profile.age],
-        ['Height', profile.height],
-        ['Reach', profile.reach],
+        ['Height', formatHeight(profile.height, units)],
+        ['Reach', formatReach(profile.reach, units)],
         ['Stance', record?.stance],
-        ['Weight class', record?.weightClass],
+        ['Weight class', formatWeightClass(record?.weightClass)],
         ['Born', profile.born],
         ['Fights out of', profile.fightsOutOf],
     ];

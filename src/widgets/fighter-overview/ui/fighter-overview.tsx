@@ -6,6 +6,7 @@ import type {
 } from '@/entities/fighter';
 
 import { useNow } from '@/shared/hooks/use-now';
+import { useUnits } from '@/shared/hooks/use-units';
 
 import { getFactRows } from '../lib/get-fact-rows';
 import { getNextFight } from '../lib/get-next-fight';
@@ -24,7 +25,8 @@ export function FighterOverview({ details, record }: FighterOverviewProps) {
     const { fighterProfile, fightingRecords } = details;
     const now = useNow(COUNTDOWN_STEP_MS);
     const nextFight = getNextFight(fightingRecords, now);
-    const facts = getFactRows(fighterProfile, record);
+    const units = useUnits();
+    const facts = getFactRows(fighterProfile, record, units);
 
     return (
         <View className="gap-7 px-4 pt-6 pb-10">
