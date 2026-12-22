@@ -7,6 +7,8 @@ import {
     type UserEventPrediction,
 } from '@/entities/prediction';
 
+import { track } from '@/shared/lib/analytics/analytics';
+
 import { buildAgreementLine } from '../lib/build-agreement-line';
 import { buildBoutTag } from '../lib/build-bout-tag';
 import { buildCtaLabel } from '../lib/build-cta-label';
@@ -70,6 +72,11 @@ export function PickBody({
         currentFightId: fight.id,
         pickedFightIds: new Set(picks.map(({ fightId }) => fightId)),
     });
+    const bout = { event_id: event.id, bout_id: fight.id };
+    const chooseWinner = (winnerId: number) => {
+        if (choice.winnerId === null) track('pick_start', bout);
+        draft.chooseWinner(winnerId);
+    };
     const lockIn = () => {
         const closed = isPredictionsLocked({
             startsAt: event.startsAt,
@@ -80,6 +87,7 @@ export function PickBody({
             return;
         }
         const pick = { winnerId: choice.winnerId, method: choice.method };
+        track('pick_submit', { ...bout, method: pick.method });
         if (onPickReady) onPickReady(pick);
         else submit(pick);
     };
@@ -95,7 +103,7 @@ export function PickBody({
                 fight={fight}
                 underdogId={stats?.underdogFighterId ?? null}
                 selectedId={choice.winnerId}
-                onSelect={draft.chooseWinner}
+                onSelect={chooseWinner}
             />
             <SplitBlock
                 fight={fight}

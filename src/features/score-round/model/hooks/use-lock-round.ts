@@ -10,6 +10,7 @@ import {
     writeRoundCards,
 } from '@/shared/api/mock/round-scoring/round-scoring-store';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+import { track } from '@/shared/lib/analytics/analytics';
 
 import { setRoundScore } from '../../lib/set-round-score';
 import { roundScoringKeys } from '../query-keys';
@@ -45,8 +46,12 @@ export function useLockRound(fightId: number, state: RoundScoringState) {
             await writeRoundCards(scope, next);
             return next;
         },
-        onSuccess: cards => {
+        onSuccess: (cards, { round }) => {
             queryClient.setQueryData(roundScoringKeys.cards(scope), cards);
+            track('score_round_locked', {
+                rounds: round,
+                scored_live: true,
+            });
         },
     });
 }

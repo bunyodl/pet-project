@@ -5,6 +5,7 @@ import type {
     ReminderLead,
 } from '@/shared/api/mock/event-reminders/event-reminder';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+import { track } from '@/shared/lib/analytics/analytics';
 import { reportError } from '@/shared/lib/error-reporter';
 import { showToast } from '@/shared/ui/show-toast';
 
@@ -21,6 +22,7 @@ import {
 } from '../reminder-storage';
 
 const GUEST_SCOPE = 'guest';
+const MINUTE_MS = 60_000;
 const NO_REMINDERS: EventReminders = {};
 
 export type ReminderTarget = {
@@ -81,6 +83,7 @@ export function useEventReminder(target: ReminderTarget) {
             notificationId,
         };
         await save({ ...current, [target.slug]: created });
+        track('reminder_set', { lead_minutes: option.offsetMs / MINUTE_MS });
         showToast({
             message: `Reminder set · ${option.title.toLowerCase()}`,
         });

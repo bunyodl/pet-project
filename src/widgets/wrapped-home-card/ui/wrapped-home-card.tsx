@@ -10,6 +10,7 @@ import {
 } from '@/features/wrapped';
 
 import { routes } from '@/shared/config/routes';
+import { track } from '@/shared/lib/analytics/analytics';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
 
@@ -23,6 +24,7 @@ export function WrappedHomeCard() {
 
     const open = () => {
         dismiss();
+        track('wrapped_opened', {});
         router.push(routes.wrapped.slide(1));
     };
 
