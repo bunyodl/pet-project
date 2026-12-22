@@ -40,11 +40,7 @@ export {
     EVENT_RESULT_OUTCOME_COLOR_MAP,
     RESULT_OUTCOME_COLOR_MAP,
 } from './lib/result-outcome-color-map';
-export { useEventDateParts } from './model/hooks/use-event-date-parts';
-export {
-    useEventDateTime,
-    useLocalEventDateTime,
-} from './model/hooks/use-event-date-time';
+export { useLocalEventDateTime } from './model/hooks/use-event-date-time';
 export { useGetEventDetails } from './model/hooks/use-get-event-details';
 export { useGetEventFight } from './model/hooks/use-get-event-fight';
 export { useGetEventsInfinite } from './model/hooks/use-get-events-infinite';
