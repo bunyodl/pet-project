@@ -1,4 +1,8 @@
+import { missedPickBanner } from '@/features/xp-penalties';
+
 import type { UserPicksFight } from '@/entities/prediction';
+
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 
 import type { PickBannerData } from '../types/pick-row.type';
 
@@ -12,6 +16,9 @@ export function pastBanner({ prediction }: UserPicksFight): PickBannerData {
     }
     if (prediction.isWinnerCorrect === null) {
         return { message: 'Result pending', badge: NO_VALUE, tone: 'neutral' };
+    }
+    if (!prediction.isWinnerCorrect && isFeatureEnabled('penalties')) {
+        return missedPickBanner(prediction);
     }
     if (!prediction.isWinnerCorrect) {
         return { message: 'Oops! You got it wrong', badge: 'NP', tone: 'loss' };
