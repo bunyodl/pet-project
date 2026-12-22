@@ -3,17 +3,17 @@ import { ClipboardList, History, Scale } from 'lucide-react-native';
 import { View } from 'react-native';
 
 import { routes } from '@/shared/config/routes';
-import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 
 import { SKELETON_ROWS } from '../config/picks-config';
 import type { PicksTab } from '../types/pick-row.type';
+import { PicksError } from './picks-error';
 import { RowSkeleton } from './row-skeleton';
 
 type PicksEmptyProps = {
     tab: PicksTab;
-    status: 'loading' | 'error' | 'ready';
+    status: 'loading' | 'error' | 'offline' | 'ready';
     onRetry: () => void;
 };
 
@@ -29,26 +29,8 @@ export function PicksEmpty({ tab, status, onRetry }: PicksEmptyProps) {
             </View>
         );
     }
-    if (status === 'error') {
-        return (
-            <View className="px-4 pt-4">
-                <Banner
-                    variant="error"
-                    title="Could not load your picks"
-                    message="Something went wrong on our side. Please try again in a moment."
-                    action={
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            shape="pill"
-                            onPress={onRetry}
-                        >
-                            Retry
-                        </Button>
-                    }
-                />
-            </View>
-        );
+    if (status === 'error' || status === 'offline') {
+        return <PicksError offline={status === 'offline'} onRetry={onRetry} />;
     }
     if (tab === 'active') {
         return (
