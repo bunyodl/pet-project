@@ -1,7 +1,5 @@
 {
-    "sameLayerImports": [
-        "src/widgets/scheduled-events-section/index.tsx -> src/widgets/fight-week-events-slider"
-    ],
+    "sameLayerImports": [],
     "leavingRelativeImports": [],
     "missingRoots": [],
     "unusedBarrelExports": [
@@ -12,7 +10,6 @@
         "src/entities/event: GetEventsRequest",
         "src/entities/event: GetEventsResponse",
         "src/entities/event: RESULT_OUTCOME_COLOR_MAP",
-        "src/entities/event: fetchEventDetails",
         "src/entities/event: findOpenFightIndex",
         "src/entities/event: formatEventDateTime",
         "src/entities/event: getEventDateTime",
@@ -55,7 +52,6 @@
         "src/entities/organization: GetOrganizationsRequest",
         "src/entities/organization: GetOrganizationsResponse",
         "src/entities/organization: OrganizationMediaLinkResponse",
-        "src/entities/organization: getOrganizationDetails",
         "src/entities/organization: getOrganizationEvents",
         "src/entities/prediction: CommunityPrediction",
         "src/entities/prediction: CommunityPredictionUserPick",
