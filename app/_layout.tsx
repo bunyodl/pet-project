@@ -13,6 +13,7 @@ import { AppProviders } from '@/app-shell/providers';
 import { LaunchHost } from '@/views/launch';
 
 import { FaceIdLock } from '@/features/face-id-lock';
+import { PushNotificationsHost } from '@/features/push-notifications';
 
 export { ErrorBoundary } from '@/app-shell/error';
 
@@ -28,6 +29,7 @@ export default function RootLayout() {
                 <StatusBar style="dark" />
                 <LaunchHost />
                 <ScreenViewTracker />
+                <PushNotificationsHost />
             </AppProviders>
             <FaceIdLock />
         </>
