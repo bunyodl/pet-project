@@ -117,7 +117,7 @@ function AvatarFallback({
         >
             {wrapTextChildren(children, {
                 className: cn(
-                    'text-primary font-semibold',
+                    'text-primary-text font-semibold',
                     FALLBACK_TEXT[size],
                     textClassName,
                 ),

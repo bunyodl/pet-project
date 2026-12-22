@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Text as RNText } from 'react-native';
 
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
 import { cn } from '@/shared/lib/class-names/cn';
 
 // Native text does not inherit from the parent view, so a container puts the
@@ -26,6 +27,7 @@ function Text({ className, ...props }: TextProps) {
     return (
         <InsideTextContext.Provider value>
             <RNText
+                maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER}
                 data-state={state}
                 className={cn(
                     !inside && 'text-foreground text-body-lg font-normal',

@@ -8,6 +8,7 @@ import {
 } from '@/entities/prediction';
 
 import { routes } from '@/shared/config/routes';
+import { announce } from '@/shared/lib/announce';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
 
 import type { PendingPick } from '../../types/pending-pick.type';
@@ -58,8 +59,10 @@ export function useSheetStep({
             setStep({ kind: 'waiting' });
             onFightChange(fight.id);
         },
-        onConfirmed: (firstPick, winnerId) =>
-            setStep({ kind: 'done', firstPick, winnerId }),
+        onConfirmed: (firstPick, winnerId) => {
+            setStep({ kind: 'done', firstPick, winnerId });
+            announce('Pick locked in');
+        },
         onExpired: onClose,
     });
 

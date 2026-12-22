@@ -4,6 +4,11 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Card } from '@/shared/ui/card';
 import { Text } from '@/shared/ui/text';
 
+const PICK_SPOKEN = {
+    right: ', your pick was right',
+    wrong: ', your pick was wrong',
+} as const;
+
 type ResultRowProps = {
     label: string;
     winnerName: string;
@@ -28,7 +33,7 @@ function ResultRow({
     return (
         <Pressable
             role="link"
-            aria-label={`${label}: ${winnerName} ${draw ? 'versus' : 'beat'} ${loserName}, ${method}`}
+            aria-label={`${label}: ${winnerName} ${draw ? 'versus' : 'beat'} ${loserName}, ${method}${pick ? PICK_SPOKEN[pick] : ''}`}
             onPress={onPress}
             className={cn('active:opacity-70', className)}
         >
