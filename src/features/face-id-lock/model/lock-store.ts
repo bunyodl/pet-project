@@ -1,98 +1,88 @@
-import { authenticateAsync } from 'expo-local-authentication';
 import { AppState, type AppStateStatus } from 'react-native';
 
-import { UNLOCK_PROMPT } from '@/features/face-id-lock/config/face-id-lock';
-import { isAwayTooLong } from '@/features/face-id-lock/lib/is-away-too-long';
-
-import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { reportError } from '@/shared/lib/error-reporter';
-
 import {
-    readFaceIdSetting,
-    writeFaceIdSetting,
-} from './face-id-setting-storage';
+    BIOMETRICS_ONLY_ENABLE_OPTIONS,
+    DISABLE_OPTIONS,
+    UNLOCK_OPTIONS,
+} from '@/features/face-id-lock/config/face-id-lock';
+import { isAwayTooLong } from '@/features/face-id-lock/lib/is-away-too-long';
+import type { LockFailure } from '@/features/face-id-lock/types/lock-failure.type';
 
-export type FaceIdLockSnapshot = {
-    enabled: boolean;
-    locked: boolean;
-    covered: boolean;
-};
+import { authenticate, isSystemPromptOpen } from './authenticate';
+import { writeFaceIdSetting } from './face-id-setting-storage';
+import {
+    addSnapshotListener,
+    getFaceIdLockSnapshot,
+    removeSnapshotListener,
+    updateFaceIdLock,
+} from './lock-snapshot';
 
-const coldStartLocked = isFeatureEnabled('faceId') && readFaceIdSetting();
-let snapshot: FaceIdLockSnapshot = {
-    enabled: coldStartLocked,
-    locked: coldStartLocked,
-    covered: false,
-};
-let systemPromptOpen = false;
 let promptedThisLock = false;
 let backgroundedAt: number | null = null;
 let lastStatus: AppStateStatus = 'active';
-const listeners = new Set<() => void>();
 let stopAppState: (() => void) | null = null;
 
-function update(next: Partial<FaceIdLockSnapshot>): void {
-    snapshot = { ...snapshot, ...next };
-    for (const listener of listeners) listener();
+function promptOnceInForeground(): void {
+    if (promptedThisLock || !getFaceIdLockSnapshot().locked) {
+        return;
+    }
+    if (AppState.currentState === 'background') {
+        return;
+    }
+    promptedThisLock = true;
+    void unlockFaceIdLock();
 }
 
 function leave(status: AppStateStatus): void {
-    if (status === 'background') backgroundedAt ??= Date.now();
-    if (snapshot.enabled) update({ covered: true });
+    if (status === 'background') {
+        backgroundedAt ??= Date.now();
+    }
+    if (getFaceIdLockSnapshot().enabled) {
+        updateFaceIdLock({ covered: true });
+    }
 }
 
 function lock(): void {
     promptedThisLock = false;
-    update({ locked: true, covered: false });
-    promptUnlockOnShow();
+    updateFaceIdLock({ locked: true, covered: false, failure: null });
+    promptOnceInForeground();
 }
 
 function returnToForeground(): void {
     const awayFrom = backgroundedAt;
     backgroundedAt = null;
-    if (!snapshot.enabled) return;
-    if (
-        awayFrom !== null &&
-        (snapshot.locked || isAwayTooLong(awayFrom, Date.now()))
-    ) {
+    const { enabled, locked } = getFaceIdLockSnapshot();
+    if (!enabled) {
+        return;
+    }
+    if (awayFrom !== null && (locked || isAwayTooLong(awayFrom, Date.now()))) {
         lock();
         return;
     }
-    update({ covered: false });
+    updateFaceIdLock({ covered: false });
+    promptOnceInForeground();
 }
 
 function onAppStateChange(status: AppStateStatus): void {
     lastStatus = status;
-    if (systemPromptOpen) return;
-    if (status === 'active') returnToForeground();
-    else leave(status);
-}
-
-function catchUpWithAppState(): void {
-    if (lastStatus === 'background') leave(lastStatus);
-}
-
-async function authenticate(): Promise<boolean> {
-    systemPromptOpen = true;
-    try {
-        const result = await authenticateAsync({
-            promptMessage: UNLOCK_PROMPT,
-        });
-        return result.success;
-    } catch (error) {
-        reportError(error);
-        return false;
-    } finally {
-        systemPromptOpen = false;
+    if (isSystemPromptOpen()) {
+        return;
+    }
+    if (status === 'active') {
+        returnToForeground();
+    } else {
+        leave(status);
     }
 }
 
-export function getFaceIdLockSnapshot(): FaceIdLockSnapshot {
-    return snapshot;
+function catchUpWithAppState(): void {
+    if (lastStatus === 'background') {
+        leave(lastStatus);
+    }
 }
 
 export function subscribeFaceIdLock(listener: () => void): () => void {
-    listeners.add(listener);
+    addSnapshotListener(listener);
     if (!stopAppState) {
         const subscription = AppState.addEventListener(
             'change',
@@ -100,32 +90,42 @@ export function subscribeFaceIdLock(listener: () => void): () => void {
         );
         stopAppState = () => subscription.remove();
     }
+    promptOnceInForeground();
     return () => {
-        listeners.delete(listener);
-        if (listeners.size > 0) return;
+        if (removeSnapshotListener(listener) > 0) {
+            return;
+        }
         stopAppState?.();
         stopAppState = null;
     };
 }
 
 export async function unlockFaceIdLock(): Promise<void> {
-    if (systemPromptOpen || !snapshot.locked) return;
-    if (await authenticate()) update({ locked: false, covered: false });
+    if (isSystemPromptOpen() || !getFaceIdLockSnapshot().locked) {
+        return;
+    }
+    const failure = await authenticate(UNLOCK_OPTIONS);
+    updateFaceIdLock(
+        failure
+            ? { failure }
+            : { locked: false, covered: false, failure: null },
+    );
     catchUpWithAppState();
 }
 
-export function promptUnlockOnShow(): void {
-    if (promptedThisLock || !snapshot.locked) return;
-    promptedThisLock = true;
-    void unlockFaceIdLock();
-}
-
-export async function setFaceIdLockEnabled(enabled: boolean): Promise<void> {
-    if (systemPromptOpen || enabled === snapshot.enabled) return;
-    const confirmed = await authenticate();
-    if (confirmed) {
+export async function setFaceIdLockEnabled(
+    enabled: boolean,
+): Promise<LockFailure | null> {
+    if (isSystemPromptOpen() || enabled === getFaceIdLockSnapshot().enabled) {
+        return null;
+    }
+    const failure = await authenticate(
+        enabled ? BIOMETRICS_ONLY_ENABLE_OPTIONS : DISABLE_OPTIONS,
+    );
+    if (!failure) {
         writeFaceIdSetting(enabled);
-        update({ enabled });
+        updateFaceIdLock({ enabled });
     }
     catchUpWithAppState();
+    return failure;
 }
