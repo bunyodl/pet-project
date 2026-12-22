@@ -2,9 +2,7 @@
     "segment": [
         "src/views/auth/forgot-password/forgot-password.tsx",
         "src/views/auth/sign-in/sign-in.tsx",
-        "src/views/auth/sign-up/sign-up.tsx",
-        "src/views/me/profile-page-skeleton.tsx",
-        "src/views/me/profile-page.tsx"
+        "src/views/auth/sign-up/sign-up.tsx"
     ],
     "shared-top-level": [],
     "hook-location": [

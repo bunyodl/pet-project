@@ -7,7 +7,6 @@ export { buildCommunityPredictionView } from './lib/community-prediction/build-c
 export type { CommunityPredictionUserPick } from './lib/community-prediction/community-prediction-user-pick';
 export { getWinProbability } from './lib/community-prediction/get-win-probability';
 export { formatAccuracy } from './lib/format-accuracy';
-export { formatRecord } from './lib/format-record';
 export { getPredictionPerFight } from './lib/get-prediction-per-fight';
 export {
     trackPredictionModeOn,

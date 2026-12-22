@@ -17,7 +17,8 @@ const PRIVATE_SEGMENTS = ['me'];
 export default function SiteLayout() {
     const { backgroundColor } = useResolveClassNames('bg-background');
     const segments: string[] = useSegments();
-    const isPrivateRoute = PRIVATE_SEGMENTS.includes(segments[1] ?? '');
+    const [, area = '', page] = segments;
+    const isPrivateRoute = PRIVATE_SEGMENTS.includes(area) && Boolean(page);
 
     return (
         <View className="bg-background flex-1">
