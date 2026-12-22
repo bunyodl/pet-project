@@ -56,7 +56,7 @@ export function buildGuestLinks(
         },
         {
             key: 'terms',
-            label: 'Terms of Service',
+            label: 'Terms of Use',
             onPress: () => void openLink(TERMS_URL),
         },
     ];

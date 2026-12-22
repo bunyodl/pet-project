@@ -24,7 +24,7 @@ export function ConsentRow({ agreed, onAgreedChange }: ConsentRowProps) {
                         className="text-primary-text"
                         onPress={() => void openLink(TERMS_URL)}
                     >
-                        Terms of Service
+                        Terms of Use
                     </Text>{' '}
                     and{' '}
                     <Text
