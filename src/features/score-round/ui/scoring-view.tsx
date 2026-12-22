@@ -38,7 +38,7 @@ export function ScoringView({
     return (
         <>
             <View className="gap-2">
-                <Text className="text-body-sm text-text-muted font-semibold">
+                <Text className="text-body-sm text-ink font-semibold">
                     Who won the round?
                 </Text>
                 <View
@@ -59,7 +59,7 @@ export function ScoringView({
                 </View>
             </View>
             <View className="gap-2">
-                <Text className="text-body-sm text-text-muted font-semibold">
+                <Text className="text-body-sm text-ink font-semibold">
                     By how much?
                 </Text>
                 <MarginPicker margin={margin} onChange={onMargin} />

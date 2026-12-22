@@ -55,7 +55,7 @@ export function LockedView({
                 />
                 <SummaryRow
                     label="Your card"
-                    value={`${total.left}-${total.right}`}
+                    value={formatScore(total)}
                     caption={`after ${scoredRounds} ${scoredRounds === 1 ? 'round' : 'rounds'}`}
                 />
             </View>

@@ -27,6 +27,7 @@ export function useLockRound(fightId: number, state: RoundScoringState) {
 
     return useMutation({
         mutationFn: async ({ round, winner, margin }: LockRoundInput) => {
+            if (scope === '') throw new Error('Sign in to score a round.');
             const cards = await readRoundCards(scope);
             const saved = cards[String(fightId)] ?? [];
             const next = {

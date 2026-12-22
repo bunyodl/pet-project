@@ -1,4 +1,5 @@
 import { type ReactNode, useState } from 'react';
+import { toast } from 'sonner-native';
 
 import type {
     FighterSide,
@@ -71,7 +72,15 @@ export function ScoreRoundContent({
         if (!ready || !requireOnline()) return;
         lockRound.mutate(
             { round, winner, margin },
-            { onSuccess: () => setLocked(true) },
+            {
+                onSuccess: () => setLocked(true),
+                onError: error =>
+                    toast.error(
+                        error.message === `Round ${round} is locked.`
+                            ? 'This round is locked.'
+                            : 'Could not lock the round. Please try again.',
+                    ),
+            },
         );
     }
 

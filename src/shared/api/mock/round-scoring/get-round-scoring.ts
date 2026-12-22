@@ -15,18 +15,18 @@ import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-sour
 function buildState(request: RoundScoringRequest): RoundScoringState {
     const { fightId, roundCount, now } = request;
     const phase = getRoundScoringPhase(request);
-    const live = phase === 'live';
     const endedRounds = {
         before: 0,
         live: seedEndedRounds(fightId, roundCount),
         after: roundCount,
     }[phase];
+    const hasNextRound = phase === 'live' && endedRounds < roundCount;
 
     return {
         phase,
         endedRounds,
-        currentRound: live ? endedRounds + 1 : null,
-        nextRoundStartsAt: live ? now + BREAK_MS : null,
+        currentRound: hasNextRound ? endedRounds + 1 : null,
+        nextRoundStartsAt: hasNextRound ? now + BREAK_MS : null,
         deductions: seedDeductions(fightId),
         fans: seedFans(fightId, endedRounds),
     };

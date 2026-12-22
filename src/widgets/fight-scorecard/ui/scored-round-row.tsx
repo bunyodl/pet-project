@@ -36,7 +36,7 @@ export function ScoredRoundRow({
             {editable ? (
                 <Pressable
                     role="button"
-                    aria-label={`Change Round ${round}`}
+                    aria-label={`Change Round ${round}, ${score.left} to ${score.right}`}
                     onPress={onChange}
                     className="active:opacity-70"
                 >

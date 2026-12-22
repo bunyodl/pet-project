@@ -9,6 +9,11 @@ export const ROUND_DISCIPLINES: ReadonlySet<string> = new Set([
     'Boxing (Cage)',
     'Kickboxing',
     'Muay Thai',
+    'Bare Knuck Box',
+    'Bare Knuck MMA',
+    'Lethwei',
+    'Sanda',
+    'Shootboxing',
 ]);
 
 export const FIGHT_DISCIPLINES: ReadonlySet<string> = new Set([

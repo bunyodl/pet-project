@@ -25,9 +25,10 @@ export function RoundStatsSlot({
             </Text>
             <Pressable
                 role="button"
-                hitSlop={8}
+                aria-label={`Show Round ${round} stats`}
+                hitSlop={{ top: 4, bottom: 4, left: 8, right: 8 }}
                 onPress={() => setShown(true)}
-                className="active:opacity-70"
+                className="min-h-10 justify-center active:opacity-70"
             >
                 <Text className="text-caption text-primary-text font-semibold">
                     Show
