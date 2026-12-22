@@ -1,7 +1,10 @@
 import { View } from 'react-native';
 
+import { TierFloorMarker } from '@/features/xp-penalties';
+
 import type { PredictionProfile } from '@/entities/prediction';
 
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { Progress } from '@/shared/ui/progress';
 
 import { buildLevelLines } from '../lib/build-level-lines';
@@ -14,6 +17,9 @@ export function LevelProgress({ profile }: { profile: PredictionProfile }) {
         <View aria-label="Level progress" className="mx-4 mt-5 gap-2">
             <LevelLineRow left={lines.current} right={lines.next} />
             <Progress value={lines.percent} aria-label="Level progress" />
+            {isFeatureEnabled('penalties') ? (
+                <TierFloorMarker tier={profile.tier} level={profile.level} />
+            ) : null}
             <LevelLineRow left={lines.earned} right={lines.target} />
         </View>
     );

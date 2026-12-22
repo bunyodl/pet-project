@@ -1,10 +1,14 @@
-import type { UnlockMoment } from '@/features/prediction-recap';
-
 import type { PredictionTier } from '@/entities/prediction';
 
 import type { AchievementUnlock } from '@/shared/api/mock/achievement-unlock/achievement-unlock';
 
-export type UnlockFacts = Omit<UnlockMoment, 'kind' | 'eventSlug'>;
+export interface UnlockFacts {
+    level: number;
+    tier: PredictionTier;
+    previousTier: PredictionTier;
+    xpToNextLevel: number;
+    tonightXp: number | null;
+}
 
 export type UnlockStageData =
     | { kind: 'level'; level: number }

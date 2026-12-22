@@ -20,6 +20,7 @@ const USER_KEYS_IN_QUERY_CACHE_STORAGE = [
     (userId: string) => `greyball.two-factor.status.${userId}`,
     (userId: string) => `greyball.profile-extras.${userId}`,
     (userId: string) => `greyball.saved-events.${userId}`,
+    (userId: string) => `greyball.last-seen-level.${userId}`,
 ];
 
 const remindersKey = (userId: string) => `greyball.event-reminders.${userId}`;

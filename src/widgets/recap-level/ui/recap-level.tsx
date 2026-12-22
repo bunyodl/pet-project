@@ -5,11 +5,11 @@ import {
     type PredictionProfile,
 } from '@/entities/prediction';
 
+import { Progress } from '@/shared/ui/progress';
 import { Text } from '@/shared/ui/text';
 
 import { LEVEL_MEDAL } from '../config/recap-level-config';
 import { buildLevelRow } from '../lib/build-level-row';
-import { RecapXpBar } from './recap-xp-bar';
 
 export function RecapLevel({ profile }: { profile: PredictionProfile }) {
     const Medal = PREDICTION_TIER_CONFIG[profile.tier].Icon;
@@ -31,7 +31,11 @@ export function RecapLevel({ profile }: { profile: PredictionProfile }) {
                 </Text>
                 <Text className="text-caption text-text-muted">{row.xp}</Text>
             </View>
-            <RecapXpBar percent={row.percent} />
+            <Progress
+                value={row.percent}
+                aria-label="XP toward the next level"
+                className="bg-background"
+            />
         </View>
     );
 }

@@ -9,6 +9,7 @@ import {
     RISE_DELAYS_MS,
 } from '../config/unlock-motion';
 import type { UnlockContent } from '../types/unlock-content.type';
+import { AchievementShareButton } from './achievement-share-button';
 import { Confetti } from './confetti';
 import { RayWheel } from './ray-wheel';
 import { UnlockPill } from './unlock-pill';
@@ -78,9 +79,16 @@ export function UnlockScreen({
                 className="pb-safe-offset-10 mt-auto w-full gap-2.5 px-5"
             >
                 {content && showShare ? (
-                    <Button variant="white" size="cta">
-                        {content.share}
-                    </Button>
+                    content.stage.kind === 'achievement' ? (
+                        <AchievementShareButton
+                            achievement={content.stage.achievement}
+                            label={content.share}
+                        />
+                    ) : (
+                        <Button variant="white" size="cta">
+                            {content.share}
+                        </Button>
+                    )
                 ) : null}
                 <Button
                     variant="text"

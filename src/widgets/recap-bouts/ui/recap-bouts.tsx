@@ -1,7 +1,10 @@
 import { View } from 'react-native';
 
+import { PicksBreakdown } from '@/features/xp-penalties';
+
 import type { UserPicksFight } from '@/entities/prediction';
 
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { Text } from '@/shared/ui/text';
 
 import { groupBouts } from '../lib/group-bouts';
@@ -10,6 +13,9 @@ import { BoutRow } from './bout-row';
 export function RecapBouts({ fights }: { fights: UserPicksFight[] }) {
     return (
         <View className="gap-5">
+            {isFeatureEnabled('penalties') ? (
+                <PicksBreakdown fights={fights} />
+            ) : null}
             {groupBouts(fights).map(group => (
                 <View key={group.title}>
                     <Text

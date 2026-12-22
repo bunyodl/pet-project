@@ -1,35 +1,29 @@
-import { useQuery } from '@tanstack/react-query';
-
 import { useGetUserPredictionProfile } from '@/entities/prediction';
 
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
-import { predictionRecapKeys } from '../query-keys';
-import { type LevelCheckContext, runLevelCheck } from '../run-level-check';
+import { detectLevelUp } from '../../lib/detect-level-up';
+import type { LevelSnapshot } from '../../types/level-snapshot.type';
+import { useLastSeenLevel } from './use-last-seen-level';
 
-interface LevelUpWatchOptions extends LevelCheckContext {
-    enabled: boolean;
-}
-
-export function useLevelUpWatch({ enabled, ...context }: LevelUpWatchOptions) {
+export function useLevelUpWatch({ enabled }: { enabled: boolean }) {
     const { data: user } = useGetCurrentUser();
-    const { data } = useGetUserPredictionProfile();
+    const scope = user ? String(user.id) : null;
+    const { data } = useGetUserPredictionProfile({ enabled });
     const profile = data?.profile;
-    const scope = user ? String(user.id) : '';
+    const stored = useLastSeenLevel(enabled ? scope : null);
+    const current: LevelSnapshot | null = profile
+        ? { level: profile.level, tier: profile.tier }
+        : null;
+    const loaded = stored.isSuccess && current !== null;
 
-    useQuery({
-        queryKey: predictionRecapKeys.levelCheck(
-            scope,
-            profile ? { level: profile.level, tier: profile.tier } : null,
-        ),
-        queryFn: () =>
-            profile ? runLevelCheck(scope, profile, context) : 'none',
-        enabled: enabled && scope !== '' && profile !== undefined,
-        staleTime: Number.POSITIVE_INFINITY,
-        retry: false,
-        networkMode: 'always',
-        meta: { persist: false },
-    });
-
-    return profile;
+    return {
+        scope,
+        profile,
+        current,
+        previous: stored.data ?? null,
+        firstRun: loaded && stored.data === null,
+        moment:
+            loaded && current ? detectLevelUp(stored.data, current) : 'none',
+    } as const;
 }
