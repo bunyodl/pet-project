@@ -1,5 +1,3 @@
-import { cubicBezier } from 'react-native-reanimated';
-
 import type { PredictionTier } from '@/entities/prediction';
 
 export const TIER_ORDER: readonly PredictionTier[] = [
@@ -21,12 +19,6 @@ export const FLAME_PULSE = {
     halfCycleMs: 800,
     scale: 0.12,
     rotateDeg: -4,
-} as const;
-
-export const XP_BAR_FILL = {
-    durationMs: 1100,
-    delayMs: 200,
-    timing: cubicBezier(0.2, 0.8, 0.2, 1),
 } as const;
 
 export const TOP_500 = 500;
