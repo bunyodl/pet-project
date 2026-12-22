@@ -29,19 +29,20 @@ describe('resolveAppLink', () => {
         );
     });
 
-    it('opens Home for hosts, other schemes and unknown paths', () => {
+    it('opens Home for unsafe links, Page Not Found for unknown paths', () => {
         const links = [
             '//evil.example',
             '/\\evil.example',
             'greyball-dev:////evil.example',
             'javascript:alert(1)',
             'https://evil.example/events-hub',
-            '/no-such-page',
             '/events/../me',
-            '/sign-in?redirect=https://evil.example',
         ];
         for (const link of links) {
             expect(resolveAppLink(link)).toBe('/');
+        }
+        for (const link of ['/no-such-page', '/sign-in?redirect=//evil']) {
+            expect(resolveAppLink(link)).toBe('/page-not-found');
         }
     });
 
@@ -53,5 +54,8 @@ describe('resolveAppLink', () => {
             resolveAppLink('/reset-password?token=a%2Bb&redirect=//evil'),
         ).toBe('/reset-password?token=a%2Bb');
         expect(resolveAppLink('/me?token=abc&redirect=/sign-in')).toBe('/me');
+        expect(resolveAppLink('/verify-email?error=INVALID_TOKEN&x=1')).toBe(
+            '/verify-email?error=INVALID_TOKEN',
+        );
     });
 });

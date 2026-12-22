@@ -11,10 +11,12 @@ A link from outside (mail, browser, another app) only opens a screen: no write, 
 - The table (`app-link-table.ts`) is built from `src/shared/config/routes.ts`: `/`, `/events-hub`, `/events/[eventSlug]`,
   `/fights/[fightId]`, `/fighters/[fighterSlug]`, `/organizations/[organizationSlug]`, `/explore`, `/me`,
   `/notifications`, `/leaderboard`, `/reset-password`, `/verify-email`, `/wrapped/invite`, `/recap/[eventSlug]`.
-- Query keys kept per row: `tab` on events and fighters, `token` on reset password and verify email; all others drop.
-  A `redirect` value is never kept, so a link cannot set where Sign In returns to.
-- Opens Home: an unknown path, `//host`, a backslash or control character, any other scheme (`https:`, `javascript:`,
-  `exp:`), `.` or `..` segments, a parameter with characters outside `A-Z a-z 0-9 . _ ~ -`.
+- Query keys kept per row: `tab` on events and fighters, `token` on reset password, `token` and `error` on verify email;
+  all others drop. A `redirect` value is never kept, so a link cannot set where Sign In returns to.
+- Opens Home (unsafe): `//host`, a backslash or control character, any other scheme (`https:`, `javascript:`, `exp:`),
+  `.` or `..` segments.
+- Shows Page Not Found: a well-formed path with no table row (also a parameter outside `A-Z a-z 0-9 . _ ~ -`). It
+  resolves to `/page-not-found`, which no route declares, so the router shows `app/+not-found.tsx`.
 - A table route whose flag is off opens Home through `Stack.Protected` in its layout. A signed-out user on a signed-in
   route meets the existing guards (`SessionGate`), which send them to Sign In with the safe return path.
 - Dev check: `/dev/links` lists one button per table row plus the reject cases and a flag-off route.
@@ -48,11 +50,9 @@ Home today).
 
 ## Back target after a cold start
 
-Expo Router 58 offers `unstable_settings.anchor` (Router settings docs). Not set yet:
-`export const unstable_settings = { anchor: 'index' };` in `app/(site)/_layout.tsx` puts Home under a cold-started
-detail screen, and `anchor: '(site)'` in `app/_layout.tsx` does it for `(full)` and `(account)` routes (`/recap/…`).
-Until then a cold-started detail screen has no screen below it; its back buttons fall back where they use
-`canGoBack()`, and the tab bar reaches Home.
+Expo Router 58 `unstable_settings.anchor` (Router settings docs): `anchor: 'index'` in `app/(site)/_layout.tsx` puts Home
+under a cold-started detail screen, and `anchor: '(site)'` in `app/_layout.tsx` does it for `(full)`, `(account)` and
+`(auth)` routes (`/recap/…`, `/notifications`, `/reset-password`). Only the first state from a link gets the anchor.
 
 ## External links
 

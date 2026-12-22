@@ -32,7 +32,7 @@ export const APP_LINK_TABLE: readonly AppLinkRow[] = [
     { path: routes.notifications, queryKeys: [] },
     { path: routes.leaderboard, queryKeys: [] },
     { path: pathOf(routes.resetPassword('')), queryKeys: ['token'] },
-    { path: routes.verifyEmail, queryKeys: ['token'] },
+    { path: routes.verifyEmail, queryKeys: ['token', 'error'] },
     { path: routes.wrapped.invite, queryKeys: [] },
     { path: pathOf(routes.recap(param('eventSlug'))), queryKeys: [] },
 ];

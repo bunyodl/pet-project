@@ -1,6 +1,8 @@
 import { APP_LINK_TABLE, APP_SCHEMES, type AppLinkRow } from './app-link-table';
 
 const HOME = '/';
+const NOT_FOUND = '/page-not-found';
+const DOT_SEGMENTS = ['.', '..'];
 const SCHEME_PREFIX = /^([a-z][a-z0-9+.-]*):(.*)$/is;
 const SPACE_OR_BACKSLASH = /[\s\\]/;
 const FIRST_PRINTABLE_CODE = 0x20;
@@ -71,8 +73,9 @@ export function resolveAppLink(link: string): string {
         queryStart === -1 ? beforeHash : beforeHash.slice(0, queryStart);
     const query = queryStart === -1 ? '' : beforeHash.slice(queryStart + 1);
     const segments = toSegments(pathname);
+    if (segments.some(segment => DOT_SEGMENTS.includes(segment))) return HOME;
     const row = APP_LINK_TABLE.find(candidate => matches(candidate, segments));
-    if (!row) return HOME;
+    if (!row) return NOT_FOUND;
     const route = `/${segments.join('/')}`;
     const kept = keptQuery(query, row.queryKeys);
     return kept ? `${route}?${kept}` : route;
