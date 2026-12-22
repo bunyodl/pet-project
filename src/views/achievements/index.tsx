@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 
 import { AchievementDetailSheet } from '@/widgets/achievement-detail-sheet';
 import { AchievementGrid } from '@/widgets/achievement-grid';
 
 import { routes } from '@/shared/config/routes';
+import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { FilterChips } from '@/shared/ui/filter-chips';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { ScreenHeader } from '@/shared/ui/screen-header';
@@ -24,6 +25,7 @@ import { AchievementsSummary } from './ui/achievements-summary';
 export function AchievementsView() {
     const router = useRouter();
     const achievements = useAchievements();
+    const { refreshing, onRefresh } = usePullToRefresh(achievements.refetch);
     const [filter, setFilter] = useState<AchievementFilter>('all');
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const entries = achievements.data;
@@ -32,7 +34,17 @@ export function AchievementsView() {
 
     return (
         <ScreenEnter>
-            <ScrollView contentContainerClassName="pb-8">
+            <ScrollView
+                contentContainerClassName="pb-8"
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
+                    />
+                }
+            >
                 <ScreenHeader
                     backLabel="My Predictions"
                     className="px-4"

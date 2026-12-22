@@ -1,5 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import type { FollowGuard } from '@/features/follow';
 
@@ -49,8 +49,14 @@ export function ExploreOrganizationsList({ guard }: { guard: FollowGuard }) {
                         />
                     }
                     {...endReached}
-                    refreshing={organizations.refreshing}
-                    onRefresh={organizations.onRefresh}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={organizations.refreshing}
+                            onRefresh={organizations.onRefresh}
+                            tintColorClassName="accent-primary"
+                            colorsClassName="accent-primary"
+                        />
+                    }
                 />
             )}
         </View>

@@ -3,7 +3,7 @@ import { RefreshControl, ScrollView, View } from 'react-native';
 
 import {
     HomeFeaturedEvent,
-    useFeaturedEvent,
+    useFeaturedListLoading,
 } from '@/widgets/home-featured-event';
 import { HomeFeaturedOrganizations } from '@/widgets/home-featured-organizations';
 import { HomeFightingThisWeek } from '@/widgets/home-fighting-this-week';
@@ -37,9 +37,9 @@ export function HomePage() {
                 type: 'active',
             }),
     );
-    const featured = useFeaturedEvent();
+    const firstLoad = useFeaturedListLoading();
 
-    if (featured.status === 'loading') return <HomeSkeleton />;
+    if (firstLoad) return <HomeSkeleton />;
 
     return (
         <ScreenEnter>
@@ -49,6 +49,8 @@ export function HomePage() {
                     <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
                     />
                 }
             >

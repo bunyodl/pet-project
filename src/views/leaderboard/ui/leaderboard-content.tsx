@@ -1,3 +1,6 @@
+import type { ReactElement } from 'react';
+import type { RefreshControlProps } from 'react-native';
+
 import { LeaderboardList } from '@/widgets/leaderboard-list';
 import { LeaderboardPodium } from '@/widgets/leaderboard-podium';
 
@@ -10,14 +13,12 @@ import { LeaderboardEmpty } from './leaderboard-empty';
 
 type LeaderboardContentProps = {
     leaderboard: Leaderboard;
-    refreshing: boolean;
-    onRefresh: () => void;
+    refreshControl: ReactElement<RefreshControlProps>;
 };
 
 export function LeaderboardContent({
     leaderboard,
-    refreshing,
-    onRefresh,
+    refreshControl,
 }: LeaderboardContentProps) {
     const { board, entries } = leaderboard;
     if (entries.length === 0) return <LeaderboardEmpty />;
@@ -33,8 +34,7 @@ export function LeaderboardContent({
         <LeaderboardList
             entries={toListEntries(board, entries.slice(PODIUM_SIZE))}
             header={<LeaderboardPodium entries={podium} />}
-            refreshing={refreshing}
-            onRefresh={onRefresh}
+            refreshControl={refreshControl}
         />
     );
 }

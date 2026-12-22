@@ -1,5 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { useListEndReached } from '@/shared/hooks/use-list-end-reached';
@@ -68,8 +68,14 @@ export function HubList({ feed, items, mode, now }: HubListProps) {
                 </View>
             }
             {...endReached}
-            refreshing={refreshing}
-            onRefresh={onRefresh}
+            refreshControl={
+                <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                    tintColorClassName="accent-primary"
+                    colorsClassName="accent-primary"
+                />
+            }
             keyboardShouldPersistTaps="handled"
         />
     );

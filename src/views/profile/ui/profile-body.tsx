@@ -48,7 +48,12 @@ export function ProfileBody({ user }: { user: UserDetails }) {
             className="bg-background"
             contentContainerClassName="pb-10"
             refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                    tintColorClassName="accent-primary"
+                    colorsClassName="accent-primary"
+                />
             }
         >
             <SafeTop />

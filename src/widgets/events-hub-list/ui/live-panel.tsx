@@ -57,7 +57,12 @@ export function LivePanel({ filters }: { filters: HubFilters }) {
         <ScrollView
             contentContainerClassName="pb-6"
             refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                    tintColorClassName="accent-primary"
+                    colorsClassName="accent-primary"
+                />
             }
         >
             {content}

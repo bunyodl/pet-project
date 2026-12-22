@@ -17,3 +17,4 @@ export { StepIntro } from './ui/step-intro';
 export { StepScreen } from './ui/step-screen';
 export { TextLink } from './ui/text-link';
 export { TwoFactorOnGate } from './ui/two-factor-on-gate';
+export { TwoFactorSkeleton } from './ui/two-factor-skeleton';
