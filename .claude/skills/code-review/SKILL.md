@@ -40,9 +40,9 @@ If you were given no task file and cannot find one for the branch, ask where the
 
 ### 3. Identify the standards sources
 
-<!-- greyball-mobile: standards sources fixed to this repo's two files. -->
+<!-- greyball-mobile: standards sources fixed to this repo's standards files. -->
 
-The standards sources are this repo's `CODING_STANDARDS.md` (the review-time judgement calls) and `CLAUDE.md` (architecture, conventions, guardrails), both at the repo root. Read both in full; both are always on the list.
+The standards sources are this repo's `CODING_STANDARDS.md` (the review-time judgement calls) and the docs `CLAUDE.md` indexes: `docs/architecture.md` (architecture, conventions), `docs/effects-and-timers.md`, `docs/comments.md`, `docs/feature-flags.md`, `docs/api-contract.md` and `docs/guardrails.md` (guardrails). Read them in full; they are always on the list.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 

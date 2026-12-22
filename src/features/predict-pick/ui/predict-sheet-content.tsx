@@ -3,6 +3,7 @@ import {
     useGetUserEventPredictions,
 } from '@/entities/prediction';
 
+import { routes } from '@/shared/config/routes';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { useNow } from '@/shared/hooks/use-now';
 
@@ -86,7 +87,7 @@ export function PredictSheetContent({
                 firstName={user?.name ?? ''}
                 waiting={pending}
                 sending={flow.sending}
-                returnTo={returnTo ?? `/fights/${fight.id}`}
+                returnTo={returnTo ?? String(routes.fight(String(fight.id)))}
                 socialSignIn={socialSignIn}
                 onChange={flow.change}
                 onConfirm={flow.confirm}

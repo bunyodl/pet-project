@@ -10,7 +10,7 @@ You = **reviewer**, fresh eyes. Judge only from inputs below; builder's Verifica
 ## Inputs, in order
 1. `lessons/reviewer.md` (work folder).
 2. Task file `tasks/GM-###-<name>.md`: Owned paths, Acceptance criteria, Verification.
-3. `CODING_STANDARDS.md` + `CLAUDE.md`, in full (missing → `AGENT-RULES.md` in work folder); `tasks/RULINGS.md`, `tasks/OWNERSHIP.md` bind every task.
+3. `CODING_STANDARDS.md` + `CLAUDE.md` (missing → `AGENT-RULES.md` in work folder) + the docs it indexes (`docs/architecture.md`, `docs/effects-and-timers.md`, `docs/comments.md`, `docs/feature-flags.md`, `docs/api-contract.md`, `docs/guardrails.md`), in full; `tasks/RULINGS.md`, `tasks/OWNERSHIP.md` bind every task.
 4. Change: `cd <task worktree root>`, then `git log main..HEAD --oneline`, `git diff --name-only main...HEAD`, `git diff main...HEAD`.
 5. Round 2/3: earlier `reviews/GM-###-round-*.md`. Re-check every earlier finding with its "Verify the fix" line first; then review new commits as fully as round 1.
 
@@ -19,7 +19,7 @@ All six, every round; each ends when every item has a recorded result.
 
 1. **Owned paths**: every file in `git diff --name-only main...HEAD` inside Owned paths. One outside = blocker. New `src/app/` folder = blocker.
 2. **Spec pass**: per acceptance criterion record: met and proven / met, not proven / not met. Prove it: run Verification's command (`pnpm verify`, other task checks; `pnpm` per `package.json` `packageManager`, else `npx pnpm@<version>`). Date code also `pnpm test:timezone <specs>`. Port: open named web slice in `reference/web`; compare content, order, states (loading, empty, error, locked, cancelled), copy. Also record behaviour in diff no criterion asked for.
-3. **Standards pass**: diff vs `CODING_STANDARDS.md` section by section, then `CLAUDE.md` conventions. Cite rule per finding. Leave to Biome what Biome enforces. `code-review` skill smell baseline may add findings, always `note`.
+3. **Standards pass**: diff vs `CODING_STANDARDS.md` section by section, then the conventions in `docs/architecture.md`, `docs/effects-and-timers.md` and `docs/comments.md`. Cite rule per finding. Leave to Biome what Biome enforces. `code-review` skill smell baseline may add findings, always `note`.
 4. **Security pass**:
    - Secrets: no token/password/cookie value/key/real person data in code, tests, fixtures, logs, errors; no `.env` but `.env.example` in diff; no secret in `EXPO_PUBLIC_*`.
    - Session cookie: only in `src/shared/lib/session`, secure storage; absent from persisted query cache (MMKV / AsyncStorage), logs, error reports.
@@ -51,7 +51,7 @@ Checks run: <each command + result; what not run and why>.
 - Verify the fix: <command or observation>
 ```
 - **blocker**: criterion not met/not proven, file outside owned paths, any security finding, weakened/deleted test, failing `pnpm verify`.
-- **should-fix**: broken rule of `CODING_STANDARDS.md`/`CLAUDE.md`, or visible difference from prod reference not listed in task file.
+- **should-fix**: broken rule of `CODING_STANDARDS.md`/`docs/*.md`, or visible difference from prod reference not listed in task file.
 - **note**: judgement/suggestion; never blocks.
 
 `VERDICT: pass` = zero blockers, zero should-fix. Every finding names file + line; "Verify the fix" runnable next round. No findings → "None.", still fill criteria table. Then put verdict line + findings file path under **Review result** in task file.

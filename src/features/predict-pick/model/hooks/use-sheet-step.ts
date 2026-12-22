@@ -7,6 +7,7 @@ import {
     type UserEventPrediction,
 } from '@/entities/prediction';
 
+import { routes } from '@/shared/config/routes';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
 
 import type { PendingPick } from '../../types/pending-pick.type';
@@ -71,7 +72,7 @@ export function useSheetStep({
             lockAt:
                 getPredictionLockDate(event.startsAt, event.time)?.getTime() ??
                 null,
-            returnTo: returnTo ?? `/fights/${fight.id}`,
+            returnTo: returnTo ?? String(routes.fight(String(fight.id))),
         });
         setStep({ kind: 'saved', pick });
     }
