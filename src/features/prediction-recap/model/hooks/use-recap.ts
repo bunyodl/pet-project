@@ -1,40 +1,48 @@
+import { useState } from 'react';
+
 import { useGetEventDetails } from '@/entities/event';
 import { useGetUserPicks } from '@/entities/prediction';
 
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
-import { RECAP_PICKS_QUERY } from '../../config/recap-config';
+import { RECAP_PICKS_PAGE } from '../../config/recap-config';
 import {
     computeRecapTotals,
     countedPicks,
 } from '../../lib/compute-recap-totals';
 
-export type RecapStatus =
+type RecapStatus =
     | 'loading'
     | 'error'
     | 'offline'
-    | 'not-finished'
+    | 'leave'
     | 'empty'
     | 'ready';
 
-export function useRecap(eventSlug: string) {
+export function useRecap(eventSlug: string, { enabled = true } = {}) {
     const user = useGetCurrentUser();
-    const picks = useGetUserPicks(RECAP_PICKS_QUERY);
-    const details = useGetEventDetails(eventSlug);
+    const [offset, setOffset] = useState(0);
+    const picks = useGetUserPicks({ ...RECAP_PICKS_PAGE, offset }, { enabled });
+    const details = useGetEventDetails(eventSlug, enabled);
     const event = picks.data?.events.find(item => item.slug === eventSlug);
+    const nextOffset = offset + RECAP_PICKS_PAGE.limit;
+    const morePages =
+        picks.data !== undefined && nextOffset < picks.data.eventsCount;
+
+    if (picks.data && !event && morePages) setOffset(nextOffset);
+
     const fights = countedPicks(event?.fights ?? []);
     const detailsPending =
         details.data === undefined &&
         !details.isError &&
         details.fetchStatus !== 'paused';
-    const guest = user.data === null;
 
     function status(): RecapStatus {
-        if (details.data && details.data.event.status !== 'finished') {
-            return 'not-finished';
+        const finished = details.data?.event.status;
+        if (user.data === null || (finished && finished !== 'finished')) {
+            return 'leave';
         }
-        if (guest) return 'empty';
-        if (picks.data === undefined) {
+        if (picks.data === undefined || (!event && morePages)) {
             if (picks.isError) return 'error';
             return picks.fetchStatus === 'paused' ? 'offline' : 'loading';
         }

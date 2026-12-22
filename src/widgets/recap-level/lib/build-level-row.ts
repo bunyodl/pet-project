@@ -17,6 +17,6 @@ export function buildLevelRow(profile: PredictionProfile): LevelRow {
     return {
         title: `${tier} · Lv ${String(level)}`,
         xp: `${formatXp(totalXp)} / ${formatXp(xpForNextLevel)} XP`,
-        percent: Math.min(100, Math.max(0, percent)),
+        percent,
     };
 }

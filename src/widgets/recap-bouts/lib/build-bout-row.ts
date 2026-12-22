@@ -2,6 +2,7 @@ import type { UserPicksFight } from '@/entities/prediction';
 
 import {
     NO_POINTS,
+    NO_WINNER_METHODS,
     UNDERDOG_NOTE,
     UNKNOWN_NAME,
 } from '../config/recap-bouts-config';
@@ -39,11 +40,14 @@ export function buildBoutRow(fight: UserPicksFight): BoutRowData {
     const { prediction } = fight;
     const right = prediction.isWinnerCorrect === true;
     const picked = fighterById(fight, prediction.predictedWinnerId);
+    const method = prediction.predictedMethod;
 
     return {
         id: fight.id,
         right,
-        pick: `${lastName(picked?.fullName ?? null)} by ${prediction.predictedMethod}`,
+        pick: NO_WINNER_METHODS.has(method)
+            ? method
+            : `${lastName(picked?.fullName ?? null)} by ${method}`,
         result: resultLine(fight, right),
         xp: right ? `+${String(prediction.xpEarned)}` : NO_POINTS,
     };

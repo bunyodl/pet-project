@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 
 import { routes } from '@/shared/config/routes';
+import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 
 import { parseUnlockKind } from '../lib/parse-unlock-kind';
 import { useUnlock } from '../model/hooks/use-unlock';
@@ -13,13 +14,19 @@ type UnlockViewProps = {
 
 export function UnlockView({ kind, eventSlug }: UnlockViewProps) {
     const router = useRouter();
-    const { content, shareOn } = useUnlock(parseUnlockKind(kind));
+    const { content, shareOn, markSeen } = useUnlock(
+        parseUnlockKind(kind),
+        eventSlug,
+    );
 
     function onContinue() {
-        if (eventSlug) router.navigate(routes.recap(eventSlug));
+        markSeen();
+        if (eventSlug) router.dismissTo(routes.recap(eventSlug));
         else if (router.canGoBack()) router.back();
-        else router.navigate(routes.predictions);
+        else router.dismissTo(routes.predictions);
     }
+
+    useHardwareBack(true, onContinue);
 
     return (
         <UnlockScreen

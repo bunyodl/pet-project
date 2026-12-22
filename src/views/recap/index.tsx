@@ -1,8 +1,9 @@
 import { Redirect, useRouter } from 'expo-router';
 import { View } from 'react-native';
 
-import { useLevelUpWatch, useRecap } from '@/features/prediction-recap';
-import { usePredictionSettings } from '@/features/prediction-settings';
+import { useRecap } from '@/features/prediction-recap';
+
+import { useGetUserPredictionProfile } from '@/entities/prediction';
 
 import { routes } from '@/shared/config/routes';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
@@ -16,16 +17,10 @@ import { RecapTopBar } from './ui/recap-top-bar';
 export function RecapView({ eventSlug }: { eventSlug: string }) {
     const router = useRouter();
     const recap = useRecap(eventSlug);
-    const { settings } = usePredictionSettings();
-    const profile = useLevelUpWatch({
-        enabled: recap.status === 'ready',
-        tonightXp: recap.totals.xp,
-        eventSlug,
-        vibration: settings.vibration,
-    });
-    const close = () => router.navigate(routes.predictions);
+    const profile = useGetUserPredictionProfile().data?.profile;
+    const close = () => router.dismissTo(routes.predictions);
 
-    if (recap.status === 'not-finished') {
+    if (recap.status === 'leave') {
         return <Redirect href={routes.event(eventSlug)} />;
     }
 
