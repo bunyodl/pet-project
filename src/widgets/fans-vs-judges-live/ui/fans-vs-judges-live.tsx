@@ -3,10 +3,10 @@ import { View } from 'react-native';
 import type { FansVsJudges } from '@/shared/api/mock/fans-vs-judges/fans-vs-judges';
 import type { FighterSide } from '@/shared/api/mock/round-scoring/round-scoring';
 import { Card } from '@/shared/ui/card';
+import { FanSplit } from '@/shared/ui/fan-split';
 import { Text } from '@/shared/ui/text';
 
 import { buildGapNote } from '../lib/build-gap-note';
-import { DarkSplitRow } from './dark-split-row';
 import { LiveRoundCard } from './live-round-card';
 
 type FansVsJudgesLiveProps = {
@@ -35,13 +35,21 @@ export function FansVsJudgesLive({
                 <Text className="text-body-sm text-on-dark font-bold">
                     Winner · draw in grey
                 </Text>
-                <DarkSplitRow
+                <FanSplit
+                    tone="dark"
+                    leftPercent={data.liveTotal.leftPercent}
+                    rightPercent={data.liveTotal.rightPercent}
+                    drawPercent={data.liveTotal.drawPercent}
                     label={`Live · ${data.liveCount.toLocaleString('en-US')} fans`}
-                    share={data.liveTotal}
+                    note={`Grey: ${data.liveTotal.drawPercent}% of fans scored it a draw`}
                 />
-                <DarkSplitRow
+                <FanSplit
+                    tone="dark"
+                    leftPercent={data.afterTotal.leftPercent}
+                    rightPercent={data.afterTotal.rightPercent}
+                    drawPercent={data.afterTotal.drawPercent}
                     label={`After · ${data.afterCount.toLocaleString('en-US')} fans`}
-                    share={data.afterTotal}
+                    note={`Grey: ${data.afterTotal.drawPercent}% of fans scored it a draw`}
                 />
             </Card>
             <View className="bg-primary-tint greyball-border px-3.5 py-3">

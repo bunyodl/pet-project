@@ -8,6 +8,7 @@ import type {
     FansVsJudgesRound,
 } from '@/shared/api/mock/fans-vs-judges/fans-vs-judges';
 import { mirrorFansVsJudges } from '@/shared/api/mock/fans-vs-judges/mirror-fans-vs-judges';
+import { seedJudges } from '@/shared/api/mock/round-scoring/round-scoring-data';
 
 const FAN_COUNT = 1204;
 const LIVE_COUNT = 846;
@@ -54,23 +55,41 @@ const LIVE_TOTAL = share(64, 8, 28);
 const AFTER_TOTAL = share(57, 10, 33);
 const CARD_PERCENTS = [38, 23, 9, 21, 9] as const;
 
-function seedRounds(roundCount: number): FansVsJudgesRound[] {
-    return Array.from({ length: roundCount }, (_, index) => {
-        const seed = ROUND_SEEDS[index % ROUND_SEEDS.length] ?? ROUND_SEEDS[0];
-        return { round: index + 1, ...seed };
+const EVEN_ROUND = score(10, 10);
+
+function judgeRoundCards(
+    roundCount: number,
+    totals: readonly CardScore[],
+): CardScore[][] {
+    return totals.map((total, judge) => {
+        const cards = Array.from(
+            { length: roundCount - 1 },
+            (_, index) => ROUND_SEEDS[index]?.judges[judge] ?? EVEN_ROUND,
+        );
+        const used = cards.reduce(
+            (sum, card) => score(sum.left + card.left, sum.right + card.right),
+            score(0, 0),
+        );
+        return [
+            ...cards,
+            score(total.left - used.left, total.right - used.right),
+        ];
     });
 }
 
-function judgeTotals(rounds: readonly FansVsJudgesRound[]): CardScore[] {
-    return [0, 1, 2].map(judge =>
-        rounds.reduce(
-            (total, { judges }) => {
-                const card = judges[judge] ?? score(0, 0);
-                return score(total.left + card.left, total.right + card.right);
-            },
-            score(0, 0),
-        ),
-    );
+function seedRounds(
+    roundCount: number,
+    judges: readonly CardScore[],
+): FansVsJudgesRound[] {
+    const judgeCards = judgeRoundCards(roundCount, judges);
+    return Array.from({ length: roundCount }, (_, index) => {
+        const seed = ROUND_SEEDS[index % ROUND_SEEDS.length] ?? ROUND_SEEDS[0];
+        return {
+            round: index + 1,
+            ...seed,
+            judges: judgeCards.map(cards => cards[index] ?? EVEN_ROUND),
+        };
+    });
 }
 
 function seedCards(top: CardScore): FanCardShare[] {
@@ -107,8 +126,8 @@ export function seedFansVsJudges({
     roundCount,
     winner,
 }: FansVsJudgesRequest): FansVsJudges {
-    const rounds = seedRounds(roundCount);
-    const judges = judgeTotals(rounds);
+    const judges = seedJudges(roundCount, 'left');
+    const rounds = seedRounds(roundCount, judges);
     const data: FansVsJudges = {
         fightId,
         controversy: controversyOf(TOTAL.leftPercent),
