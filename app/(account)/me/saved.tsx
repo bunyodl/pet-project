@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { SavedView } from '@/views/saved';
 
 export default function MeSavedRoute() {
-    return <PlaceholderView title="Saved" />;
+    return <SavedView />;
 }
