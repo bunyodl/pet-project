@@ -11,7 +11,6 @@ const BOXES = ['a', 'b', 'c', 'd', 'e', 'f'];
 type OTPInputProps = {
     value: string;
     onChangeText: (value: string) => void;
-    onComplete?: (code: string) => void;
     error?: string;
     autoFocus?: boolean;
     className?: string;
@@ -21,7 +20,6 @@ type OTPInputProps = {
 function OTPInput({
     value,
     onChangeText,
-    onComplete,
     error,
     autoFocus,
     className,
@@ -30,11 +28,7 @@ function OTPInput({
     const invalid = error !== undefined;
 
     const handleChange = (text: string) => {
-        const code = text.replace(/\D/g, '').slice(0, LENGTH);
-        onChangeText(code);
-        if (code.length === LENGTH) {
-            onComplete?.(code);
-        }
+        onChangeText(text.replace(/\D/g, '').slice(0, LENGTH));
     };
 
     return (

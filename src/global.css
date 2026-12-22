@@ -67,22 +67,24 @@
     --text-micro--line-height: 1.35;
     --text-tab-label: 11px;
     --text-tab-label--line-height: 1.2;
+    /* iOS pins glyphs to the line bottom below the font's own height (Manrope 1.366): the top clips. */
+    --leading-numeral: 1.37;
     --text-number-hero: 104px;
-    --text-number-hero--line-height: 0.95;
+    --text-number-hero--line-height: 1.37;
     --text-number-hero--letter-spacing: -3px;
     --text-number-xl: 56px;
-    --text-number-xl--line-height: 0.95;
+    --text-number-xl--line-height: 1.37;
     --text-number-xl--letter-spacing: -1.5px;
     --text-number-lg: 30px;
-    --text-number-lg--line-height: 1;
+    --text-number-lg--line-height: 1.37;
     --text-number-split: 26px;
-    --text-number-split--line-height: 1;
+    --text-number-split--line-height: 1.37;
     --text-number-md: 24px;
-    --text-number-md--line-height: 1;
+    --text-number-md--line-height: 1.37;
     --text-number-cell: 22px;
-    --text-number-cell--line-height: 1.1;
+    --text-number-cell--line-height: 1.37;
     --text-number-sm: 17px;
-    --text-number-sm--line-height: 1.1;
+    --text-number-sm--line-height: 1.37;
 
     /* Base colors */
     --color-background: oklch(1 0 0);
