@@ -53,7 +53,16 @@ export function RecapContent({
             <RiseIn delayMs={SECTION_DELAYS_MS.bouts} className="px-4 pt-5">
                 <RecapBouts fights={fights} />
             </RiseIn>
-            <RecapFooter />
+            <RecapFooter
+                card={{
+                    eventName,
+                    ...totals,
+                    dots: fights.map(fight => ({
+                        id: fight.id,
+                        hit: fight.prediction.isWinnerCorrect === true,
+                    })),
+                }}
+            />
         </ScrollView>
     );
 }
