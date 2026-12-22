@@ -29,6 +29,7 @@ export function ExploreOrganizationRow({
             meta={organization.meta}
             trailing={
                 <FollowAction
+                    key={organization.slug}
                     kind="organization"
                     slug={organization.slug}
                     name={organization.name}

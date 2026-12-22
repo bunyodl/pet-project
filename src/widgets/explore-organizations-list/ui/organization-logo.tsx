@@ -15,9 +15,10 @@ export function OrganizationLogo({
     logoUri,
     name,
 }: OrganizationLogoProps) {
-    const [failed, setFailed] = useState(false);
+    const [failedUri, setFailedUri] = useState<string | null>(null);
 
-    if (!logoUri || failed) return <OrgMark initials={initials} />;
+    if (!logoUri || failedUri === logoUri)
+        return <OrgMark initials={initials} />;
 
     return (
         <View className="greyball-border bg-surface size-13 shrink-0 overflow-hidden">
@@ -25,7 +26,7 @@ export function OrganizationLogo({
                 source={{ uri: logoUri }}
                 alt={name}
                 contentFit="contain"
-                onError={() => setFailed(true)}
+                onError={() => setFailedUri(logoUri)}
                 style={{ width: '100%', height: '100%' }}
             />
         </View>

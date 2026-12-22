@@ -16,7 +16,7 @@ export function ExploreFighterRow({ fighter, guard }: ExploreFighterRowProps) {
         <ListRow
             href={routes.fighter(fighter.slug)}
             leading={
-                <Avatar>
+                <Avatar key={fighter.slug}>
                     {fighter.avatarUri ? (
                         <AvatarImage
                             src={fighter.avatarUri}
@@ -30,6 +30,7 @@ export function ExploreFighterRow({ fighter, guard }: ExploreFighterRowProps) {
             meta={fighter.meta}
             trailing={
                 <FollowAction
+                    key={fighter.slug}
                     kind="fighter"
                     slug={fighter.slug}
                     name={fighter.name}

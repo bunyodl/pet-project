@@ -28,7 +28,7 @@ export function ExploreFightersSummary({
                     role="button"
                     aria-pressed={mostFollowed}
                     onPress={onToggleSort}
-                    className="min-h-9 flex-row items-center gap-1 px-0.5 active:opacity-70"
+                    className="min-h-11 flex-row items-center gap-1 px-0.5 active:opacity-70"
                 >
                     <Text
                         className={cn(
