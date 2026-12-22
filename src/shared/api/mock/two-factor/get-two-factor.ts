@@ -1,4 +1,8 @@
 import {
+    acceptSavedCode,
+    acceptSetupCode,
+} from '@/shared/api/mock/two-factor/authenticator-code';
+import {
     BACKUP_CODE_COUNT,
     createRandomBackupCodes,
     createSeedBackupCodes,
@@ -12,18 +16,12 @@ import {
 import {
     buildOtpauthUri,
     createSetupKey,
-    decodeSetupKey,
     formatSetupKey,
 } from '@/shared/api/mock/two-factor/setup-key';
 import {
-    deletePendingSetupKey,
     deleteSetupKey,
-    readPendingSetupKey,
-    readSetupKey,
     writePendingSetupKey,
-    writeSetupKey,
 } from '@/shared/api/mock/two-factor/setup-key-storage';
-import { isValidTotp } from '@/shared/api/mock/two-factor/totp';
 import {
     createTrustedDevices,
     thisDeviceName,
@@ -40,20 +38,10 @@ import {
 import { withLatency } from '@/shared/api/mock/with-latency';
 import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
 
-const TEST_CODE = '123456';
-
 function requireMock(): void {
     if (getFeatureSource('twoFactor') !== 'mock') {
         throw new Error('Two-factor has no API yet.');
     }
-}
-
-function isAuthenticatorCode(code: string, setupKey: string | null): boolean {
-    return (
-        code === TEST_CODE ||
-        (setupKey !== null &&
-            isValidTotp(decodeSetupKey(setupKey), code, Date.now()))
-    );
 }
 
 export async function getTwoFactorStatus(
@@ -81,14 +69,8 @@ export async function verifyCode(
 ): Promise<boolean> {
     requireMock();
     await withLatency(null);
-    const pendingKey = await readPendingSetupKey();
-    const setupKey = pendingKey ?? (await readSetupKey(userId));
-    if (!isAuthenticatorCode(code, setupKey)) {
+    if (!(await acceptSetupCode(userId, code))) {
         return false;
-    }
-    if (pendingKey !== null) {
-        await writeSetupKey(userId, pendingKey);
-        await deletePendingSetupKey();
     }
     const current = await readStatus(userId);
     if (!current.enabled) {
@@ -148,7 +130,7 @@ export async function turnOffTwoFactor(
     await withLatency(null);
     const backup = normalizeBackupCode(code);
     const accepted =
-        isAuthenticatorCode(code, await readSetupKey(userId)) ||
+        (await acceptSavedCode(userId, code)) ||
         (await readBackupCodes(userId)).some(
             unused => normalizeBackupCode(unused) === backup,
         );
