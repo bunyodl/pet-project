@@ -110,6 +110,10 @@ export default function KitFeedback() {
                 </View>
                 <Banner
                     variant="error"
+                    message="That email and password don’t match. Try again or reset your password."
+                />
+                <Banner
+                    variant="error"
                     title="This Event Was Cancelled"
                     message="Predictions are closed and reminders were turned off."
                 />

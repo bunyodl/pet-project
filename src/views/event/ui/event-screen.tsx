@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { RefreshControl, ScrollView } from 'react-native';
+import { ExternalLink } from 'lucide-react-native';
+import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
 
 import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { EventTopActions, RemindMeSlot } from '@/widgets/event-actions';
@@ -14,10 +15,13 @@ import { type EventDetailsResponse, eventQueryKeys } from '@/entities/event';
 import { predictionQueryKeys } from '@/entities/prediction';
 
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
+import { getOpenableUrl, openLink } from '@/shared/lib/open-link';
+import { Banner } from '@/shared/ui/banner';
+import { Icon } from '@/shared/ui/icon';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
+import { Text } from '@/shared/ui/text';
 
 import { useEventTab } from '../model/hooks/use-event-tab';
-import { EventCancelledBanner } from './event-cancelled-banner';
 import { EventTabs } from './event-tabs';
 
 export function EventScreen({ event }: { event: EventDetailsResponse }) {
@@ -57,7 +61,16 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     remindSlot={<RemindMeSlot event={event} guard={guard} />}
                 />
                 {event.status === 'cancelled' ? (
-                    <EventCancelledBanner event={event} />
+                    <View className="px-4 pt-4.5">
+                        <Banner
+                            variant="error"
+                            title="This Event Was Cancelled"
+                            message={`${event.organization.name} announced the cancellation. Predictions are closed and reminders were turned off.`}
+                            action={
+                                <RefundLink ticketingURI={event.ticketingURI} />
+                            }
+                        />
+                    </View>
                 ) : null}
                 <EventTabs
                     tab={tab}
@@ -78,5 +91,28 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
             </ScrollView>
             <AuthGateSheet {...sheetProps} />
         </ScreenEnter>
+    );
+}
+
+function RefundLink({
+    ticketingURI,
+}: {
+    ticketingURI: string | null | undefined;
+}) {
+    if (getOpenableUrl(ticketingURI) === null) {
+        return null;
+    }
+
+    return (
+        <Pressable
+            role="link"
+            onPress={() => void openLink(ticketingURI)}
+            className="min-h-10 flex-row items-center gap-1.5 active:opacity-70"
+        >
+            <Text className="text-body-sm text-primary-text font-semibold">
+                Refunds go through the ticket seller
+            </Text>
+            <Icon as={ExternalLink} className="text-primary-text size-3.5" />
+        </Pressable>
     );
 }
