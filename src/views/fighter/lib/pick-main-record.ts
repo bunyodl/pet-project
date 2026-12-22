@@ -1,4 +1,4 @@
-import type { FightingRecordDetailsResponse } from '@/entities/fighter';
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
 function getTotalFights({ stats }: FightingRecordDetailsResponse): number {
     return stats

@@ -1,9 +1,9 @@
 import { EyeOff } from 'lucide-react-native';
 import { View } from 'react-native';
 
-import type { FightDetailsResponse } from '@/entities/fighter';
 import type { FightPredictionStats } from '@/entities/prediction';
 
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { FanSplit } from '@/shared/ui/fan-split';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';

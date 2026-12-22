@@ -3,7 +3,6 @@ import { act, waitFor } from '@testing-library/react-native';
 
 import {
     predictionQueryKeys,
-    refreshEventPredictionStats,
     useGetEventPredictionStats,
     useGetUserEventPredictions,
     useGetUserPicks,
@@ -15,6 +14,7 @@ import { createPrediction } from '@/entities/prediction/api/create-prediction.ap
 import { getEventPredictionStats } from '@/entities/prediction/api/get-event-prediction-stats.api';
 import { getUserPicks } from '@/entities/prediction/api/get-user-picks.api';
 import type { updatePrediction } from '@/entities/prediction/api/update-prediction.api';
+import { refreshEventPredictionStats } from '@/entities/prediction/model/hooks/use-get-event-prediction-stats';
 
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';

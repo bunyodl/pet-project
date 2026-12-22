@@ -1,5 +1,4 @@
-import type { EventStatus } from '@/entities/event';
-
+import type { EventStatus } from '@/shared/types/fight/event-status.type';
 import type { StatusTagProps } from '@/shared/ui/status-tag';
 
 export function getEventStatusTag(

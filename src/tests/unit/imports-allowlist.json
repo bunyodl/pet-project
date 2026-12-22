@@ -3,21 +3,6 @@
     "leavingRelativeImports": [],
     "missingRoots": [],
     "unusedBarrelExports": [
-        "src/entities/event: formatEventDateTime",
-        "src/entities/event: getEventDateTime",
-        "src/entities/organization: GetOrganizationsResponse",
-        "src/entities/prediction: FightPredictionAvailability",
-        "src/entities/prediction: GetUserPredictionProfileResponse",
-        "src/entities/prediction: PICKS_COUNT_DEFAULTS",
-        "src/entities/prediction: PREDICTION_CLOSED_MESSAGE",
-        "src/entities/prediction: PREDICTION_FINISHED_MESSAGE",
-        "src/entities/prediction: PREDICTION_LOCK_MESSAGE",
-        "src/entities/prediction: Prediction",
-        "src/entities/prediction: getFightPredictionAvailability",
-        "src/entities/prediction: getPredictionCenterAction",
-        "src/entities/prediction: getPredictionReadOnlyMessage",
-        "src/entities/prediction: getUserPredictionProfile",
-        "src/entities/prediction: refreshEventPredictionStats",
         "src/features/auth-google: ConnectedAccounts",
         "src/widgets/route-error: RouteErrorView"
     ]

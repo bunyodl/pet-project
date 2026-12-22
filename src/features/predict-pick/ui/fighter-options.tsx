@@ -1,5 +1,4 @@
-import type { FightDetailsResponse } from '@/entities/fighter';
-
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { OptionCardGroup } from '@/shared/ui/option-card';
 
 import { FighterOption } from './fighter-option';

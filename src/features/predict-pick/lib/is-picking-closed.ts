@@ -1,9 +1,8 @@
-import {
-    type EventDetailsResponse,
-    getEventFightOutcome,
-} from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
+import type { EventDetailsResponse } from '@/entities/event';
 import { isPredictionsLocked } from '@/entities/prediction';
+
+import { getEventFightOutcome } from '@/shared/lib/fight/get-event-fight-outcome';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 type IsPickingClosedParams = {
     event: EventDetailsResponse;

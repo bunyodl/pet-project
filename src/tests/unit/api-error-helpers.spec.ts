@@ -1,5 +1,4 @@
-import { isUnauthorizedError } from '@/entities/user/api/is-unauthorized-error';
-
+import { isUnauthorizedError } from '@/shared/api/authenticated-api-client';
 import { createAPIResponseError } from '@/shared/api/create-api-response-error';
 import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
 import {

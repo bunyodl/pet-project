@@ -1,8 +1,7 @@
 import { View } from 'react-native';
 
-import type { FightFighterCardResponse } from '@/entities/fighter';
-
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
+import type { FightFighterCardResponse } from '@/shared/types/fight/fight-fighter-card-response.type';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { OptionCard } from '@/shared/ui/option-card';
 import { Tag } from '@/shared/ui/tag';

@@ -1,4 +1,7 @@
-import { formatEventDateTime, getEventDateTime } from '@/entities/event';
+import {
+    formatEventDateTime,
+    getEventDateTime,
+} from '@/entities/event/lib/format-event-date-time';
 
 import { type Envelope, fixture } from '@/tests/mocks/fixtures';
 

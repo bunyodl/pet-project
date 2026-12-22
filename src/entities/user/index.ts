@@ -1,6 +1,5 @@
 export { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
-export { authenticatedApiClient } from './api/authenticated-api-client';
 export { requestPasswordReset } from './api/request-password-reset';
 export { ResetLinkRejectedError, resetPassword } from './api/reset-password';
 export { useLeaveAuthFlow } from './model/hooks/use-leave-auth-flow';

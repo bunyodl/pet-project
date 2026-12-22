@@ -1,4 +1,5 @@
-import type { FightingRecordFightResponse } from '../types/fighting-record-details-response.type';
+import type { FightingRecordFightResponse } from '@/shared/types/fight/fighting-record-details-response.type';
+
 import { compareDateOnly } from './compare-date-only';
 
 export function sortFightsByDateDesc<

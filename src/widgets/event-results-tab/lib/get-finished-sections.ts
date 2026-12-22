@@ -1,6 +1,7 @@
 import type { EventFightCardResponse } from '@/entities/event';
 import { groupFightCards } from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
+
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 export type ResultSection = {
     cardType: string;

@@ -1,5 +1,5 @@
-import { getEventFightOutcome } from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
+import { getEventFightOutcome } from '@/shared/lib/fight/get-event-fight-outcome';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import {
     type EventScheduleParams,

@@ -1,5 +1,6 @@
-import type { FightDetailsResponse } from '@/entities/fighter';
 import type { UserEventPrediction } from '@/entities/prediction';
+
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 export function getPickStatus(
     fight: FightDetailsResponse,

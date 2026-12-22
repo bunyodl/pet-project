@@ -21,8 +21,8 @@ import { eventQueryKeys } from '@/entities/event';
 import { fighterQueryKeys } from '@/entities/fighter';
 import { organizationQueryKeys } from '@/entities/organization';
 import { predictionQueryKeys } from '@/entities/prediction';
-import { authenticatedApiClient } from '@/entities/user/api/authenticated-api-client';
 
+import { authenticatedApiClient } from '@/shared/api/authenticated-api-client';
 import { defaultPredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings-data';
 import { readRoundCards } from '@/shared/api/mock/round-scoring/round-scoring-store';
 import {

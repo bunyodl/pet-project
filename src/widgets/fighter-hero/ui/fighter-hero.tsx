@@ -2,10 +2,9 @@ import { View } from 'react-native';
 
 import { FollowAction, type FollowGuard } from '@/features/follow';
 
-import type {
-    FighterProfileResponse,
-    FightingRecordDetailsResponse,
-} from '@/entities/fighter';
+import type { FighterProfileResponse } from '@/entities/fighter';
+
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
 import { joinParts } from '../lib/join-parts';
 import { FighterHeroPoster } from './fighter-hero-poster';

@@ -27,7 +27,7 @@ src/tests/             unit/ (specs, architecture-*.spec.ts) helpers/ fixtures/ 
 - `src/shared/api/api-client.ts` and `src/shared/api/generated/`: the signed-out client and the generated types.
 - `src/shared/config/env.ts`: the validated environment (`docs/environment.md`).
 - `src/shared/lib/session/`: cookie handling and `authClient`.
-- `src/entities/user/api/authenticated-api-client.ts`: the signed-in client.
+- `src/shared/api/authenticated-api-client.ts`: the signed-in client.
 - `src/shared/api/query-client.ts` and `src/shared/lib/offline/`: query defaults and the offline cache.
 - `src/shared/lib/open-link.ts`: opens every external link.
 - `src/tests/mocks/mock-api.ts`: the fixture-backed API double for specs.

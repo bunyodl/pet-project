@@ -1,8 +1,8 @@
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import type {
-    FightDetailsResponse,
     FightingRecordDetailsResponse,
     FightingRecordStatsResponse,
-} from '@/entities/fighter';
+} from '@/shared/types/fight/fighting-record-details-response.type';
 
 export interface FightDetailsFighter
     extends Pick<

@@ -1,4 +1,4 @@
-import type { FightResult } from '@/entities/fighter';
+import type { FightResult } from '@/shared/types/fight/fight-result.type';
 
 import type { FightPredictionStats } from './fight-prediction-stats.type';
 

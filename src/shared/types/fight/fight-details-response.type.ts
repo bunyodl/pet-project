@@ -1,5 +1,4 @@
-import type { EventCardType } from '@/entities/event';
-
+import type { EventCardType } from './event-card-type.type';
 import type { FightDiscipline } from './fight-discipline.type';
 import type { FightFighterCardResponse } from './fight-fighter-card-response.type';
 import type { FightMediaLinkDetailsResponse } from './fight-media-link-details-response.type';

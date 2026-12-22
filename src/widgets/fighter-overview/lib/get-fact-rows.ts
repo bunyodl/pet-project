@@ -1,7 +1,4 @@
-import type {
-    FighterProfileResponse,
-    FightingRecordDetailsResponse,
-} from '@/entities/fighter';
+import type { FighterProfileResponse } from '@/entities/fighter';
 
 import {
     formatHeight,
@@ -9,6 +6,7 @@ import {
     formatWeightClass,
 } from '@/shared/lib/units/format-units';
 import type { UnitSystem } from '@/shared/lib/units/unit-system';
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
 export type FactRow = { label: string; value: string };
 

@@ -1,11 +1,9 @@
 import { ChevronLeft, Share2 } from 'lucide-react-native';
 import { Share, View } from 'react-native';
 
-import type {
-    FighterProfileResponse,
-    FightingRecordDetailsResponse,
-} from '@/entities/fighter';
+import type { FighterProfileResponse } from '@/entities/fighter';
 
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 import { IconButton } from '@/shared/ui/icon-button';
 import { useSafeTopHeight } from '@/shared/ui/safe-top';
 import { Text } from '@/shared/ui/text';

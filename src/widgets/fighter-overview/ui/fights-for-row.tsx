@@ -2,10 +2,9 @@ import { Link } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
-import type { FightingRecordDetailsResponse } from '@/entities/fighter';
-
 import { routes } from '@/shared/config/routes';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 import { Icon } from '@/shared/ui/icon';
 import { OrgMark } from '@/shared/ui/org-mark';
 import { Text } from '@/shared/ui/text';

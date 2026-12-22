@@ -1,6 +1,4 @@
 // React Native has no cookie jar: the session cookie is added by hand.
-import { isUnauthorizedError } from '@/entities/user/api/is-unauthorized-error';
-
 import apiClient, {
     type DefaultParams,
     type RequestConfig,
@@ -15,6 +13,15 @@ import { sessionFetch } from '@/shared/lib/session/transport';
 
 const SESSION_ENDED_MESSAGE = 'Your session has ended. Please sign in again.';
 const REQUEST_FAILED_MESSAGE = 'Something went wrong. Please try again.';
+
+export function isUnauthorizedError(error: unknown): boolean {
+    return Boolean(
+        error &&
+            typeof error === 'object' &&
+            'status' in error &&
+            error.status === 401,
+    );
+}
 
 async function getSessionState(): Promise<'live' | 'none' | 'unknown'> {
     try {
