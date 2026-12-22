@@ -30,7 +30,7 @@ function FilterChips<T extends string>({
             role="radiogroup"
             horizontal
             showsHorizontalScrollIndicator={false}
-            className={cn('grow-0', className)}
+            className={cn('h-9 grow-0', className)}
             contentContainerClassName="gap-2 px-4"
         >
             {options.map(option => {

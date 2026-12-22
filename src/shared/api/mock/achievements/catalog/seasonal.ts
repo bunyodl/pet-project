@@ -1,0 +1,68 @@
+import type { AchievementDef } from '@/shared/api/mock/achievements/achievements';
+
+export const seasonal: AchievementDef[] = [
+    {
+        id: 'season-top-500',
+        category: 'Seasonal',
+        name: 'Season Top 500',
+        rarity: 'rare',
+        icon: 'medal',
+        rule: 'Finish a season in the top 500.',
+    },
+    {
+        id: 'season-top-100',
+        category: 'Seasonal',
+        name: 'Season Top 100',
+        rarity: 'rare',
+        icon: 'medal',
+        rule: 'Finish a season in the top 100.',
+    },
+    {
+        id: 'season-top-10',
+        category: 'Seasonal',
+        name: 'Season Top 10',
+        rarity: 'epic',
+        icon: 'medal',
+        rule: 'Finish a season in the top 10.',
+    },
+    {
+        id: 'season-gold',
+        category: 'Seasonal',
+        name: 'Gold',
+        rarity: 'epic',
+        icon: 'trophy',
+        rule: 'Finish a season 1st.',
+    },
+    {
+        id: 'season-silver',
+        category: 'Seasonal',
+        name: 'Silver',
+        rarity: 'epic',
+        icon: 'trophy',
+        rule: 'Finish a season 2nd.',
+    },
+    {
+        id: 'season-bronze',
+        category: 'Seasonal',
+        name: 'Bronze',
+        rarity: 'epic',
+        icon: 'trophy',
+        rule: 'Finish a season 3rd.',
+    },
+    {
+        id: 'season-champion',
+        category: 'Seasonal',
+        name: 'Season Champion',
+        rarity: 'legendary',
+        icon: 'trophy',
+        rule: 'Finish 1st in a month. One per month.',
+    },
+    {
+        id: 'yearly-champion',
+        category: 'Seasonal',
+        name: 'Yearly Champion',
+        rarity: 'legendary',
+        icon: 'crown',
+        rule: 'Have the best combined season results of the year. One per year.',
+    },
+];

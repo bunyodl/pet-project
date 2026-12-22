@@ -9,7 +9,6 @@ import { ResultRow } from '@/shared/ui/result-row';
 
 import { formatResultMethod } from '../lib/format-result-method';
 import { shortenFighterName } from '../lib/shorten-fighter-name';
-import { ResultDrawRow } from './result-draw-row';
 
 const FAN_SCORECARDS = 'Fan scorecards →';
 
@@ -24,25 +23,16 @@ export function ResultBout({ fight, label, pick }: ResultBoutProps) {
     const outcome = getEventFightOutcome(fight);
     const method = formatResultMethod(fight);
     const fightId = String(fight.id);
+    const draw = outcome.resultOutcome !== 'win';
     const scorecards =
-        fight.result === 'Decision' && isFeatureEnabled('fansVsJudges');
+        !draw &&
+        fight.result === 'Decision' &&
+        isFeatureEnabled('fansVsJudges');
     const openFight = isFeatureEnabled('fightScreen')
         ? () => router.push(routes.fight(fightId))
         : undefined;
 
-    if (outcome.resultOutcome !== 'win') {
-        return (
-            <ResultDrawRow
-                label={label}
-                nameA={shortenFighterName(fight.fighter1Card.fullName)}
-                nameB={shortenFighterName(fight.fighter2Card.fullName)}
-                method={method}
-                onPress={openFight}
-            />
-        );
-    }
-
-    const first = outcome.fighter1Outcome === 'won';
+    const first = draw || outcome.fighter1Outcome === 'won';
     const winner = first ? fight.fighter1Card : fight.fighter2Card;
     const loser = first ? fight.fighter2Card : fight.fighter1Card;
 
@@ -52,7 +42,8 @@ export function ResultBout({ fight, label, pick }: ResultBoutProps) {
             winnerName={shortenFighterName(winner.fullName)}
             loserName={shortenFighterName(loser.fullName)}
             method={scorecards ? `${method} · ${FAN_SCORECARDS}` : method}
-            pick={pick}
+            draw={draw}
+            pick={draw ? undefined : pick}
             onPress={
                 scorecards
                     ? () => router.push(routes.fansVsJudges(fightId))

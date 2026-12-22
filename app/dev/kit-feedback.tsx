@@ -141,6 +141,7 @@ export default function KitFeedback() {
                     <StatusTag variant="final" label="Final" />
                     <StatusTag variant="cancelled" label="Cancelled" />
                     <StatusTag variant="neutral" label="MMA · 10 Bouts" />
+                    <StatusTag variant="live" label="Live" />
                 </Row>
             </Section>
             <Section title="Tags">

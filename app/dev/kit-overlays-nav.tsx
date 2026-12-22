@@ -95,6 +95,17 @@ function ChipsDemo() {
                 onValueChange={setValue}
             />
             <FilterChips options={CHIPS} value={last} onValueChange={setLast} />
+            <View className="h-40 flex-row gap-3 px-4">
+                <View className="bg-surface flex-1 gap-2 p-2">
+                    <FilterChips
+                        options={CHIPS}
+                        value={value}
+                        onValueChange={setValue}
+                        className="-mx-4"
+                    />
+                </View>
+                <View className="bg-surface flex-1 p-2" />
+            </View>
         </View>
     );
 }
