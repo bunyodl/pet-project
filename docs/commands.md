@@ -7,8 +7,8 @@ Every command an agent runs, the checks that gate a commit, and what CI runs. Ve
 Expo SDK 58 (expo-router, New Architecture, React Compiler), React Native 0.88, React 19, TypeScript 6 strict, Uniwind on Tailwind 4, RN Reusables (`@rn-primitives`), TanStack Query 5 with an MMKV cache (AsyncStorage in Expo Go).
 Also React Hook Form with Zod 4, Jest 30 (jest-expo) with React Native Testing Library, and Biome 2.
 
-- Node 26.13.1 exactly (`.nvmrc`); pnpm 12.21.0 exactly (`packageManager`).
-- `pnpm -v` is not 12.21.0: run `npx pnpm@12.21.0 <cmd>`. `node -v` is not `v26.13.1`: report it; never switch Node.
+- Node 26.15.1 exactly (`.nvmrc`); pnpm 12.21.0 exactly (`packageManager`).
+- `pnpm -v` is not 12.21.0: run `npx pnpm@12.21.0 <cmd>`. `node -v` is not `v26.15.1`: report it; never switch Node.
 
 ## Commands
 
