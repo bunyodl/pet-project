@@ -11,6 +11,7 @@ import {
     useSocialProviders,
 } from '@/widgets/social-sign-in';
 
+import { useAppleSignIn } from '@/features/auth-apple';
 import { useGoogleSignIn } from '@/features/auth-google';
 
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
@@ -20,6 +21,7 @@ import { Button } from '@/shared/ui/button';
 export function WelcomeSheet() {
     const redirect = useWelcomeRedirect();
     const providers = useSocialProviders();
+    const signInWithApple = useAppleSignIn(redirect);
     const signInWithGoogle = useGoogleSignIn(redirect);
 
     return (
@@ -29,6 +31,7 @@ export function WelcomeSheet() {
                     <SocialSignInGroup
                         labelPrefix="Continue with"
                         providers={providers}
+                        onApple={signInWithApple}
                         onGoogle={signInWithGoogle}
                     />
                     <OrDivider />
