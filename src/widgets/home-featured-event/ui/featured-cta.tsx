@@ -1,9 +1,13 @@
 import { useRouter } from 'expo-router';
 
+import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
+import { usePredictionSettings } from '@/features/prediction-settings';
+
 import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 
 import type { CountdownStage } from '../lib/get-countdown-stage';
+import { useFirstUnpickedBout } from '../model/hooks/use-first-unpicked-bout';
 
 type FeaturedCtaProps = {
     slug: string;
@@ -23,15 +27,25 @@ function getCta(stage: CountdownStage, canPick: boolean) {
 
 export function FeaturedCta({ slug, stage, canPick }: FeaturedCtaProps) {
     const router = useRouter();
+    const predictSheet = usePredictSheet();
+    const { settings } = usePredictionSettings();
     const { label, variant } = getCta(stage, canPick);
+    const fightId = useFirstUnpickedBout(slug, stage === 'soon' && canPick);
 
     return (
-        <Button
-            variant={variant}
-            size="xl"
-            onPress={() => router.push(routes.event(slug))}
-        >
-            {label}
-        </Button>
+        <>
+            <Button
+                variant={variant}
+                size="xl"
+                onPress={() =>
+                    fightId === null
+                        ? router.push(routes.event(slug))
+                        : predictSheet.open({ fightId })
+                }
+            >
+                {label}
+            </Button>
+            <PredictSheet {...predictSheet.sheetProps} settings={settings} />
+        </>
     );
 }
