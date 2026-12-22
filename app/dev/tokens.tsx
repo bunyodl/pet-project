@@ -69,88 +69,7 @@ const COLORS = [
     'bg-surface-foreground',
     'bg-ink',
     'bg-ink-foreground',
-    'bg-prediction-select-border',
-    'bg-prediction-select-bg',
-    'bg-prediction-banner-success',
-    'bg-prediction-banner-success-foreground',
-    'bg-prediction-banner-success-glow',
-    'bg-prediction-banner-error',
-    'bg-prediction-banner-error-foreground',
-    'bg-prediction-banner-error-glow',
-    'bg-prediction-pill-success-bg',
-    'bg-prediction-pill-warning-bg',
-    'bg-prediction-pill-danger-bg',
-    'bg-community-fighter-card-bg',
-    'bg-community-fighter-card-border',
-    'bg-community-fighter-meta',
-    'bg-community-vs-text',
-    'bg-community-avatar-bg',
-    'bg-insights-bar-muted',
-    'bg-community-neutral-bg',
-    'bg-community-option-border',
-    'bg-community-option-border-soft',
-    'bg-community-option-track',
-    'bg-community-option-track-soft',
-    'bg-community-option-highlight-bg',
-    'bg-community-option-highlight-bg-soft',
-    'bg-community-option-highlight-track',
-    'bg-community-option-highlight-track-soft',
-    'bg-community-option-muted-text',
-    'bg-community-option-muted-fill',
-    'bg-community-chip',
-    'bg-community-result',
-    'bg-community-result-bg',
-    'bg-community-result-track',
-    'bg-community-pick-wrong',
-    'bg-community-pick-wrong-bg',
-    'bg-community-pick-wrong-track',
-    'bg-community-empty-icon-bg',
-    'bg-community-empty-accent',
-    'bg-community-empty-dot',
-    'bg-community-empty-title',
-    'bg-community-empty-text',
-    'bg-community-empty-text-soft',
-    'bg-community-empty-skeleton-bg',
-    'bg-community-empty-skeleton',
-    'bg-community-empty-caption',
-    'bg-prediction-readonly-bg',
-    'bg-prediction-readonly-border',
-    'bg-prediction-readonly-foreground',
-    'bg-badge-success-from',
-    'bg-badge-success-to',
-    'bg-badge-success-glow',
-    'bg-badge-error',
-    'bg-badge-error-glow',
-    'bg-badge-glow-foreground',
-    'bg-badge-glow-border',
-    'bg-surface-1',
-    'bg-surface-2',
-    'bg-surface-3',
-    'bg-surface-4',
-    'bg-surface-5',
-    'bg-surface-6',
     'bg-surface-7',
-    'bg-surface-8',
-    'bg-surface-9',
-    'bg-surface-10',
-    'bg-surface-11',
-    'bg-surface-12',
-    'bg-surface-13',
-    'bg-surface-14',
-    'bg-line-1',
-    'bg-line-2',
-    'bg-line-3',
-    'bg-line-4',
-    'bg-line-5',
-    'bg-tone-1',
-    'bg-tone-2',
-    'bg-tone-3',
-    'bg-tone-4',
-    'bg-tone-5',
-    'bg-tone-6',
-    'bg-tone-7',
-    'bg-tone-8',
-    'bg-tone-9',
     'bg-warning',
     'bg-success-strong',
     'bg-destructive-strong',
@@ -258,9 +177,6 @@ const SHADOWS = [
     'shadow-md',
     'shadow-lg',
     'shadow-[0px_1px_2px_0px_var(--shadow-soft)]',
-    'your-pick-glow',
-    'prediction-banner-success-glow',
-    'prediction-banner-error-glow',
 ];
 
 const OPACITY = [
@@ -341,7 +257,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Caption({ label }: { label: string }) {
-    return <Text className="text-tone-5 text-xs font-normal">{label}</Text>;
+    return <Text className="text-text-muted text-xs font-normal">{label}</Text>;
 }
 
 export default function TokensScreen() {
@@ -358,7 +274,7 @@ export default function TokensScreen() {
                     {COLORS.map(name => (
                         <View key={name} className="w-24 gap-1">
                             <View
-                                className={`border-line-3 h-10 rounded-md border ${name}`}
+                                className={`border-control-off h-10 rounded-md border ${name}`}
                             />
                             <Caption label={name} />
                         </View>
@@ -427,27 +343,13 @@ export default function TokensScreen() {
                     ))}
                 </View>
             </Section>
-            <Section title="Shadows and glows">
+            <Section title="Shadows">
                 <View className="flex-row flex-wrap gap-6">
                     {SHADOWS.map(name => (
                         <View key={name} className="w-36 gap-2">
                             <View
                                 className={`bg-card h-16 rounded-md ${name}`}
                             />
-                            <Caption label={name} />
-                        </View>
-                    ))}
-                </View>
-            </Section>
-            <Section title="Badges">
-                <View className="flex-row gap-4">
-                    {['badge-success', 'badge-error'].map(name => (
-                        <View key={name} className="items-start gap-1">
-                            <View className={`px-2 py-0.5 ${name}`}>
-                                <Text className="text-badge-glow-foreground text-xs font-bold">
-                                    +25 XP
-                                </Text>
-                            </View>
                             <Caption label={name} />
                         </View>
                     ))}
@@ -540,7 +442,7 @@ export default function TokensScreen() {
             <Section title="Layout and ignored classes">
                 {MISC.map(name => (
                     <View key={name} className="gap-1">
-                        <View className={cn('bg-surface-3 h-6', name)} />
+                        <View className={cn('bg-surface h-6', name)} />
                         <Caption label={name} />
                     </View>
                 ))}

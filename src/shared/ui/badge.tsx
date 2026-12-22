@@ -15,14 +15,9 @@ const badgeVariants = cva(
         variants: {
             variant: {
                 default: 'bg-primary border-transparent',
-                secondary: 'bg-secondary border-transparent',
                 destructive:
                     'rounded-pill bg-loss-bg border-transparent px-2.5 py-[3px]',
                 outline: 'bg-background border-transparent',
-                inline: 'border-0 bg-transparent px-0 py-0 shadow-none',
-                success: 'rounded-pill bg-win-bg border-transparent',
-                info: 'rounded-pill bg-primary-soft border-transparent px-2.5 py-1',
-                error: 'rounded-pill bg-loss-bg border-transparent',
             },
         },
         defaultVariants: { variant: 'default' },
@@ -34,13 +29,8 @@ const badgeTextVariants = cva('text-micro shrink font-semibold', {
     variants: {
         variant: {
             default: 'text-primary-foreground',
-            secondary: 'text-secondary-foreground',
             destructive: 'text-loss',
             outline: 'text-foreground',
-            inline: 'text-text-muted font-medium',
-            success: 'text-win',
-            info: 'text-primary-text',
-            error: 'text-loss',
         },
     },
     defaultVariants: { variant: 'default' },
@@ -63,9 +53,7 @@ function Badge({
         <TextClassContext.Provider
             value={cn(badgeTextVariants({ variant }), textClassName)}
         >
-            <IconClassContext.Provider
-                value={variant === 'inline' ? 'size-4' : 'size-3'}
-            >
+            <IconClassContext.Provider value="size-3">
                 <View
                     className={cn(badgeVariants({ variant }), className)}
                     {...props}

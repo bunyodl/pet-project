@@ -14,10 +14,7 @@ import {
 
 // Refactor B5: no barrels in shared/.
 const sharedBarrels = [
-    'src/shared/ui/floating-label-input/index.ts',
-    'src/shared/ui/floating-label-select/index.ts',
     'src/shared/ui/icons/index.ts',
-    'src/shared/ui/password-requirements/index.ts',
     'src/shared/ui/submit-button/index.ts',
     'src/shared/ui/typography/index.tsx',
 ];
@@ -40,25 +37,12 @@ const entityCrossImports = [
     'prediction/api/get-user-picks.api.ts -> user',
     'prediction/api/get-user-prediction-profile.api.ts -> user',
     'prediction/api/update-prediction.api.ts -> user',
-    'prediction/lib/community-prediction/apply-result-tags.ts -> fighter',
-    'prediction/lib/community-prediction/build-community-prediction-view.ts -> fighter',
-    'prediction/lib/community-prediction/build-outcome-options.ts -> fighter',
-    'prediction/lib/community-prediction/get-community-phase.ts -> event',
-    'prediction/lib/community-prediction/get-community-phase.ts -> fighter',
-    'prediction/lib/community-prediction/get-outcome-option-id.ts -> fighter',
-    'prediction/lib/community-prediction/get-win-probability.ts -> fighter',
     'prediction/lib/prediction-lock/get-fight-prediction-availability.ts -> event',
     'prediction/lib/prediction-lock/get-fight-prediction-availability.ts -> fighter',
-    'prediction/lib/prediction-analytics.ts -> event',
-    'prediction/lib/resolve-fighter-border-class.ts -> event',
-    'prediction/lib/to-prediction-fight-card-from-event.ts -> event',
-    'prediction/lib/to-prediction-fight-card-from-event.ts -> fighter',
-    'prediction/lib/to-prediction-fight-card-from-user-pick.ts -> event',
     'prediction/model/hooks/use-get-user-event-predictions.ts -> user',
     'prediction/model/hooks/use-get-user-picks-infinite.ts -> user',
     'prediction/model/hooks/use-get-user-picks.ts -> user',
     'prediction/model/hooks/use-get-user-prediction-profile.ts -> user',
-    'prediction/types/prediction-fight-card-data.type.ts -> event',
     'prediction/types/user-picks-fight.type.ts -> fighter',
     'prediction/types/fight-prediction-summary.type.ts -> fighter',
 ];

@@ -17,21 +17,13 @@ export {
     getEventDateTime,
 } from './lib/format-event-date-time';
 export { formatEventDisplayName } from './lib/format-event-display-name';
-export {
-    formatFightResult,
-    formatFightTitle,
-    formatRoundsLabel,
-} from './lib/format-fight-details';
+export { formatRoundsLabel } from './lib/format-fight-details';
 export { getEventCategory } from './lib/get-event-category';
 export {
     type EventDateParts,
     getEventDateParts,
 } from './lib/get-event-date-parts';
-export {
-    type FightOutcome,
-    getEventFightOutcome,
-    type ResultOutcome,
-} from './lib/get-event-fight-outcome';
+export { getEventFightOutcome } from './lib/get-event-fight-outcome';
 export { groupFightCards } from './lib/group-fight-cards';
 export { isUfcOrganization } from './lib/is-ufc-organization';
 export { isWithinFightweek } from './lib/is-within-fightweek';
@@ -52,7 +44,3 @@ export type { EventResultsStatus } from './types/event-results-status.type';
 export type { EventStatus } from './types/event-status.type';
 export type { EventSummaryResponse } from './types/event-summary-response.type';
 export { BoutCard } from './ui/bout-card/bout-card';
-export { EventDateBadge } from './ui/event-date-badge';
-export { EventsSliderCard } from './ui/events-slider-card';
-export { StatusBadge } from './ui/status-badge';
-export { UpcomingEventsSliderCard } from './ui/upcoming-events-slider-card';
