@@ -33,7 +33,6 @@ export {
     type ResultOutcome,
 } from './lib/get-event-fight-outcome';
 export { groupFightCards } from './lib/group-fight-cards';
-export { isAfterFightweekWindow } from './lib/is-after-fightweek-window';
 export { isUfcOrganization } from './lib/is-ufc-organization';
 export { isWithinFightweek } from './lib/is-within-fightweek';
 export {
@@ -59,16 +58,5 @@ export type { EventSummaryResponse } from './types/event-summary-response.type';
 export { BoutCard } from './ui/bout-card/bout-card';
 export { EventDateBadge } from './ui/event-date-badge';
 export { EventsSliderCard } from './ui/events-slider-card';
-export {
-    EventsEmptyState,
-    EventsErrorState,
-    EventsLoadingState,
-} from './ui/events-slider-state';
-export { FightweekMarquee } from './ui/fightweek-marquee';
 export { StatusBadge } from './ui/status-badge';
 export { UpcomingEventsSliderCard } from './ui/upcoming-events-slider-card';
-export {
-    UpcomingEventsEmptyState,
-    UpcomingEventsErrorState,
-    UpcomingEventsLoadingState,
-} from './ui/upcoming-events-slider-state';
