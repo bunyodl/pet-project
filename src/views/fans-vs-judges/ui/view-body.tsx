@@ -28,7 +28,7 @@ export function ViewBody({ view, data, summary, userCard }: ViewBodyProps) {
     const { fighterNames, request } = summary;
     const userRounds = userCard?.kind === 'rounds' ? userCard.rounds : [];
     const userTotal = userCard?.kind === 'rounds' ? userCard.total : null;
-    const winner = request.winner ?? 'left';
+    const { winner } = request;
 
     return (
         <Animated.View key={view} entering={FADE_IN}>

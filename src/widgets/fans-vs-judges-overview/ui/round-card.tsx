@@ -30,7 +30,7 @@ export function RoundCard({
             />
             <View className="flex-row items-start gap-2">
                 <View className="flex-1">
-                    <SideTags tags={leftTags} tone="left" />
+                    <SideTags tags={leftTags} side="left" />
                 </View>
                 {caption ? (
                     <Text className="text-micro text-text-muted max-w-36 text-center">
@@ -38,7 +38,7 @@ export function RoundCard({
                     </Text>
                 ) : null}
                 <View className="flex-1">
-                    <SideTags tags={rightTags} tone="right" />
+                    <SideTags tags={rightTags} side="right" />
                 </View>
             </View>
         </View>

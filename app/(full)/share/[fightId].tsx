@@ -1,5 +1,9 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { useLocalSearchParams } from 'expo-router';
+
+import { ShareCardView } from '@/views/share-card';
 
 export default function ShareFightIdRoute() {
-    return <PlaceholderView title="Share" />;
+    const { fightId } = useLocalSearchParams<{ fightId: string }>();
+
+    return <ShareCardView fightId={Number(fightId)} />;
 }
