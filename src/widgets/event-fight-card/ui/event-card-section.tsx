@@ -20,6 +20,7 @@ type EventCardSectionProps = {
     cardType: string;
     fights: FightDetailsResponse[];
     canPredict: boolean;
+    onPredict: (fightId: number) => void;
     leaderOf: (fight: FightDetailsResponse) => string | null;
     faded: boolean;
 };
@@ -34,6 +35,7 @@ export function EventCardSection({
     cardType,
     fights,
     canPredict,
+    onPredict,
     leaderOf,
     faded,
 }: EventCardSectionProps) {
@@ -58,6 +60,7 @@ export function EventCardSection({
                     fight={fight}
                     variant={getVariant(cardType, index)}
                     canPredict={canPredict && fight.status === 'scheduled'}
+                    onPredict={onPredict}
                     leader={leaderOf(fight)}
                     faded={faded}
                 />

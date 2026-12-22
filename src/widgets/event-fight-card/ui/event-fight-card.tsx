@@ -1,6 +1,9 @@
 import { Swords } from 'lucide-react-native';
 import { View } from 'react-native';
 
+import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
+import { usePredictionSettings } from '@/features/prediction-settings';
+
 import { type EventDetailsResponse, groupFightCards } from '@/entities/event';
 import { useGetEventPredictionStats } from '@/entities/prediction';
 
@@ -20,6 +23,8 @@ export function EventFightCard({ event }: { event: EventDetailsResponse }) {
         eventSlug: event.slug,
         enabled: canPredict,
     });
+    const predictSheet = usePredictSheet();
+    const { settings } = usePredictionSettings();
     const groups = groupFightCards({ fightCards: event.fightCards });
 
     if (groups.length === 0 && event.cancelledFights.length === 0) {
@@ -45,6 +50,7 @@ export function EventFightCard({ event }: { event: EventDetailsResponse }) {
                     cardType={group.cardType}
                     fights={group.fights}
                     canPredict={canPredict}
+                    onPredict={fightId => predictSheet.open({ fightId })}
                     leaderOf={fight =>
                         getLeaderLabel(
                             fight,
@@ -59,6 +65,7 @@ export function EventFightCard({ event }: { event: EventDetailsResponse }) {
             {event.cancelledFights.length > 0 ? (
                 <EventCancelledSection fights={event.cancelledFights} />
             ) : null}
+            <PredictSheet {...predictSheet.sheetProps} settings={settings} />
         </View>
     );
 }

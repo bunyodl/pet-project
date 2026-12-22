@@ -16,6 +16,7 @@ type EventBoutProps = {
     fight: FightDetailsResponse;
     variant: 'main' | 'co-main' | 'compact';
     canPredict: boolean;
+    onPredict: (fightId: number) => void;
     leader?: string | null;
     faded?: boolean;
 };
@@ -24,6 +25,7 @@ export function EventBout({
     fight,
     variant,
     canPredict,
+    onPredict,
     leader,
     faded,
 }: EventBoutProps) {
@@ -42,7 +44,7 @@ export function EventBout({
             fighterA={toBoutFighter(fight.fighter1Card)}
             fighterB={toBoutFighter(fight.fighter2Card)}
             predictLabel={canPredict ? predictLabel : undefined}
-            onPredict={openFight}
+            onPredict={() => onPredict(fight.id)}
             onOpenFight={
                 isFeatureEnabled('fightScreen') ? openFight : undefined
             }
