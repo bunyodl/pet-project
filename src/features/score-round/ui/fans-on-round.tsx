@@ -13,12 +13,6 @@ type FansOnRoundProps = {
 
 export function FansOnRound({ fans, fighters }: FansOnRoundProps) {
     const [left, right] = fighters;
-    const leftEntry = { name: left.name, percent: fans.leftPercent };
-    const rightEntry = { name: right.name, percent: fans.rightPercent };
-    const [lead, trail] =
-        fans.rightPercent > fans.leftPercent
-            ? [rightEntry, leftEntry]
-            : [leftEntry, rightEntry];
 
     return (
         <View className="gap-2">
@@ -28,12 +22,17 @@ export function FansOnRound({ fans, fighters }: FansOnRoundProps) {
                 drawPercent={fans.drawPercent}
                 label={`Fans on Round ${fans.round} · ${fans.cards} live cards`}
             />
-            <Text className="text-caption text-text-muted text-center">
-                {`${lead.name} ${lead.percent}% / ${trail.name} ${trail.percent}%`}
-            </Text>
-            <Text className="text-caption text-text-muted text-center">
-                {`${fans.tenEightPercent}% scored it 10-8`}
-            </Text>
+            <View className="flex-row justify-between">
+                <Text className="text-micro text-text-muted">
+                    {`${left.name} ${fans.leftPercent}%`}
+                </Text>
+                <Text className="text-micro text-text-muted">
+                    {`${fans.tenEightPercent}% scored it 10-8`}
+                </Text>
+                <Text className="text-micro text-text-muted">
+                    {`${right.name} ${fans.rightPercent}%`}
+                </Text>
+            </View>
         </View>
     );
 }

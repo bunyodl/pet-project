@@ -46,8 +46,9 @@ export function LockedView({
 }: LockedViewProps) {
     return (
         <>
-            <View className="gap-2">
+            <View className="flex-row gap-2.5">
                 <SummaryRow
+                    highlighted
                     label={`Your Round ${scored.round}`}
                     value={formatScore(scored.score)}
                     caption={winnerName(scored, fighters)}
@@ -68,13 +69,13 @@ export function LockedView({
                 {editable ? (
                     <Button
                         variant="outline"
-                        className="h-14 flex-1"
+                        className="h-13"
                         onPress={onChange}
                     >
                         Change
                     </Button>
                 ) : null}
-                <Button className="h-14 flex-1" onPress={onBack}>
+                <Button variant="ink" className="h-13 flex-1" onPress={onBack}>
                     Back to the Fight
                 </Button>
             </View>

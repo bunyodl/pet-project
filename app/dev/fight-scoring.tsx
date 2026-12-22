@@ -4,6 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { FightScorecard } from '@/widgets/fight-scorecard';
 
+import { usePredictionSettings } from '@/features/prediction-settings';
 import { useScoreRound } from '@/features/score-round';
 
 import type {
@@ -33,6 +34,7 @@ export default function FightScoringScreen() {
     const [phase, setPhase] = useState<RoundScoringPhase>('live');
     const now = useNow(1000);
     const { open } = useScoreRound();
+    const { settings, setSetting } = usePredictionSettings();
     const { data: user } = useGetCurrentUser();
     const userId = user?.id;
 
@@ -54,7 +56,7 @@ export default function FightScoringScreen() {
             className="bg-background flex-1"
             contentContainerClassName="pt-safe gap-4 pb-12"
         >
-            <View className="flex-row gap-2 px-4 pt-4">
+            <View className="flex-row flex-wrap gap-2 px-4 pt-4">
                 {PHASES.map(item => (
                     <Pill
                         key={item}
@@ -64,6 +66,14 @@ export default function FightScoringScreen() {
                         {item}
                     </Pill>
                 ))}
+                <Pill
+                    variant={settings.scoreBlind ? 'primary' : 'off'}
+                    onPress={() =>
+                        setSetting('scoreBlind', !settings.scoreBlind)
+                    }
+                >
+                    score blind
+                </Pill>
             </View>
             {userId ? null : (
                 <Text className="text-caption text-text-muted px-4">
