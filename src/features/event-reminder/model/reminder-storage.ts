@@ -3,12 +3,12 @@ import { queryCacheStorage } from '@/shared/lib/offline/storage';
 
 export type EventReminders = Record<string, EventReminder>;
 
-function storageKey(scope: string): string {
+export function reminderStorageKey(scope: string): string {
     return `greyball.event-reminders.${scope}`;
 }
 
 export async function readReminders(scope: string): Promise<EventReminders> {
-    const raw = await queryCacheStorage.getItem(storageKey(scope));
+    const raw = await queryCacheStorage.getItem(reminderStorageKey(scope));
     return raw === null ? {} : (JSON.parse(raw) as EventReminders);
 }
 
@@ -17,7 +17,7 @@ export function writeReminders(
     reminders: EventReminders,
 ): Promise<void> {
     return queryCacheStorage.setItem(
-        storageKey(scope),
+        reminderStorageKey(scope),
         JSON.stringify(reminders),
     );
 }

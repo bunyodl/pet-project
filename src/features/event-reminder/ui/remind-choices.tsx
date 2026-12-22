@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import type { EventReminder } from '@/shared/api/mock/event-reminders/event-reminder';
-import { DEFAULT_SEND_RESULTS } from '@/shared/api/mock/event-reminders/event-reminder-data';
 import { Button } from '@/shared/ui/button';
 import { OptionCard, OptionCardGroup } from '@/shared/ui/option-card';
 import { Switch } from '@/shared/ui/switch';
 
+import { DEFAULT_SEND_RESULTS } from '../config/reminder-defaults';
 import { formatReminderClock } from '../lib/format-reminder-time';
 import type { OfferedReminder } from '../lib/get-reminder-options';
 import { pickInitialLead } from '../lib/pick-initial-lead';

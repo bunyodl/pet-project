@@ -5,6 +5,7 @@ import type {
     ReminderLead,
 } from '@/shared/api/mock/event-reminders/event-reminder';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+import { reportError } from '@/shared/lib/error-reporter';
 import { showToast } from '@/shared/ui/show-toast';
 
 import { getLeadOption } from '../../config/reminder-leads';
@@ -56,18 +57,25 @@ export function useEventReminder(target: ReminderTarget) {
             queryFn: () => readReminders(scope),
         });
         const option = getLeadOption(lead);
+        const fireAt = target.startsAt - option.offsetMs;
+        let notificationId: string;
+        try {
+            if (fireAt <= Date.now()) throw new Error('Reminder time passed');
+            notificationId = await scheduleLocalNotification({
+                title: target.name,
+                body: option.notificationBody,
+                fireAt,
+            });
+        } catch (error) {
+            reportError(error);
+            showToast({ message: "Couldn't set the reminder", tone: 'loss' });
+            return;
+        }
         await cancelLocalNotification(
             current[target.slug]?.notificationId ?? null,
         );
-        const notificationId = await scheduleLocalNotification({
-            title: target.name,
-            body: option.notificationBody,
-            fireAt: target.startsAt - option.offsetMs,
-        });
         const created: EventReminder = {
             eventSlug: target.slug,
-            eventName: target.name,
-            startsAt: new Date(target.startsAt).toISOString(),
             lead,
             sendResults,
             notificationId,

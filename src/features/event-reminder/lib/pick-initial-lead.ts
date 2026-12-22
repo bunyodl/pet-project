@@ -1,6 +1,6 @@
 import type { ReminderLead } from '@/shared/api/mock/event-reminders/event-reminder';
-import { DEFAULT_REMINDER_LEAD } from '@/shared/api/mock/event-reminders/event-reminder-data';
 
+import { DEFAULT_REMINDER_LEAD } from '../config/reminder-defaults';
 import type { OfferedReminder } from './get-reminder-options';
 
 export function pickInitialLead(

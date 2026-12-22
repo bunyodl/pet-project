@@ -12,19 +12,14 @@ export async function scheduleLocalNotification({
     title,
     body,
     fireAt,
-}: LocalNotification): Promise<string | null> {
-    try {
-        return await Notifications.scheduleNotificationAsync({
-            content: { title, body },
-            trigger: {
-                type: Notifications.SchedulableTriggerInputTypes.DATE,
-                date: new Date(fireAt),
-            },
-        });
-    } catch (error) {
-        reportError(error);
-        return null;
-    }
+}: LocalNotification): Promise<string> {
+    return Notifications.scheduleNotificationAsync({
+        content: { title, body },
+        trigger: {
+            type: Notifications.SchedulableTriggerInputTypes.DATE,
+            date: new Date(fireAt),
+        },
+    });
 }
 
 export async function cancelLocalNotification(

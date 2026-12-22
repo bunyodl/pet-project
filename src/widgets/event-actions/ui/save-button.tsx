@@ -22,7 +22,7 @@ export function SaveButton({ event, guard }: SaveButtonProps) {
             variant={saved ? 'saved' : 'dark'}
             icon={Bookmark}
             label={saved ? 'Remove from saved' : 'Save event'}
-            aria-pressed={saved}
+            pressed={saved}
             onPress={() =>
                 guard(
                     { kind: 'save-event', eventName: event.name },

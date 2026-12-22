@@ -33,7 +33,7 @@ export function RemindMeButton({ target, guard }: RemindMeButtonProps) {
                 size="xl"
                 shape="default"
                 hasIcon
-                className={cn('rounded-lg', reminder && 'bg-primary-soft')}
+                className={cn('rounded-lg', reminder && 'bg-primary-wash')}
                 aria-label={
                     reminder
                         ? `Reminder on, ${getLeadOption(reminder.lead).title.toLowerCase()}. Change reminder`
