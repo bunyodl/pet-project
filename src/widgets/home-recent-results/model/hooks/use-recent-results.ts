@@ -9,7 +9,7 @@ import {
 import { toResultRows } from '../../lib/to-result-rows';
 import type { ResultRowData } from '../../types/result-row-data.type';
 
-const LIST_PARAMS = { status: 'finished' } as const;
+const LIST_PARAMS = { status: 'finished', dateAsc: false } as const;
 
 type RecentResultsState =
     | { status: 'loading' }

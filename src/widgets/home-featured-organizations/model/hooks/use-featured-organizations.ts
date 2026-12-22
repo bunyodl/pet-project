@@ -1,22 +1,27 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 
 import { useGetEventsInfinite } from '@/entities/event';
 import {
+    getOrganizationDetails,
     getOrganizations,
     organizationQueryKeys,
 } from '@/entities/organization';
 
 import { unwrap } from '@/shared/api/unwrap';
 
-import { pickFeaturedOrganizations } from '../../lib/pick-featured-organizations';
+import {
+    MAX_ORGANIZATIONS,
+    pickOrganizationSlugs,
+    toFeatured,
+} from '../../lib/pick-featured-organizations';
 import type { FeaturedOrganization } from '../../types/featured-organization.type';
 
 const EVENT_PARAMS = { status: 'scheduled', dateAsc: true } as const;
-const ORGANIZATION_LIMIT = 10;
-const QUERY_KEY = [
+const DETAILS_STALE_TIME_MS = 1000 * 60 * 5;
+const FALLBACK_KEY = [
     ...organizationQueryKeys.lists(),
     'home',
-    ORGANIZATION_LIMIT,
+    MAX_ORGANIZATIONS,
 ];
 
 type FeaturedOrganizationsState =
@@ -26,33 +31,57 @@ type FeaturedOrganizationsState =
     | { status: 'ready'; organizations: FeaturedOrganization[] };
 
 export function useFeaturedOrganizations(): FeaturedOrganizationsState {
-    const queryClient = useQueryClient();
     const events = useGetEventsInfinite(EVENT_PARAMS, { initialPageSize: 10 });
-    const organizations = useQuery({
-        queryKey: QUERY_KEY,
+    const slugs = pickOrganizationSlugs(events.events);
+    const details = useQueries({
+        queries: slugs.map(organizationSlug => ({
+            queryKey: organizationQueryKeys.detail({ organizationSlug }),
+            queryFn: async () =>
+                unwrap(
+                    await getOrganizationDetails({ organizationSlug }),
+                    'Failed to fetch organization details',
+                ),
+            staleTime: DETAILS_STALE_TIME_MS,
+        })),
+    });
+    const fallback = useQuery({
+        queryKey: FALLBACK_KEY,
         queryFn: async () =>
             unwrap(
-                await getOrganizations({ limit: ORGANIZATION_LIMIT }),
+                await getOrganizations({ limit: MAX_ORGANIZATIONS }),
                 'Failed to fetch organizations',
             ).organizations,
+        enabled: !events.isLoading && slugs.length === 0,
     });
 
     const retry = () => {
-        void queryClient.refetchQueries({ queryKey: QUERY_KEY });
+        for (const detail of details) void detail.refetch();
+        void fallback.refetch();
     };
 
-    if (organizations.error && !organizations.data) {
+    const failed =
+        details.some(detail => detail.error && !detail.data) ||
+        (fallback.error && !fallback.data);
+    if (failed) {
         return { status: 'error', retry };
     }
-    if (organizations.isLoading || events.isLoading) {
+    if (
+        events.isLoading ||
+        details.some(detail => detail.isLoading) ||
+        fallback.isLoading
+    ) {
         return { status: 'loading' };
     }
-    const picked = pickFeaturedOrganizations(
-        organizations.data ?? [],
-        events.events,
-    );
-    if (picked.length === 0) {
+    const organizations =
+        slugs.length > 0
+            ? details.flatMap(detail =>
+                  detail.data
+                      ? [toFeatured(detail.data.organizationDetails)]
+                      : [],
+              )
+            : (fallback.data ?? []).map(toFeatured);
+    if (organizations.length === 0) {
         return { status: 'empty' };
     }
-    return { status: 'ready', organizations: picked };
+    return { status: 'ready', organizations };
 }

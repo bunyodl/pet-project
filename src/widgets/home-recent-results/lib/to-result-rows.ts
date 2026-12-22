@@ -4,12 +4,13 @@ import type {
     FightFighterCardResponse,
 } from '@/entities/fighter';
 
+import { formatShortName } from '@/shared/lib/strings/format-short-name';
+
 import type {
     ResultFighter,
     ResultRowData,
 } from '../types/result-row-data.type';
 import { formatMethod } from './format-method';
-import { formatShortName } from './format-short-name';
 
 const ROW_COUNT = 2;
 

@@ -4,8 +4,9 @@ import type {
     FightFighterCardResponse,
 } from '@/entities/fighter';
 
+import { formatShortName } from '@/shared/lib/strings/format-short-name';
+
 import type { WeekFighter } from '../types/week-fighter.type';
-import { formatShortName } from './format-short-name';
 import { formatWeekday } from './format-weekday';
 
 const FIGHT_COUNT = 2;

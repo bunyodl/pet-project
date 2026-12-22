@@ -61,7 +61,6 @@
         "src/entities/organization: GetOrganizationsRequest",
         "src/entities/organization: GetOrganizationsResponse",
         "src/entities/organization: OrganizationMediaLinkResponse",
-        "src/entities/organization: getOrganizationDetails",
         "src/entities/organization: getOrganizationEvents",
         "src/entities/prediction: CommunityPrediction",
         "src/entities/prediction: CommunityPredictionUserPick",

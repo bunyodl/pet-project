@@ -10,6 +10,7 @@ import { HomeRecentResults } from '@/widgets/home-recent-results';
 import { HomeUpcomingEvents } from '@/widgets/home-upcoming-events';
 
 import { eventQueryKeys } from '@/entities/event';
+import { organizationQueryKeys } from '@/entities/organization';
 
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { SafeTop } from '@/shared/ui/safe-top';
@@ -22,8 +23,13 @@ const BOTTOM_SPACE = 'h-8';
 
 export function HomePage() {
     const queryClient = useQueryClient();
-    const { refreshing, onRefresh } = usePullToRefresh(() =>
-        queryClient.refetchQueries({ queryKey: eventQueryKeys.all }),
+    const { refreshing, onRefresh } = usePullToRefresh(
+        () => queryClient.refetchQueries({ queryKey: eventQueryKeys.all }),
+        () =>
+            queryClient.refetchQueries({
+                queryKey: organizationQueryKeys.all,
+                type: 'active',
+            }),
     );
 
     return (

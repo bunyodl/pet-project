@@ -12,6 +12,9 @@ type WeekFighterCardProps = {
     fighter: WeekFighter;
 };
 
+const NAME_LEADING = 'leading-[1.25]';
+const VERSUS_LEADING = 'leading-[1.4]';
+
 export function WeekFighterCard({ fighter }: WeekFighterCardProps) {
     return (
         <Link href={routes.fighter(fighter.slug)} asChild>
@@ -29,7 +32,7 @@ export function WeekFighterCard({ fighter }: WeekFighterCardProps) {
                 </Avatar>
                 <Text
                     numberOfLines={2}
-                    className="text-body text-ink text-center leading-[1.25] font-semibold"
+                    className={`text-body text-ink text-center font-semibold ${NAME_LEADING}`}
                 >
                     {fighter.name}
                 </Text>
@@ -39,7 +42,9 @@ export function WeekFighterCard({ fighter }: WeekFighterCardProps) {
                     </Text>
                 ) : null}
                 <View className="border-border mt-0.5 self-stretch border-t pt-2">
-                    <Text className="text-micro text-text-secondary leading-[1.4]">
+                    <Text
+                        className={`text-micro text-text-secondary ${VERSUS_LEADING}`}
+                    >
                         {`vs. ${fighter.opponent}\n`}
                         <Text className="text-ink font-bold">
                             {fighter.when}
