@@ -71,6 +71,7 @@ export const featureFlags = {
     myPredictions: REAL_API,
     home: REAL_API,
     onboarding: REAL_API,
+    crashReporting: OFF,
 };
 
 export type FeatureName = keyof typeof featureFlags;
