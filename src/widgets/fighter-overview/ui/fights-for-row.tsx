@@ -26,7 +26,7 @@ export function FightsForRow({
             <Pressable
                 role="link"
                 aria-label={`Fights for ${organizationName}`}
-                className="border-divider min-h-11 flex-row items-center gap-3 border-y py-3 active:opacity-70"
+                className="border-divider min-h-11 flex-row items-center gap-3 border-b py-3 active:opacity-70"
             >
                 <OrgMark
                     initials={initialsFormatter(organizationName)}
