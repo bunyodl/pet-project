@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useSignInMethods } from '@/entities/user';
 
 import { Button } from '@/shared/ui/button';
-import { GoogleIcon } from '@/shared/ui/icons';
+import { GoogleIcon } from '@/shared/ui/icons/google-icon';
 import { Text } from '@/shared/ui/text';
 
 import { useDisconnectGoogleMutation } from '../model/hooks/use-disconnect-google-mutation';

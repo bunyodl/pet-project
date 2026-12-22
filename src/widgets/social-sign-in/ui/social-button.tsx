@@ -1,7 +1,7 @@
 import { useCSSVariable } from 'uniwind';
 
 import { Button } from '@/shared/ui/button';
-import { GoogleIcon } from '@/shared/ui/icons';
+import { GoogleIcon } from '@/shared/ui/icons/google-icon';
 import { Text } from '@/shared/ui/text';
 
 import {
