@@ -1,0 +1,13 @@
+{
+    "redirect": false,
+    "token": "redacted",
+    "user": {
+        "id": "42",
+        "email": "ace@example.com",
+        "name": "Ace Fan",
+        "image": "https://example.com/avatar.jpg",
+        "emailVerified": true,
+        "createdAt": "2026-11-18T20:05:16.155Z",
+        "updatedAt": "2026-11-18T20:05:16.155Z"
+    }
+}

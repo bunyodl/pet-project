@@ -8,6 +8,5 @@
     "src/shared/lib/session/auth-sign-in.ts": "shared",
     "src/shared/lib/session/auth-sign-out.ts": "shared",
     "src/shared/lib/session/auth-sign-up.ts": "shared",
-    "src/shared/lib/session/session-cookie.ts": "shared",
-    "src/shared/lib/session/without-token.ts": "shared"
+    "src/shared/lib/session/session-cookie.ts": "shared"
 }
