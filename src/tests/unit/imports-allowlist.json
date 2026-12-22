@@ -28,7 +28,6 @@
         "src/entities/fighter: FighterFlag",
         "src/entities/fighter: FighterMediaLinkDetailsResponse",
         "src/entities/fighter: FighterStatsBarChart",
-        "src/entities/fighter: FighterSummaryResponse",
         "src/entities/fighter: FightingRecordFightResponse",
         "src/entities/fighter: FightingRecordFightsResponse",
         "src/entities/fighter: FightingRecordRankingDetailsResponse",

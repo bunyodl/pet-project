@@ -44,13 +44,12 @@ function Countdown({
             <View
                 role="timer"
                 className={cn(
-                    'bg-surface flex-row items-center gap-2 rounded-lg px-4 py-3',
+                    'bg-surface flex-row items-center justify-between rounded-xl px-4 py-3.5',
                     className,
                 )}
             >
-                <Text className="text-body-sm text-text-muted">Starts in</Text>
-                <Text className="text-body-sm text-text-muted">·</Text>
-                <Text className="font-display text-number-sm text-ink">
+                <Text className="text-body-sm font-medium">Starts in</Text>
+                <Text className="font-display text-ink text-[20px] tracking-[0.3px]">
                     {days > 0 ? `${days}d ${parts}` : parts}
                 </Text>
             </View>

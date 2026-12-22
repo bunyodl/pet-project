@@ -16,6 +16,8 @@ const HOUR = 3_600_000;
 const START = Date.UTC(2026, 11, 5, 19);
 const REYES = { name: 'Marco Reyes', record: '14-2-0' };
 const OKAFOR = { name: 'Daniel Okafor', record: '12-3-0' };
+const REYES_LINK = { ...REYES, href: '/fighters/reyes' } as const;
+const OKAFOR_LINK = { ...OKAFOR, href: '/fighters/okafor' } as const;
 const VOLKOV = { name: 'Dmitri Volkov', record: '10-1-0' };
 const BAUER = { name: 'Chris Bauer', record: '9-4-0' };
 
@@ -47,6 +49,13 @@ export default function KitFightData() {
                     fighterA={REYES}
                     fighterB={OKAFOR}
                     predictLabel="Predict · 72% Reyes"
+                    onOpenFight={() => {}}
+                />
+                <BoutCard
+                    variant="main"
+                    label="Fighters link to their pages"
+                    fighterA={REYES_LINK}
+                    fighterB={OKAFOR_LINK}
                     onOpenFight={() => {}}
                 />
                 <BoutCard
@@ -195,6 +204,21 @@ export default function KitFightData() {
                     loserName="C. Bauer"
                     method="KO/TKO · R2 3:12"
                     pick="wrong"
+                />
+                <ResultRow
+                    draw
+                    label="Bantamweight"
+                    winnerName="A. Nurlanova"
+                    loserName="R. Castillo with a long name"
+                    method="Draw (Majority) · R3 5:00"
+                    pick="wrong"
+                />
+                <ResultRow
+                    draw
+                    label="Lightweight"
+                    winnerName="M. Reyes"
+                    loserName="D. Okafor"
+                    method="No Contest · R2 1:12"
                 />
                 <ResultRow
                     label="Flyweight"
