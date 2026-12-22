@@ -1,5 +1,9 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { useLocalSearchParams } from 'expo-router';
+
+import { FansVsJudgesScreen } from '@/views/fans-vs-judges';
 
 export default function FansVsJudgesFightIdRoute() {
-    return <PlaceholderView title="Fans vs Judges" />;
+    const { fightId } = useLocalSearchParams<{ fightId: string }>();
+
+    return <FansVsJudgesScreen fightId={Number(fightId)} />;
 }
