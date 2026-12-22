@@ -1,4 +1,4 @@
-import { useQueries, useQuery } from '@tanstack/react-query';
+import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useGetEventsInfinite } from '@/entities/event';
 import {
@@ -31,6 +31,7 @@ type FeaturedOrganizationsState =
     | { status: 'ready'; organizations: FeaturedOrganization[] };
 
 export function useFeaturedOrganizations(): FeaturedOrganizationsState {
+    const queryClient = useQueryClient();
     const events = useGetEventsInfinite(EVENT_PARAMS, { initialPageSize: 10 });
     const slugs = pickOrganizationSlugs(events.events);
     const details = useQueries({
@@ -55,14 +56,18 @@ export function useFeaturedOrganizations(): FeaturedOrganizationsState {
     });
 
     const retry = () => {
-        for (const detail of details) void detail.refetch();
-        void fallback.refetch();
+        void queryClient.refetchQueries({
+            queryKey: organizationQueryKeys.all,
+            type: 'active',
+            predicate: query => query.state.status === 'error',
+        });
     };
 
-    const failed =
-        details.some(detail => detail.error && !detail.data) ||
-        (fallback.error && !fallback.data);
-    if (failed) {
+    const allDetailsFailed =
+        details.length > 0 &&
+        details.every(detail => detail.error && !detail.data);
+    const fallbackFailed = fallback.error && !fallback.data;
+    if (allDetailsFailed || fallbackFailed) {
         return { status: 'error', retry };
     }
     if (

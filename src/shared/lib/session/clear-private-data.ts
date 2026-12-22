@@ -1,11 +1,11 @@
 import { hashKey, type Query, type QueryClient } from '@tanstack/react-query';
 
+import { reportError } from '@/shared/lib/error-reporter';
 import { saveQueryCacheNow } from '@/shared/lib/offline/query-persistence';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
-export const GUEST_PROMPT_DISMISSED_STORAGE_KEY =
-    'greyball.guest-prompt-dismissed';
+import { GUEST_PROMPT_DISMISSED_STORAGE_KEY } from './guest-prompt-storage-key';
 
 const ME_HASH = hashKey(userQueryKeys.me());
 
@@ -23,7 +23,10 @@ export async function clearPrivateData(
         exact: true,
     });
     queryClient.setQueryData(userQueryKeys.me(), null);
+    const dismissCleared = queryCacheStorage
+        .removeItem(GUEST_PROMPT_DISMISSED_STORAGE_KEY)
+        .catch(reportError);
     queryClient.removeQueries({ predicate: isPrivate });
-    await queryCacheStorage.removeItem(GUEST_PROMPT_DISMISSED_STORAGE_KEY);
     await saveQueryCacheNow(queryClient);
+    await dismissCleared;
 }

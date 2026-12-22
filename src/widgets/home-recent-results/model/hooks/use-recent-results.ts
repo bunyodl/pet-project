@@ -10,6 +10,7 @@ import { toResultRows } from '../../lib/to-result-rows';
 import type { ResultRowData } from '../../types/result-row-data.type';
 
 const LIST_PARAMS = { status: 'finished', dateAsc: false } as const;
+const PAGE_SIZE = 10;
 
 type RecentResultsState =
     | { status: 'loading' }
@@ -19,7 +20,10 @@ type RecentResultsState =
 
 export function useRecentResults(): RecentResultsState {
     const queryClient = useQueryClient();
-    const list = useGetEventsInfinite(LIST_PARAMS, { initialPageSize: 1 });
+    const list = useGetEventsInfinite(LIST_PARAMS, {
+        initialPageSize: PAGE_SIZE,
+        pageSize: PAGE_SIZE,
+    });
     const latest = list.events[0];
     const details = useGetEventDetails(latest?.slug ?? '', Boolean(latest));
 
