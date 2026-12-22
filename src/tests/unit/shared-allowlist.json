@@ -2,6 +2,7 @@
     "src/shared/api/create-api-response-error.ts": "none",
     "src/shared/lib/analytics/events.ts": "shared",
     "src/shared/lib/analytics/screen-name.ts": "app-shell",
+    "src/shared/lib/app-link/resolve-app-link.ts": "app",
     "src/shared/lib/crash-reporting/crash-reporting.ts": "app-shell",
     "src/shared/lib/crash-reporting/scrub.ts": "shared",
     "src/shared/lib/crash-reporting/sentry-adapter.ts": "shared",
