@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { clearAchievementPins } from '@/shared/api/mock/achievements/achievement-pins-store';
 import { clearNotificationSettings } from '@/shared/api/mock/notification-settings/notification-settings-store';
+import { forgetTrust } from '@/shared/api/mock/sign-in-code/trusted-devices';
+import { deleteBackupCodes } from '@/shared/api/mock/two-factor/backup-codes-storage';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
 
 const FAVOURITES_KEY = 'greyball.favourites';
@@ -13,10 +15,23 @@ const USER_KEYS_IN_QUERY_CACHE_STORAGE = [
     (userId: string) => `greyball.profile-extras.${userId}`,
 ];
 
-export async function clearLocalUserData(userId: string): Promise<void> {
+interface DeletedUser {
+    id: string;
+    email: string;
+    username?: string | null;
+}
+
+export async function clearLocalUserData({
+    id: userId,
+    email,
+    username,
+}: DeletedUser): Promise<void> {
     await Promise.all([
         clearNotificationSettings(userId),
         clearAchievementPins(userId),
+        deleteBackupCodes(userId),
+        forgetTrust(email),
+        ...(username ? [forgetTrust(username)] : []),
         AsyncStorage.removeItem(FAVOURITES_KEY),
         ...USER_KEYS_IN_QUERY_CACHE_STORAGE.map(key =>
             queryCacheStorage.removeItem(key(userId)),
