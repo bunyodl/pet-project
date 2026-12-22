@@ -1,13 +1,17 @@
+import { UserMinus } from 'lucide-react-native';
+
+import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
 import {
-    AlertDialog,
     AlertDialogAction,
     AlertDialogCancel,
-    AlertDialogContent,
+} from '@/shared/ui/alert-dialog-buttons';
+import {
     AlertDialogDescription,
     AlertDialogFooter,
     AlertDialogHeader,
+    AlertDialogIcon,
     AlertDialogTitle,
-} from '@/shared/ui/alert-dialog';
+} from '@/shared/ui/alert-dialog-sections';
 
 type UnfollowDialogProps = {
     name: string;
@@ -24,18 +28,19 @@ export function UnfollowDialog({
 }: UnfollowDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent>
+            <AlertDialogContent variant="designed">
                 <AlertDialogHeader>
+                    <AlertDialogIcon as={UserMinus} />
                     <AlertDialogTitle>{`Unfollow ${name}?`}</AlertDialogTitle>
                     <AlertDialogDescription>
                         {`You'll stop getting fight announcements and results for ${name}.`}
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction variant="ink" onPress={onConfirm}>
+                    <AlertDialogAction onPress={onConfirm}>
                         Unfollow
                     </AlertDialogAction>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>

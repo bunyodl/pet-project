@@ -4,15 +4,8 @@ import { ScrollView, View } from 'react-native';
 import {
     EventDateBadge,
     type EventSummaryResponse,
-    EventsEmptyState,
-    EventsErrorState,
-    EventsLoadingState,
     EventsSliderCard,
-    FightweekMarquee,
     StatusBadge,
-    UpcomingEventsEmptyState,
-    UpcomingEventsErrorState,
-    UpcomingEventsLoadingState,
     UpcomingEventsSliderCard,
 } from '@/entities/event';
 
@@ -119,18 +112,6 @@ export default function EventUiScreen() {
                     <EventsSliderCard event={NO_IMAGES} />
                 </View>
             </Section>
-            <Section label="EventsLoadingState">
-                <EventsLoadingState />
-            </Section>
-            <Section label="EventsErrorState">
-                <EventsErrorState />
-            </Section>
-            <Section label="EventsEmptyState">
-                <EventsEmptyState />
-            </Section>
-            <Section label="FightweekMarquee">
-                <FightweekMarquee />
-            </Section>
             <Section label="UpcomingEventsSliderCard: title / title null, no poster / no date">
                 <View className="flex-row flex-wrap gap-3 px-1">
                     {[BASE_EVENT, NO_IMAGES, NO_DATE].map(event => (
@@ -139,17 +120,6 @@ export default function EventUiScreen() {
                         </View>
                     ))}
                 </View>
-            </Section>
-            <Section label="UpcomingEventsLoadingState">
-                <View className="pl-6">
-                    <UpcomingEventsLoadingState />
-                </View>
-            </Section>
-            <Section label="UpcomingEventsErrorState">
-                <UpcomingEventsErrorState />
-            </Section>
-            <Section label="UpcomingEventsEmptyState">
-                <UpcomingEventsEmptyState />
             </Section>
         </ScrollView>
     );
