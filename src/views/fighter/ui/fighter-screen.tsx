@@ -43,6 +43,8 @@ export function FighterScreen({ details, refetch }: FighterScreenProps) {
                     <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
                     />
                 }
             >

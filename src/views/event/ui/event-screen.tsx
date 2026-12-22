@@ -49,6 +49,8 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
                     />
                 }
             >

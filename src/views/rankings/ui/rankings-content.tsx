@@ -1,5 +1,6 @@
 import { Trophy } from 'lucide-react-native';
-import { ScrollView, View } from 'react-native';
+import type { ReactElement } from 'react';
+import { type RefreshControlProps, ScrollView, View } from 'react-native';
 
 import type { WeightClassRanking } from '@/shared/api/mock/rankings/rankings';
 import { EmptyState } from '@/shared/ui/empty-state';
@@ -14,12 +15,14 @@ type RankingsContentProps = {
     ranking: WeightClassRanking | undefined;
     isError: boolean;
     onRetry: () => void;
+    refreshControl: ReactElement<RefreshControlProps>;
 };
 
 export function RankingsContent({
     ranking,
     isError,
     onRetry,
+    refreshControl,
 }: RankingsContentProps) {
     if (isError) return <RankingsError onRetry={onRetry} />;
     if (!ranking) return <RankingsSkeleton />;
@@ -36,7 +39,10 @@ export function RankingsContent({
     }
 
     return (
-        <ScrollView contentContainerClassName="pb-6">
+        <ScrollView
+            contentContainerClassName="pb-6"
+            refreshControl={refreshControl}
+        >
             {ranking.champion ? (
                 <ChampionCard
                     champion={ranking.champion}

@@ -22,6 +22,8 @@ export function ExplorePage() {
                     <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
                     />
                 }
             >

@@ -1,6 +1,6 @@
 import { FlashList } from '@shopify/flash-list';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import type { FollowGuard } from '@/features/follow';
 
@@ -61,8 +61,14 @@ export function ExploreFightersList({ guard }: { guard: FollowGuard }) {
                         />
                     }
                     {...endReached}
-                    refreshing={fighters.refreshing}
-                    onRefresh={fighters.onRefresh}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={fighters.refreshing}
+                            onRefresh={fighters.onRefresh}
+                            tintColorClassName="accent-primary"
+                            colorsClassName="accent-primary"
+                        />
+                    }
                 />
             )}
         </View>

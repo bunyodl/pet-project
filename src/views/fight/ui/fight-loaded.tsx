@@ -33,6 +33,8 @@ export function FightLoaded({ fight, refetchFight }: FightLoadedProps) {
                     <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
                     />
                 }
             >
