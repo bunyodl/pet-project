@@ -7,7 +7,7 @@ import { openLink } from '@/shared/lib/open-link';
 
 const SUPPORT_URL = 'mailto:support@greyball.com';
 const PRIVACY_URL = 'https://greyball.com/privacy-policy';
-const TERMS_URL = 'https://greyball.com/terms';
+const TERMS_URL = 'https://greyball.com/privacy-policy-and-terms';
 
 export interface SettingsRowConfig {
     key: string;
@@ -79,12 +79,16 @@ export function buildSettingsGroups(input: BuildInput): SettingsGroupConfig[] {
                     href: routes.settings.notifications,
                     flags: ['pushNotifications'],
                 },
-                {
-                    key: 'predictions',
-                    label: 'Predictions',
-                    href: routes.settings.predictions,
-                    flags: ['predictionSettings'],
-                },
+                ...(input.signedIn
+                    ? [
+                          {
+                              key: 'predictions',
+                              label: 'Predictions',
+                              href: routes.settings.predictions,
+                              flags: ['predictionSettings'],
+                          } satisfies RowDraft,
+                      ]
+                    : []),
                 {
                     key: 'favorites',
                     label: 'Favorite Sports & Fighters',
@@ -126,7 +130,7 @@ export function buildSettingsGroups(input: BuildInput): SettingsGroupConfig[] {
                 },
                 {
                     key: 'terms',
-                    label: 'Terms of Service',
+                    label: 'Terms of Use',
                     onPress: () => void openLink(TERMS_URL),
                 },
                 {
