@@ -1,6 +1,7 @@
 import type { FightSection } from '../../types/fight-section.type';
 import { CancelledSection } from './cancelled-section';
 import { ResultSection } from './result-section';
+import { ScorecardSection } from './scorecard-section';
 import { TaleSection } from './tale-section';
 import { WhoYouGotSection } from './who-you-got-section';
 
@@ -11,6 +12,11 @@ export const FIGHT_SECTIONS: readonly FightSection[] = [
         id: 'who-you-got',
         phases: ['before', 'in-progress'],
         Component: WhoYouGotSection,
+    },
+    {
+        id: 'scorecard',
+        phases: ['before', 'in-progress'],
+        Component: ScorecardSection,
     },
     {
         id: 'tale-of-the-tape',

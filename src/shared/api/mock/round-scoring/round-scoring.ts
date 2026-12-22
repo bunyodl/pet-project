@@ -1,0 +1,46 @@
+export type FighterSide = 'left' | 'right';
+
+export type Margin = 1 | 2 | 3;
+
+export type RoundScoringPhase = 'before' | 'live' | 'after';
+
+export interface SavedRound {
+    round: number;
+    winner: FighterSide;
+    margin: Margin;
+    scoredLive: boolean;
+}
+
+export interface RefereeDeduction {
+    round: number;
+    side: FighterSide;
+    points: number;
+    reason: string;
+}
+
+export interface FanRound {
+    round: number;
+    leftPercent: number;
+    rightPercent: number;
+    drawPercent: number;
+    cards: number;
+    tenEightPercent: number;
+}
+
+export interface RoundScoringState {
+    phase: RoundScoringPhase;
+    endedRounds: number;
+    currentRound: number | null;
+    nextRoundStartsAt: number | null;
+    deductions: RefereeDeduction[];
+    fans: FanRound[];
+}
+
+export interface RoundScoringRequest {
+    fightId: number;
+    roundCount: number;
+    startsAt: number | null;
+    eventFinished: boolean;
+    forcePhase?: RoundScoringPhase;
+    now: number;
+}
