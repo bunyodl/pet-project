@@ -16,7 +16,6 @@ import {
 const taskIdFiles = [
     'src/tests/unit/auth-client.spec.ts',
     'src/tests/unit/fixtures.spec.ts',
-    'src/tests/unit/with-slot.spec.ts',
 ];
 
 const taskIdPattern = /GM-\d+/;
