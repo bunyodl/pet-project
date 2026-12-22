@@ -1,0 +1,121 @@
+import type { EventDetailsResponse } from '@/entities/event';
+import type { FightDetailsResponse } from '@/entities/fighter';
+import {
+    type FightPredictionStats,
+    getPredictionLockDate,
+    type UserEventPrediction,
+} from '@/entities/prediction';
+
+import { buildAgreementLine } from '../lib/build-agreement-line';
+import { buildBoutTag } from '../lib/build-bout-tag';
+import { buildCtaLabel } from '../lib/build-cta-label';
+import { buildPickLine } from '../lib/build-pick-line';
+import { findNextBout } from '../lib/find-next-bout';
+import { getFighterShare } from '../lib/get-fighter-share';
+import { usePickDraft } from '../model/hooks/use-pick-draft';
+import { useSubmitPick } from '../model/hooks/use-submit-pick';
+import type { PredictSettings } from '../types/predict-pick.type';
+import { ChoosingState } from './choosing-state';
+import { FighterOptions } from './fighter-options';
+import { LockedState } from './locked-state';
+import { PredictHeader } from './predict-header';
+import { SplitBlock } from './split-block';
+
+type PickBodyProps = {
+    event: EventDetailsResponse;
+    fight: FightDetailsResponse;
+    bouts: FightDetailsResponse[];
+    stats: FightPredictionStats | undefined;
+    picks: UserEventPrediction[];
+    now: number;
+    settings: PredictSettings;
+    onFightChange: (fightId: number) => void;
+    onClose: () => void;
+};
+
+export function PickBody({
+    event,
+    fight,
+    bouts,
+    stats,
+    picks,
+    now,
+    settings,
+    onFightChange,
+    onClose,
+}: PickBodyProps) {
+    const saved = picks.find(({ fightId }) => fightId === fight.id);
+    const draft = usePickDraft(saved);
+    const { choice, locked } = draft;
+    const { submit, pending } = useSubmitPick({
+        eventSlug: event.slug,
+        fightId: fight.id,
+        saved,
+        vibration: settings.vibration,
+        onLocked: draft.markLocked,
+    });
+    const pickLine = buildPickLine(fight, choice);
+    const lockAt =
+        getPredictionLockDate(event.startsAt, event.time)?.getTime() ?? null;
+    const next = findNextBout({
+        bouts,
+        currentFightId: fight.id,
+        pickedFightIds: new Set(picks.map(({ fightId }) => fightId)),
+    });
+    const lockIn = () => {
+        if (choice.winnerId !== null && choice.method !== null) {
+            submit({ winnerId: choice.winnerId, method: choice.method });
+        }
+    };
+
+    return (
+        <>
+            <PredictHeader
+                tag={buildBoutTag(fight)}
+                title={locked ? 'Pick Saved' : 'Who You Got?'}
+                onClose={onClose}
+            />
+            <FighterOptions
+                fight={fight}
+                underdogId={stats?.underdogFighterId ?? null}
+                selectedId={choice.winnerId}
+                onSelect={draft.chooseWinner}
+            />
+            <SplitBlock
+                fight={fight}
+                stats={stats}
+                blind={settings.blindPick && !locked}
+            />
+            {locked && pickLine ? (
+                <LockedState
+                    pickLine={pickLine}
+                    agreement={buildAgreementLine(
+                        choice.winnerId === null
+                            ? null
+                            : getFighterShare(stats, choice.winnerId),
+                    )}
+                    nextLabel={next?.label ?? null}
+                    onEdit={draft.edit}
+                    onNext={() => next && onFightChange(next.fight.id)}
+                    onDone={onClose}
+                />
+            ) : (
+                <ChoosingState
+                    method={choice.method}
+                    underdogPicked={
+                        choice.winnerId !== null &&
+                        choice.winnerId === stats?.underdogFighterId
+                    }
+                    ctaLabel={buildCtaLabel(fight, choice)}
+                    pickLine={pickLine}
+                    lockAt={lockAt}
+                    now={now}
+                    confirm={settings.confirmBeforeSubmitting}
+                    pending={pending}
+                    onMethod={draft.chooseMethod}
+                    onLockIn={lockIn}
+                />
+            )}
+        </>
+    );
+}

@@ -5,7 +5,7 @@
     "main": "expo-router/entry",
     "packageManager": "pnpm@12.21.0",
     "engines": {
-        "node": "26.13.1"
+        "node": "26.15.1"
     },
     "scripts": {
         "dev": "expo start",
