@@ -21,6 +21,7 @@ type FeaturedEventCardProps = {
     now: number;
     picked: number | null;
     liveBout: LiveBout | null;
+    guardPredict: (action: () => void) => void;
 };
 
 export function FeaturedEventCard({
@@ -28,6 +29,7 @@ export function FeaturedEventCard({
     now,
     picked,
     liveBout,
+    guardPredict,
 }: FeaturedEventCardProps) {
     const { startsAt } = event;
     const stage = getCountdownStage(startsAt, now);
@@ -75,6 +77,7 @@ export function FeaturedEventCard({
                         slug={event.slug}
                         stage={stage}
                         canPick={canPick}
+                        guardPredict={guardPredict}
                     />
                 </View>
             </Pressable>

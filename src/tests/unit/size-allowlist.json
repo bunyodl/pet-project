@@ -6,7 +6,6 @@
         "src/shared/api/api-client.ts": 204,
         "src/shared/assets/svg/tier-champion.tsx": 156,
         "src/shared/assets/svg/tier-hall-of-famer.tsx": 230,
-        "src/views/fighter/skeleton.tsx": 168,
         "src/views/organization/index.tsx": 190
     },
     "app": {
