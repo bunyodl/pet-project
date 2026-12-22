@@ -5,6 +5,8 @@ export const predictionQueryKeys = {
     all: ['prediction'] as const,
     eventStats: (eventSlug: string) =>
         [...predictionQueryKeys.all, 'event-stats', eventSlug] as const,
+    fightStats: (fightId: number) =>
+        [...predictionQueryKeys.all, 'fight-stats', fightId] as const,
     userEventPredictions: (eventSlug: string) =>
         [
             ...predictionQueryKeys.all,
