@@ -11,6 +11,8 @@ export function PredictSheet({
     onFightChange,
     onClose,
     settings,
+    returnTo,
+    socialSignIn,
 }: PredictSheetProps) {
     const content = useSheetContext(fightId);
     useHardwareBack(content !== null, onClose);
@@ -29,6 +31,8 @@ export function PredictSheet({
                 key={content.fight.id}
                 {...content}
                 settings={settings}
+                returnTo={returnTo}
+                socialSignIn={socialSignIn}
                 onFightChange={onFightChange}
                 onClose={onClose}
             />
