@@ -2,6 +2,7 @@ import { dehydrate, hashKey } from '@tanstack/react-query';
 import { act, waitFor } from '@testing-library/react-native';
 
 import { useRevokeSession, useSessions } from '@/features/security-settings';
+import type { SessionList } from '@/features/security-settings/api/contracts/security.contract';
 import { securityQueryKeys } from '@/features/security-settings/model/query-keys';
 
 import { shouldPersistQuery } from '@/shared/lib/offline/query-persistence';
@@ -64,9 +65,24 @@ describe('security sessions', () => {
             current: true,
         });
         expect(JSON.stringify(result.current.data)).not.toContain('token');
+        expect(
+            queryClient.getQueryData<SessionList>(securityQueryKeys.sessions())
+                ?.sessions[0],
+        ).not.toHaveProperty('token');
         const persisted = dehydrate(queryClient, {
             shouldDehydrateQuery: shouldPersistQuery,
         }).queries.map(query => query.queryHash);
         expect(persisted).not.toContain(hashKey(securityQueryKeys.sessions()));
+    });
+
+    it('fails the list when this device cannot be told apart', async () => {
+        mockSessions().on('GET', '/auth/get-session', {
+            status: 500,
+            json: { message: 'Internal Server Error' },
+        });
+        const { result } = await renderHookWithProviders(useSessions);
+
+        await waitFor(() => expect(result.current.isError).toBe(true));
+        expect(result.current.data).toBeUndefined();
     });
 });
