@@ -14,10 +14,7 @@ import {
 
 // Refactor B5: no barrels in shared/.
 const sharedBarrels = [
-    'src/shared/ui/floating-label-input/index.ts',
-    'src/shared/ui/floating-label-select/index.ts',
     'src/shared/ui/icons/index.ts',
-    'src/shared/ui/password-requirements/index.ts',
     'src/shared/ui/submit-button/index.ts',
     'src/shared/ui/typography/index.tsx',
 ];

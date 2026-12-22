@@ -3,13 +3,13 @@ import { useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
 
-import { applyServerFieldErrors } from '@/shared/api/apply-server-field-errors';
 import { requireOnline } from '@/shared/lib/offline/require-online';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { Form, FormField } from '@/shared/ui/form';
 import { TextField } from '@/shared/ui/text-field';
 
+import { applyServerFieldErrors } from '../lib/apply-server-field-errors';
 import { useAfterSignUp } from '../model/hooks/use-after-sign-up';
 import { useSignUpMutation } from '../model/hooks/use-sign-up-mutation';
 import {

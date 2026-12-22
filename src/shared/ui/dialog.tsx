@@ -1,7 +1,7 @@
 import * as DialogPrimitive from '@rn-primitives/dialog';
 import { X } from 'lucide-react-native';
 import * as React from 'react';
-import { BackHandler, Platform, Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 import type Animated from 'react-native-reanimated';
 import {
     FadeIn,
@@ -11,6 +11,7 @@ import {
 } from 'react-native-reanimated';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
 
+import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
@@ -73,13 +74,7 @@ function preventDefault(event: Event) {
 
 // A listener added after the content's own runs first and swallows the press.
 function BlockBackButton() {
-    React.useEffect(() => {
-        const subscription = BackHandler.addEventListener(
-            'hardwareBackPress',
-            () => true,
-        );
-        return () => subscription.remove();
-    }, []);
+    useHardwareBack(true, () => true);
     return null;
 }
 

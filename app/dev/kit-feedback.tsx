@@ -132,7 +132,7 @@ export default function KitFeedback() {
                     title="Notifications are off for Greyball"
                     message="We can’t remind you until they’re on."
                     action={
-                        <Button size="sm" variant="secondary" shape="pill">
+                        <Button size="sm" variant="ink" shape="pill">
                             Turn On
                         </Button>
                     }

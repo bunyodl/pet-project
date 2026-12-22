@@ -1,6 +1,5 @@
 {
     "src/shared/api/create-api-response-error.ts": "none",
-    "src/shared/hooks/use-carousel-near-end-infinite-scroll.ts": "shared",
     "src/shared/lib/analytics/events.ts": "shared",
     "src/shared/lib/analytics/screen-name.ts": "app-shell",
     "src/shared/lib/session/auth-account.ts": "shared",

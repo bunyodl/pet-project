@@ -5,9 +5,7 @@
         "src/views/auth/sign-up/sign-up.tsx"
     ],
     "shared-top-level": [],
-    "hook-location": [
-        "src/shared/ui/floating-label-input/lib/hooks/use-floating-label.ts"
-    ],
+    "hook-location": [],
     "lib-tsx": [],
     "lib-hook-import": [],
     "type-location": [],

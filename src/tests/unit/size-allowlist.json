@@ -13,11 +13,9 @@
         "src/shared/ui/accordion.tsx": 163,
         "src/shared/ui/bottom-sheet.tsx": 176,
         "src/shared/ui/button.tsx": 245,
-        "src/shared/ui/carousel.tsx": 381,
         "src/shared/ui/dialog.tsx": 232,
         "src/shared/ui/dropdown-menu.tsx": 198,
         "src/shared/ui/popover.tsx": 201,
-        "src/shared/ui/sheet.tsx": 163,
         "src/shared/ui/story-progress.tsx": 155
     }
 }
