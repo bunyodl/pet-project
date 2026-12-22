@@ -13,6 +13,7 @@ type FeaturedCtaProps = {
     slug: string;
     stage: CountdownStage;
     canPick: boolean;
+    guardPredict: (action: () => void) => void;
 };
 
 function getCta(stage: CountdownStage, canPick: boolean) {
@@ -25,7 +26,12 @@ function getCta(stage: CountdownStage, canPick: boolean) {
     return { label: 'View Event', variant: 'white' } as const;
 }
 
-export function FeaturedCta({ slug, stage, canPick }: FeaturedCtaProps) {
+export function FeaturedCta({
+    slug,
+    stage,
+    canPick,
+    guardPredict,
+}: FeaturedCtaProps) {
     const router = useRouter();
     const predictSheet = usePredictSheet();
     const { settings } = usePredictionSettings();
@@ -40,7 +46,7 @@ export function FeaturedCta({ slug, stage, canPick }: FeaturedCtaProps) {
                 onPress={() =>
                     fightId === null
                         ? router.push(routes.event(slug))
-                        : predictSheet.open({ fightId })
+                        : guardPredict(() => predictSheet.open({ fightId }))
                 }
             >
                 {label}

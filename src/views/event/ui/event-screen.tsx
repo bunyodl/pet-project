@@ -63,7 +63,14 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     tab={tab}
                     onTabChange={setTab}
                     panels={{
-                        card: <EventFightCard event={event} />,
+                        card: (
+                            <EventFightCard
+                                event={event}
+                                guardPredict={action =>
+                                    guard({ kind: 'predict' }, action)
+                                }
+                            />
+                        ),
                         details: <EventDetailsTab event={event} />,
                         results: <EventResultsTab event={event} />,
                     }}

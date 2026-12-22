@@ -50,6 +50,7 @@ export default function HomeFeaturedDev() {
                         now={now}
                         picked={4}
                         liveBout={{ current: 3, total: 11 }}
+                        guardPredict={action => action()}
                     />
                 ) : null}
                 {stage === 'loading' ? <FeaturedEventLoading /> : null}

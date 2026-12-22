@@ -20,6 +20,7 @@ type ChoosingStateProps = {
     now: number;
     confirm: boolean;
     pending: boolean;
+    picksSettled: boolean;
     onMethod: (method: PredictedMethod) => void;
     onLockIn: () => void;
 };
@@ -33,6 +34,7 @@ export function ChoosingState({
     now,
     confirm,
     pending,
+    picksSettled,
     onMethod,
     onLockIn,
 }: ChoosingStateProps) {
@@ -48,7 +50,7 @@ export function ChoosingState({
             />
             <LockInButton
                 label={ctaLabel}
-                ready={pickLine !== null}
+                ready={pickLine !== null && picksSettled}
                 pending={pending}
                 onPress={confirm ? () => setConfirming(true) : onLockIn}
             />

@@ -3,6 +3,7 @@ import type { FightDetailsResponse } from '@/entities/fighter';
 import {
     type FightPredictionStats,
     getPredictionLockDate,
+    isPredictionsLocked,
     type UserEventPrediction,
 } from '@/entities/prediction';
 
@@ -27,6 +28,7 @@ type PickBodyProps = {
     bouts: FightDetailsResponse[];
     stats: FightPredictionStats | undefined;
     picks: UserEventPrediction[];
+    picksSettled: boolean;
     now: number;
     settings: PredictSettings;
     onFightChange: (fightId: number) => void;
@@ -39,6 +41,7 @@ export function PickBody({
     bouts,
     stats,
     picks,
+    picksSettled,
     now,
     settings,
     onFightChange,
@@ -48,7 +51,6 @@ export function PickBody({
     const draft = usePickDraft(saved);
     const { choice, locked } = draft;
     const { submit, pending } = useSubmitPick({
-        eventSlug: event.slug,
         fightId: fight.id,
         saved,
         vibration: settings.vibration,
@@ -63,7 +65,12 @@ export function PickBody({
         pickedFightIds: new Set(picks.map(({ fightId }) => fightId)),
     });
     const lockIn = () => {
-        if (choice.winnerId !== null && choice.method !== null) {
+        const closed = isPredictionsLocked({
+            startsAt: event.startsAt,
+            eventTime: event.time,
+            now: new Date(Date.now()),
+        });
+        if (!closed && choice.winnerId !== null && choice.method !== null) {
             submit({ winnerId: choice.winnerId, method: choice.method });
         }
     };
@@ -112,6 +119,7 @@ export function PickBody({
                     now={now}
                     confirm={settings.confirmBeforeSubmitting}
                     pending={pending}
+                    picksSettled={picksSettled}
                     onMethod={draft.chooseMethod}
                     onLockIn={lockIn}
                 />
