@@ -1,4 +1,3 @@
-import type { LocalAuthenticationOptions } from 'expo-local-authentication';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import {
@@ -7,51 +6,24 @@ import {
     UNLOCK_OPTIONS,
 } from '@/features/face-id-lock/config/face-id-lock';
 import { isAwayTooLong } from '@/features/face-id-lock/lib/is-away-too-long';
-import { toLockFailure } from '@/features/face-id-lock/lib/to-lock-failure';
 import type { LockFailure } from '@/features/face-id-lock/types/lock-failure.type';
 
-import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { reportError } from '@/shared/lib/error-reporter';
-
+import { authenticate, isSystemPromptOpen } from './authenticate';
+import { writeFaceIdSetting } from './face-id-setting-storage';
 import {
-    readFaceIdSetting,
-    writeFaceIdSetting,
-} from './face-id-setting-storage';
-import { localAuthentication } from './local-authentication';
+    addSnapshotListener,
+    getFaceIdLockSnapshot,
+    removeSnapshotListener,
+    updateFaceIdLock,
+} from './lock-snapshot';
 
-export interface FaceIdLockSnapshot {
-    enabled: boolean;
-    locked: boolean;
-    covered: boolean;
-    failure: LockFailure | null;
-}
-
-const coldStartLocked =
-    localAuthentication !== null &&
-    isFeatureEnabled('faceId') &&
-    readFaceIdSetting();
-let snapshot: FaceIdLockSnapshot = {
-    enabled: coldStartLocked,
-    locked: coldStartLocked,
-    covered: false,
-    failure: null,
-};
-let systemPromptOpen = false;
 let promptedThisLock = false;
 let backgroundedAt: number | null = null;
-let lastStatus: AppStateStatus = AppState.currentState;
-const listeners = new Set<() => void>();
+let lastStatus: AppStateStatus = 'active';
 let stopAppState: (() => void) | null = null;
 
-function update(next: Partial<FaceIdLockSnapshot>): void {
-    snapshot = { ...snapshot, ...next };
-    for (const listener of listeners) {
-        listener();
-    }
-}
-
 function promptOnceInForeground(): void {
-    if (promptedThisLock || !snapshot.locked) {
+    if (promptedThisLock || !getFaceIdLockSnapshot().locked) {
         return;
     }
     if (AppState.currentState === 'background') {
@@ -65,37 +37,35 @@ function leave(status: AppStateStatus): void {
     if (status === 'background') {
         backgroundedAt ??= Date.now();
     }
-    if (snapshot.enabled) {
-        update({ covered: true });
+    if (getFaceIdLockSnapshot().enabled) {
+        updateFaceIdLock({ covered: true });
     }
 }
 
 function lock(): void {
     promptedThisLock = false;
-    update({ locked: true, covered: false, failure: null });
+    updateFaceIdLock({ locked: true, covered: false, failure: null });
     promptOnceInForeground();
 }
 
 function returnToForeground(): void {
     const awayFrom = backgroundedAt;
     backgroundedAt = null;
-    if (!snapshot.enabled) {
+    const { enabled, locked } = getFaceIdLockSnapshot();
+    if (!enabled) {
         return;
     }
-    if (
-        awayFrom !== null &&
-        (snapshot.locked || isAwayTooLong(awayFrom, Date.now()))
-    ) {
+    if (awayFrom !== null && (locked || isAwayTooLong(awayFrom, Date.now()))) {
         lock();
         return;
     }
-    update({ covered: false });
+    updateFaceIdLock({ covered: false });
     promptOnceInForeground();
 }
 
 function onAppStateChange(status: AppStateStatus): void {
     lastStatus = status;
-    if (systemPromptOpen) {
+    if (isSystemPromptOpen()) {
         return;
     }
     if (status === 'active') {
@@ -111,30 +81,8 @@ function catchUpWithAppState(): void {
     }
 }
 
-async function authenticate(
-    options: LocalAuthenticationOptions,
-): Promise<LockFailure | null> {
-    if (!localAuthentication) {
-        return 'unavailable';
-    }
-    systemPromptOpen = true;
-    try {
-        const result = await localAuthentication.authenticateAsync(options);
-        return result.success ? null : toLockFailure(result.error);
-    } catch (error) {
-        reportError(error);
-        return 'error';
-    } finally {
-        systemPromptOpen = false;
-    }
-}
-
-export function getFaceIdLockSnapshot(): FaceIdLockSnapshot {
-    return snapshot;
-}
-
 export function subscribeFaceIdLock(listener: () => void): () => void {
-    listeners.add(listener);
+    addSnapshotListener(listener);
     if (!stopAppState) {
         const subscription = AppState.addEventListener(
             'change',
@@ -144,8 +92,7 @@ export function subscribeFaceIdLock(listener: () => void): () => void {
     }
     promptOnceInForeground();
     return () => {
-        listeners.delete(listener);
-        if (listeners.size > 0) {
+        if (removeSnapshotListener(listener) > 0) {
             return;
         }
         stopAppState?.();
@@ -154,11 +101,11 @@ export function subscribeFaceIdLock(listener: () => void): () => void {
 }
 
 export async function unlockFaceIdLock(): Promise<void> {
-    if (systemPromptOpen || !snapshot.locked) {
+    if (isSystemPromptOpen() || !getFaceIdLockSnapshot().locked) {
         return;
     }
     const failure = await authenticate(UNLOCK_OPTIONS);
-    update(
+    updateFaceIdLock(
         failure
             ? { failure }
             : { locked: false, covered: false, failure: null },
@@ -169,7 +116,7 @@ export async function unlockFaceIdLock(): Promise<void> {
 export async function setFaceIdLockEnabled(
     enabled: boolean,
 ): Promise<LockFailure | null> {
-    if (systemPromptOpen || enabled === snapshot.enabled) {
+    if (isSystemPromptOpen() || enabled === getFaceIdLockSnapshot().enabled) {
         return null;
     }
     const failure = await authenticate(
@@ -177,7 +124,7 @@ export async function setFaceIdLockEnabled(
     );
     if (!failure) {
         writeFaceIdSetting(enabled);
-        update({ enabled });
+        updateFaceIdLock({ enabled });
     }
     catchUpWithAppState();
     return failure;

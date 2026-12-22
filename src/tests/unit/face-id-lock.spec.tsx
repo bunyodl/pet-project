@@ -14,7 +14,8 @@ import {
     unlockFaceIdLock,
 } from '@/features/face-id-lock/model/lock-store';
 
-type LockStore = typeof import('@/features/face-id-lock/model/lock-store');
+type LockStore = typeof import('@/features/face-id-lock/model/lock-store') &
+    typeof import('@/features/face-id-lock/model/lock-snapshot');
 type LocalAuthentication = typeof import('expo-local-authentication');
 
 interface ColdStart {
@@ -57,7 +58,10 @@ function coldStartWithSettingOn(nativeModule: boolean): ColdStart {
             },
         );
         loaded.authenticate = jest.mocked(lib.authenticateAsync);
-        loaded.store = require('@/features/face-id-lock/model/lock-store');
+        loaded.store = {
+            ...require('@/features/face-id-lock/model/lock-store'),
+            ...require('@/features/face-id-lock/model/lock-snapshot'),
+        };
     });
     jest.dontMock('@/features/face-id-lock/model/face-id-setting-storage');
     jest.dontMock('@/features/face-id-lock/model/local-authentication');
