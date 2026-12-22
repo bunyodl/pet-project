@@ -1,9 +1,11 @@
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView } from 'react-native';
 
 import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { FighterHero } from '@/widgets/fighter-hero';
+import { FighterHistory } from '@/widgets/fighter-history';
 import { FighterOverview } from '@/widgets/fighter-overview';
 import { FighterRecordCard } from '@/widgets/fighter-record-card';
+import { FighterStats } from '@/widgets/fighter-stats';
 
 import { useRecordRecentView } from '@/features/recently-viewed';
 
@@ -60,8 +62,10 @@ export function FighterScreen({ details, refetch }: FighterScreenProps) {
                                 record={record}
                             />
                         ),
-                        fights: <View />,
-                        stats: <View />,
+                        fights: (
+                            <FighterHistory details={details} record={record} />
+                        ),
+                        stats: <FighterStats record={record} />,
                     }}
                 />
             </ScrollView>
