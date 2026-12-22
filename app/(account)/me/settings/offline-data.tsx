@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { SettingsOfflineDataView } from '@/views/settings-offline-data';
 
 export default function MeSettingsOfflineDataRoute() {
-    return <PlaceholderView title="Offline Data" />;
+    return <SettingsOfflineDataView />;
 }

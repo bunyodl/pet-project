@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { SettingsUnitsView } from '@/views/settings-units';
 
 export default function MeSettingsUnitsRoute() {
-    return <PlaceholderView title="Units" />;
+    return <SettingsUnitsView />;
 }
