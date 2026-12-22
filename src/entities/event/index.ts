@@ -17,21 +17,13 @@ export {
     getEventDateTime,
 } from './lib/format-event-date-time';
 export { formatEventDisplayName } from './lib/format-event-display-name';
-export {
-    formatFightResult,
-    formatFightTitle,
-    formatRoundsLabel,
-} from './lib/format-fight-details';
+export { formatRoundsLabel } from './lib/format-fight-details';
 export { getEventCategory } from './lib/get-event-category';
 export {
     type EventDateParts,
     getEventDateParts,
 } from './lib/get-event-date-parts';
-export {
-    type FightOutcome,
-    getEventFightOutcome,
-    type ResultOutcome,
-} from './lib/get-event-fight-outcome';
+export { getEventFightOutcome } from './lib/get-event-fight-outcome';
 export { groupFightCards } from './lib/group-fight-cards';
 export { isUfcOrganization } from './lib/is-ufc-organization';
 export { isWithinFightweek } from './lib/is-within-fightweek';
