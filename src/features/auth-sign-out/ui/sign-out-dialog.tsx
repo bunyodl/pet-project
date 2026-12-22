@@ -1,13 +1,17 @@
-import { View } from 'react-native';
+import { LogOut } from 'lucide-react-native';
 
-import { SignOutDialogHeader } from '@/features/auth-sign-out/ui/sign-out-dialog-header';
-
+import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
 import {
-    AlertDialog,
     AlertDialogAction,
     AlertDialogCancel,
-    AlertDialogContent,
-} from '@/shared/ui/alert-dialog';
+} from '@/shared/ui/alert-dialog-buttons';
+import {
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogIcon,
+    AlertDialogTitle,
+} from '@/shared/ui/alert-dialog-sections';
 
 type SignOutDialogProps = {
     open: boolean;
@@ -22,25 +26,21 @@ export function SignOutDialog({
 }: SignOutDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent className="gap-3.5 p-6">
-                <SignOutDialogHeader />
-                <View className="mt-1.5 gap-2">
-                    <AlertDialogAction
-                        variant="ink"
-                        size="default"
-                        className="w-full flex-none"
-                        onPress={onConfirm}
-                    >
+            <AlertDialogContent variant="designed">
+                <AlertDialogHeader>
+                    <AlertDialogIcon as={LogOut} />
+                    <AlertDialogTitle>Sign Out?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                        Your follows and saved events stay in your account. You
+                        can keep browsing as a guest.
+                    </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogAction onPress={onConfirm}>
                         Sign Out
                     </AlertDialogAction>
-                    <AlertDialogCancel
-                        shape="default"
-                        className="w-full flex-none rounded-lg"
-                        textClassName="text-body font-medium"
-                    >
-                        Cancel
-                    </AlertDialogCancel>
-                </View>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
     );
