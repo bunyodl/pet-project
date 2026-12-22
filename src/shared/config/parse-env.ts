@@ -1,7 +1,13 @@
 import { z } from 'zod';
 
 import type { AppVariant } from './app-variant';
-import { apiUrl, appVariant, devRoutes, webOrigin } from './env-fields';
+import {
+    apiUrl,
+    appVariant,
+    devRoutes,
+    sentryDsn,
+    webOrigin,
+} from './env-fields';
 import { hostOf } from './https-url';
 
 export interface Env {
@@ -9,6 +15,7 @@ export interface Env {
     EXPO_PUBLIC_WEB_ORIGIN: string;
     EXPO_PUBLIC_APP_VARIANT: AppVariant;
     EXPO_PUBLIC_DEV_ROUTES: boolean;
+    EXPO_PUBLIC_SENTRY_DSN: string | undefined;
 }
 
 const PRODUCTION_API_HOST = 'api.greyball.com';
@@ -25,6 +32,7 @@ const envSchema = z
         EXPO_PUBLIC_WEB_ORIGIN: webOrigin,
         EXPO_PUBLIC_APP_VARIANT: appVariant,
         EXPO_PUBLIC_DEV_ROUTES: devRoutes,
+        EXPO_PUBLIC_SENTRY_DSN: sentryDsn,
     })
     .superRefine(
         (env, ctx) => {

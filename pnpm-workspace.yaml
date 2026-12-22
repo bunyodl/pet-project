@@ -7,8 +7,11 @@ nodeLinker: hoisted
 # npm_config_build_from_source=true, so it is denied rather than allowed.
 # lefthook's postinstall only runs `lefthook install` (writes git hooks);
 # denied here, GM-003 decides how hooks get installed.
+# @sentry/cli's postinstall only downloads its binary from Sentry's CDN when the
+# platform package (@sentry/cli-<os>-<arch>, an optional dependency) is missing.
 allowBuilds:
   '@parcel/watcher': false
+  '@sentry/cli': false
   lefthook: false
 # Fixed versions for advisories in build and test tooling, pulled in by Jest,
 # Expo's build tooling and react-native-svg:

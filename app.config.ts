@@ -92,13 +92,24 @@ function withVariantImages(
     };
 }
 
+const SENTRY_PLUGIN = '@sentry/react-native/expo';
+
+function withCrashReporting(config: Partial<ExpoConfig>): Partial<ExpoConfig> {
+    if (!process.env.EXPO_PUBLIC_SENTRY_DSN) {
+        return config;
+    }
+    return { ...config, plugins: [...(config.plugins ?? []), SENTRY_PLUGIN] };
+}
+
 export default ({ config }: ConfigContext): ExpoConfig => {
     const { slug } = config;
     if (!slug) {
         throw new Error('app.json must set expo.slug');
     }
     const variant = VARIANTS[readVariant()];
-    const base = withVariantImages(config, variant.iconSuffix);
+    const base = withCrashReporting(
+        withVariantImages(config, variant.iconSuffix),
+    );
 
     return {
         ...base,
