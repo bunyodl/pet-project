@@ -1,6 +1,7 @@
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 import { dehydrate, type Query, type QueryClient } from '@tanstack/react-query';
 import type {
+    PersistedClient,
     Persister,
     PersistQueryClientProviderProps,
 } from '@tanstack/react-query-persist-client';
@@ -12,9 +13,38 @@ import { queryCacheStorage } from '@/shared/lib/offline/storage';
 
 export const CACHE_SCHEMA_VERSION = '1';
 export const QUERY_CACHE_STORAGE_KEY = 'greyball-query-cache';
+export const QUERY_CACHE_MAX_CHARS = 4_000_000;
 const KEEP_PAGES_STORAGE_KEY = 'greyball.keep-pages-offline';
+const USER_DATA_ROOTS: unknown[] = ['user', 'prediction'];
 
-const serialize = JSON.stringify;
+type SavedQuery = PersistedClient['clientState']['queries'][number];
+
+function oldestPublicFirst(a: SavedQuery, b: SavedQuery): number {
+    const userA = USER_DATA_ROOTS.includes(a.queryKey[0]);
+    const userB = USER_DATA_ROOTS.includes(b.queryKey[0]);
+    if (userA !== userB) return userA ? 1 : -1;
+    return a.state.dataUpdatedAt - b.state.dataUpdatedAt;
+}
+
+function serialize(client: PersistedClient): string {
+    const full = JSON.stringify(client);
+    if (full.length <= QUERY_CACHE_MAX_CHARS) return full;
+    const { queries } = client.clientState;
+    const dropped = new Set<SavedQuery>();
+    let size = full.length;
+    for (const query of [...queries].sort(oldestPublicFirst)) {
+        if (size <= QUERY_CACHE_MAX_CHARS) break;
+        dropped.add(query);
+        size -= JSON.stringify(query).length + 1;
+    }
+    return JSON.stringify({
+        ...client,
+        clientState: {
+            ...client.clientState,
+            queries: queries.filter(query => !dropped.has(query)),
+        },
+    });
+}
 
 export function getCacheBuster(): string {
     return `${Constants.expoConfig?.version ?? 'unknown'}-${CACHE_SCHEMA_VERSION}`;

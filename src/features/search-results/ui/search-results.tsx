@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { useIsOnline } from '@/shared/hooks/use-is-online';
+import { track } from '@/shared/lib/analytics/analytics';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { FilterChips } from '@/shared/ui/filter-chips';
@@ -26,6 +27,9 @@ export function SearchResults({ query, pending, onOpen }: SearchResultsProps) {
     const results = useSearchResults({ query, scope });
     const loading = pending || results.isLoading;
     const hasRows = results.rows.length > 0;
+    const resultCount = results.rows.filter(
+        row => row.type === 'result',
+    ).length;
 
     return (
         <View className="flex-1">
@@ -59,7 +63,10 @@ export function SearchResults({ query, pending, onOpen }: SearchResultsProps) {
                     hasNextPage={results.hasNextPage}
                     isFetchingNextPage={results.isFetchingNextPage}
                     fetchNextPage={results.fetchNextPage}
-                    onOpen={onOpen}
+                    onOpen={() => {
+                        track('search', { scope, result_count: resultCount });
+                        onOpen();
+                    }}
                 />
             ) : !online ? (
                 <SearchOffline onRetry={results.retry} />

@@ -37,3 +37,16 @@ export const devRoutes = z
     .enum(['', '0', '1'], { error: 'must be 1, 0 or unset' })
     .optional()
     .transform(value => value === '1');
+
+const SENTRY_DSN =
+    /^https:\/\/[a-z0-9]+@[a-z0-9.-]+(?::\d{1,5})?(?:\/[^\s?#]*)?\/\d+$/;
+
+export const sentryDsn = z
+    .union([
+        z.literal(''),
+        z.string().regex(SENTRY_DSN, {
+            error: 'must be a Sentry DSN (https://<key>@<host>/<project id>)',
+        }),
+    ])
+    .optional()
+    .transform(value => (value === '' ? undefined : value));

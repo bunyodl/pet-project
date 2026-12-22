@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 
 import type { SavedEvent } from '@/shared/api/mock/saved/saved-event';
 import { routes } from '@/shared/config/routes';
+import { track } from '@/shared/lib/analytics/analytics';
 import { showToast } from '@/shared/ui/show-toast';
 
 import { savedEventsKeys } from '../query-keys';
@@ -45,6 +46,7 @@ export function useSaveEvent(summary: SavedEventSummary) {
 
         queryClient.setQueryData(queryKey, next);
         await writeSavedEvents(scope, next);
+        if (!wasSaved) track('event_saved', {});
         if (!wasSaved) await showFirstSaveToast();
     }
 

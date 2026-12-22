@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { WrappedShareView } from '@/views/wrapped-share';
 
 export default function WrappedShareRoute() {
-    return <PlaceholderView title="Wrapped Share" />;
+    return <WrappedShareView />;
 }

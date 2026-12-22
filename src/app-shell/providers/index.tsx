@@ -5,6 +5,9 @@ import { Uniwind } from 'uniwind';
 
 import { LevelUpWatch } from '@/widgets/recap-level-up-watch';
 
+import { isCrashReportingOn } from '@/shared/lib/crash-reporting/crash-reporting';
+
+import { CrashUserSync } from './crash-user-sync';
 import { FontsProvider } from './fonts-provider';
 import { OverlayProvider } from './overlay-provider';
 import { QueryProvider } from './query-provider';
@@ -25,6 +28,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
                                 <OverlayProvider>
                                     {children}
                                     <LevelUpWatch />
+                                    {isCrashReportingOn() ? (
+                                        <CrashUserSync />
+                                    ) : null}
                                 </OverlayProvider>
                             </SessionProvider>
                         </QueryProvider>
