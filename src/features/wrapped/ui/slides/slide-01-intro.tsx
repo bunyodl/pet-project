@@ -19,7 +19,7 @@ export function SlideIntro({ year }: WrappedSlideProps) {
                 <Logo variant="white-g" height={LOGO_HEIGHT} />
             </WrappedEntrance>
             <WrappedEntrance kind="pop" delay={0.4}>
-                <Text className="font-display text-on-dark text-[120px] leading-[0.95] tracking-[-3px]">
+                <Text className="font-display text-on-dark leading-numeral text-[120px] tracking-[-3px]">
                     {String(year.year)}
                 </Text>
             </WrappedEntrance>

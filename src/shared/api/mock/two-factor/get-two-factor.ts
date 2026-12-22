@@ -12,8 +12,18 @@ import {
 import {
     buildOtpauthUri,
     createSetupKey,
+    decodeSetupKey,
     formatSetupKey,
 } from '@/shared/api/mock/two-factor/setup-key';
+import {
+    deletePendingSetupKey,
+    deleteSetupKey,
+    readPendingSetupKey,
+    readSetupKey,
+    writePendingSetupKey,
+    writeSetupKey,
+} from '@/shared/api/mock/two-factor/setup-key-storage';
+import { isValidTotp } from '@/shared/api/mock/two-factor/totp';
 import {
     createTrustedDevices,
     thisDeviceName,
@@ -30,12 +40,20 @@ import {
 import { withLatency } from '@/shared/api/mock/with-latency';
 import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
 
-const ACCEPTED_CODE = '123456';
+const TEST_CODE = '123456';
 
 function requireMock(): void {
     if (getFeatureSource('twoFactor') !== 'mock') {
         throw new Error('Two-factor has no API yet.');
     }
+}
+
+function isAuthenticatorCode(code: string, setupKey: string | null): boolean {
+    return (
+        code === TEST_CODE ||
+        (setupKey !== null &&
+            isValidTotp(decodeSetupKey(setupKey), code, Date.now()))
+    );
 }
 
 export async function getTwoFactorStatus(
@@ -50,6 +68,7 @@ export async function startEnrollment(
 ): Promise<TwoFactorEnrollment> {
     requireMock();
     const key = createSetupKey();
+    await writePendingSetupKey(key);
     return {
         setupKey: formatSetupKey(key),
         otpauthUri: buildOtpauthUri(email, key),
@@ -62,7 +81,15 @@ export async function verifyCode(
 ): Promise<boolean> {
     requireMock();
     await withLatency(null);
-    if (code !== ACCEPTED_CODE) return false;
+    const pendingKey = await readPendingSetupKey();
+    const setupKey = pendingKey ?? (await readSetupKey(userId));
+    if (!isAuthenticatorCode(code, setupKey)) {
+        return false;
+    }
+    if (pendingKey !== null) {
+        await writeSetupKey(userId, pendingKey);
+        await deletePendingSetupKey();
+    }
     const current = await readStatus(userId);
     if (!current.enabled) {
         await writeBackupCodes(userId, createSeedBackupCodes());
@@ -121,12 +148,13 @@ export async function turnOffTwoFactor(
     await withLatency(null);
     const backup = normalizeBackupCode(code);
     const accepted =
-        code === ACCEPTED_CODE ||
+        isAuthenticatorCode(code, await readSetupKey(userId)) ||
         (await readBackupCodes(userId)).some(
             unused => normalizeBackupCode(unused) === backup,
         );
     if (!accepted) return false;
     await writeStatus(userId, STATUS_OFF);
     await deleteBackupCodes(userId);
+    await deleteSetupKey(userId);
     return true;
 }
