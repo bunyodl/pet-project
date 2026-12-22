@@ -1,0 +1,51 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+import type {
+    FighterSide,
+    Margin,
+    RoundScoringState,
+} from '@/shared/api/mock/round-scoring/round-scoring';
+import {
+    readRoundCards,
+    writeRoundCards,
+} from '@/shared/api/mock/round-scoring/round-scoring-store';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+
+import { setRoundScore } from '../../lib/set-round-score';
+import { roundScoringKeys } from '../query-keys';
+
+type LockRoundInput = {
+    round: number;
+    winner: FighterSide;
+    margin: Margin;
+};
+
+export function useLockRound(fightId: number, state: RoundScoringState) {
+    const queryClient = useQueryClient();
+    const { data: user } = useGetCurrentUser();
+    const scope = user?.id ?? '';
+
+    return useMutation({
+        mutationFn: async ({ round, winner, margin }: LockRoundInput) => {
+            const cards = await readRoundCards(scope);
+            const saved = cards[String(fightId)] ?? [];
+            const next = {
+                ...cards,
+                [fightId]: setRoundScore(
+                    saved,
+                    { round, winner, margin, scoredLive: true },
+                    {
+                        endedRounds: state.endedRounds,
+                        nextRoundStartsAt: state.nextRoundStartsAt,
+                        now: Date.now(),
+                    },
+                ),
+            };
+            await writeRoundCards(scope, next);
+            return next;
+        },
+        onSuccess: cards => {
+            queryClient.setQueryData(roundScoringKeys.cards(scope), cards);
+        },
+    });
+}
