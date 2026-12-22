@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { ExploreFightersView } from '@/views/explore-fighters';
 
 export default function ExploreFightersRoute() {
-    return <PlaceholderView title="Explore Fighters" />;
+    return <ExploreFightersView />;
 }
