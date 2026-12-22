@@ -113,7 +113,7 @@ function DialogCloseButton() {
         <DialogPrimitive.Close asChild>
             <Pressable
                 aria-label="Close"
-                hitSlop={12}
+                hitSlop={14}
                 className="absolute top-4 right-4 opacity-70 active:opacity-100"
             >
                 <Icon as={X} className="size-4 shrink-0" />

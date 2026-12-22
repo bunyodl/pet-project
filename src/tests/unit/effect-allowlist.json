@@ -15,6 +15,7 @@
     "src/views/launch/model/hooks/use-mark-intro-seen-on-exit.ts": 1,
     "src/views/onboarding/model/hooks/use-octagon-floor.ts": 1,
     "src/views/search/model/hooks/use-debounce.ts": 1,
+    "src/widgets/home-featured-event/model/hooks/use-stage-announcement.ts": 1,
     "src/widgets/navigation-progress/ui/navigation-progress.tsx": 1,
     "src/widgets/recap-level-up-watch/model/hooks/use-level-up-moment-effects.ts": 1
 }

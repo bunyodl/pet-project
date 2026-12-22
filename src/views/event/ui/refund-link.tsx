@@ -17,6 +17,7 @@ export function RefundLink({
     return (
         <Pressable
             role="link"
+            hitSlop={2}
             onPress={() => void openLink(ticketingURI)}
             className="min-h-10 flex-row items-center gap-1.5 active:opacity-70"
         >

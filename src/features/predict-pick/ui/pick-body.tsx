@@ -7,6 +7,7 @@ import {
 } from '@/entities/prediction';
 
 import { track } from '@/shared/lib/analytics/analytics';
+import { announce } from '@/shared/lib/announce';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import { buildAgreementLine } from '../lib/build-agreement-line';
@@ -58,13 +59,16 @@ export function PickBody({
     const saved = picks.find(({ fightId }) => fightId === fight.id);
     const draft = usePickDraft(saved, initialChoice);
     const { choice, locked } = draft;
+    const pickLine = buildPickLine(fight, choice);
     const { submit, pending } = useSubmitPick({
         fightId: fight.id,
         saved,
         vibration: settings.vibration,
-        onLocked: draft.markLocked,
+        onLocked: () => {
+            draft.markLocked();
+            announce(`Locked in: ${pickLine}`);
+        },
     });
-    const pickLine = buildPickLine(fight, choice);
     const lockAt =
         getPredictionLockDate(event.startsAt, event.time)?.getTime() ?? null;
     const next = findNextBout({

@@ -1,0 +1,3 @@
+export const MAX_FONT_SIZE_MULTIPLIER = 1.3;
+export const FIXED_BOX_FONT_SIZE_MULTIPLIER = 1.1;
+export const ANNOUNCE_REPEAT_MS = 1000;

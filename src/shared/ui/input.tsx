@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { TextInput } from 'react-native';
 
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
 import { cn } from '@/shared/lib/class-names/cn';
 
 type InputProps = React.ComponentProps<typeof TextInput> & {
@@ -26,6 +27,7 @@ function Input({
 
     return (
         <TextInput
+            maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER}
             editable={disabled ? false : editable}
             placeholderTextColorClassName="accent-text-muted"
             selectionColorClassName="accent-primary"

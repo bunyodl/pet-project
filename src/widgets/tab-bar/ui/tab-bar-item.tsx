@@ -7,6 +7,7 @@ import Animated, {
 
 import type { Tab } from '@/widgets/tab-bar/config/tabs';
 
+import { FIXED_BOX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
@@ -51,6 +52,7 @@ export function TabBarItem({ tab, isActive, onPress }: TabBarItemProps) {
                     stroke="light"
                 />
                 <Text
+                    maxFontSizeMultiplier={FIXED_BOX_FONT_SIZE_MULTIPLIER}
                     className={cn(
                         'text-tab-label',
                         isActive

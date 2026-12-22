@@ -38,7 +38,8 @@ function ServerErrorEmptyState({
             ) : null}
             <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Copy error code"
+                accessibilityLabel={`Copy error code ${errorCode}`}
+                hitSlop={{ top: 8, bottom: 17 }}
                 onPress={copyCode}
             >
                 <Text className="text-caption text-text-muted text-center">

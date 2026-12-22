@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { FIXED_BOX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
@@ -63,6 +64,7 @@ function DateTile({ month, day, size, className }: DateTileProps) {
             ) : (
                 <Text
                     numberOfLines={1}
+                    maxFontSizeMultiplier={FIXED_BOX_FONT_SIZE_MULTIPLIER}
                     className="text-on-dark text-micro text-center leading-[1.1] font-bold"
                 >
                     {`${month} ${day}`}
