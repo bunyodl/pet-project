@@ -1,10 +1,9 @@
 import { exists } from '@/features/profile-settings/lib/exists';
 import { includes } from '@/features/profile-settings/lib/includes';
 
+import { safeTrim } from '@/entities/event/lib/safe-trim';
 import { getOrdinalSuffix } from '@/entities/fighter/lib/get-ordinal-suffix';
 import { pluralize } from '@/entities/fighter/lib/pluralize';
-
-import { safeTrim } from '@/shared/lib/strings/safe-trim';
 
 describe('getOrdinalSuffix', () => {
     it.each([

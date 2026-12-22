@@ -2,7 +2,8 @@ import type { FightDetailsResponse } from '@/entities/fighter';
 
 import { formatFightTime } from '@/shared/lib/strings/format-fight-time';
 import { formatResultLead } from '@/shared/lib/strings/format-result-lead';
-import { safeTrim } from '@/shared/lib/strings/safe-trim';
+
+import { safeTrim } from './safe-trim';
 
 export function formatFightResult(fight: FightDetailsResponse): string {
     const formattedTime = formatFightTime(
