@@ -5,6 +5,7 @@ import { clearNotificationSettings } from '@/shared/api/mock/notification-settin
 import { forgetTrust } from '@/shared/api/mock/sign-in-code/trusted-devices';
 import { deleteBackupCodes } from '@/shared/api/mock/two-factor/backup-codes-storage';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
+import type { SessionUser } from '@/shared/lib/session/auth-types';
 
 const FAVOURITES_KEY = 'greyball.favourites';
 
@@ -15,11 +16,7 @@ const USER_KEYS_IN_QUERY_CACHE_STORAGE = [
     (userId: string) => `greyball.profile-extras.${userId}`,
 ];
 
-interface DeletedUser {
-    id: string;
-    email: string;
-    username?: string | null;
-}
+type DeletedUser = Pick<SessionUser, 'id' | 'email' | 'username'>;
 
 export async function clearLocalUserData({
     id: userId,

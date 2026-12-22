@@ -68,8 +68,8 @@ function AlertDialogContent({
     const closeOnScrimPress = designed && !destructive;
 
     return (
-        <AlertDialogLookContext.Provider value={{ variant, destructive }}>
-            <AlertDialogPortal hostName={portalHost}>
+        <AlertDialogPortal hostName={portalHost}>
+            <AlertDialogLookContext.Provider value={{ variant, destructive }}>
                 <AlertDialogOverlay
                     onPress={
                         closeOnScrimPress
@@ -104,8 +104,8 @@ function AlertDialogContent({
                         )}
                     </AlertDialogPrimitive.Content>
                 </AlertDialogOverlay>
-            </AlertDialogPortal>
-        </AlertDialogLookContext.Provider>
+            </AlertDialogLookContext.Provider>
+        </AlertDialogPortal>
     );
 }
 
