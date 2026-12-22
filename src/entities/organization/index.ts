@@ -25,6 +25,3 @@ export type {
     OrganizationEventResponse,
 } from './types/organization-event-responses.type';
 export type { OrganizationMediaLinkResponse } from './types/organization-media-link-response.type';
-export { OrganizationEventsSlider } from './ui/organization-events-slider';
-export { OrganizationHeader } from './ui/organization-header';
-export { OrganizationUpcomingEventsSlider } from './ui/organization-upcoming-events-slider';

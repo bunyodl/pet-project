@@ -1,10 +1,17 @@
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import type { FollowKind } from '@/shared/api/mock/follow/follow';
 import { useFeature } from '@/shared/hooks/use-feature';
 import { cn } from '@/shared/lib/class-names/cn';
-import { FollowButton } from '@/shared/ui/follow-button';
-import { FollowOrgPrompt } from '@/shared/ui/follow-org-prompt';
+import {
+    FollowButton,
+    type FollowButtonProps,
+} from '@/shared/ui/follow-button';
+import {
+    FollowOrgPrompt,
+    type FollowOrgPromptProps,
+} from '@/shared/ui/follow-org-prompt';
 
 import {
     type FollowGuard,
@@ -20,6 +27,9 @@ type FollowActionProps = {
     avatarUri: string | null;
     size: 'profile' | 'list';
     guard: FollowGuard;
+    buttonVariant?: FollowButtonProps['variant'];
+    promptVariant?: FollowOrgPromptProps['variant'];
+    beside?: ReactNode;
     className?: string;
 };
 
@@ -31,6 +41,9 @@ export function FollowAction({
     avatarUri,
     size,
     guard,
+    buttonVariant,
+    promptVariant,
+    beside,
     className,
 }: FollowActionProps) {
     const { enabled } = useFeature('follow');
@@ -40,19 +53,32 @@ export function FollowAction({
         guard,
     );
 
-    if (!enabled) return null;
+    if (!enabled && !beside) return null;
+
+    const button = (
+        <FollowButton
+            size={size}
+            variant={buttonVariant}
+            following={action.following}
+            queued={action.queued}
+            label={`${action.following ? 'Following' : 'Follow'} ${name}`}
+            onPress={action.press}
+        />
+    );
 
     return (
         <View className={cn('gap-3', className)}>
-            <FollowButton
-                size={size}
-                following={action.following}
-                queued={action.queued}
-                label={`${action.following ? 'Following' : 'Follow'} ${name}`}
-                onPress={action.press}
-            />
+            {beside ? (
+                <View className="flex-row gap-2.5">
+                    {enabled ? <View className="flex-1">{button}</View> : null}
+                    {beside}
+                </View>
+            ) : (
+                button
+            )}
             {action.asking ? (
                 <FollowOrgPrompt
+                    variant={promptVariant}
                     name={name}
                     onTurnOn={action.turnOn}
                     onDismiss={action.dismiss}
