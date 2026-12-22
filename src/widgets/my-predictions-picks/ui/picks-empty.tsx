@@ -30,7 +30,7 @@ export function PicksEmpty({ tab, status, onRetry }: PicksEmptyProps) {
         );
     }
     if (status === 'error' || status === 'offline') {
-        return <PicksError offline={status === 'offline'} onRetry={onRetry} />;
+        return <PicksError onRetry={onRetry} />;
     }
     if (tab === 'active') {
         return (

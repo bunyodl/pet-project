@@ -3,7 +3,6 @@
     "leavingRelativeImports": [],
     "missingRoots": [],
     "unusedBarrelExports": [
-        "src/features/auth-google: ConnectedAccounts",
-        "src/widgets/route-error: RouteErrorView"
+        "src/features/auth-google: ConnectedAccounts"
     ]
 }

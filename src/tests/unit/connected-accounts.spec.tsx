@@ -1,11 +1,12 @@
 import { onlineManager } from '@tanstack/react-query';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { toast } from 'sonner-native';
+import { WifiOff } from 'lucide-react-native';
 
 import { ConnectedAccounts } from '@/features/auth-google';
 
 import { enabledFeatures } from '@/shared/config/feature-flags/enabled-features';
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
@@ -14,7 +15,7 @@ jest.mock('expo-router', () => ({
     router: { setParams: jest.fn() },
     useLocalSearchParams: () => ({}),
 }));
-jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
+jest.mock('@/shared/ui/show-toast', () => ({ showToast: jest.fn() }));
 
 const LIST = jsonFixture('user/auth-list-accounts/constructed-google-only');
 
@@ -83,7 +84,10 @@ describe('ConnectedAccounts', () => {
 
             await fireEvent.press(screen.getByText('Disconnect'));
 
-            expect(toast.error).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE);
+            expect(showToast).toHaveBeenCalledWith({
+                message: OFFLINE_ACTION_MESSAGE,
+                icon: WifiOff,
+            });
             expect(api.callsTo('POST', '/auth/unlink-account')).toHaveLength(0);
         });
     });

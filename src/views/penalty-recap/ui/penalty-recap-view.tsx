@@ -1,9 +1,10 @@
 import { View } from 'react-native';
 
+import { ServerErrorView } from '@/widgets/server-error';
+
 import { usePenalties } from '@/features/xp-penalties';
 
 import { ScreenEnter } from '@/shared/ui/screen-enter';
-import { ServerErrorEmptyState } from '@/shared/ui/server-error-empty-state';
 
 import { PenaltyRecapScreen } from './penalty-recap-screen';
 import { RecapSkeleton } from './recap-skeleton';
@@ -18,12 +19,10 @@ export function PenaltyRecapView() {
             ) : (
                 <View className="bg-background flex-1">
                     {penalties.isError ? (
-                        <View className="flex-1 justify-center">
-                            <ServerErrorEmptyState
-                                errorCode="PENALTIES"
-                                onRetry={() => void penalties.refetch()}
-                            />
-                        </View>
+                        <ServerErrorView
+                            error={penalties.error}
+                            onRetry={() => void penalties.refetch()}
+                        />
                     ) : (
                         <RecapSkeleton />
                     )}

@@ -11,9 +11,14 @@ export function FeaturedOrganizationsError({
     return (
         <Banner
             variant="error"
-            message="Couldn't load organizations."
+            message="Featured Organizations didn't load."
             action={
-                <Button variant="outline" size="sm" onPress={onRetry}>
+                <Button
+                    variant="white"
+                    size="sm"
+                    shape="pill"
+                    onPress={onRetry}
+                >
                     Retry
                 </Button>
             }

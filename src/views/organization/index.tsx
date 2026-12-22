@@ -1,8 +1,11 @@
+import { View } from 'react-native';
+
 import { NotFoundView } from '@/widgets/not-found';
 
 import { useGetOrganizationDetails } from '@/entities/organization';
 
 import { isNotFoundError } from '@/shared/api/handle-api-error';
+import { OfflineUpdatedCaption } from '@/shared/ui/offline-banner';
 
 import { isSettled } from './lib/is-settled';
 import { useOrganizationEvents } from './model/hooks/use-organization-events';
@@ -17,14 +20,20 @@ export function OrganizationPage({ slug }: { slug: string }) {
 
     if (organizationDetails && isSettled(scheduled) && isSettled(past)) {
         return (
-            <OrganizationScreen
-                slug={slug}
-                details={organizationDetails}
-                scheduled={scheduled.data?.events ?? []}
-                upcomingCount={scheduled.data?.eventsCount}
-                pastCount={past.data?.eventsCount}
-                refetchers={[details.refetch, ...refetchers]}
-            />
+            <View className="flex-1">
+                <OrganizationScreen
+                    slug={slug}
+                    details={organizationDetails}
+                    scheduled={scheduled.data?.events ?? []}
+                    upcomingCount={scheduled.data?.eventsCount}
+                    pastCount={past.data?.eventsCount}
+                    refetchers={[details.refetch, ...refetchers]}
+                />
+                <OfflineUpdatedCaption
+                    updatedAt={details.dataUpdatedAt}
+                    className="py-2"
+                />
+            </View>
         );
     }
 

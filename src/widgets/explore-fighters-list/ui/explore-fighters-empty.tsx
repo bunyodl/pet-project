@@ -21,11 +21,10 @@ export function ExploreFightersEmpty({
             <View className="px-4 pt-5.5">
                 <Banner
                     variant="error"
-                    title="Could not load fighters"
                     message={errorMessage}
                     action={
                         <Button
-                            variant="outline"
+                            variant="white"
                             size="sm"
                             shape="pill"
                             onPress={onRetry}

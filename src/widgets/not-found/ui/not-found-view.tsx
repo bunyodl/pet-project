@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
+import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
@@ -19,7 +20,7 @@ export function NotFoundView() {
                     removed.
                 </Text>
             </View>
-            <Button onPress={() => router.replace('/')}>Go Home</Button>
+            <Button onPress={() => router.replace(routes.home)}>Go Home</Button>
         </View>
     );
 }

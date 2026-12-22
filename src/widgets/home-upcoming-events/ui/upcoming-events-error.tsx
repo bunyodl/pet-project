@@ -12,9 +12,14 @@ export function UpcomingEventsError({ onRetry }: UpcomingEventsErrorProps) {
         <View className="px-4">
             <Banner
                 variant="error"
-                message="Couldn't load upcoming events."
+                message="Upcoming Events didn't load."
                 action={
-                    <Button variant="outline" size="sm" onPress={onRetry}>
+                    <Button
+                        variant="white"
+                        size="sm"
+                        shape="pill"
+                        onPress={onRetry}
+                    >
                         Retry
                     </Button>
                 }
