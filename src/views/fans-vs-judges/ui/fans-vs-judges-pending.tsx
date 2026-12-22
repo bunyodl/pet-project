@@ -1,4 +1,4 @@
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { ScreenHeader } from '@/shared/ui/screen-header';
 import { Skeleton } from '@/shared/ui/skeleton';
@@ -32,11 +32,11 @@ export function FansVsJudgesPending({
                     onRetry={onRetry}
                 />
             ) : (
-                <>
+                <View aria-busy aria-label="Loading Fans vs Judges">
                     <Skeleton className="mt-1.5 h-8 w-56 rounded-sm" />
                     <Skeleton className="mt-4 h-9 w-full rounded-full" />
                     <ViewSkeleton />
-                </>
+                </View>
             )}
         </ScrollView>
     );

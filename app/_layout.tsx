@@ -15,11 +15,14 @@ import { LaunchHost } from '@/views/launch';
 
 import { FaceIdLock } from '@/features/face-id-lock';
 
+import { markStartup } from '@/shared/lib/perf/startup-marks';
+
 export { ErrorBoundary } from '@/app-shell/error';
 
 export const unstable_settings = { anchor: '(site)' };
 
 installGlobalErrorHandler();
+markStartup('jsStart');
 
 export default function RootLayout() {
     return (

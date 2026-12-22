@@ -1,7 +1,7 @@
 import { FlashList } from '@shopify/flash-list';
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
 import { usePredictionSettings } from '@/features/prediction-settings';
@@ -37,6 +37,7 @@ export function MyPredictionsPicks({
             <FlashList
                 data={picks.items}
                 keyExtractor={item => item.key}
+                getItemType={item => item.kind}
                 contentContainerClassName="pb-8"
                 ListHeaderComponent={
                     <View>
@@ -88,8 +89,14 @@ export function MyPredictionsPicks({
                     ) : null
                 }
                 {...endReached}
-                refreshing={picks.refreshing}
-                onRefresh={picks.onRefresh}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={picks.refreshing}
+                        onRefresh={picks.onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
+                    />
+                }
             />
             <PredictSheet {...predictSheet.sheetProps} settings={settings} />
         </>

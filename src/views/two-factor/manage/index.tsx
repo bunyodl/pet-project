@@ -7,7 +7,7 @@ import { StatusCard } from '@/views/two-factor/manage/ui/status-card';
 import { TrustedDevicesGroup } from '@/views/two-factor/manage/ui/trusted-devices-group';
 import { TurnOffLink } from '@/views/two-factor/manage/ui/turn-off-link';
 
-import { TwoFactorOnGate } from '@/features/two-factor';
+import { TwoFactorOnGate, TwoFactorSkeleton } from '@/features/two-factor';
 
 import { BACKUP_CODE_COUNT } from '@/shared/api/mock/two-factor/backup-codes';
 import { routes } from '@/shared/config/routes';
@@ -19,7 +19,7 @@ export function TwoFactorManage() {
     const router = useRouter();
 
     return (
-        <TwoFactorOnGate>
+        <TwoFactorOnGate skeleton={<TwoFactorSkeleton />}>
             {status => (
                 <ScreenEnter>
                     <ScrollView

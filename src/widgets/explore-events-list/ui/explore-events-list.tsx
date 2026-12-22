@@ -1,6 +1,6 @@
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { useRef, useState } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useListEndReached } from '@/shared/hooks/use-list-end-reached';
 import { FilterChips } from '@/shared/ui/filter-chips';
@@ -81,8 +81,14 @@ export function ExploreEventsList() {
                         />
                     }
                     {...endReached}
-                    refreshing={events.refreshing}
-                    onRefresh={events.onRefresh}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={events.refreshing}
+                            onRefresh={events.onRefresh}
+                            tintColorClassName="accent-primary"
+                            colorsClassName="accent-primary"
+                        />
+                    }
                 />
             )}
         </View>

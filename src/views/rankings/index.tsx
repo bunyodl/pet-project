@@ -1,7 +1,8 @@
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { RankingsHeader } from '@/widgets/rankings-header';
 
+import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { FilterChips } from '@/shared/ui/filter-chips';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { Text } from '@/shared/ui/text';
@@ -15,6 +16,7 @@ import { RankingsContent } from './ui/rankings-content';
 export function RankingsView() {
     const { weightClass, selectWeightClass } = useWeightClass();
     const rankings = useRankings(weightClass);
+    const { refreshing, onRefresh } = usePullToRefresh(rankings.refetch);
 
     return (
         <ScreenEnter>
@@ -33,6 +35,14 @@ export function RankingsView() {
                 ranking={rankings.data}
                 isError={rankings.isError}
                 onRetry={rankings.refetch}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
+                    />
+                }
             />
         </ScreenEnter>
     );
