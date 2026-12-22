@@ -37,6 +37,7 @@ export function MyPredictionsPicks({
             <FlashList
                 data={picks.items}
                 keyExtractor={item => item.key}
+                getItemType={item => item.kind}
                 contentContainerClassName="pb-8"
                 ListHeaderComponent={
                     <View>

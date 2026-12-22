@@ -6,6 +6,7 @@ import { Uniwind } from 'uniwind';
 import { LevelUpWatch } from '@/widgets/recap-level-up-watch';
 
 import { isCrashReportingOn } from '@/shared/lib/crash-reporting/crash-reporting';
+import { markStartup } from '@/shared/lib/perf/startup-marks';
 
 import { CrashUserSync } from './crash-user-sync';
 import { FontsProvider } from './fonts-provider';
@@ -18,6 +19,7 @@ const APP_THEME = 'light';
 Uniwind.setTheme(APP_THEME);
 
 export function AppProviders({ children }: { children: ReactNode }) {
+    markStartup('providersMounted');
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>
             <SafeAreaProvider>
