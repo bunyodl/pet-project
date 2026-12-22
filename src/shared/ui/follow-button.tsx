@@ -12,6 +12,7 @@ type FollowButtonProps = {
     following: boolean;
     onPress: () => void;
     size: 'profile' | 'list';
+    variant?: 'primary' | 'ink';
     queued?: boolean;
     label?: string;
     className?: string;
@@ -21,6 +22,7 @@ function FollowButton({
     following,
     onPress,
     size,
+    variant = 'primary',
     queued = false,
     label,
     className,
@@ -58,7 +60,7 @@ function FollowButton({
     return (
         <Button
             size="xl"
-            variant={following ? 'outline' : 'primary'}
+            variant={following ? 'outline' : variant}
             aria-checked={following}
             aria-label={a11yLabel}
             onPress={onPress}

@@ -22,6 +22,7 @@ type FollowOrgPromptProps = {
     name: string;
     onTurnOn: () => void;
     onDismiss: () => void;
+    variant?: 'default' | 'plain';
     className?: string;
 };
 
@@ -29,8 +30,11 @@ function FollowOrgPrompt({
     name,
     onTurnOn,
     onDismiss,
+    variant = 'default',
     className,
 }: FollowOrgPromptProps) {
+    const plain = variant === 'plain';
+
     if (!isFeatureEnabled('follow')) {
         return null;
     }
@@ -58,8 +62,11 @@ function FollowOrgPrompt({
                 </Pill>
                 <Pill
                     variant="off"
-                    className="h-10"
-                    textClassName="text-body-sm"
+                    className={cn('h-10', plain && 'border-0 bg-transparent')}
+                    textClassName={cn(
+                        'text-body-sm',
+                        plain && 'text-text-secondary font-medium',
+                    )}
                     onPress={onDismiss}
                 >
                     Not Now
