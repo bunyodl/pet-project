@@ -1,5 +1,5 @@
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
-import type { AuthClientError } from '@/shared/lib/session/auth-types';
+import type { AuthResult } from '@/shared/lib/session/auth-types';
 
 export type GoogleFlow = 'signIn' | 'connect' | 'disconnect';
 
@@ -21,11 +21,15 @@ const FALLBACK_MESSAGES: Record<GoogleFlow, string> = {
     disconnect: "We couldn't disconnect Google. Please try again.",
 };
 
-export async function runGoogleAuthCall(
+export function getGoogleFallbackMessage(flow: GoogleFlow): string {
+    return FALLBACK_MESSAGES[flow];
+}
+
+export async function runGoogleAuthCall<T>(
     flow: GoogleFlow,
-    call: () => Promise<{ error: AuthClientError | null }>,
-): Promise<void> {
-    let result: { error: AuthClientError | null };
+    call: () => Promise<AuthResult<T>>,
+): Promise<T> {
+    let result: AuthResult<T>;
     try {
         result = await call();
     } catch {
@@ -41,11 +45,5 @@ export async function runGoogleAuthCall(
             known ?? getAuthErrorMessage(error, FALLBACK_MESSAGES[flow]),
         );
     }
-}
-
-export function getGoogleReturnErrorMessage(
-    code: string,
-    flow: GoogleFlow,
-): string {
-    return GOOGLE_ERROR_MESSAGES[code] ?? FALLBACK_MESSAGES[flow];
+    return result.data;
 }

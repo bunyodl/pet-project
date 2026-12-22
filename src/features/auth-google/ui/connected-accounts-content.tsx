@@ -6,28 +6,24 @@ import { Button } from '@/shared/ui/button';
 import { GoogleIcon } from '@/shared/ui/icons';
 import { Text } from '@/shared/ui/text';
 
-import { useConnectGoogleMutation } from '../model/hooks/use-connect-google-mutation';
 import { useDisconnectGoogleMutation } from '../model/hooks/use-disconnect-google-mutation';
-import { useGoogleReturnError } from '../model/hooks/use-google-return-error';
+import { useLinkGoogleAccount } from '../model/hooks/use-link-google-account';
 import { useOnlineAction } from '../model/hooks/use-online-action';
 
 export function ConnectedAccountsContent() {
     const signInMethods = useSignInMethods();
-    const connect = useConnectGoogleMutation();
+    const connect = useLinkGoogleAccount();
     const disconnect = useDisconnectGoogleMutation();
-    const returnError = useGoogleReturnError('connect');
     const startConnect = useOnlineAction(() => connect.mutate());
     const startDisconnect = useOnlineAction((accountId: string) =>
         disconnect.mutate(accountId),
     );
 
     const google = signInMethods.data?.google;
-    const isRedirecting = connect.isPending || connect.isSuccess;
     const error =
         connect.error?.message ??
         disconnect.error?.message ??
-        signInMethods.error?.message ??
-        (connect.isIdle ? returnError : null);
+        signInMethods.error?.message;
 
     return (
         <View className="flex-col gap-3">
@@ -62,9 +58,9 @@ export function ConnectedAccountsContent() {
                     <Button
                         variant="outline"
                         onPress={startConnect}
-                        disabled={signInMethods.isLoading || isRedirecting}
+                        disabled={signInMethods.isLoading || connect.isPending}
                     >
-                        {isRedirecting ? 'Redirecting...' : 'Connect Google'}
+                        {connect.isPending ? 'Connecting...' : 'Connect Google'}
                     </Button>
                 )}
             </View>
