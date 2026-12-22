@@ -26,6 +26,6 @@ Folder `src/shared/api/mock/`, one folder per feature, named like the feature:
 - `get-<feature>.ts`: the one place that picks mock or real, through `getFeatureSource`. A source that is not `mock` rejects until the API exists.
 - `with-latency.ts` adds a short delay so loading states show.
 - The query hook passes `enabled` from `useFeature` and `meta: { persist: false }`, so mock data never reaches the offline cache.
-- The real hook lives in the feature's slice. `season-leaderboard/` is the worked example (`use-season-leaderboard.ts` only shows the shape).
+- The real hook lives in the feature's slice. `season-leaderboard/` is the worked example (`src/views/leaderboard/model/hooks/use-leaderboard.ts` is its hook).
 
 When the API ships: add the `api` branch in `get-<feature>.ts`, set the registry source to `api`, and delete the mock folder.

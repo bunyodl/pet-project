@@ -7,4 +7,4 @@ Features without an API yet are built against typed mock data, shaped like the f
 - `with-latency.ts` adds a short delay so loading states show.
 - Query hooks pass `enabled` from `useFeature` and `meta: { persist: false }`, so mock data never reaches the offline cache.
 - Worked example: `season-leaderboard/`. When the API ships, add the `api` branch in `get-<feature>.ts`, set the flag to `api`, delete the mock folder.
-- The real hook lives in the feature's slice; `use-season-leaderboard.ts` only shows the shape.
+- The real hook lives in the feature's slice; `src/views/leaderboard/model/hooks/use-leaderboard.ts` is the example.
