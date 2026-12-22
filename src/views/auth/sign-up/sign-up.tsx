@@ -6,6 +6,7 @@ import {
     useSocialProviders,
 } from '@/widgets/social-sign-in';
 
+import { useAppleSignIn } from '@/features/auth-apple';
 import { useGoogleSignIn } from '@/features/auth-google';
 import { SignUpForm } from '@/features/auth-sign-up';
 
@@ -19,6 +20,7 @@ import { SignUpIntro } from './ui/sign-up-intro';
 export function SignUpPage({ header }: { header: ReactNode }) {
     const redirectTo = useRedirectTo();
     const hasSocial = useSocialProviders().length > 0;
+    const onApple = useAppleSignIn(redirectTo);
     const onGoogle = useGoogleSignIn(redirectTo);
 
     return (
@@ -34,6 +36,7 @@ export function SignUpPage({ header }: { header: ReactNode }) {
                         <>
                             <SocialSignInGroup
                                 labelPrefix="Continue with"
+                                onApple={onApple}
                                 onGoogle={onGoogle}
                             />
                             <LabeledDivider label="or sign up with email" />

@@ -116,7 +116,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         slug,
         name: variant.name,
         scheme: variant.scheme,
-        ios: { ...base.ios, bundleIdentifier: variant.identifier },
+        ios: {
+            ...base.ios,
+            bundleIdentifier: variant.identifier,
+            usesAppleSignIn: true,
+        },
         android: { ...base.android, package: variant.identifier },
         runtimeVersion: { policy: 'appVersion' },
         updates: updatesFor(config),
