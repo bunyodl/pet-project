@@ -1,17 +1,7 @@
-export type {
-    GetEventDetailsRequest,
-    GetEventDetailsResponse,
-} from './api/contracts/get-event-details.contract';
+export type { GetEventDetailsResponse } from './api/contracts/get-event-details.contract';
 export type { GetEventFightResponse } from './api/contracts/get-event-fight.contract';
-export type {
-    GetEventsRequest,
-    GetEventsResponse,
-} from './api/contracts/get-events.contract';
 export { fetchEventDetails } from './api/get-event-details.api';
-export { getEventFight } from './api/get-event-fight.api';
 export { getEvents } from './api/get-events.api';
-export { getWatchStreamMediaLink } from './lib/client-links/get-watch-stream-media-link';
-export { findOpenFightIndex } from './lib/find-open-fight-index';
 export {
     formatEventDateTime,
     getEventDateTime,
@@ -19,19 +9,10 @@ export {
 export { formatEventDisplayName } from './lib/format-event-display-name';
 export { formatRoundsLabel } from './lib/format-fight-details';
 export { getEventCategory } from './lib/get-event-category';
-export {
-    type EventDateParts,
-    getEventDateParts,
-} from './lib/get-event-date-parts';
+export { getEventDateParts } from './lib/get-event-date-parts';
 export { getEventFightOutcome } from './lib/get-event-fight-outcome';
 export { groupFightCards } from './lib/group-fight-cards';
-export { isUfcOrganization } from './lib/is-ufc-organization';
 export { isWithinFightweek } from './lib/is-within-fightweek';
-export {
-    EVENT_RESULT_OUTCOME_COLOR_MAP,
-    RESULT_OUTCOME_COLOR_MAP,
-} from './lib/result-outcome-color-map';
-export { useLocalEventDateTime } from './model/hooks/use-event-date-time';
 export { useGetEventDetails } from './model/hooks/use-get-event-details';
 export { useGetEventFight } from './model/hooks/use-get-event-fight';
 export { useGetEventsInfinite } from './model/hooks/use-get-events-infinite';
@@ -40,7 +21,6 @@ export type { EventCardType } from './types/event-card-type.type';
 export type { EventDetailsResponse } from './types/event-details-response.type';
 export type { EventFightCardResponse } from './types/event-fight-card-response.type';
 export type { EventMediaLinkResponse } from './types/event-media-link-response.type';
-export type { EventResultsStatus } from './types/event-results-status.type';
 export type { EventStatus } from './types/event-status.type';
 export type { EventSummaryResponse } from './types/event-summary-response.type';
 export { BoutCard } from './ui/bout-card/bout-card';

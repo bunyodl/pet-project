@@ -11,7 +11,6 @@
     "type-location": [],
     "contract-location": [],
     "name-case": [
-        "src/entities/fighter/types/fighter-stats-card.types.ts",
         "src/entities/prediction/config/picks-tabs.config.ts",
         "src/entities/prediction/config/prediction-tier.config.ts"
     ],

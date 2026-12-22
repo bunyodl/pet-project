@@ -1,6 +1,5 @@
 {
     "files": {
-        "src/entities/fighter/lib/get-country-flag.ts": 270,
         "src/entities/fighter/types/fighting-record-details-response.type.ts": 187,
         "src/shared/api/api-client.ts": 204,
         "src/shared/assets/svg/tier-champion.tsx": 156,
@@ -8,7 +7,6 @@
     },
     "app": {},
     "kit": {
-        "src/shared/ui/accordion.tsx": 163,
         "src/shared/ui/bottom-sheet.tsx": 176,
         "src/shared/ui/button.tsx": 245,
         "src/shared/ui/dialog.tsx": 232,

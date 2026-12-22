@@ -15,14 +15,12 @@ import {
 // Refactor B5: no barrels in shared/.
 const sharedBarrels = [
     'src/shared/ui/icons/index.ts',
-    'src/shared/ui/submit-button/index.ts',
     'src/shared/ui/typography/index.tsx',
 ];
 
 // Refactor B8: break the entity import cycles.
 const entityCrossImports = [
     'event/api/contracts/get-event-fight.contract.ts -> fighter',
-    'event/lib/find-open-fight-index.ts -> fighter',
     'event/lib/format-fight-details.ts -> fighter',
     'event/lib/get-event-fight-outcome.ts -> fighter',
     'event/lib/group-fight-cards.ts -> fighter',
