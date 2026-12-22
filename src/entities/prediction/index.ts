@@ -37,6 +37,7 @@ export {
     refreshEventPredictionStats,
     useGetEventPredictionStats,
 } from './model/hooks/use-get-event-prediction-stats';
+export { useGetFightPredictionStats } from './model/hooks/use-get-fight-prediction-stats';
 export { useGetUserEventPredictions } from './model/hooks/use-get-user-event-predictions';
 export { useGetUserPicks } from './model/hooks/use-get-user-picks';
 export { useGetUserPicksInfinite } from './model/hooks/use-get-user-picks-infinite';
@@ -44,6 +45,7 @@ export { useGetUserPredictionProfile } from './model/hooks/use-get-user-predicti
 export { useUpdatePrediction } from './model/hooks/use-update-prediction';
 export { predictionQueryKeys } from './model/query-keys';
 export type { CommunityPrediction } from './types/community-prediction.type';
+export type { FightPredictionStats } from './types/fight-prediction-stats.type';
 export type { FightPredictionSummary } from './types/fight-prediction-summary.type';
 export type { Prediction } from './types/prediction.type';
 export type { PredictionProfile } from './types/prediction-profile.type';
