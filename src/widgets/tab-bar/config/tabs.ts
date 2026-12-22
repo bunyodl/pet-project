@@ -1,8 +1,13 @@
 import { Calendar, Compass, House, User } from 'lucide-react-native';
 
 import type { FeatureName } from '@/shared/config/feature-flags/registry';
+import { routes } from '@/shared/config/routes';
 
-export type TabHref = '/' | '/events-hub' | '/explore' | '/me';
+export type TabHref =
+    | typeof routes.home
+    | typeof routes.eventsHub
+    | typeof routes.explore.index
+    | typeof routes.me;
 
 export type Tab = {
     href: TabHref;
@@ -13,23 +18,23 @@ export type Tab = {
 };
 
 export const TABS: Tab[] = [
-    { href: '/', route: 'index', label: 'Home', icon: House },
+    { href: routes.home, route: 'index', label: 'Home', icon: House },
     {
-        href: '/events-hub',
+        href: routes.eventsHub,
         route: 'events-hub',
         label: 'Events',
         icon: Calendar,
         feature: 'events',
     },
     {
-        href: '/explore',
+        href: routes.explore.index,
         route: 'explore',
         label: 'Explore',
         icon: Compass,
         feature: 'explore',
     },
     {
-        href: '/me',
+        href: routes.me,
         route: 'me/index',
         label: 'Profile',
         icon: User,

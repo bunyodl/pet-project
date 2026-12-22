@@ -1,26 +1,31 @@
+import type { Href } from 'expo-router';
+
 import type { TabHref } from '@/widgets/tab-bar/config/tabs';
 
-const TAB_PREFIXES: [TabHref, string[]][] = [
-    ['/events-hub', ['/events-hub', '/events', '/fights']],
+import { routes } from '@/shared/config/routes';
+
+const TAB_ROUTES: [TabHref, Href[]][] = [
+    [routes.eventsHub, [routes.eventsHub, routes.event(''), routes.fight('')]],
     [
-        '/explore',
+        routes.explore.index,
         [
-            '/explore',
-            '/fighters',
-            '/organizations',
-            '/rankings',
-            '/leaderboard',
+            routes.explore.index,
+            routes.fighter(''),
+            routes.organization(''),
+            routes.rankings,
+            routes.leaderboard,
         ],
     ],
-    ['/me', ['/me']],
+    [routes.me, [routes.me]],
 ];
+
+const firstSegment = (path: string) => path.split('/')[1];
 
 export function tabForPath(currentPath: string): TabHref | undefined {
     const path = currentPath.split('?')[0] ?? currentPath;
-    if (path === '/') return '/';
-    return TAB_PREFIXES.find(([, prefixes]) =>
-        prefixes.some(
-            prefix => path === prefix || path.startsWith(`${prefix}/`),
-        ),
+    if (path === routes.home) return routes.home;
+    const segment = firstSegment(path);
+    return TAB_ROUTES.find(([, hrefs]) =>
+        hrefs.some(href => firstSegment(String(href)) === segment),
     )?.[0];
 }
