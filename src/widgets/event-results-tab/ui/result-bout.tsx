@@ -1,10 +1,9 @@
 import { useRouter } from 'expo-router';
 
-import { getEventFightOutcome } from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
-
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { routes } from '@/shared/config/routes';
+import { getEventFightOutcome } from '@/shared/lib/fight/get-event-fight-outcome';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { ResultRow } from '@/shared/ui/result-row';
 
 import { formatResultMethod } from '../lib/format-result-method';

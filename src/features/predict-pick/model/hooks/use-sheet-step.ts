@@ -1,13 +1,15 @@
 import { useState } from 'react';
 
 import type { EventDetailsResponse } from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
 import {
     getPredictionLockDate,
     type UserEventPrediction,
 } from '@/entities/prediction';
 
+import { routes } from '@/shared/config/routes';
+import { announce } from '@/shared/lib/announce';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import type { PendingPick } from '../../types/pending-pick.type';
 import type { ReadyPick } from '../../types/predict-pick.type';
@@ -57,8 +59,10 @@ export function useSheetStep({
             setStep({ kind: 'waiting' });
             onFightChange(fight.id);
         },
-        onConfirmed: (firstPick, winnerId) =>
-            setStep({ kind: 'done', firstPick, winnerId }),
+        onConfirmed: (firstPick, winnerId) => {
+            setStep({ kind: 'done', firstPick, winnerId });
+            announce('Pick locked in');
+        },
         onExpired: onClose,
     });
 
@@ -71,7 +75,7 @@ export function useSheetStep({
             lockAt:
                 getPredictionLockDate(event.startsAt, event.time)?.getTime() ??
                 null,
-            returnTo: returnTo ?? `/fights/${fight.id}`,
+            returnTo: returnTo ?? String(routes.fight(String(fight.id))),
         });
         setStep({ kind: 'saved', pick });
     }

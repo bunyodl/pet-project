@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 
 import type { EventDetailsResponse } from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
+
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import { buildPickLine } from '../lib/build-pick-line';
 import { getFirstName } from '../lib/get-first-name';

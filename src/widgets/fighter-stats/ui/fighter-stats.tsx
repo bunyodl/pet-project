@@ -1,8 +1,7 @@
 import { ChartColumn } from 'lucide-react-native';
 import { View } from 'react-native';
 
-import type { FightingRecordDetailsResponse } from '@/entities/fighter';
-
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { Text } from '@/shared/ui/text';
 

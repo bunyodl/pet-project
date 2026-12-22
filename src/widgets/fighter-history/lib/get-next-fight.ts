@@ -1,9 +1,8 @@
+import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
 import type {
     FightingRecordDetailsResponse,
     ScheduledFighterFightResponse,
-} from '@/entities/fighter';
-
-import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
+} from '@/shared/types/fight/fighting-record-details-response.type';
 
 export type NextFight = { fight: ScheduledFighterFightResponse; start: Date };
 

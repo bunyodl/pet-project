@@ -7,6 +7,7 @@ import { Text } from '@/shared/ui/text';
 
 import { getCountdownStage } from '../lib/get-countdown-stage';
 import { isLockOpen } from '../lib/get-lock-line';
+import { useStageAnnouncement } from '../model/hooks/use-stage-announcement';
 import type {
     FeaturedEventData,
     LiveBout,
@@ -33,6 +34,7 @@ export function FeaturedEventCard({
 }: FeaturedEventCardProps) {
     const { startsAt } = event;
     const stage = getCountdownStage(startsAt, now);
+    useStageAnnouncement(stage, event.name);
     const canPick = event.predictionsOpen && isLockOpen(event.lockAt, now);
 
     return (

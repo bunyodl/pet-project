@@ -262,6 +262,14 @@ const MUTATIONS: Record<string, Action> = {
             'src/widgets/social-sign-in/model/hooks/use-social-press.ts',
         ],
     },
+    'src/features/auth-apple/model/hooks/use-apple-sign-in-mutation.ts': {
+        action: 'sign-in',
+        refuses: 'requireOnline',
+        at: [
+            'src/features/auth-apple/model/hooks/use-apple-sign-in.ts',
+            'src/widgets/social-sign-in/model/hooks/use-social-press.ts',
+        ],
+    },
     'src/features/auth-sign-in/model/hooks/use-sign-in-request.ts': {
         action: 'sign-in',
         refuses: 'requireOnline',

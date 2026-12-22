@@ -1,5 +1,6 @@
-import type { FightDetailsResponse } from '@/entities/fighter';
 import type { FightPredictionSummary } from '@/entities/prediction';
+
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 function getLastName(fullName: string): string {
     return fullName.trim().split(/\s+/).at(-1) ?? fullName;

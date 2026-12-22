@@ -1,6 +1,5 @@
-import type { FightFighterCardResponse } from '@/entities/fighter';
-
 import { routes } from '@/shared/config/routes';
+import type { FightFighterCardResponse } from '@/shared/types/fight/fight-fighter-card-response.type';
 
 export function toBoutFighter(card: FightFighterCardResponse) {
     return {

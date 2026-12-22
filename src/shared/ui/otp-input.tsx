@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { TextInput, View } from 'react-native';
 
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
@@ -63,6 +64,7 @@ function OTPInput({
                     );
                 })}
                 <TextInput
+                    maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER}
                     value={value}
                     onChangeText={handleChange}
                     onFocus={() => setFocused(true)}

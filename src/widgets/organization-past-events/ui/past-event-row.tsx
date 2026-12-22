@@ -12,10 +12,7 @@ export function PastEventRow({ event }: { event: OrganizationEventResponse }) {
     const meta = formatPastEventMeta(event);
 
     return (
-        <Link
-            href={routes.fromPath(`/events/${event.slug}?tab=results`)}
-            asChild
-        >
+        <Link href={routes.event(event.slug, 'results')} asChild>
             <Pressable
                 role="link"
                 aria-label={`${event.name} results`}

@@ -12,46 +12,10 @@ import {
 // Each list holds today's violations; it only shrinks. Entries leave it when
 // the named refactor task fixes the file, and the test then forces the removal.
 
-// Refactor B5: no barrels in shared/.
-const sharedBarrels = [
-    'src/shared/ui/icons/index.ts',
-    'src/shared/ui/submit-button/index.ts',
-    'src/shared/ui/typography/index.tsx',
-];
-
-// Refactor B8: break the entity import cycles.
-const entityCrossImports = [
-    'event/api/contracts/get-event-fight.contract.ts -> fighter',
-    'event/lib/find-open-fight-index.ts -> fighter',
-    'event/lib/format-fight-details.ts -> fighter',
-    'event/lib/get-event-fight-outcome.ts -> fighter',
-    'event/lib/group-fight-cards.ts -> fighter',
-    'event/types/event-details-response.type.ts -> fighter',
-    'event/types/event-fight-card-response.type.ts -> fighter',
-    'fighter/types/fight-details-response.type.ts -> event',
-    'organization/api/contracts/get-organization-events.contract.ts -> event',
-    'organization/model/hooks/use-get-organization-events-infinite.ts -> event',
-    'organization/types/organization-event-responses.type.ts -> event',
-    'prediction/api/create-prediction.api.ts -> user',
-    'prediction/api/get-user-event-prediction.api.ts -> user',
-    'prediction/api/get-user-picks.api.ts -> user',
-    'prediction/api/get-user-prediction-profile.api.ts -> user',
-    'prediction/api/update-prediction.api.ts -> user',
-    'prediction/lib/prediction-lock/get-fight-prediction-availability.ts -> event',
-    'prediction/lib/prediction-lock/get-fight-prediction-availability.ts -> fighter',
-    'prediction/model/hooks/use-get-user-event-predictions.ts -> user',
-    'prediction/model/hooks/use-get-user-picks-infinite.ts -> user',
-    'prediction/model/hooks/use-get-user-picks.ts -> user',
-    'prediction/model/hooks/use-get-user-prediction-profile.ts -> user',
-    'prediction/types/user-picks-fight.type.ts -> fighter',
-    'prediction/types/fight-prediction-summary.type.ts -> fighter',
-];
-
 // Refactor B2: comment removal pass.
 const taskIdFiles = [
     'src/tests/unit/auth-client.spec.ts',
     'src/tests/unit/fixtures.spec.ts',
-    'src/tests/unit/with-slot.spec.ts',
 ];
 
 const taskIdPattern = /GM-\d+/;
@@ -83,27 +47,16 @@ describe('architecture', () => {
     const taskIds = files.filter(file => taskIdPattern.test(read(file)));
 
     it('has no index file in src/shared (import the file itself)', () => {
-        expect(
-            newViolations(
-                barrels,
-                sharedBarrels,
-                'delete the barrel and import the file directly',
-            ),
-        ).toEqual([]);
-        expect(staleEntries(barrels, sharedBarrels)).toEqual([]);
+        expect(barrels).toEqual([]);
     });
 
     it('has no entity importing another entity (move shared types down)', () => {
-        const allowed = entityCrossImports;
-        const found = [...new Set(crossImports)];
         expect(
-            newViolations(
-                found,
-                allowed,
-                'entities must not import each other; lift the shared part into one slice',
+            [...new Set(crossImports)].map(
+                found =>
+                    `${found}: entities must not import each other; lift the shared part into shared`,
             ),
         ).toEqual([]);
-        expect(staleEntries(found, allowed)).toEqual([]);
     });
 
     it('has no task ids in code (comments say nothing about tickets)', () => {

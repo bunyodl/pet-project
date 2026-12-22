@@ -8,10 +8,8 @@ import {
 
 import { eventQueryKeys } from '@/entities/event';
 import { fighterQueryKeys } from '@/entities/fighter';
-import {
-    type GetOrganizationsResponse,
-    organizationQueryKeys,
-} from '@/entities/organization';
+import { organizationQueryKeys } from '@/entities/organization';
+import type { GetOrganizationsResponse } from '@/entities/organization/api/contracts/get-organizations.contract';
 
 import { type Envelope, fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, type MockApi, mockApi } from '@/tests/mocks/mock-api';

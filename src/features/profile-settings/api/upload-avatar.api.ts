@@ -1,7 +1,6 @@
 import { File } from 'expo-file-system';
 
-import { authenticatedApiClient } from '@/entities/user';
-
+import { authenticatedApiClient } from '@/shared/api/authenticated-api-client';
 import { isErrorResponse } from '@/shared/api/is-error-response';
 import type { APIResponse } from '@/shared/types/api-response';
 

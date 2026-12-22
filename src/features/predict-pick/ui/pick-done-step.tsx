@@ -1,6 +1,5 @@
 import { View } from 'react-native';
 
-import type { FightDetailsResponse } from '@/entities/fighter';
 import {
     type FightPredictionStats,
     PREDICTION_PROFILE_DEFAULTS,
@@ -9,6 +8,7 @@ import {
 } from '@/entities/prediction';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { Button } from '@/shared/ui/button';
 import { FanSplit } from '@/shared/ui/fan-split';
 import { Text } from '@/shared/ui/text';

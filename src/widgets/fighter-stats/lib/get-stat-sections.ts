@@ -1,4 +1,4 @@
-import type { FightingRecordDetailsResponse } from '@/entities/fighter';
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
 import { END_METHODS, STAT_GROUPS } from '../config/stat-groups';
 import type {

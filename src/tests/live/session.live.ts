@@ -4,8 +4,7 @@
  * Credentials come only from the environment; no cookie, token or response
  * body is printed.
  */
-import { authenticatedApiClient } from '@/entities/user/api/authenticated-api-client';
-
+import { authenticatedApiClient } from '@/shared/api/authenticated-api-client';
 import { authClient } from '@/shared/lib/session/auth-client';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
 import { getSessionCookie } from '@/shared/lib/session/session-store';

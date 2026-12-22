@@ -1,6 +1,5 @@
 import type { DateTimeString } from '@/shared/types/branded.type';
-
-import type { FightDiscipline } from '../../types/fight-discipline.type';
+import type { FightDiscipline } from '@/shared/types/fight/fight-discipline.type';
 
 export interface GetFightersRequest {
     name?: string | null;

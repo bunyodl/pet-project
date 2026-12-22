@@ -2,6 +2,7 @@ import type { Href } from 'expo-router';
 
 import { withRedirect } from '@/shared/config/with-redirect';
 
+export type EventTab = 'card' | 'details' | 'results';
 export type FighterTab = 'overview' | 'fights' | 'stats';
 export type FansVsJudgesView = 'overview' | 'live' | 'cards';
 
@@ -13,7 +14,8 @@ export const routes = {
     fromPath: (path: string): Href => pathHref(path),
     home: '/',
     eventsHub: '/events-hub',
-    event: (slug: string): Href => `/events/${slug}`,
+    event: (slug: string, tab?: EventTab): Href =>
+        pathHref(`/events/${slug}${tab ? `?tab=${tab}` : ''}`),
     fight: (id: string): Href => `/fights/${id}`,
     fighter: (slug: string, tab?: FighterTab): Href =>
         pathHref(`/fighters/${slug}${tab ? `?tab=${tab}` : ''}`),

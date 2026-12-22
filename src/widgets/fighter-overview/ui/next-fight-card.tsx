@@ -1,11 +1,10 @@
 import { Link } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
-import type { ScheduledFighterFightResponse } from '@/entities/fighter';
-
 import { routes } from '@/shared/config/routes';
 import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
+import type { ScheduledFighterFightResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
 

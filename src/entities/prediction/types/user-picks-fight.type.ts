@@ -1,4 +1,4 @@
-import type { FightResult } from '@/entities/fighter';
+import type { FightResult } from '@/shared/types/fight/fight-result.type';
 
 import type { PickFighterCard } from './pick-fighter-card.type';
 import type { UserPickPrediction } from './user-pick-prediction.type';

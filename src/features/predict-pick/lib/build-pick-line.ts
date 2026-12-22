@@ -1,4 +1,4 @@
-import type { FightDetailsResponse } from '@/entities/fighter';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import type { PickChoice } from '../types/predict-pick.type';
 import { getLastName } from './get-last-name';

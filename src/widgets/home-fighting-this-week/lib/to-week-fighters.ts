@@ -1,10 +1,8 @@
 import { type EventDetailsResponse, groupFightCards } from '@/entities/event';
-import type {
-    FightDetailsResponse,
-    FightFighterCardResponse,
-} from '@/entities/fighter';
 
 import { formatShortName } from '@/shared/lib/strings/format-short-name';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
+import type { FightFighterCardResponse } from '@/shared/types/fight/fight-fighter-card-response.type';
 
 import type { WeekFighter } from '../types/week-fighter.type';
 import { formatWeekday } from './format-weekday';

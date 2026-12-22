@@ -1,7 +1,8 @@
 import { View } from 'react-native';
 
 import { BoutCard } from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
+
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import { getCancelledBoutLabel } from '../lib/get-bout-label';
 import { toBoutFighter } from '../lib/to-bout-fighter';

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { useGetCurrentUser } from '@/entities/user';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 import { getUserEventPrediction } from '../../api/get-user-event-prediction.api';
 import { predictionQueryKeys } from '../query-keys';
