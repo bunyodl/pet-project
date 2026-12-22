@@ -7,17 +7,20 @@ import { resolveNotificationPath } from '@/features/push-notifications/lib/notif
 import type { PushMessage } from '@/features/push-notifications/types/push-notifications.type';
 
 import { readNotificationSettings } from '@/shared/api/mock/notification-settings/notification-settings-store';
+import type { PredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings';
 import { routes } from '@/shared/config/routes';
 import { showToast } from '@/shared/ui/show-toast';
 
 export async function showForegroundNotification(
     message: PushMessage,
     settingsOwnerId: string,
+    predictionSettings: PredictionSettings,
 ): Promise<void> {
     const text = [message.title, message.body].filter(Boolean).join('\n');
     if (AppState.currentState !== 'active' || text === '') return;
     const settings = await readNotificationSettings(settingsOwnerId);
-    if (!isAllowedBySettings(message.data, settings)) return;
+    if (!isAllowedBySettings(message.data, settings, predictionSettings))
+        return;
     const path = resolveNotificationPath(message.data);
     showToast({
         message: text,

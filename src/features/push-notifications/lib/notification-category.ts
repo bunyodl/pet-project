@@ -1,18 +1,34 @@
 import type { NotificationSettings } from '@/shared/api/mock/notification-settings/notification-settings';
+import type { PredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings';
 
-type CategorySwitch =
+type NotificationSwitch =
     | 'eventReminders'
     | 'mainCardStarting'
     | 'fightResults'
     | 'newBouts'
     | 'cardChanges';
 
-const SWITCH_BY_TYPE: Record<string, CategorySwitch> = {
+type PredictionSwitch =
+    | 'picksAreLive'
+    | 'picksLockSoon'
+    | 'myResults'
+    | 'achievements'
+    | 'leaderboardMoves';
+
+const NOTIFICATION_SWITCH_BY_TYPE: Record<string, NotificationSwitch> = {
     eventReminder: 'eventReminders',
     mainCardStarting: 'mainCardStarting',
     fightResult: 'fightResults',
     newBout: 'newBouts',
     cardChange: 'cardChanges',
+};
+
+const PREDICTION_SWITCH_BY_TYPE: Record<string, PredictionSwitch> = {
+    picksLive: 'picksAreLive',
+    picksLockSoon: 'picksLockSoon',
+    myResults: 'myResults',
+    achievementUnlocked: 'achievements',
+    leaderboardMovement: 'leaderboardMoves',
 };
 
 function typeOf(data: unknown): string | null {
@@ -25,9 +41,13 @@ function typeOf(data: unknown): string | null {
 export function isAllowedBySettings(
     data: unknown,
     settings: NotificationSettings,
+    predictionSettings: PredictionSettings,
 ): boolean {
     if (!settings.push) return false;
     const type = typeOf(data);
-    const key = type === null ? undefined : SWITCH_BY_TYPE[type];
-    return key === undefined || settings[key];
+    if (type === null) return true;
+    const notificationSwitch = NOTIFICATION_SWITCH_BY_TYPE[type];
+    if (notificationSwitch) return settings[notificationSwitch];
+    const predictionSwitch = PREDICTION_SWITCH_BY_TYPE[type];
+    return predictionSwitch ? predictionSettings[predictionSwitch] : true;
 }

@@ -8,12 +8,12 @@ import { StatusBar } from 'expo-status-bar';
 import { ScreenViewTracker } from '@/app-shell/analytics/screen-view-tracker';
 import { installGlobalErrorHandler } from '@/app-shell/error';
 import { RootStack } from '@/app-shell/navigation/root-stack';
+import { PushHost } from '@/app-shell/notifications/push-host';
 import { AppProviders } from '@/app-shell/providers';
 
 import { LaunchHost } from '@/views/launch';
 
 import { FaceIdLock } from '@/features/face-id-lock';
-import { PushNotificationsHost } from '@/features/push-notifications';
 
 export { ErrorBoundary } from '@/app-shell/error';
 
@@ -29,7 +29,7 @@ export default function RootLayout() {
                 <StatusBar style="dark" />
                 <LaunchHost />
                 <ScreenViewTracker />
-                <PushNotificationsHost />
+                <PushHost />
             </AppProviders>
             <FaceIdLock />
         </>

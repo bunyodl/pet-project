@@ -1,7 +1,7 @@
 # Push notifications (app side)
 
 Slice: `src/features/push-notifications`. Flag: `pushNotifications` (mock in Dev, off in Stage and Production).
-Mounted once by `PushNotificationsHost` in `app/_layout.tsx`.
+Mounted once by `PushHost` (`src/app-shell/notifications`), which passes the prediction settings in.
 
 ## Notification contract
 
@@ -20,7 +20,8 @@ A tap opens that route; `null` opens Home. An external URL is never opened.
 - `model/push-listeners.ts`: a tap from the background and a cold-start tap (read once when the host mounts)
   route through the resolver; a repeated notification id is ignored.
 - A notification received in the foreground shows the kit toast (title and body, "View" when it has a route),
-  unless the master Push switch or its category switch in Notification settings is off.
+  unless the master Push switch or its category switch is off (Notification settings, or Prediction settings
+  for picks, results, achievements and leaderboard moves).
 - `api/expo-notifications-port.ts` is the only file of this slice that imports `expo-notifications`.
   On web the listeners are no-ops; in Expo Go `getDevicePushToken()` returns a reason instead of a token.
 

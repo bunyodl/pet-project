@@ -9,13 +9,16 @@ import {
 } from '@/features/push-notifications/model/push-listeners';
 import { showForegroundNotification } from '@/features/push-notifications/model/show-foreground-notification';
 
+import type { PredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings';
 import { routes } from '@/shared/config/routes';
 import { useFeature } from '@/shared/hooks/use-feature';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 const GUEST_SETTINGS_OWNER = 'guest';
 
-export function usePushNotifications(): void {
+export function usePushNotifications(
+    predictionSettings: PredictionSettings,
+): void {
     const { enabled } = useFeature('pushNotifications');
     const { data: user } = useGetCurrentUser({ enabled });
     const userId = user === undefined ? undefined : (user?.id ?? null);
@@ -28,7 +31,11 @@ export function usePushNotifications(): void {
             expoNotificationsPort,
             {
                 onForeground: message => {
-                    void showForegroundNotification(message, settingsOwner);
+                    void showForegroundNotification(
+                        message,
+                        settingsOwner,
+                        predictionSettings,
+                    );
                 },
                 onOpen: path => {
                     router.navigate(routes.fromPath(path ?? routes.home));
@@ -36,7 +43,7 @@ export function usePushNotifications(): void {
             },
             seen,
         );
-    }, [enabled, seen, userId]);
+    }, [enabled, predictionSettings, seen, userId]);
 
     useEffect(() => {
         if (enabled && userId !== undefined) {

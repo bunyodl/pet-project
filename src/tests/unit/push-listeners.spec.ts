@@ -1,8 +1,12 @@
+import { isAllowedBySettings } from '@/features/push-notifications/lib/notification-category';
 import { startPushListeners } from '@/features/push-notifications/model/push-listeners';
 import type {
     NotificationsPort,
     PushMessage,
 } from '@/features/push-notifications/types/push-notifications.type';
+
+import { notificationSettingsData } from '@/shared/api/mock/notification-settings/notification-settings-data';
+import { defaultPredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings-data';
 
 type Listener = (message: PushMessage) => void;
 
@@ -84,5 +88,26 @@ describe('startPushListeners', () => {
         fake.tap(coldStart);
         expect(fake.port.getLastResponse).toHaveBeenCalledTimes(1);
         expect(onOpen.mock.calls).toEqual([['/events/ufc-300']]);
+    });
+});
+
+describe('isAllowedBySettings', () => {
+    it('hides a push whose prediction or notification switch is off', () => {
+        const prediction = {
+            ...defaultPredictionSettings,
+            picksAreLive: false,
+            achievements: false,
+        };
+        const notification = { ...notificationSettingsData, newBouts: false };
+        const allowed = (type: string) =>
+            isAllowedBySettings({ type }, notification, prediction);
+
+        expect(allowed('picksLive')).toBe(false);
+        expect(allowed('achievementUnlocked')).toBe(false);
+        expect(allowed('newBout')).toBe(false);
+        expect(allowed('myResults')).toBe(true);
+        expect(allowed('picksLockSoon')).toBe(true);
+        expect(allowed('leaderboardMovement')).toBe(false);
+        expect(allowed('eventAnnounced')).toBe(true);
     });
 });
