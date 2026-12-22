@@ -23,6 +23,8 @@ export function SaveButton({ event, guard }: SaveButtonProps) {
             icon={Bookmark}
             label={saved ? 'Remove from saved' : 'Save event'}
             pressed={saved}
+            className="size-10"
+            hitSlop={2}
             onPress={() =>
                 guard(
                     { kind: 'save-event', eventName: event.name },

@@ -24,6 +24,8 @@ export function ShareButton({ event }: { event: EventDetailsResponse }) {
             variant="dark"
             icon={ShareIcon}
             label="Share event"
+            className="size-10"
+            hitSlop={2}
             onPress={() => void share()}
         />
     );
