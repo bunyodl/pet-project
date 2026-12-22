@@ -3,6 +3,12 @@ export type UnitPreference = 'automatic' | UnitSystem;
 
 export const DEFAULT_UNIT_PREFERENCE: UnitPreference = 'automatic';
 
+export const UNIT_PREFERENCE_NAMES: Record<UnitPreference, string> = {
+    automatic: 'Automatic',
+    metric: 'Metric',
+    imperial: 'Imperial',
+};
+
 export const IMPERIAL_REGIONS: ReadonlySet<string> = new Set([
     'US',
     'LR',

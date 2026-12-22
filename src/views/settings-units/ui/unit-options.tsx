@@ -4,13 +4,14 @@ import {
     UNIT_OPTIONS,
     WEIGHT_CLASS_FOOTNOTE,
 } from '@/views/settings-units/config/unit-options';
-import { useUnitPreference } from '@/views/settings-units/model/hooks/use-unit-preference';
 
+import { useUnitPreference } from '@/shared/hooks/use-unit-preference';
+import { setUnitPreference } from '@/shared/lib/units/unit-preference-store';
 import { OptionCard, OptionCardGroup } from '@/shared/ui/option-card';
 import { Text } from '@/shared/ui/text';
 
 export function UnitOptions() {
-    const { preference, choose } = useUnitPreference();
+    const preference = useUnitPreference();
 
     return (
         <View className="gap-2.5">
@@ -21,7 +22,7 @@ export function UnitOptions() {
                         title={option.title}
                         subtitle={option.subtitle()}
                         selected={preference === option.value}
-                        onSelect={() => void choose(option.value)}
+                        onSelect={() => void setUnitPreference(option.value)}
                     />
                 ))}
             </OptionCardGroup>

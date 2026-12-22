@@ -27,6 +27,9 @@ export function OfflineDataSummary({ size }: { size?: OfflineDataSize }) {
                 <>
                     <OfflineDataBar size={size} />
                     <OfflineDataLegend size={size} />
+                    <Text className="text-caption text-text-muted">
+                        Images are cached separately and aren’t counted here.
+                    </Text>
                 </>
             ) : (
                 <View aria-busy className="gap-3">

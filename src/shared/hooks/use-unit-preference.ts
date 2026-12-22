@@ -2,16 +2,14 @@ import { useSyncExternalStore } from 'react';
 
 import {
     getUnitPreference,
-    setUnitPreference,
     subscribeUnitPreference,
 } from '@/shared/lib/units/unit-preference-store';
+import type { UnitPreference } from '@/shared/lib/units/unit-system';
 
-export function useUnitPreference() {
-    const preference = useSyncExternalStore(
+export function useUnitPreference(): UnitPreference {
+    return useSyncExternalStore(
         subscribeUnitPreference,
         getUnitPreference,
         getUnitPreference,
     );
-
-    return { preference, choose: setUnitPreference };
 }

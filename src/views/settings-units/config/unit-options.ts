@@ -1,13 +1,12 @@
 import { formatWeightClass } from '@/shared/lib/units/format-units';
 import {
     resolveUnitSystem,
+    UNIT_PREFERENCE_NAMES,
     type UnitPreference,
 } from '@/shared/lib/units/unit-system';
 
-const SYSTEM_NAMES = { metric: 'Metric', imperial: 'Imperial' } as const;
-
 export function automaticSubtitle(): string {
-    return `Follows your phone’s region · ${SYSTEM_NAMES[resolveUnitSystem('automatic')]} for you`;
+    return `Follows your phone’s region · ${UNIT_PREFERENCE_NAMES[resolveUnitSystem('automatic')]} for you`;
 }
 
 export const UNIT_OPTIONS: ReadonlyArray<{

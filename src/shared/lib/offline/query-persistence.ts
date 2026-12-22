@@ -69,15 +69,38 @@ export const queryPersistOptions: PersistQueryClientProviderProps['persistOption
         dehydrateOptions,
     };
 
+async function savedQueryHashes(): Promise<Set<unknown>> {
+    try {
+        const stored = await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY);
+        const queries: unknown = stored
+            ? JSON.parse(stored)?.clientState?.queries
+            : undefined;
+        return new Set(
+            Array.isArray(queries)
+                ? queries.map(query => query?.queryHash)
+                : undefined,
+        );
+    } catch {
+        return new Set();
+    }
+}
+
 export async function saveQueryCacheNow(
     queryClient: QueryClient,
 ): Promise<void> {
+    await keepPagesLoaded;
+    const saved = keepPages ? undefined : await savedQueryHashes();
     await queryCacheStorage.setItem(
         QUERY_CACHE_STORAGE_KEY,
         serialize({
             buster: getCacheBuster(),
             timestamp: Date.now(),
-            clientState: dehydrate(queryClient, dehydrateOptions),
+            clientState: dehydrate(queryClient, {
+                ...dehydrateOptions,
+                shouldDehydrateQuery: query =>
+                    shouldPersistQuery(query) &&
+                    (saved === undefined || saved.has(query.queryHash)),
+            }),
         }),
     );
 }

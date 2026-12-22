@@ -30,6 +30,8 @@ type BuildInput = {
     online: boolean;
     userName: string | undefined;
     notificationsValue: string | undefined;
+    unitsValue: string;
+    offlineDataValue: string | undefined;
     onNeedsConnection: () => void;
 };
 
@@ -98,12 +100,13 @@ export function buildSettingsGroups(input: BuildInput): SettingsGroupConfig[] {
                 {
                     key: 'units',
                     label: 'Units',
-                    value: 'Automatic',
+                    value: input.unitsValue,
                     href: routes.settings.units,
                 },
                 {
                     key: 'offline-data',
                     label: 'Offline Data',
+                    value: input.offlineDataValue,
                     href: routes.settings.offlineData,
                 },
             ]),
