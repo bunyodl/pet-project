@@ -244,7 +244,7 @@ const MUTATIONS: Record<string, Action> = {
             refuses: 'requireOnline',
             at: 'src/features/auth-reset-password/ui/reset-password-form.tsx',
         },
-    'src/features/auth-google/model/hooks/use-connect-google-mutation.ts': {
+    'src/features/auth-google/model/hooks/use-link-google-account.ts': {
         action: 'connected accounts',
         refuses: 'useOnlineAction',
         at: 'src/features/auth-google/ui/connected-accounts-content.tsx',
@@ -257,7 +257,10 @@ const MUTATIONS: Record<string, Action> = {
     'src/features/auth-google/model/hooks/use-google-sign-in-mutation.ts': {
         action: 'sign-in',
         refuses: 'requireOnline',
-        at: 'src/widgets/social-sign-in/model/hooks/use-social-press.ts',
+        at: [
+            'src/features/auth-google/model/hooks/use-google-sign-in.ts',
+            'src/widgets/social-sign-in/model/hooks/use-social-press.ts',
+        ],
     },
     'src/features/auth-sign-in/model/hooks/use-sign-in-request.ts': {
         action: 'sign-in',
