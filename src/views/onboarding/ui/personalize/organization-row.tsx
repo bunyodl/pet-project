@@ -25,7 +25,11 @@ export function OrganizationRow({
             onPress={onToggle}
             className="border-divider min-h-11 flex-row items-center gap-3.5 border-b py-2.5 active:opacity-70"
         >
-            <OrgMark initials={organization.initials} className="size-11" />
+            <OrgMark
+                initials={organization.initials}
+                textClassName="text-[14px] font-bold"
+                className="size-11"
+            />
             <Text className="text-body flex-1 font-semibold">
                 {organization.name}
             </Text>
