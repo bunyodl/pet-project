@@ -6,10 +6,16 @@ import { Text } from '@/shared/ui/text';
 
 type OrgMarkProps = ComponentProps<typeof View> & {
     initials: string;
+    textClassName?: string;
     className?: string;
 };
 
-function OrgMark({ initials, className, ...props }: OrgMarkProps) {
+function OrgMark({
+    initials,
+    textClassName,
+    className,
+    ...props
+}: OrgMarkProps) {
     return (
         <View
             className={cn(
@@ -18,7 +24,12 @@ function OrgMark({ initials, className, ...props }: OrgMarkProps) {
             )}
             {...props}
         >
-            <Text className="text-on-dark font-display text-[16px] leading-none">
+            <Text
+                className={cn(
+                    'text-on-dark font-display text-[16px] leading-none',
+                    textClassName,
+                )}
+            >
                 {initials}
             </Text>
         </View>
