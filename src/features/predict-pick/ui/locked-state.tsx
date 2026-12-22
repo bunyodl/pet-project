@@ -27,34 +27,42 @@ export function LockedState({
 }: LockedStateProps) {
     return (
         <>
-            <View className="bg-win-soft flex-row items-center gap-2.5 rounded-lg px-3.5 py-3">
-                <Animated.View
-                    entering={lockCheckPop}
-                    className="bg-win size-6 items-center justify-center rounded-full"
-                >
-                    <Icon as={Check} className="text-on-dark size-4" />
-                </Animated.View>
-                <Text className="text-body text-win flex-1 font-semibold">
-                    {`Locked In: ${pickLine}`}
-                </Text>
+            <View
+                role="status"
+                className="bg-primary-tint greyball-border flex-row items-center gap-3.5 rounded-none p-4"
+            >
+                <View className="size-11 shrink-0">
+                    <Animated.View
+                        entering={lockCheckPop}
+                        className="bg-primary size-11 items-center justify-center rounded-full"
+                    >
+                        <Icon as={Check} className="text-on-dark size-5.5" />
+                    </Animated.View>
+                </View>
+                <View className="flex-1 gap-0.5">
+                    <Text className="text-body-lg font-semibold">
+                        {`Locked In: ${pickLine}`}
+                    </Text>
+                    {agreement === null ? null : (
+                        <Text className="text-body-sm text-text-secondary">
+                            {agreement}
+                        </Text>
+                    )}
+                </View>
             </View>
-            {agreement === null ? null : (
-                <Text className="text-body-sm text-text-secondary">
-                    {agreement}
-                </Text>
-            )}
             <View className="flex-row gap-2.5">
                 <Button
                     variant="outline"
                     shape="default"
-                    className="flex-1"
+                    className="h-13 flex-none rounded-lg px-5"
                     onPress={onEdit}
                 >
                     Edit Pick
                 </Button>
                 <Button
-                    shape="default"
-                    className="flex-1"
+                    variant="ink"
+                    size="cta"
+                    className="h-13 flex-1"
                     onPress={nextLabel === null ? onDone : onNext}
                 >
                     {nextLabel ?? 'Done'}

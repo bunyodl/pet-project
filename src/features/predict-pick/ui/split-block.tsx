@@ -1,9 +1,11 @@
+import { EyeOff } from 'lucide-react-native';
 import { View } from 'react-native';
 
 import type { FightDetailsResponse } from '@/entities/fighter';
 import type { FightPredictionStats } from '@/entities/prediction';
 
 import { FanSplit } from '@/shared/ui/fan-split';
+import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
 import { getFighterShare } from '../lib/get-fighter-share';
@@ -18,9 +20,12 @@ type SplitBlockProps = {
 export function SplitBlock({ fight, stats, blind }: SplitBlockProps) {
     if (blind) {
         return (
-            <Text className="text-body-sm text-text-muted text-center">
-                Blind pick on · split shows after you lock in
-            </Text>
+            <View className="border-border h-10 flex-row items-center justify-center gap-2 rounded-md border border-dashed">
+                <Icon as={EyeOff} className="text-text-muted size-4" />
+                <Text className="text-body-sm text-text-muted">
+                    Blind pick on · split shows after you lock in
+                </Text>
+            </View>
         );
     }
 
