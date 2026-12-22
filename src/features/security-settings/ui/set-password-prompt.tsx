@@ -1,12 +1,13 @@
 import { View } from 'react-native';
 
+import { useSetPasswordLinkMutation } from '@/features/security-settings/model/hooks/use-set-password-link-mutation';
+
 import { useGetCurrentUser } from '@/entities/user';
 
 import { requireOnline } from '@/shared/lib/offline/require-online';
+import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
-
-import { useSetPasswordLinkMutation } from '../model/hooks/use-set-password-link-mutation';
 
 export function SetPasswordPrompt() {
     const { data: user } = useGetCurrentUser();
@@ -14,38 +15,37 @@ export function SetPasswordPrompt() {
 
     if (setPasswordLink.isSuccess) {
         return (
-            <Text className="text-sm leading-[20px]">
+            <Text className="text-body text-foreground">
                 {`We sent a link to ${user?.email}. Open it to set your password.`}
             </Text>
         );
     }
 
     const sendLink = () => {
-        if (!user || !requireOnline()) return;
+        if (!user || setPasswordLink.isPending || !requireOnline()) return;
         setPasswordLink.mutate({ email: user.email });
     };
 
     return (
-        <View className="flex-col gap-3">
-            <Text className="text-sm leading-[20px]">
+        <View className="gap-4">
+            <Text className="text-body text-foreground">
                 You sign in with Google, so your account has no password yet. To
                 set one, we will email you a link. Setting it signs you out
                 everywhere, so sign in again after.
             </Text>
-
             {setPasswordLink.error ? (
-                <Text className="text-destructive text-sm leading-[20px]">
-                    {setPasswordLink.error.message}
-                </Text>
+                <Banner
+                    variant="error"
+                    message={setPasswordLink.error.message}
+                />
             ) : null}
-
             <Button
-                size="lg"
-                className="self-start"
+                size="cta"
+                loading={setPasswordLink.isPending}
+                disabled={!user}
                 onPress={sendLink}
-                disabled={!user || setPasswordLink.isPending}
             >
-                {setPasswordLink.isPending ? 'Sending...' : 'Email me a link'}
+                Email me a link
             </Button>
         </View>
     );

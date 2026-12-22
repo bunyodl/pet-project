@@ -1,7 +1,7 @@
 import { act, waitFor } from '@testing-library/react-native';
 import { toast } from 'sonner-native';
 
-import { useUpdatePasswordSettingsMutation } from '@/features/update-password-settings';
+import { useUpdatePasswordSettingsMutation } from '@/features/security-settings/model/hooks/use-update-password-settings-mutation';
 
 import { makeQueryClient } from '@/shared/api/query-client';
 import type { SessionUser } from '@/shared/lib/session/auth-types';

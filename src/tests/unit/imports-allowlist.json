@@ -81,10 +81,6 @@
         "src/entities/user: UserDropdown",
         "src/entities/user: useRequireAuth",
         "src/features/auth-google: ConnectedAccounts",
-        "src/features/update-password-settings: PasswordSettings",
-        "src/features/update-password-settings: PasswordSettingsFormData",
-        "src/features/update-password-settings: passwordSettingsSchema",
-        "src/features/update-password-settings: useUpdatePasswordSettingsMutation",
         "src/views/me: ProfilePageSkeleton",
         "src/widgets/route-error: RouteErrorView"
     ]

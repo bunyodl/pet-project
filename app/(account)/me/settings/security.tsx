@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { SettingsSecurityView } from '@/views/settings-security';
 
 export default function MeSettingsSecurityRoute() {
-    return <PlaceholderView title="Security" />;
+    return <SettingsSecurityView />;
 }
