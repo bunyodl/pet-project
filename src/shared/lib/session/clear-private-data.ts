@@ -8,10 +8,11 @@ import { userQueryKeys } from '@/shared/lib/user-query-keys';
 import { GUEST_PROMPT_DISMISSED_STORAGE_KEY } from './guest-prompt-storage-key';
 
 const ME_HASH = hashKey(userQueryKeys.me());
+const PRIVATE_ROOTS: unknown[] = ['prediction', 'notifications-feed'];
 
 function isPrivate({ queryKey, queryHash }: Query): boolean {
     const [root] = queryKey;
-    if (root === 'prediction') return true;
+    if (PRIVATE_ROOTS.includes(root)) return true;
     return root === 'user' && queryHash !== ME_HASH;
 }
 
