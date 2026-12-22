@@ -22,10 +22,9 @@ export {
     getFighterCountryFlagUrl,
     getFlagUrlForIsoCode,
 } from './lib/get-country-flag';
-export { getFightingRecordKey } from './lib/get-fighting-record-key';
+export { getFightRowResult } from './lib/get-fight-result';
 export { parseFightWeight } from './lib/parse-fight-weight';
 export { sortFightsByDateDesc } from './lib/sort-fights-by-date-desc';
-export { useFighterDetailsCardStats } from './model/hooks/use-fighter-details-card-stats';
 export { useGetFighterDetails } from './model/hooks/use-get-fighter-details';
 export { fighterQueryKeys } from './model/query-keys';
 export type { FightDetailsResponse } from './types/fight-details-response.type';
@@ -52,16 +51,3 @@ export type {
     MethodStatsResponse,
     ScheduledFighterFightResponse,
 } from './types/fighting-record-details-response.type';
-export {
-    buildFighterDetailRows,
-    type FighterDetailRow,
-} from './ui/build-fighter-detail-rows';
-export { FighterDetailsCardMobileHeader } from './ui/fighter-details-card/fighter-details-card-mobile-header';
-export { FighterDetailsCardStatsTabs } from './ui/fighter-details-card/fighter-details-card-stats-tabs';
-export { FighterDetailsMobileContent } from './ui/fighter-details-card/fighter-details-mobile-content';
-export { FighterStatsBarChart } from './ui/fighter-details-card/fighter-stats-bar-chart';
-export { FighterDetailsFights } from './ui/fighter-details-fights/fighter-details-fights';
-export { FighterDetailsMediaLink } from './ui/fighter-details-fights/fighter-details-media-link';
-export { FighterDetailsPreviousFights } from './ui/fighter-details-fights/fighter-details-previous-fights';
-export { FighterDetailsScheduledFight } from './ui/fighter-details-fights/fighter-details-scheduled-fight';
-export { FighterFlag } from './ui/fighter-flag';

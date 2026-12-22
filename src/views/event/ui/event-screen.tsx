@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView } from 'react-native';
 
 import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
+import { EventTopActions, RemindMeSlot } from '@/widgets/event-actions';
 import { EventDetailsTab } from '@/widgets/event-details-tab';
 import { EventFightCard } from '@/widgets/event-fight-card';
 import { EventHero } from '@/widgets/event-hero';
@@ -21,12 +22,12 @@ import { EventTabs } from './event-tabs';
 
 export function EventScreen({ event }: { event: EventDetailsResponse }) {
     const queryClient = useQueryClient();
-    const gate = useAuthGate();
     useRecordRecentView({
         kind: 'event',
         slug: event.slug,
         name: event.name,
     });
+    const { guard, sheetProps } = useAuthGate();
     const { tab, setTab } = useEventTab(event.status === 'finished');
     const { refreshing, onRefresh } = usePullToRefresh(
         () =>
@@ -50,7 +51,11 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     />
                 }
             >
-                <EventHero event={event} />
+                <EventHero
+                    event={event}
+                    actions={<EventTopActions event={event} guard={guard} />}
+                    remindSlot={<RemindMeSlot event={event} guard={guard} />}
+                />
                 {event.status === 'cancelled' ? (
                     <EventCancelledBanner event={event} />
                 ) : null}
@@ -62,7 +67,7 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                             <EventFightCard
                                 event={event}
                                 guardPredict={action =>
-                                    gate.guard({ kind: 'predict' }, action)
+                                    guard({ kind: 'predict' }, action)
                                 }
                             />
                         ),
@@ -71,7 +76,7 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     }}
                 />
             </ScrollView>
-            <AuthGateSheet {...gate.sheetProps} />
+            <AuthGateSheet {...sheetProps} />
         </ScreenEnter>
     );
 }

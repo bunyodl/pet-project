@@ -32,8 +32,6 @@ const entityCrossImports = [
     'event/types/event-details-response.type.ts -> fighter',
     'event/types/event-fight-card-response.type.ts -> fighter',
     'fighter/types/fight-details-response.type.ts -> event',
-    'fighter/ui/fighter-details-fights/fighter-details-scheduled-fight.tsx -> event',
-    'fighter/ui/fighter-details-fights/fighter-fight-date.tsx -> event',
     'organization/api/contracts/get-organization-events.contract.ts -> event',
     'organization/model/hooks/use-get-organization-events-infinite.ts -> event',
     'organization/types/organization-event-responses.type.ts -> event',
