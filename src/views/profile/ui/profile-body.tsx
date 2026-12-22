@@ -5,6 +5,8 @@ import { ProfileHeader } from '@/widgets/profile-header';
 import { ProfileLists } from '@/widgets/profile-lists';
 import { ProfilePredictionCard } from '@/widgets/profile-prediction-card';
 
+import { WrappedProfileRow } from '@/features/wrapped';
+
 import type { UserDetails } from '@/entities/user';
 
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
@@ -24,6 +26,14 @@ const PROFILE_SECTIONS: ProfileSection[] = [
         render: () => (
             <FeatureGate name="myPredictions">
                 <ProfilePredictionCard />
+            </FeatureGate>
+        ),
+    },
+    {
+        key: 'wrapped',
+        render: () => (
+            <FeatureGate name="wrapped">
+                <WrappedProfileRow />
             </FeatureGate>
         ),
     },

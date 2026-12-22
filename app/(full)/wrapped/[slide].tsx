@@ -1,5 +1,9 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { useLocalSearchParams } from 'expo-router';
+
+import { WrappedPlayerView } from '@/views/wrapped';
 
 export default function WrappedSlideRoute() {
-    return <PlaceholderView title="Wrapped" />;
+    const { slide } = useLocalSearchParams<{ slide?: string }>();
+
+    return <WrappedPlayerView slide={slide} />;
 }

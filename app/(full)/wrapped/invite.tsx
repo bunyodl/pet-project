@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { WrappedInviteView } from '@/views/wrapped';
 
 export default function WrappedInviteRoute() {
-    return <PlaceholderView title="Wrapped Invite" />;
+    return <WrappedInviteView />;
 }
