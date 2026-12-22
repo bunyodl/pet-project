@@ -2,30 +2,30 @@ import * as AlertDialogPrimitive from '@rn-primitives/alert-dialog';
 import type * as React from 'react';
 
 import { cn } from '@/shared/lib/class-names/cn';
-import { Button, type ButtonProps } from '@/shared/ui/button';
 import {
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
+    AlertDialogLookContext,
+    type AlertDialogVariant,
+} from '@/shared/ui/alert-dialog-look';
+import {
     dialogContentClassName,
     dialogContentEntering,
     FullWindowOverlay,
     OverlayBackdrop,
 } from '@/shared/ui/dialog';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
-import { Text, type TextProps } from '@/shared/ui/text';
 
 const AlertDialog = AlertDialogPrimitive.Root;
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 const AlertDialogPortal = AlertDialogPrimitive.Portal;
-const AlertDialogHeader = DialogHeader;
-const AlertDialogFooter = DialogFooter;
-const AlertDialogDescription = DialogDescription;
 
 type AlertDialogOverlayProps = Omit<
     React.ComponentProps<typeof AlertDialogPrimitive.Overlay>,
     'asChild'
-> & { className?: string; children?: React.ReactNode };
+> & {
+    className?: string;
+    children?: React.ReactNode;
+    onPress?: () => void;
+};
 
 function AlertDialogOverlay({
     className,
@@ -46,78 +46,73 @@ function AlertDialogOverlay({
 type AlertDialogContentProps = Omit<
     React.ComponentProps<typeof AlertDialogPrimitive.Content>,
     'asChild'
-> & { className?: string; portalHost?: string };
+> & {
+    className?: string;
+    portalHost?: string;
+    variant?: AlertDialogVariant;
+    destructive?: boolean;
+};
+
+const DESIGNED_CARD = 'max-w-[calc(100vw-3rem)] gap-3.5 p-6';
 
 function AlertDialogContent({
     className,
     portalHost,
+    variant = 'default',
+    destructive = false,
     children,
     ...props
 }: AlertDialogContentProps) {
+    const { onOpenChange } = AlertDialogPrimitive.useRootContext();
+    const designed = variant === 'designed';
+    const closeOnScrimPress = designed && !destructive;
+
     return (
         <AlertDialogPortal hostName={portalHost}>
-            <AlertDialogOverlay>
-                <AlertDialogPrimitive.Content asChild {...props}>
-                    <NativeOnlyAnimatedView
-                        entering={dialogContentEntering}
-                        className={cn(dialogContentClassName, className)}
-                    >
-                        {children}
-                    </NativeOnlyAnimatedView>
-                </AlertDialogPrimitive.Content>
-            </AlertDialogOverlay>
+            <AlertDialogLookContext.Provider value={{ variant, destructive }}>
+                <AlertDialogOverlay
+                    onPress={
+                        closeOnScrimPress
+                            ? () => onOpenChange(false)
+                            : undefined
+                    }
+                >
+                    <AlertDialogPrimitive.Content asChild {...props}>
+                        {designed ? (
+                            <NativeOnlyAnimatedView
+                                as="Pressable"
+                                accessible={false}
+                                entering={dialogContentEntering}
+                                className={cn(
+                                    dialogContentClassName,
+                                    DESIGNED_CARD,
+                                    className,
+                                )}
+                            >
+                                {children}
+                            </NativeOnlyAnimatedView>
+                        ) : (
+                            <NativeOnlyAnimatedView
+                                entering={dialogContentEntering}
+                                className={cn(
+                                    dialogContentClassName,
+                                    className,
+                                )}
+                            >
+                                {children}
+                            </NativeOnlyAnimatedView>
+                        )}
+                    </AlertDialogPrimitive.Content>
+                </AlertDialogOverlay>
+            </AlertDialogLookContext.Provider>
         </AlertDialogPortal>
-    );
-}
-
-function AlertDialogTitle({ className, ...props }: TextProps) {
-    return (
-        <AlertDialogPrimitive.Title asChild>
-            <Text
-                role="heading"
-                className={cn('text-card-title font-bold', className)}
-                {...props}
-            />
-        </AlertDialogPrimitive.Title>
-    );
-}
-
-function AlertDialogAction({ className, ...props }: ButtonProps) {
-    return (
-        <AlertDialogPrimitive.Action asChild>
-            <Button
-                variant="danger"
-                size="xl"
-                className={cn('flex-1', className)}
-                {...props}
-            />
-        </AlertDialogPrimitive.Action>
-    );
-}
-
-function AlertDialogCancel({ className, ...props }: ButtonProps) {
-    return (
-        <AlertDialogPrimitive.Cancel asChild>
-            <Button
-                variant="outline"
-                size="xl"
-                className={cn('flex-1', className)}
-                {...props}
-            />
-        </AlertDialogPrimitive.Cancel>
     );
 }
 
 export {
     AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
     AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
     AlertDialogOverlay,
     AlertDialogPortal,
-    AlertDialogTitle,
     AlertDialogTrigger,
 };
