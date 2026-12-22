@@ -52,11 +52,7 @@ export function SignInForm({ socialSignIn }: SignInFormProps) {
             <SignInHeading />
 
             {signIn.isError ? (
-                <Banner
-                    variant="error"
-                    message={signIn.error.message}
-                    className="rounded-lg p-3.5"
-                />
+                <Banner variant="error" message={signIn.error.message} />
             ) : null}
 
             <View className="gap-4.5">
