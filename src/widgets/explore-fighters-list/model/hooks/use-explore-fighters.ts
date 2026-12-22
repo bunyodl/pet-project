@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { useFollowing } from '@/features/follow';
 
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
@@ -13,9 +15,10 @@ import { sortFollowedFirst } from '../../lib/sort-followed-first';
 import { toFighterItem } from '../../lib/to-fighter-item';
 import { useFightersQuery } from './use-fighters-query';
 
-type Options = { pickedClass: string; mostFollowed: boolean };
-
-export function useExploreFighters({ pickedClass, mostFollowed }: Options) {
+export function useExploreFighters(pickedClass: string) {
+    const [frozenFollowed, setFrozenFollowed] = useState<Set<string> | null>(
+        null,
+    );
     const query = useFightersQuery();
     const followed = useFollowing('fighter');
     const { refreshing, onRefresh } = usePullToRefresh(query.refetch);
@@ -33,9 +36,14 @@ export function useExploreFighters({ pickedClass, mostFollowed }: Options) {
                 fighter.fightingRecord?.weightClass === weightClass,
         )
         .map(toFighterItem);
-    const items = mostFollowed
-        ? sortFollowedFirst(visible, new Set(followed.map(item => item.slug)))
+    const items = frozenFollowed
+        ? sortFollowedFirst(visible, frozenFollowed)
         : visible;
+
+    const toggleMostFollowed = () =>
+        setFrozenFollowed(current =>
+            current ? null : new Set(followed.map(item => item.slug)),
+        );
 
     let errorMessage: string | null = null;
     if (query.fighters.length === 0) {
@@ -45,6 +53,8 @@ export function useExploreFighters({ pickedClass, mostFollowed }: Options) {
 
     return {
         items,
+        mostFollowed: frozenFollowed !== null,
+        toggleMostFollowed,
         options,
         weightClass,
         filtering,

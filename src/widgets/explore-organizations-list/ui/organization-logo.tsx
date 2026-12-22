@@ -25,6 +25,7 @@ export function OrganizationLogo({
             <Image
                 source={{ uri: logoUri }}
                 alt={name}
+                recyclingKey={logoUri}
                 contentFit="contain"
                 onError={() => setFailedUri(logoUri)}
                 style={{ width: '100%', height: '100%' }}

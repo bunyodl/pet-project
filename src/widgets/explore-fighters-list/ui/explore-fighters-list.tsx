@@ -18,9 +18,8 @@ import { ExploreFightersSummary } from './explore-fighters-summary';
 
 export function ExploreFightersList({ guard }: { guard: FollowGuard }) {
     const [pickedClass, setPickedClass] = useState(ALL_CLASSES);
-    const [mostFollowed, setMostFollowed] = useState(false);
     const { enabled: followEnabled } = useFeature('follow');
-    const fighters = useExploreFighters({ pickedClass, mostFollowed });
+    const fighters = useExploreFighters(pickedClass);
     const endReached = useListEndReached(fighters);
 
     return (
@@ -35,8 +34,8 @@ export function ExploreFightersList({ guard }: { guard: FollowGuard }) {
             <ExploreFightersSummary
                 summary={fighters.summary}
                 sortable={followEnabled}
-                mostFollowed={mostFollowed}
-                onToggleSort={() => setMostFollowed(on => !on)}
+                mostFollowed={fighters.mostFollowed}
+                onToggleSort={fighters.toggleMostFollowed}
             />
             {fighters.isLoading ? (
                 <ExploreFightersSkeleton />
