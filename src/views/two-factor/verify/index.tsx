@@ -1,7 +1,6 @@
 import { Clipboard } from 'lucide-react-native';
 import { useState } from 'react';
 
-import { WRONG_CODE_MESSAGE } from '@/views/two-factor/verify/config/verify-copy';
 import { usePasteCode } from '@/views/two-factor/verify/model/hooks/use-paste-code';
 import { TurnOnButton } from '@/views/two-factor/verify/ui/turn-on-button';
 
@@ -11,6 +10,7 @@ import {
     StepScreen,
     useBackToStart,
     useVerifyCode,
+    WRONG_CODE_MESSAGE,
 } from '@/features/two-factor';
 
 import { OTPInput } from '@/shared/ui/otp-input';

@@ -1,13 +1,11 @@
 import { ChevronLeft } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { IconButton } from '@/shared/ui/icon-button';
+import { useSafeTopHeight } from '@/shared/ui/safe-top';
 import { Text } from '@/shared/ui/text';
-
-const SAFE_TOP = 56;
 
 type ScreenHeaderProps = {
     onBack: () => void;
@@ -43,7 +41,7 @@ function ScreenHeader({
     step,
     className,
 }: ScreenHeaderProps) {
-    const insets = useSafeAreaInsets();
+    const safeTop = useSafeTopHeight();
 
     return (
         <View
@@ -51,7 +49,7 @@ function ScreenHeader({
                 'flex-row items-center justify-between gap-3',
                 className,
             )}
-            style={{ paddingTop: Math.max(insets.top, SAFE_TOP) }}
+            style={{ paddingTop: safeTop }}
         >
             {title === undefined ? (
                 <BackLink label={backLabel ?? 'Back'} onBack={onBack} />

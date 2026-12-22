@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { AchievementsView } from '@/views/achievements';
 
 export default function MeAchievementsRoute() {
-    return <PlaceholderView title="Achievements" />;
+    return <AchievementsView />;
 }

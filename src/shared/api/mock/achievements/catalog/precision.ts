@@ -1,0 +1,50 @@
+import type { AchievementDef } from '@/shared/api/mock/achievements/achievements';
+
+export const precision: AchievementDef[] = [
+    {
+        id: 'method-master-10',
+        category: 'Precision',
+        name: 'Method Master',
+        rarity: 'rare',
+        icon: 'target',
+        rule: 'Get the winner and the method right 10 times.',
+        target: 10,
+        tierLabel: '10',
+    },
+    {
+        id: 'method-master-50',
+        category: 'Precision',
+        name: 'Method Master',
+        rarity: 'rare',
+        icon: 'target',
+        rule: 'Get the winner and the method right 50 times.',
+        target: 50,
+        tierLabel: '50',
+    },
+    {
+        id: 'method-master-200',
+        category: 'Precision',
+        name: 'Method Master',
+        rarity: 'epic',
+        icon: 'target',
+        rule: 'Get the winner and the method right 200 times.',
+        target: 200,
+        tierLabel: '200',
+    },
+    {
+        id: 'perfect-card',
+        category: 'Precision',
+        name: 'Perfect Card',
+        rarity: 'epic',
+        icon: 'star',
+        rule: 'Get every fight right on a card of 5 or more fights.',
+    },
+    {
+        id: 'perfect-night',
+        category: 'Precision',
+        name: 'Perfect Night',
+        rarity: 'legendary',
+        icon: 'crown',
+        rule: 'Get every fight right on a card of 10 or more fights.',
+    },
+];
