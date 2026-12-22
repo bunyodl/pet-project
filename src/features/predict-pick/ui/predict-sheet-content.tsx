@@ -24,8 +24,9 @@ export function PredictSheetContent({
 }: SheetContent & Omit<PredictSheetProps, 'fightId'>) {
     const now = useNow(CLOCK_STEP_MS);
     const { data: stats } = useGetFightPredictionStats(fight.id, true);
-    const { data: userPicks } = useGetUserEventPredictions(event.slug);
-    const picks = userPicks?.predictions ?? [];
+    const userPicksQuery = useGetUserEventPredictions(event.slug);
+    const picks = userPicksQuery.data?.predictions ?? [];
+    const picksSettled = !userPicksQuery.isLoading && !userPicksQuery.isError;
 
     if (isPickingClosed({ event, fight, now })) {
         return (
@@ -44,6 +45,7 @@ export function PredictSheetContent({
             bouts={bouts}
             stats={stats}
             picks={picks}
+            picksSettled={picksSettled}
             now={now}
             settings={settings}
             onFightChange={onFightChange}

@@ -1,10 +1,7 @@
-import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
-import { useState } from 'react';
 
 import {
     type PredictedMethod,
-    predictionQueryKeys,
     type UserEventPrediction,
     useCreatePrediction,
     useUpdatePrediction,
@@ -13,7 +10,6 @@ import {
 import { requireOnline } from '@/shared/lib/offline/require-online';
 
 type UseSubmitPickParams = {
-    eventSlug: string;
     fightId: number;
     saved: UserEventPrediction | undefined;
     vibration: boolean;
@@ -23,32 +19,15 @@ type UseSubmitPickParams = {
 type PickToSend = { winnerId: number; method: PredictedMethod };
 
 export function useSubmitPick({
-    eventSlug,
     fightId,
     saved,
     vibration,
     onLocked,
 }: UseSubmitPickParams) {
-    const queryClient = useQueryClient();
     const create = useCreatePrediction();
     const update = useUpdatePrediction();
-    const [settling, setSettling] = useState(false);
 
-    async function refresh() {
-        await Promise.all(
-            [
-                predictionQueryKeys.userEventPredictions(eventSlug),
-                predictionQueryKeys.eventStats(eventSlug),
-                predictionQueryKeys.fightStats(fightId),
-                predictionQueryKeys.picks(),
-            ].map(queryKey => queryClient.invalidateQueries({ queryKey })),
-        );
-    }
-
-    const onSuccess = async () => {
-        setSettling(true);
-        await refresh();
-        setSettling(false);
+    const onSuccess = () => {
         if (vibration) {
             void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
         }
@@ -56,7 +35,7 @@ export function useSubmitPick({
     };
 
     return {
-        pending: create.isPending || update.isPending || settling,
+        pending: create.isPending || update.isPending,
         submit: ({ winnerId, method }: PickToSend) => {
             if (!requireOnline()) return;
             const body = {

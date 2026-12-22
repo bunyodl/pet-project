@@ -9,9 +9,14 @@ import { FeaturedEventCard } from './featured-event-card';
 type FeaturedEventReadyProps = {
     event: FeaturedEventData;
     now: number;
+    guardPredict: (action: () => void) => void;
 };
 
-export function FeaturedEventReady({ event, now }: FeaturedEventReadyProps) {
+export function FeaturedEventReady({
+    event,
+    now,
+    guardPredict,
+}: FeaturedEventReadyProps) {
     const liveRounds = useFeature('liveRounds');
     const stage = getCountdownStage(event.startsAt, now);
     const picked = usePickedCount(
@@ -27,6 +32,7 @@ export function FeaturedEventReady({ event, now }: FeaturedEventReadyProps) {
             now={now}
             picked={picked}
             liveBout={liveBout}
+            guardPredict={guardPredict}
         />
     );
 }

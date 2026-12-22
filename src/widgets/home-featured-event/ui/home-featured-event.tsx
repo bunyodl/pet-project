@@ -10,7 +10,11 @@ import { FeaturedEventReady } from './featured-event-ready';
 
 const NOW_STEP_MS = 60_000;
 
-export function HomeFeaturedEvent() {
+type HomeFeaturedEventProps = {
+    guardPredict: (action: () => void) => void;
+};
+
+export function HomeFeaturedEvent({ guardPredict }: HomeFeaturedEventProps) {
     const now = useNow(NOW_STEP_MS);
     const state = useFeaturedEvent();
 
@@ -22,7 +26,11 @@ export function HomeFeaturedEvent() {
             ) : null}
             {state.status === 'empty' ? <FeaturedEventEmpty /> : null}
             {state.status === 'ready' ? (
-                <FeaturedEventReady event={state.event} now={now} />
+                <FeaturedEventReady
+                    event={state.event}
+                    now={now}
+                    guardPredict={guardPredict}
+                />
             ) : null}
         </View>
     );

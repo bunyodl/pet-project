@@ -14,7 +14,12 @@ import { getLeaderLabel } from '../lib/get-leader-label';
 import { EventCancelledSection } from './event-cancelled-section';
 import { EventCardSection } from './event-card-section';
 
-export function EventFightCard({ event }: { event: EventDetailsResponse }) {
+type EventFightCardProps = {
+    event: EventDetailsResponse;
+    guardPredict: (action: () => void) => void;
+};
+
+export function EventFightCard({ event, guardPredict }: EventFightCardProps) {
     const upcoming =
         event.status !== 'finished' && event.status !== 'cancelled';
     const canPredict =
@@ -50,7 +55,9 @@ export function EventFightCard({ event }: { event: EventDetailsResponse }) {
                     cardType={group.cardType}
                     fights={group.fights}
                     canPredict={canPredict}
-                    onPredict={fightId => predictSheet.open({ fightId })}
+                    onPredict={fightId =>
+                        guardPredict(() => predictSheet.open({ fightId }))
+                    }
                     leaderOf={fight =>
                         getLeaderLabel(
                             fight,

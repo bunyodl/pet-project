@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { PredictSheet } from '@/features/predict-pick';
 
 import { eventQueryKeys } from '@/entities/event';
+import { predictionQueryKeys } from '@/entities/prediction';
 
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import {
@@ -131,7 +132,7 @@ async function renderSheet({
         eventQueryKeys.detailsBySlug(SLUG),
         eventDetails.data,
     );
-    await renderWithProviders(
+    const view = await renderWithProviders(
         <PredictSheet
             fightId={FIGHT_ID}
             onFightChange={jest.fn()}
@@ -140,7 +141,7 @@ async function renderSheet({
         />,
         { queryClient, wrapper: Overlays },
     );
-    return api;
+    return { api, queryClient, unmount: view.unmount };
 }
 
 const lockInButton = (name: string) => screen.getByRole('button', { name });
@@ -150,7 +151,7 @@ describe('predict sheet', () => {
     afterEach(() => jest.restoreAllMocks());
 
     it('offers the three methods and sends a new pick as the API names it', async () => {
-        const api = await renderSheet();
+        const { api } = await renderSheet();
 
         expect(await screen.findByText('Who You Got?')).toBeOnTheScreen();
         expect(
@@ -189,7 +190,7 @@ describe('predict sheet', () => {
     });
 
     it('updates the saved pick instead of creating another', async () => {
-        const api = await renderSheet({
+        const { api } = await renderSheet({
             picks: [
                 {
                     predictionId: 5001,
@@ -221,7 +222,7 @@ describe('predict sheet', () => {
     });
 
     it('is read-only from one hour before the start', async () => {
-        const api = await renderSheet({
+        const { api } = await renderSheet({
             now: lockAt,
             picks: [
                 {
@@ -239,6 +240,25 @@ describe('predict sheet', () => {
         expect(screen.queryByRole('button', { name: /Lock In/ })).toBeNull();
         expect(screen.queryByText('Decision')).toBeNull();
         expect(api.calls.filter(call => call.method !== 'GET')).toHaveLength(0);
+    });
+
+    it('still refreshes the picks when the sheet closes during the request', async () => {
+        const { api, queryClient, unmount } = await renderSheet();
+        const invalidate = jest.spyOn(queryClient, 'invalidateQueries');
+
+        await fireEvent.press(await screen.findByText('Robert Whittaker'));
+        await fireEvent.press(screen.getByText('Decision'));
+        await fireEvent.press(lockInButton('Lock In Whittaker by Decision'));
+        await unmount();
+
+        await waitFor(() =>
+            expect(api.callsTo('POST', '/predictions')).toHaveLength(1),
+        );
+        await waitFor(() =>
+            expect(invalidate).toHaveBeenCalledWith({
+                queryKey: predictionQueryKeys.all,
+            }),
+        );
     });
 
     it('shows the underdog chip only when the stats name an underdog', async () => {

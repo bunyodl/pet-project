@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
+import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { HomeFeaturedEvent } from '@/widgets/home-featured-event';
 import { HomeFeaturedOrganizations } from '@/widgets/home-featured-organizations';
 import { HomeFightingThisWeek } from '@/widgets/home-fighting-this-week';
@@ -23,6 +24,7 @@ const BOTTOM_SPACE = 'h-8';
 
 export function HomePage() {
     const queryClient = useQueryClient();
+    const gate = useAuthGate();
     const { refreshing, onRefresh } = usePullToRefresh(
         () => queryClient.refetchQueries({ queryKey: eventQueryKeys.all }),
         () =>
@@ -46,7 +48,11 @@ export function HomePage() {
                 <SafeTop variant="large-title" />
                 <HomeHeader />
                 <HomeSearch />
-                <HomeFeaturedEvent />
+                <HomeFeaturedEvent
+                    guardPredict={action =>
+                        gate.guard({ kind: 'predict' }, action)
+                    }
+                />
                 <HomeQuickLinks />
                 <HomeUpcomingEvents />
                 <HomeRecentResults />
@@ -55,6 +61,7 @@ export function HomePage() {
                 <HomeGuestPrompt />
                 <View className={BOTTOM_SPACE} />
             </ScrollView>
+            <AuthGateSheet {...gate.sheetProps} />
         </ScreenEnter>
     );
 }
