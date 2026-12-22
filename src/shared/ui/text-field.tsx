@@ -9,6 +9,8 @@ import { Input, type InputProps } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Text } from '@/shared/ui/text';
 
+const CLIP_AUTOFILL_FILL_TO_RADIUS = 'overflow-hidden';
+
 type TextFieldProps = Omit<InputProps, 'aria-invalid'> & {
     label: string;
     help?: string;
@@ -36,6 +38,8 @@ function TextField({
 }: TextFieldProps) {
     const inputRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
     const [shown, setShown] = React.useState(false);
+    const hasValue = (props.value ?? '').length > 0;
+    if (shown && !hasValue) setShown(false);
 
     return (
         <View className={cn('gap-1.5', containerClassName)}>
@@ -59,15 +63,19 @@ function TextField({
                     secureTextEntry={password && !shown}
                     autoCapitalize={password ? 'none' : props.autoCapitalize}
                     autoCorrect={password ? false : props.autoCorrect}
-                    className={cn((password || trailing) && 'pr-13', className)}
+                    className={cn(
+                        (password || trailing) && 'pr-13',
+                        password && CLIP_AUTOFILL_FILL_TO_RADIUS,
+                        className,
+                    )}
                     {...props}
                 />
-                {password ? (
+                {password && hasValue ? (
                     <IconButton
                         icon={shown ? EyeOff : Eye}
                         label={shown ? 'Hide password' : 'Show password'}
                         onPress={() => setShown(value => !value)}
-                        className="absolute top-1 right-1 border-0"
+                        className="absolute top-1 right-1 border-0 bg-transparent active:bg-transparent"
                     />
                 ) : null}
                 {trailing ? (
