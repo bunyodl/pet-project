@@ -1,10 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 
+import { setShownBackupCodes } from '@/features/two-factor/model/backup-codes-store';
 import { clearEnrollment } from '@/features/two-factor/model/enrollment-store';
 import { twoFactorQueryKeys } from '@/features/two-factor/model/query-keys';
 
-import { verifyCode } from '@/shared/api/mock/two-factor/get-two-factor';
+import {
+    getBackupCodes,
+    verifyCode,
+} from '@/shared/api/mock/two-factor/get-two-factor';
 import { routes } from '@/shared/config/routes';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { requireOnline } from '@/shared/lib/offline/require-online';
@@ -21,6 +25,10 @@ export function useVerifyCode(code: string) {
         onSuccess: async (accepted, { userId }) => {
             if (!accepted) return;
             clearEnrollment();
+            setShownBackupCodes({
+                codes: await getBackupCodes(userId),
+                setup: true,
+            });
             await queryClient.invalidateQueries({
                 queryKey: twoFactorQueryKeys.status(userId),
             });

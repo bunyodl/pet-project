@@ -1,4 +1,5 @@
-import { Stack } from 'expo-router';
+import { Stack, useSegments } from 'expo-router';
+import { useState } from 'react';
 import { useResolveClassNames } from 'uniwind';
 
 import { AuthShell } from '@/views/auth-shell';
@@ -8,22 +9,32 @@ import { SignedOutOnly } from '@/entities/user';
 import { AUTH_GATES } from '@/shared/config/route-gates/auth-gates';
 import { renderGatedScreens } from '@/shared/config/route-gates/render-gated-screens';
 
+const VERIFY_EMAIL_SEGMENT = 'verify-email';
+
 export default function AuthLayout() {
     const { backgroundColor } = useResolveClassNames('bg-background');
+    const segments: string[] = useSegments();
+    const [openedOnVerifyEmail] = useState(
+        segments.includes(VERIFY_EMAIL_SEGMENT),
+    );
 
-    return (
-        <SignedOutOnly>
-            <AuthShell>
-                <Stack
-                    screenOptions={{
-                        animation: 'none',
-                        headerShown: false,
-                        contentStyle: { backgroundColor },
-                    }}
-                >
-                    {renderGatedScreens(AUTH_GATES)}
-                </Stack>
-            </AuthShell>
-        </SignedOutOnly>
+    const content = (
+        <AuthShell>
+            <Stack
+                screenOptions={{
+                    animation: 'none',
+                    headerShown: false,
+                    contentStyle: { backgroundColor },
+                }}
+            >
+                {renderGatedScreens(AUTH_GATES)}
+            </Stack>
+        </AuthShell>
+    );
+
+    return openedOnVerifyEmail ? (
+        content
+    ) : (
+        <SignedOutOnly>{content}</SignedOutOnly>
     );
 }

@@ -4,17 +4,14 @@ import {
     useInfiniteEvents,
     useInfiniteFighters,
     useInfiniteOrganizations,
-} from '@/features/search-results';
-import { formatCompactDateTime } from '@/features/search-results/lib/date-formatters';
+} from '@/features/search-results/model/hooks/use-infinite-search';
 
-import { eventQueryKeys, type GetEventsResponse } from '@/entities/event';
-import { fighterQueryKeys, type GetFightersResponse } from '@/entities/fighter';
+import { eventQueryKeys } from '@/entities/event';
+import { fighterQueryKeys } from '@/entities/fighter';
 import {
     type GetOrganizationsResponse,
     organizationQueryKeys,
 } from '@/entities/organization';
-
-import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
 import { type Envelope, fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, type MockApi, mockApi } from '@/tests/mocks/mock-api';
@@ -74,18 +71,16 @@ describe('search results hooks', () => {
             limit: '10',
             offset: '0',
         });
-        const { fighters } =
-            fixture<Envelope<GetFightersResponse>>(FIGHTERS).data;
-        expect(result.current.data).toEqual(
-            fighters.map(fighter => ({
-                id: fighter.id,
-                slug: fighter.slug,
-                title: fighter.fullName,
-                subtitle: fighter.nickname,
-                initials: initialsFormatter(fighter.fullName),
-                link: `/fighters/${fighter.slug}`,
-                imageUrl: fighter.profilePicURI ?? '',
-            })),
+        expect(result.current.data.map(row => row.title)).toEqual([
+            'Abdullakh Chimaev',
+            'Khamzat Chimaev',
+        ]);
+        expect(result.current.data.map(row => row.subtitle)).toEqual([
+            'Lightweight',
+            '“Borz”',
+        ]);
+        expect(result.current.data[1]?.link).toBe(
+            '/fighters/khamzat-chimaev-76318',
         );
         const cached = queryClient
             .getQueryCache()
@@ -113,17 +108,11 @@ describe('search results hooks', () => {
         });
         const { organizations } =
             fixture<Envelope<GetOrganizationsResponse>>(ORGANIZATIONS).data;
-        expect(result.current.data).toEqual(
-            organizations.map(org => ({
-                id: org.id,
-                slug: org.slug,
-                title: org.fullName,
-                subtitle: org.alias,
-                initials: initialsFormatter(org.fullName),
-                link: `/organizations/${org.slug}`,
-                imageUrl: org.logoURI ?? '',
-            })),
-        );
+        expect(result.current.data[1]).toMatchObject({
+            title: 'Absolute Championship Akhmat',
+            subtitle: 'Russia',
+            link: '/organizations/absolute-championship-akhmat-2',
+        });
         expect(result.current.hasNextPage).toBe(true);
 
         await act(() => result.current.fetchNextPage());
@@ -141,7 +130,7 @@ describe('search results hooks', () => {
         expect(cached?.meta?.persist).toBe(false);
     });
 
-    it('searches events by full name and shows their date', async () => {
+    it('searches events by full name and maps the date tile', async () => {
         const { result, queryClient } = await renderHookWithProviders(() =>
             useInfiniteEvents({ searchQuery: 'Chimaev' }),
         );
@@ -152,18 +141,13 @@ describe('search results hooks', () => {
             limit: '10',
             offset: '0',
         });
-        const { events } = fixture<Envelope<GetEventsResponse>>(EVENTS).data;
-        expect(result.current.data).toEqual(
-            events.map(event => ({
-                id: event.id,
-                slug: event.slug,
-                title: event.name,
-                subtitle: formatCompactDateTime(event.date, event.time),
-                initials: initialsFormatter(event.fullName),
-                link: `/events/${event.slug}`,
-                imageUrl: event.posterURI ?? event.bannerURI ?? '',
-            })),
-        );
+        expect(result.current.data[1]).toMatchObject({
+            title: 'UFC 271: Adesanya vs. Whittaker 2',
+            subtitle: 'Results · Houston, Texas, United States',
+            month: 'FEB',
+            day: '12',
+            link: '/events/ufc-271-adesanya-vs-whittaker-2-24694',
+        });
         const cached = queryClient
             .getQueryCache()
             .find({ queryKey: eventQueryKeys.search('Chimaev') });

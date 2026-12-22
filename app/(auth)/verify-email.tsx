@@ -1,5 +1,6 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { VerifyEmailPage } from '@/views/auth/verify-email';
+import { AuthBackHeader } from '@/views/auth-shell';
 
 export default function VerifyEmailRoute() {
-    return <PlaceholderView title="Verify Email" />;
+    return <VerifyEmailPage header={<AuthBackHeader />} />;
 }

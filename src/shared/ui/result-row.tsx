@@ -9,6 +9,7 @@ type ResultRowProps = {
     winnerName: string;
     loserName: string;
     method: string;
+    draw?: boolean;
     pick?: 'right' | 'wrong';
     onPress?: () => void;
     className?: string;
@@ -19,6 +20,7 @@ function ResultRow({
     winnerName,
     loserName,
     method,
+    draw,
     pick,
     onPress,
     className,
@@ -26,7 +28,7 @@ function ResultRow({
     return (
         <Pressable
             role="link"
-            aria-label={`${label}: ${winnerName} beat ${loserName}, ${method}`}
+            aria-label={`${label}: ${winnerName} ${draw ? 'versus' : 'beat'} ${loserName}, ${method}`}
             onPress={onPress}
             className={cn('active:opacity-70', className)}
         >
@@ -38,25 +40,33 @@ function ResultRow({
                     <View className="flex-1 flex-row items-center gap-1.5">
                         <Text
                             numberOfLines={1}
-                            className="text-body-lg text-ink shrink font-bold"
+                            className={cn(
+                                'text-body-lg text-ink shrink',
+                                draw ? 'font-medium' : 'font-bold',
+                            )}
                         >
                             {winnerName}
                         </Text>
-                        <View
-                            aria-label="Winner"
-                            className="bg-win-bg h-5.5 justify-center rounded-sm px-2"
-                        >
-                            <Text className="text-tab-label text-win font-bold tracking-[0.3px]">
-                                W
-                            </Text>
-                        </View>
+                        {draw ? null : (
+                            <View
+                                aria-label="Winner"
+                                className="bg-win-bg h-5.5 justify-center rounded-sm px-2"
+                            >
+                                <Text className="text-tab-label text-win font-bold tracking-[0.3px]">
+                                    W
+                                </Text>
+                            </View>
+                        )}
                     </View>
                     <Text className="text-caption text-text-muted font-semibold">
                         VS
                     </Text>
                     <Text
                         numberOfLines={1}
-                        className="text-body-lg text-text-muted flex-1 text-right font-medium"
+                        className={cn(
+                            'text-body-lg flex-1 text-right font-medium',
+                            draw ? 'text-ink' : 'text-text-muted',
+                        )}
                     >
                         {loserName}
                     </Text>
@@ -68,7 +78,7 @@ function ResultRow({
                     {pick ? (
                         <Text
                             className={cn(
-                                'text-caption font-semibold',
+                                'text-caption shrink-0 font-semibold',
                                 pick === 'right' ? 'text-win' : 'text-loss',
                             )}
                         >

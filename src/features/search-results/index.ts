@@ -1,7 +1,2 @@
-export {
-    useInfiniteEvents,
-    useInfiniteFighters,
-    useInfiniteOrganizations,
-} from './model/hooks/use-infinite-search';
-export type { TabValue } from './types/search-tab.type';
-export { SearchResultsPopover } from './ui/search-results-popover';
+export { MIN_QUERY_LENGTH } from './config/search-limits';
+export { SearchResults } from './ui/search-results';

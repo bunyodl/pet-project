@@ -76,8 +76,10 @@ export default function KitPoster() {
                     <Chip />
                 </EventPoster>
             </Section>
-            <Section title="Date tile (lg 64, sm 48)">
+            <Section title="Date tile (xl 84, lg 64, sm 48)">
                 <View className="flex-row items-center gap-4">
+                    <DateTile month="NOV" day="28" size="xl" />
+                    <DateTile month="DEC" day="05" size="xl" />
                     <DateTile month="NOV" day="28" size="lg" />
                     <DateTile month="DEC" day="05" size="lg" />
                     <DateTile month="NOV" day="28" size="sm" />

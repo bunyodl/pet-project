@@ -3,20 +3,19 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { predictionQueryKeys } from '@/entities/prediction';
 
 import { authClient } from '@/shared/lib/session/auth-client';
-import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { uploadAvatar } from '../../api/upload-avatar.api';
 import { isAllowedUploadedFileUrl } from '../../config/uploaded-file-hosts';
 import { exists } from '../../lib/exists';
+import { toUpdateProfileError } from '../../lib/update-profile-error';
 import type { PickedAvatar } from '../../types/picked-avatar.type';
 
 export interface UpdateProfileSettingsMutationInput {
+    name?: string;
     username?: string;
     avatar?: PickedAvatar;
 }
-
-const DEFAULT_ERROR_MESSAGE = 'Failed to update profile. Please try again.';
 
 export function useUpdateProfileSettingsMutation() {
     const queryClient = useQueryClient();
@@ -35,6 +34,7 @@ export function useUpdateProfileSettingsMutation() {
             }
 
             const { error } = await authClient.updateUser({
+                ...(exists(payload.name) && { name: payload.name }),
                 ...(exists(payload.username) && {
                     username: payload.username,
                 }),
@@ -42,9 +42,7 @@ export function useUpdateProfileSettingsMutation() {
             });
 
             if (error) {
-                throw new Error(
-                    getAuthErrorMessage(error, DEFAULT_ERROR_MESSAGE),
-                );
+                throw toUpdateProfileError(error);
             }
         },
         onSuccess: async () => {

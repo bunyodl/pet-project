@@ -7,8 +7,7 @@
         "src/views/fighter/skeleton.tsx",
         "src/views/me/profile-page-skeleton.tsx",
         "src/views/me/profile-page.tsx",
-        "src/views/organization/skeleton.tsx",
-        "src/widgets/home-intro/home-intro.tsx"
+        "src/views/organization/skeleton.tsx"
     ],
     "shared-top-level": [],
     "hook-location": [
@@ -27,7 +26,6 @@
     "hook-export": [],
     "type-only": [],
     "components": {
-        "src/entities/event/ui/event-details/event-details-card-content.tsx": 2,
         "src/entities/event/ui/events-slider-state.tsx": 3,
         "src/entities/event/ui/fightweek-marquee.tsx": 2,
         "src/entities/event/ui/upcoming-events-slider-state.tsx": 3,
