@@ -1,3 +1,4 @@
+export { useFeaturedEvent } from './model/hooks/use-featured-event';
 export type { FeaturedEventData } from './types/featured-event-data.type';
 export { FeaturedEventCard } from './ui/featured-event-card';
 export { FeaturedEventEmpty } from './ui/featured-event-empty';

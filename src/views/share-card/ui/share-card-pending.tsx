@@ -45,7 +45,11 @@ export function ShareCardPending({
                     }
                 />
             ) : (
-                <View className="flex-1 gap-4 py-4">
+                <View
+                    aria-busy
+                    aria-label="Loading share card"
+                    className="flex-1 gap-4 py-4"
+                >
                     <Skeleton className="greyball-hero-border flex-1" />
                     <Skeleton className="h-9 w-full rounded-full" />
                     <Skeleton className="h-14 w-full rounded-lg" />

@@ -1,7 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
-import { HomeFeaturedEvent } from '@/widgets/home-featured-event';
+import {
+    HomeFeaturedEvent,
+    useFeaturedEvent,
+} from '@/widgets/home-featured-event';
 import { HomeFeaturedOrganizations } from '@/widgets/home-featured-organizations';
 import { HomeFightingThisWeek } from '@/widgets/home-fighting-this-week';
 import { HomeGuestPrompt } from '@/widgets/home-guest-prompt';
@@ -20,6 +23,7 @@ import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 import { HomeHeader } from './home-header';
 import { HomeSearch } from './home-search';
+import { HomeSkeleton } from './home-skeleton';
 
 const BOTTOM_SPACE = 'h-8';
 
@@ -33,6 +37,9 @@ export function HomePage() {
                 type: 'active',
             }),
     );
+    const featured = useFeaturedEvent();
+
+    if (featured.status === 'loading') return <HomeSkeleton />;
 
     return (
         <ScreenEnter>

@@ -1,13 +1,13 @@
 import { Redirect } from 'expo-router';
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
 
 import { useTwoFactorStatus } from '@/features/two-factor/model/hooks/use-two-factor-status';
 
 import type { TwoFactorStatus } from '@/shared/api/mock/two-factor/two-factor';
 import { routes } from '@/shared/config/routes';
 import { ServerErrorEmptyState } from '@/shared/ui/server-error-empty-state';
-import { Spinner } from '@/shared/ui/spinner';
+
+import { TwoFactorSkeleton } from './two-factor-skeleton';
 
 type TwoFactorOnGateProps = {
     children: (status: TwoFactorStatus) => ReactNode;
@@ -23,9 +23,7 @@ export function TwoFactorOnGate({ children }: TwoFactorOnGateProps) {
                 onRetry={refetch}
             />
         ) : (
-            <View className="bg-background flex-1 items-center justify-center">
-                <Spinner />
-            </View>
+            <TwoFactorSkeleton />
         );
     }
     if (!status.enabled) return <Redirect href={routes.settings.security} />;
