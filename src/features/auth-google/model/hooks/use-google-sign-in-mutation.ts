@@ -1,13 +1,38 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner-native';
 
-import { runGoogleAuthCall } from '../../lib/google-auth-errors';
-import { startGoogleFlow } from '../../lib/start-google-flow';
+import { predictionQueryKeys } from '@/entities/prediction';
 
-export function useGoogleSignInMutation(redirectTo: string) {
+import type { SessionUser } from '@/shared/lib/session/auth-types';
+import { userQueryKeys } from '@/shared/lib/user-query-keys';
+
+import { signInWithGoogleIdToken } from '../../api/google-auth.api';
+import { getGoogleFallbackMessage } from '../../lib/google-auth-errors';
+import { runGoogleIdTokenFlow } from '../../lib/run-google-id-token-flow';
+
+async function signInWithGoogle(): Promise<SessionUser | 'cancelled'> {
+    const data = await runGoogleIdTokenFlow('signIn', signInWithGoogleIdToken);
+    if (data === 'cancelled') {
+        return data;
+    }
+    if (!data.user) {
+        throw new Error(getGoogleFallbackMessage('signIn'));
+    }
+    return data.user;
+}
+
+export function useGoogleSignInMutation() {
+    const queryClient = useQueryClient();
+
     return useMutation({
-        mutationFn: () =>
-            runGoogleAuthCall('signIn', () =>
-                startGoogleFlow('signIn', { redirectTo }),
-            ),
+        mutationFn: signInWithGoogle,
+        onSuccess: user => {
+            if (user === 'cancelled') {
+                return;
+            }
+            queryClient.removeQueries({ queryKey: predictionQueryKeys.all });
+            queryClient.setQueryData(userQueryKeys.me(), user);
+        },
+        onError: error => toast.error(error.message),
     });
 }

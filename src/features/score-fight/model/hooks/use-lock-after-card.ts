@@ -6,6 +6,7 @@ import {
 } from '@/shared/api/mock/round-scoring/after-fight-card-store';
 import type { AfterFightCard } from '@/shared/api/mock/round-scoring/round-scoring';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+import { track } from '@/shared/lib/analytics/analytics';
 
 import { lockAfterCard } from '../../lib/lock-after-card';
 import { scoreFightKeys } from '../query-keys';
@@ -23,8 +24,12 @@ export function useLockAfterCard(fightId: number) {
             await writeAfterFightCards(scope, next);
             return next;
         },
-        onSuccess: cards => {
+        onSuccess: (cards, card) => {
             queryClient.setQueryData(scoreFightKeys.cards(scope), cards);
+            track('card_locked', {
+                rounds: card.kind === 'rounds' ? card.rounds.length : 0,
+                scored_live: false,
+            });
             void queryClient.invalidateQueries({
                 queryKey: scoreFightKeys.scorecards(scope),
             });

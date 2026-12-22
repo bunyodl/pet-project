@@ -3,6 +3,7 @@ import { onlineManager, useQueryClient } from '@tanstack/react-query';
 import { sendFollowChanges } from '@/shared/api/mock/follow/get-follow';
 import { useFeature } from '@/shared/hooks/use-feature';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+import { track } from '@/shared/lib/analytics/analytics';
 import { reportError } from '@/shared/lib/error-reporter';
 
 import { followId } from '../../lib/follow-state';
@@ -28,6 +29,7 @@ export function useToggleFollow() {
             now: new Date(),
         });
         await saveFollowState(queryClient, user.id, state);
+        track(result.following ? 'follow' : 'unfollow', { kind: target.kind });
         if (online) {
             sendFollowChanges([
                 {

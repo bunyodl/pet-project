@@ -6,6 +6,7 @@ import '../src/global.css';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { ScreenViewTracker } from '@/app-shell/analytics/screen-view-tracker';
 import { installGlobalErrorHandler } from '@/app-shell/error';
 import { AppProviders } from '@/app-shell/providers';
 
@@ -31,6 +32,7 @@ export default function RootLayout() {
                 </Stack>
                 <StatusBar style="dark" />
                 <LaunchHost />
+                <ScreenViewTracker />
             </AppProviders>
             <FaceIdLock />
         </>
