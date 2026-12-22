@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import {
@@ -13,10 +14,9 @@ import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 import { useRedirectTo } from './model/hooks/use-redirect-to';
 import { LabeledDivider } from './ui/labeled-divider';
-import { SignUpHeader } from './ui/sign-up-header';
 import { SignUpIntro } from './ui/sign-up-intro';
 
-export function SignUpPage() {
+export function SignUpPage({ header }: { header: ReactNode }) {
     const redirectTo = useRedirectTo();
     const hasSocial = useSocialProviders().length > 0;
     const onGoogle = useGoogleSignIn(redirectTo);
@@ -27,7 +27,7 @@ export function SignUpPage() {
                 className="bg-background"
                 contentContainerClassName="pb-safe-offset-10"
             >
-                <SignUpHeader redirectTo={redirectTo} />
+                {header}
                 <View className="gap-6 px-6 pt-7">
                     <SignUpIntro />
                     {hasSocial ? (

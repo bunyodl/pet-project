@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { Clock } from 'lucide-react-native';
 import { View } from 'react-native';
 
+import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
@@ -42,14 +43,16 @@ export function ExpiredLink() {
                 >
                     Send a New Link
                 </Button>
-                <Button
-                    variant="link"
-                    className="h-12 w-full"
-                    textClassName="text-body font-medium"
-                    onPress={() => router.replace(routes.signIn())}
-                >
-                    Back to Sign In
-                </Button>
+                <FeatureGate name="signIn">
+                    <Button
+                        variant="link"
+                        className="h-12 w-full"
+                        textClassName="text-body font-medium"
+                        onPress={() => router.replace(routes.signIn())}
+                    >
+                        Back to Sign In
+                    </Button>
+                </FeatureGate>
             </View>
         </View>
     );
