@@ -75,11 +75,9 @@
         "src/entities/region: GetRegionsResponse",
         "src/entities/region: RegionDetailsResponse",
         "src/entities/region: getRegions",
-        "src/entities/user: UserDetails",
         "src/entities/user: UserDropdown",
         "src/entities/user: useRequireAuth",
         "src/features/auth-google: ConnectedAccounts",
-        "src/views/me: ProfilePageSkeleton",
         "src/widgets/route-error: RouteErrorView"
     ]
 }

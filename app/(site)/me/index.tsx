@@ -1,5 +1,6 @@
-import { ProfilePage } from '@/views/me';
+import { ProfileView } from '@/views/profile';
+import { ProfileGuestView } from '@/views/profile-guest';
 
 export default function ProfileRoute() {
-    return <ProfilePage />;
+    return <ProfileView guest={<ProfileGuestView />} />;
 }

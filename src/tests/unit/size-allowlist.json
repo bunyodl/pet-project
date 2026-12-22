@@ -7,7 +7,7 @@
         "src/shared/assets/svg/tier-hall-of-famer.tsx": 230
     },
     "app": {
-        "app/(site)/_layout.tsx": 51
+        "app/(site)/_layout.tsx": 50
     },
     "kit": {
         "src/shared/ui/accordion.tsx": 163,

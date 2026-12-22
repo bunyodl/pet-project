@@ -61,6 +61,7 @@ export const featureFlags = {
     seasonAwards: MOCK_IN_DEV,
     trending: MOCK_IN_DEV,
     profileCityBio: MOCK_IN_DEV,
+    profileAttended: MOCK_IN_DEV,
     faceId: REAL_API,
     recap: REAL_API,
     guestPrompt: REAL_API,
