@@ -1,5 +1,4 @@
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
-import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 
 import { LOAD_ERROR_MESSAGE } from '../../config/explore-organizations-config';
 import { buildSummary } from '../../lib/build-summary';
@@ -12,8 +11,9 @@ export function useExploreOrganizations() {
 
     let errorMessage: string | null = null;
     if (query.organizations.length === 0) {
-        if (query.error) errorMessage = LOAD_ERROR_MESSAGE;
-        else if (query.waitsOffline) errorMessage = OFFLINE_ACTION_MESSAGE;
+        if (query.error || query.waitsOffline) {
+            errorMessage = LOAD_ERROR_MESSAGE;
+        }
     }
 
     return {

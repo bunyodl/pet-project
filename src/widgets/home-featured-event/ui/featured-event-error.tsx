@@ -9,9 +9,9 @@ export function FeaturedEventError({ onRetry }: FeaturedEventErrorProps) {
     return (
         <Banner
             variant="error"
-            message="Couldn't load the featured event."
+            message="Featured Event didn't load."
             action={
-                <Button variant="outline" size="sm" onPress={onRetry}>
+                <Button variant="white" size="sm" shape="pill" onPress={onRetry}>
                     Retry
                 </Button>
             }
