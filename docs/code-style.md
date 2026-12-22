@@ -13,7 +13,7 @@ at `error`. A file that broke a rule on 2026-12-23 sits in that rule's offender 
 ## Formatter
 | Setting | Level | Offenders today | Fix |
 |---|---|---|---|
-| `lineWidth` 100 (was 80) | format check | 1283 files would reformat; they keep `lineWidth` 80 through an override | auto: `biome format --write` |
+| `lineWidth` 100 (was 80) | format check | 1286 files would reformat; they keep `lineWidth` 80 through an override | auto: `biome format --write` |
 
 ## Rules with no offenders
 `correctness/noUnusedImports`, `correctness/noUnusedVariables`, `style/noNonNullAssertion`, `style/noParameterAssign`,
@@ -21,15 +21,15 @@ at `error`. A file that broke a rule on 2026-12-23 sits in that rule's offender 
 `style/useImportType`: all `error`, no list.
 
 ## Rules with offender lists
-Counts: diagnostics / files, over the whole repo (`app`, `src`, `scripts`, root configs).
+Counts: diagnostics / files, over the whole repo (`app`, `src`, `scripts`, root configs), at `feat/wave-7` 8bde1e4.
 
 | Rule (options) | Why | Offenders | Fix |
 |---|---|---|---|
-| `style/useBlockStatements` | braces on every `if` / loop body | 670 / 398 | auto (unsafe) |
+| `style/useBlockStatements` | braces on every `if` / loop body | 682 / 404 | auto (unsafe) |
 | `style/useConsistentTypeDefinitions` (`interface`) | one way to define an object type | 586 / 539 | auto (unsafe); 2 route files then need a `type` for expo-router's search-params generic |
-| `complexity/noExcessiveLinesPerFunction` (40, blank lines skipped) | one job per function | 62 / 61 | hand |
+| `complexity/noExcessiveLinesPerFunction` (40, blank lines skipped) | one job per function | 66 / 65 | hand |
 | `style/noNestedTernary` | a nested ternary reads as a puzzle | 48 / 40 | hand |
-| `complexity/useMaxParams` (3) | more than 3 parameters: pass an object | 27 / 23 | hand |
+| `complexity/useMaxParams` (3) | more than 3 parameters: pass an object | 29 / 24 | hand |
 | `complexity/noExcessiveCognitiveComplexity` (15) | split branching functions | 18 / 15 | hand |
 | `nursery/useExplicitType` (only `**/api/*.api.ts`) | an API call states its return type | 18 / 16 | hand |
 | `style/useNamingConvention` (`strictCase: false`; object and type members also `snake_case`, `CONSTANT_CASE`, `PascalCase`, as the API sends them) | one naming scheme | 18 / 10 | hand; forced: 7 expo-google-fonts keys in `fonts-provider.tsx`, 2 `unstable_settings` (expo-router) |
@@ -63,4 +63,5 @@ From the repo root, in Git Bash, with `B=node_modules/.bin/biome`:
   src/{app-shell,entities,features,views,widgets} src/shared/{api,assets,hooks,lib,schemas,types,ui}`.
 - `noBarrelFile`: `$B lint --only=performance/noBarrelFile --max-diagnostics=0 app scripts src/shared`.
 - `lineWidth`: delete the `lineWidth` 80 override in a scratch copy of the tree, then `$B format --max-diagnostics=0 .`.
-- Files per rule: the length of the rule's list in `biome.json`.
+- Files per rule: the length of the rule's list in `biome.json`. The `lineWidth` 80 list holds 3 more files than
+  1286: they were offenders before 8bde1e4 and leave with the auto-fix pass.
