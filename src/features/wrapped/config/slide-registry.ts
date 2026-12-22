@@ -1,30 +1,37 @@
 import type { WrappedSlide } from '../types/wrapped-slide.type';
 import { PlaceholderSlide } from '../ui/slides/placeholder-slide';
+import { SlideIntro } from '../ui/slides/slide-01-intro';
+import { SlidePicks } from '../ui/slides/slide-02-picks';
+import { SlideAccuracy } from '../ui/slides/slide-03-accuracy';
+import { SlideBestCall } from '../ui/slides/slide-04-best-call';
+import { SlideFighterOrg } from '../ui/slides/slide-05-fighter-org';
 
 export const WRAPPED_SLIDES: WrappedSlide[] = [
     {
         slide: 1,
-        Content: PlaceholderSlide,
+        Content: SlideIntro,
         hasData: year => year.summary.picks > 0,
     },
     {
         slide: 2,
-        Content: PlaceholderSlide,
-        hasData: year => year.picksPerMonth.some(picks => picks > 0),
+        Content: SlidePicks,
+        hasData: year =>
+            year.summary.picks > 0 &&
+            year.picksPerMonth.some(picks => picks > 0),
     },
     {
         slide: 3,
-        Content: PlaceholderSlide,
-        hasData: year => year.accuracy.total > 0,
+        Content: SlideAccuracy,
+        hasData: year => year.accuracy.total > 0 && year.accuracy.right > 0,
     },
     {
         slide: 4,
-        Content: PlaceholderSlide,
-        hasData: year => year.bestCall !== null,
+        Content: SlideBestCall,
+        hasData: year => (year.bestCall?.underdogWins ?? 0) > 0,
     },
     {
         slide: 5,
-        Content: PlaceholderSlide,
+        Content: SlideFighterOrg,
         hasData: year => year.fighterOfTheYear !== null,
     },
     {
