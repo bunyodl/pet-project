@@ -1,6 +1,5 @@
-import type { FightDetailsResponse } from '@/entities/fighter';
-
 import { formatFightTime } from '@/shared/lib/strings/format-fight-time';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 const JOINER = ' · ';
 

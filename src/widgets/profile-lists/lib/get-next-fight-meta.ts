@@ -1,6 +1,5 @@
-import type { FightingRecordDetailsResponse } from '@/entities/fighter';
-
 import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
 import { countDaysUntil } from './count-days-until';
 

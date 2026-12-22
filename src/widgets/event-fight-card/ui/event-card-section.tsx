@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import type { FightDetailsResponse } from '@/entities/fighter';
-
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { Button } from '@/shared/ui/button';
 
 import {

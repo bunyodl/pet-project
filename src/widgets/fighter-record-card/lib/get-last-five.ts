@@ -1,8 +1,6 @@
-import {
-    type FightingRecordDetailsResponse,
-    getFightRowResult,
-    sortFightsByDateDesc,
-} from '@/entities/fighter';
+import { getFightRowResult, sortFightsByDateDesc } from '@/entities/fighter';
+
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
 const LAST_COUNT = 5;
 

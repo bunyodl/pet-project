@@ -57,7 +57,7 @@
             "suspicious": {
                 "noArrayIndexKey": "warn",
                 "noConsole": "error",
-                "noImportCycles": "warn"
+                "noImportCycles": "error"
             },
             "nursery": {
                 "useTailwindSortedClasses": { "level": "info", "fix": "safe" }
@@ -310,22 +310,6 @@
             "linter": {
                 "rules": {
                     "suspicious": { "noConsole": "off" }
-                }
-            }
-        },
-        {
-            "includes": [
-                "src/entities/event/index.ts",
-                "src/entities/event/ui/event-fights/event-cancelled-fight-list.tsx",
-                "src/entities/fighter/index.ts",
-                "src/entities/fighter/ui/fighter-details-fights/fighter-details-fights.tsx",
-                "src/entities/fighter/ui/fighter-details-fights/fighter-details-previous-fights.tsx",
-                "src/entities/fighter/ui/fighter-details-fights/fighter-details-scheduled-fight.tsx",
-                "src/entities/fighter/ui/fighter-details-fights/fighter-fight-date.tsx"
-            ],
-            "linter": {
-                "rules": {
-                    "suspicious": { "noImportCycles": "off" }
                 }
             }
         }

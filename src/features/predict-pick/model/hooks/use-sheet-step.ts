@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 import type { EventDetailsResponse } from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
 import {
     getPredictionLockDate,
     type UserEventPrediction,
@@ -9,6 +8,7 @@ import {
 
 import { routes } from '@/shared/config/routes';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import type { PendingPick } from '../../types/pending-pick.type';
 import type { ReadyPick } from '../../types/predict-pick.type';

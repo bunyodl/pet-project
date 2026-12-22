@@ -10,8 +10,7 @@ import { Text } from 'react-native';
 import { QueryProvider } from '@/app-shell/providers/query-provider';
 import { SessionProvider } from '@/app-shell/providers/session-provider';
 
-import { authenticatedApiClient } from '@/entities/user/api/authenticated-api-client';
-
+import { authenticatedApiClient } from '@/shared/api/authenticated-api-client';
 import { getQueryClient } from '@/shared/api/query-client';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import {

@@ -1,4 +1,5 @@
-import type { EventStatus } from '../../types/event-status.type';
+import type { EventStatus } from '@/shared/types/fight/event-status.type';
+
 import type { EventSummaryResponse } from '../../types/event-summary-response.type';
 
 export interface GetEventsRequest {

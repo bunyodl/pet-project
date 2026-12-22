@@ -1,10 +1,9 @@
-import type { EventStatus } from '@/entities/event';
-
 import type {
     DateString,
     DateTimeString,
     URIString,
 } from '@/shared/types/branded.type';
+import type { EventStatus } from '@/shared/types/fight/event-status.type';
 
 export interface EventMediaLinkResponse {
     id?: number;

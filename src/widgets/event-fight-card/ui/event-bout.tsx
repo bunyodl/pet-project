@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
 
 import { BoutCard } from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { routes } from '@/shared/config/routes';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import { getBoutLabel } from '../lib/get-bout-label';
 import { toBoutFighter } from '../lib/to-bout-fighter';

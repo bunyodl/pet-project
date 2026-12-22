@@ -1,5 +1,4 @@
-import { useGetCurrentUser } from '@/entities/user';
-
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { useInfiniteEntityQuery } from '@/shared/hooks/use-infinite-entity-query';
 
 import { getUserPicks } from '../../api/get-user-picks.api';

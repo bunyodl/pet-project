@@ -1,5 +1,4 @@
 import type { EventDetailsResponse } from '@/entities/event';
-import type { FightDetailsResponse } from '@/entities/fighter';
 import {
     type FightPredictionStats,
     getPredictionLockDate,
@@ -8,6 +7,7 @@ import {
 } from '@/entities/prediction';
 
 import { track } from '@/shared/lib/analytics/analytics';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import { buildAgreementLine } from '../lib/build-agreement-line';
 import { buildBoutTag } from '../lib/build-bout-tag';

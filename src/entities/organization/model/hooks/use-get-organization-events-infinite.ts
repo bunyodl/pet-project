@@ -1,10 +1,9 @@
-import type { EventStatus } from '@/entities/event';
-
 import { unwrap } from '@/shared/api/unwrap';
 import {
     type UseInfiniteEntityQueryResult,
     useInfiniteEntityQuery,
 } from '@/shared/hooks/use-infinite-entity-query';
+import type { EventStatus } from '@/shared/types/fight/event-status.type';
 
 import type { GetOrganizationEventsRequest } from '../../api/contracts/get-organization-events.contract';
 import { getOrganizationEvents } from '../../api/get-organization-events.api';

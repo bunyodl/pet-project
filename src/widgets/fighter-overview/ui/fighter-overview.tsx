@@ -1,12 +1,10 @@
 import { View } from 'react-native';
 
-import type {
-    FighterDetailsResponse,
-    FightingRecordDetailsResponse,
-} from '@/entities/fighter';
+import type { FighterDetailsResponse } from '@/entities/fighter';
 
 import { useNow } from '@/shared/hooks/use-now';
 import { useUnits } from '@/shared/hooks/use-units';
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
 import { getFactRows } from '../lib/get-fact-rows';
 import { getNextFight } from '../lib/get-next-fight';

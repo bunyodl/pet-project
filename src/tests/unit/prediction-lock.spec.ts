@@ -1,13 +1,17 @@
 import {
+    getPredictionLockDate,
+    isPredictionsLocked,
+} from '@/entities/prediction';
+import {
     type FightPredictionAvailability,
     getFightPredictionAvailability,
-    getPredictionCenterAction,
-    getPredictionLockDate,
+} from '@/entities/prediction/lib/prediction-lock/get-fight-prediction-availability';
+import { getPredictionCenterAction } from '@/entities/prediction/lib/prediction-lock/get-prediction-center-action';
+import {
     getPredictionReadOnlyMessage,
-    isPredictionsLocked,
     PREDICTION_CLOSED_MESSAGE,
     PREDICTION_FINISHED_MESSAGE,
-} from '@/entities/prediction';
+} from '@/entities/prediction/lib/prediction-lock/prediction-messages';
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
 

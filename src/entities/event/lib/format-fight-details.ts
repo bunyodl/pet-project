@@ -1,7 +1,6 @@
-import type { FightDetailsResponse } from '@/entities/fighter';
-
 import { formatFightTime } from '@/shared/lib/strings/format-fight-time';
 import { formatResultLead } from '@/shared/lib/strings/format-result-lead';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import { safeTrim } from './safe-trim';
 

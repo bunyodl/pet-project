@@ -1,7 +1,4 @@
-export type {
-    GetOrganizationsResponse,
-    OrganizationSummaryResponse,
-} from './api/contracts/get-organizations.contract';
+export type { OrganizationSummaryResponse } from './api/contracts/get-organizations.contract';
 export { getOrganizationDetails } from './api/get-organization-details.api';
 export { getOrganizations } from './api/get-organizations.api';
 export { buildOrganizationAboutText } from './lib/build-organization-description';

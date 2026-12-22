@@ -1,6 +1,5 @@
-import type { ScheduledFighterFightResponse } from '@/entities/fighter';
-
 import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
+import type { ScheduledFighterFightResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
 export function getFightStart({
     startsAt,

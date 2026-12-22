@@ -1,4 +1,4 @@
-import type { EventStatus } from '@/entities/event';
+import type { EventStatus } from '@/shared/types/fight/event-status.type';
 
 import type { OrganizationEventResponse } from '../../types/organization-event-responses.type';
 

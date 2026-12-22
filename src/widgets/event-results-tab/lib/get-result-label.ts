@@ -1,4 +1,4 @@
-import type { FightDetailsResponse } from '@/entities/fighter';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import { BOUT_PREFIXES } from '../config/result-sections';
 

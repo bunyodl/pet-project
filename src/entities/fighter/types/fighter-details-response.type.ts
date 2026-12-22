@@ -1,5 +1,6 @@
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
+
 import type { FighterProfileResponse } from './fighter-profile-response.type';
-import type { FightingRecordDetailsResponse } from './fighting-record-details-response.type';
 
 export interface FighterDetailsResponse {
     fighterProfile: FighterProfileResponse;

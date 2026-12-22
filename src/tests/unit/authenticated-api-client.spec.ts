@@ -22,7 +22,7 @@ function load() {
     const { setErrorReporter } =
         require('@/shared/lib/error-reporter') as typeof import('@/shared/lib/error-reporter');
     const { authenticatedApiClient } =
-        require('@/entities/user/api/authenticated-api-client') as typeof import('@/entities/user/api/authenticated-api-client');
+        require('@/shared/api/authenticated-api-client') as typeof import('@/shared/api/authenticated-api-client');
     const reporter = jest.fn();
     setErrorReporter(reporter);
     const ended = jest.fn();

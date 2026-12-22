@@ -1,12 +1,11 @@
-import {
-    type CancelledFightingRecordFightResponse,
-    type FightingRecordDetailsResponse,
-    type FightingRecordFightResponse,
-    getFightRowResult,
-    sortFightsByDateDesc,
-} from '@/entities/fighter';
+import { getFightRowResult, sortFightsByDateDesc } from '@/entities/fighter';
 
 import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
+import type {
+    CancelledFightingRecordFightResponse,
+    FightingRecordDetailsResponse,
+    FightingRecordFightResponse,
+} from '@/shared/types/fight/fighting-record-details-response.type';
 
 import type { HistoryLevel, HistoryRow } from '../types/history.type';
 import { formatFightMethod } from './format-fight-method';

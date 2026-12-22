@@ -1,5 +1,4 @@
-import { authenticatedApiClient } from '@/entities/user';
-
+import { authenticatedApiClient } from '@/shared/api/authenticated-api-client';
 import { unwrap } from '@/shared/api/unwrap';
 import { encodePathSegment } from '@/shared/lib/urls/encode-path-segment';
 import type { APIResponse } from '@/shared/types/api-response';

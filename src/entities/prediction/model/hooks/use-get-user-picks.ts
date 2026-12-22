@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { useGetCurrentUser } from '@/entities/user';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 import type { GetUserPicksQuery } from '../../api/contracts/get-user-picks.contract';
 import { getUserPicks } from '../../api/get-user-picks.api';

@@ -1,7 +1,6 @@
 import { View } from 'react-native';
 
-import type { FightingRecordDetailsResponse } from '@/entities/fighter';
-
+import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 import { Text } from '@/shared/ui/text';
 
 import { RECORD_NUMBER } from '../config/record-segments';

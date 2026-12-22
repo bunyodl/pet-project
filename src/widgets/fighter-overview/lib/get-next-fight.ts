@@ -1,7 +1,7 @@
 import type {
     FightingRecordDetailsResponse,
     ScheduledFighterFightResponse,
-} from '@/entities/fighter';
+} from '@/shared/types/fight/fighting-record-details-response.type';
 
 import { getFightStart } from './get-fight-start';
 
