@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { OptionCard } from '@/shared/ui/option-card';
 import { Tag } from '@/shared/ui/tag';
 
-import { UNDERDOG_XP } from '../config/predict-pick.config';
+import { UNDERDOG_XP } from '../config/pick-rules';
 
 type FighterOptionProps = {
     card: FightFighterCardResponse;

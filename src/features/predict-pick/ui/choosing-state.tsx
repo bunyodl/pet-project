@@ -5,11 +5,7 @@ import type { PredictedMethod } from '@/entities/prediction';
 import { BonusChips } from '@/shared/ui/bonus-chips';
 import { Text } from '@/shared/ui/text';
 
-import {
-    METHOD_XP,
-    UNDERDOG_XP,
-    WINNER_XP,
-} from '../config/predict-pick.config';
+import { METHOD_XP, UNDERDOG_XP, WINNER_XP } from '../config/pick-rules';
 import { formatLockCountdown } from '../lib/format-lock-countdown';
 import { ConfirmLockDialog } from './confirm-lock-dialog';
 import { LockInButton } from './lock-in-button';

@@ -1,4 +1,4 @@
-import { BOLD_CALL_BELOW_PERCENT } from '../config/predict-pick.config';
+import { BOLD_CALL_BELOW_PERCENT } from '../config/pick-rules';
 
 export function buildAgreementLine(share: number | null): string | null {
     if (share === null) return null;

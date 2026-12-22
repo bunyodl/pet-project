@@ -5,7 +5,7 @@ import type { PredictedMethod } from '@/entities/prediction';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
-import { PICK_METHODS } from '../config/predict-pick.config';
+import { PICK_METHODS } from '../config/pick-rules';
 
 type MethodButtonsProps = {
     selected: PredictedMethod | null;
