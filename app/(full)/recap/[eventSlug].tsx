@@ -1,5 +1,9 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { useLocalSearchParams } from 'expo-router';
+
+import { RecapView } from '@/views/recap';
 
 export default function RecapEventSlugRoute() {
-    return <PlaceholderView title="Recap" />;
+    const { eventSlug } = useLocalSearchParams<{ eventSlug: string }>();
+
+    return <RecapView eventSlug={eventSlug} />;
 }
