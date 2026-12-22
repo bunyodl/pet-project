@@ -65,7 +65,7 @@ function generated(index: number): LeaderboardPerson {
         `${first} ${last}`,
         1100 - index * 12 - ((index * 7) % 11),
         2000 + ((index * 7919) % 19000),
-        Math.round((60 + ((index * 31) % 120) / 10) * 10) / 10,
+        Math.round((60 + ((index * 31) % 100) / 10) * 10) / 10,
         30 + ((index * 47) % 300),
         hasBadge
             ? (ACHIEVEMENT_IDS[index % ACHIEVEMENT_IDS.length] ?? null)

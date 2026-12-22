@@ -12,35 +12,18 @@ type LeaderboardListProps = {
     onRefresh: () => void;
 };
 
-type ListItem =
-    | { kind: 'header'; key: string }
-    | { kind: 'row'; key: string; entry: LeaderboardListEntry };
-
 export function LeaderboardList({
     entries,
     header,
     refreshing,
     onRefresh,
 }: LeaderboardListProps) {
-    const items: ListItem[] = [
-        { kind: 'header', key: 'header' },
-        ...entries.map(
-            (entry): ListItem => ({ kind: 'row', key: entry.userId, entry }),
-        ),
-    ];
-
     return (
         <FlashList
-            data={items}
-            keyExtractor={item => item.key}
-            getItemType={item => item.kind}
-            renderItem={({ item }) =>
-                item.kind === 'header' ? (
-                    header
-                ) : (
-                    <LeaderboardRow entry={item.entry} />
-                )
-            }
+            data={entries}
+            keyExtractor={entry => entry.userId}
+            renderItem={({ item }) => <LeaderboardRow entry={item} />}
+            ListHeaderComponent={header}
             ListFooterComponent={TopFiveHundredNote}
             refreshing={refreshing}
             onRefresh={onRefresh}
