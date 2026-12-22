@@ -1,5 +1,7 @@
 import { View } from 'react-native';
 
+import { useUnreadCount } from '@/features/notifications-feed';
+
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { Text } from '@/shared/ui/text';
 
@@ -7,6 +9,8 @@ import { formatHeaderDate } from '../lib/format-header-date';
 import { BellButton } from './bell-button';
 
 export function HomeHeader() {
+    const unreadCount = useUnreadCount();
+
     return (
         <View className="flex-row items-start justify-between gap-4 px-4">
             <View className="flex-1 gap-1">
@@ -22,7 +26,7 @@ export function HomeHeader() {
                 </Text>
             </View>
             <FeatureGate name="notificationsFeed">
-                <BellButton hasUnread={false} />
+                <BellButton hasUnread={unreadCount > 0} />
             </FeatureGate>
         </View>
     );
