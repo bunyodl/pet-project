@@ -12,12 +12,6 @@ import {
 // Each list holds today's violations; it only shrinks. Entries leave it when
 // the named refactor task fixes the file, and the test then forces the removal.
 
-// Refactor B5: no barrels in shared/.
-const sharedBarrels = [
-    'src/shared/ui/icons/index.ts',
-    'src/shared/ui/typography/index.tsx',
-];
-
 // Refactor B8: break the entity import cycles.
 const entityCrossImports = [
     'event/api/contracts/get-event-fight.contract.ts -> fighter',
@@ -81,14 +75,7 @@ describe('architecture', () => {
     const taskIds = files.filter(file => taskIdPattern.test(read(file)));
 
     it('has no index file in src/shared (import the file itself)', () => {
-        expect(
-            newViolations(
-                barrels,
-                sharedBarrels,
-                'delete the barrel and import the file directly',
-            ),
-        ).toEqual([]);
-        expect(staleEntries(barrels, sharedBarrels)).toEqual([]);
+        expect(barrels).toEqual([]);
     });
 
     it('has no entity importing another entity (move shared types down)', () => {

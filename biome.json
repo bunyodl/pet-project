@@ -315,20 +315,6 @@
         },
         {
             "includes": [
-                "src/shared/ui/floating-label-input/index.ts",
-                "src/shared/ui/floating-label-select/index.ts",
-                "src/shared/ui/icons/index.ts",
-                "src/shared/ui/password-requirements/index.ts",
-                "src/shared/ui/submit-button/index.ts"
-            ],
-            "linter": {
-                "rules": {
-                    "performance": { "noBarrelFile": "off" }
-                }
-            }
-        },
-        {
-            "includes": [
                 "src/entities/event/index.ts",
                 "src/entities/event/ui/event-fights/event-cancelled-fight-list.tsx",
                 "src/entities/fighter/index.ts",
