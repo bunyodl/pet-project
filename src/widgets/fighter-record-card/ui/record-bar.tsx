@@ -14,7 +14,7 @@ export function RecordBar({ methods, losses }: Omit<RecordSummary, 'value'>) {
     return (
         <View
             aria-hidden
-            className="bg-surface h-2 flex-row overflow-hidden rounded-full"
+            className="h-2 flex-row gap-0.5 overflow-hidden rounded-xs"
         >
             {segments.map(segment => (
                 <View

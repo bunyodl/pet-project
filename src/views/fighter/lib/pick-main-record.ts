@@ -6,14 +6,20 @@ function getTotalFights({ stats }: FightingRecordDetailsResponse): number {
         : 0;
 }
 
+function isBetter(
+    record: FightingRecordDetailsResponse,
+    best: FightingRecordDetailsResponse,
+): boolean {
+    return record.isPro === best.isPro
+        ? getTotalFights(record) > getTotalFights(best)
+        : record.isPro;
+}
+
 export function pickMainRecord(
     records: FightingRecordDetailsResponse[],
 ): FightingRecordDetailsResponse | undefined {
     return records.reduce<FightingRecordDetailsResponse | undefined>(
-        (best, record) =>
-            !best || getTotalFights(record) > getTotalFights(best)
-                ? record
-                : best,
+        (best, record) => (!best || isBetter(record, best) ? record : best),
         undefined,
     );
 }

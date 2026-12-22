@@ -6,16 +6,13 @@ import type { FactRow } from '../lib/get-fact-rows';
 
 export function FactList({ rows }: { rows: FactRow[] }) {
     return (
-        <View>
+        <View className="flex-row flex-wrap justify-between gap-y-5">
             {rows.map(row => (
-                <View
-                    key={row.label}
-                    className="border-divider min-h-11 flex-row items-center justify-between gap-4 border-b py-3"
-                >
-                    <Text className="text-body text-text-muted">
+                <View key={row.label} className="w-[47%] gap-1">
+                    <Text className="text-caption text-text-muted">
                         {row.label}
                     </Text>
-                    <Text className="text-body text-ink flex-1 text-right font-semibold">
+                    <Text className="text-body-lg text-ink font-semibold">
                         {row.value}
                     </Text>
                 </View>

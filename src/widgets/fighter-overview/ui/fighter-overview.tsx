@@ -5,11 +5,15 @@ import type {
     FightingRecordDetailsResponse,
 } from '@/entities/fighter';
 
+import { useNow } from '@/shared/hooks/use-now';
+
 import { getFactRows } from '../lib/get-fact-rows';
 import { getNextFight } from '../lib/get-next-fight';
 import { FactList } from './fact-list';
 import { FightsForRow } from './fights-for-row';
 import { NextFightCard } from './next-fight-card';
+
+const COUNTDOWN_STEP_MS = 60_000;
 
 type FighterOverviewProps = {
     details: FighterDetailsResponse;
@@ -18,15 +22,17 @@ type FighterOverviewProps = {
 
 export function FighterOverview({ details, record }: FighterOverviewProps) {
     const { fighterProfile, fightingRecords } = details;
-    const nextFight = getNextFight(fightingRecords);
+    const now = useNow(COUNTDOWN_STEP_MS);
+    const nextFight = getNextFight(fightingRecords, now);
     const facts = getFactRows(fighterProfile, record);
 
     return (
-        <View className="gap-5 px-4 pt-5.5 pb-10">
+        <View className="gap-7 px-4 pt-6 pb-10">
             {nextFight ? (
                 <NextFightCard
                     fight={nextFight}
                     fighterId={fighterProfile.id}
+                    now={now}
                 />
             ) : null}
             {facts.length > 0 ? <FactList rows={facts} /> : null}

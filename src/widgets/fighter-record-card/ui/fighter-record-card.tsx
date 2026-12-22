@@ -4,6 +4,7 @@ import type { FightingRecordDetailsResponse } from '@/entities/fighter';
 
 import { Text } from '@/shared/ui/text';
 
+import { RECORD_NUMBER } from '../config/record-segments';
 import { getLastFive } from '../lib/get-last-five';
 import { getRecordSummary } from '../lib/get-record-summary';
 import { LastFive } from './last-five';
@@ -22,9 +23,9 @@ export function FighterRecordCard({
     const lastFive = getLastFive(record);
 
     return (
-        <View className="border-border mx-4 mt-5.5 gap-4 rounded-xl border p-4">
-            <View className="gap-1">
-                <Text className="font-display text-number-lg text-ink">
+        <View className="border-border mx-4 mt-6 gap-4 rounded-xl border p-5">
+            <View className="flex-row items-baseline justify-between">
+                <Text className={`${RECORD_NUMBER} text-ink`}>
                     {summary.value}
                 </Text>
                 <Text className="text-caption text-text-muted">

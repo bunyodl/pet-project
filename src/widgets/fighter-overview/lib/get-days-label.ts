@@ -1,15 +1,13 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export function getDaysLabel(
-    startsAt: string | null,
-    date: string | null,
-    now: number,
-): string | null {
-    const start = new Date(startsAt ?? date ?? '').getTime();
+function toDayNumber(date: Date): number {
+    return (
+        Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS
+    );
+}
 
-    if (Number.isNaN(start)) return null;
-
-    const days = Math.ceil((start - now) / DAY_MS);
+export function getDaysLabel(start: Date, now: number): string {
+    const days = toDayNumber(start) - toDayNumber(new Date(now));
 
     return days > 0 ? `${days}d` : 'Today';
 }

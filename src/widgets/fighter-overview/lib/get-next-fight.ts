@@ -3,15 +3,28 @@ import type {
     ScheduledFighterFightResponse,
 } from '@/entities/fighter';
 
-function getStart(fight: ScheduledFighterFightResponse): string {
-    return fight.startsAt ?? fight.date ?? '';
+import { getFightStart } from './get-fight-start';
+
+function startOfDay(time: number): number {
+    const day = new Date(time);
+
+    return new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
 }
 
 export function getNextFight(
     records: FightingRecordDetailsResponse[],
+    now: number,
 ): ScheduledFighterFightResponse | undefined {
+    const today = startOfDay(now);
+
     return records
         .flatMap(record => record.fights?.scheduledFights ?? [])
-        .filter(fight => getStart(fight) !== '')
-        .sort((a, b) => getStart(a).localeCompare(getStart(b)))[0];
+        .flatMap(fight => {
+            const start = getFightStart(fight)?.getTime();
+
+            return start !== undefined && start >= today
+                ? [{ fight, start }]
+                : [];
+        })
+        .sort((a, b) => a.start - b.start)[0]?.fight;
 }

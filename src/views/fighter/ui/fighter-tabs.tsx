@@ -18,7 +18,7 @@ export function FighterTabs({ tab, onTabChange, panels }: FighterTabsProps) {
             onValueChange={value => {
                 if (isFighterTab(value)) onTabChange(value);
             }}
-            className="mt-6 gap-0"
+            className="mt-7 gap-0"
         >
             <TabsList className="px-4">
                 {FIGHTER_TABS.map(item => (
