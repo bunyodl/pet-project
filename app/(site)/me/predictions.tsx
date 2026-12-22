@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { MyPredictionsView } from '@/views/my-predictions';
 
 export default function MePredictionsRoute() {
-    return <PlaceholderView title="My Predictions" />;
+    return <MyPredictionsView />;
 }

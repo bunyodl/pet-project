@@ -1,6 +1,6 @@
 export type { GetUserPredictionProfileResponse } from './api/contracts/get-user-prediction-profile.contract';
 export { getUserPredictionProfile } from './api/get-user-prediction-profile.api';
-export { PICKS_TABS, type UserPicksStatus } from './config/picks-tabs.config';
+export type { UserPicksStatus } from './config/picks-tabs.config';
 export type { PredictedMethod } from './config/predicted-methods';
 export { PREDICTION_TIER_CONFIG } from './config/prediction-tier.config';
 export { buildCommunityPredictionView } from './lib/community-prediction/build-community-prediction-view';
@@ -31,6 +31,10 @@ export {
     PICKS_COUNT_DEFAULTS,
     PREDICTION_PROFILE_DEFAULTS,
 } from './lib/prediction-profile-defaults';
+export {
+    getTierStars,
+    type TierStars,
+} from './lib/tier-stars/get-tier-stars';
 export { toPredictionFightCardFromEvent } from './lib/to-prediction-fight-card-from-event';
 export { useCreatePrediction } from './model/hooks/use-create-prediction';
 export {
