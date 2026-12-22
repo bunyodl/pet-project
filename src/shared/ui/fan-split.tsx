@@ -9,8 +9,28 @@ type FanSplitProps = {
     drawPercent?: number;
     label: string;
     note?: string;
+    tone?: 'light' | 'dark';
     className?: string;
 };
+
+const TONES = {
+    light: {
+        left: 'text-primary-text',
+        right: 'text-ink',
+        loser: 'text-text-disabled',
+        muted: 'text-text-muted',
+        draw: 'bg-switch-off',
+        rightBar: 'bg-ink',
+    },
+    dark: {
+        left: 'text-on-dark',
+        right: 'text-on-dark',
+        loser: 'text-on-dark-muted',
+        muted: 'text-on-dark-muted',
+        draw: 'bg-on-dark-track',
+        rightBar: 'bg-on-dark',
+    },
+} as const;
 
 function FanSplit({
     leftPercent,
@@ -18,12 +38,14 @@ function FanSplit({
     drawPercent = 0,
     label,
     note = `Grey: ${drawPercent}% of fans had it even after the deduction`,
+    tone = 'light',
     className,
 }: FanSplitProps) {
+    const colors = TONES[tone];
     const segments = [
         { key: 'left', share: leftPercent, color: 'bg-primary' },
-        { key: 'draw', share: drawPercent, color: 'bg-switch-off' },
-        { key: 'right', share: rightPercent, color: 'bg-ink' },
+        { key: 'draw', share: drawPercent, color: colors.draw },
+        { key: 'right', share: rightPercent, color: colors.rightBar },
     ].filter(segment => segment.share > 0);
 
     return (
@@ -35,19 +57,23 @@ function FanSplit({
             <View className="flex-row items-center justify-between">
                 <Text
                     className={cn(
-                        'font-display text-primary-text text-number-split',
-                        rightPercent > leftPercent && 'text-text-disabled',
+                        'font-display text-number-split',
+                        colors.left,
+                        rightPercent > leftPercent && colors.loser,
                     )}
                 >
                     {`${leftPercent}%`}
                 </Text>
-                <Text className="text-caption text-text-muted font-semibold">
+                <Text
+                    className={cn('text-caption font-semibold', colors.muted)}
+                >
                     {label}
                 </Text>
                 <Text
                     className={cn(
-                        'font-display text-ink text-number-split',
-                        leftPercent > rightPercent && 'text-text-disabled',
+                        'font-display text-number-split',
+                        colors.right,
+                        leftPercent > rightPercent && colors.loser,
                     )}
                 >
                     {`${rightPercent}%`}
@@ -63,7 +89,7 @@ function FanSplit({
                 ))}
             </View>
             {drawPercent > 0 ? (
-                <Text className="text-micro text-text-muted text-center">
+                <Text className={cn('text-micro text-center', colors.muted)}>
                     {note}
                 </Text>
             ) : null}

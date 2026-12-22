@@ -19,6 +19,5 @@
     "src/shared/ui/popover.tsx::web-prod": 2,
     "src/shared/ui/sheet.tsx::web-prod": 2,
     "src/shared/ui/text.tsx::web-prod": 2,
-    "src/shared/ui/typography-comp.tsx::web-prod": 2,
-    "src/views/me/profile-page-skeleton.tsx::task-id": 1
+    "src/shared/ui/typography-comp.tsx::web-prod": 2
 }

@@ -1,5 +1,12 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { useLocalSearchParams } from 'expo-router';
+
+import { UnlockView } from '@/views/unlock';
 
 export default function UnlockRoute() {
-    return <PlaceholderView title="Unlock Predictions" />;
+    const { kind, event } = useLocalSearchParams<{
+        kind?: string;
+        event?: string;
+    }>();
+
+    return <UnlockView kind={kind} eventSlug={event} />;
 }

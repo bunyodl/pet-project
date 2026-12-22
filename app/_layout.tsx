@@ -11,21 +11,28 @@ import { AppProviders } from '@/app-shell/providers';
 
 import { LaunchHost } from '@/views/launch';
 
+import { FaceIdLock } from '@/features/face-id-lock';
+
 export { ErrorBoundary } from '@/app-shell/error';
 
 installGlobalErrorHandler();
 
 export default function RootLayout() {
     return (
-        <AppProviders>
-            <Stack screenOptions={{ animation: 'none', headerShown: false }}>
-                <Stack.Screen name="(site)" />
-                <Stack.Screen name="(auth)" />
-                <Stack.Screen name="dev" />
-                <Stack.Screen name="+not-found" />
-            </Stack>
-            <StatusBar style="dark" />
-            <LaunchHost />
-        </AppProviders>
+        <>
+            <AppProviders>
+                <Stack
+                    screenOptions={{ animation: 'none', headerShown: false }}
+                >
+                    <Stack.Screen name="(site)" />
+                    <Stack.Screen name="(auth)" />
+                    <Stack.Screen name="dev" />
+                    <Stack.Screen name="+not-found" />
+                </Stack>
+                <StatusBar style="dark" />
+                <LaunchHost />
+            </AppProviders>
+            <FaceIdLock />
+        </>
     );
 }
