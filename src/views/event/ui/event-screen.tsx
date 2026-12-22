@@ -79,9 +79,7 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                         card: (
                             <EventFightCard
                                 event={event}
-                                guardPredict={action =>
-                                    guard({ kind: 'predict' }, action)
-                                }
+                                guardPredict={openSheet => openSheet()}
                             />
                         ),
                         details: <EventDetailsTab event={event} />,
