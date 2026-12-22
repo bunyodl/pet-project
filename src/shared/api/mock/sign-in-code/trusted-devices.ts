@@ -12,6 +12,12 @@ export async function isTrusted(identifier: string): Promise<boolean> {
     return stored !== null && Number(stored) > Date.now();
 }
 
+export function forgetTrust(identifier: string): Promise<void> {
+    return queryCacheStorage.removeItem(
+        KEY_PREFIX + normalizeIdentifier(identifier),
+    );
+}
+
 export async function trust(identifier: string): Promise<void> {
     await queryCacheStorage.setItem(
         KEY_PREFIX + normalizeIdentifier(identifier),

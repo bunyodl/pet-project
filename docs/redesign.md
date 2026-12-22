@@ -4,7 +4,7 @@ The app follows the owner's redesign, not greyball.com. Where the old site and t
 
 ## Spec
 
-- Design canvas: https://claude.ai/artifact/G9JhNJM3BVDwDmNefbQJ4D (exact values live in its artboards).
+- Design canvas: https://claude.ai/artifact/EQXMiXyqfHQV1csraSbJiv (exact values live in its artboards).
 - UI kit (design system): https://claude.ai/artifact/Uh6fddKb5ndDKwEyUZTGq2.
 - Product document: "Greyball App - Predictions & Product Decisions.pdf" (owner's Downloads).
 - Inventories in the work folder `redesign/`: `ui-kit.md`, `screens-1.md`, `screens-2.md`, `product-decisions.md`, `refactor-audit.md`.
