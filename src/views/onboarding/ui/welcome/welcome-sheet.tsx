@@ -13,6 +13,7 @@ import {
 
 import { useGoogleSignIn } from '@/features/auth-google';
 
+import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 
@@ -33,9 +34,11 @@ export function WelcomeSheet() {
                     <OrDivider />
                 </>
             )}
-            <Link href={routes.signUp(redirect)} asChild>
-                <Button size="cta">Sign Up with Email</Button>
-            </Link>
+            <FeatureGate name="signUp">
+                <Link href={routes.signUp(redirect)} asChild>
+                    <Button size="cta">Sign Up with Email</Button>
+                </Link>
+            </FeatureGate>
             <MemberSignInLink redirect={redirect} />
             <GuestLink />
         </View>
