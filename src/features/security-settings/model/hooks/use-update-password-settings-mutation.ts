@@ -1,10 +1,15 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { PASSWORD_FAILED_MESSAGE } from '@/features/security-settings/config/security-messages';
+import {
+    WRONG_PASSWORD_CODE,
+    WrongPasswordError,
+} from '@/features/security-settings/lib/wrong-password-error';
+import { securityQueryKeys } from '@/features/security-settings/model/query-keys';
+
 import { authClient } from '@/shared/lib/session/auth-client';
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
-
-const DEFAULT_ERROR_MESSAGE = 'Failed to update password. Please try again.';
 
 export interface UpdatePasswordSettingsPayload {
     currentPassword: string;
@@ -24,26 +29,32 @@ export function useUpdatePasswordSettingsMutation() {
                     revokeOtherSessions: true,
                 });
             } catch {
-                throw new Error(DEFAULT_ERROR_MESSAGE);
+                throw new Error(PASSWORD_FAILED_MESSAGE);
             }
 
             if (result.error) {
-                throw new Error(
-                    getAuthErrorMessage(result.error, DEFAULT_ERROR_MESSAGE),
+                const message = getAuthErrorMessage(
+                    result.error,
+                    PASSWORD_FAILED_MESSAGE,
                 );
+                throw result.error.code === WRONG_PASSWORD_CODE
+                    ? new WrongPasswordError(message)
+                    : new Error(message);
             }
 
             return result.data.user;
         },
         onSuccess: user => {
-            const hasUsername = Boolean(user.username);
-            if (hasUsername) {
+            if (user.username) {
                 queryClient.setQueryData(userQueryKeys.me(), user);
             } else {
                 void queryClient.invalidateQueries({
                     queryKey: userQueryKeys.me(),
                 });
             }
+            void queryClient.invalidateQueries({
+                queryKey: securityQueryKeys.sessions(),
+            });
         },
     });
 }

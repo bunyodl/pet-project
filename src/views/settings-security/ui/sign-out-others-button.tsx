@@ -1,0 +1,40 @@
+import { useState } from 'react';
+
+import { SIGN_OUT_OTHERS_LABEL } from '@/views/settings-security/config/security-view';
+import { SignOutOthersDialog } from '@/views/settings-security/ui/sign-out-others-dialog';
+
+import { useRevokeOtherSessions } from '@/features/security-settings';
+
+import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
+import { useIsOnline } from '@/shared/hooks/use-is-online';
+import { Button } from '@/shared/ui/button';
+import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
+
+export function SignOutOthersButton() {
+    const online = useIsOnline();
+    const [open, setOpen] = useState(false);
+    const { revokeOthers, isPending } = useRevokeOtherSessions();
+    useHardwareBack(open, () => setOpen(false));
+
+    if (!online) return <OfflineDisabledButton label={SIGN_OUT_OTHERS_LABEL} />;
+
+    return (
+        <>
+            <Button
+                variant="ghost"
+                size="xl"
+                loading={isPending}
+                className="active:bg-loss-bg w-full"
+                textClassName="text-body text-loss font-medium"
+                onPress={() => setOpen(true)}
+            >
+                {SIGN_OUT_OTHERS_LABEL}
+            </Button>
+            <SignOutOthersDialog
+                open={open}
+                onOpenChange={setOpen}
+                onConfirm={revokeOthers}
+            />
+        </>
+    );
+}

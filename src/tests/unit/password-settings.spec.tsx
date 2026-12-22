@@ -1,26 +1,54 @@
+import { PortalHost } from '@rn-primitives/portal';
 import { onlineManager } from '@tanstack/react-query';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import type { ReactElement, ReactNode } from 'react';
 import { toast } from 'sonner-native';
 
-import { PasswordSettings } from '@/features/update-password-settings';
+import { ChangePasswordSheet } from '@/features/security-settings';
 
-import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
+import { NEEDS_CONNECTION_MESSAGE } from '@/shared/ui/offline-disabled-button';
 
 import { fixture } from '@/tests/mocks/fixtures';
-import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
+import {
+    jsonFixture,
+    type MockResponse,
+    mockApi,
+} from '@/tests/mocks/mock-api';
 import {
     createTestQueryClient,
     renderWithProviders,
 } from '@/tests/mocks/render-with-providers';
 
 jest.mock('sonner-native', () => ({
-    toast: { error: jest.fn(), success: jest.fn() },
+    toast: {
+        error: jest.fn(),
+        success: jest.fn(),
+        custom: jest.fn(),
+        dismiss: jest.fn(),
+    },
 }));
 
 const CURRENT = 'Old-pass-1!';
 const NEW = 'New-pass-2!';
 const USER = fixture<{ user: unknown }>('user/auth-sign-in-email/success').user;
+const toastCustom = jest.mocked(toast.custom);
+
+function Overlays({ children }: { children: ReactNode }) {
+    return (
+        <>
+            {children}
+            <PortalHost />
+        </>
+    );
+}
+
+function toastMessages() {
+    return toastCustom.mock.calls.map(
+        ([element]) =>
+            (element as ReactElement<{ message: string }>).props.message,
+    );
+}
 
 function mockCredentialAccount() {
     return mockApi().on(
@@ -30,98 +58,142 @@ function mockCredentialAccount() {
     );
 }
 
-async function renderSettings() {
+async function renderSheet() {
+    const onOpenChange = jest.fn();
     const queryClient = createTestQueryClient();
     queryClient.setQueryData(userQueryKeys.me(), USER);
-    await renderWithProviders(<PasswordSettings />, { queryClient });
+    await renderWithProviders(
+        <ChangePasswordSheet open onOpenChange={onOpenChange} />,
+        { queryClient, wrapper: Overlays },
+    );
+    return { onOpenChange };
 }
 
-async function fillAndSave(confirm = NEW) {
+async function fill(confirm = NEW) {
     await fireEvent.changeText(
-        screen.getByLabelText('Current password'),
+        await screen.findByLabelText('Current password'),
         CURRENT,
     );
-    await fireEvent.changeText(screen.getByLabelText('Type new password'), NEW);
+    await fireEvent.changeText(screen.getByLabelText('New password'), NEW);
     await fireEvent.changeText(
-        screen.getByLabelText('Re-type new password'),
+        screen.getByLabelText('Confirm new password'),
         confirm,
     );
-    await fireEvent.press(screen.getByText('Save'));
 }
 
-describe('PasswordSettings', () => {
+const submit = () => fireEvent.press(screen.getByText('Update Password'));
+
+describe('ChangePasswordSheet', () => {
     afterEach(() => jest.clearAllMocks());
 
     describe('with a password', () => {
         it('shows the three fields', async () => {
             mockCredentialAccount();
-            await renderSettings();
+            await renderSheet();
 
-            expect(screen.getByLabelText('Current password')).toBeTruthy();
-            expect(screen.getByLabelText('Type new password')).toBeTruthy();
-            expect(screen.getByLabelText('Re-type new password')).toBeTruthy();
+            expect(
+                await screen.findByLabelText('Current password'),
+            ).toBeTruthy();
+            expect(screen.getByLabelText('New password')).toBeTruthy();
+            expect(screen.getByLabelText('Confirm new password')).toBeTruthy();
         });
 
         it('sends nothing when the passwords differ', async () => {
             const api = mockCredentialAccount();
-            await renderSettings();
+            await renderSheet();
 
-            await fillAndSave('Other-pass-3!');
+            await fill('Other-pass-3!');
+            await submit();
 
             expect(
-                await screen.findByText('Passwords do not match'),
+                await screen.findByText('Passwords don’t match yet.'),
             ).toBeTruthy();
             expect(api.callsTo('POST', '/auth/change-password')).toHaveLength(
                 0,
             );
         });
 
-        it('updates the password, toasts and empties the fields', async () => {
+        it('updates the password once, toasts and closes', async () => {
+            let answer: (reply: MockResponse) => void = () => undefined;
             const api = mockCredentialAccount().on(
                 'POST',
                 '/auth/change-password',
-                // No recording of change-password yet.
-                { status: 200, json: { user: USER } },
+                () =>
+                    new Promise<MockResponse>(resolve => {
+                        answer = resolve;
+                    }),
             );
-            await renderSettings();
+            const { onOpenChange } = await renderSheet();
 
-            await fillAndSave();
+            await fill();
+            const button = screen.getByRole('button', {
+                name: 'Update Password',
+            });
+            await fireEvent.press(button);
+            await fireEvent.press(button);
+            // No recording of change-password yet.
+            await act(async () =>
+                answer({ status: 200, json: { user: USER } }),
+            );
 
             await waitFor(() =>
-                expect(toast.success).toHaveBeenCalledWith('Password updated'),
+                expect(onOpenChange).toHaveBeenCalledWith(false),
             );
+            expect(toastMessages()).toEqual(['Password updated']);
             expect(api.callsTo('POST', '/auth/change-password')).toHaveLength(
                 1,
             );
-            expect(screen.getByLabelText('Current password').props.value).toBe(
-                '',
-            );
-            expect(screen.getByLabelText('Type new password').props.value).toBe(
-                '',
-            );
+            expect(
+                api.callsTo('POST', '/auth/change-password')[0]?.body,
+            ).toEqual({
+                currentPassword: CURRENT,
+                newPassword: NEW,
+                revokeOtherSessions: true,
+            });
         });
 
-        it('shows the error of the server inline', async () => {
+        it('says so under the field when the current password is wrong', async () => {
             mockCredentialAccount().on('POST', '/auth/change-password', {
                 status: 400,
                 json: { code: 'INVALID_PASSWORD', message: 'Invalid password' },
             });
-            await renderSettings();
+            const { onOpenChange } = await renderSheet();
 
-            await fillAndSave();
+            await fill();
+            await submit();
 
-            expect(await screen.findByText('Invalid password')).toBeTruthy();
-            expect(toast.error).toHaveBeenCalledWith('Invalid password');
+            expect(
+                await screen.findByText('That password isn’t right.'),
+            ).toBeTruthy();
+            expect(toast.error).not.toHaveBeenCalled();
+            expect(onOpenChange).not.toHaveBeenCalled();
+        });
+
+        it('shows any other error of the server in the sheet', async () => {
+            mockCredentialAccount().on('POST', '/auth/change-password', {
+                status: 400,
+                json: {
+                    code: 'PASSWORD_TOO_SHORT',
+                    message: 'Password too short',
+                },
+            });
+            await renderSheet();
+
+            await fill();
+            await submit();
+
+            expect(await screen.findByText('Password too short')).toBeTruthy();
         });
 
         it('sends nothing offline and keeps the fields', async () => {
             const api = mockCredentialAccount();
-            await renderSettings();
-            onlineManager.setOnline(false);
+            await renderSheet();
+            await fill();
+            await act(async () => onlineManager.setOnline(false));
 
-            await fillAndSave();
+            await submit();
 
-            expect(toast.error).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE);
+            expect(toastMessages()).toEqual([NEEDS_CONNECTION_MESSAGE]);
             expect(api.callsTo('POST', '/auth/change-password')).toHaveLength(
                 0,
             );
@@ -145,7 +217,7 @@ describe('PasswordSettings', () => {
                     status: 200,
                     json: { status: true },
                 });
-            await renderSettings();
+            await renderSheet();
 
             expect(
                 await screen.findByText(
