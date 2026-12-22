@@ -8,10 +8,12 @@ import { HomeGuestPrompt } from '@/widgets/home-guest-prompt';
 import { HomeQuickLinks } from '@/widgets/home-quick-links';
 import { HomeRecentResults } from '@/widgets/home-recent-results';
 import { HomeUpcomingEvents } from '@/widgets/home-upcoming-events';
+import { WrappedHomeCard } from '@/widgets/wrapped-home-card';
 
 import { eventQueryKeys } from '@/entities/event';
 import { organizationQueryKeys } from '@/entities/organization';
 
+import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { SafeTop } from '@/shared/ui/safe-top';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
@@ -46,6 +48,9 @@ export function HomePage() {
                 <SafeTop variant="large-title" />
                 <HomeHeader />
                 <HomeSearch />
+                <FeatureGate name="wrapped">
+                    <WrappedHomeCard />
+                </FeatureGate>
                 <HomeFeaturedEvent guardPredict={openSheet => openSheet()} />
                 <HomeQuickLinks />
                 <HomeUpcomingEvents />

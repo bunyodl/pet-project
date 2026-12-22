@@ -1,0 +1,41 @@
+import { useRouter } from 'expo-router';
+import { View } from 'react-native';
+
+import {
+    useWrappedInvite,
+    WRAPPED_COPY,
+    WrappedInviteBody,
+    type WrappedStory,
+} from '@/features/wrapped';
+
+import { routes } from '@/shared/config/routes';
+import { Text } from '@/shared/ui/text';
+
+import { WrappedBackground } from './wrapped-background';
+
+export function WrappedInviteScreen({ story }: { story: WrappedStory }) {
+    const router = useRouter();
+    const { dismiss } = useWrappedInvite();
+
+    return (
+        <View className="bg-navy flex-1 overflow-hidden">
+            <WrappedBackground />
+            <View className="pb-safe-offset-10 pt-safe-offset-10 flex-1 justify-center gap-3 px-7">
+                <Text className="text-micro text-on-dark/80 font-bold tracking-[1.2px]">
+                    {WRAPPED_COPY.label}
+                </Text>
+                <WrappedInviteBody
+                    year={story.year.year}
+                    onOpen={() => {
+                        dismiss();
+                        router.replace(routes.wrapped.slide(1));
+                    }}
+                    onNotNow={() => {
+                        dismiss();
+                        router.navigate(routes.home);
+                    }}
+                />
+            </View>
+        </View>
+    );
+}
