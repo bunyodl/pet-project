@@ -47,7 +47,7 @@ function updatesFor(config: Partial<ExpoConfig>): ExpoConfig['updates'] {
     if (typeof projectId === 'string' && projectId !== '') {
         return { url: `https://u.expo.dev/${projectId}` };
     }
-    // No EAS project yet (GM-020 runs `eas init`): no update server to ask.
+    // No EAS project id in app.json: no update server to ask.
     return { enabled: false };
 }
 
