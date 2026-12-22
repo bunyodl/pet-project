@@ -6,4 +6,6 @@ export const roundScoringKeys = {
         [...roundScoringKeys.all, 'state', fightId, forcePhase] as const,
     cards: (scope: string) =>
         [...roundScoringKeys.all, 'cards', scope] as const,
+    stats: (fightId: number, phase: RoundScoringPhase) =>
+        [...roundScoringKeys.all, 'stats', fightId, phase] as const,
 } as const;

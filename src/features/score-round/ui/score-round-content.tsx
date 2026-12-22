@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { toast } from 'sonner-native';
 
 import type {
@@ -21,6 +21,7 @@ import type { RoundFighter } from '../types/round-score.type';
 import { LockCta } from './lock-cta';
 import { LockedView } from './locked-view';
 import { RoundSheetHeader } from './round-sheet-header';
+import { RoundStatsSlot } from './round-stats-slot';
 import { ScoringView } from './scoring-view';
 
 type ScoreRoundContentProps = {
@@ -30,7 +31,6 @@ type ScoreRoundContentProps = {
     fighters: readonly [RoundFighter, RoundFighter];
     state: RoundScoringState;
     scoreBlind: boolean;
-    stats?: ReactNode;
     onClose: () => void;
 };
 
@@ -41,7 +41,6 @@ export function ScoreRoundContent({
     fighters,
     state,
     scoreBlind,
-    stats,
     onClose,
 }: ScoreRoundContentProps) {
     const now = useNow(CLOCK_STEP_MS);
@@ -107,14 +106,18 @@ export function ScoreRoundContent({
             ) : (
                 <>
                     <ScoringView
-                        round={round}
                         fighters={fighters}
                         winner={winner}
                         margin={margin}
-                        scoreBlind={scoreBlind}
-                        stats={stats}
                         onWinner={setWinner}
                         onMargin={setMargin}
+                    />
+                    <RoundStatsSlot
+                        fightId={fightId}
+                        round={round}
+                        roundCount={roundCount}
+                        phase={state.phase}
+                        scoreBlind={scoreBlind}
                     />
                     <LockCta
                         label={label}
