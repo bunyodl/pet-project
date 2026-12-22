@@ -10,6 +10,8 @@ Greyball Mobile: iOS and Android app (events, fighters, organizations, predictio
 - Comments only from Ultron's keep-list, code first (`docs/comments.md`).
 - One agent per task, only the task's owned paths; never add a dependency, skip a hook or weaken a test (`docs/guardrails.md`, `docs/commands.md`).
 - Every core feature sits behind its feature flag (`docs/feature-flags.md`).
+- Config files (biome.json, tsconfig, jest, babel/metro) stay small: generic rules and folder patterns, never per-file lists; fix the code instead. Spec allow-lists only shrink.
+- Never wait with `sleep` or a polling loop: run long commands in the foreground with a timeout, or in the background and wait for the completion notice.
 
 ## Commands that matter
 

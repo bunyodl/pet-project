@@ -1,6 +1,6 @@
 # Coding standards
 
-Builders read before final `pnpm verify`; reviewers judge the diff by it. `CLAUDE.md` applies too. Only judgement calls a linter cannot make; machine-checkable rules go to `biome.json` (its style rules and offender lists: `docs/code-style.md`), `src/tests/unit/architecture.spec.ts`, hook or CI. Redesign facts: `docs/redesign.md`.
+Builders read before final `pnpm verify`; reviewers judge the diff by it. `CLAUDE.md` applies too. Only judgement calls a linter cannot make; machine-checkable rules go to `biome.json` (its style rules and carve-outs: `docs/code-style.md`), `src/tests/unit/architecture.spec.ts`, hook or CI. Redesign facts: `docs/redesign.md`.
 
 ## Modules
 - One job per file, folders by job, the top-level file only wires the parts. Too big or two jobs: split by job, not by line count.
