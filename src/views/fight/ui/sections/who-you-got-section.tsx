@@ -1,6 +1,5 @@
 import { View } from 'react-native';
 
-import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { FightWhoYouGot } from '@/widgets/fight-who-you-got';
 
 import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
@@ -16,7 +15,6 @@ import type { FightScreenData } from '../../types/fight-screen-data.type';
 
 export function WhoYouGotSection({ data }: { data: FightScreenData }) {
     const { enabled } = useFeature('predictions');
-    const gate = useAuthGate();
     const predictSheet = usePredictSheet();
     const { settings } = usePredictionSettings();
     const { fight, event, phase, now, stats } = data;
@@ -48,14 +46,9 @@ export function WhoYouGotSection({ data }: { data: FightScreenData }) {
                 lockAt={lockAt}
                 now={now}
                 canPredict={canPredict}
-                onPredict={() =>
-                    gate.guard({ kind: 'predict' }, () =>
-                        predictSheet.open({ fightId: fight.id }),
-                    )
-                }
+                onPredict={() => predictSheet.open({ fightId: fight.id })}
             />
             <PredictSheet {...predictSheet.sheetProps} settings={settings} />
-            <AuthGateSheet {...gate.sheetProps} />
         </View>
     );
 }

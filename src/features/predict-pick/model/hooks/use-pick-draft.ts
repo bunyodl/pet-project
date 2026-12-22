@@ -7,9 +7,12 @@ import type {
 
 import type { PickChoice, PickPhase } from '../../types/predict-pick.type';
 
-export function usePickDraft(saved: UserEventPrediction | undefined) {
-    const [draft, setDraft] = useState<PickChoice | null>(null);
-    const [phase, setPhase] = useState<PickPhase>('auto');
+export function usePickDraft(
+    saved: UserEventPrediction | undefined,
+    initial?: PickChoice,
+) {
+    const [draft, setDraft] = useState<PickChoice | null>(initial ?? null);
+    const [phase, setPhase] = useState<PickPhase>(initial ? 'editing' : 'auto');
     const savedChoice: PickChoice = {
         winnerId: saved?.predictedWinnerId ?? null,
         method: saved?.predictedMethod ?? null,
