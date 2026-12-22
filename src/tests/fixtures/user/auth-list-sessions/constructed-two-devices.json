@@ -1,0 +1,22 @@
+[
+    {
+        "id": "42",
+        "expiresAt": "2026-11-25T20:06:00.447Z",
+        "token": "fake-token-this-device",
+        "createdAt": "2026-11-18T20:06:00.448Z",
+        "updatedAt": "2026-11-18T20:06:00.448Z",
+        "ipAddress": "203.0.113.1",
+        "userAgent": "Greyball/1 CFNetwork/3826.500.131 Darwin/24.5.0",
+        "userId": "42"
+    },
+    {
+        "id": "43",
+        "expiresAt": "2026-11-23T09:00:00.000Z",
+        "token": "fake-token-other-device",
+        "createdAt": "2026-11-16T09:00:00.000Z",
+        "updatedAt": "2026-11-16T09:00:00.000Z",
+        "ipAddress": "203.0.113.2",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "userId": "42"
+    }
+]

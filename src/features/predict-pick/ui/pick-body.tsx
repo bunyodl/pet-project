@@ -15,7 +15,7 @@ import { findNextBout } from '../lib/find-next-bout';
 import { getFighterShare } from '../lib/get-fighter-share';
 import { usePickDraft } from '../model/hooks/use-pick-draft';
 import { useSubmitPick } from '../model/hooks/use-submit-pick';
-import type { PredictSettings } from '../types/predict-pick.type';
+import type { PredictSettings, ReadyPick } from '../types/predict-pick.type';
 import { ChoosingState } from './choosing-state';
 import { FighterOptions } from './fighter-options';
 import { LockedState } from './locked-state';
@@ -31,6 +31,9 @@ type PickBodyProps = {
     picksSettled: boolean;
     now: number;
     settings: PredictSettings;
+    initialChoice?: ReadyPick;
+    sendingPick?: boolean;
+    onPickReady?: (pick: ReadyPick) => void;
     onFightChange: (fightId: number) => void;
     onClose: () => void;
 };
@@ -44,11 +47,14 @@ export function PickBody({
     picksSettled,
     now,
     settings,
+    initialChoice,
+    sendingPick = false,
+    onPickReady,
     onFightChange,
     onClose,
 }: PickBodyProps) {
     const saved = picks.find(({ fightId }) => fightId === fight.id);
-    const draft = usePickDraft(saved);
+    const draft = usePickDraft(saved, initialChoice);
     const { choice, locked } = draft;
     const { submit, pending } = useSubmitPick({
         fightId: fight.id,
@@ -70,9 +76,12 @@ export function PickBody({
             eventTime: event.time,
             now: new Date(Date.now()),
         });
-        if (!closed && choice.winnerId !== null && choice.method !== null) {
-            submit({ winnerId: choice.winnerId, method: choice.method });
+        if (closed || choice.winnerId === null || choice.method === null) {
+            return;
         }
+        const pick = { winnerId: choice.winnerId, method: choice.method };
+        if (onPickReady) onPickReady(pick);
+        else submit(pick);
     };
 
     return (
@@ -118,7 +127,7 @@ export function PickBody({
                     lockAt={lockAt}
                     now={now}
                     confirm={settings.confirmBeforeSubmitting}
-                    pending={pending}
+                    pending={pending || sendingPick}
                     picksSettled={picksSettled}
                     onMethod={draft.chooseMethod}
                     onLockIn={lockIn}

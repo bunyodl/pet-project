@@ -8,6 +8,7 @@ export { useOpenBackupCodes } from './model/hooks/use-open-backup-codes';
 export { useRemoveTrustedDevice } from './model/hooks/use-remove-trusted-device';
 export { useStartEnrollment } from './model/hooks/use-start-enrollment';
 export { useTurnOff } from './model/hooks/use-turn-off';
+export { useTwoFactorStatus } from './model/hooks/use-two-factor-status';
 export { useVerifyCode } from './model/hooks/use-verify-code';
 export { BackupCodesGate } from './ui/backup-codes-gate';
 export { EnrollmentGate } from './ui/enrollment-gate';

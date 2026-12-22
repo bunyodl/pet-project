@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { useUnits } from '@/shared/hooks/use-units';
 import { Text } from '@/shared/ui/text';
 
 import { EMPTY_VALUE, TAPE_ROWS } from '../config/tape-rows';
@@ -7,6 +8,7 @@ import type { FightTaleOfTheTapeProps } from '../types/fight-tale-of-the-tape-pr
 
 export function FightTaleOfTheTape({ fighters }: FightTaleOfTheTapeProps) {
     const [left, right] = fighters;
+    const units = useUnits();
 
     return (
         <View role="region" aria-label="Tale of the Tape">
@@ -22,13 +24,17 @@ export function FightTaleOfTheTape({ fighters }: FightTaleOfTheTapeProps) {
                     className="border-divider min-h-11 flex-row items-center gap-2 border-b"
                 >
                     <Text className="text-body flex-1 font-semibold">
-                        {left[row.field] ?? EMPTY_VALUE}
+                        {row.format?.(left[row.field], units) ??
+                            left[row.field] ??
+                            EMPTY_VALUE}
                     </Text>
                     <Text className="text-caption text-text-muted">
                         {row.label}
                     </Text>
                     <Text className="text-body flex-1 text-right font-semibold">
-                        {right[row.field] ?? EMPTY_VALUE}
+                        {row.format?.(right[row.field], units) ??
+                            right[row.field] ??
+                            EMPTY_VALUE}
                     </Text>
                 </View>
             ))}

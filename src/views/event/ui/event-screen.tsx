@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { RefreshControl, ScrollView } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 
 import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { EventTopActions, RemindMeSlot } from '@/widgets/event-actions';
@@ -14,11 +14,12 @@ import { type EventDetailsResponse, eventQueryKeys } from '@/entities/event';
 import { predictionQueryKeys } from '@/entities/prediction';
 
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
+import { Banner } from '@/shared/ui/banner';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 import { useEventTab } from '../model/hooks/use-event-tab';
-import { EventCancelledBanner } from './event-cancelled-banner';
 import { EventTabs } from './event-tabs';
+import { RefundLink } from './refund-link';
 
 export function EventScreen({ event }: { event: EventDetailsResponse }) {
     const queryClient = useQueryClient();
@@ -57,7 +58,16 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     remindSlot={<RemindMeSlot event={event} guard={guard} />}
                 />
                 {event.status === 'cancelled' ? (
-                    <EventCancelledBanner event={event} />
+                    <View className="px-4 pt-4.5">
+                        <Banner
+                            variant="error"
+                            title="This Event Was Cancelled"
+                            message={`${event.organization.name} announced the cancellation. Predictions are closed and reminders were turned off.`}
+                            action={
+                                <RefundLink ticketingURI={event.ticketingURI} />
+                            }
+                        />
+                    </View>
                 ) : null}
                 <EventTabs
                     tab={tab}
@@ -66,9 +76,7 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                         card: (
                             <EventFightCard
                                 event={event}
-                                guardPredict={action =>
-                                    guard({ kind: 'predict' }, action)
-                                }
+                                guardPredict={openSheet => openSheet()}
                             />
                         ),
                         details: <EventDetailsTab event={event} />,

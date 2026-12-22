@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { NotificationsView } from '@/views/notifications';
 
 export default function NotificationsRoute() {
-    return <PlaceholderView title="Notifications" />;
+    return <NotificationsView />;
 }

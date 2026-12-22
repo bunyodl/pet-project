@@ -5,6 +5,7 @@ import { useScoreRound } from '@/features/score-round';
 
 import { parseRoundCount } from '../../lib/parse-round-count';
 import { toRoundFighter } from '../../lib/to-round-fighter';
+import { toScorecardResult } from '../../lib/to-scorecard-result';
 import type { FightScreenData } from '../../types/fight-screen-data.type';
 
 export function ScorecardSection({ data }: { data: FightScreenData }) {
@@ -26,6 +27,7 @@ export function ScorecardSection({ data }: { data: FightScreenData }) {
                     toRoundFighter(fight.fighter2),
                 ]}
                 now={now}
+                result={toScorecardResult(data)}
                 onScoreRound={round =>
                     guard({ kind: 'predict' }, () => open(fight.id, round))
                 }

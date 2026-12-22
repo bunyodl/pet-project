@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { PredictedMethod } from '@/entities/prediction';
 
 import type { PredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings';
@@ -12,6 +14,8 @@ export type PredictSheetProps = {
     onFightChange: (fightId: number) => void;
     onClose: () => void;
     settings: PredictSettings;
+    returnTo?: string;
+    socialSignIn?: ReactNode;
 };
 
 export type PickChoice = {
@@ -19,4 +23,8 @@ export type PickChoice = {
     method: PredictedMethod | null;
 };
 
+export type ReadyPick = { winnerId: number; method: PredictedMethod };
+
 export type PickPhase = 'auto' | 'editing' | 'locked';
+
+export type SheetStep = 'pick' | 'saved' | 'waiting' | 'done';

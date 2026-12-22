@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { SettingsLanguageView } from '@/views/settings-language';
 
 export default function MeSettingsLanguageRoute() {
-    return <PlaceholderView title="Language" />;
+    return <SettingsLanguageView />;
 }

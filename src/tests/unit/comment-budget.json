@@ -1,7 +1,6 @@
 {
     "app/_layout.tsx": 1,
     "app/dev/event-ui.tsx": 1,
-    "app/dev/past-events.tsx": 1,
     "app/dev/tokens.tsx": 1,
     "src/app-shell/error/error-boundary.tsx": 1,
     "src/app-shell/error/install-global-error-handler.ts": 2,
@@ -70,9 +69,5 @@
     "src/shared/ui/text.tsx": 5,
     "src/shared/ui/typography-comp.tsx": 3,
     "src/shared/ui/typography/index.tsx": 1,
-    "src/views/me/profile-page-skeleton.tsx": 1,
-    "src/views/organization/index.tsx": 4,
-    "src/views/organization/skeleton.tsx": 1,
-    "src/widgets/organization-previous-events-table/index.tsx": 4,
-    "src/widgets/prediction/profile-picks/model/hooks/use-update-search-params.ts": 1
+    "src/views/me/profile-page-skeleton.tsx": 1
 }

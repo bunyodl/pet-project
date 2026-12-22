@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import type { RoundScoringState } from '@/shared/api/mock/round-scoring/round-scoring';
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
@@ -14,7 +12,6 @@ type ScoreRoundSheetProps = {
     fighters: readonly [RoundFighter, RoundFighter];
     state: RoundScoringState;
     scoreBlind: boolean;
-    stats?: ReactNode;
 };
 
 export function ScoreRoundSheet({ fightId, ...content }: ScoreRoundSheetProps) {

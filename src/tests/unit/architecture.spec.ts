@@ -35,8 +35,6 @@ const entityCrossImports = [
     'organization/api/contracts/get-organization-events.contract.ts -> event',
     'organization/model/hooks/use-get-organization-events-infinite.ts -> event',
     'organization/types/organization-event-responses.type.ts -> event',
-    'organization/ui/organization-events-slider.tsx -> event',
-    'organization/ui/organization-upcoming-events-slider.tsx -> event',
     'prediction/api/create-prediction.api.ts -> user',
     'prediction/api/get-user-event-prediction.api.ts -> user',
     'prediction/api/get-user-picks.api.ts -> user',
@@ -67,7 +65,6 @@ const entityCrossImports = [
 
 // Refactor B2: comment removal pass.
 const taskIdFiles = [
-    'app/dev/past-events.tsx',
     'src/tests/unit/auth-client.spec.ts',
     'src/tests/unit/fixtures.spec.ts',
     'src/tests/unit/with-slot.spec.ts',
