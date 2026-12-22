@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 
@@ -13,10 +14,10 @@ export function ProfileError({ offline, onRetry }: ProfileErrorProps) {
         <View className="px-4 pt-4">
             <Banner
                 variant="error"
-                title={offline ? "You're offline" : 'Could not load your level'}
+                title={offline ? undefined : 'Could not load your level'}
                 message={
                     offline
-                        ? 'Your predictions are not saved on this phone yet. Connect to load them.'
+                        ? OFFLINE_ACTION_MESSAGE
                         : 'Something went wrong on our side. Please try again in a moment.'
                 }
                 action={
