@@ -1,6 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { ExternalLink } from 'lucide-react-native';
-import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 
 import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { EventTopActions, RemindMeSlot } from '@/widgets/event-actions';
@@ -15,14 +14,12 @@ import { type EventDetailsResponse, eventQueryKeys } from '@/entities/event';
 import { predictionQueryKeys } from '@/entities/prediction';
 
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
-import { getOpenableUrl, openLink } from '@/shared/lib/open-link';
 import { Banner } from '@/shared/ui/banner';
-import { Icon } from '@/shared/ui/icon';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
-import { Text } from '@/shared/ui/text';
 
 import { useEventTab } from '../model/hooks/use-event-tab';
 import { EventTabs } from './event-tabs';
+import { RefundLink } from './refund-link';
 
 export function EventScreen({ event }: { event: EventDetailsResponse }) {
     const queryClient = useQueryClient();
@@ -91,28 +88,5 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
             </ScrollView>
             <AuthGateSheet {...sheetProps} />
         </ScreenEnter>
-    );
-}
-
-function RefundLink({
-    ticketingURI,
-}: {
-    ticketingURI: string | null | undefined;
-}) {
-    if (getOpenableUrl(ticketingURI) === null) {
-        return null;
-    }
-
-    return (
-        <Pressable
-            role="link"
-            onPress={() => void openLink(ticketingURI)}
-            className="min-h-10 flex-row items-center gap-1.5 active:opacity-70"
-        >
-            <Text className="text-body-sm text-primary-text font-semibold">
-                Refunds go through the ticket seller
-            </Text>
-            <Icon as={ExternalLink} className="text-primary-text size-3.5" />
-        </Pressable>
     );
 }
