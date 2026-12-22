@@ -1,10 +1,15 @@
 import type { WrappedSlide } from '../types/wrapped-slide.type';
-import { PlaceholderSlide } from '../ui/slides/placeholder-slide';
 import { SlideIntro } from '../ui/slides/slide-01-intro';
 import { SlidePicks } from '../ui/slides/slide-02-picks';
 import { SlideAccuracy } from '../ui/slides/slide-03-accuracy';
 import { SlideBestCall } from '../ui/slides/slide-04-best-call';
 import { SlideFighterOrg } from '../ui/slides/slide-05-fighter-org';
+import { SlideTierJourney } from '../ui/slides/slide-06-tier-journey';
+import { SlideScorecards } from '../ui/slides/slide-07-scorecards';
+import { SlideRank } from '../ui/slides/slide-08-rank';
+import { SlideTitle } from '../ui/slides/slide-09-title';
+import { SlideYourYear } from '../ui/slides/slide-10-your-year';
+import { SlideYourYearFooter } from '../ui/slides/slide-10-your-year-footer';
 
 export const WRAPPED_SLIDES: WrappedSlide[] = [
     {
@@ -36,27 +41,28 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
     },
     {
         slide: 6,
-        Content: PlaceholderSlide,
-        hasData: year => year.tierJourney.xpEarned > 0,
+        Content: SlideTierJourney,
+        hasData: year => year.tierJourney.from !== year.tierJourney.to,
     },
     {
         slide: 7,
-        Content: PlaceholderSlide,
+        Content: SlideScorecards,
         hasData: year => year.scorecards.rounds > 0,
     },
     {
         slide: 8,
-        Content: PlaceholderSlide,
+        Content: SlideRank,
         hasData: year => year.rank.predictors > 0,
     },
     {
         slide: 9,
-        Content: PlaceholderSlide,
+        Content: SlideTitle,
         hasData: year => year.title !== null,
     },
     {
         slide: 10,
-        Content: PlaceholderSlide,
+        Content: SlideYourYear,
+        Footer: SlideYourYearFooter,
         hasData: year => year.summary.picks > 0,
     },
 ];

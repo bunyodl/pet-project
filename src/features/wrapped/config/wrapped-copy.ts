@@ -12,5 +12,4 @@ export const WRAPPED_COPY = {
     pause: 'Pause',
     play: 'Play',
     close: 'Close',
-    placeholder: (slide: number) => `Slide ${slide}`,
 } as const;
