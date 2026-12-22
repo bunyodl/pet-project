@@ -1,15 +1,18 @@
-import { Eye, EyeOff } from 'lucide-react-native';
 import * as React from 'react';
 import type { TextInput } from 'react-native';
 import { View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
-import { IconButton } from '@/shared/ui/icon-button';
 import { Input, type InputProps } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
+import { PasswordToggle } from '@/shared/ui/password-toggle';
 import { Text } from '@/shared/ui/text';
 
 const CLIP_AUTOFILL_FILL_TO_RADIUS = 'overflow-hidden';
+const PASSWORD_INPUT_DEFAULTS = {
+    autoCapitalize: 'none',
+    autoCorrect: false,
+} as const;
 
 type TextFieldProps = Omit<InputProps, 'aria-invalid'> & {
     label: string;
@@ -39,7 +42,9 @@ function TextField({
     const inputRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
     const [shown, setShown] = React.useState(false);
     const hasValue = (props.value ?? '').length > 0;
-    if (shown && !hasValue) setShown(false);
+    if (shown && !hasValue) {
+        setShown(false);
+    }
 
     return (
         <View className={cn('gap-1.5', containerClassName)}>
@@ -60,9 +65,8 @@ function TextField({
                     ref={inputRef}
                     aria-label={label}
                     aria-invalid={invalid === true || error !== undefined}
+                    {...(password ? PASSWORD_INPUT_DEFAULTS : undefined)}
                     secureTextEntry={password && !shown}
-                    autoCapitalize={password ? 'none' : props.autoCapitalize}
-                    autoCorrect={password ? false : props.autoCorrect}
                     className={cn(
                         (password || trailing) && 'pr-13',
                         password && CLIP_AUTOFILL_FILL_TO_RADIUS,
@@ -71,11 +75,9 @@ function TextField({
                     {...props}
                 />
                 {password && hasValue ? (
-                    <IconButton
-                        icon={shown ? EyeOff : Eye}
-                        label={shown ? 'Hide password' : 'Show password'}
-                        onPress={() => setShown(value => !value)}
-                        className="absolute top-1 right-1 border-0 bg-transparent active:bg-transparent"
+                    <PasswordToggle
+                        shown={shown}
+                        onToggle={() => setShown(value => !value)}
                     />
                 ) : null}
                 {trailing ? (
