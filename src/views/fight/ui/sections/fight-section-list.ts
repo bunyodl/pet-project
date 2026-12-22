@@ -15,7 +15,7 @@ export const FIGHT_SECTIONS: readonly FightSection[] = [
     },
     {
         id: 'scorecard',
-        phases: ['before', 'in-progress'],
+        phases: ['before', 'in-progress', 'after'],
         Component: ScorecardSection,
     },
     {

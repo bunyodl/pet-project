@@ -44,3 +44,24 @@ export interface RoundScoringRequest {
     forcePhase?: RoundScoringPhase;
     now: number;
 }
+
+export interface JudgeCard {
+    left: number;
+    right: number;
+}
+
+export type AfterFightCard =
+    | { kind: 'rounds'; rounds: SavedRound[]; scoredAfter: true }
+    | { kind: 'fight'; winner: FighterSide; scoredAfter: true };
+
+export interface AfterFightJudging {
+    deductions: RefereeDeduction[];
+    judges: JudgeCard[];
+    fanMatchPercent: number;
+}
+
+export interface AfterFightJudgingRequest {
+    fightId: number;
+    roundCount: number;
+    winner: FighterSide | null;
+}
