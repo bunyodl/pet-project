@@ -21,6 +21,7 @@ export interface LeaderboardEntry {
     tier: TierName;
     value: number;
     accuracyPercent: number;
+    picks: number;
     rarestAchievement: LeaderboardAchievement | null;
 }
 

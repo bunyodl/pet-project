@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { LeaderboardView } from '@/views/leaderboard';
 
 export default function LeaderboardRoute() {
-    return <PlaceholderView title="Leaderboard" />;
+    return <LeaderboardView />;
 }

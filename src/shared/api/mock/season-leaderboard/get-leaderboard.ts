@@ -61,6 +61,7 @@ function buildLeaderboard(
             tier: tierForXp(person.allTime),
             value: boardValue(person),
             accuracyPercent: person.accuracy,
+            picks: person.picks,
             rarestAchievement: achievementFor(person.achievementId),
         }));
 
