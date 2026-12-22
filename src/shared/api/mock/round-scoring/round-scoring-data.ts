@@ -1,5 +1,7 @@
 import type {
     FanRound,
+    FighterSide,
+    JudgeCard,
     RefereeDeduction,
 } from '@/shared/api/mock/round-scoring/round-scoring';
 
@@ -41,5 +43,31 @@ export function seedFans(fightId: number, rounds: number): FanRound[] {
             cards: BASE_CARDS + seed * CARD_STEP,
             tenEightPercent: share.tenEight + seed,
         };
+    });
+}
+
+const FAN_MATCH_PERCENT = 54;
+const ROUND_POINTS = 10;
+const JUDGE_DROPS = [
+    { winner: 1, loser: 3 },
+    { winner: 2, loser: 2 },
+    { winner: 1, loser: 3 },
+] as const;
+
+export function seedFanMatch(fightId: number): number {
+    return FAN_MATCH_PERCENT + seedOf(fightId);
+}
+
+export function seedJudges(
+    roundCount: number,
+    winner: FighterSide | null,
+): JudgeCard[] {
+    const most = roundCount * ROUND_POINTS;
+    return JUDGE_DROPS.map(drop => {
+        const top = most - drop.winner;
+        const bottom = most - drop.loser;
+        return winner === 'right'
+            ? { left: bottom, right: top }
+            : { left: top, right: bottom };
     });
 }
