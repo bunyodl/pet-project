@@ -1,13 +1,14 @@
-import { View } from 'react-native';
-
+import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
 import {
-    AlertDialog,
     AlertDialogAction,
     AlertDialogCancel,
-    AlertDialogContent,
+} from '@/shared/ui/alert-dialog-buttons';
+import {
     AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
     AlertDialogTitle,
-} from '@/shared/ui/alert-dialog';
+} from '@/shared/ui/alert-dialog-sections';
 
 type ConfirmLockDialogProps = {
     open: boolean;
@@ -24,31 +25,19 @@ export function ConfirmLockDialog({
 }: ConfirmLockDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent className="gap-3.5 p-5">
-                <AlertDialogTitle className="text-section font-semibold">
-                    Lock in this pick?
-                </AlertDialogTitle>
-                <AlertDialogDescription className="text-body leading-[1.55]">
-                    {`${pickLine}. You can change it until picks lock.`}
-                </AlertDialogDescription>
-                <View className="flex-row gap-2">
-                    <AlertDialogCancel
-                        shape="default"
-                        className="h-12 flex-1 rounded-lg"
-                        textClassName="text-body font-medium"
-                    >
-                        Cancel
-                    </AlertDialogCancel>
-                    <AlertDialogAction
-                        variant="ink"
-                        shape="default"
-                        size="xl"
-                        className="flex-1"
-                        onPress={onConfirm}
-                    >
+            <AlertDialogContent variant="designed">
+                <AlertDialogHeader>
+                    <AlertDialogTitle>Lock in this pick?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                        {`${pickLine}. You can change it until picks lock.`}
+                    </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogAction onPress={onConfirm}>
                         Lock In
                     </AlertDialogAction>
-                </View>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
     );
