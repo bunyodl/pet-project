@@ -1,6 +1,8 @@
 import { HomePage } from '@/views/home';
 
-export { ServerErrorBoundary as ErrorBoundary } from '@/widgets/server-error';
+import { ServerErrorBoundary } from '@/widgets/server-error';
+
+export const ErrorBoundary = ServerErrorBoundary;
 
 export default function HomeRoute() {
     return <HomePage />;

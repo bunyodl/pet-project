@@ -21,11 +21,7 @@ export function ErrorCodePill({ code }: { code: string }) {
             className="rounded-pill border-border bg-background mt-3.5 min-h-10 flex-row items-center gap-1.5 border px-3 active:opacity-70"
         >
             <Text className="text-caption text-text-muted">{code}</Text>
-            <Icon
-                as={Copy}
-                strokeWidth={1.8}
-                className="text-text-muted size-3.5"
-            />
+            <Icon as={Copy} strokeWidth={1.8} className="text-text-muted size-3.5" />
         </Pressable>
     );
 }

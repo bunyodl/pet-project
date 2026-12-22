@@ -2,7 +2,9 @@ import { useLocalSearchParams } from 'expo-router';
 
 import { FightScreen } from '@/views/fight';
 
-export { ServerErrorBoundary as ErrorBoundary } from '@/widgets/server-error';
+import { ServerErrorBoundary } from '@/widgets/server-error';
+
+export const ErrorBoundary = ServerErrorBoundary;
 
 export default function FightsFightIdRoute() {
     const { fightId } = useLocalSearchParams<{ fightId: string }>();

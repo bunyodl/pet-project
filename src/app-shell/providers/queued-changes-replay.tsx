@@ -12,7 +12,9 @@ export function QueuedChangesReplay() {
     const userId = user?.id;
 
     useEffect(() => {
-        if (!userId) return;
+        if (!userId) {
+            return;
+        }
         return onlineManager.subscribe(online => {
             if (online) {
                 replayQueuedFollows(queryClient, userId).catch(reportError);

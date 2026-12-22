@@ -14,12 +14,7 @@ export function FightingThisWeekError({ onRetry }: FightingThisWeekErrorProps) {
                 variant="error"
                 message="Fighting This Week didn't load."
                 action={
-                    <Button
-                        variant="white"
-                        size="sm"
-                        shape="pill"
-                        onPress={onRetry}
-                    >
+                    <Button variant="white" size="sm" shape="pill" onPress={onRetry}>
                         Retry
                     </Button>
                 }

@@ -2,9 +2,7 @@ const REFERENCE_LENGTH = 6;
 const BASE_36 = 36;
 
 export function httpStatusOf(error: unknown): number | null {
-    return error instanceof Error &&
-        'status' in error &&
-        typeof error.status === 'number'
+    return error instanceof Error && 'status' in error && typeof error.status === 'number'
         ? error.status
         : null;
 }
@@ -18,10 +16,7 @@ export function shortReference(timestamp: number): string {
     return `${code.slice(0, 4)}-${code.slice(4)}`;
 }
 
-export function formatErrorCode(
-    status: number | null,
-    reference: string,
-): string {
+export function formatErrorCode(status: number | null, reference: string): string {
     const ref = `Ref ${reference}`;
     return status === null ? ref : `Error ${status} · ${ref}`;
 }

@@ -2,7 +2,9 @@ import { useLocalSearchParams } from 'expo-router';
 
 import { OrganizationPage } from '@/views/organization';
 
-export { ServerErrorBoundary as ErrorBoundary } from '@/widgets/server-error';
+import { ServerErrorBoundary } from '@/widgets/server-error';
+
+export const ErrorBoundary = ServerErrorBoundary;
 
 export default function OrganizationRoute() {
     const { organizationSlug } = useLocalSearchParams<{

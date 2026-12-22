@@ -14,10 +14,7 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { FollowButton } from '@/shared/ui/follow-button';
 import { IconButton } from '@/shared/ui/icon-button';
-import {
-    OfflineBanner,
-    OfflineUpdatedCaption,
-} from '@/shared/ui/offline-banner';
+import { OfflineBanner, OfflineUpdatedCaption } from '@/shared/ui/offline-banner';
 import {
     NEEDS_CONNECTION_MESSAGE,
     OfflineDisabledButton,
@@ -46,15 +43,7 @@ const STELLAR = {
 
 const noop = () => undefined;
 
-function Section({
-    title,
-    note,
-    children,
-}: {
-    title: string;
-    note: string;
-    children: ReactNode;
-}) {
+function Section({ title, note, children }: { title: string; note: string; children: ReactNode }) {
     return (
         <View className="gap-2.5">
             <View className="gap-0.5">
@@ -95,27 +84,17 @@ function Controls() {
 
     return (
         <View className="flex-row flex-wrap gap-2">
-            <Button
-                size="sm"
-                variant="outline"
-                onPress={() => onlineManager.setOnline(!online)}
-            >
+            <Button size="sm" variant="outline" onPress={() => onlineManager.setOnline(!online)}>
                 {online ? 'Go offline' : 'Go online'}
             </Button>
             <Button
                 size="sm"
                 variant="outline"
-                onPress={() =>
-                    showToast({ message: SAVED_OFFLINE, icon: Clock })
-                }
+                onPress={() => showToast({ message: SAVED_OFFLINE, icon: Clock })}
             >
                 Saved offline toast
             </Button>
-            <Button
-                size="sm"
-                variant="outline"
-                onPress={() => showToast({ message: BACK_ONLINE })}
-            >
+            <Button size="sm" variant="outline" onPress={() => showToast({ message: BACK_ONLINE })}>
                 Back online toast
             </Button>
             <Button
@@ -140,7 +119,9 @@ function RefusedFollow() {
     const { following, queued } = useIsFollowing(STELLAR.kind, STELLAR.slug);
 
     const refuse = async () => {
-        if (!following) return;
+        if (!following) {
+            return;
+        }
         await toggle(STELLAR);
         showToast({
             message: FOLLOW_REFUSED,
@@ -167,9 +148,163 @@ function RefusedFollow() {
     );
 }
 
+function BannerCase() {
+    const [openedAt] = useState(() => Date.now() - TWO_HOURS_MS);
+
+    return (
+        <Section
+            title="Offline banner"
+            note="Pages you opened before still load. A thin banner says so, and each page shows when it was last updated."
+        >
+            <Card>
+                <View className="-mx-3.5 -mt-3.5">
+                    <Banner variant="offline" message="You're offline · showing saved pages" />
+                </View>
+                <EventHeader trailing={<IconButton icon={Bookmark} label="Save event" />} />
+                <OfflineUpdatedCaption updatedAt={openedAt} className="text-left" />
+            </Card>
+        </Section>
+    );
+}
+
+function DisabledCase() {
+    return (
+        <Section
+            title="Disabled while offline"
+            note="Predictions, round scoring and account changes need the server, so they turn grey and say why."
+        >
+            <Card>
+                <View className="border-border gap-2.5 rounded-lg border p-3">
+                    <View className="flex-row justify-between">
+                        <Text className="text-body-sm font-semibold">A. Nurlanova</Text>
+                        <Text className="text-micro text-text-muted">Co-Main · 125 lb</Text>
+                        <Text className="text-body-sm font-semibold">R. Castillo</Text>
+                    </View>
+                    <OfflineDisabledButton label="Predict · needs a connection" />
+                </View>
+                <SettingsGroup title="Security">
+                    <SettingsRow label="Change Password" offline />
+                    <SettingsRow label="Two-Factor Authentication" offline />
+                </SettingsGroup>
+            </Card>
+            <Text className="text-caption text-text-muted">Tapping any of them shows:</Text>
+            <View className="-mx-4">
+                <ToastView message={NEEDS_CONNECTION_MESSAGE} icon={WifiOff} />
+            </View>
+        </Section>
+    );
+}
+
+function QueuedCase() {
+    return (
+        <Section
+            title="Saved offline, syncs later"
+            note="Saves, follows and reminders work offline. A small clock marks them until they reach the server."
+        >
+            <Card>
+                <EventHeader
+                    trailing={
+                        <View>
+                            <IconButton
+                                icon={Bookmark}
+                                label="Remove from saved, will sync when you are back online"
+                                variant="saved"
+                                pressed
+                                className="border-border border"
+                            />
+                            <QueuedClockBadge />
+                        </View>
+                    }
+                />
+                <View className="-mx-4">
+                    <ToastView message={SAVED_OFFLINE} icon={Clock} />
+                </View>
+                <View className="border-border flex-row items-center justify-between border-t pt-1">
+                    <Text className="text-body font-semibold">Stellar Fights</Text>
+                    <FollowButton size="list" following queued onPress={noop} />
+                </View>
+            </Card>
+        </Section>
+    );
+}
+
+function SyncCases() {
+    return (
+        <>
+            <Section
+                title="Back online"
+                note="When the connection returns, waiting changes are sent and the clocks disappear."
+            >
+                <View className="-mx-4">
+                    <ToastView message={BACK_ONLINE} />
+                </View>
+            </Section>
+            <Section
+                title="Sync failed"
+                note="If the server refuses a change made offline, the change is undone and the toast explains why."
+            >
+                <View className="-mx-4 gap-2">
+                    <ToastView
+                        message={SAVE_REFUSED}
+                        tone="loss"
+                        action={{ label: 'OK', onPress: noop }}
+                    />
+                    <ToastView
+                        message={FOLLOW_REFUSED}
+                        tone="loss"
+                        action={{ label: 'Retry', onPress: noop }}
+                    />
+                </View>
+                <Card>
+                    <RefusedFollow />
+                </Card>
+            </Section>
+        </>
+    );
+}
+
+function ScreenCases() {
+    return (
+        <>
+            <Section
+                title="Part of a page fails"
+                note="If one section errors but the rest loaded, only that section shows a retry, not the whole screen."
+            >
+                <Card>
+                    <Text className="text-body-lg font-bold">Results</Text>
+                    <Banner
+                        variant="error"
+                        message="Results didn't load."
+                        action={
+                            <Button variant="white" size="sm" shape="pill" onPress={noop}>
+                                Retry
+                            </Button>
+                        }
+                    />
+                </Card>
+            </Section>
+            <Section
+                title="Server error"
+                note="Our fault: Try Again, Contact Support and a copyable error code."
+            >
+                <View className="border-border h-[640px] overflow-hidden rounded-2xl border">
+                    <ServerErrorView error={SERVER_ERROR} onRetry={noop} />
+                </View>
+            </Section>
+            <Section
+                title="Offline, nothing saved"
+                note="Only when the page was never opened on this phone."
+            >
+                <View className="border-border h-[640px] overflow-hidden rounded-2xl border">
+                    <OfflineScreen onRetry={noop} />
+                </View>
+            </Section>
+        </>
+    );
+}
+
 export default function OfflineCases() {
     const insets = useSafeAreaInsets();
-    const [openedAt] = useState(() => Date.now() - TWO_HOURS_MS);
 
     return (
         <View className="bg-surface-subtle flex-1">
@@ -186,174 +321,15 @@ export default function OfflineCases() {
                         Offline & Sync
                     </Text>
                     <Text className="text-body-sm text-text-muted">
-                        Cases for when the phone loses connection, and what
-                        happens when it's back.
+                        Cases for when the phone loses connection, and what happens when it's back.
                     </Text>
                 </View>
                 <Controls />
-                <Section
-                    title="Offline banner"
-                    note="Pages you opened before still load. A thin banner says so, and each page shows when it was last updated."
-                >
-                    <Card>
-                        <View className="-mx-3.5 -mt-3.5">
-                            <Banner
-                                variant="offline"
-                                message="You're offline · showing saved pages"
-                            />
-                        </View>
-                        <EventHeader
-                            trailing={
-                                <IconButton
-                                    icon={Bookmark}
-                                    label="Save event"
-                                />
-                            }
-                        />
-                        <OfflineUpdatedCaption
-                            updatedAt={openedAt}
-                            className="text-left"
-                        />
-                    </Card>
-                </Section>
-                <Section
-                    title="Disabled while offline"
-                    note="Predictions, round scoring and account changes need the server, so they turn grey and say why."
-                >
-                    <Card>
-                        <View className="border-border gap-2.5 rounded-lg border p-3">
-                            <View className="flex-row justify-between">
-                                <Text className="text-body-sm font-semibold">
-                                    A. Nurlanova
-                                </Text>
-                                <Text className="text-micro text-text-muted">
-                                    Co-Main · 125 lb
-                                </Text>
-                                <Text className="text-body-sm font-semibold">
-                                    R. Castillo
-                                </Text>
-                            </View>
-                            <OfflineDisabledButton label="Predict · needs a connection" />
-                        </View>
-                        <SettingsGroup title="Security">
-                            <SettingsRow label="Change Password" offline />
-                            <SettingsRow
-                                label="Two-Factor Authentication"
-                                offline
-                            />
-                        </SettingsGroup>
-                    </Card>
-                    <Text className="text-caption text-text-muted">
-                        Tapping any of them shows:
-                    </Text>
-                    <View className="-mx-4">
-                        <ToastView
-                            message={NEEDS_CONNECTION_MESSAGE}
-                            icon={WifiOff}
-                        />
-                    </View>
-                </Section>
-                <Section
-                    title="Saved offline, syncs later"
-                    note="Saves, follows and reminders work offline. A small clock marks them until they reach the server."
-                >
-                    <Card>
-                        <EventHeader
-                            trailing={
-                                <View>
-                                    <IconButton
-                                        icon={Bookmark}
-                                        label="Remove from saved, will sync when you are back online"
-                                        variant="saved"
-                                        pressed
-                                        className="border-border border"
-                                    />
-                                    <QueuedClockBadge />
-                                </View>
-                            }
-                        />
-                        <View className="-mx-4">
-                            <ToastView message={SAVED_OFFLINE} icon={Clock} />
-                        </View>
-                        <View className="border-border flex-row items-center justify-between border-t pt-1">
-                            <Text className="text-body font-semibold">
-                                Stellar Fights
-                            </Text>
-                            <FollowButton
-                                size="list"
-                                following
-                                queued
-                                onPress={noop}
-                            />
-                        </View>
-                    </Card>
-                </Section>
-                <Section
-                    title="Back online"
-                    note="When the connection returns, waiting changes are sent and the clocks disappear."
-                >
-                    <View className="-mx-4">
-                        <ToastView message={BACK_ONLINE} />
-                    </View>
-                </Section>
-                <Section
-                    title="Sync failed"
-                    note="If the server refuses a change made offline, the change is undone and the toast explains why."
-                >
-                    <View className="-mx-4 gap-2">
-                        <ToastView
-                            message={SAVE_REFUSED}
-                            tone="loss"
-                            action={{ label: 'OK', onPress: noop }}
-                        />
-                        <ToastView
-                            message={FOLLOW_REFUSED}
-                            tone="loss"
-                            action={{ label: 'Retry', onPress: noop }}
-                        />
-                    </View>
-                    <Card>
-                        <RefusedFollow />
-                    </Card>
-                </Section>
-                <Section
-                    title="Part of a page fails"
-                    note="If one section errors but the rest loaded, only that section shows a retry, not the whole screen."
-                >
-                    <Card>
-                        <Text className="text-body-lg font-bold">Results</Text>
-                        <Banner
-                            variant="error"
-                            message="Results didn't load."
-                            action={
-                                <Button
-                                    variant="white"
-                                    size="sm"
-                                    shape="pill"
-                                    onPress={noop}
-                                >
-                                    Retry
-                                </Button>
-                            }
-                        />
-                    </Card>
-                </Section>
-                <Section
-                    title="Server error"
-                    note="Our fault: Try Again, Contact Support and a copyable error code."
-                >
-                    <View className="border-border h-[640px] overflow-hidden rounded-2xl border">
-                        <ServerErrorView error={SERVER_ERROR} onRetry={noop} />
-                    </View>
-                </Section>
-                <Section
-                    title="Offline, nothing saved"
-                    note="Only when the page was never opened on this phone."
-                >
-                    <View className="border-border h-[640px] overflow-hidden rounded-2xl border">
-                        <OfflineScreen onRetry={noop} />
-                    </View>
-                </Section>
+                <BannerCase />
+                <DisabledCase />
+                <QueuedCase />
+                <SyncCases />
+                <ScreenCases />
             </ScrollView>
         </View>
     );

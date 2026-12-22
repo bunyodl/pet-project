@@ -1,6 +1,8 @@
 import { ExplorePage } from '@/views/explore';
 
-export { ServerErrorBoundary as ErrorBoundary } from '@/widgets/server-error';
+import { ServerErrorBoundary } from '@/widgets/server-error';
+
+export const ErrorBoundary = ServerErrorBoundary;
 
 export default function ExploreRoute() {
     return <ExplorePage />;

@@ -23,9 +23,7 @@ export function ReconnectStatus() {
                 style={pulse}
                 className="rounded-pill bg-text-muted size-[7px]"
             />
-            <Text className="text-caption text-text-muted">
-                Reconnects automatically
-            </Text>
+            <Text className="text-caption text-text-muted">Reconnects automatically</Text>
         </View>
     );
 }

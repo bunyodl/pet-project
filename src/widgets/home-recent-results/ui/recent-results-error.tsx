@@ -11,12 +11,7 @@ export function RecentResultsError({ onRetry }: RecentResultsErrorProps) {
             variant="error"
             message="Recent Results didn't load."
             action={
-                <Button
-                    variant="white"
-                    size="sm"
-                    shape="pill"
-                    onPress={onRetry}
-                >
+                <Button variant="white" size="sm" shape="pill" onPress={onRetry}>
                     Retry
                 </Button>
             }

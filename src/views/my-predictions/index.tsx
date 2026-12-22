@@ -24,9 +24,7 @@ export function MyPredictionsView() {
                     <View>
                         <MyPredictionsTopBar />
                         {failed || offline ? (
-                            <ProfileError
-                                onRetry={() => void profile.refetch()}
-                            />
+                            <ProfileError onRetry={() => void profile.refetch()} />
                         ) : (
                             <MyPredictionsHeader profile={stats} />
                         )}

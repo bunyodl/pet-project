@@ -29,10 +29,7 @@ export function OrganizationPage({ slug }: { slug: string }) {
                     pastCount={past.data?.eventsCount}
                     refetchers={[details.refetch, ...refetchers]}
                 />
-                <OfflineUpdatedCaption
-                    updatedAt={details.dataUpdatedAt}
-                    className="py-2"
-                />
+                <OfflineUpdatedCaption updatedAt={details.dataUpdatedAt} className="py-2" />
             </View>
         );
     }

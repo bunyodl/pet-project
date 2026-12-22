@@ -17,17 +17,23 @@ const HOUR_MS = 60 * MINUTE_MS;
 const DAY_MS = 24 * HOUR_MS;
 
 function updatedAgo(age: number): string {
-    if (age < MINUTE_MS) return 'just now';
-    if (age < HOUR_MS) return `${Math.floor(age / MINUTE_MS)} min ago`;
-    if (age < DAY_MS) return `${Math.floor(age / HOUR_MS)}h ago`;
+    if (age < MINUTE_MS) {
+        return 'just now';
+    }
+    if (age < HOUR_MS) {
+        return `${Math.floor(age / MINUTE_MS)} min ago`;
+    }
+    if (age < DAY_MS) {
+        return `${Math.floor(age / HOUR_MS)}h ago`;
+    }
     const days = Math.floor(age / DAY_MS);
     return days === 1 ? '1 day ago' : `${days} days ago`;
 }
 
-type OfflineUpdatedCaptionProps = {
+interface OfflineUpdatedCaptionProps {
     updatedAt: number;
     className?: string;
-};
+}
 
 export function OfflineUpdatedCaption({
     updatedAt,
@@ -36,7 +42,9 @@ export function OfflineUpdatedCaption({
     const online = useIsOnline();
     const now = useNow(MINUTE_MS);
 
-    if (online || updatedAt === 0) return null;
+    if (online || updatedAt === 0) {
+        return null;
+    }
 
     return (
         <Text

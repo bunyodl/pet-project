@@ -1,6 +1,8 @@
 import { RankingsView } from '@/views/rankings';
 
-export { ServerErrorBoundary as ErrorBoundary } from '@/widgets/server-error';
+import { ServerErrorBoundary } from '@/widgets/server-error';
+
+export const ErrorBoundary = ServerErrorBoundary;
 
 export default function RankingsRoute() {
     return <RankingsView />;

@@ -63,10 +63,7 @@ export function HubList({ feed, items, mode, now }: HubListProps) {
                         <Spinner className="text-text-muted mt-4 size-6 self-center" />
                     ) : null}
                     {feed.updatedAt !== null && items.length > 0 ? (
-                        <OfflineUpdatedCaption
-                            updatedAt={feed.updatedAt}
-                            className="pt-4"
-                        />
+                        <OfflineUpdatedCaption updatedAt={feed.updatedAt} className="pt-4" />
                     ) : null}
                 </View>
             }
