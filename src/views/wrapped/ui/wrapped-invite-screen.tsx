@@ -9,6 +9,7 @@ import {
 } from '@/features/wrapped';
 
 import { routes } from '@/shared/config/routes';
+import { track } from '@/shared/lib/analytics/analytics';
 import { Text } from '@/shared/ui/text';
 
 import { WrappedBackground } from './wrapped-background';
@@ -28,6 +29,7 @@ export function WrappedInviteScreen({ story }: { story: WrappedStory }) {
                     year={story.year.year}
                     onOpen={() => {
                         dismiss();
+                        track('wrapped_opened', {});
                         router.replace(routes.wrapped.slide(1));
                     }}
                     onNotNow={() => {

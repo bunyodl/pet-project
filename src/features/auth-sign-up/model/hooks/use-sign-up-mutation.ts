@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { predictionQueryKeys } from '@/entities/prediction';
 
+import { track } from '@/shared/lib/analytics/analytics';
 import { authClient } from '@/shared/lib/session/auth-client';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
@@ -51,6 +52,7 @@ export function useSignUpMutation() {
         onSuccess: (user, { data }) => {
             queryClient.removeQueries({ queryKey: predictionQueryKeys.all });
             queryClient.setQueryData(userQueryKeys.me(), user);
+            track('sign_up', {});
             void sendVerificationEmail(data.email).catch(() => undefined);
         },
     });

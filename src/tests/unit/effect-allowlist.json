@@ -2,6 +2,7 @@
     "app/dev/carousel.tsx": 1,
     "app/dev/preview-session.tsx": 1,
     "app/dev/select.tsx": 1,
+    "src/app-shell/analytics/screen-view-tracker.tsx": 1,
     "src/app-shell/providers/fonts-provider.tsx": 2,
     "src/app-shell/providers/session-provider.tsx": 1,
     "src/features/auth-google/model/hooks/use-google-return-error.ts": 1,

@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
 import { routes } from '@/shared/config/routes';
+import { track } from '@/shared/lib/analytics/analytics';
 import { Icon } from '@/shared/ui/icon';
 import { Logo } from '@/shared/ui/logo';
 import { Text } from '@/shared/ui/text';
@@ -18,7 +19,11 @@ export function WrappedProfileRow() {
     if (!story) return null;
 
     return (
-        <Link href={routes.wrapped.slide(1)} asChild>
+        <Link
+            href={routes.wrapped.slide(1)}
+            asChild
+            onPress={() => track('wrapped_opened', {})}
+        >
             <Pressable
                 role="link"
                 className="border-border bg-card mx-4 mt-3.5 flex-row items-center gap-3 rounded-xl border p-3.5 active:opacity-70"

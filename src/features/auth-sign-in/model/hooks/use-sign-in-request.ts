@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { predictionQueryKeys } from '@/entities/prediction';
 
+import { track } from '@/shared/lib/analytics/analytics';
 import { authClient } from '@/shared/lib/session/auth-client';
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
@@ -48,6 +49,7 @@ export function useSignInRequest() {
         onSuccess: user => {
             queryClient.removeQueries({ queryKey: predictionQueryKeys.all });
             queryClient.setQueryData(userQueryKeys.me(), user);
+            track('sign_in', { method: 'email' });
         },
     });
 }
