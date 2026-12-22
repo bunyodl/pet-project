@@ -54,6 +54,7 @@ type Verdict = 'saved' | `not-saved: ${NotSavedReason}`;
 
 const QUERIES: Record<string, Verdict> = {
     'app/dev/fight-scoring.tsx': 'not-saved: mock data',
+    'app/dev/perf.tsx': 'not-saved: phone store',
     'src/entities/event/model/hooks/use-get-event-details.ts': 'saved',
     'src/entities/event/model/hooks/use-get-event-fight.ts': 'saved',
     'src/entities/event/model/hooks/use-get-events-infinite.ts': 'saved',
