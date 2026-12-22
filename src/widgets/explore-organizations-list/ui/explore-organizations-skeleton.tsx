@@ -6,7 +6,7 @@ import { SKELETON_ROWS } from '../config/explore-organizations-config';
 
 export function ExploreOrganizationsSkeleton() {
     return (
-        <View aria-busy className="gap-2.5 px-4 pt-1">
+        <View aria-busy className="gap-2.5 px-4 pt-12">
             {SKELETON_ROWS.map(row => (
                 <View
                     key={row}
