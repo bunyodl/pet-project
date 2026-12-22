@@ -1,17 +1,7 @@
 import type { ScreenGate } from './screen-gate';
 
 export const ACCOUNT_GATES: ScreenGate[] = [
-    {
-        flag: 'profileSettings',
-        screens: [
-            'me/edit',
-            'me/settings/index',
-            'me/settings/units',
-            'me/settings/language',
-            'me/settings/offline-data',
-        ],
-    },
-    { flag: 'pushNotifications', screens: ['me/settings/notifications'] },
+    { flag: 'profileSettings', screens: ['me/edit'] },
     { flag: 'securitySettings', screens: ['me/settings/security'] },
     { flag: 'predictionSettings', screens: ['me/settings/predictions'] },
     {
