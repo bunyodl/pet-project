@@ -1,5 +1,5 @@
-import { PlaceholderView } from '@/views/placeholder';
+import { PenaltyIntroView } from '@/views/penalty-intro';
 
 export default function PenaltyIntroRoute() {
-    return <PlaceholderView title="Penalty Intro" />;
+    return <PenaltyIntroView />;
 }

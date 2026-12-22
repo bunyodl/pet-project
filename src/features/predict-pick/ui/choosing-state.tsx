@@ -10,6 +10,7 @@ import { formatLockCountdown } from '../lib/format-lock-countdown';
 import { ConfirmLockDialog } from './confirm-lock-dialog';
 import { LockInButton } from './lock-in-button';
 import { MethodButtons } from './method-buttons';
+import { RiskRowOutlet } from './risk-row-outlet';
 
 type ChoosingStateProps = {
     method: PredictedMethod | null;
@@ -48,6 +49,7 @@ export function ChoosingState({
                 methodXp={METHOD_XP}
                 underdogXp={underdogPicked ? UNDERDOG_XP : undefined}
             />
+            <RiskRowOutlet underdog={underdogPicked} />
             <LockInButton
                 label={ctaLabel}
                 ready={pickLine !== null && picksSettled}
