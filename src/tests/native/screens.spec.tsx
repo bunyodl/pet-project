@@ -29,16 +29,6 @@ interface Noise {
 }
 const ALLOWED_NOISE: Noise[] = [
     {
-        route: '/dev/assets',
-        pattern: /"\.\d+" is not a valid number or percentage string/,
-        reason: 'svgr gradient stops write offset=".208"; react-native-svg warns. Dev gallery lists every asset; not fixed here',
-    },
-    {
-        route: '/dev/assets',
-        pattern: /Encountered two children with the same key/,
-        reason: 'two gallery cells share a name. Dev gallery only; not fixed here',
-    },
-    {
         route: '/dev/kit-actions',
         pattern: /Uniwind - We couldn't find your variable --color-primary/,
         reason: 'Jest replaces global.css with an empty stub, so no CSS variable exists to look up',

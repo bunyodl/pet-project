@@ -3,7 +3,6 @@ import { useMemo } from 'react';
 import {
     type EventDateTime,
     getEventDateTime,
-    withLocalTimeSuffix,
 } from '../../lib/format-event-date-time';
 
 interface EventDateTimeSource {
@@ -21,8 +20,4 @@ export function useLocalEventDateTime(
         () => getEventDateTime({ date, time, startsAt }),
         [date, time, startsAt],
     );
-}
-
-export function useEventDateTime(event: EventDateTimeSource): string | null {
-    return withLocalTimeSuffix(useLocalEventDateTime(event));
 }

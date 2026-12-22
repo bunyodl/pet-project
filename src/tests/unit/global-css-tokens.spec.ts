@@ -45,6 +45,9 @@ const APP_ONLY_COLORS: string[] = [
 // Web tokens the kit redefines: ink and icon-muted take the kit values.
 const KIT_OVERRIDES = ['--color-ink', '--color-icon-muted'];
 
+const RETIRED_WEB_COLORS =
+    /^--color-(prediction-|community-|badge-|insights-bar-muted$|(surface-([1-689]|1[0-4])|line-[1-5]|tone-\d)$)/;
+
 const css = fs.readFileSync(
     path.join(__dirname, '..', '..', 'global.css'),
     'utf8',
@@ -70,10 +73,20 @@ describe('src/global.css tokens', () => {
 
     it.each(
         Object.entries(webTokens).filter(
-            ([name]) => !KIT_OVERRIDES.includes(name),
+            ([name]) =>
+                !KIT_OVERRIDES.includes(name) && !RETIRED_WEB_COLORS.test(name),
         ),
     )('defines %s with the web value', (name, value) => {
         expect(colors.get(name)).toBe(value);
+    });
+
+    it('drops the retired web colour tokens', () => {
+        const retired = Object.keys(webTokens).filter(name =>
+            RETIRED_WEB_COLORS.test(name),
+        );
+
+        expect(retired).toHaveLength(81);
+        expect(retired.filter(name => colors.has(name))).toEqual([]);
     });
 
     it('defines no other colour token', () => {
