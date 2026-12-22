@@ -29,6 +29,7 @@ export const APP_LINK_TABLE: readonly AppLinkRow[] = [
     },
     { path: routes.explore.index, queryKeys: [] },
     { path: routes.me, queryKeys: [] },
+    { path: routes.achievements, queryKeys: [] },
     { path: routes.notifications, queryKeys: [] },
     { path: routes.leaderboard, queryKeys: [] },
     { path: pathOf(routes.resetPassword('')), queryKeys: ['token'] },

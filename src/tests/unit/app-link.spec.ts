@@ -11,6 +11,7 @@ describe('resolveAppLink', () => {
             '/organizations/ultimate-fighting-championship-20',
             '/explore',
             '/me',
+            '/me/achievements',
             '/notifications',
             '/leaderboard',
             '/reset-password?token=abc',
