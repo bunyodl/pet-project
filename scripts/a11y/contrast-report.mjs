@@ -7,103 +7,237 @@ const root = path.resolve(import.meta.dirname, '../..');
 const BODY_MIN = 4.5;
 const LARGE_MIN = 3;
 
-// [text token, background token, size, where]; size `large` is 24 px, or 18.66 px bold and up.
-// A background `a/b` is token a drawn over token b; `x/22` is token x at 22 % opacity.
+// Background `a/b`: token a over token b; `x/22`: token x at 22 % opacity.
 const PAIRS = [
-    [
-        'on-dark',
-        'primary',
-        'body',
-        'Button primary label (16 px semibold), Checkbox tick',
-    ],
-    ['on-dark', 'primary', 'body', 'Pill primary label (13 px semibold)'],
-    ['primary-foreground', 'primary', 'body', 'Badge primary (12 px)'],
-    [
-        'on-dark',
-        'ink',
-        'body',
-        'Button ink, toast, offline banner, FilterChips active',
-    ],
-    [
-        'ink',
-        'background',
-        'body',
-        'Button outline, Pill off on white, ResultRow, ScoreRow tie',
-    ],
-    ['ink', 'surface', 'body', 'Pill off label'],
-    [
-        'primary-text',
-        'background',
-        'body',
-        'Button ghost, Pill outline, tab bar active, StatSplit',
-    ],
-    ['primary', 'background', 'body', 'Button link'],
-    ['navy', 'on-dark', 'body', 'Button white'],
-    ['on-dark', 'loss', 'body', 'Button danger'],
-    ['muted-foreground', 'muted', 'body', 'Button muted'],
-    ['foreground', 'background', 'body', 'kit Text default'],
-    ['text-secondary', 'background', 'body', 'secondary lines'],
-    ['text-muted', 'background', 'body', 'help text, tab bar idle, captions'],
-    ['text-muted', 'surface', 'body', 'SearchField placeholder, empty state'],
-    [
-        'text-disabled',
-        'background',
-        'large',
-        'ScoreRow losing score (24 px display)',
-    ],
-    ['text-disabled', 'background', 'body', 'FanSplit idle side (caption)'],
-    [
-        'text-disabled',
-        'surface',
-        'body',
-        'disabled Button / Pill label (exempt: inactive)',
-    ],
-    ['loss', 'background', 'body', 'form errors (13 px), ResultRow loss'],
-    ['loss', 'loss-bg', 'body', 'Tag loss, StatusTag cancelled, Banner error'],
-    ['win', 'win-bg', 'body', 'Tag win, StatusTag final'],
-    ['win', 'background', 'body', 'ResultRow win'],
-    ['win', 'win-soft', 'body', 'BonusChips'],
-    ['gold-text', 'gold-bg', 'body', 'Tag gold'],
-    ['gold-text', 'win-soft', 'body', 'BonusChips gold'],
-    [
-        'primary-text',
-        'primary-soft/background',
-        'body',
-        'Tag blue, StatusTag upcoming',
-    ],
-    ['on-dark', 'live', 'body', 'Tag live (12 px bold caps)'],
-    ['foreground', 'loss-bg', 'body', 'Banner error body'],
-    ['foreground', 'gold-bg', 'body', 'Banner notice'],
-    [
-        'destructive',
-        'background',
-        'body',
-        'FormMessage, DropdownMenu destructive item',
-    ],
-    ['on-dark', 'loss-toast', 'body', 'toast loss'],
-    ['primary-on-dark', 'ink', 'body', 'toast action'],
-    ['on-dark', 'navy', 'body', 'Countdown, DateTile, navy cards'],
-    [
-        'on-dark-muted/navy',
-        'navy',
-        'body',
-        'Countdown captions, DateTile month',
-    ],
-    ['on-dark', 'on-dark-fill/navy', 'body', 'Countdown cell number'],
-    [
-        'on-dark-muted/navy',
-        'on-dark-fill/navy',
-        'body',
-        'Countdown cell label (11 px)',
-    ],
-    [
-        'on-dark',
-        'primary/22/navy',
-        'large',
-        'Countdown "Starts in N min" (22 px display)',
-    ],
-    ['primary', 'primary-tint', 'body', 'Avatar initials'],
-    ['foreground', 'primary-wash/background', 'body', 'OptionCard selected'],
+    {
+        text: 'on-dark',
+        background: 'primary',
+        size: 'body',
+        where: 'Button primary label (16 px semibold), Checkbox tick',
+    },
+    {
+        text: 'on-dark',
+        background: 'primary',
+        size: 'body',
+        where: 'Pill primary label (13 px semibold)',
+    },
+    {
+        text: 'primary-foreground',
+        background: 'primary',
+        size: 'body',
+        where: 'Badge primary (12 px)',
+    },
+    {
+        text: 'on-dark',
+        background: 'ink',
+        size: 'body',
+        where: 'Button ink, toast, offline banner, FilterChips active',
+    },
+    {
+        text: 'ink',
+        background: 'background',
+        size: 'body',
+        where: 'Button outline, Pill off on white, ResultRow, ScoreRow tie',
+    },
+    {
+        text: 'ink',
+        background: 'surface',
+        size: 'body',
+        where: 'Pill off label',
+    },
+    {
+        text: 'primary-text',
+        background: 'background',
+        size: 'body',
+        where: 'Button ghost, Pill outline, tab bar active, StatSplit',
+    },
+    {
+        text: 'primary',
+        background: 'background',
+        size: 'body',
+        where: 'Button link',
+    },
+    {
+        text: 'navy',
+        background: 'on-dark',
+        size: 'body',
+        where: 'Button white',
+    },
+    {
+        text: 'on-dark',
+        background: 'loss',
+        size: 'body',
+        where: 'Button danger',
+    },
+    {
+        text: 'muted-foreground',
+        background: 'muted',
+        size: 'body',
+        where: 'Button muted',
+    },
+    {
+        text: 'foreground',
+        background: 'background',
+        size: 'body',
+        where: 'kit Text default',
+    },
+    {
+        text: 'text-secondary',
+        background: 'background',
+        size: 'body',
+        where: 'secondary lines',
+    },
+    {
+        text: 'text-muted',
+        background: 'background',
+        size: 'body',
+        where: 'help text, tab bar idle, captions',
+    },
+    {
+        text: 'text-muted',
+        background: 'surface',
+        size: 'body',
+        where: 'SearchField placeholder, empty state',
+    },
+    {
+        text: 'text-disabled',
+        background: 'background',
+        size: 'large',
+        where: 'ScoreRow losing score (24 px display)',
+    },
+    {
+        text: 'text-disabled',
+        background: 'background',
+        size: 'body',
+        where: 'FanSplit idle side (caption)',
+    },
+    {
+        text: 'text-disabled',
+        background: 'surface',
+        size: 'body',
+        where: 'disabled Button / Pill label (exempt: inactive)',
+    },
+    {
+        text: 'loss',
+        background: 'background',
+        size: 'body',
+        where: 'form errors (13 px), ResultRow loss',
+    },
+    {
+        text: 'loss',
+        background: 'loss-bg',
+        size: 'body',
+        where: 'Tag loss, StatusTag cancelled, Banner error',
+    },
+    {
+        text: 'win',
+        background: 'win-bg',
+        size: 'body',
+        where: 'Tag win, StatusTag final',
+    },
+    {
+        text: 'win',
+        background: 'background',
+        size: 'body',
+        where: 'ResultRow win',
+    },
+    { text: 'win', background: 'win-soft', size: 'body', where: 'BonusChips' },
+    {
+        text: 'gold-text',
+        background: 'gold-bg',
+        size: 'body',
+        where: 'Tag gold',
+    },
+    {
+        text: 'gold-text',
+        background: 'win-soft',
+        size: 'body',
+        where: 'BonusChips gold',
+    },
+    {
+        text: 'primary-text',
+        background: 'primary-soft/background',
+        size: 'body',
+        where: 'Tag blue, StatusTag upcoming',
+    },
+    {
+        text: 'on-dark',
+        background: 'live',
+        size: 'body',
+        where: 'Tag live (12 px bold caps)',
+    },
+    {
+        text: 'foreground',
+        background: 'loss-bg',
+        size: 'body',
+        where: 'Banner error body',
+    },
+    {
+        text: 'foreground',
+        background: 'gold-bg',
+        size: 'body',
+        where: 'Banner notice',
+    },
+    {
+        text: 'destructive',
+        background: 'background',
+        size: 'body',
+        where: 'FormMessage, DropdownMenu destructive item',
+    },
+    {
+        text: 'on-dark',
+        background: 'loss-toast',
+        size: 'body',
+        where: 'toast loss',
+    },
+    {
+        text: 'primary-on-dark',
+        background: 'ink',
+        size: 'body',
+        where: 'toast action',
+    },
+    {
+        text: 'on-dark',
+        background: 'navy',
+        size: 'body',
+        where: 'Countdown, DateTile, navy cards',
+    },
+    {
+        text: 'on-dark-muted/navy',
+        background: 'navy',
+        size: 'body',
+        where: 'Countdown captions, DateTile month',
+    },
+    {
+        text: 'on-dark',
+        background: 'on-dark-fill/navy',
+        size: 'body',
+        where: 'Countdown cell number',
+    },
+    {
+        text: 'on-dark-muted/navy',
+        background: 'on-dark-fill/navy',
+        size: 'body',
+        where: 'Countdown cell label (11 px)',
+    },
+    {
+        text: 'on-dark',
+        background: 'primary/22/navy',
+        size: 'large',
+        where: 'Countdown "Starts in N min" (22 px display)',
+    },
+    {
+        text: 'primary',
+        background: 'primary-tint',
+        size: 'body',
+        where: 'Avatar initials',
+    },
+    {
+        text: 'foreground',
+        background: 'primary-wash/background',
+        size: 'body',
+        where: 'OptionCard selected',
+    },
 ];
 
 function readTokens() {
@@ -136,7 +270,6 @@ const toLinear = v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 const toGamma = v =>
     v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
 
-// Returns { rgb: gamma sRGB 0..1, alpha }.
 function parseColour(value) {
     const oklch = value.match(
         /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*\)$/,
@@ -169,7 +302,6 @@ function parseColour(value) {
 const over = (top, base) =>
     top.rgb.map((v, i) => v * top.alpha + base[i] * (1 - top.alpha));
 
-// `a/b/c`: a over b over c; a number part is the opacity of the token before it.
 function resolve(spec, tokens) {
     const parts = spec.split('/');
     let base = [1, 1, 1];
@@ -200,7 +332,7 @@ function ratio(a, b) {
 }
 
 const tokens = readTokens();
-const rows = PAIRS.map(([text, background, size, where]) => {
+const rows = PAIRS.map(({ text, background, size, where }) => {
     const value = ratio(resolve(text, tokens), resolve(background, tokens));
     const min = size === 'large' ? LARGE_MIN : BODY_MIN;
     return { text, background, size, where, value, pass: value >= min };

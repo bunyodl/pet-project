@@ -1,5 +1,5 @@
 // Accessibility audit of the exported web preview (dist/): every non-dev route, signed out and signed in.
-// Run by hand after `pnpm preview:export`: node scripts/a11y/audit-preview.mjs <out.md> [--settle <ms>]
+// Run by hand after `pnpm preview:export`: node scripts/a11y/audit-preview.mjs <out.md>
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -37,34 +37,27 @@ const LANDMARK_ROLES = new Set([
     'form',
     'region',
 ]);
-// Lists the tab bar's links and which of them carry aria-current="page".
-const TAB_BAR_SCRIPT = `(labels) => {
-    const links = [...document.querySelectorAll('[role="link"], a')].filter(e =>
-        labels.includes((e.getAttribute('aria-label') ?? '').trim()),
+function tabBarState(labels) {
+    const links = [...document.querySelectorAll('[role="link"], a')].filter(
+        element =>
+            labels.includes((element.getAttribute('aria-label') ?? '').trim()),
     );
     return {
         found: links.length,
-        current: links.filter(e => e.getAttribute('aria-current') === 'page').length,
+        current: links.filter(
+            element => element.getAttribute('aria-current') === 'page',
+        ).length,
     };
-}`;
+}
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const timeout = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function parseArgs(argv) {
-    const result = { out: '', settle: 1500 };
-    for (let i = 0; i < argv.length; i++) {
-        if (argv[i] === '--settle') {
-            result.settle = Number(argv[++i]);
-        } else {
-            result.out = argv[i];
-        }
+    const [out] = argv;
+    if (argv.length !== 1 || !out) {
+        throw new Error('Usage: node scripts/a11y/audit-preview.mjs <out.md>');
     }
-    if (!result.out || !Number.isFinite(result.settle)) {
-        throw new Error(
-            'Usage: node scripts/a11y/audit-preview.mjs <out.md> [--settle <ms>]',
-        );
-    }
-    return result;
+    return { out };
 }
 
 function listRoutes() {
@@ -110,20 +103,22 @@ async function evaluate(cdp, expression) {
     return result.value;
 }
 
-async function open(cdp, url, settle) {
+async function open(cdp, url) {
     const { loaderId } = await cdp.send('Page.navigate', { url });
+    let done = false;
     const idle = (async () => {
         let lifecycle;
         do {
             lifecycle = await cdp.waitFor('Page.lifecycleEvent');
         } while (
-            lifecycle.name !== 'networkIdle' ||
-            lifecycle.loaderId !== loaderId
+            !done &&
+            (lifecycle.name !== 'networkIdle' ||
+                lifecycle.loaderId !== loaderId)
         );
     })();
-    await Promise.race([idle, sleep(NAVIGATION_LIMIT_MS)]);
+    await Promise.race([idle, timeout(NAVIGATION_LIMIT_MS)]);
+    done = true;
     await evaluate(cdp, 'document.fonts.ready.then(() => true)');
-    await sleep(settle);
 }
 
 const value = field => field?.value ?? '';
@@ -191,7 +186,7 @@ async function auditPage(cdp, labels) {
     }
     const tabs = await evaluate(
         cdp,
-        `(${TAB_BAR_SCRIPT})(${JSON.stringify(labels)})`,
+        `(${tabBarState})(${JSON.stringify(labels)})`,
     );
     if (tabs.found > 0 && tabs.current !== 1) {
         findings.push([
@@ -247,7 +242,7 @@ async function main() {
                 (mode === 'signed in'
                     ? SIGN_IN + encodeURIComponent(route)
                     : route);
-            await open(cdp, url, options.settle);
+            await open(cdp, url);
             const finalPath = await evaluate(cdp, 'location.pathname');
             const findings = await auditPage(cdp, labels);
             total += findings.length;

@@ -91,7 +91,7 @@ const buttonTextVariants = cva('shrink font-medium', {
             danger: 'text-on-dark',
             white: 'text-navy',
             text: 'text-secondary',
-            link: 'text-primary-text',
+            link: 'text-primary',
             muted: 'text-muted-foreground',
         },
         size: {

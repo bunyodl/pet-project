@@ -8,7 +8,7 @@ Scripts (run by hand): `node scripts/a11y/contrast-report.mjs` and, after `pnpm 
 - Every pressable has a role (`button`, `link`, `tab`, `switch`, `checkbox`, `menuitem`) and a name: its text, or `aria-label` when it shows only an icon. `IconButton` makes `label` required.
 - Touch target 44 x 44 pt. A control drawn smaller keeps its look and reaches 44 with `hitSlop`. The web preview ignores `hitSlop`, so the audit lists those; the phone does not.
 - Text scales with the system size up to `MAX_FONT_SIZE_MULTIPLIER` (1.3, `src/shared/config/accessibility.ts`), the default of kit `Text`, `Input` (so `TextField`) and `OTPInput`; `SearchField` uses kit `Text`. A caller may pass a lower `maxFontSizeMultiplier`.
-- Text inside a box whose size the artboard fixes, and which has no room left, uses `FIXED_BOX_FONT_SIZE_MULTIPLIER` (1: no growth).
+- Text inside a box whose size the artboard fixes, and which has no room left, uses `FIXED_BOX_FONT_SIZE_MULTIPLIER` (1.1).
 - Decorative images and shapes are `aria-hidden`; information images carry `alt` or `aria-label`.
 - Toasts are `role="status"` (Android live region); form errors are `role="alert"`.
 - `announce()` (`src/shared/lib/announce.ts`) speaks a message once; the same message within `ANNOUNCE_REPEAT_MS` (1 s) is dropped. Used for "Locked in" (predict sheet) and the Home featured countdown stage changes (less than a day, less than an hour, live).
@@ -20,8 +20,8 @@ Checked by reading the code at 1.3 (16 px body becomes 20.8 px). Heights in pt.
 
 | Place | Box | Text at 1.3 | Result |
 |---|---|---|---|
-| Tab bar label (`tab-bar-item.tsx`) | 54 for icon 24 + gap 4 + padding 12 | 11 px label, line 17 | Overflowed by 3: capped at 1 (iOS tab bars do not grow either) |
-| `DateTile` sm | 48 x 48, one line | "May 28" at 15.6 px bold, about 53 wide | Truncated: capped at 1 |
+| Tab bar label (`tab-bar-item.tsx`) | 54 for icon 24 + gap 4 + padding 12 | 11 px label, line 17 | Overflowed by 3: capped at 1.1 (line 14.5, about 0.5 into the bottom padding, not clipped) |
+| `DateTile` sm | 48 x 48, one line | "May 28" at 15.6 px bold, about 53 wide | Truncated: capped at 1.1 (about 45 wide) |
 | `DateTile` lg / xl | 64 / 84 | month 16 + day 32 / 37 | Fits |
 | `Tag` | 22 (24 live) | 14.3 / 15.6, line 1 | Fits |
 | `StatusTag` | 26 (24 live) | 15.6, line 1 | Fits |
@@ -77,9 +77,9 @@ Reanimated `withTiming` / `withSpring` and layout animations (`FadeIn`, `Keyfram
 | on-dark on primary | 4.02 | Pill primary 13 px, Badge primary 12 px | Small text on blue: same `primary` change, or a darker fill token for small labels |
 | text-disabled on background | 2.61 | ScoreRow losing score (24 px display, large), FanSplit idle side | `text-disabled` at L 0.6675 gives 3 : 1; or use `text-muted` (5.92) for these informational numbers |
 | on-dark on live | 3.24 | Tag live, 12 px bold caps | `live` at about oklch(0.5875 0.18 25) gives 4.5; or `bg-loss` (6.65) |
+| primary on background | 4.02 | Button link | `primary-text` gives 5.35 (design decision: the artboards draw links in #3277FF) |
+| primary on primary-tint | 3.65 | Avatar initials | `primary-text` gives 4.86 (design decision: the artboards draw initials in #3277FF) |
 | text-disabled on surface | 2.38 | disabled Button / Pill labels | Exempt (inactive controls) |
-
-Fixed in this pass: Button `link` and Avatar initials moved from `text-primary` (4.02 / 3.65) to `text-primary-text` (5.35 / 4.86).
 
 ## Findings left
 
@@ -89,6 +89,7 @@ Fixed in this pass: Button `link` and Avatar initials moved from `text-primary` 
 | Focus does not return to the opener | controlled sheets and dialogs without a primitive `Trigger` | The primitive restores focus only to its own Trigger |
 | Featured event card is not one link for the screen reader | `featured-event-card.tsx` (`accessible={false}`) | Keeps the inner Predict button reachable; the title and CTA are read one by one |
 | Contrast pairs above | tokens | Token changes belong to a design decision |
+| Dynamic routes not audited on the web | `[x]` routes (event, fighter, organization) | The audit script, like smoke, has no id to open; checked by reading the code only |
 | Web audit not run in this pass | `scripts/a11y/audit-preview.mjs` | Fast track: the script is committed; run it after `pnpm preview:export` |
 
 ## Phone checks for the owner
