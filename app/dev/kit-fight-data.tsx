@@ -96,30 +96,10 @@ export default function KitFightData() {
             </Section>
 
             <Section title="ScoreRow">
-                <ScoreRow
-                    leftScore={10}
-                    rightScore={9}
-                    max={10}
-                    label="Round 1"
-                />
-                <ScoreRow
-                    leftScore={9}
-                    rightScore={10}
-                    max={10}
-                    label="Round 2"
-                />
-                <ScoreRow
-                    leftScore={9}
-                    rightScore={9}
-                    max={10}
-                    label="Round 3"
-                />
-                <ScoreRow
-                    leftScore={29}
-                    rightScore={27}
-                    max={30}
-                    label="Total"
-                />
+                <ScoreRow leftScore={10} rightScore={9} max={10} label="Round 1" />
+                <ScoreRow leftScore={9} rightScore={10} max={10} label="Round 2" />
+                <ScoreRow leftScore={9} rightScore={9} max={10} label="Round 3" />
+                <ScoreRow leftScore={29} rightScore={27} max={30} label="Total" />
             </Section>
 
             <Section title="StatSplit">
@@ -143,17 +123,8 @@ export default function KitFightData() {
             </Section>
 
             <Section title="FanSplit">
-                <FanSplit
-                    leftPercent={71}
-                    drawPercent={24}
-                    rightPercent={5}
-                    label="Round 3"
-                />
-                <FanSplit
-                    leftPercent={28}
-                    rightPercent={72}
-                    label="Community · 412 picks"
-                />
+                <FanSplit leftPercent={71} drawPercent={24} rightPercent={5} label="Round 3" />
+                <FanSplit leftPercent={28} rightPercent={72} label="Community · 412 picks" />
             </Section>
 
             <Section title="Countdown">

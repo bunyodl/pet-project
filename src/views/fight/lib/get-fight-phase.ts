@@ -3,16 +3,13 @@ import type { EventDetailsResponse } from '@/entities/event';
 import type { FightPhase } from '../types/fight-phase.type';
 import type { FightRecord } from '../types/fight-record.type';
 
-type GetFightPhaseParams = {
+interface GetFightPhaseParams {
     fight: FightRecord;
     event: EventDetailsResponse | undefined;
     now: number;
-};
+}
 
-function isCancelled(
-    fight: FightRecord,
-    event: EventDetailsResponse | undefined,
-) {
+function isCancelled(fight: FightRecord, event: EventDetailsResponse | undefined) {
     return (
         fight.result === 'Cancelled' ||
         event?.status === 'cancelled' ||
@@ -20,13 +17,13 @@ function isCancelled(
     );
 }
 
-export function getFightPhase({
-    fight,
-    event,
-    now,
-}: GetFightPhaseParams): FightPhase {
-    if (isCancelled(fight, event)) return 'cancelled';
-    if (fight.result) return 'after';
+export function getFightPhase({ fight, event, now }: GetFightPhaseParams): FightPhase {
+    if (isCancelled(fight, event)) {
+        return 'cancelled';
+    }
+    if (fight.result) {
+        return 'after';
+    }
 
     const startsAt = event?.startsAt ? Date.parse(event.startsAt) : Number.NaN;
 

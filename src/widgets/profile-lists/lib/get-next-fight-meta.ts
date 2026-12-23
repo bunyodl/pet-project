@@ -10,9 +10,7 @@ const SHORT_DAY: Intl.DateTimeFormatOptions = {
 
 function toStart(startsAt: string | null, date: string | null): Date | null {
     const instant = startsAt ? new Date(startsAt) : null;
-    return instant && !Number.isNaN(instant.getTime())
-        ? instant
-        : parseDateOnly(date);
+    return instant && !Number.isNaN(instant.getTime()) ? instant : parseDateOnly(date);
 }
 
 export function getNextFightMeta(
@@ -27,7 +25,9 @@ export function getNextFightMeta(
                 entry.start !== null && countDaysUntil(entry.start, now) >= 0,
         )
         .sort((a, b) => a.start.getTime() - b.start.getTime())[0];
-    if (!next) return null;
+    if (!next) {
+        return null;
+    }
 
     const day = new Intl.DateTimeFormat('en-US', SHORT_DAY).format(next.start);
     return `Fights ${day} at ${next.fight.eventName}`;

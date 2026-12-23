@@ -6,11 +6,11 @@ function storageKey(scope: string): string {
     return `greyball.prediction-settings.${scope}`;
 }
 
-export async function readPredictionSettings(
-    scope: string,
-): Promise<PredictionSettings> {
+export async function readPredictionSettings(scope: string): Promise<PredictionSettings> {
     const raw = await queryCacheStorage.getItem(storageKey(scope));
-    if (raw === null) return defaultPredictionSettings;
+    if (raw === null) {
+        return defaultPredictionSettings;
+    }
     return { ...defaultPredictionSettings, ...JSON.parse(raw) };
 }
 
@@ -18,8 +18,5 @@ export function writePredictionSettings(
     scope: string,
     settings: PredictionSettings,
 ): Promise<void> {
-    return queryCacheStorage.setItem(
-        storageKey(scope),
-        JSON.stringify(settings),
-    );
+    return queryCacheStorage.setItem(storageKey(scope), JSON.stringify(settings));
 }

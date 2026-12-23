@@ -3,9 +3,9 @@ import { View } from 'react-native';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 
-type UpcomingEventsErrorProps = {
+interface UpcomingEventsErrorProps {
     onRetry: () => void;
-};
+}
 
 export function UpcomingEventsError({ onRetry }: UpcomingEventsErrorProps) {
     return (

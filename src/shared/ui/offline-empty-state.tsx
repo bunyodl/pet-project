@@ -3,10 +3,10 @@ import { WifiOff } from 'lucide-react-native';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 
-type OfflineEmptyStateProps = {
+interface OfflineEmptyStateProps {
     onRetry: () => void;
     onOpenSaved: () => void;
-};
+}
 
 function OfflineEmptyState({ onRetry, onOpenSaved }: OfflineEmptyStateProps) {
     return (

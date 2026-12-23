@@ -1,10 +1,6 @@
 import type { PredictedMethod } from '@/entities/prediction';
 
-export const PICK_METHODS: readonly PredictedMethod[] = [
-    'KO/TKO',
-    'Submission',
-    'Decision',
-];
+export const PICK_METHODS: readonly PredictedMethod[] = ['KO/TKO', 'Submission', 'Decision'];
 
 export const WINNER_XP = 10;
 export const METHOD_XP = 5;

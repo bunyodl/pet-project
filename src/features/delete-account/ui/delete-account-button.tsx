@@ -20,14 +20,18 @@ export function DeleteAccountButton() {
     const { mutateAsync, isPending, error, reset } = useDeleteAccountMutation();
 
     const close = () => {
-        if (isPending) return;
+        if (isPending) {
+            return;
+        }
         reset();
         setOpen(false);
     };
     useHardwareBack(open, close);
 
     const confirm = async () => {
-        if (isPending) return;
+        if (isPending) {
+            return;
+        }
         const outcome = await mutateAsync().catch(() => null);
         if (outcome === 'deleted') {
             setOpen(false);
@@ -38,7 +42,9 @@ export function DeleteAccountButton() {
         }
     };
 
-    if (!online) return <OfflineDisabledButton label="Delete Account" />;
+    if (!online) {
+        return <OfflineDisabledButton label="Delete Account" />;
+    }
 
     return (
         <>

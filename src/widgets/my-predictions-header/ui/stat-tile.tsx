@@ -8,9 +8,7 @@ export function StatTile({ label, value }: { label: string; value: string }) {
             <Text className="text-micro text-text-muted" numberOfLines={1}>
                 {label}
             </Text>
-            <Text className="font-display text-ink text-[20px] leading-[1.2]">
-                {value}
-            </Text>
+            <Text className="font-display text-ink text-[20px] leading-[1.2]">{value}</Text>
         </View>
     );
 }

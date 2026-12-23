@@ -1,8 +1,5 @@
 import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
-import {
-    AlertDialogAction,
-    AlertDialogCancel,
-} from '@/shared/ui/alert-dialog-buttons';
+import { AlertDialogAction, AlertDialogCancel } from '@/shared/ui/alert-dialog-buttons';
 import {
     AlertDialogDescription,
     AlertDialogFooter,
@@ -10,12 +7,12 @@ import {
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
 
-type ConfirmLockDialogProps = {
+interface ConfirmLockDialogProps {
     open: boolean;
     pickLine: string;
     onOpenChange: (open: boolean) => void;
     onConfirm: () => void;
-};
+}
 
 export function ConfirmLockDialog({
     open,
@@ -33,9 +30,7 @@ export function ConfirmLockDialog({
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogAction onPress={onConfirm}>
-                        Lock In
-                    </AlertDialogAction>
+                    <AlertDialogAction onPress={onConfirm}>Lock In</AlertDialogAction>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
                 </AlertDialogFooter>
             </AlertDialogContent>

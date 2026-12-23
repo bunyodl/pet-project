@@ -27,9 +27,7 @@ export function EventResultsTab({ event }: { event: EventDetailsResponse }) {
 
     return (
         <View className="px-4 pb-10">
-            {isError ? (
-                <PicksErrorBanner onRetry={() => void refetch()} />
-            ) : null}
+            {isError ? <PicksErrorBanner onRetry={() => void refetch()} /> : null}
             {sections.map(section => (
                 <ResultsSection
                     key={section.cardType}

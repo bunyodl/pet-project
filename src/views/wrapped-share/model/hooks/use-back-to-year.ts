@@ -9,7 +9,5 @@ export function useBackToYear() {
     const lastSlide = WRAPPED_SLIDES.length;
 
     return () =>
-        router.canGoBack()
-            ? router.back()
-            : router.replace(routes.wrapped.slide(lastSlide));
+        router.canGoBack() ? router.back() : router.replace(routes.wrapped.slide(lastSlide));
 }

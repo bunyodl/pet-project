@@ -3,12 +3,7 @@ import { X } from 'lucide-react-native';
 import * as React from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import type Animated from 'react-native-reanimated';
-import {
-    FadeIn,
-    FadeOut,
-    Keyframe,
-    ReduceMotion,
-} from 'react-native-reanimated';
+import { FadeIn, FadeOut, Keyframe, ReduceMotion } from 'react-native-reanimated';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
 
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
@@ -26,8 +21,7 @@ const DialogPortal = DialogPrimitive.Portal;
 const DialogClose = DialogPrimitive.Close;
 
 // iOS: an own window, so overlays draw above native stack screens.
-const FullWindowOverlay =
-    Platform.OS === 'ios' ? RNFullWindowOverlay : React.Fragment;
+const FullWindowOverlay = Platform.OS === 'ios' ? RNFullWindowOverlay : React.Fragment;
 
 const dialogContentEntering = new Keyframe({
     0: { opacity: 0, transform: [{ scale: 0.95 }] },
@@ -46,12 +40,12 @@ const dialogContentClassName = cn(
 );
 
 type LayoutAnimation = React.ComponentProps<typeof Animated.View>['entering'];
-type OverlayBackdropProps = {
+interface OverlayBackdropProps {
     className?: string;
     children?: React.ReactNode;
     entering?: LayoutAnimation;
     exiting?: LayoutAnimation;
-};
+}
 
 function OverlayBackdrop({ className, ...props }: OverlayBackdropProps) {
     return (
@@ -60,10 +54,7 @@ function OverlayBackdrop({ className, ...props }: OverlayBackdropProps) {
             entering={FadeIn.duration(200).reduceMotion(ReduceMotion.System)}
             exiting={FadeOut.duration(150).reduceMotion(ReduceMotion.System)}
             {...props}
-            className={cn(
-                'bg-scrim absolute inset-0 z-50 items-center justify-center',
-                className,
-            )}
+            className={cn('bg-scrim absolute inset-0 z-50 items-center justify-center', className)}
         />
     );
 }
@@ -87,22 +78,11 @@ type DialogOverlayProps = Omit<
     dismissable?: boolean;
 };
 
-function DialogOverlay({
-    className,
-    children,
-    dismissable = true,
-    ...props
-}: DialogOverlayProps) {
+function DialogOverlay({ className, children, dismissable = true, ...props }: DialogOverlayProps) {
     return (
         <FullWindowOverlay>
-            <DialogPrimitive.Overlay
-                asChild
-                closeOnPress={dismissable}
-                {...props}
-            >
-                <OverlayBackdrop className={className}>
-                    {children}
-                </OverlayBackdrop>
+            <DialogPrimitive.Overlay asChild closeOnPress={dismissable} {...props}>
+                <OverlayBackdrop className={className}>{children}</OverlayBackdrop>
             </DialogPrimitive.Overlay>
         </FullWindowOverlay>
     );
@@ -122,10 +102,7 @@ function DialogCloseButton() {
     );
 }
 
-type DialogContentProps = Omit<
-    React.ComponentProps<typeof DialogPrimitive.Content>,
-    'asChild'
-> & {
+type DialogContentProps = Omit<React.ComponentProps<typeof DialogPrimitive.Content>, 'asChild'> & {
     className?: string;
     overlayClassName?: string;
     showCloseButton?: boolean;
@@ -151,10 +128,7 @@ function DialogContent({
 
     return (
         <DialogPortal hostName={portalHost}>
-            <DialogOverlay
-                className={overlayClassName}
-                dismissable={dismissable}
-            >
+            <DialogOverlay className={overlayClassName} dismissable={dismissable}>
                 <DialogPrimitive.Content asChild {...blockClose} {...props}>
                     <NativeOnlyAnimatedView
                         entering={dialogContentEntering}
@@ -191,22 +165,14 @@ function DialogTitle({ className, ...props }: TextProps) {
     return (
         <Text
             role="heading"
-            className={cn(
-                'text-foreground text-card-title font-bold',
-                className,
-            )}
+            className={cn('text-foreground text-card-title font-bold', className)}
             {...props}
         />
     );
 }
 
 function DialogDescription({ className, ...props }: TextProps) {
-    return (
-        <Text
-            className={cn('text-text-secondary text-body-sm', className)}
-            {...props}
-        />
-    );
+    return <Text className={cn('text-text-secondary text-body-sm', className)} {...props} />;
 }
 
 export {

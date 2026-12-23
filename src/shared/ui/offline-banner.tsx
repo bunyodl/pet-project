@@ -35,10 +35,7 @@ interface OfflineUpdatedCaptionProps {
     className?: string;
 }
 
-export function OfflineUpdatedCaption({
-    updatedAt,
-    className,
-}: OfflineUpdatedCaptionProps) {
+export function OfflineUpdatedCaption({ updatedAt, className }: OfflineUpdatedCaptionProps) {
     const online = useIsOnline();
     const now = useNow(MINUTE_MS);
 
@@ -47,9 +44,7 @@ export function OfflineUpdatedCaption({
     }
 
     return (
-        <Text
-            className={cn('text-micro text-text-muted text-center', className)}
-        >
+        <Text className={cn('text-micro text-text-muted text-center', className)}>
             {`Updated ${updatedAgo(Math.max(0, now - updatedAt))}`}
         </Text>
     );
@@ -81,22 +76,13 @@ export function OfflineBanner() {
                 style={{
                     paddingTop: top,
                     opacity: online ? 0 : 1,
-                    transform: [
-                        { translateY: online ? -(top + stripHeight) : 0 },
-                    ],
+                    transform: [{ translateY: online ? -(top + stripHeight) : 0 }],
                     transitionProperty: ['opacity', 'transform'],
                     ...transition,
                 }}
             >
-                <View
-                    onLayout={event =>
-                        setStripHeight(event.nativeEvent.layout.height)
-                    }
-                >
-                    <Banner
-                        variant="offline"
-                        message={OFFLINE_BANNER_MESSAGE}
-                    />
+                <View onLayout={event => setStripHeight(event.nativeEvent.layout.height)}>
+                    <Banner variant="offline" message={OFFLINE_BANNER_MESSAGE} />
                 </View>
             </Animated.View>
         </Animated.View>

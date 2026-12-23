@@ -4,10 +4,7 @@ import { Button } from '@/shared/ui/button';
 import { useSafeTopHeight } from '@/shared/ui/safe-top';
 import { Text } from '@/shared/ui/text';
 
-import {
-    EYEBROW_BELOW_SAFE_TOP,
-    RISE_DELAYS_MS,
-} from '../config/unlock-motion';
+import { EYEBROW_BELOW_SAFE_TOP, RISE_DELAYS_MS } from '../config/unlock-motion';
 import type { UnlockContent } from '../types/unlock-content.type';
 import { AchievementShareButton } from './achievement-share-button';
 import { Confetti } from './confetti';
@@ -16,17 +13,13 @@ import { UnlockPill } from './unlock-pill';
 import { UnlockRise } from './unlock-rise';
 import { UnlockStage } from './unlock-stage';
 
-type UnlockScreenProps = {
+interface UnlockScreenProps {
     content: UnlockContent | null;
     showShare: boolean;
     onContinue: () => void;
-};
+}
 
-export function UnlockScreen({
-    content,
-    showShare,
-    onContinue,
-}: UnlockScreenProps) {
+export function UnlockScreen({ content, showShare, onContinue }: UnlockScreenProps) {
     const top = useSafeTopHeight() + EYEBROW_BELOW_SAFE_TOP;
 
     return (
@@ -35,10 +28,7 @@ export function UnlockScreen({
             {content ? <Confetti /> : null}
             {content ? (
                 <>
-                    <UnlockRise
-                        delayMs={RISE_DELAYS_MS.eyebrow}
-                        className="items-center"
-                    >
+                    <UnlockRise delayMs={RISE_DELAYS_MS.eyebrow} className="items-center">
                         <Text
                             className="text-label-caps text-on-dark-muted font-bold tracking-[1.4px] uppercase"
                             style={{ marginTop: top }}
@@ -62,14 +52,8 @@ export function UnlockScreen({
                         </Text>
                     </UnlockRise>
                     {content.pill ? (
-                        <UnlockRise
-                            delayMs={RISE_DELAYS_MS.pill}
-                            className="mt-[18px]"
-                        >
-                            <UnlockPill
-                                label={content.pill}
-                                tone={content.pillTone}
-                            />
+                        <UnlockRise delayMs={RISE_DELAYS_MS.pill} className="mt-[18px]">
+                            <UnlockPill label={content.pill} tone={content.pillTone} />
                         </UnlockRise>
                     ) : null}
                 </>

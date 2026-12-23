@@ -12,10 +12,7 @@ export function HubOfflineState({ onRetry }: { onRetry: () => void }) {
 
     if (isFeatureEnabled('saved')) {
         return (
-            <OfflineEmptyState
-                onRetry={onRetry}
-                onOpenSaved={() => router.push(routes.saved)}
-            />
+            <OfflineEmptyState onRetry={onRetry} onOpenSaved={() => router.push(routes.saved)} />
         );
     }
 

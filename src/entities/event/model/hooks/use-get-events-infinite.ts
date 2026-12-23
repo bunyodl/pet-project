@@ -18,24 +18,15 @@ interface UseGetEventsInfiniteOptions {
 
 type EventsQueryParams = Omit<GetEventsRequest, 'offset' | 'limit'>;
 
-interface UseGetEventsInfiniteResult
-    extends UseInfiniteEntityQueryResult<EventSummaryResponse> {
+interface UseGetEventsInfiniteResult extends UseInfiniteEntityQueryResult<EventSummaryResponse> {
     events: EventSummaryResponse[];
 }
 
 export function useGetEventsInfinite(
     params: EventsQueryParams = {},
-    {
-        enabled = true,
-        initialPageSize = 10,
-        pageSize = 10,
-        meta,
-    }: UseGetEventsInfiniteOptions = {},
+    { enabled = true, initialPageSize = 10, pageSize = 10, meta }: UseGetEventsInfiniteOptions = {},
 ): UseGetEventsInfiniteResult {
-    const result = useInfiniteEntityQuery<
-        EventSummaryResponse,
-        EventsQueryParams
-    >({
+    const result = useInfiniteEntityQuery<EventSummaryResponse, EventsQueryParams>({
         queryKey: eventQueryKeys.infiniteList(params),
         queryFn: async ({ limit, offset, ...queryParams }) => {
             const page = unwrap(

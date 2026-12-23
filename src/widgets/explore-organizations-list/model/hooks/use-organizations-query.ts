@@ -4,10 +4,7 @@ import { getOrganizations } from '@/entities/organization';
 
 import { unwrap } from '@/shared/api/unwrap';
 
-import {
-    ORGANIZATIONS_QUERY_KEY,
-    PAGE_SIZE,
-} from '../../config/explore-organizations-config';
+import { ORGANIZATIONS_QUERY_KEY, PAGE_SIZE } from '../../config/explore-organizations-config';
 
 export function useOrganizationsQuery() {
     const query = useInfiniteQuery({
@@ -24,18 +21,16 @@ export function useOrganizationsQuery() {
             };
         },
         getNextPageParam: (lastPage, allPages) => {
-            const loaded = allPages.reduce(
-                (sum, page) => sum + page.organizations.length,
-                0,
-            );
-            if (lastPage.organizations.length === 0) return undefined;
+            const loaded = allPages.reduce((sum, page) => sum + page.organizations.length, 0);
+            if (lastPage.organizations.length === 0) {
+                return undefined;
+            }
             return loaded >= lastPage.total ? undefined : loaded;
         },
     });
 
     return {
-        organizations:
-            query.data?.pages.flatMap(page => page.organizations) ?? [],
+        organizations: query.data?.pages.flatMap(page => page.organizations) ?? [],
         total: query.data?.pages[0]?.total ?? null,
         isLoading: query.isLoading,
         error: query.error,

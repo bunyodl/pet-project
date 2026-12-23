@@ -5,11 +5,11 @@ import { SectionTitle } from '@/views/onboarding/ui/personalize/section-title';
 
 import type { PersonalizeOption } from '@/shared/api/mock/personalize/personalize';
 
-type OrganizationsSectionProps = {
+interface OrganizationsSectionProps {
     organizations: PersonalizeOption[];
     selected: string[];
     onToggle: (id: string) => void;
-};
+}
 
 export function OrganizationsSection({
     organizations,

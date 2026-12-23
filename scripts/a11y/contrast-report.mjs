@@ -243,9 +243,7 @@ const PAIRS = [
 function readTokens() {
     const css = fs.readFileSync(path.join(root, 'src/global.css'), 'utf8');
     const tokens = {};
-    for (const [, name, value] of css.matchAll(
-        /--color-([\w-]+):\s*([^;]+);/g,
-    )) {
+    for (const [, name, value] of css.matchAll(/--color-([\w-]+):\s*([^;]+);/g)) {
         tokens[name] = value.trim();
     }
     return tokens;
@@ -267,13 +265,10 @@ function oklchToLinear(l, c, h) {
 }
 
 const toLinear = v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-const toGamma = v =>
-    v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
+const toGamma = v => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
 
 function parseColour(value) {
-    const oklch = value.match(
-        /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*\)$/,
-    );
+    const oklch = value.match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*\)$/);
     if (oklch) {
         const l = Number(oklch[1]) / (oklch[2] ? 100 : 1);
         const linear = oklchToLinear(l, Number(oklch[3]), Number(oklch[4]));
@@ -287,9 +282,7 @@ function parseColour(value) {
             alpha: 1,
         };
     }
-    const rgb = value.match(
-        /^rgb\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+))?\s*\)$/,
-    );
+    const rgb = value.match(/^rgb\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+))?\s*\)$/);
     if (rgb) {
         return {
             rgb: [rgb[1], rgb[2], rgb[3]].map(v => Number(v) / 255),
@@ -299,8 +292,7 @@ function parseColour(value) {
     throw new Error(`Cannot read colour "${value}"`);
 }
 
-const over = (top, base) =>
-    top.rgb.map((v, i) => v * top.alpha + base[i] * (1 - top.alpha));
+const over = (top, base) => top.rgb.map((v, i) => v * top.alpha + base[i] * (1 - top.alpha));
 
 function resolve(spec, tokens) {
     const parts = spec.split('/');
@@ -308,8 +300,9 @@ function resolve(spec, tokens) {
     const layers = [];
     for (let i = 0; i < parts.length; i++) {
         const value = tokens[parts[i]];
-        if (value === undefined)
+        if (value === undefined) {
             throw new Error(`No --color-${parts[i]} in src/global.css`);
+        }
         const colour = parseColour(value);
         if (/^\d+$/.test(parts[i + 1] ?? '')) {
             colour.alpha *= Number(parts[i + 1]) / 100;
@@ -317,7 +310,9 @@ function resolve(spec, tokens) {
         }
         layers.push(colour);
     }
-    for (const layer of layers.reverse()) base = over(layer, base);
+    for (const layer of layers.reverse()) {
+        base = over(layer, base);
+    }
     return base;
 }
 

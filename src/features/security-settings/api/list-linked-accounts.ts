@@ -5,8 +5,7 @@ import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import { authRequest } from '@/shared/lib/session/auth-request';
 
 export async function listLinkedAccounts(): Promise<ApiLinkedAccount[]> {
-    const { data, error } =
-        await authRequest<ApiLinkedAccount[]>('/list-accounts');
+    const { data, error } = await authRequest<ApiLinkedAccount[]>('/list-accounts');
     if (error) {
         throw new Error(getAuthErrorMessage(error, ACCOUNTS_FAILED_MESSAGE));
     }

@@ -9,9 +9,13 @@ export function useStageAnnouncement(stage: CountdownStage, name: string) {
     const previous = useRef(stage);
 
     useEffect(() => {
-        if (previous.current === stage) return;
+        if (previous.current === stage) {
+            return;
+        }
         previous.current = stage;
         const message = STAGE_ANNOUNCEMENTS[stage];
-        if (message) announce(`${name} ${message}`);
+        if (message) {
+            announce(`${name} ${message}`);
+        }
     }, [stage, name]);
 }

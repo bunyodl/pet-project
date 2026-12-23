@@ -9,14 +9,14 @@ let views = NONE;
 let hydration: Promise<void> | null = null;
 
 function emit() {
-    for (const listener of listeners) listener();
+    for (const listener of listeners) {
+        listener();
+    }
 }
 
 function hydrate(): Promise<void> {
     hydration ??= readRecentViews().then(stored => {
-        const unseen = stored.filter(
-            old => !views.some(current => isSameView(current, old)),
-        );
+        const unseen = stored.filter(old => !views.some(current => isSameView(current, old)));
         views = [...views, ...unseen].slice(0, MAX_RECENT_VIEWS);
         emit();
     });

@@ -20,8 +20,9 @@ export function makeQueryClient(): QueryClient {
         queryCache: new QueryCache({
             onError: (error, query) => {
                 const fallback = query.meta?.errorToast;
-                if (fallback)
+                if (fallback) {
                     toast.error(extractApiErrorMessage(error, fallback));
+                }
             },
         }),
         mutationCache: new MutationCache({
@@ -29,9 +30,7 @@ export function makeQueryClient(): QueryClient {
                 if (mutation.options.onError || mutation.meta?.silentError) {
                     return;
                 }
-                toast.error(
-                    extractApiErrorMessage(error, ACTION_FAILED_MESSAGE),
-                );
+                toast.error(extractApiErrorMessage(error, ACTION_FAILED_MESSAGE));
             },
         }),
         defaultOptions: {

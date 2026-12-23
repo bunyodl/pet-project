@@ -1,9 +1,9 @@
 import type { PredictionProfile } from '@/entities/prediction';
 
-type BuildLevelLineParams = {
+interface BuildLevelLineParams {
     profile: PredictionProfile | undefined;
     achievementUnlocked: boolean;
-};
+}
 
 export function buildLevelLine({
     profile,

@@ -1,7 +1,4 @@
-import type {
-    FighterSide,
-    Margin,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+import type { FighterSide, Margin } from '@/shared/api/mock/round-scoring/round-scoring';
 
 export interface RoundScore {
     left: number;

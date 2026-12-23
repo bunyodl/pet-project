@@ -15,7 +15,9 @@ export type WeightClass = (typeof WEIGHT_CLASSES)[number];
 
 export const DEFAULT_WEIGHT_CLASS: WeightClass = 'Lightweight';
 
-export const WEIGHT_CLASS_OPTIONS: FilterChipOption<WeightClass>[] =
-    WEIGHT_CLASSES.map(value => ({ value, label: value }));
+export const WEIGHT_CLASS_OPTIONS: FilterChipOption<WeightClass>[] = WEIGHT_CLASSES.map(value => ({
+    value,
+    label: value,
+}));
 
 export const SKELETON_ROWS = [1, 2, 3, 4, 5, 6, 7, 8];

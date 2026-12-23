@@ -12,13 +12,13 @@ const PRIVATE_ROOTS: unknown[] = ['prediction', 'notifications-feed'];
 
 function isPrivate({ queryKey, queryHash }: Query): boolean {
     const [root] = queryKey;
-    if (PRIVATE_ROOTS.includes(root)) return true;
+    if (PRIVATE_ROOTS.includes(root)) {
+        return true;
+    }
     return root === 'user' && queryHash !== ME_HASH;
 }
 
-export async function clearPrivateData(
-    queryClient: QueryClient,
-): Promise<void> {
+export async function clearPrivateData(queryClient: QueryClient): Promise<void> {
     await queryClient.cancelQueries({
         queryKey: userQueryKeys.me(),
         exact: true,

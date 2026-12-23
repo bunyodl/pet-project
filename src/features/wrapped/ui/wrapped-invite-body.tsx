@@ -5,28 +5,19 @@ import { Text } from '@/shared/ui/text';
 
 import { WRAPPED_COPY } from '../config/wrapped-copy';
 
-type WrappedInviteBodyProps = {
+interface WrappedInviteBodyProps {
     year: number;
     onOpen: () => void;
     onNotNow: () => void;
-};
+}
 
-export function WrappedInviteBody({
-    year,
-    onOpen,
-    onNotNow,
-}: WrappedInviteBodyProps) {
+export function WrappedInviteBody({ year, onOpen, onNotNow }: WrappedInviteBodyProps) {
     return (
         <>
-            <Text
-                role="heading"
-                className="font-display text-display text-on-dark leading-[1.05]"
-            >
+            <Text role="heading" className="font-display text-display text-on-dark leading-[1.05]">
                 {WRAPPED_COPY.inviteTitle(year)}
             </Text>
-            <Text className="text-body-sm text-on-dark/80">
-                {WRAPPED_COPY.inviteBody}
-            </Text>
+            <Text className="text-body-sm text-on-dark/80">{WRAPPED_COPY.inviteBody}</Text>
             <View className="mt-1 flex-row gap-2">
                 <Button
                     variant="white"

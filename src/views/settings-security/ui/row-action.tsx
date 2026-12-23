@@ -2,17 +2,13 @@ import { Pressable } from 'react-native';
 
 import { Text } from '@/shared/ui/text';
 
-type RowActionProps = {
+interface RowActionProps {
     label: string;
     accessibilityLabel?: string;
     onPress: () => void;
-};
+}
 
-export function RowAction({
-    label,
-    accessibilityLabel,
-    onPress,
-}: RowActionProps) {
+export function RowAction({ label, accessibilityLabel, onPress }: RowActionProps) {
     return (
         <Pressable
             role="button"

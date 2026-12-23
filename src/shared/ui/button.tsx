@@ -5,79 +5,64 @@ import { Pressable, View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Spinner } from '@/shared/ui/spinner';
-import {
-    IconClassContext,
-    TextClassContext,
-    wrapTextChildren,
-} from '@/shared/ui/text';
+import { IconClassContext, TextClassContext, wrapTextChildren } from '@/shared/ui/text';
 
-const KIT_VARIANTS = [
-    'default',
-    'primary',
-    'ink',
-    'outline',
-    'ghost',
-    'danger',
-    'white',
-] as const;
+const KIT_VARIANTS = ['default', 'primary', 'ink', 'outline', 'ghost', 'danger', 'white'] as const;
 
-const buttonVariants = cva(
-    'shrink-0 flex-row items-center justify-center gap-2',
-    {
-        variants: {
-            variant: {
-                default: 'bg-primary active:bg-primary/90',
-                primary: 'bg-primary active:bg-primary/90',
-                ink: 'bg-ink active:bg-ink/90',
-                outline: 'border-border bg-background active:bg-surface border',
-                ghost: 'active:bg-primary-soft',
-                danger: 'bg-loss active:bg-loss/90',
-                white: 'bg-on-dark active:bg-on-dark/90',
-                text: 'active:opacity-70',
-                link: 'active:opacity-70',
-                muted: 'bg-muted active:bg-accent',
-            },
-            size: {
-                default: 'h-13 px-5',
-                cta: 'h-14 w-full px-5',
-                sm: 'h-8 gap-1.5 rounded-md px-3',
-                lg: 'h-10 rounded-md px-6',
-                xl: 'h-12 px-5',
-                '2xl': 'h-14 w-full px-5',
-            },
-            shape: {
-                default: 'rounded-md',
-                pill: 'rounded-full',
-                greyball: 'greyball-border rounded-none',
-            },
-            disabled: { true: null, false: null },
-            // Tighter padding next to an icon.
-            hasIcon: { true: null, false: null },
+const buttonVariants = cva('shrink-0 flex-row items-center justify-center gap-2', {
+    variants: {
+        variant: {
+            default: 'bg-primary active:bg-primary/90',
+            primary: 'bg-primary active:bg-primary/90',
+            ink: 'bg-ink active:bg-ink/90',
+            outline: 'border-border bg-background active:bg-surface border',
+            ghost: 'active:bg-primary-soft',
+            danger: 'bg-loss active:bg-loss/90',
+            white: 'bg-on-dark active:bg-on-dark/90',
+            text: 'active:opacity-70',
+            link: 'active:opacity-70',
+            muted: 'bg-muted active:bg-accent',
         },
-        defaultVariants: {
-            variant: 'primary',
-            size: 'default',
-            shape: 'greyball',
-            disabled: false,
-            hasIcon: false,
+        size: {
+            default: 'h-13 px-5',
+            cta: 'h-14 w-full px-5',
+            sm: 'h-8 gap-1.5 rounded-md px-3',
+            lg: 'h-10 rounded-md px-6',
+            xl: 'h-12 px-5',
+            '2xl': 'h-14 w-full px-5',
         },
-        compoundVariants: [
-            {
-                variant: [...KIT_VARIANTS],
-                disabled: true,
-                className: 'bg-surface border-surface',
-            },
-            {
-                variant: ['text', 'link', 'muted'],
-                disabled: true,
-                className: 'opacity-50',
-            },
-            { size: 'sm', hasIcon: true, className: 'px-2.5' },
-            { size: 'lg', hasIcon: true, className: 'px-4' },
-            { size: 'xl', hasIcon: true, className: 'px-4' },
-        ],
+        shape: {
+            default: 'rounded-md',
+            pill: 'rounded-full',
+            greyball: 'greyball-border rounded-none',
+        },
+        disabled: { true: null, false: null },
+        // Tighter padding next to an icon.
+        hasIcon: { true: null, false: null },
     },
-);
+    defaultVariants: {
+        variant: 'primary',
+        size: 'default',
+        shape: 'greyball',
+        disabled: false,
+        hasIcon: false,
+    },
+    compoundVariants: [
+        {
+            variant: [...KIT_VARIANTS],
+            disabled: true,
+            className: 'bg-surface border-surface',
+        },
+        {
+            variant: ['text', 'link', 'muted'],
+            disabled: true,
+            className: 'opacity-50',
+        },
+        { size: 'sm', hasIcon: true, className: 'px-2.5' },
+        { size: 'lg', hasIcon: true, className: 'px-4' },
+        { size: 'xl', hasIcon: true, className: 'px-4' },
+    ],
+});
 
 // Native text does not inherit from the container: these reach the label.
 const buttonTextVariants = cva('shrink font-medium', {
@@ -135,9 +120,7 @@ type ButtonProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> &
 
 function hasIconChild(children: React.ReactNode) {
     return React.Children.toArray(children).some(
-        child =>
-            React.isValidElement(child) &&
-            (child.type === Icon || child.type === Spinner),
+        child => React.isValidElement(child) && (child.type === Icon || child.type === Spinner),
     );
 }
 

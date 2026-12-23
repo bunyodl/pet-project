@@ -23,13 +23,12 @@ const CYCLE = {
 
 export function StatCycle() {
     const reduced = useReducedMotion();
-    if (reduced) return null;
+    if (reduced) {
+        return null;
+    }
 
     return (
-        <Animated.View
-            aria-hidden
-            className="absolute inset-x-0 top-[150px] h-12"
-        >
+        <Animated.View aria-hidden className="absolute inset-x-0 top-[150px] h-12">
             {STAT_LINES.map((line, index) => (
                 <Animated.View
                     key={line}
@@ -38,8 +37,7 @@ export function StatCycle() {
                         { opacity: 0 },
                         {
                             ...CYCLE,
-                            animationDelay:
-                                STAT_DELAY_MS + index * STAT_STEP_MS,
+                            animationDelay: STAT_DELAY_MS + index * STAT_STEP_MS,
                         },
                     ]}
                 >

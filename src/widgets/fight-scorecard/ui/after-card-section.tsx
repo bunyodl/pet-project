@@ -15,14 +15,14 @@ import type { AfterCard } from '../types/after-card.type';
 import { AfterRoundRows } from './after-round-rows';
 import { ScorecardLegend } from './scorecard-legend';
 
-type AfterCardSectionProps = {
+interface AfterCardSectionProps {
     after: AfterCard;
     fighters: readonly [RoundFighter, RoundFighter];
     roundCount: number;
     deductions: RefereeDeduction[];
     judging: AfterFightJudging | undefined;
     decision: string | null;
-};
+}
 
 export function AfterCardSection({
     after: { scoredLive, card },
@@ -41,10 +41,7 @@ export function AfterCardSection({
                 <Text role="heading" className="text-card-title font-semibold">
                     Your Scorecard
                 </Text>
-                <Tag
-                    variant="blue"
-                    label={scoredLive ? 'Scored live' : 'After the decision'}
-                />
+                <Tag variant="blue" label={scoredLive ? 'Scored live' : 'After the decision'} />
             </View>
             <ScorecardLegend fighters={fighters} />
             {card.kind === 'fight' ? (
@@ -62,9 +59,7 @@ export function AfterCardSection({
                     {buildComparisonLine({ card, total, judging })}
                 </Text>
             ) : null}
-            {decision ? (
-                <Text className="text-caption text-text-muted">{decision}</Text>
-            ) : null}
+            {decision ? <Text className="text-caption text-text-muted">{decision}</Text> : null}
         </View>
     );
 }

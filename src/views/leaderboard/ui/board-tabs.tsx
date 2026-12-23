@@ -2,16 +2,12 @@ import type { LeaderboardBoard } from '@/shared/api/mock/season-leaderboard/lead
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 
-import {
-    BOARD_FLAGS,
-    BOARD_LABELS,
-    TAB_HEIGHT_CLASS,
-} from '../config/leaderboard-config';
+import { BOARD_FLAGS, BOARD_LABELS, TAB_HEIGHT_CLASS } from '../config/leaderboard-config';
 
-type BoardTabsProps = {
+interface BoardTabsProps {
     value: LeaderboardBoard;
     onValueChange: (board: LeaderboardBoard) => void;
-};
+}
 
 const BOARDS = (Object.keys(BOARD_LABELS) as LeaderboardBoard[]).filter(board =>
     isFeatureEnabled(BOARD_FLAGS[board]),
@@ -26,11 +22,7 @@ export function BoardTabs({ value, onValueChange }: BoardTabsProps) {
         >
             <TabsList aria-label="Leaderboard" className="px-4">
                 {BOARDS.map(board => (
-                    <TabsTrigger
-                        key={board}
-                        value={board}
-                        className={TAB_HEIGHT_CLASS}
-                    >
+                    <TabsTrigger key={board} value={board} className={TAB_HEIGHT_CLASS}>
                         {BOARD_LABELS[board]}
                     </TabsTrigger>
                 ))}

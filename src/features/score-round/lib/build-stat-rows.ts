@@ -1,16 +1,13 @@
-import type {
-    FighterRoundStats,
-    RoundStats,
-} from '@/shared/api/mock/round-stats/round-stats';
+import type { FighterRoundStats, RoundStats } from '@/shared/api/mock/round-stats/round-stats';
 
 import type { StatKey, StatRow } from '../types/stat-row.type';
 import { formatControlTime } from './format-control-time';
 
-type StatDefinition = {
+interface StatDefinition {
     label: string;
     value: (stats: FighterRoundStats) => number;
     text: (stats: FighterRoundStats) => string;
-};
+}
 
 const STATS: Record<StatKey, StatDefinition> = {
     knockdowns: {

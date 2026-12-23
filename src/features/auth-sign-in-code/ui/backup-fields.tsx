@@ -8,11 +8,11 @@ import { MONO_BOLD } from '../config/mono-bold';
 import { BACKUP_HELP } from '../config/sign-in-code-copy';
 import { CodeIntro } from './code-intro';
 
-type BackupFieldsProps = {
+interface BackupFieldsProps {
     code: string;
     onChangeCode: (code: string) => void;
     error?: string;
-};
+}
 
 export function BackupFields({ code, onChangeCode, error }: BackupFieldsProps) {
     const invalid = error !== undefined;
@@ -43,9 +43,7 @@ export function BackupFields({ code, onChangeCode, error }: BackupFieldsProps) {
                         {error}
                     </Text>
                 ) : (
-                    <Text className="text-caption text-text-muted">
-                        {BACKUP_HELP}
-                    </Text>
+                    <Text className="text-caption text-text-muted">{BACKUP_HELP}</Text>
                 )}
             </View>
         </View>

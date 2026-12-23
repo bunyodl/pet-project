@@ -6,13 +6,13 @@ function outcomeOf({
     isWinnerCorrect,
     isMethodCorrect,
 }: UserPicksFight['prediction']): PickOutcome {
-    if (!isWinnerCorrect) return 'wrong';
+    if (!isWinnerCorrect) {
+        return 'wrong';
+    }
     return isMethodCorrect ? 'exact' : 'winner';
 }
 
-export function settledFromFights(
-    fights: readonly UserPicksFight[],
-): SettledPick[] {
+export function settledFromFights(fights: readonly UserPicksFight[]): SettledPick[] {
     return fights
         .filter(({ prediction }) => prediction.isWinnerCorrect !== null)
         .map(({ prediction }) => ({

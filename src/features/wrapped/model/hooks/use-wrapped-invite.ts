@@ -2,10 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { reportError } from '@/shared/lib/error-reporter';
 
-import {
-    readInviteDismissed,
-    writeInviteDismissed,
-} from '../invite-dismiss-storage';
+import { readInviteDismissed, writeInviteDismissed } from '../invite-dismiss-storage';
 import { wrappedQueryKeys } from '../query-keys';
 import { useWrapped } from './use-wrapped';
 
@@ -28,7 +25,9 @@ export function useWrappedInvite() {
         story,
         visible: story !== null && dismissed.data === false,
         dismiss: () => {
-            if (!story) return;
+            if (!story) {
+                return;
+            }
             queryClient.setQueryData(queryKey, true);
             writeInviteDismissed(scope).catch(reportError);
         },

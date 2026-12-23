@@ -16,9 +16,7 @@ export function connectCdp(webSocketUrl) {
             const call = pending.get(message.id);
             pending.delete(message.id);
             if (message.error) {
-                call?.reject(
-                    new Error(`${call.method}: ${message.error.message}`),
-                );
+                call?.reject(new Error(`${call.method}: ${message.error.message}`));
             } else {
                 call?.resolve(message.result);
             }
@@ -39,11 +37,9 @@ export function connectCdp(webSocketUrl) {
 
     const opened = new Promise((resolve, reject) => {
         socket.addEventListener('open', resolve, { once: true });
-        socket.addEventListener(
-            'error',
-            () => reject(new Error('Could not connect to Chrome')),
-            { once: true },
-        );
+        socket.addEventListener('error', () => reject(new Error('Could not connect to Chrome')), {
+            once: true,
+        });
     });
 
     return opened.then(() => ({

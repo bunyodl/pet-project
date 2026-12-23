@@ -9,7 +9,5 @@ import { SlideTimelineContext } from '../slide-timeline-context';
 export function useEntranceStyle(kind: EntranceKind, delay: number) {
     const t = use(SlideTimelineContext);
 
-    return useAnimatedStyle(() =>
-        entranceStyle(kind, t ? t.get() : SLIDE_SECONDS, delay),
-    );
+    return useAnimatedStyle(() => entranceStyle(kind, t ? t.get() : SLIDE_SECONDS, delay));
 }

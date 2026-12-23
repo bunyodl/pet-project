@@ -8,21 +8,18 @@ import { useScorecardRow } from '../model/hooks/use-scorecard-row';
 import { PickRow } from './pick-row';
 import { RowSkeleton } from './row-skeleton';
 
-type ScorecardRowProps = {
+interface ScorecardRowProps {
     card: Scorecard;
     eventName: string | null;
-};
+}
 
 export function ScorecardRow({ card, eventName }: ScorecardRowProps) {
     const router = useRouter();
     const row = useScorecardRow(card, eventName);
 
-    if (!row) return <RowSkeleton />;
+    if (!row) {
+        return <RowSkeleton />;
+    }
 
-    return (
-        <PickRow
-            row={row}
-            onPress={() => router.push(routes.fight(String(row.fightId)))}
-        />
-    );
+    return <PickRow row={row} onPress={() => router.push(routes.fight(String(row.fightId)))} />;
 }

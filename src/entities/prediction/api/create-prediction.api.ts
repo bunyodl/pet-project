@@ -8,9 +8,10 @@ import type {
 } from './contracts/create-prediction.contract';
 
 export async function createPrediction(body: CreatePredictionRequest) {
-    const response = await authenticatedApiClient<
-        APIResponse<CreatePredictionResponse>
-    >('/predictions', { method: 'POST', body: JSON.stringify(body) });
+    const response = await authenticatedApiClient<APIResponse<CreatePredictionResponse>>(
+        '/predictions',
+        { method: 'POST', body: JSON.stringify(body) },
+    );
 
     return unwrap(response, 'Failed to create prediction');
 }

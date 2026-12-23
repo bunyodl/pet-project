@@ -12,13 +12,9 @@ const TOAST_BOTTOM_OFFSET = TAB_BAR_HEIGHT + 12;
 const ICON_CLASS = 'size-4.5 text-on-dark';
 
 function Toaster() {
-    const ink = useResolveClassNames(
-        'bg-ink rounded-lg px-3.5 py-3 shadow-toast',
-    );
+    const ink = useResolveClassNames('bg-ink rounded-lg px-3.5 py-3 shadow-toast');
     const loss = useResolveClassNames('bg-loss-toast');
-    const title = useResolveClassNames(
-        'text-body-sm font-normal leading-[1.35] text-on-dark',
-    );
+    const title = useResolveClassNames('text-body-sm font-normal leading-[1.35] text-on-dark');
 
     return (
         <SonnerToaster
@@ -29,23 +25,9 @@ function Toaster() {
             duration={TOAST_DURATION_MS}
             animation={{ enter: toastRiseIn }}
             icons={{
-                success: (
-                    <Icon as={Check} strokeWidth={2.2} className={ICON_CLASS} />
-                ),
-                error: (
-                    <Icon
-                        as={CircleAlert}
-                        strokeWidth={2}
-                        className={ICON_CLASS}
-                    />
-                ),
-                warning: (
-                    <Icon
-                        as={CircleAlert}
-                        strokeWidth={2}
-                        className={ICON_CLASS}
-                    />
-                ),
+                success: <Icon as={Check} strokeWidth={2.2} className={ICON_CLASS} />,
+                error: <Icon as={CircleAlert} strokeWidth={2} className={ICON_CLASS} />,
+                warning: <Icon as={CircleAlert} strokeWidth={2} className={ICON_CLASS} />,
                 info: <Icon as={Info} strokeWidth={2} className={ICON_CLASS} />,
             }}
             style={{

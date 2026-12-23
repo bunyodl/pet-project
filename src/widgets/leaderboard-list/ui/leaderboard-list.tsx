@@ -6,17 +6,13 @@ import type { LeaderboardListEntry } from '../types/leaderboard-list-entry.type'
 import { LeaderboardRow } from './leaderboard-row';
 import { TopFiveHundredNote } from './top-five-hundred-note';
 
-type LeaderboardListProps = {
+interface LeaderboardListProps {
     entries: LeaderboardListEntry[];
     header: ReactElement;
     refreshControl: ReactElement<RefreshControlProps>;
-};
+}
 
-export function LeaderboardList({
-    entries,
-    header,
-    refreshControl,
-}: LeaderboardListProps) {
+export function LeaderboardList({ entries, header, refreshControl }: LeaderboardListProps) {
     return (
         <FlashList
             data={entries}

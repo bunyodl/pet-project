@@ -24,9 +24,7 @@ export function sharedProblems({
 }) {
     const problems = [...productionHostProblems(productionApiUrl)];
     for (const { file, line } of productionHostUses) {
-        problems.push(
-            `production API host named outside its allowed places: ${file}:${line}`,
-        );
+        problems.push(`production API host named outside its allowed places: ${file}:${line}`);
     }
     const devValues = {
         EXPO_PUBLIC_API_URL: expectedDevelopment.apiUrl,
@@ -35,9 +33,7 @@ export function sharedProblems({
     };
     for (const [name, value] of Object.entries(devValues)) {
         if (envExample[name] !== value) {
-            problems.push(
-                `.env.example ${name}: expected ${value}, got ${envExample[name]}`,
-            );
+            problems.push(`.env.example ${name}: expected ${value}, got ${envExample[name]}`);
         }
     }
     return problems;

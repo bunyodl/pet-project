@@ -8,10 +8,10 @@ import { useShareScorecard } from '../model/hooks/use-share-scorecard';
 import { ShareCardLoaded } from './share-card-loaded';
 import { ShareCardPending } from './share-card-pending';
 
-type ShareCardFightProps = {
+interface ShareCardFightProps {
     fight: GetEventFightResponse['fight'];
     onBack: () => void;
-};
+}
 
 export function ShareCardFight({ fight, onBack }: ShareCardFightProps) {
     const state = useShareScorecard(fight);

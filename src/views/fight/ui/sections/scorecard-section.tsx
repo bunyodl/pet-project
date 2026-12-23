@@ -22,15 +22,10 @@ export function ScorecardSection({ data }: { data: FightScreenData }) {
                 roundCount={parseRoundCount(fight.rounds)}
                 startsAt={event?.startsAt ? Date.parse(event.startsAt) : null}
                 eventFinished={event?.status === 'finished'}
-                fighters={[
-                    toRoundFighter(fight.fighter1),
-                    toRoundFighter(fight.fighter2),
-                ]}
+                fighters={[toRoundFighter(fight.fighter1), toRoundFighter(fight.fighter2)]}
                 now={now}
                 result={toScorecardResult(data)}
-                onScoreRound={round =>
-                    guard({ kind: 'predict' }, () => open(fight.id, round))
-                }
+                onScoreRound={round => guard({ kind: 'predict' }, () => open(fight.id, round))}
             />
             <AuthGateSheet {...sheetProps} />
         </>

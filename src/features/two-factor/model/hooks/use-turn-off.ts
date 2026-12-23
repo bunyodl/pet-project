@@ -11,17 +11,21 @@ import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { requireOnline } from '@/shared/lib/offline/require-online';
 import { showToast } from '@/shared/ui/show-toast';
 
-type Attempt = { userId: string; code: string };
+interface Attempt {
+    userId: string;
+    code: string;
+}
 
 export function useTurnOff(code: string) {
     const router = useRouter();
     const queryClient = useQueryClient();
     const { data: user } = useGetCurrentUser();
     const mutation = useMutation({
-        mutationFn: ({ userId, code: attempt }: Attempt) =>
-            turnOffTwoFactor(userId, attempt),
+        mutationFn: ({ userId, code: attempt }: Attempt) => turnOffTwoFactor(userId, attempt),
         onSuccess: async (accepted, { userId }) => {
-            if (!accepted) return;
+            if (!accepted) {
+                return;
+            }
             clearShownBackupCodes();
             await queryClient.invalidateQueries({
                 queryKey: twoFactorQueryKeys.status(userId),

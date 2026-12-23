@@ -1,9 +1,5 @@
 import { View } from 'react-native';
-import Animated, {
-    Easing,
-    Keyframe,
-    ReduceMotion,
-} from 'react-native-reanimated';
+import Animated, { Easing, Keyframe, ReduceMotion } from 'react-native-reanimated';
 
 import { cn } from '@/shared/lib/class-names/cn';
 import {
@@ -46,7 +42,7 @@ function corners(big: number, small: number) {
     };
 }
 
-type AchievementBadgeProps = {
+interface AchievementBadgeProps {
     icon: BadgeIconName;
     rarity: Rarity;
     size: number;
@@ -55,7 +51,7 @@ type AchievementBadgeProps = {
     animate?: boolean;
     delay?: number;
     className?: string;
-};
+}
 
 function AchievementBadge({
     icon,
@@ -78,11 +74,7 @@ function AchievementBadge({
             entering={animate ? burstIn(delay) : undefined}
             role="img"
             aria-label={`${label}, ${rarity}`}
-            className={cn(
-                'items-center justify-center',
-                classes.box,
-                className,
-            )}
+            className={cn('items-center justify-center', classes.box, className)}
             style={{
                 width: size,
                 height: size,
@@ -97,14 +89,9 @@ function AchievementBadge({
                     style={{
                         inset: Math.round(size * 0.08),
                         borderWidth: 1,
-                        borderStyle: SOLID_RING.includes(rarity)
-                            ? 'solid'
-                            : 'dashed',
+                        borderStyle: SOLID_RING.includes(rarity) ? 'solid' : 'dashed',
                         opacity: RING_OPACITY,
-                        ...corners(
-                            Math.round(big * 0.8),
-                            Math.round(small * 0.8),
-                        ),
+                        ...corners(Math.round(big * 0.8), Math.round(small * 0.8)),
                     }}
                 />
             )}

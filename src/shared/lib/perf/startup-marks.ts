@@ -33,9 +33,13 @@ function watchFirstData() {
 }
 
 export function markStartup(name: StartupMark): void {
-    if (!isDevRoutesEnabled() || marks.has(name)) return;
+    if (!isDevRoutesEnabled() || marks.has(name)) {
+        return;
+    }
     marks.set(name, performance.now());
-    if (!watchingData) watchFirstData();
+    if (!watchingData) {
+        watchFirstData();
+    }
 }
 
 export function readStartupMarks(): { name: StartupMark; at: number | null }[] {

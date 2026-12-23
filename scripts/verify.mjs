@@ -18,10 +18,7 @@ function binOf(packageName, binName) {
 const jestArgs = process.argv.slice(2).filter(arg => arg !== '--');
 
 const steps = [
-    [
-        'biome',
-        [binOf('@biomejs/biome', 'biome'), 'check', '--error-on-warnings', '.'],
-    ],
+    ['biome', [binOf('@biomejs/biome', 'biome'), 'check', '--error-on-warnings', '.']],
     ['tsc', [binOf('typescript', 'tsc'), '--noEmit']],
     ['jest', [binOf('jest', 'jest'), '--maxWorkers=2', ...jestArgs]],
 ];

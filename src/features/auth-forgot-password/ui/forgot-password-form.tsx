@@ -17,19 +17,15 @@ import {
     INVALID_EMAIL_MESSAGE,
 } from '../model/schemas/forgot-password-form.schema';
 
-type ForgotPasswordFormProps = {
+interface ForgotPasswordFormProps {
     email: string;
     onEmailChange: (email: string) => void;
     onSent: (email: string) => void;
-};
+}
 
 const SEND_LABEL = 'Send Reset Link';
 
-export function ForgotPasswordForm({
-    email,
-    onEmailChange,
-    onSent,
-}: ForgotPasswordFormProps) {
+export function ForgotPasswordForm({ email, onEmailChange, onSent }: ForgotPasswordFormProps) {
     const [attempted, setAttempted] = useState(false);
     const online = useIsOnline();
     const forgotPassword = useForgotPasswordMutation();
@@ -41,7 +37,9 @@ export function ForgotPasswordForm({
 
     const submit = () => {
         setAttempted(true);
-        if (!valid || forgotPassword.isPending || !requireOnline()) return;
+        if (!valid || forgotPassword.isPending || !requireOnline()) {
+            return;
+        }
         forgotPassword.mutate(trimmed, { onSuccess: () => onSent(trimmed) });
     };
 
@@ -52,27 +50,19 @@ export function ForgotPasswordForm({
                     <Typography variant="title" as="h1">
                         Reset Your Password
                     </Typography>
-                    <Typography
-                        variant="body-lg"
-                        className="text-text-secondary"
-                    >
-                        Enter the email you signed up with and we’ll send you a
-                        link to set a new password.
+                    <Typography variant="body-lg" className="text-text-secondary">
+                        Enter the email you signed up with and we’ll send you a link to set a new
+                        password.
                     </Typography>
                 </View>
                 {forgotPassword.isError ? (
-                    <Banner
-                        variant="error"
-                        message={forgotPassword.error.message}
-                    />
+                    <Banner variant="error" message={forgotPassword.error.message} />
                 ) : null}
                 <TextField
                     label="Email"
                     value={email}
                     onChangeText={onEmailChange}
-                    error={
-                        attempted && !valid ? INVALID_EMAIL_MESSAGE : undefined
-                    }
+                    error={attempted && !valid ? INVALID_EMAIL_MESSAGE : undefined}
                     keyboardType="email-address"
                     autoComplete="email"
                     textContentType="emailAddress"
@@ -85,11 +75,7 @@ export function ForgotPasswordForm({
             <KeyboardStickyView>
                 <View className="px-6 pb-10">
                     {online ? (
-                        <Button
-                            size="cta"
-                            loading={forgotPassword.isPending}
-                            onPress={submit}
-                        >
+                        <Button size="cta" loading={forgotPassword.isPending} onPress={submit}>
                             {SEND_LABEL}
                         </Button>
                     ) : (

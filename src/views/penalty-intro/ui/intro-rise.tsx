@@ -3,11 +3,11 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { RISE, RISE_MS } from '../config/intro-motion';
 
-type IntroRiseProps = {
+interface IntroRiseProps {
     delayMs: number;
     className?: string;
     children: ReactNode;
-};
+}
 
 export function IntroRise({ delayMs, className, children }: IntroRiseProps) {
     const reduced = useReducedMotion();

@@ -2,9 +2,9 @@ import type { SettingsGroupConfig } from '@/views/settings/lib/build-settings-gr
 
 import { SettingsGroup, SettingsRow } from '@/shared/ui/settings-group';
 
-type SettingsGroupsProps = {
+interface SettingsGroupsProps {
     groups: SettingsGroupConfig[];
-};
+}
 
 export function SettingsGroups({ groups }: SettingsGroupsProps) {
     return groups.map(group => (

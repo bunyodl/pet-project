@@ -25,9 +25,7 @@ describe('resolveAppLink', () => {
         expect(resolveAppLink('greyball-dev://reset-password?token=abc')).toBe(
             '/reset-password?token=abc',
         );
-        expect(resolveAppLink('greyball:///events/ufc-300/')).toBe(
-            '/events/ufc-300',
-        );
+        expect(resolveAppLink('greyball:///events/ufc-300/')).toBe('/events/ufc-300');
     });
 
     it('opens Home for unsafe links, Page Not Found for unknown paths', () => {
@@ -48,12 +46,10 @@ describe('resolveAppLink', () => {
     });
 
     it('keeps only the query keys the row lists', () => {
-        expect(resolveAppLink('/events/ufc-300?tab=fights&x=1')).toBe(
-            '/events/ufc-300?tab=fights',
+        expect(resolveAppLink('/events/ufc-300?tab=fights&x=1')).toBe('/events/ufc-300?tab=fights');
+        expect(resolveAppLink('/reset-password?token=a%2Bb&redirect=//evil')).toBe(
+            '/reset-password?token=a%2Bb',
         );
-        expect(
-            resolveAppLink('/reset-password?token=a%2Bb&redirect=//evil'),
-        ).toBe('/reset-password?token=a%2Bb');
         expect(resolveAppLink('/me?token=abc&redirect=/sign-in')).toBe('/me');
         expect(resolveAppLink('/verify-email?error=INVALID_TOKEN&x=1')).toBe(
             '/verify-email?error=INVALID_TOKEN',

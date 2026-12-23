@@ -23,11 +23,7 @@ export interface ApiError extends Error {
 }
 
 export function isApiError(error: unknown): error is ApiError {
-    return (
-        error instanceof Error &&
-        'status' in error &&
-        typeof error.status === 'number'
-    );
+    return error instanceof Error && 'status' in error && typeof error.status === 'number';
 }
 
 /** Resolves to the parsed JSON body; rejects with an `ApiError` on a non-2xx answer. */
@@ -35,34 +31,21 @@ async function apiClient<T, P = DefaultParams>(
     endpoint: string,
     config: RequestConfig<P> = {},
 ): Promise<T | APIErrorResponse> {
-    const {
-        params,
-        reportUnauthorized = true,
-        fetchImpl,
-        ...fetchConfig
-    } = config;
+    const { params, reportUnauthorized = true, fetchImpl, ...fetchConfig } = config;
 
     if (!BASE_URL) {
-        throw new Error(
-            'EXPO_PUBLIC_API_URL environment variable is not configured',
-        );
+        throw new Error('EXPO_PUBLIC_API_URL environment variable is not configured');
     }
 
     const method = fetchConfig.method?.toUpperCase();
     const isWrite = method !== undefined && WRITE_METHODS.includes(method);
 
     if (isWrite && !WEB_ORIGIN) {
-        throw new Error(
-            'EXPO_PUBLIC_WEB_ORIGIN environment variable is not configured',
-        );
+        throw new Error('EXPO_PUBLIC_WEB_ORIGIN environment variable is not configured');
     }
 
-    const normalizedBase = BASE_URL.endsWith('/')
-        ? BASE_URL.slice(0, -1)
-        : BASE_URL;
-    const normalizedEndpoint = endpoint.startsWith('/')
-        ? endpoint.slice(1)
-        : endpoint;
+    const normalizedBase = BASE_URL.endsWith('/') ? BASE_URL.slice(0, -1) : BASE_URL;
+    const normalizedEndpoint = endpoint.startsWith('/') ? endpoint.slice(1) : endpoint;
     const url = new URL(`${normalizedBase}/${normalizedEndpoint}`);
 
     if (params) {
@@ -74,11 +57,7 @@ async function apiClient<T, P = DefaultParams>(
     const headers = new Headers();
 
     const sendsFormData = fetchConfig.body instanceof FormData;
-    if (
-        method !== undefined &&
-        JSON_BODY_METHODS.includes(method) &&
-        !sendsFormData
-    ) {
+    if (method !== undefined && JSON_BODY_METHODS.includes(method) && !sendsFormData) {
         headers.set('Content-Type', 'application/json');
     }
 
@@ -128,9 +107,7 @@ async function apiClient<T, P = DefaultParams>(
         }
 
         const error: ApiError = Object.assign(
-            new Error(
-                (errorData.data?.message ?? errorData.message) || 'API Error',
-            ),
+            new Error((errorData.data?.message ?? errorData.message) || 'API Error'),
             { status: response.status, data: errorData },
         );
 
@@ -152,7 +129,9 @@ async function apiClient<T, P = DefaultParams>(
 export default apiClient;
 
 function appendSearchParam(url: URL, key: string, value: unknown): void {
-    if (value == null) return;
+    if (value == null) {
+        return;
+    }
 
     if (Array.isArray(value)) {
         for (const item of value) {
@@ -161,11 +140,7 @@ function appendSearchParam(url: URL, key: string, value: unknown): void {
         return;
     }
 
-    if (
-        typeof value === 'string' ||
-        typeof value === 'number' ||
-        typeof value === 'boolean'
-    ) {
+    if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
         url.searchParams.append(key, String(value));
     }
 }

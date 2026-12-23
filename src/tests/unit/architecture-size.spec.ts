@@ -10,11 +10,11 @@ const MAX_LINES = 150;
 const APP_MAX_LINES = 40;
 const KIT_MAX_LINES = 150;
 
-type SizeList = {
+interface SizeList {
     files: Record<string, number>;
     app: Record<string, number>;
     kit: Record<string, number>;
-};
+}
 
 const FIXES = {
     files: `at most ${MAX_LINES} lines: split by job into files in a folder; the top file only wires`,
@@ -36,7 +36,9 @@ function over(files: string[], limit: number): Record<string, number> {
     const counts: Record<string, number> = {};
     for (const file of files) {
         const lines = lineCount(file);
-        if (lines > limit) counts[file] = lines;
+        if (lines > limit) {
+            counts[file] = lines;
+        }
     }
     return counts;
 }
@@ -50,19 +52,12 @@ describe('architecture size', () => {
         [
             'files',
             MAX_LINES,
-            (file: string) =>
-                file.startsWith('src/') && !file.startsWith('src/shared/ui/'),
+            (file: string) => file.startsWith('src/') && !file.startsWith('src/shared/ui/'),
         ],
         ['app', APP_MAX_LINES, (file: string) => file.startsWith('app/')],
-        [
-            'kit',
-            KIT_MAX_LINES,
-            (file: string) => file.startsWith('src/shared/ui/'),
-        ],
+        ['kit', KIT_MAX_LINES, (file: string) => file.startsWith('src/shared/ui/')],
     ] as const)('%s stay within the line limit', (section, limit, inScope) => {
         const counts = over(checked.filter(inScope), limit);
-        expect(
-            countProblems(counts, allowed[section], FIXES[section], LIST_FILE),
-        ).toEqual([]);
+        expect(countProblems(counts, allowed[section], FIXES[section], LIST_FILE)).toEqual([]);
     });
 });

@@ -5,10 +5,10 @@ import {
     FACE_ID_STORAGE_ID,
 } from '@/features/face-id-lock/config/face-id-lock';
 
-type BooleanStorage = {
+interface BooleanStorage {
     getBoolean(key: string): boolean | undefined;
     set(key: string, value: boolean): void;
-};
+}
 
 function untilAppClosesStorage(): BooleanStorage {
     const values = new Map<string, boolean>();
@@ -21,11 +21,11 @@ function untilAppClosesStorage(): BooleanStorage {
 }
 
 function createSettingStorage(): BooleanStorage {
-    const expoGoWithoutMmkv =
-        Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
-    if (expoGoWithoutMmkv) return untilAppClosesStorage();
-    const { createMMKV } =
-        require('react-native-mmkv') as typeof import('react-native-mmkv');
+    const expoGoWithoutMmkv = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+    if (expoGoWithoutMmkv) {
+        return untilAppClosesStorage();
+    }
+    const { createMMKV } = require('react-native-mmkv') as typeof import('react-native-mmkv');
     return createMMKV({ id: FACE_ID_STORAGE_ID });
 }
 

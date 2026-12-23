@@ -13,12 +13,16 @@ export function TurnOffLink() {
     const router = useRouter();
     const online = useIsOnline();
 
-    if (!online) return <OfflineDisabledButton label={LABEL} />;
+    if (!online) {
+        return <OfflineDisabledButton label={LABEL} />;
+    }
     return (
         <Pressable
             role="link"
             onPress={() => {
-                if (requireOnline()) router.push(routes.twoFactor.off);
+                if (requireOnline()) {
+                    router.push(routes.twoFactor.off);
+                }
             }}
             className="h-12 items-center justify-center active:opacity-70"
         >

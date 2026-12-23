@@ -4,12 +4,7 @@ import { ExternalLink } from 'lucide-react-native';
 import { useOpenAuthenticator } from '@/views/two-factor/open-app/model/hooks/use-open-authenticator';
 import { AppHandoffCard } from '@/views/two-factor/open-app/ui/app-handoff-card';
 
-import {
-    StepIntro,
-    StepScreen,
-    TextLink,
-    useBackToStart,
-} from '@/features/two-factor';
+import { StepIntro, StepScreen, TextLink, useBackToStart } from '@/features/two-factor';
 
 import { routes } from '@/shared/config/routes';
 import { Banner } from '@/shared/ui/banner';
@@ -17,7 +12,9 @@ import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type OpenAppStepProps = { otpauthUri: string };
+interface OpenAppStepProps {
+    otpauthUri: string;
+}
 
 export function OpenAppStep({ otpauthUri }: OpenAppStepProps) {
     const router = useRouter();
@@ -31,10 +28,7 @@ export function OpenAppStep({ otpauthUri }: OpenAppStepProps) {
             step={1}
             footer={
                 <>
-                    <Button
-                        variant="outline"
-                        onPress={() => router.push(routes.twoFactor.verify)}
-                    >
+                    <Button variant="outline" onPress={() => router.push(routes.twoFactor.verify)}>
                         I’ve Added It · Continue
                     </Button>
                     <TextLink
@@ -61,8 +55,8 @@ export function OpenAppStep({ otpauthUri }: OpenAppStepProps) {
                 <Banner message="No authenticator found. Install one or use the QR code or setup key." />
             ) : null}
             <Text className="text-caption text-text-muted leading-normal">
-                No authenticator yet? Install Google Authenticator or Microsoft
-                Authenticator from the App Store first.
+                No authenticator yet? Install Google Authenticator or Microsoft Authenticator from
+                the App Store first.
             </Text>
         </StepScreen>
     );

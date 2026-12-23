@@ -123,10 +123,7 @@ export default function KitBase() {
                     <Icon as={Bell} stroke="regular" />
                     <Icon as={Search} className="text-primary" />
                     <Icon as={Calendar} className="size-6" stroke="light" />
-                    <Icon
-                        as={ChevronRight}
-                        className="text-text-muted size-4"
-                    />
+                    <Icon as={ChevronRight} className="text-text-muted size-4" />
                 </View>
             </Section>
 

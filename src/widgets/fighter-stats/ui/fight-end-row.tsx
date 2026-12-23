@@ -6,19 +6,13 @@ import { Text } from '@/shared/ui/text';
 import type { FightEndRow as FightEndRowData } from '../types/fighter-stats.type';
 
 export function FightEndRow({ row }: { row: FightEndRowData }) {
-    const summary = row.segments
-        .map(segment => `${segment.label} ${segment.count}`)
-        .join(', ');
+    const summary = row.segments.map(segment => `${segment.label} ${segment.count}`).join(', ');
 
     return (
         <View className="gap-1.5">
             <View className="flex-row justify-between">
-                <Text className="text-body-sm text-ink font-semibold">
-                    {row.label}
-                </Text>
-                <Text className="text-body-sm text-text-muted">
-                    {String(row.total)}
-                </Text>
+                <Text className="text-body-sm text-ink font-semibold">{row.label}</Text>
+                <Text className="text-body-sm text-text-muted">{String(row.total)}</Text>
             </View>
             <View
                 role="img"
@@ -37,13 +31,8 @@ export function FightEndRow({ row }: { row: FightEndRowData }) {
             </View>
             <View className="flex-row flex-wrap gap-3">
                 {row.segments.map(segment => (
-                    <View
-                        key={segment.key}
-                        className="flex-row items-center gap-1.25"
-                    >
-                        <View
-                            className={cn('size-2 rounded-full', segment.fill)}
-                        />
+                    <View key={segment.key} className="flex-row items-center gap-1.25">
+                        <View className={cn('size-2 rounded-full', segment.fill)} />
                         <Text className="text-micro text-text-secondary">
                             {`${segment.label} ${segment.count}`}
                         </Text>

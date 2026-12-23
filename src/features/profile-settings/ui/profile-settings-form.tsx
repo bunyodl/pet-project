@@ -16,13 +16,12 @@ export function ProfileSettingsForm() {
 
     if (!user && userQuery.isError) {
         return (
-            <ProfileLoadError
-                error={userQuery.error}
-                onRetry={() => void userQuery.refetch()}
-            />
+            <ProfileLoadError error={userQuery.error} onRetry={() => void userQuery.refetch()} />
         );
     }
-    if (!user || extras.isLoading) return <ProfileFormSkeleton />;
+    if (!user || extras.isLoading) {
+        return <ProfileFormSkeleton />;
+    }
 
     return (
         <EditProfileForm

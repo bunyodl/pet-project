@@ -4,10 +4,10 @@ import { View } from 'react-native';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type LockedRoundRowProps = {
+interface LockedRoundRowProps {
     round: number;
     caption: string;
-};
+}
 
 export function LockedRoundRow({ round, caption }: LockedRoundRowProps) {
     return (
@@ -21,9 +21,7 @@ export function LockedRoundRow({ round, caption }: LockedRoundRowProps) {
                 <Text className="text-body-sm text-text-muted font-semibold">
                     {`Round ${round}`}
                 </Text>
-                <Text className="text-caption text-text-disabled">
-                    {caption}
-                </Text>
+                <Text className="text-caption text-text-disabled">{caption}</Text>
             </View>
         </View>
     );

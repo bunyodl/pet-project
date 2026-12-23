@@ -22,11 +22,7 @@ function Label({
     return (
         <LabelPrimitive.Root
             nativeID={nativeID}
-            className={cn(
-                'flex-row items-center gap-2',
-                disabled && 'opacity-50',
-                className,
-            )}
+            className={cn('flex-row items-center gap-2', disabled && 'opacity-50', className)}
             onPress={onPress}
             onLongPress={onLongPress}
             onPressIn={onPressIn}
@@ -34,10 +30,7 @@ function Label({
             disabled={disabled}
         >
             <LabelPrimitive.Text
-                className={cn(
-                    'text-foreground text-sm leading-none font-medium',
-                    textClassName,
-                )}
+                className={cn('text-foreground text-sm leading-none font-medium', textClassName)}
                 {...props}
             />
         </LabelPrimitive.Root>

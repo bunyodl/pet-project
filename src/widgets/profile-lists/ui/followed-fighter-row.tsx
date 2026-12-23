@@ -16,9 +16,7 @@ export function FollowedFighterRow({ item }: { item: FollowedItem }) {
             href={routes.fighter(item.slug)}
             leading={
                 <Avatar className="size-12">
-                    {item.avatarUri ? (
-                        <AvatarImage src={item.avatarUri} alt={item.name} />
-                    ) : null}
+                    {item.avatarUri ? <AvatarImage src={item.avatarUri} alt={item.name} /> : null}
                     <AvatarFallback textClassName="text-body">
                         {initialsFormatter(item.name)}
                     </AvatarFallback>

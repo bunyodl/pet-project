@@ -13,8 +13,11 @@ import { useDebounce } from './model/hooks/use-debounce';
 import { SearchTopBar } from './ui/search-top-bar';
 
 function leaveSearch() {
-    if (router.canGoBack()) router.back();
-    else router.replace(routes.explore.index);
+    if (router.canGoBack()) {
+        router.back();
+    } else {
+        router.replace(routes.explore.index);
+    }
 }
 
 export function SearchView() {
@@ -27,16 +30,9 @@ export function SearchView() {
     return (
         <ScreenEnter>
             <View className="bg-background flex-1">
-                <SearchTopBar
-                    value={text}
-                    onChangeText={setText}
-                    onCancel={leaveSearch}
-                />
+                <SearchTopBar value={text} onChangeText={setText} onCancel={leaveSearch} />
                 {query.length < MIN_QUERY_LENGTH ? (
-                    <ScrollView
-                        keyboardShouldPersistTaps="handled"
-                        keyboardDismissMode="on-drag"
-                    >
+                    <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
                         <RecentSearches
                             recents={history.recents}
                             onPick={setText}

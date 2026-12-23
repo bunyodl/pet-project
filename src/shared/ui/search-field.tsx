@@ -5,11 +5,11 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type SearchFieldProps = {
+interface SearchFieldProps {
     placeholder: string;
     onPress: () => void;
     className?: string;
-};
+}
 
 function SearchField({ placeholder, onPress, className }: SearchFieldProps) {
     return (
@@ -22,15 +22,8 @@ function SearchField({ placeholder, onPress, className }: SearchFieldProps) {
                 className,
             )}
         >
-            <Icon
-                as={Search}
-                strokeWidth={2}
-                className="text-text-muted size-5"
-            />
-            <Text
-                numberOfLines={1}
-                className="text-body text-text-muted flex-1"
-            >
+            <Icon as={Search} strokeWidth={2} className="text-text-muted size-5" />
+            <Text numberOfLines={1} className="text-body text-text-muted flex-1">
                 {placeholder}
             </Text>
         </Pressable>

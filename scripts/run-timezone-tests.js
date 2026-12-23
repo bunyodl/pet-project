@@ -3,16 +3,9 @@
 const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 
-const timezones = [
-    'UTC',
-    'America/Los_Angeles',
-    'America/New_York',
-    'Europe/Rome',
-];
+const timezones = ['UTC', 'America/Los_Angeles', 'America/New_York', 'Europe/Rome'];
 const jestArgs = process.argv.slice(2).filter(arg => arg !== '--');
-const hasWorkerLimit = jestArgs.some(
-    arg => arg.startsWith('--maxWorkers') || arg === '-w',
-);
+const hasWorkerLimit = jestArgs.some(arg => arg.startsWith('--maxWorkers') || arg === '-w');
 if (!hasWorkerLimit) {
     jestArgs.push('--maxWorkers=2');
 }

@@ -32,9 +32,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
                                     {children}
                                     <LevelUpWatch />
                                     <QueuedChangesReplay />
-                                    {isCrashReportingOn() ? (
-                                        <CrashUserSync />
-                                    ) : null}
+                                    {isCrashReportingOn() ? <CrashUserSync /> : null}
                                 </OverlayProvider>
                             </SessionProvider>
                         </QueryProvider>

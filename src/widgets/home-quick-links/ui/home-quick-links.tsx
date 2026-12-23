@@ -8,17 +8,8 @@ import { QuickLinkTile } from './quick-link-tile';
 
 export function HomeQuickLinks() {
     return (
-        <View
-            role="navigation"
-            aria-label="Quick links"
-            className="flex-row gap-2 px-4 pt-6"
-        >
-            <QuickLinkTile
-                flag="events"
-                href={routes.eventsHub}
-                label="Events"
-                icon={Calendar}
-            />
+        <View role="navigation" aria-label="Quick links" className="flex-row gap-2 px-4 pt-6">
+            <QuickLinkTile flag="events" href={routes.eventsHub} label="Events" icon={Calendar} />
             <QuickLinkTile
                 flag="fighters"
                 href={routes.explore.fighters}
@@ -31,12 +22,7 @@ export function HomeQuickLinks() {
                 label="Orgs"
                 icon={OrgsIcon}
             />
-            <QuickLinkTile
-                flag="rankings"
-                href={routes.rankings}
-                label="Rankings"
-                icon={Trophy}
-            />
+            <QuickLinkTile flag="rankings" href={routes.rankings} label="Rankings" icon={Trophy} />
         </View>
     );
 }

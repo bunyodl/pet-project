@@ -11,16 +11,18 @@ const SORT_OPTIONS = [
     { value: 'followed', label: 'Most Followed' },
 ] as const;
 
-type SortSectionProps = {
+interface SortSectionProps {
     value: FilterSort;
     onChange: (sort: FilterSort) => void;
-};
+}
 
 export function SortSection({ value, onChange }: SortSectionProps) {
     const options = SORT_OPTIONS.filter(
         option => option.value !== 'followed' || isFeatureEnabled('follow'),
     );
-    if (options.length < 2) return null;
+    if (options.length < 2) {
+        return null;
+    }
 
     return (
         <View className="gap-2.5">

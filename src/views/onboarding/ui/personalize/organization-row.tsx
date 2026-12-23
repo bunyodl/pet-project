@@ -6,17 +6,13 @@ import type { PersonalizeOption } from '@/shared/api/mock/personalize/personaliz
 import { OrgMark } from '@/shared/ui/org-mark';
 import { Text } from '@/shared/ui/text';
 
-type OrganizationRowProps = {
+interface OrganizationRowProps {
     organization: PersonalizeOption;
     on: boolean;
     onToggle: () => void;
-};
+}
 
-export function OrganizationRow({
-    organization,
-    on,
-    onToggle,
-}: OrganizationRowProps) {
+export function OrganizationRow({ organization, on, onToggle }: OrganizationRowProps) {
     return (
         <Pressable
             role="checkbox"
@@ -30,9 +26,7 @@ export function OrganizationRow({
                 textClassName="text-[14px] font-bold"
                 className="size-11"
             />
-            <Text className="text-body flex-1 font-semibold">
-                {organization.name}
-            </Text>
+            <Text className="text-body flex-1 font-semibold">{organization.name}</Text>
             <SelectCheck on={on} />
         </Pressable>
     );

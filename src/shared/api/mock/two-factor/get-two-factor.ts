@@ -1,7 +1,4 @@
-import {
-    acceptSavedCode,
-    acceptSetupCode,
-} from '@/shared/api/mock/two-factor/authenticator-code';
+import { acceptSavedCode, acceptSetupCode } from '@/shared/api/mock/two-factor/authenticator-code';
 import {
     BACKUP_CODE_COUNT,
     createRandomBackupCodes,
@@ -22,14 +19,8 @@ import {
     deleteSetupKey,
     writePendingSetupKey,
 } from '@/shared/api/mock/two-factor/setup-key-storage';
-import {
-    createTrustedDevices,
-    thisDeviceName,
-} from '@/shared/api/mock/two-factor/trusted-devices';
-import type {
-    TwoFactorEnrollment,
-    TwoFactorStatus,
-} from '@/shared/api/mock/two-factor/two-factor';
+import { createTrustedDevices, thisDeviceName } from '@/shared/api/mock/two-factor/trusted-devices';
+import type { TwoFactorEnrollment, TwoFactorStatus } from '@/shared/api/mock/two-factor/two-factor';
 import {
     readStatus,
     STATUS_OFF,
@@ -44,16 +35,12 @@ function requireMock(): void {
     }
 }
 
-export async function getTwoFactorStatus(
-    userId: string,
-): Promise<TwoFactorStatus> {
+export async function getTwoFactorStatus(userId: string): Promise<TwoFactorStatus> {
     requireMock();
     return withLatency(await readStatus(userId));
 }
 
-export async function startEnrollment(
-    email: string,
-): Promise<TwoFactorEnrollment> {
+export async function startEnrollment(email: string): Promise<TwoFactorEnrollment> {
     requireMock();
     const key = createSetupKey();
     await writePendingSetupKey(key);
@@ -63,10 +50,7 @@ export async function startEnrollment(
     };
 }
 
-export async function verifyCode(
-    userId: string,
-    code: string,
-): Promise<boolean> {
+export async function verifyCode(userId: string, code: string): Promise<boolean> {
     requireMock();
     await withLatency(null);
     if (!(await acceptSetupCode(userId, code))) {
@@ -82,9 +66,7 @@ export async function verifyCode(
         method: 'authenticator',
         deviceName: thisDeviceName(),
         codesLeft: current.enabled ? current.codesLeft : BACKUP_CODE_COUNT,
-        trustedDevices: current.enabled
-            ? current.trustedDevices
-            : createTrustedDevices(),
+        trustedDevices: current.enabled ? current.trustedDevices : createTrustedDevices(),
     });
     return true;
 }
@@ -107,34 +89,26 @@ export async function regenerateBackupCodes(userId: string): Promise<string[]> {
     return codes;
 }
 
-export async function removeTrustedDevice(
-    userId: string,
-    deviceId: string,
-): Promise<void> {
+export async function removeTrustedDevice(userId: string, deviceId: string): Promise<void> {
     requireMock();
     await withLatency(null);
     const status = await readStatus(userId);
     await writeStatus(userId, {
         ...status,
-        trustedDevices: status.trustedDevices.filter(
-            device => device.id !== deviceId,
-        ),
+        trustedDevices: status.trustedDevices.filter(device => device.id !== deviceId),
     });
 }
 
-export async function turnOffTwoFactor(
-    userId: string,
-    code: string,
-): Promise<boolean> {
+export async function turnOffTwoFactor(userId: string, code: string): Promise<boolean> {
     requireMock();
     await withLatency(null);
     const backup = normalizeBackupCode(code);
     const accepted =
         (await acceptSavedCode(userId, code)) ||
-        (await readBackupCodes(userId)).some(
-            unused => normalizeBackupCode(unused) === backup,
-        );
-    if (!accepted) return false;
+        (await readBackupCodes(userId)).some(unused => normalizeBackupCode(unused) === backup);
+    if (!accepted) {
+        return false;
+    }
     await writeStatus(userId, STATUS_OFF);
     await deleteBackupCodes(userId);
     await deleteSetupKey(userId);

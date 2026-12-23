@@ -11,10 +11,7 @@ import { FilterChips } from '@/shared/ui/filter-chips';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { ScreenHeader } from '@/shared/ui/screen-header';
 
-import {
-    type AchievementFilter,
-    FILTER_OPTIONS,
-} from './config/achievements-config';
+import { type AchievementFilter, FILTER_OPTIONS } from './config/achievements-config';
 import { filterEntries } from './lib/filter-entries';
 import { summarizeEntries } from './lib/summarize-entries';
 import { useAchievements } from './model/hooks/use-achievements';
@@ -58,9 +55,7 @@ export function AchievementsView() {
                         onValueChange={setFilter}
                     />
                 </View>
-                {achievements.isError ? (
-                    <AchievementsError onRetry={achievements.refetch} />
-                ) : null}
+                {achievements.isError ? <AchievementsError onRetry={achievements.refetch} /> : null}
                 {entries === undefined || summary === null ? (
                     achievements.isError ? null : (
                         <AchievementsSkeleton />

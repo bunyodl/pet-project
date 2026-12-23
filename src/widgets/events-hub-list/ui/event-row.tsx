@@ -12,10 +12,10 @@ import { Text } from '@/shared/ui/text';
 import { formatTileParts } from '../lib/format-event-date';
 import { RowTag } from './row-tag';
 
-type EventRowProps = {
+interface EventRowProps {
     event: EventSummaryResponse;
     mode: 'upcoming' | 'past';
-};
+}
 
 export function EventRow({ event, mode }: EventRowProps) {
     const { month, day } = formatTileParts(event);
@@ -30,24 +30,15 @@ export function EventRow({ event, mode }: EventRowProps) {
                 >
                     <DateTile month={month} day={day} size="xl" />
                     <View className="min-w-0 flex-1 gap-1">
-                        <Text
-                            numberOfLines={2}
-                            className="text-body-lg font-semibold"
-                        >
+                        <Text numberOfLines={2} className="text-body-lg font-semibold">
                             {event.name}
                         </Text>
-                        <Text
-                            numberOfLines={1}
-                            className="text-body-sm text-text-muted"
-                        >
+                        <Text numberOfLines={1} className="text-body-sm text-text-muted">
                             {event.organizationName}
                         </Text>
                         {event.location ? (
                             <View className="flex-row items-center gap-1">
-                                <Icon
-                                    as={MapPin}
-                                    className="text-text-muted size-3.5"
-                                />
+                                <Icon as={MapPin} className="text-text-muted size-3.5" />
                                 <Text
                                     numberOfLines={1}
                                     className="text-caption text-text-muted shrink"

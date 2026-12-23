@@ -1,9 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 
-import {
-    organizationQueryKeys,
-    useGetOrganizationEvents,
-} from '@/entities/organization';
+import { organizationQueryKeys, useGetOrganizationEvents } from '@/entities/organization';
 
 import { PAST_STATUS, SCHEDULED_LIMIT } from '../../config/organization-config';
 

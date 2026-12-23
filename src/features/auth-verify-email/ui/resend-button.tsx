@@ -2,11 +2,11 @@ import { Button } from '@/shared/ui/button';
 
 import { formatCountdown } from '../lib/resend-countdown';
 
-type ResendButtonProps = {
+interface ResendButtonProps {
     seconds: number;
     loading: boolean;
     onPress: () => void;
-};
+}
 
 export function ResendButton({ seconds, loading, onPress }: ResendButtonProps) {
     const waiting = seconds > 0;
@@ -24,9 +24,7 @@ export function ResendButton({ seconds, loading, onPress }: ResendButtonProps) {
             }
             onPress={onPress}
         >
-            {waiting
-                ? `Resend link in ${formatCountdown(seconds)}`
-                : 'Resend link'}
+            {waiting ? `Resend link in ${formatCountdown(seconds)}` : 'Resend link'}
         </Button>
     );
 }

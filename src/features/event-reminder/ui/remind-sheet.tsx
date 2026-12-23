@@ -5,11 +5,11 @@ import { formatReminderDay } from '../lib/format-reminder-time';
 import type { ReminderTarget } from '../model/hooks/use-event-reminder';
 import { RemindForm } from './remind-form';
 
-type RemindSheetProps = {
+interface RemindSheetProps {
     target: ReminderTarget;
     open: boolean;
     onOpenChange: (open: boolean) => void;
-};
+}
 
 export function RemindSheet({ target, open, onOpenChange }: RemindSheetProps) {
     const close = () => onOpenChange(false);

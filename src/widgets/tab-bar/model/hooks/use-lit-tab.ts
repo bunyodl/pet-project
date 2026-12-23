@@ -7,6 +7,8 @@ export function useLitTab(currentPath: string): TabHref {
     const [litTab, setLitTab] = useState<TabHref>('/');
     const pathTab = tabForPath(currentPath);
 
-    if (pathTab !== undefined && pathTab !== litTab) setLitTab(pathTab);
+    if (pathTab !== undefined && pathTab !== litTab) {
+        setLitTab(pathTab);
+    }
     return pathTab ?? litTab;
 }

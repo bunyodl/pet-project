@@ -16,9 +16,7 @@ export function HaveAccountLink() {
                 <Pressable role="link" className="min-h-11 justify-center px-1">
                     <Text className="text-body text-text-secondary">
                         Have an account?{' '}
-                        <Text className="text-primary-text font-semibold">
-                            Sign In
-                        </Text>
+                        <Text className="text-primary-text font-semibold">Sign In</Text>
                     </Text>
                 </Pressable>
             </Link>

@@ -7,7 +7,6 @@ export class DeleteAccountError extends Error {
 
     constructor(status: number) {
         super('Account deletion failed');
-        this.failure =
-            status === NOT_AVAILABLE_STATUS ? 'unavailable' : 'failed';
+        this.failure = status === NOT_AVAILABLE_STATUS ? 'unavailable' : 'failed';
     }
 }

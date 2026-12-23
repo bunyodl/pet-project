@@ -23,11 +23,7 @@ export function FightHeader({
 
     return (
         <View className={cn('bg-navy gap-4.5 px-4 pt-14 pb-6', HEADER_CORNER)}>
-            <FightHeaderToolbar
-                backLabel={backLabel}
-                onBack={onBack}
-                onShare={onShare}
-            />
+            <FightHeaderToolbar backLabel={backLabel} onBack={onBack} onShare={onShare} />
             <Text
                 role="heading"
                 className="text-micro text-on-dark-muted text-center font-semibold tracking-[0.8px] uppercase"

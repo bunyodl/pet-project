@@ -1,3 +1,3 @@
-export type ProfileAttended = {
+export interface ProfileAttended {
     attendedCount: number;
-};
+}

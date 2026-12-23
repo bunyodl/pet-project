@@ -29,8 +29,7 @@ async function readBiometricSupport(): Promise<BiometricSupport | null> {
         localAuthentication.isEnrolledAsync(),
         localAuthentication.supportedAuthenticationTypesAsync(),
     ]);
-    const fingerprintOnly =
-        types.length === 1 && types[0] === AuthenticationType.FINGERPRINT;
+    const fingerprintOnly = types.length === 1 && types[0] === AuthenticationType.FINGERPRINT;
     return {
         kind: toBiometricKind(Platform.OS, fingerprintOnly),
         state: toState(hardware, enrolled),

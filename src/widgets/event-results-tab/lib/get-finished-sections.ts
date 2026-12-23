@@ -3,14 +3,12 @@ import { groupFightCards } from '@/entities/event';
 
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
-export type ResultSection = {
+export interface ResultSection {
     cardType: string;
     fights: FightDetailsResponse[];
-};
+}
 
-export function getFinishedSections(
-    fightCards: EventFightCardResponse[],
-): ResultSection[] {
+export function getFinishedSections(fightCards: EventFightCardResponse[]): ResultSection[] {
     return groupFightCards({ fightCards })
         .map(group => ({
             cardType: group.cardType,

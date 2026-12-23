@@ -22,18 +22,24 @@ type SavedQuery = PersistedClient['clientState']['queries'][number];
 function oldestPublicFirst(a: SavedQuery, b: SavedQuery): number {
     const userA = USER_DATA_ROOTS.includes(a.queryKey[0]);
     const userB = USER_DATA_ROOTS.includes(b.queryKey[0]);
-    if (userA !== userB) return userA ? 1 : -1;
+    if (userA !== userB) {
+        return userA ? 1 : -1;
+    }
     return a.state.dataUpdatedAt - b.state.dataUpdatedAt;
 }
 
 function serialize(client: PersistedClient): string {
     const full = JSON.stringify(client);
-    if (full.length <= QUERY_CACHE_MAX_CHARS) return full;
+    if (full.length <= QUERY_CACHE_MAX_CHARS) {
+        return full;
+    }
     const { queries } = client.clientState;
     const dropped = new Set<SavedQuery>();
     let size = full.length;
     for (const query of [...queries].sort(oldestPublicFirst)) {
-        if (size <= QUERY_CACHE_MAX_CHARS) break;
+        if (size <= QUERY_CACHE_MAX_CHARS) {
+            break;
+        }
         dropped.add(query);
         size -= JSON.stringify(query).length + 1;
     }
@@ -87,37 +93,27 @@ const storagePersister = createAsyncStoragePersister({
 
 const persister: Persister = {
     ...storagePersister,
-    persistClient: client =>
-        keepPages ? storagePersister.persistClient(client) : undefined,
+    persistClient: client => (keepPages ? storagePersister.persistClient(client) : undefined),
 };
 
-export const queryPersistOptions: PersistQueryClientProviderProps['persistOptions'] =
-    {
-        persister,
-        maxAge: QUERY_CACHE_MAX_AGE_MS,
-        buster: getCacheBuster(),
-        dehydrateOptions,
-    };
+export const queryPersistOptions: PersistQueryClientProviderProps['persistOptions'] = {
+    persister,
+    maxAge: QUERY_CACHE_MAX_AGE_MS,
+    buster: getCacheBuster(),
+    dehydrateOptions,
+};
 
 async function savedQueryHashes(): Promise<Set<unknown>> {
     try {
         const stored = await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY);
-        const queries: unknown = stored
-            ? JSON.parse(stored)?.clientState?.queries
-            : undefined;
-        return new Set(
-            Array.isArray(queries)
-                ? queries.map(query => query?.queryHash)
-                : undefined,
-        );
+        const queries: unknown = stored ? JSON.parse(stored)?.clientState?.queries : undefined;
+        return new Set(Array.isArray(queries) ? queries.map(query => query?.queryHash) : undefined);
     } catch {
         return new Set();
     }
 }
 
-export async function saveQueryCacheNow(
-    queryClient: QueryClient,
-): Promise<void> {
+export async function saveQueryCacheNow(queryClient: QueryClient): Promise<void> {
     await keepPagesLoaded;
     const saved = keepPages ? undefined : await savedQueryHashes();
     await queryCacheStorage.setItem(

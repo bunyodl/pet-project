@@ -2,7 +2,7 @@ import type { DISCIPLINE_FILTERS } from '../config/explore-events-config';
 
 export type DisciplineFilter = (typeof DISCIPLINE_FILTERS)[number]['value'];
 
-export type ExploreEventItem = {
+export interface ExploreEventItem {
     kind: 'event';
     key: string;
     slug: string;
@@ -12,19 +12,19 @@ export type ExploreEventItem = {
     organization: string;
     location: string | null;
     posterUri: string | null;
-};
+}
 
-export type ExploreWeekItem = {
+export interface ExploreWeekItem {
     kind: 'week';
     key: string;
     label: string;
-};
+}
 
 export type ExploreListItem = ExploreWeekItem | ExploreEventItem;
 
-export type ExploreMonth = {
+export interface ExploreMonth {
     key: string;
     year: string;
     label: string;
     itemIndex: number;
-};
+}

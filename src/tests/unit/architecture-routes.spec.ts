@@ -21,15 +21,13 @@ const exempt = [
 const isEndpointFile = (file: string) => file.includes('/api/');
 
 function routeSegments(dir: string): string[] {
-    return fs
-        .readdirSync(path.join(repoRoot, dir), { withFileTypes: true })
-        .flatMap(entry => {
-            if (/^\(.+\)$/.test(entry.name)) {
-                return routeSegments(`${dir}/${entry.name}`);
-            }
-            const name = entry.name.replace(/\.tsx?$/, '');
-            return /^[+_[]/.test(name) ? [] : [name];
-        });
+    return fs.readdirSync(path.join(repoRoot, dir), { withFileTypes: true }).flatMap(entry => {
+        if (/^\(.+\)$/.test(entry.name)) {
+            return routeSegments(`${dir}/${entry.name}`);
+        }
+        const name = entry.name.replace(/\.tsx?$/, '');
+        return /^[+_[]/.test(name) ? [] : [name];
+    });
 }
 
 const segments = new Set(routeSegments('app'));
@@ -48,12 +46,10 @@ function rawRoutes(file: string): string[] {
         file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
     );
     const found: string[] = [];
-    const at = (node: ts.Node) =>
-        source.getLineAndCharacterOfPosition(node.getStart()).line + 1;
+    const at = (node: ts.Node) => source.getLineAndCharacterOfPosition(node.getStart()).line + 1;
     const visit = (node: ts.Node) => {
         if (
-            (ts.isStringLiteral(node) ||
-                ts.isNoSubstitutionTemplateLiteral(node)) &&
+            (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) &&
             !ts.isImportDeclaration(node.parent) &&
             !ts.isExportDeclaration(node.parent) &&
             isRoutePath(node.text)
@@ -80,9 +76,7 @@ describe('architecture routes', () => {
     it('takes every href from routes.*', () => {
         const offenders = appFiles
             .filter(
-                file =>
-                    !isEndpointFile(file) &&
-                    !exempt.some(prefix => file.startsWith(prefix)),
+                file => !isEndpointFile(file) && !exempt.some(prefix => file.startsWith(prefix)),
             )
             .flatMap(rawRoutes)
             .map(item => `${item}: ${fix}`);

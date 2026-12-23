@@ -6,17 +6,13 @@ import { Text } from '@/shared/ui/text';
 import { COLUMNS, SPACER_KEYS } from '../config/grid-config';
 import { AchievementCell } from './achievement-cell';
 
-type AchievementGroupProps = {
+interface AchievementGroupProps {
     title: string;
     rows: AchievementEntry[][];
     onSelect: (id: string) => void;
-};
+}
 
-export function AchievementGroup({
-    title,
-    rows,
-    onSelect,
-}: AchievementGroupProps) {
+export function AchievementGroup({ title, rows, onSelect }: AchievementGroupProps) {
     return (
         <View className="gap-3 px-4 pt-6">
             <Text
@@ -28,16 +24,9 @@ export function AchievementGroup({
             </Text>
             <View className="gap-3.5">
                 {rows.map(row => (
-                    <View
-                        key={row.map(entry => entry.id).join()}
-                        className="flex-row gap-2.5"
-                    >
+                    <View key={row.map(entry => entry.id).join()} className="flex-row gap-2.5">
                         {row.map(entry => (
-                            <AchievementCell
-                                key={entry.id}
-                                entry={entry}
-                                onPress={onSelect}
-                            />
+                            <AchievementCell key={entry.id} entry={entry} onPress={onSelect} />
                         ))}
                         {SPACER_KEYS.slice(0, COLUMNS - row.length).map(key => (
                             <View key={key} className="flex-1" />

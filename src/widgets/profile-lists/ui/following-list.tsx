@@ -27,15 +27,9 @@ export function FollowingList() {
         <View>
             {entries.map(({ kind, item }) =>
                 kind === 'fighter' ? (
-                    <FollowedFighterRow
-                        key={`${kind}:${item.slug}`}
-                        item={item}
-                    />
+                    <FollowedFighterRow key={`${kind}:${item.slug}`} item={item} />
                 ) : (
-                    <FollowedOrganizationRow
-                        key={`${kind}:${item.slug}`}
-                        item={item}
-                    />
+                    <FollowedOrganizationRow key={`${kind}:${item.slug}`} item={item} />
                 ),
             )}
             <SeeAllLink />

@@ -15,10 +15,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>
-            <View
-                className="bg-background flex-1"
-                style={{ paddingBottom: insets.bottom }}
-            >
+            <View className="bg-background flex-1" style={{ paddingBottom: insets.bottom }}>
                 <ServerErrorView error={error} onRetry={() => void retry()} />
             </View>
             <Toaster />

@@ -6,9 +6,9 @@ import { Skeleton } from '@/shared/ui/skeleton';
 import { FIGHT_STAT_KEYS } from '../config/fight-stats';
 import { FightStatsHeading } from './fight-stats-heading';
 
-type FightStatsSkeletonProps = {
+interface FightStatsSkeletonProps {
     className?: string;
-};
+}
 
 export function FightStatsSkeleton({ className }: FightStatsSkeletonProps) {
     return (

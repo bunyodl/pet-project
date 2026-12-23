@@ -17,9 +17,7 @@ export function PicksNotification() {
             className="top-[140px] items-start"
             leading={
                 <View className="bg-primary size-9 items-center justify-center rounded-tl-[10px] rounded-tr-[4px] rounded-br-[10px] rounded-bl-[4px]">
-                    <Animated.View
-                        style={[{ transformOrigin: '50% 10%' }, BELL_MOTION]}
-                    >
+                    <Animated.View style={[{ transformOrigin: '50% 10%' }, BELL_MOTION]}>
                         <Icon as={Bell} className="text-on-dark size-[18px]" />
                     </Animated.View>
                 </View>

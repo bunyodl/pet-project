@@ -48,9 +48,7 @@ export function bundleProblems({ variant, text, devRoutes, apiHosts }) {
         );
     }
     const forbiddenHosts =
-        variant === 'production'
-            ? [apiHosts.development, apiHosts.preview]
-            : [apiHosts.production];
+        variant === 'production' ? [apiHosts.development, apiHosts.preview] : [apiHosts.production];
     const urls = forbiddenHosts.filter(Boolean);
     for (const host of urls.filter(item => containsHostUrl(text, item))) {
         problems.push(`contains a URL to the API host ${host}`);

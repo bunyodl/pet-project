@@ -10,12 +10,7 @@ export function PicksError({ onRetry }: { onRetry: () => void }) {
                 variant="error"
                 message="Your picks didn't load."
                 action={
-                    <Button
-                        variant="white"
-                        size="sm"
-                        shape="pill"
-                        onPress={onRetry}
-                    >
+                    <Button variant="white" size="sm" shape="pill" onPress={onRetry}>
                         Retry
                     </Button>
                 }

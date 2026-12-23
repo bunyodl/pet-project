@@ -6,8 +6,7 @@ import { eventReminderKeys } from '../query-keys';
 export function useNotificationPermission() {
     const { data, isPending } = useQuery({
         queryKey: eventReminderKeys.permission(),
-        queryFn: async () =>
-            (await Notifications.getPermissionsAsync()).granted,
+        queryFn: async () => (await Notifications.getPermissionsAsync()).granted,
         staleTime: 0,
         gcTime: 0,
         networkMode: 'always',

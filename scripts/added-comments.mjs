@@ -30,9 +30,7 @@ function addedLines(base, file) {
 
 function main(base) {
     if (!base) {
-        console.log(
-            'Usage: node scripts/added-comments.mjs <base>, e.g. origin/main',
-        );
+        console.log('Usage: node scripts/added-comments.mjs <base>, e.g. origin/main');
         return;
     }
     try {
@@ -43,12 +41,7 @@ function main(base) {
         );
         return;
     }
-    const files = git(
-        'diff',
-        '--name-only',
-        '--diff-filter=AM',
-        `${base}...HEAD`,
-    )
+    const files = git('diff', '--name-only', '--diff-filter=AM', `${base}...HEAD`)
         .split('\n')
         .filter(file => /\.tsx?$/.test(file) && !file.startsWith(GENERATED));
     let total = 0;

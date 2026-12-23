@@ -1,10 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 
-import {
-    LOCKED_TITLE,
-    UNLOCK_LABEL,
-} from '@/features/face-id-lock/config/face-id-lock';
+import { LOCKED_TITLE, UNLOCK_LABEL } from '@/features/face-id-lock/config/face-id-lock';
 import { LOCK_FAILURE_COPY } from '@/features/face-id-lock/config/failure-copy';
 import { unlockFaceIdLock } from '@/features/face-id-lock/model/lock-store';
 import type { LockFailure } from '@/features/face-id-lock/types/lock-failure.type';
@@ -29,19 +26,12 @@ export function LockScreen({ failure }: { failure: LockFailure | null }) {
                     {LOCKED_TITLE}
                 </Text>
                 {failure ? (
-                    <Text
-                        role="alert"
-                        className="text-body-sm text-on-dark-muted text-center"
-                    >
+                    <Text role="alert" className="text-body-sm text-on-dark-muted text-center">
                         {LOCK_FAILURE_COPY[failure]}
                     </Text>
                 ) : null}
             </View>
-            <Button
-                size="cta"
-                variant="primary"
-                onPress={() => void unlockFaceIdLock()}
-            >
+            <Button size="cta" variant="primary" onPress={() => void unlockFaceIdLock()}>
                 {UNLOCK_LABEL}
             </Button>
         </View>

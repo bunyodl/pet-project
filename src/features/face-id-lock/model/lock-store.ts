@@ -84,10 +84,7 @@ function catchUpWithAppState(): void {
 export function subscribeFaceIdLock(listener: () => void): () => void {
     addSnapshotListener(listener);
     if (!stopAppState) {
-        const subscription = AppState.addEventListener(
-            'change',
-            onAppStateChange,
-        );
+        const subscription = AppState.addEventListener('change', onAppStateChange);
         stopAppState = () => subscription.remove();
     }
     promptOnceInForeground();
@@ -105,23 +102,15 @@ export async function unlockFaceIdLock(): Promise<void> {
         return;
     }
     const failure = await authenticate(UNLOCK_OPTIONS);
-    updateFaceIdLock(
-        failure
-            ? { failure }
-            : { locked: false, covered: false, failure: null },
-    );
+    updateFaceIdLock(failure ? { failure } : { locked: false, covered: false, failure: null });
     catchUpWithAppState();
 }
 
-export async function setFaceIdLockEnabled(
-    enabled: boolean,
-): Promise<LockFailure | null> {
+export async function setFaceIdLockEnabled(enabled: boolean): Promise<LockFailure | null> {
     if (isSystemPromptOpen() || enabled === getFaceIdLockSnapshot().enabled) {
         return null;
     }
-    const failure = await authenticate(
-        enabled ? BIOMETRICS_ONLY_ENABLE_OPTIONS : DISABLE_OPTIONS,
-    );
+    const failure = await authenticate(enabled ? BIOMETRICS_ONLY_ENABLE_OPTIONS : DISABLE_OPTIONS);
     if (!failure) {
         writeFaceIdSetting(enabled);
         updateFaceIdLock({ enabled });

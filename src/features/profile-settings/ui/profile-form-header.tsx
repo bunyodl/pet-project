@@ -7,13 +7,13 @@ import { Text } from '@/shared/ui/text';
 
 import { showNeedsConnection } from '../lib/show-needs-connection';
 
-type ProfileFormHeaderProps = {
+interface ProfileFormHeaderProps {
     canSave: boolean;
     saving: boolean;
     online: boolean;
     onCancel: () => void;
     onSave: () => void;
-};
+}
 
 export function ProfileFormHeader({
     canSave,
@@ -25,8 +25,11 @@ export function ProfileFormHeader({
     const looksOff = !online || !canSave;
 
     const save = () => {
-        if (!online) showNeedsConnection();
-        else if (canSave) onSave();
+        if (!online) {
+            showNeedsConnection();
+        } else if (canSave) {
+            onSave();
+        }
     };
 
     return (
@@ -60,9 +63,7 @@ export function ProfileFormHeader({
                         <Text
                             className={cn(
                                 'text-body-lg font-semibold',
-                                looksOff
-                                    ? 'text-text-disabled'
-                                    : 'text-primary-text',
+                                looksOff ? 'text-text-disabled' : 'text-primary-text',
                             )}
                         >
                             Save

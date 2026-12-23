@@ -2,8 +2,7 @@ import { env } from '@/shared/config/env';
 import { authClient } from '@/shared/lib/session/auth-client';
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 
-const SEND_FAILED_MESSAGE =
-    "We couldn't send the link right now. Try again in a moment.";
+const SEND_FAILED_MESSAGE = "We couldn't send the link right now. Try again in a moment.";
 
 function isRetryableFailure(status: number): boolean {
     return status === 429 || status >= 500;
@@ -17,7 +16,9 @@ export async function requestPasswordReset(email: string): Promise<void> {
         })
         .catch(() => null);
 
-    if (result === null) throw new Error(SEND_FAILED_MESSAGE);
+    if (result === null) {
+        throw new Error(SEND_FAILED_MESSAGE);
+    }
     const { error } = result;
     if (error && isRetryableFailure(error.status)) {
         throw new Error(

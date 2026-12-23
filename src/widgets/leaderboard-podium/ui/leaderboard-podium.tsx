@@ -4,7 +4,9 @@ import { PODIUM_DISPLAY_ORDER } from '../config/podium-config';
 import type { PodiumEntry } from '../types/podium-entry.type';
 import { PodiumColumn } from './podium-column';
 
-type LeaderboardPodiumProps = { entries: PodiumEntry[] };
+interface LeaderboardPodiumProps {
+    entries: PodiumEntry[];
+}
 
 export function LeaderboardPodium({ entries }: LeaderboardPodiumProps) {
     return (
@@ -12,12 +14,7 @@ export function LeaderboardPodium({ entries }: LeaderboardPodiumProps) {
             {PODIUM_DISPLAY_ORDER.map((place, order) => {
                 const entry = entries[place];
                 return entry ? (
-                    <PodiumColumn
-                        key={entry.userId}
-                        entry={entry}
-                        place={place}
-                        order={order}
-                    />
+                    <PodiumColumn key={entry.userId} entry={entry} place={place} order={order} />
                 ) : null;
             })}
         </View>

@@ -5,11 +5,7 @@ import { getOpenableUrl, openLink } from '@/shared/lib/open-link';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-export function RefundLink({
-    ticketingURI,
-}: {
-    ticketingURI: string | null | undefined;
-}) {
+export function RefundLink({ ticketingURI }: { ticketingURI: string | null | undefined }) {
     if (getOpenableUrl(ticketingURI) === null) {
         return null;
     }

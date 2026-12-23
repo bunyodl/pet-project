@@ -17,10 +17,13 @@ export async function showForegroundNotification(
     predictionSettings: PredictionSettings,
 ): Promise<void> {
     const text = [message.title, message.body].filter(Boolean).join('\n');
-    if (AppState.currentState !== 'active' || text === '') return;
-    const settings = await readNotificationSettings(settingsOwnerId);
-    if (!isAllowedBySettings(message.data, settings, predictionSettings))
+    if (AppState.currentState !== 'active' || text === '') {
         return;
+    }
+    const settings = await readNotificationSettings(settingsOwnerId);
+    if (!isAllowedBySettings(message.data, settings, predictionSettings)) {
+        return;
+    }
     const path = resolveNotificationPath(message.data);
     showToast({
         message: text,

@@ -1,8 +1,5 @@
 import type { EventDetailsResponse } from '@/entities/event';
-import type {
-    FightPredictionSummary,
-    UserEventPrediction,
-} from '@/entities/prediction';
+import type { FightPredictionSummary, UserEventPrediction } from '@/entities/prediction';
 
 import type { FightPhase } from './fight-phase.type';
 import type { FightRecord } from './fight-record.type';

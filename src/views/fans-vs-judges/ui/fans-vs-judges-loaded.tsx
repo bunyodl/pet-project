@@ -26,10 +26,7 @@ export function FansVsJudgesLoaded({ summary }: { summary: FightSummary }) {
 
     return (
         <ScreenEnter>
-            <ScrollView
-                className="bg-background"
-                contentContainerClassName="px-4 pb-10"
-            >
+            <ScrollView className="bg-background" contentContainerClassName="px-4 pb-10">
                 <FansVsJudgesHeader
                     backLabel={`${fighterNames[0]} vs. ${fighterNames[1]}`}
                     controversy={data?.controversy}
@@ -37,24 +34,13 @@ export function FansVsJudgesLoaded({ summary }: { summary: FightSummary }) {
                 />
                 <ViewTabs value={view} onChange={setView} />
                 {data ? (
-                    <ViewBody
-                        view={view}
-                        data={data}
-                        summary={summary}
-                        userCard={userCard}
-                    />
+                    <ViewBody view={view} data={data} summary={summary} userCard={userCard} />
                 ) : isError ? (
-                    <LoadErrorBanner
-                        offline={false}
-                        onRetry={() => void refetch()}
-                    />
+                    <LoadErrorBanner offline={false} onRetry={() => void refetch()} />
                 ) : (
                     <ViewSkeleton />
                 )}
-                <ShareMyCardButton
-                    fightId={request.fightId}
-                    className="mt-4.5"
-                />
+                <ShareMyCardButton fightId={request.fightId} className="mt-4.5" />
             </ScrollView>
         </ScreenEnter>
     );

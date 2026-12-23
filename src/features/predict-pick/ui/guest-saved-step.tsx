@@ -10,22 +10,17 @@ import { Text } from '@/shared/ui/text';
 import { GUEST_GATE_COPY, STEP_TITLE_CLASS } from '../config/guest-pick-copy';
 import { SavedPickBanner } from './saved-pick-banner';
 
-type GuestSavedStepProps = {
+interface GuestSavedStepProps {
     pickLine: string;
     returnTo: string;
     socialSignIn?: ReactNode;
     onClose: () => void;
-};
+}
 
 const OUTLINE_CLASS = 'h-12 flex-1 rounded-lg';
 const OUTLINE_TEXT_CLASS = 'text-body font-medium';
 
-export function GuestSavedStep({
-    pickLine,
-    returnTo,
-    socialSignIn,
-    onClose,
-}: GuestSavedStepProps) {
+export function GuestSavedStep({ pickLine, returnTo, socialSignIn, onClose }: GuestSavedStepProps) {
     const router = useRouter();
 
     function leaveTo(href: ReturnType<typeof routes.signIn>) {
@@ -40,9 +35,7 @@ export function GuestSavedStep({
                 <Text role="heading" className={STEP_TITLE_CLASS}>
                     {GUEST_GATE_COPY.title}
                 </Text>
-                <Text className="text-body text-text-secondary">
-                    {GUEST_GATE_COPY.body}
-                </Text>
+                <Text className="text-body text-text-secondary">{GUEST_GATE_COPY.body}</Text>
             </View>
             {socialSignIn}
             <View className="flex-row gap-2.5">

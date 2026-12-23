@@ -11,10 +11,10 @@ import { PORTRAIT_FILL } from '../config/hero-style';
 
 const StyledImage = withUniwind(ExpoImage);
 
-type HeroPortraitProps = {
+interface HeroPortraitProps {
     imageUri: string | null;
     fullName: string;
-};
+}
 
 export function HeroPortrait({ imageUri, fullName }: HeroPortraitProps) {
     const [failedSrc, setFailedSrc] = useState<string | null>(null);

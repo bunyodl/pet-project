@@ -20,12 +20,4 @@ export const DISCIPLINE_PATTERNS = [
     ['MMA', /\b(mma|ufc|pfl|bellator|cage)\b/i],
 ] as const;
 
-export const WEEKDAY_NAMES = [
-    'Sun',
-    'Mon',
-    'Tue',
-    'Wed',
-    'Thu',
-    'Fri',
-    'Sat',
-] as const;
+export const WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;

@@ -36,7 +36,7 @@ src/tests/             unit/ (specs, architecture-*.spec.ts) helpers/ fixtures/ 
 
 ## Writing code
 
-- **Format**: Biome with 4 spaces, single quotes, semicolons, 80 columns, LF. Biome formats code only, never Markdown or JSON. Fix every lint error and warning before a commit.
+- **Format**: Biome with 4 spaces, single quotes, semicolons, 100 columns, LF. Biome formats code only, never Markdown or JSON. Fix every lint error and warning before a commit.
 - **TypeScript**: `unknown` over `any`; types used across slices go in `shared/types/`. A lookup may be undefined (`noUncheckedIndexedAccess`): handle it, never assert it away.
 - **Components**: one job and one component per file (kit families excepted). Use the kit in `src/shared/ui` by file (`@/shared/ui/button`). Only kit tasks add components or variants; a missing one is reported, never written locally.
 - `cn()` merges classes. Repeated JSX maps become card or item components in `entities/<noun>/ui/`.

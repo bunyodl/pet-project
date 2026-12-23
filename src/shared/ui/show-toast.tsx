@@ -1,10 +1,6 @@
 import { toast } from 'sonner-native';
 
-import {
-    type ToastAction,
-    ToastView,
-    type ToastViewProps,
-} from '@/shared/ui/toast-view';
+import { type ToastAction, ToastView, type ToastViewProps } from '@/shared/ui/toast-view';
 
 type ShowToastOptions = Omit<ToastViewProps, 'action'> & {
     action?: ToastAction;

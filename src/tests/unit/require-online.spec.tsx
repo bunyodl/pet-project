@@ -4,10 +4,7 @@ import { WifiOff } from 'lucide-react-native';
 
 import { useOnlineAction } from '@/features/auth-google/model/hooks/use-online-action';
 
-import {
-    OFFLINE_ACTION_MESSAGE,
-    requireOnline,
-} from '@/shared/lib/offline/require-online';
+import { OFFLINE_ACTION_MESSAGE, requireOnline } from '@/shared/lib/offline/require-online';
 import { showToast } from '@/shared/ui/show-toast';
 
 jest.mock('@/shared/ui/show-toast', () => ({ showToast: jest.fn() }));

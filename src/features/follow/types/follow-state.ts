@@ -1,21 +1,21 @@
 import type { FollowedItem, FollowKind } from '@/shared/api/mock/follow/follow';
 
-export type FollowState = {
+export interface FollowState {
     fighters: FollowedItem[];
     organizations: FollowedItem[];
     pending: string[];
     orgPromptSeen: boolean;
-};
+}
 
-export type FollowTarget = {
+export interface FollowTarget {
     kind: FollowKind;
     slug: string;
     name: string;
     meta: string;
     avatarUri: string | null;
-};
+}
 
-export type FollowResult = {
+export interface FollowResult {
     following: boolean;
     askNotify: boolean;
-};
+}

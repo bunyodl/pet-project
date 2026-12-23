@@ -4,10 +4,10 @@ import { View } from 'react-native';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type EventMetaLineProps = {
+interface EventMetaLineProps {
     icon: ComponentProps<typeof Icon>['as'];
     text: string;
-};
+}
 
 export function EventMetaLine({ icon, text }: EventMetaLineProps) {
     return (

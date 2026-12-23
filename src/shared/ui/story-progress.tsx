@@ -21,10 +21,10 @@ import { cn } from '@/shared/lib/class-names/cn';
 const BACK_ZONE = 0.3;
 const HOLD_MS = 250;
 
-type StoryFillProps = {
+interface StoryFillProps {
     paused: boolean;
     onFinish: () => void;
-};
+}
 
 function StoryFill({ paused, onFinish }: StoryFillProps) {
     const progress = useSharedValue(0);
@@ -57,21 +57,15 @@ function StoryFill({ paused, onFinish }: StoryFillProps) {
     return <Animated.View className="bg-on-dark h-full" style={style} />;
 }
 
-type StoryProgressProps = {
+interface StoryProgressProps {
     count: number;
     index: number;
     paused?: boolean;
     onFinish: () => void;
     className?: string;
-};
+}
 
-function StoryProgress({
-    count,
-    index,
-    paused = false,
-    onFinish,
-    className,
-}: StoryProgressProps) {
+function StoryProgress({ count, index, paused = false, onFinish, className }: StoryProgressProps) {
     const slides = Array.from({ length: count }, (_, i) => `slide-${i}`);
 
     return (
@@ -89,26 +83,22 @@ function StoryProgress({
                     key={id}
                     className="bg-on-dark-track h-0.75 flex-1 overflow-hidden rounded-xs"
                 >
-                    {i < index ? (
-                        <View className="bg-on-dark h-full w-full" />
-                    ) : null}
-                    {i === index ? (
-                        <StoryFill paused={paused} onFinish={onFinish} />
-                    ) : null}
+                    {i < index ? <View className="bg-on-dark h-full w-full" /> : null}
+                    {i === index ? <StoryFill paused={paused} onFinish={onFinish} /> : null}
                 </View>
             ))}
         </View>
     );
 }
 
-type StoryTapZonesProps = {
+interface StoryTapZonesProps {
     onNext: () => void;
     onBack: () => void;
     onHold: () => void;
     onRelease: () => void;
     children: ReactNode;
     className?: string;
-};
+}
 
 function StoryTapZones({
     onNext,
@@ -141,9 +131,7 @@ function StoryTapZones({
         <GestureDetector gesture={gesture}>
             <View
                 className={className}
-                onLayout={(event: LayoutChangeEvent) =>
-                    setWidth(event.nativeEvent.layout.width)
-                }
+                onLayout={(event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width)}
             >
                 {children}
             </View>

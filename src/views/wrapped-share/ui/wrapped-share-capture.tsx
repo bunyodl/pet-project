@@ -1,25 +1,17 @@
 import type { ComponentRef, RefObject } from 'react';
 import { View } from 'react-native';
 
-import {
-    WrappedShareCard,
-    type WrappedShareOptions,
-    type WrappedStory,
-} from '@/features/wrapped';
+import { WrappedShareCard, type WrappedShareOptions, type WrappedStory } from '@/features/wrapped';
 
 import { OFFSCREEN_LEFT } from '../config/wrapped-share-screen';
 
-type WrappedShareCaptureProps = {
+interface WrappedShareCaptureProps {
     captureRef: RefObject<ComponentRef<typeof View> | null>;
     story: WrappedStory;
     options: WrappedShareOptions;
-};
+}
 
-export function WrappedShareCapture({
-    captureRef,
-    story,
-    options,
-}: WrappedShareCaptureProps) {
+export function WrappedShareCapture({ captureRef, story, options }: WrappedShareCaptureProps) {
     return (
         <View
             pointerEvents="none"

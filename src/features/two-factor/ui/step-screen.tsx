@@ -5,21 +5,15 @@ import { KeyboardAwareScrollView } from '@/shared/ui/keyboard-aware-scroll-view'
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { ScreenHeader } from '@/shared/ui/screen-header';
 
-type StepScreenProps = {
+interface StepScreenProps {
     backLabel: string;
     onBack: () => void;
     step?: 1 | 2 | 3;
     footer?: ReactNode;
     children: ReactNode;
-};
+}
 
-export function StepScreen({
-    backLabel,
-    onBack,
-    step,
-    footer,
-    children,
-}: StepScreenProps) {
+export function StepScreen({ backLabel, onBack, step, footer, children }: StepScreenProps) {
     return (
         <ScreenEnter>
             <View className="bg-background flex-1">

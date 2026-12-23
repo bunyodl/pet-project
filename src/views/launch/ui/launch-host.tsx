@@ -13,7 +13,9 @@ export function LaunchHost() {
     const [finished, setFinished] = useState(false);
     useMarkIntroSeenOnExit();
 
-    if (finished || plan === 'off' || plan === 'deep-link') return null;
+    if (finished || plan === 'off' || plan === 'deep-link') {
+        return null;
+    }
 
     return (
         <>

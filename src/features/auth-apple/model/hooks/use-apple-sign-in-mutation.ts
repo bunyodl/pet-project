@@ -8,14 +8,8 @@ import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { signInWithApple } from '../../api/apple-auth.api';
-import {
-    isAppleAvailable,
-    requestAppleCredential,
-} from '../../api/apple-native';
-import {
-    APPLE_FAILED_MESSAGE,
-    APPLE_UNAVAILABLE_MESSAGE,
-} from '../../config/apple-messages';
+import { isAppleAvailable, requestAppleCredential } from '../../api/apple-native';
+import { APPLE_FAILED_MESSAGE, APPLE_UNAVAILABLE_MESSAGE } from '../../config/apple-messages';
 
 async function signIn(): Promise<SessionUser | 'cancelled'> {
     if (!(await isAppleAvailable())) {

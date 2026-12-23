@@ -1,10 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 
-import {
-    type EventSummaryResponse,
-    eventQueryKeys,
-    useGetEventsInfinite,
-} from '@/entities/event';
+import { type EventSummaryResponse, eventQueryKeys, useGetEventsInfinite } from '@/entities/event';
 
 import { pickUpcomingEvents } from '../../lib/pick-upcoming-events';
 

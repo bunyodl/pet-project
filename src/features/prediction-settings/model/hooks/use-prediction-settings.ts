@@ -4,10 +4,7 @@ import type { PredictionSettings } from '@/shared/api/mock/prediction-settings/p
 import { defaultPredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings-data';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
-import {
-    readPredictionSettings,
-    writePredictionSettings,
-} from '../prediction-settings-storage';
+import { readPredictionSettings, writePredictionSettings } from '../prediction-settings-storage';
 import { predictionSettingsKeys } from '../query-keys';
 
 const DEVICE_SCOPE = 'device';
@@ -27,10 +24,7 @@ export function usePredictionSettings() {
         meta: { persist: false },
     });
 
-    function setSetting<K extends keyof PredictionSettings>(
-        key: K,
-        value: PredictionSettings[K],
-    ) {
+    function setSetting<K extends keyof PredictionSettings>(key: K, value: PredictionSettings[K]) {
         const next = {
             ...(settings ?? defaultPredictionSettings),
             [key]: value,

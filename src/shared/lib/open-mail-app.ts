@@ -14,6 +14,8 @@ async function tryOpen(url: string): Promise<boolean> {
 }
 
 export async function openMailApp(): Promise<boolean> {
-    if (Platform.OS === 'ios' && (await tryOpen(IOS_MAIL_URL))) return true;
+    if (Platform.OS === 'ios' && (await tryOpen(IOS_MAIL_URL))) {
+        return true;
+    }
     return tryOpen(BLANK_MAILTO_URL);
 }

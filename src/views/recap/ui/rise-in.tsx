@@ -3,11 +3,11 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { RISE_DURATION_MS, RISE_KEYFRAMES } from '../config/recap-motion';
 
-type RiseInProps = {
+interface RiseInProps {
     delayMs: number;
     className?: string;
     children: ReactNode;
-};
+}
 
 export function RiseIn({ delayMs, className, children }: RiseInProps) {
     const reduced = useReducedMotion();

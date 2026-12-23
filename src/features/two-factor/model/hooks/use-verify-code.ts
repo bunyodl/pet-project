@@ -5,25 +5,26 @@ import { setShownBackupCodes } from '@/features/two-factor/model/backup-codes-st
 import { clearEnrollment } from '@/features/two-factor/model/enrollment-store';
 import { twoFactorQueryKeys } from '@/features/two-factor/model/query-keys';
 
-import {
-    getBackupCodes,
-    verifyCode,
-} from '@/shared/api/mock/two-factor/get-two-factor';
+import { getBackupCodes, verifyCode } from '@/shared/api/mock/two-factor/get-two-factor';
 import { routes } from '@/shared/config/routes';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { requireOnline } from '@/shared/lib/offline/require-online';
 
-type Attempt = { userId: string; code: string };
+interface Attempt {
+    userId: string;
+    code: string;
+}
 
 export function useVerifyCode(code: string) {
     const router = useRouter();
     const queryClient = useQueryClient();
     const { data: user } = useGetCurrentUser();
     const mutation = useMutation({
-        mutationFn: ({ userId, code: attempt }: Attempt) =>
-            verifyCode(userId, attempt),
+        mutationFn: ({ userId, code: attempt }: Attempt) => verifyCode(userId, attempt),
         onSuccess: async (accepted, { userId }) => {
-            if (!accepted) return;
+            if (!accepted) {
+                return;
+            }
             clearEnrollment();
             setShownBackupCodes({
                 codes: await getBackupCodes(userId),

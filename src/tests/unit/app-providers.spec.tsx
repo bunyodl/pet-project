@@ -37,9 +37,7 @@ describe('AppProviders', () => {
     });
 
     it('renders the children with the system font when loading fails', async () => {
-        const consoleError = jest
-            .spyOn(console, 'error')
-            .mockImplementation(() => {});
+        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
         mockedUseFonts.mockReturnValue([false, new Error('no font file')]);
 
         await renderApp();

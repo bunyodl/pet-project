@@ -1,8 +1,8 @@
-type SummaryInput = {
+interface SummaryInput {
     weightClass: string | null;
     shown: number;
     total: number;
-};
+}
 
 export function buildSummary({ weightClass, shown, total }: SummaryInput) {
     const noun = total === 1 ? 'fighter' : 'fighters';

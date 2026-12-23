@@ -9,19 +9,14 @@ const ORIGIN: Partial<Record<EntranceKind, { transformOrigin: string }>> = {
     growy: { transformOrigin: 'bottom' },
 };
 
-type WrappedEntranceProps = {
+interface WrappedEntranceProps {
     kind: EntranceKind;
     delay: number;
     className?: string;
     children?: ReactNode;
-};
+}
 
-export function WrappedEntrance({
-    kind,
-    delay,
-    className,
-    children,
-}: WrappedEntranceProps) {
+export function WrappedEntrance({ kind, delay, className, children }: WrappedEntranceProps) {
     const style = useEntranceStyle(kind, delay);
 
     return (

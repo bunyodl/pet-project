@@ -1,9 +1,6 @@
 import type { APIErrorResponse } from '@/shared/types/api-response';
 
-export function extractApiErrorMessage(
-    error: unknown,
-    fallbackMessage: string,
-): string {
+export function extractApiErrorMessage(error: unknown, fallbackMessage: string): string {
     if (!(error instanceof Error)) {
         return fallbackMessage;
     }

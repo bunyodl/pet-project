@@ -12,31 +12,23 @@ import { EventSkeleton } from './ui/event-skeleton';
 import { EventUnavailable } from './ui/event-unavailable';
 
 export function EventPage({ slug }: { slug: string }) {
-    const { data, dataUpdatedAt, error, fetchStatus, refetch } =
-        useGetEventDetails(slug);
+    const { data, dataUpdatedAt, error, fetchStatus, refetch } = useGetEventDetails(slug);
 
     if (data) {
         return (
             <View className="flex-1">
                 <EventScreen event={data.event} />
-                <OfflineUpdatedCaption
-                    updatedAt={dataUpdatedAt}
-                    className="py-2"
-                />
+                <OfflineUpdatedCaption updatedAt={dataUpdatedAt} className="py-2" />
             </View>
         );
     }
 
-    if (error && isNotFoundError(error)) return <NotFoundView />;
+    if (error && isNotFoundError(error)) {
+        return <NotFoundView />;
+    }
 
     if (error || fetchStatus === 'paused') {
-        return (
-            <EventUnavailable
-                offline={!error}
-                error={error}
-                onRetry={() => void refetch()}
-            />
-        );
+        return <EventUnavailable offline={!error} error={error} onRetry={() => void refetch()} />;
     }
 
     return <EventSkeleton />;

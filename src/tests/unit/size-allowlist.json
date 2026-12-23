@@ -1,17 +1,14 @@
 {
     "files": {
-        "src/shared/api/api-client.ts": 204,
-        "src/shared/assets/svg/tier-champion.tsx": 156,
-        "src/shared/assets/svg/tier-hall-of-famer.tsx": 230,
-        "src/shared/types/fight/fighting-record-details-response.type.ts": 187
+        "src/shared/assets/svg/tier-hall-of-famer.tsx": 193,
+        "src/shared/types/fight/fighting-record-details-response.type.ts": 170
     },
     "app": {},
     "kit": {
-        "src/shared/ui/bottom-sheet.tsx": 176,
-        "src/shared/ui/button.tsx": 245,
-        "src/shared/ui/dialog.tsx": 232,
-        "src/shared/ui/dropdown-menu.tsx": 198,
-        "src/shared/ui/popover.tsx": 201,
-        "src/shared/ui/story-progress.tsx": 155
+        "src/shared/ui/bottom-sheet.tsx": 157,
+        "src/shared/ui/button.tsx": 195,
+        "src/shared/ui/dialog.tsx": 193,
+        "src/shared/ui/dropdown-menu.tsx": 176,
+        "src/shared/ui/popover.tsx": 185
     }
 }

@@ -18,11 +18,7 @@ import type { FeaturedOrganization } from '../../types/featured-organization.typ
 
 const EVENT_PARAMS = { status: 'scheduled', dateAsc: true } as const;
 const DETAILS_STALE_TIME_MS = 1000 * 60 * 5;
-const FALLBACK_KEY = [
-    ...organizationQueryKeys.lists(),
-    'home',
-    MAX_ORGANIZATIONS,
-];
+const FALLBACK_KEY = [...organizationQueryKeys.lists(), 'home', MAX_ORGANIZATIONS];
 
 type FeaturedOrganizationsState =
     | { status: 'loading' }
@@ -64,25 +60,18 @@ export function useFeaturedOrganizations(): FeaturedOrganizationsState {
     };
 
     const allDetailsFailed =
-        details.length > 0 &&
-        details.every(detail => detail.error && !detail.data);
+        details.length > 0 && details.every(detail => detail.error && !detail.data);
     const fallbackFailed = fallback.error && !fallback.data;
     if (allDetailsFailed || fallbackFailed) {
         return { status: 'error', retry };
     }
-    if (
-        events.isLoading ||
-        details.some(detail => detail.isLoading) ||
-        fallback.isLoading
-    ) {
+    if (events.isLoading || details.some(detail => detail.isLoading) || fallback.isLoading) {
         return { status: 'loading' };
     }
     const organizations =
         slugs.length > 0
             ? details.flatMap(detail =>
-                  detail.data
-                      ? [toFeatured(detail.data.organizationDetails)]
-                      : [],
+                  detail.data ? [toFeatured(detail.data.organizationDetails)] : [],
               )
             : (fallback.data ?? []).map(toFeatured);
     if (organizations.length === 0) {

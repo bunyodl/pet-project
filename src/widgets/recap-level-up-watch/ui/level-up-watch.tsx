@@ -16,7 +16,9 @@ export function LevelUpWatch() {
     const watch = useLevelUpWatch({ enabled });
     useLevelUpMomentEffects(watch, settings.vibration);
 
-    if (watch.moment === 'none' || pathname === routes.unlock) return null;
+    if (watch.moment === 'none' || pathname === routes.unlock) {
+        return null;
+    }
 
     const event = recapSlugFromPath(pathname);
 
@@ -24,9 +26,7 @@ export function LevelUpWatch() {
         <Redirect
             href={{
                 pathname: routes.unlock,
-                params: event
-                    ? { kind: watch.moment, event }
-                    : { kind: watch.moment },
+                params: event ? { kind: watch.moment, event } : { kind: watch.moment },
             }}
         />
     );

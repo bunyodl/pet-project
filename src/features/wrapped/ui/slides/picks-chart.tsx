@@ -5,27 +5,14 @@ import { Text } from '@/shared/ui/text';
 
 import { WrappedEntrance } from '../wrapped-entrance';
 
-const MONTH_LETTERS = [
-    'J',
-    'F',
-    'M',
-    'A',
-    'M',
-    'J',
-    'J',
-    'A',
-    'S',
-    'O',
-    'N',
-    'D',
-];
+const MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 const BAR_DELAYS = [1.2, 1.2, 1.5, 1.5, 1.8, 1.8, 2.2, 2.2, 2.6, 2.6, 2.6, 2.6];
 const LAST_DELAY = 2.6;
 
-type PicksChartProps = {
+interface PicksChartProps {
     caption: string;
     picksPerMonth: number[];
-};
+}
 
 export function PicksChart({ caption, picksPerMonth }: PicksChartProps) {
     const most = Math.max(...picksPerMonth);
@@ -45,9 +32,7 @@ export function PicksChart({ caption, picksPerMonth }: PicksChartProps) {
                         <View
                             className={cn(
                                 'rounded-t-xs',
-                                month === busiest
-                                    ? 'bg-on-dark'
-                                    : 'bg-on-dark/45',
+                                month === busiest ? 'bg-on-dark' : 'bg-on-dark/45',
                             )}
                             style={{
                                 height: `${((picksPerMonth[month] ?? 0) / most) * 100}%`,

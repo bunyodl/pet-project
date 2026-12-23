@@ -29,15 +29,13 @@ export function ranking(
     rows: Row[],
 ): WeightClassRanking {
     const [championName, championRecord, titleDefenses] = champion;
-    const fighters: RankedFighter[] = rows.map(
-        ([name, record, movement], index) => ({
-            rank: index + 1,
-            slug: slugOf(name),
-            name,
-            record,
-            movement,
-        }),
-    );
+    const fighters: RankedFighter[] = rows.map(([name, record, movement], index) => ({
+        rank: index + 1,
+        slug: slugOf(name),
+        name,
+        record,
+        movement,
+    }));
     return {
         weightClass,
         organization,

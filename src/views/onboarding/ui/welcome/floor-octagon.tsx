@@ -1,10 +1,7 @@
 import { View } from 'react-native';
 import Svg, { Polygon } from 'react-native-svg';
 
-import {
-    BRAND_BLUE,
-    WHITE,
-} from '@/views/onboarding/config/shared/onboarding-style';
+import { BRAND_BLUE, WHITE } from '@/views/onboarding/config/shared/onboarding-style';
 import { FLOOR } from '@/views/onboarding/config/welcome/welcome-scene';
 
 const TRANSFORM = [{ perspective: FLOOR.perspective }, { rotateX: FLOOR.tilt }];

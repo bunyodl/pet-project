@@ -8,24 +8,21 @@ import { Text } from '@/shared/ui/text';
 import { formatXpDelta } from '../lib/format-xp';
 import { penaltyForTier } from '../lib/penalty-for-tier';
 
-type PenaltyRiskRowProps = {
+interface PenaltyRiskRowProps {
     tier: PredictionTier;
     underdog: boolean;
     minXp: number;
     maxXp: number;
-};
+}
 
 function riskLabel(underdog: boolean, penalty: number): string {
-    if (underdog) return 'No risk · underdog';
+    if (underdog) {
+        return 'No risk · underdog';
+    }
     return penalty > 0 ? formatXpDelta(-penalty) : 'No risk';
 }
 
-export function PenaltyRiskRow({
-    tier,
-    underdog,
-    minXp,
-    maxXp,
-}: PenaltyRiskRowProps) {
+export function PenaltyRiskRow({ tier, underdog, minXp, maxXp }: PenaltyRiskRowProps) {
     const penalty = underdog ? 0 : penaltyForTier(tier);
     const safe = penalty === 0;
     const right = `+${String(minXp)} to +${String(maxXp)} XP`;
@@ -47,12 +44,7 @@ export function PenaltyRiskRow({
             <View aria-hidden className="bg-border w-px self-stretch" />
             <View className="items-end gap-0.5">
                 <Text className="text-caption text-text-muted">If wrong</Text>
-                <Text
-                    className={cn(
-                        'text-body-lg font-bold',
-                        safe ? 'text-win' : 'text-loss',
-                    )}
-                >
+                <Text className={cn('text-body-lg font-bold', safe ? 'text-win' : 'text-loss')}>
                     {wrong}
                 </Text>
             </View>

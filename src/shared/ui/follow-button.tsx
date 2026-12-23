@@ -8,7 +8,7 @@ import { Pill } from '@/shared/ui/pill';
 
 const SYNC_NOTE = ', will sync when you are back online';
 
-type FollowButtonProps = {
+interface FollowButtonProps {
     following: boolean;
     onPress: () => void;
     size: 'profile' | 'list';
@@ -16,7 +16,7 @@ type FollowButtonProps = {
     queued?: boolean;
     label?: string;
     className?: string;
-};
+}
 
 function FollowButton({
     following,
@@ -35,11 +35,7 @@ function FollowButton({
     const waiting = following && queued;
     const a11yLabel = `${label ?? text}${waiting ? SYNC_NOTE : ''}`;
     const clock = waiting ? (
-        <Icon
-            as={Clock}
-            strokeWidth={2.2}
-            className="text-text-muted size-3.5"
-        />
+        <Icon as={Clock} strokeWidth={2.2} className="text-text-muted size-3.5" />
     ) : null;
 
     if (size === 'list') {
@@ -64,15 +60,9 @@ function FollowButton({
             aria-checked={following}
             aria-label={a11yLabel}
             onPress={onPress}
-            className={cn(
-                following && 'bg-surface active:opacity-70',
-                className,
-            )}
+            className={cn(following && 'bg-surface active:opacity-70', className)}
         >
-            <Icon
-                as={following ? Check : Plus}
-                strokeWidth={following ? 2.4 : 2.2}
-            />
+            <Icon as={following ? Check : Plus} strokeWidth={following ? 2.4 : 2.2} />
             {text}
             {clock}
         </Button>

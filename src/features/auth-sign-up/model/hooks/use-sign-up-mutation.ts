@@ -9,16 +9,14 @@ import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { sendVerificationEmail } from '../../api/send-verification-email';
 import { findFreeUsername } from '../../lib/find-free-username';
-import {
-    SIGN_UP_FAILED_MESSAGE,
-    SignUpError,
-    toSignUpError,
-} from '../../lib/sign-up-error';
+import { SIGN_UP_FAILED_MESSAGE, SignUpError, toSignUpError } from '../../lib/sign-up-error';
 import type { SignUpFormData } from '../schemas/sign-up-form.schema';
 
 async function isUsernameAvailable(username: string): Promise<boolean> {
     const { data, error } = await authClient.isUsernameAvailable({ username });
-    if (error) throw new SignUpError(SIGN_UP_FAILED_MESSAGE);
+    if (error) {
+        throw new SignUpError(SIGN_UP_FAILED_MESSAGE);
+    }
     return data.available;
 }
 
@@ -28,11 +26,12 @@ export function useSignUpMutation() {
     return useMutation<SessionUser, SignUpError, { data: SignUpFormData }>({
         meta: { silentError: true },
         mutationFn: async ({ data }) => {
-            const username = await findFreeUsername(
-                data.email,
-                isUsernameAvailable,
-            ).catch(() => null);
-            if (!username) throw new SignUpError(SIGN_UP_FAILED_MESSAGE);
+            const username = await findFreeUsername(data.email, isUsernameAvailable).catch(
+                () => null,
+            );
+            if (!username) {
+                throw new SignUpError(SIGN_UP_FAILED_MESSAGE);
+            }
 
             const result = await authClient.signUp
                 .email({
@@ -45,7 +44,9 @@ export function useSignUpMutation() {
                     throw new SignUpError(SIGN_UP_FAILED_MESSAGE);
                 });
 
-            if (result.error) throw toSignUpError(result.error);
+            if (result.error) {
+                throw toSignUpError(result.error);
+            }
 
             return result.data.user;
         },

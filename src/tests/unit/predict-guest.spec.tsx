@@ -13,17 +13,11 @@ import {
 import { eventQueryKeys } from '@/entities/event';
 
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
-import {
-    endSession,
-    setSessionCookie,
-} from '@/shared/lib/session/session-store';
+import { endSession, setSessionCookie } from '@/shared/lib/session/session-store';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
-import {
-    createTestQueryClient,
-    renderWithProviders,
-} from '@/tests/mocks/render-with-providers';
+import { createTestQueryClient, renderWithProviders } from '@/tests/mocks/render-with-providers';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
@@ -59,18 +53,14 @@ function Overlays({ children }: { children: ReactNode }) {
 async function renderSheet(signedIn: boolean) {
     jest.spyOn(Date, 'now').mockReturnValue(lockAt - ONE_HOUR_MS);
     if (signedIn) {
-        await setSessionCookie(
-            `${SESSION_COOKIE_NAME}=fake-token.fake-signature`,
-        );
+        await setSessionCookie(`${SESSION_COOKIE_NAME}=fake-token.fake-signature`);
     }
     const api = mockApi()
         .on(
             'GET',
             '/auth/get-session',
             jsonFixture(
-                signedIn
-                    ? 'user/auth-get-session/signed-in'
-                    : 'user/auth-get-session/signed-out',
+                signedIn ? 'user/auth-get-session/signed-in' : 'user/auth-get-session/signed-out',
             ),
         )
         .on(
@@ -84,27 +74,19 @@ async function renderSheet(signedIn: boolean) {
         .on(
             'GET',
             '/predictions/me/profile',
-            jsonFixture(
-                'prediction/get-predictions-me-profile/constructed-success',
-            ),
+            jsonFixture('prediction/get-predictions-me-profile/constructed-success'),
         )
         .on(
             'GET',
             '/predictions/me/picks',
-            jsonFixture(
-                'prediction/get-predictions-me-picks/constructed-empty',
-            ),
+            jsonFixture('prediction/get-predictions-me-picks/constructed-empty'),
         )
         .on('POST', '/predictions', {
-            json: jsonFixture('prediction/post-predictions/constructed-created')
-                .json,
+            json: jsonFixture('prediction/post-predictions/constructed-created').json,
             status: 201,
         });
     const queryClient = createTestQueryClient();
-    queryClient.setQueryData(
-        eventQueryKeys.detailsBySlug(SLUG),
-        eventDetails.data,
-    );
+    queryClient.setQueryData(eventQueryKeys.detailsBySlug(SLUG), eventDetails.data);
     const view = await renderWithProviders(
         <PredictSheet
             fightId={FIGHT_ID}
@@ -135,9 +117,7 @@ describe('predict as a guest', () => {
             }),
         );
 
-        expect(
-            await screen.findByText('Sign In to Lock It In'),
-        ).toBeOnTheScreen();
+        expect(await screen.findByText('Sign In to Lock It In')).toBeOnTheScreen();
         expect(screen.getByText('Whittaker by Decision')).toBeOnTheScreen();
         expect(getPendingPick()).toMatchObject({
             eventSlug: SLUG,
@@ -146,15 +126,11 @@ describe('predict as a guest', () => {
             method: 'Decision',
             returnTo: RETURN_TO,
         });
-        expect(
-            guest.api.calls.filter(call => call.method !== 'GET'),
-        ).toHaveLength(0);
+        expect(guest.api.calls.filter(call => call.method !== 'GET')).toHaveLength(0);
         await guest.unmount();
 
         const member = await renderSheet(true);
-        expect(
-            await screen.findByText('Your Pick Is Waiting'),
-        ).toBeOnTheScreen();
+        expect(await screen.findByText('Your Pick Is Waiting')).toBeOnTheScreen();
         expect(screen.getByText('Signed in as Ace')).toBeOnTheScreen();
         const confirm = screen.getByRole('button', { name: 'Confirm Pick' });
         await fireEvent.press(confirm);

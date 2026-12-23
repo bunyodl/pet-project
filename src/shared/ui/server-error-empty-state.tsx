@@ -7,11 +7,11 @@ import { EmptyState } from '@/shared/ui/empty-state';
 import { showToast } from '@/shared/ui/show-toast';
 import { Text } from '@/shared/ui/text';
 
-type ServerErrorEmptyStateProps = {
+interface ServerErrorEmptyStateProps {
     errorCode: string;
     onRetry: () => void;
     onContactSupport?: () => void;
-};
+}
 
 function ServerErrorEmptyState({
     errorCode,

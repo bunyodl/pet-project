@@ -10,22 +10,18 @@ import { TrophyCard } from './trophy-card';
 export function TrophyCase() {
     const trophyCase = useTrophyCase();
 
-    if (!trophyCase) return null;
+    if (!trophyCase) {
+        return null;
+    }
 
     return (
         <View className="mx-4 mt-6.5 gap-3.5">
             <View className="flex-row items-center justify-between">
-                <Text
-                    role="heading"
-                    className="text-card-title text-ink font-semibold"
-                >
+                <Text role="heading" className="text-card-title text-ink font-semibold">
                     Trophy Case
                 </Text>
                 <Link href={routes.achievements} asChild>
-                    <Pressable
-                        role="link"
-                        className="min-h-11 justify-center active:opacity-70"
-                    >
+                    <Pressable role="link" className="min-h-11 justify-center active:opacity-70">
                         <Text className="text-body-sm text-primary font-medium">
                             {`All · ${String(trophyCase.earned)} of ${String(trophyCase.total)}`}
                         </Text>

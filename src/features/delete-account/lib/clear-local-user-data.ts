@@ -27,13 +27,12 @@ const remindersKey = (userId: string) => `greyball.event-reminders.${userId}`;
 
 async function cancelUserReminders(userId: string): Promise<void> {
     const raw = await queryCacheStorage.getItem(remindersKey(userId));
-    const reminders: Record<string, EventReminder> =
-        raw === null ? {} : JSON.parse(raw);
+    const reminders: Record<string, EventReminder> = raw === null ? {} : JSON.parse(raw);
     await Promise.all(
         Object.values(reminders).map(({ notificationId }) =>
-            Notifications.cancelScheduledNotificationAsync(
-                notificationId,
-            ).catch(error => reportError(error, { source: 'delete-account' })),
+            Notifications.cancelScheduledNotificationAsync(notificationId).catch(error =>
+                reportError(error, { source: 'delete-account' }),
+            ),
         ),
     );
     await queryCacheStorage.removeItem(remindersKey(userId));
@@ -56,8 +55,6 @@ export async function clearLocalUserData({
         forgetTrust(email),
         ...(username ? [forgetTrust(username)] : []),
         AsyncStorage.removeItem(FAVOURITES_KEY),
-        ...USER_KEYS_IN_QUERY_CACHE_STORAGE.map(key =>
-            queryCacheStorage.removeItem(key(userId)),
-        ),
+        ...USER_KEYS_IN_QUERY_CACHE_STORAGE.map(key => queryCacheStorage.removeItem(key(userId))),
     ]);
 }

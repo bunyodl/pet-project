@@ -5,13 +5,13 @@ export type AuthGateIntent =
     | { kind: 'remind' }
     | { kind: 'predict' };
 
-export type AuthGateCopy = {
+export interface AuthGateCopy {
     title: string;
     body: string;
     signUpLabel: string;
     signInLabel: string;
     dismissLabel: string;
-};
+}
 
 const SAVE_BUTTONS = {
     signUpLabel: 'Create Account',

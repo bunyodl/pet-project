@@ -8,16 +8,12 @@ function count(value: number, one: string, many: string): string {
 
 function earnedSub({ correct, underdogBonus }: NightBreakdown): string {
     const picks = count(correct, 'correct pick', 'correct picks');
-    return underdogBonus > 0
-        ? `${picks}, ${String(underdogBonus)} with underdog bonus`
-        : picks;
+    return underdogBonus > 0 ? `${picks}, ${String(underdogBonus)} with underdog bonus` : picks;
 }
 
 function lostSub({ wrong, lostEach }: NightBreakdown): string {
     const picks = count(wrong, 'wrong pick', 'wrong picks');
-    return lostEach === null
-        ? picks
-        : `${picks} at ${formatXpDelta(-lostEach)}`;
+    return lostEach === null ? picks : `${picks} at ${formatXpDelta(-lostEach)}`;
 }
 
 function protectedSub(breakdown: NightBreakdown): string {
@@ -27,9 +23,7 @@ function protectedSub(breakdown: NightBreakdown): string {
     return `${misses}, no loss`;
 }
 
-export function buildBreakdownRows(
-    breakdown: NightBreakdown,
-): BreakdownRowData[] {
+export function buildBreakdownRows(breakdown: NightBreakdown): BreakdownRowData[] {
     return [
         {
             label: 'Earned',

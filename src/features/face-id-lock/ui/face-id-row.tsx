@@ -20,8 +20,7 @@ export function FaceIdRow({ kind }: { kind: BiometricKind }) {
     const copy = BIOMETRIC_COPY[kind];
     const state = support?.state ?? 'ready';
     const ready = state === 'ready';
-    const stateNote =
-        state === 'no-hardware' ? copy.noHardware : copy.notEnrolled;
+    const stateNote = state === 'no-hardware' ? copy.noHardware : copy.notEnrolled;
     const description = ready ? copy.description : stateNote;
 
     const toggle = async (next: boolean) => {
@@ -32,9 +31,7 @@ export function FaceIdRow({ kind }: { kind: BiometricKind }) {
     return (
         <View className="min-h-16 flex-row items-center gap-3 px-4 py-2.5">
             <View className="flex-1 gap-0.5">
-                <Text className="text-body-lg text-ink leading-5">
-                    {copy.label}
-                </Text>
+                <Text className="text-body-lg text-ink leading-5">{copy.label}</Text>
                 <Text
                     className={cn(
                         'text-caption leading-4',

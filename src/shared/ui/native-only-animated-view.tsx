@@ -17,10 +17,7 @@ type AnimatedPressableProps = React.ComponentProps<typeof AnimatedPressable> & {
 // Reusables renders bare children on web; here web gets a plain View /
 // Pressable instead, because the kit hands its classes to this element
 // (`asChild` parts) and the web preview must still draw it.
-function NativeOnlyAnimatedView({
-    as,
-    ...props
-}: AnimatedViewProps | AnimatedPressableProps) {
+function NativeOnlyAnimatedView({ as, ...props }: AnimatedViewProps | AnimatedPressableProps) {
     if (Platform.OS === 'web') {
         const { entering: _entering, exiting: _exiting, ...rest } = props;
         return as === 'Pressable' ? (
@@ -30,13 +27,9 @@ function NativeOnlyAnimatedView({
         );
     }
     return as === 'Pressable' ? (
-        <AnimatedPressable
-            {...(props as React.ComponentProps<typeof AnimatedPressable>)}
-        />
+        <AnimatedPressable {...(props as React.ComponentProps<typeof AnimatedPressable>)} />
     ) : (
-        <Animated.View
-            {...(props as React.ComponentProps<typeof Animated.View>)}
-        />
+        <Animated.View {...(props as React.ComponentProps<typeof Animated.View>)} />
     );
 }
 

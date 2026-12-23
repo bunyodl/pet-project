@@ -10,9 +10,7 @@ import { profilePredictionCardKeys } from '../query-keys';
 
 const NO_PROFILE: LeaderboardPlayer = { totalXp: 0, accuracy: 0, picks: 0 };
 
-export function useSeasonRank(
-    profile: PredictionProfile | undefined,
-): number | null {
+export function useSeasonRank(profile: PredictionProfile | undefined): number | null {
     const { enabled } = useFeature('seasonLeaderboard');
     const player: LeaderboardPlayer = profile
         ? {

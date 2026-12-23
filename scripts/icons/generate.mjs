@@ -13,11 +13,7 @@ import { findChrome, launchChrome } from '../lib/preview/chrome.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '../../assets/images');
 const fontDir = path.join(
-    path.dirname(
-        createRequire(import.meta.url).resolve(
-            '@expo-google-fonts/inter/package.json',
-        ),
-    ),
+    path.dirname(createRequire(import.meta.url).resolve('@expo-google-fonts/inter/package.json')),
     '700Bold',
 );
 
@@ -37,10 +33,7 @@ function encodeRgbPng(size, rgb) {
     header.set([8, 2, 0, 0, 0], 8);
     const rows = Buffer.alloc(size * (size * 3 + 1));
     for (let y = 0; y < size; y++) {
-        rows.set(
-            rgb.subarray(y * size * 3, (y + 1) * size * 3),
-            y * (size * 3 + 1) + 1,
-        );
+        rows.set(rgb.subarray(y * size * 3, (y + 1) * size * 3), y * (size * 3 + 1) + 1);
     }
     return Buffer.concat([
         Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
@@ -88,10 +81,11 @@ try {
     });
     await loaded;
     const evaluate = async expression => {
-        const { result, exceptionDetails } = await cdp.send(
-            'Runtime.evaluate',
-            { expression, returnByValue: true, awaitPromise: true },
-        );
+        const { result, exceptionDetails } = await cdp.send('Runtime.evaluate', {
+            expression,
+            returnByValue: true,
+            awaitPromise: true,
+        });
         if (exceptionDetails) {
             throw new Error(`Page script failed: ${exceptionDetails.text}`);
         }
@@ -100,16 +94,12 @@ try {
     await evaluate('window.ready');
     fs.mkdirSync(outDir, { recursive: true });
     for (const [kind, variant, name] of jobs) {
-        const { dataUrl, pixels, far } = await evaluate(
-            `render('${kind}', '${VARIANT[variant]}')`,
-        );
+        const { dataUrl, pixels, far } = await evaluate(`render('${kind}', '${VARIANT[variant]}')`);
         const bytes = pixels
             ? encodeRgbPng(1024, Buffer.from(pixels, 'base64'))
             : Buffer.from(dataUrl.split(',')[1], 'base64');
         fs.writeFileSync(path.join(outDir, name), bytes);
-        console.log(
-            `${name} ${bytes.length} bytes, farthest point ${far.toFixed(1)} px`,
-        );
+        console.log(`${name} ${bytes.length} bytes, farthest point ${far.toFixed(1)} px`);
     }
 } finally {
     cdp?.close();

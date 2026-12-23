@@ -5,14 +5,14 @@ import { Button } from '@/shared/ui/button';
 import { DismissButton } from './dismiss-button';
 import { OutlineButton } from './outline-button';
 
-type AuthGateActionsProps = {
+interface AuthGateActionsProps {
     signUpLabel: string;
     signInLabel: string;
     dismissLabel: string;
     onSignUp?: () => void;
     onSignIn?: () => void;
     onDismiss: () => void;
-};
+}
 
 export function AuthGateActions({
     signUpLabel,
@@ -29,9 +29,7 @@ export function AuthGateActions({
                     {signUpLabel}
                 </Button>
             ) : null}
-            {onSignIn ? (
-                <OutlineButton label={signInLabel} onPress={onSignIn} />
-            ) : null}
+            {onSignIn ? <OutlineButton label={signInLabel} onPress={onSignIn} /> : null}
             <DismissButton label={dismissLabel} onPress={onDismiss} />
         </View>
     );

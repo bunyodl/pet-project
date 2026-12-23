@@ -9,18 +9,12 @@ import { StatTile } from './stat-tile';
 export function ResultsStats({ standing }: { standing: PenaltyStanding }) {
     return (
         <View className="mx-4 mt-3.5 flex-row gap-2">
-            <StatTile
-                label="Current Score"
-                value={formatXp(standing.totalXp)}
-            />
+            <StatTile label="Current Score" value={formatXp(standing.totalXp)} />
             <StatTile
                 label="Record"
                 value={`${String(standing.wins)}-${String(standing.losses)}`}
             />
-            <StatTile
-                label="Accuracy"
-                value={`${standing.accuracy.toFixed(1)}%`}
-            />
+            <StatTile label="Accuracy" value={`${standing.accuracy.toFixed(1)}%`} />
         </View>
     );
 }

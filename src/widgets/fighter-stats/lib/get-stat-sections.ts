@@ -1,20 +1,10 @@
 import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
 import { END_METHODS, STAT_GROUPS } from '../config/stat-groups';
-import type {
-    FightEndRow,
-    StatSection,
-    StatTile,
-} from '../types/fighter-stats.type';
-import {
-    formatStatNumber,
-    parseStatNumber,
-    parseStatPercent,
-} from './parse-stat';
+import type { FightEndRow, StatSection, StatTile } from '../types/fighter-stats.type';
+import { formatStatNumber, parseStatNumber, parseStatPercent } from './parse-stat';
 
-export function getStatSections(
-    record: FightingRecordDetailsResponse,
-): StatSection[] {
+export function getStatSections(record: FightingRecordDetailsResponse): StatSection[] {
     return STAT_GROUPS.flatMap(group => {
         const tiles = group.tiles.flatMap<StatTile>(tile => {
             const raw = record[tile.key];
@@ -50,11 +40,11 @@ export function getStatSections(
     });
 }
 
-export function getFightEnds(
-    record: FightingRecordDetailsResponse,
-): FightEndRow[] {
+export function getFightEnds(record: FightingRecordDetailsResponse): FightEndRow[] {
     const { stats } = record;
-    if (!stats) return [];
+    if (!stats) {
+        return [];
+    }
 
     const sides = [
         {

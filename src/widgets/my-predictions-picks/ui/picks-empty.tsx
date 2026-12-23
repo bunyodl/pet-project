@@ -11,11 +11,11 @@ import type { PicksTab } from '../types/pick-row.type';
 import { PicksError } from './picks-error';
 import { RowSkeleton } from './row-skeleton';
 
-type PicksEmptyProps = {
+interface PicksEmptyProps {
     tab: PicksTab;
     status: 'loading' | 'error' | 'offline' | 'ready';
     onRetry: () => void;
-};
+}
 
 export function PicksEmpty({ tab, status, onRetry }: PicksEmptyProps) {
     const router = useRouter();
@@ -39,9 +39,7 @@ export function PicksEmpty({ tab, status, onRetry }: PicksEmptyProps) {
                 title="No Active Picks"
                 message="Pick a bout on any upcoming card."
             >
-                <Button onPress={() => router.push(routes.eventsHub)}>
-                    Browse Events
-                </Button>
+                <Button onPress={() => router.push(routes.eventsHub)}>Browse Events</Button>
             </EmptyState>
         );
     }

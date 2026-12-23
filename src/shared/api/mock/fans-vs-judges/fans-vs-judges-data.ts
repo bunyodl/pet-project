@@ -57,10 +57,7 @@ const CARD_PERCENTS = [38, 23, 9, 21, 9] as const;
 
 const EVEN_ROUND = score(10, 10);
 
-function judgeRoundCards(
-    roundCount: number,
-    totals: readonly CardScore[],
-): CardScore[][] {
+function judgeRoundCards(roundCount: number, totals: readonly CardScore[]): CardScore[][] {
     return totals.map((total, judge) => {
         const cards = Array.from(
             { length: roundCount - 1 },
@@ -70,17 +67,11 @@ function judgeRoundCards(
             (sum, card) => score(sum.left + card.left, sum.right + card.right),
             score(0, 0),
         );
-        return [
-            ...cards,
-            score(total.left - used.left, total.right - used.right),
-        ];
+        return [...cards, score(total.left - used.left, total.right - used.right)];
     });
 }
 
-function seedRounds(
-    roundCount: number,
-    judges: readonly CardScore[],
-): FansVsJudgesRound[] {
+function seedRounds(roundCount: number, judges: readonly CardScore[]): FansVsJudgesRound[] {
     const judgeCards = judgeRoundCards(roundCount, judges);
     return Array.from({ length: roundCount }, (_, index) => {
         const seed = ROUND_SEEDS[index % ROUND_SEEDS.length] ?? ROUND_SEEDS[0];
@@ -108,16 +99,17 @@ function seedCards(top: CardScore): FanCardShare[] {
 }
 
 function findSwingRound(rounds: readonly FansVsJudgesRound[]): number | null {
-    if (rounds.length < 2) return null;
-    const gap = ({ fans }: FansVsJudgesRound) =>
-        Math.abs(fans.leftPercent - fans.rightPercent);
-    return rounds.reduce((closest, round) =>
-        gap(round) < gap(closest) ? round : closest,
-    ).round;
+    if (rounds.length < 2) {
+        return null;
+    }
+    const gap = ({ fans }: FansVsJudgesRound) => Math.abs(fans.leftPercent - fans.rightPercent);
+    return rounds.reduce((closest, round) => (gap(round) < gap(closest) ? round : closest)).round;
 }
 
 function controversyOf(winnerPercent: number): Controversy {
-    if (winnerPercent >= LOW_CONTROVERSY_PERCENT) return 'low';
+    if (winnerPercent >= LOW_CONTROVERSY_PERCENT) {
+        return 'low';
+    }
     return winnerPercent >= MEDIUM_CONTROVERSY_PERCENT ? 'medium' : 'high';
 }
 

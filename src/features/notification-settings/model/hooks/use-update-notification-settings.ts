@@ -14,13 +14,12 @@ export function useUpdateNotificationSettings() {
     const queryKey = notificationSettingsQueryKeys.detail(ownerId);
 
     return useMutation({
-        mutationFn: (patch: Patch) =>
-            updateNotificationSettings(ownerId, patch),
+        mutationFn: (patch: Patch) => updateNotificationSettings(ownerId, patch),
         onMutate: patch => {
-            const previous =
-                queryClient.getQueryData<NotificationSettings>(queryKey);
-            if (previous)
+            const previous = queryClient.getQueryData<NotificationSettings>(queryKey);
+            if (previous) {
                 queryClient.setQueryData(queryKey, { ...previous, ...patch });
+            }
             return { previous };
         },
         onError: (_error, _patch, context) => {

@@ -7,11 +7,7 @@ import type { ScreenGate } from './screen-gate';
 
 export function renderGatedScreens(gates: ScreenGate[]) {
     return gates.map(({ flag, screens }) => (
-        <Stack.Protected
-            key={flag}
-            guard={isFeatureEnabled(flag)}
-            redirectTo={routes.home}
-        >
+        <Stack.Protected key={flag} guard={isFeatureEnabled(flag)} redirectTo={routes.home}>
             {screens.map(name => (
                 <Stack.Screen key={name} name={name} />
             ))}

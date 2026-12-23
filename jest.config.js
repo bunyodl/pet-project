@@ -37,10 +37,7 @@ const config = {
     setupFiles: ['<rootDir>/src/tests/jest.setup.ts'],
     setupFilesAfterEnv: ['<rootDir>/src/tests/jest.setup-after-env.ts'],
     roots: ['<rootDir>/src'],
-    testMatch: [
-        '<rootDir>/src/tests/**/*.spec.ts',
-        '<rootDir>/src/tests/**/*.spec.tsx',
-    ],
+    testMatch: ['<rootDir>/src/tests/**/*.spec.ts', '<rootDir>/src/tests/**/*.spec.tsx'],
     // The native render check has its own config (jest.native.config.js).
     testPathIgnorePatterns: ['/node_modules/', '<rootDir>/src/tests/native/'],
     moduleNameMapper: {

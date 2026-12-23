@@ -4,9 +4,9 @@ import { Text } from '@/shared/ui/text';
 
 import { LockedRoundRow } from './locked-round-row';
 
-type ScorecardBeforeProps = {
+interface ScorecardBeforeProps {
     roundCount: number;
-};
+}
 
 export function ScorecardBefore({ roundCount }: ScorecardBeforeProps) {
     const rounds = Array.from({ length: roundCount }, (_, index) => index + 1);
@@ -22,11 +22,7 @@ export function ScorecardBefore({ roundCount }: ScorecardBeforeProps) {
                 }
             </Text>
             {rounds.map(round => (
-                <LockedRoundRow
-                    key={round}
-                    round={round}
-                    caption="Opens when it ends"
-                />
+                <LockedRoundRow key={round} round={round} caption="Opens when it ends" />
             ))}
         </View>
     );

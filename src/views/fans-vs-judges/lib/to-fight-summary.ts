@@ -14,9 +14,7 @@ function parseRoundCount(rounds: string | null): number | null {
     return count > 0 ? count : null;
 }
 
-export function toFightSummary(
-    fight: GetEventFightResponse['fight'],
-): FightSummary | null {
+export function toFightSummary(fight: GetEventFightResponse['fight']): FightSummary | null {
     const roundCount = parseRoundCount(fight.rounds);
     const winner =
         fight.winnerId === fight.fighter1.id
@@ -29,9 +27,6 @@ export function toFightSummary(
     }
     return {
         request: { fightId: fight.id, roundCount, winner },
-        fighterNames: [
-            lastName(fight.fighter1.fullName),
-            lastName(fight.fighter2.fullName),
-        ],
+        fighterNames: [lastName(fight.fighter1.fullName), lastName(fight.fighter2.fullName)],
     };
 }

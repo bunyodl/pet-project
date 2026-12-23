@@ -1,7 +1,11 @@
 import type { UpdateProfileSettingsMutationInput } from '../model/hooks/use-update-profile-settings-mutation';
 import type { ProfileSettingsFormData } from '../model/schemas/profile-settings.schema';
 
-type DirtyFields = { name?: unknown; username?: unknown; avatar?: unknown };
+interface DirtyFields {
+    name?: unknown;
+    username?: unknown;
+    avatar?: unknown;
+}
 
 export function toUpdatePayload(
     dirty: DirtyFields,

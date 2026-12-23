@@ -7,9 +7,7 @@ import type {
     GetOrganizationDetailsResponse,
 } from './contracts/get-organization-details.contract';
 
-export async function getOrganizationDetails({
-    organizationSlug,
-}: GetOrganizationDetailsRequest) {
+export async function getOrganizationDetails({ organizationSlug }: GetOrganizationDetailsRequest) {
     return apiClient<APIResponse<GetOrganizationDetailsResponse>>(
         `/organizations/${encodePathSegment(organizationSlug)}/details`,
         { method: 'GET' },

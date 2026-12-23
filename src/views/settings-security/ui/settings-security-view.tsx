@@ -22,10 +22,7 @@ export function SettingsSecurityView() {
                     <SecurityHeader />
                     {user ? (
                         <View className="gap-5.5">
-                            <AccountGroup
-                                email={user.email}
-                                verified={user.emailVerified}
-                            />
+                            <AccountGroup email={user.email} verified={user.emailVerified} />
                             <SignInGroup />
                             <ConnectedAccountsGroup />
                             <SessionsGroup />

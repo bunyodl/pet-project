@@ -33,11 +33,7 @@ function Caption({ text }: { text: string }) {
 }
 
 function Row({ children }: { children: ReactNode }) {
-    return (
-        <View className="flex-row flex-wrap items-center gap-3">
-            {children}
-        </View>
-    );
+    return <View className="flex-row flex-wrap items-center gap-3">{children}</View>;
 }
 
 function Buttons() {
@@ -89,18 +85,10 @@ function Buttons() {
                 <Button loading={loading} onPress={() => setLoading(v => !v)}>
                     Set Reminder
                 </Button>
-                <Button
-                    variant="ink"
-                    loading={loading}
-                    onPress={() => setLoading(v => !v)}
-                >
+                <Button variant="ink" loading={loading} onPress={() => setLoading(v => !v)}>
                     Sign In
                 </Button>
-                <Button
-                    variant="outline"
-                    loading={loading}
-                    onPress={() => setLoading(v => !v)}
-                >
+                <Button variant="outline" loading={loading} onPress={() => setLoading(v => !v)}>
                     Copy
                 </Button>
             </Row>
@@ -183,12 +171,7 @@ function IconButtons() {
                     pressed={saved}
                     onPress={() => setSaved(v => !v)}
                 />
-                <IconButton
-                    icon={Bookmark}
-                    label="Remove from saved"
-                    variant="saved"
-                    pressed
-                />
+                <IconButton icon={Bookmark} label="Remove from saved" variant="saved" pressed />
             </View>
         </Section>
     );

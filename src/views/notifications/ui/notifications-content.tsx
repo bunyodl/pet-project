@@ -9,12 +9,12 @@ import { EmptyState } from '@/shared/ui/empty-state';
 import { FeedGroupSection } from './feed-group-section';
 import { NotificationsSkeleton } from './notifications-skeleton';
 
-type NotificationsContentProps = {
+interface NotificationsContentProps {
     status: 'ready' | 'error' | 'loading';
     groups: FeedGroup[];
     onOpen: (item: FeedRowItem) => void;
     onRetry: () => void;
-};
+}
 
 export function NotificationsContent({
     status,
@@ -22,7 +22,9 @@ export function NotificationsContent({
     onOpen,
     onRetry,
 }: NotificationsContentProps) {
-    if (status === 'loading') return <NotificationsSkeleton />;
+    if (status === 'loading') {
+        return <NotificationsSkeleton />;
+    }
     if (status === 'error') {
         return (
             <EmptyState
@@ -49,11 +51,7 @@ export function NotificationsContent({
     return (
         <View>
             {groups.map(group => (
-                <FeedGroupSection
-                    key={group.name}
-                    group={group}
-                    onOpen={onOpen}
-                />
+                <FeedGroupSection key={group.name} group={group} onOpen={onOpen} />
             ))}
         </View>
     );

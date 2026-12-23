@@ -11,8 +11,12 @@ export function getRoundScoringPhase({
     forcePhase,
     now,
 }: RoundScoringRequest): RoundScoringPhase {
-    if (forcePhase) return forcePhase;
-    if (eventFinished) return 'after';
+    if (forcePhase) {
+        return forcePhase;
+    }
+    if (eventFinished) {
+        return 'after';
+    }
     if (startsAt !== null && Math.abs(startsAt - now) <= LIVE_WINDOW_MS) {
         return 'live';
     }

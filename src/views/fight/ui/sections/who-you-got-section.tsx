@@ -19,11 +19,11 @@ export function WhoYouGotSection({ data }: { data: FightScreenData }) {
     const { settings } = usePredictionSettings();
     const { fight, event, phase, now, stats } = data;
 
-    if (!enabled || event?.predictionsEnabled === false) return null;
+    if (!enabled || event?.predictionsEnabled === false) {
+        return null;
+    }
 
-    const lockDate = event
-        ? getPredictionLockDate(event.startsAt, event.time)
-        : null;
+    const lockDate = event ? getPredictionLockDate(event.startsAt, event.time) : null;
     const lockAt = lockDate?.getTime() ?? null;
     const canPredict =
         event?.predictionsEnabled === true &&

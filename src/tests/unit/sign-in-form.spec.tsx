@@ -20,10 +20,7 @@ jest.mock('@/entities/user/model/hooks/use-leave-auth-flow', () => ({
 }));
 
 const SUCCESS = jsonFixture('user/auth-sign-in-email/success');
-const INVALID = jsonFixture(
-    'user/auth-sign-in-email/error-invalid-credentials',
-    401,
-);
+const INVALID = jsonFixture('user/auth-sign-in-email/error-invalid-credentials', 401);
 
 let client: QueryClient | undefined;
 
@@ -32,14 +29,8 @@ async function render(ui: ReactElement) {
 }
 
 async function fillAndSubmit() {
-    await fireEvent.changeText(
-        screen.getByLabelText('Email'),
-        'ace@example.com',
-    );
-    await fireEvent.changeText(
-        screen.getByLabelText('Password'),
-        'made-up-password',
-    );
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'ace@example.com');
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'made-up-password');
     await fireEvent.press(screen.getByText('Sign In'));
 }
 
@@ -58,12 +49,8 @@ describe('SignInForm', () => {
 
         await fillAndSubmit();
 
-        expect(
-            await screen.findByText('Invalid email or password'),
-        ).toBeTruthy();
-        expect(screen.getByLabelText('Email').props.value).toBe(
-            'ace@example.com',
-        );
+        expect(await screen.findByText('Invalid email or password')).toBeTruthy();
+        expect(screen.getByLabelText('Email').props.value).toBe('ace@example.com');
         expect(screen.getByLabelText('Password').props.value).toBe('');
         expect(mockLeave).not.toHaveBeenCalled();
     });
@@ -75,9 +62,7 @@ describe('SignInForm', () => {
 
         await fillAndSubmit();
 
-        await waitFor(() =>
-            expect(mockLeave).toHaveBeenCalledWith('/events/ufc-300'),
-        );
+        await waitFor(() => expect(mockLeave).toHaveBeenCalledWith('/events/ufc-300'));
     });
 
     it('sends an external return path home', async () => {

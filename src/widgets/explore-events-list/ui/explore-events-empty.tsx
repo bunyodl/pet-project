@@ -5,15 +5,12 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 
-type ExploreEventsEmptyProps = {
+interface ExploreEventsEmptyProps {
     errorMessage: string | null;
     onRetry: () => void;
-};
+}
 
-export function ExploreEventsEmpty({
-    errorMessage,
-    onRetry,
-}: ExploreEventsEmptyProps) {
+export function ExploreEventsEmpty({ errorMessage, onRetry }: ExploreEventsEmptyProps) {
     if (errorMessage) {
         return (
             <View className="px-4 pt-5.5">
@@ -21,12 +18,7 @@ export function ExploreEventsEmpty({
                     variant="error"
                     message={errorMessage}
                     action={
-                        <Button
-                            variant="white"
-                            size="sm"
-                            shape="pill"
-                            onPress={onRetry}
-                        >
+                        <Button variant="white" size="sm" shape="pill" onPress={onRetry}>
                             Retry
                         </Button>
                     }

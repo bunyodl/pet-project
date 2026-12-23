@@ -17,10 +17,7 @@ function found() {
     const budget = {};
     const offences = {};
     for (const file of scopedFiles(root)) {
-        const blocks = listComments(
-            file,
-            fs.readFileSync(path.join(root, file), 'utf8'),
-        );
+        const blocks = listComments(file, fs.readFileSync(path.join(root, file), 'utf8'));
         const counted = blocks.filter(countsForBudget).length;
         if (counted > 0) {
             budget[file] = counted;
@@ -38,18 +35,14 @@ function refresh(name, now) {
     const old = JSON.parse(fs.readFileSync(listFile, 'utf8'));
     const next = {};
     let refused = 0;
-    for (const key of [
-        ...new Set([...Object.keys(old), ...Object.keys(now)]),
-    ].sort()) {
+    for (const key of [...new Set([...Object.keys(old), ...Object.keys(now)])].sort()) {
         const was = old[key];
         const count = now[key] ?? 0;
         if (was === undefined) {
             console.log(`${name}: new ${key} = ${count}`);
             next[key] = count;
         } else if (count > was) {
-            console.log(
-                `${name}: NOT RAISED ${key} stays ${was}, code has ${count}`,
-            );
+            console.log(`${name}: NOT RAISED ${key} stays ${was}, code has ${count}`);
             next[key] = was;
             refused++;
         } else {
@@ -67,8 +60,7 @@ function refresh(name, now) {
 
 const now = found();
 const refused =
-    refresh('comment-budget.json', now.budget) +
-    refresh('comment-offenders.json', now.offences);
+    refresh('comment-budget.json', now.budget) + refresh('comment-offenders.json', now.offences);
 console.log(
     refused > 0
         ? `${refused} entr${refused === 1 ? 'y' : 'ies'} not raised: the spec will fail until the comments go.`

@@ -1,9 +1,9 @@
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 
-type RecentResultsErrorProps = {
+interface RecentResultsErrorProps {
     onRetry: () => void;
-};
+}
 
 export function RecentResultsError({ onRetry }: RecentResultsErrorProps) {
     return (

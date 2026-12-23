@@ -6,11 +6,7 @@ import { Button, type ButtonProps } from '@/shared/ui/button';
 
 type AlertDialogActionProps = ButtonProps & { closeOnPress?: boolean };
 
-function AlertDialogAction({
-    className,
-    closeOnPress = true,
-    ...props
-}: AlertDialogActionProps) {
+function AlertDialogAction({ className, closeOnPress = true, ...props }: AlertDialogActionProps) {
     const { variant, destructive } = useAlertDialogLook();
     const designed = variant === 'designed';
     const button = (
@@ -23,9 +19,7 @@ function AlertDialogAction({
     );
 
     return closeOnPress ? (
-        <AlertDialogPrimitive.Action asChild>
-            {button}
-        </AlertDialogPrimitive.Action>
+        <AlertDialogPrimitive.Action asChild>{button}</AlertDialogPrimitive.Action>
     ) : (
         button
     );
@@ -40,10 +34,7 @@ function AlertDialogCancel({ className, ...props }: ButtonProps) {
                 variant="outline"
                 size="xl"
                 shape={designed ? 'default' : undefined}
-                className={cn(
-                    designed ? 'w-full rounded-lg' : 'flex-1',
-                    className,
-                )}
+                className={cn(designed ? 'w-full rounded-lg' : 'flex-1', className)}
                 textClassName={designed ? 'text-body font-medium' : undefined}
                 {...props}
             />

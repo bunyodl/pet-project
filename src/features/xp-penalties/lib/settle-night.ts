@@ -4,7 +4,11 @@ import type { NightPickInput, SettledPick } from '../types/settled-pick.type';
 import { applyWrongPick } from './apply-wrong-pick';
 import { penaltyForTier } from './penalty-for-tier';
 
-type Night<T> = { picks: readonly T[]; xpBefore: number; tier: PredictionTier };
+interface Night<T> {
+    picks: readonly T[];
+    xpBefore: number;
+    tier: PredictionTier;
+}
 
 export function settleNight<T extends NightPickInput>({
     picks,
@@ -13,7 +17,9 @@ export function settleNight<T extends NightPickInput>({
 }: Night<T>): (T & SettledPick)[] {
     let xp = xpBefore;
     const costs = picks.map(({ outcome, underdog }) => {
-        if (outcome !== 'wrong') return 0;
+        if (outcome !== 'wrong') {
+            return 0;
+        }
         const next = applyWrongPick({ xp, tier, underdog });
         const cost = xp - next;
         xp = next;
@@ -25,11 +31,7 @@ export function settleNight<T extends NightPickInput>({
         return {
             ...item,
             xpChange: wrong ? -cost : item.xpEarned,
-            floorProtected:
-                wrong &&
-                !item.underdog &&
-                cost === 0 &&
-                penaltyForTier(tier) > 0,
+            floorProtected: wrong && !item.underdog && cost === 0 && penaltyForTier(tier) > 0,
         };
     });
 }

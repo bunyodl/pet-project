@@ -26,13 +26,13 @@ export function useTurnOnAnnouncements() {
     const { data: user } = useGetCurrentUser();
 
     return async function turnOn(slug: string): Promise<void> {
-        if (!user) return;
+        if (!user) {
+            return;
+        }
         const current = await queryClient.ensureQueryData(followQuery(user.id));
-        await saveFollowState(
-            queryClient,
-            user.id,
-            setNotifyOnAnnounce(current, slug),
-        );
-        if (await neverAsked()) router.push(routes.notifPrime);
+        await saveFollowState(queryClient, user.id, setNotifyOnAnnounce(current, slug));
+        if (await neverAsked()) {
+            router.push(routes.notifPrime);
+        }
     };
 }

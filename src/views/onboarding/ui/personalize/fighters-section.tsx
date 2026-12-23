@@ -7,17 +7,13 @@ import { SectionTitle } from '@/views/onboarding/ui/personalize/section-title';
 
 import type { PersonalizeOption } from '@/shared/api/mock/personalize/personalize';
 
-type FightersSectionProps = {
+interface FightersSectionProps {
     fighters: PersonalizeOption[];
     selected: string[];
     onToggle: (id: string) => void;
-};
+}
 
-export function FightersSection({
-    fighters,
-    selected,
-    onToggle,
-}: FightersSectionProps) {
+export function FightersSection({ fighters, selected, onToggle }: FightersSectionProps) {
     return (
         <View className="gap-3">
             <SectionTitle title="Fighters" />

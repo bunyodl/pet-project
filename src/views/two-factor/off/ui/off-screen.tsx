@@ -57,11 +57,7 @@ export function OffScreen() {
                 backup={backup}
                 onToggleBackup={toggleBackup}
                 error={
-                    wrong
-                        ? backup
-                            ? WRONG_BACKUP_CODE_MESSAGE
-                            : WRONG_CODE_MESSAGE
-                        : undefined
+                    wrong ? (backup ? WRONG_BACKUP_CODE_MESSAGE : WRONG_CODE_MESSAGE) : undefined
                 }
             />
         </StepScreen>

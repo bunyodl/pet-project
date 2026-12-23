@@ -15,8 +15,7 @@ const COPY = {
     agreed: 'Agreed with the judges',
     tenEight: 'Gave a 10-8',
     percent: (value: number) => `${value}%`,
-    robberies: (count: number) =>
-        `${count} robbery ${count === 1 ? 'call' : 'calls'}`,
+    robberies: (count: number) => `${count} robbery ${count === 1 ? 'call' : 'calls'}`,
     robberyBody: 'You scored it the other way, and most fans agreed with you.',
 };
 
@@ -40,9 +39,7 @@ export function SlideScorecards({ year }: WrappedSlideProps) {
                         <Text className="font-display text-on-dark leading-numeral text-[64px]">
                             {String(count.value)}
                         </Text>
-                        <Text className="text-body text-on-dark-muted">
-                            {count.label}
-                        </Text>
+                        <Text className="text-body text-on-dark-muted">{count.label}</Text>
                     </View>
                 ))}
             </WrappedEntrance>
@@ -50,9 +47,7 @@ export function SlideScorecards({ year }: WrappedSlideProps) {
                 {bars.map(bar => (
                     <View key={bar.label} className="gap-1.5">
                         <View className="flex-row justify-between gap-3">
-                            <Text className="text-body-sm font-semibold">
-                                {bar.label}
-                            </Text>
+                            <Text className="text-body-sm font-semibold">{bar.label}</Text>
                             <Text className="text-body-sm text-on-dark-muted">
                                 {COPY.percent(bar.value)}
                             </Text>
@@ -68,9 +63,7 @@ export function SlideScorecards({ year }: WrappedSlideProps) {
                             <Text className="text-body-lg font-bold">
                                 {COPY.robberies(cards.robberyCalls)}
                             </Text>
-                            <Text className="text-caption text-on-dark/72">
-                                {COPY.robberyBody}
-                            </Text>
+                            <Text className="text-caption text-on-dark/72">{COPY.robberyBody}</Text>
                         </View>
                         <Text className="font-display text-gold-bright leading-numeral text-[34px]">
                             {String(cards.robberyCalls)}

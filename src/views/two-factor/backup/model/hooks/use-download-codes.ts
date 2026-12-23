@@ -22,7 +22,9 @@ export function useDownloadCodes() {
         } catch {
             showToast({ message: 'Couldn’t save the file', tone: 'loss' });
         } finally {
-            if (file.exists) file.delete();
+            if (file.exists) {
+                file.delete();
+            }
         }
     };
 }

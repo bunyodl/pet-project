@@ -6,10 +6,10 @@ import { Text } from '@/shared/ui/text';
 import type { SearchResult } from '../types/search-result.type';
 import { SearchResultLeading } from './search-result-leading';
 
-type SearchResultRowProps = {
+interface SearchResultRowProps {
     result: SearchResult;
     onOpen: () => void;
-};
+}
 
 export function SearchResultRow({ result, onOpen }: SearchResultRowProps) {
     return (
@@ -20,17 +20,11 @@ export function SearchResultRow({ result, onOpen }: SearchResultRowProps) {
             >
                 <SearchResultLeading result={result} />
                 <View className="min-w-0 flex-1 gap-0.5">
-                    <Text
-                        numberOfLines={1}
-                        className="text-body text-ink font-semibold"
-                    >
+                    <Text numberOfLines={1} className="text-body text-ink font-semibold">
                         {result.title}
                     </Text>
                     {result.subtitle ? (
-                        <Text
-                            numberOfLines={1}
-                            className="text-caption text-text-muted"
-                        >
+                        <Text numberOfLines={1} className="text-caption text-text-muted">
                             {result.subtitle}
                         </Text>
                     ) : null}

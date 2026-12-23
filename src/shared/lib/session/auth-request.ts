@@ -27,7 +27,9 @@ export async function authRequest<T>(
     const epoch = getSessionEpoch();
 
     const cookie = await getSessionCookie();
-    if (cookie) headers.set('Cookie', cookie);
+    if (cookie) {
+        headers.set('Cookie', cookie);
+    }
     if (method === 'POST') {
         headers.set('Content-Type', 'application/json');
         headers.set('Origin', env.EXPO_PUBLIC_WEB_ORIGIN);
@@ -36,27 +38,27 @@ export async function authRequest<T>(
     const response = await sessionFetch(`${AUTH_URL}${path}`, {
         method,
         headers,
-        body:
-            method === 'POST' ? JSON.stringify(options.body ?? {}) : undefined,
+        body: method === 'POST' ? JSON.stringify(options.body ?? {}) : undefined,
         // The platform cookie jar stays out; the session cookie is sent by hand.
         credentials: 'omit',
     });
 
     const change = readSessionCookieChange(response.headers);
-    if (change.kind === 'set')
+    if (change.kind === 'set') {
         await setSessionCookie(change.cookie, { sinceEpoch: epoch });
-    if (change.kind === 'cleared') await endSession();
+    }
+    if (change.kind === 'cleared') {
+        await endSession();
+    }
 
     const { json, error } = await readAuthResponse(response);
-    if (error) return { data: null, error };
+    if (error) {
+        return { data: null, error };
+    }
     return { data: json as T, error: null };
 }
 
-export function authPost<T>(
-    path: string,
-    body: unknown,
-    options?: CallOptions,
-) {
+export function authPost<T>(path: string, body: unknown, options?: CallOptions) {
     return authRequest<T>(path, {
         method: 'POST',
         body,

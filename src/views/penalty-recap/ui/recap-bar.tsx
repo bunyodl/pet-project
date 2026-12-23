@@ -3,7 +3,10 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { BAR_FILL } from '../config/recap-motion';
 
-type RecapBarProps = { fromPercent: number; toPercent: number };
+interface RecapBarProps {
+    fromPercent: number;
+    toPercent: number;
+}
 
 export function RecapBar({ fromPercent, toPercent }: RecapBarProps) {
     const reduced = useReducedMotion();

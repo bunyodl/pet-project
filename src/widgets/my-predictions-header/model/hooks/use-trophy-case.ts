@@ -19,7 +19,9 @@ export function useTrophyCase() {
         meta: { persist: false },
     });
 
-    if (!enabled || data === undefined) return null;
+    if (!enabled || data === undefined) {
+        return null;
+    }
 
     return {
         trophies: selectTrophyCase(data, pins),

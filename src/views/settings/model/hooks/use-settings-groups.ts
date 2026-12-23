@@ -24,11 +24,7 @@ export function useSettingsGroups() {
     const unitPreference = useUnitPreference();
     const { data: offlineSize } = useOfflineDataSize();
 
-    const notificationsValue = notifications
-        ? notifications.push
-            ? 'On'
-            : 'Off'
-        : undefined;
+    const notificationsValue = notifications ? (notifications.push ? 'On' : 'Off') : undefined;
 
     return buildSettingsGroups({
         signedIn: Boolean(user),
@@ -36,9 +32,7 @@ export function useSettingsGroups() {
         userName: user?.name,
         notificationsValue,
         unitsValue: UNIT_PREFERENCE_NAMES[unitPreference],
-        offlineDataValue: offlineSize
-            ? formatMegabytes(offlineSize.totalBytes)
-            : undefined,
+        offlineDataValue: offlineSize ? formatMegabytes(offlineSize.totalBytes) : undefined,
         onNeedsConnection: showNeedsConnection,
     });
 }

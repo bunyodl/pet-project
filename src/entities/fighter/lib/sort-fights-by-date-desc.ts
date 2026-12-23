@@ -2,8 +2,8 @@ import type { FightingRecordFightResponse } from '@/shared/types/fight/fighting-
 
 import { compareDateOnly } from './compare-date-only';
 
-export function sortFightsByDateDesc<
-    T extends Pick<FightingRecordFightResponse, 'date'>,
->(fights: T[]): T[] {
+export function sortFightsByDateDesc<T extends Pick<FightingRecordFightResponse, 'date'>>(
+    fights: T[],
+): T[] {
     return [...fights].sort((a, b) => compareDateOnly(b.date, a.date));
 }

@@ -1,27 +1,21 @@
-import type {
-    FightHeaderFighter,
-    FightHeaderProps,
-} from '@/widgets/fight-header';
+import type { FightHeaderFighter, FightHeaderProps } from '@/widgets/fight-header';
 
 import type { EventDetailsResponse } from '@/entities/event';
 
 import { routes } from '@/shared/config/routes';
 
 import type { FightPhase } from '../types/fight-phase.type';
-import type {
-    FightRecord,
-    FightRecordFighter,
-} from '../types/fight-record.type';
+import type { FightRecord, FightRecordFighter } from '../types/fight-record.type';
 import { buildHeaderStatus } from './build-header-status';
 import { buildTagLine } from './build-tag-line';
 import { findEventFight } from './find-event-fight';
 import { formatFighterRecord } from './format-fighter-record';
 
-type BuildHeaderPropsParams = {
+interface BuildHeaderPropsParams {
     fight: FightRecord;
     event: EventDetailsResponse | undefined;
     phase: FightPhase;
-};
+}
 
 function toHeaderFighter(
     fighter: FightRecordFighter,

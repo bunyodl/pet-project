@@ -5,12 +5,8 @@ import {
 
 describe('resolveNotificationPath', () => {
     it('returns the in-app route for an in-app path', () => {
-        expect(resolveNotificationPath({ url: '/events/ufc-300' })).toBe(
-            '/events/ufc-300',
-        );
-        expect(resolveNotificationPath({ url: '/recap/ufc-300/' })).toBe(
-            '/recap/ufc-300',
-        );
+        expect(resolveNotificationPath({ url: '/events/ufc-300' })).toBe('/events/ufc-300');
+        expect(resolveNotificationPath({ url: '/recap/ufc-300/' })).toBe('/recap/ufc-300');
     });
 
     it('rejects external links and paths over the length limit', () => {

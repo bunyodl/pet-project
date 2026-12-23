@@ -2,9 +2,7 @@ import type { GetEventFightResponse } from '@/entities/event';
 
 import type { FansVsJudgesRequest } from '@/shared/api/mock/fans-vs-judges/fans-vs-judges';
 
-export function toFightRequest(
-    fight: GetEventFightResponse['fight'],
-): FansVsJudgesRequest {
+export function toFightRequest(fight: GetEventFightResponse['fight']): FansVsJudgesRequest {
     const roundCount = Number.parseInt(fight.rounds ?? '', 10);
     return {
         fightId: fight.id,

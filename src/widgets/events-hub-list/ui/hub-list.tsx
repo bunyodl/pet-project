@@ -15,15 +15,17 @@ import { FeaturedCard } from './featured-card';
 import { HubListEmpty } from './hub-list-empty';
 import { MonthHeader } from './month-header';
 
-type HubListProps = {
+interface HubListProps {
     feed: ReturnType<typeof useHubEvents>;
     items: HubItem[];
     mode: 'upcoming' | 'past';
     now: number;
-};
+}
 
 function itemKey(item: HubItem) {
-    if (item.kind === 'month') return `month-${item.label}`;
+    if (item.kind === 'month') {
+        return `month-${item.label}`;
+    }
     return `${item.kind}-${item.event.id}`;
 }
 
@@ -32,7 +34,9 @@ export function HubList({ feed, items, mode, now }: HubListProps) {
     const endReached = useListEndReached(feed);
     const { refreshing, onRefresh } = usePullToRefresh(feed.refetch);
     const retry = () => {
-        if (requireOnline()) feed.refetch();
+        if (requireOnline()) {
+            feed.refetch();
+        }
     };
 
     return (

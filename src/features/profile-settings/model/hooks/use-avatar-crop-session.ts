@@ -51,11 +51,7 @@ export function useAvatarCropSession({
                 onChange(avatar);
                 onBlur?.();
             } catch (error) {
-                toast.error(
-                    error instanceof Error
-                        ? error.message
-                        : PICKER_ERROR_MESSAGE,
-                );
+                toast.error(error instanceof Error ? error.message : PICKER_ERROR_MESSAGE);
             }
         } finally {
             isBusyRef.current = false;

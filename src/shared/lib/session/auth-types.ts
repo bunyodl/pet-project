@@ -6,9 +6,7 @@ export interface AuthClientError {
     status: number;
 }
 
-export type AuthResult<T> =
-    | { data: T; error: null }
-    | { data: null; error: AuthClientError };
+export type AuthResult<T> = { data: T; error: null } | { data: null; error: AuthClientError };
 
 type ApiUser = components['schemas']['User'];
 

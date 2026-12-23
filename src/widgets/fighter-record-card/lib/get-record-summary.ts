@@ -4,21 +4,17 @@ import { METHOD_SEGMENTS } from '../config/record-segments';
 
 export type MethodCount = (typeof METHOD_SEGMENTS)[number] & { count: number };
 
-export type RecordSummary = {
+export interface RecordSummary {
     value: string;
     methods: MethodCount[];
     losses: number;
-};
+}
 
-export function getRecordSummary(
-    record: FightingRecordDetailsResponse,
-): RecordSummary | null {
+export function getRecordSummary(record: FightingRecordDetailsResponse): RecordSummary | null {
     const { stats } = record;
 
     if (!stats) {
-        return record.record
-            ? { value: record.record, methods: [], losses: 0 }
-            : null;
+        return record.record ? { value: record.record, methods: [], losses: 0 } : null;
     }
 
     return {

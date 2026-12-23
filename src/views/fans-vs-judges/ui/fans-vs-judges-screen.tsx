@@ -14,22 +14,26 @@ import { FansVsJudgesPending } from './fans-vs-judges-pending';
 export function FansVsJudgesScreen({ fightId }: { fightId: number }) {
     const { data, error, fetchStatus, refetch } = useGetEventFight(fightId);
 
-    if (!Number.isInteger(fightId)) return <NotFoundView />;
+    if (!Number.isInteger(fightId)) {
+        return <NotFoundView />;
+    }
 
     if (data) {
         const summary = toFightSummary(data.fight);
-        if (!summary) return <Redirect href={routes.fight(String(fightId))} />;
+        if (!summary) {
+            return <Redirect href={routes.fight(String(fightId))} />;
+        }
         return <FansVsJudgesLoaded summary={summary} />;
     }
 
-    if (error && isNotFoundError(error)) return <NotFoundView />;
+    if (error && isNotFoundError(error)) {
+        return <NotFoundView />;
+    }
 
     return (
         <FansVsJudgesPending
             fightId={fightId}
-            failure={
-                error ? 'error' : fetchStatus === 'paused' ? 'offline' : null
-            }
+            failure={error ? 'error' : fetchStatus === 'paused' ? 'offline' : null}
             onRetry={() => void refetch()}
         />
     );

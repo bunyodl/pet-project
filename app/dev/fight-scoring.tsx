@@ -7,10 +7,7 @@ import { FightScorecard } from '@/widgets/fight-scorecard';
 import { usePredictionSettings } from '@/features/prediction-settings';
 import { useScoreRound } from '@/features/score-round';
 
-import type {
-    RoundScoringPhase,
-    SavedRound,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+import type { RoundScoringPhase, SavedRound } from '@/shared/api/mock/round-scoring/round-scoring';
 import { writeRoundCards } from '@/shared/api/mock/round-scoring/round-scoring-store';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { useNow } from '@/shared/hooks/use-now';
@@ -68,17 +65,15 @@ export default function FightScoringScreen() {
                 ))}
                 <Pill
                     variant={settings.scoreBlind ? 'primary' : 'off'}
-                    onPress={() =>
-                        setSetting('scoreBlind', !settings.scoreBlind)
-                    }
+                    onPress={() => setSetting('scoreBlind', !settings.scoreBlind)}
                 >
                     score blind
                 </Pill>
             </View>
             {userId ? null : (
                 <Text className="text-caption text-text-muted px-4">
-                    Signed out: open this through
-                    /dev/preview-session?to=/dev/fight-scoring to keep a card.
+                    Signed out: open this through /dev/preview-session?to=/dev/fight-scoring to keep
+                    a card.
                 </Text>
             )}
             {seeded.data ? (

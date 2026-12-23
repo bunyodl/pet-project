@@ -39,7 +39,9 @@ describe('Apple sign-in', () => {
         jest.mocked(requestAppleCredential).mockReset();
         mockLeave.mockClear();
         jest.mocked(toast.error).mockClear();
-        for (const client of clients.splice(0)) client.clear();
+        for (const client of clients.splice(0)) {
+            client.clear();
+        }
     });
 
     it('posts the identity token once, seeds the session and leaves the flow', async () => {

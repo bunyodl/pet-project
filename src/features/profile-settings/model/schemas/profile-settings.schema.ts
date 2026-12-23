@@ -31,10 +31,7 @@ export const profileSettingsSchema = z.object({
         .string()
         .trim()
         .min(1, 'Display name is required')
-        .max(
-            NAME_MAX_LENGTH,
-            `Display name must be ${NAME_MAX_LENGTH} characters or fewer`,
-        ),
+        .max(NAME_MAX_LENGTH, `Display name must be ${NAME_MAX_LENGTH} characters or fewer`),
     username: usernameSchema,
     city: z.string().trim().max(CITY_MAX_LENGTH),
     bio: z.string().max(BIO_MAX_LENGTH),

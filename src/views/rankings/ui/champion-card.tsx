@@ -11,10 +11,10 @@ import { Text } from '@/shared/ui/text';
 
 import { formatChampionMeta } from '../lib/format-champion-meta';
 
-type ChampionCardProps = {
+interface ChampionCardProps {
     champion: RankingChampion;
     weightClass: string;
-};
+}
 
 export function ChampionCard({ champion, weightClass }: ChampionCardProps) {
     return (
@@ -34,10 +34,7 @@ export function ChampionCard({ champion, weightClass }: ChampionCardProps) {
                     </Avatar>
                     <View className="min-w-0 flex-1 gap-1">
                         <Tag variant="gold" label="Champion" />
-                        <Text
-                            numberOfLines={1}
-                            className="text-section font-semibold"
-                        >
+                        <Text numberOfLines={1} className="text-section font-semibold">
                             {champion.name}
                         </Text>
                         <Text className="text-caption text-on-dark-muted">

@@ -15,7 +15,9 @@ export function TwoFactorRow() {
     const online = useIsOnline();
     const { data: status } = useTwoFactorStatus();
 
-    if (!status) return <SecurityRow label={TWO_FACTOR_LABEL} />;
+    if (!status) {
+        return <SecurityRow label={TWO_FACTOR_LABEL} />;
+    }
     return status.enabled ? (
         <SecurityRow
             label={TWO_FACTOR_LABEL}

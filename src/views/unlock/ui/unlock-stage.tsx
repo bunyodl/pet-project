@@ -12,10 +12,7 @@ export function UnlockStage({ stage }: { stage: UnlockStageData }) {
         <View className="mt-6 h-[260px] w-full items-center justify-center">
             {stage.kind === 'level' ? <LevelStage level={stage.level} /> : null}
             {stage.kind === 'tier' ? (
-                <PromotionStage
-                    tier={stage.tier}
-                    previousTier={stage.previousTier}
-                />
+                <PromotionStage tier={stage.tier} previousTier={stage.previousTier} />
             ) : null}
             {stage.kind === 'achievement' ? (
                 <AchievementBadge

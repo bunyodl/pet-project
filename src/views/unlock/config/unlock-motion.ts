@@ -20,10 +20,7 @@ const RAY_TIP_Y = RAY_CENTER - RAYS.length;
 export const RAY_GEOMETRY = {
     center: RAY_CENTER,
     points: `${RAY_CENTER - RAY_HALF_WIDTH},${RAY_TIP_Y} ${RAY_CENTER + RAY_HALF_WIDTH},${RAY_TIP_Y} ${RAY_CENTER},${RAY_CENTER}`,
-    angles: Array.from(
-        { length: RAYS.count },
-        (_, index) => index * RAYS.stepDeg,
-    ),
+    angles: Array.from({ length: RAYS.count }, (_, index) => index * RAYS.stepDeg),
 };
 
 export const SPIN = {

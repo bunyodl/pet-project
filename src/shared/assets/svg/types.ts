@@ -32,8 +32,6 @@ export function svgAssetProps(
         width: outWidth,
         height: outHeight,
         viewBox,
-        ...(label
-            ? { 'aria-label': label, role: 'img' }
-            : { 'aria-hidden': true }),
+        ...(label ? { 'aria-label': label, role: 'img' } : { 'aria-hidden': true }),
     };
 }

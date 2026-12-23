@@ -1,7 +1,4 @@
-import {
-    getPredictionLockDate,
-    isPredictionsLocked,
-} from '@/entities/prediction';
+import { getPredictionLockDate, isPredictionsLocked } from '@/entities/prediction';
 import {
     type FightPredictionAvailability,
     getFightPredictionAvailability,
@@ -21,9 +18,7 @@ describe('prediction-lock', () => {
     const eventTime = '20:00:00';
 
     it('returns false when event schedule is unknown', () => {
-        expect(isPredictionsLocked({ startsAt: null, eventTime: null })).toBe(
-            false,
-        );
+        expect(isPredictionsLocked({ startsAt: null, eventTime: null })).toBe(false);
         expect(getPredictionLockDate(null, eventTime)).toBeNull();
         expect(getPredictionLockDate('not-a-date', eventTime)).toBeNull();
     });
@@ -86,12 +81,8 @@ describe('prediction-lock', () => {
 
     it('returns read-only message based on availability', () => {
         expect(getPredictionReadOnlyMessage('open')).toBeNull();
-        expect(getPredictionReadOnlyMessage('locked')).toBe(
-            PREDICTION_CLOSED_MESSAGE,
-        );
-        expect(getPredictionReadOnlyMessage('finished')).toBe(
-            PREDICTION_FINISHED_MESSAGE,
-        );
+        expect(getPredictionReadOnlyMessage('locked')).toBe(PREDICTION_CLOSED_MESSAGE);
+        expect(getPredictionReadOnlyMessage('finished')).toBe(PREDICTION_FINISHED_MESSAGE);
     });
 
     it('is open before the lock and locked from it for a pending fight', () => {

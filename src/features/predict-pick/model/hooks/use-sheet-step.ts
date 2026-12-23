@@ -1,10 +1,7 @@
 import { useState } from 'react';
 
 import type { EventDetailsResponse } from '@/entities/event';
-import {
-    getPredictionLockDate,
-    type UserEventPrediction,
-} from '@/entities/prediction';
+import { getPredictionLockDate, type UserEventPrediction } from '@/entities/prediction';
 
 import { routes } from '@/shared/config/routes';
 import { announce } from '@/shared/lib/announce';
@@ -23,7 +20,7 @@ type Step =
     | { kind: 'waiting' }
     | { kind: 'done'; firstPick: boolean; winnerId: number };
 
-type UseSheetStepParams = {
+interface UseSheetStepParams {
     event: EventDetailsResponse;
     fight: FightDetailsResponse;
     user: UserDetails | null | undefined;
@@ -32,7 +29,7 @@ type UseSheetStepParams = {
     returnTo: string | undefined;
     onFightChange: (fightId: number) => void;
     onClose: () => void;
-};
+}
 
 export function useSheetStep({
     event,
@@ -48,8 +45,7 @@ export function useSheetStep({
     const [step, setStep] = useState<Step | null>(null);
     const [sent, setSent] = useState<PendingPick | null>(null);
     const pending = (stored?.fightId === fight.id ? stored : null) ?? sent;
-    const current: Step =
-        step ?? (user && pending ? { kind: 'waiting' } : { kind: 'pick' });
+    const current: Step = step ?? (user && pending ? { kind: 'waiting' } : { kind: 'pick' });
     const { sending, confirm } = useConfirmPendingPick({
         pick: user ? pending : null,
         saved,
@@ -72,17 +68,19 @@ export function useSheetStep({
             fightId: fight.id,
             ...pick,
             savedAt: new Date(Date.now()).toISOString(),
-            lockAt:
-                getPredictionLockDate(event.startsAt, event.time)?.getTime() ??
-                null,
+            lockAt: getPredictionLockDate(event.startsAt, event.time)?.getTime() ?? null,
             returnTo: returnTo ?? String(routes.fight(String(fight.id))),
         });
         setStep({ kind: 'saved', pick });
     }
 
     function pickHandler() {
-        if (user === null) return saveForLater;
-        if (user && pending) return (pick: ReadyPick) => void confirm(pick);
+        if (user === null) {
+            return saveForLater;
+        }
+        if (user && pending) {
+            return (pick: ReadyPick) => void confirm(pick);
+        }
         return undefined;
     }
 

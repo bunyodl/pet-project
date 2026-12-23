@@ -1,13 +1,12 @@
 import type { FollowedItem } from '@/shared/api/mock/follow/follow';
 
-import type {
-    FollowResult,
-    FollowState,
-    FollowTarget,
-} from '../types/follow-state';
+import type { FollowResult, FollowState, FollowTarget } from '../types/follow-state';
 import { followId, isFollowingIn, listOf, withList } from './follow-state';
 
-type ToggleOptions = { online: boolean; now: Date };
+interface ToggleOptions {
+    online: boolean;
+    now: Date;
+}
 
 export function toggleFollow(
     state: FollowState,
@@ -26,14 +25,11 @@ export function toggleFollow(
     };
     const id = followId(kind, slug);
     const others = state.pending.filter(pendingId => pendingId !== id);
-    const askNotify =
-        following && kind === 'organization' && !state.orgPromptSeen;
+    const askNotify = following && kind === 'organization' && !state.orgPromptSeen;
     const next = withList(
         state,
         kind,
-        following
-            ? [item, ...items]
-            : items.filter(existing => existing.slug !== slug),
+        following ? [item, ...items] : items.filter(existing => existing.slug !== slug),
     );
 
     return {

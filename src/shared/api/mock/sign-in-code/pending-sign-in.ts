@@ -4,7 +4,9 @@ let current: PendingSignIn | null = null;
 const listeners = new Set<() => void>();
 
 function emit(): void {
-    for (const listener of listeners) listener();
+    for (const listener of listeners) {
+        listener();
+    }
 }
 
 export function getPendingSignIn(): PendingSignIn | null {

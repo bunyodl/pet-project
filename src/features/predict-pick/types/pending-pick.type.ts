@@ -1,6 +1,6 @@
 import type { PredictedMethod } from '@/entities/prediction';
 
-export type PendingPick = {
+export interface PendingPick {
     eventSlug: string;
     fightId: number;
     winnerId: number;
@@ -8,6 +8,6 @@ export type PendingPick = {
     savedAt: string;
     lockAt: number | null;
     returnTo: string;
-};
+}
 
 export type ApplyPendingResult = 'applied' | 'expired' | 'busy' | 'none';

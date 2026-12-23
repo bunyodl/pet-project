@@ -2,10 +2,10 @@ import { Pressable, View } from 'react-native';
 
 import { Text } from '@/shared/ui/text';
 
-type RoundStatsHiddenProps = {
+interface RoundStatsHiddenProps {
     round: number;
     onShow: () => void;
-};
+}
 
 export function RoundStatsHidden({ round, onShow }: RoundStatsHiddenProps) {
     return (
@@ -20,9 +20,7 @@ export function RoundStatsHidden({ round, onShow }: RoundStatsHiddenProps) {
                 onPress={onShow}
                 className="min-h-10 justify-center active:opacity-70"
             >
-                <Text className="text-body-sm text-primary font-semibold">
-                    Show
-                </Text>
+                <Text className="text-body-sm text-primary font-semibold">Show</Text>
             </Pressable>
         </View>
     );

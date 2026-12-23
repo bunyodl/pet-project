@@ -4,9 +4,7 @@ export interface GoogleIdTokenProvider {
 
 let provider: GoogleIdTokenProvider | null = null;
 
-export function setGoogleIdTokenProvider(
-    next: GoogleIdTokenProvider | null,
-): void {
+export function setGoogleIdTokenProvider(next: GoogleIdTokenProvider | null): void {
     provider = next;
 }
 

@@ -8,7 +8,9 @@ import { TIER_ORDER } from '../config/my-predictions-header-config';
 import { PathMedal } from './path-medal';
 
 function placeOf(index: number, currentIndex: number) {
-    if (index === currentIndex) return 'current';
+    if (index === currentIndex) {
+        return 'current';
+    }
     return index < currentIndex ? 'past' : 'future';
 }
 
@@ -17,19 +19,12 @@ export function YourPath({ tier }: { tier: PredictionTier }) {
 
     return (
         <View className="mx-4 mt-6 gap-3">
-            <Text
-                role="heading"
-                className="text-card-title text-ink font-semibold"
-            >
+            <Text role="heading" className="text-card-title text-ink font-semibold">
                 Your Path
             </Text>
             <View className="flex-row items-end gap-1">
                 {TIER_ORDER.map((name, index) => (
-                    <PathMedal
-                        key={name}
-                        tier={name}
-                        place={placeOf(index, currentIndex)}
-                    />
+                    <PathMedal key={name} tier={name} place={placeOf(index, currentIndex)} />
                 ))}
             </View>
         </View>

@@ -7,14 +7,14 @@ import { showNeedsConnection } from '@/views/settings-security/lib/show-needs-co
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type SecurityRowProps = {
+interface SecurityRowProps {
     label: string;
     description?: string;
     trailing?: ReactNode;
     href?: Href;
     onPress?: () => void;
     offline?: boolean;
-};
+}
 
 export function SecurityRow({
     label,
@@ -46,11 +46,7 @@ export function SecurityRow({
                     </Text>
                 ) : null}
             </View>
-            {offline ? (
-                <Text className="text-body-sm text-text-disabled">Offline</Text>
-            ) : (
-                trailing
-            )}
+            {offline ? <Text className="text-body-sm text-text-disabled">Offline</Text> : trailing}
         </View>
     );
 
@@ -77,11 +73,7 @@ export function SecurityRow({
     }
     if (onPress) {
         return (
-            <Pressable
-                role="button"
-                onPress={onPress}
-                className="active:opacity-70"
-            >
+            <Pressable role="button" onPress={onPress} className="active:opacity-70">
                 {content}
             </Pressable>
         );

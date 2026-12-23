@@ -26,8 +26,7 @@ function createQueryCacheStorage(): StringStorage {
     if (Constants.executionEnvironment === ExecutionEnvironment.StoreClient) {
         return AsyncStorage;
     }
-    const { createMMKV } =
-        require('react-native-mmkv') as typeof import('react-native-mmkv');
+    const { createMMKV } = require('react-native-mmkv') as typeof import('react-native-mmkv');
     return fromMMKV(createMMKV({ id: 'greyball-query-cache' }));
 }
 

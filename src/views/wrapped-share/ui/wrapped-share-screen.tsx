@@ -2,11 +2,7 @@ import { Share } from 'lucide-react-native';
 import { ScrollView, View } from 'react-native';
 
 import { useShareImage } from '@/features/share-card';
-import {
-    useWrappedShareOptions,
-    WrappedSharePreview,
-    type WrappedStory,
-} from '@/features/wrapped';
+import { useWrappedShareOptions, WrappedSharePreview, type WrappedStory } from '@/features/wrapped';
 
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
@@ -43,15 +39,10 @@ export function WrappedShareScreen({ story }: { story: WrappedStory }) {
                             <Text className="text-body text-ink font-semibold">
                                 {COPY.formatTitle}
                             </Text>
-                            <Text className="text-caption text-text-muted">
-                                {COPY.formatBody}
-                            </Text>
+                            <Text className="text-caption text-text-muted">{COPY.formatBody}</Text>
                         </View>
                     </View>
-                    <BackgroundPicker
-                        value={options.background}
-                        onChange={setBackground}
-                    />
+                    <BackgroundPicker value={options.background} onChange={setBackground} />
                     <StatSwitches hidden={options.hidden} onChange={setShown} />
                     <View className="gap-2">
                         <Button
@@ -70,11 +61,7 @@ export function WrappedShareScreen({ story }: { story: WrappedStory }) {
                     </View>
                 </View>
             </ScrollView>
-            <WrappedShareCapture
-                captureRef={image.ref}
-                story={story}
-                options={options}
-            />
+            <WrappedShareCapture captureRef={image.ref} story={story} options={options} />
         </View>
     );
 }

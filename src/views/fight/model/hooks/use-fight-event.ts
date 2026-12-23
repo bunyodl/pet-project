@@ -1,10 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 
-import {
-    eventQueryKeys,
-    type GetEventDetailsResponse,
-    useGetEventDetails,
-} from '@/entities/event';
+import { eventQueryKeys, type GetEventDetailsResponse, useGetEventDetails } from '@/entities/event';
 import { useGetFighterDetails } from '@/entities/fighter';
 
 import { findEventWithFight } from '../../lib/find-event-with-fight';
@@ -34,10 +30,7 @@ export function useFightEvent(fight: FightRecord) {
             : undefined);
     const details = useGetEventDetails(slug ?? '', slug !== undefined);
     const event = details.data?.event ?? cachedEvent;
-    const failed =
-        details.isError ||
-        fighter.isError ||
-        (fighter.isSuccess && slug === undefined);
+    const failed = details.isError || fighter.isError || (fighter.isSuccess && slug === undefined);
 
     return {
         event,

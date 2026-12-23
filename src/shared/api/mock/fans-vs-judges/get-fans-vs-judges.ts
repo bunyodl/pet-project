@@ -6,9 +6,7 @@ import { seedFansVsJudges } from '@/shared/api/mock/fans-vs-judges/fans-vs-judge
 import { withLatency } from '@/shared/api/mock/with-latency';
 import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
 
-export function getFansVsJudges(
-    request: FansVsJudgesRequest,
-): Promise<FansVsJudges> {
+export function getFansVsJudges(request: FansVsJudgesRequest): Promise<FansVsJudges> {
     if (getFeatureSource('fansVsJudges') === 'mock') {
         return withLatency(seedFansVsJudges(request));
     }

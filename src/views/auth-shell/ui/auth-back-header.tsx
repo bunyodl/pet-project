@@ -9,20 +9,16 @@ import { IconButton } from '@/shared/ui/icon-button';
 
 const MIN_TOP_PADDING = 56;
 
-type AuthBackHeaderProps = {
+interface AuthBackHeaderProps {
     right?: ReactNode;
     fallbackHref?: Href;
-};
+}
 
-export function AuthBackHeader({
-    right,
-    fallbackHref = routes.home,
-}: AuthBackHeaderProps) {
+export function AuthBackHeader({ right, fallbackHref = routes.home }: AuthBackHeaderProps) {
     const router = useRouter();
     const insets = useSafeAreaInsets();
 
-    const goBack = () =>
-        router.canGoBack() ? router.back() : router.replace(fallbackHref);
+    const goBack = () => (router.canGoBack() ? router.back() : router.replace(fallbackHref));
 
     return (
         <View

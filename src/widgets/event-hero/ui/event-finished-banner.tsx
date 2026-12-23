@@ -11,7 +11,9 @@ import { useEventPicksSummary } from '../model/hooks/use-event-picks-summary';
 export function EventFinishedBanner({ eventSlug }: { eventSlug: string }) {
     const summary = useEventPicksSummary(eventSlug);
 
-    if (!summary) return null;
+    if (!summary) {
+        return null;
+    }
 
     return (
         <View className="px-4 pt-4.5">

@@ -7,11 +7,7 @@ const QUICK_LINK_TILES = [0, 1, 2, 3];
 
 export function HomeSkeleton() {
     return (
-        <View
-            aria-busy
-            aria-label="Loading Home"
-            className="bg-background flex-1 overflow-hidden"
-        >
+        <View aria-busy aria-label="Loading Home" className="bg-background flex-1 overflow-hidden">
             <SafeTop variant="large-title" />
             <View className="gap-5 px-4">
                 <View className="gap-2.5">
@@ -22,10 +18,7 @@ export function HomeSkeleton() {
                 <Skeleton className="greyball-border h-75 rounded-none" />
                 <View className="flex-row gap-2">
                     {QUICK_LINK_TILES.map(tile => (
-                        <Skeleton
-                            key={tile}
-                            className="h-19 flex-1 rounded-xl"
-                        />
+                        <Skeleton key={tile} className="h-19 flex-1 rounded-xl" />
                     ))}
                 </View>
                 <Skeleton className="h-5 w-40 rounded-[8px]" />

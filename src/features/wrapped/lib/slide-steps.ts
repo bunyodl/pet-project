@@ -7,9 +7,7 @@ export function nextStep(slides: number[], current: number): SlideStep {
 
 export function previousStep(slides: number[], current: number): SlideStep {
     const previous = slides.findLast(slide => slide < current);
-    return previous === undefined
-        ? { to: 'invite' }
-        : { to: 'slide', slide: previous };
+    return previous === undefined ? { to: 'invite' } : { to: 'slide', slide: previous };
 }
 
 export function hardwareBackStep(slides: number[], current: number): SlideStep {

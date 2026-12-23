@@ -21,10 +21,10 @@ import { NextFightRow } from './next-fight-row';
 import { ShowAllFooter } from './show-all-footer';
 import { YearGroup } from './year-group';
 
-type FighterHistoryProps = {
+interface FighterHistoryProps {
     details: FighterDetailsResponse;
     record: FightingRecordDetailsResponse | undefined;
-};
+}
 
 export function FighterHistory({ details, record }: FighterHistoryProps) {
     const { fighterProfile, fightingRecords } = details;
@@ -38,9 +38,7 @@ export function FighterHistory({ details, record }: FighterHistoryProps) {
     const fallbackLevel = history.pro.length > 0 ? 'pro' : 'amateur';
     const level = history[chosenLevel].length > 0 ? chosenLevel : fallbackLevel;
     const options = getFilterOptions(history[level]);
-    const filter = options.some(option => option.value === chosenFilter)
-        ? chosenFilter
-        : 'all';
+    const filter = options.some(option => option.value === chosenFilter) ? chosenFilter : 'all';
     const rows = filterRows(history[level], filter);
     const shownRows = expanded ? rows : rows.slice(0, INITIAL_ROW_COUNT);
     const noun = HISTORY_LEVELS.find(item => item.value === level)?.noun ?? '';
@@ -79,9 +77,7 @@ export function FighterHistory({ details, record }: FighterHistoryProps) {
                 />
             ) : null}
             <View className="px-4">
-                {next ? (
-                    <NextFightRow next={next} fighterId={fighterProfile.id} />
-                ) : null}
+                {next ? <NextFightRow next={next} fighterId={fighterProfile.id} /> : null}
                 {groupByYear(shownRows).map(group => (
                     <YearGroup key={group.key} group={group} />
                 ))}

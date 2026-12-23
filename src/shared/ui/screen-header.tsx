@@ -7,13 +7,13 @@ import { IconButton } from '@/shared/ui/icon-button';
 import { useSafeTopHeight } from '@/shared/ui/safe-top';
 import { Text } from '@/shared/ui/text';
 
-type ScreenHeaderProps = {
+interface ScreenHeaderProps {
     onBack: () => void;
     backLabel?: string;
     title?: string;
     step?: string;
     className?: string;
-};
+}
 
 function BackLink({ label, onBack }: { label: string; onBack: () => void }) {
     return (
@@ -34,21 +34,12 @@ function BackIcon({ onBack }: { onBack: () => void }) {
     return <IconButton icon={ChevronLeft} label="Back" onPress={onBack} />;
 }
 
-function ScreenHeader({
-    onBack,
-    backLabel,
-    title,
-    step,
-    className,
-}: ScreenHeaderProps) {
+function ScreenHeader({ onBack, backLabel, title, step, className }: ScreenHeaderProps) {
     const safeTop = useSafeTopHeight();
 
     return (
         <View
-            className={cn(
-                'flex-row items-center justify-between gap-3',
-                className,
-            )}
+            className={cn('flex-row items-center justify-between gap-3', className)}
             style={{ paddingTop: safeTop }}
         >
             {title === undefined ? (
@@ -66,9 +57,7 @@ function ScreenHeader({
                 </>
             )}
             {step === undefined ? null : (
-                <Text className="text-caption text-text-muted font-semibold">
-                    {step}
-                </Text>
+                <Text className="text-caption text-text-muted font-semibold">{step}</Text>
             )}
         </View>
     );

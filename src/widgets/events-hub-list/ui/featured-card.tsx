@@ -9,7 +9,10 @@ import { Text } from '@/shared/ui/text';
 
 import { formatShortDate, formatTimeUntil } from '../lib/format-event-date';
 
-type FeaturedCardProps = { event: EventSummaryResponse; now: number };
+interface FeaturedCardProps {
+    event: EventSummaryResponse;
+    now: number;
+}
 
 export function FeaturedCard({ event, now }: FeaturedCardProps) {
     const until = formatTimeUntil(event, now);
@@ -23,15 +26,9 @@ export function FeaturedCard({ event, now }: FeaturedCardProps) {
                     aria-label={`Featured: ${event.fullName}`}
                     className="bg-navy greyball-border overflow-hidden active:opacity-90"
                 >
-                    <EventPoster
-                        imageUri={event.posterURI}
-                        title={event.name}
-                        size="card"
-                    >
+                    <EventPoster imageUri={event.posterURI} title={event.name} size="card">
                         <View className="bg-on-dark-fill h-6.5 justify-center rounded-full px-2.5">
-                            <Text className="text-micro text-on-dark font-semibold">
-                                Featured
-                            </Text>
+                            <Text className="text-micro text-on-dark font-semibold">Featured</Text>
                         </View>
                     </EventPoster>
                     <View className="bg-navy -mt-3 flex-row items-center gap-3 px-4.5 pt-7 pb-4.5">
@@ -42,10 +39,7 @@ export function FeaturedCard({ event, now }: FeaturedCardProps) {
                             >
                                 {event.fullName}
                             </Text>
-                            <Text
-                                numberOfLines={1}
-                                className="text-caption text-on-dark-muted"
-                            >
+                            <Text numberOfLines={1} className="text-caption text-on-dark-muted">
                                 {place.filter(Boolean).join(' · ')}
                             </Text>
                         </View>

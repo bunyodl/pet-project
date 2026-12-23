@@ -37,11 +37,8 @@ function toPair(fight: FightDetailsResponse, when: string): WeekFighter[] {
 }
 
 export function toWeekFighters(event: EventDetailsResponse): WeekFighter[] {
-    const fights =
-        groupFightCards({ fightCards: event.fightCards })[0]?.fights ?? [];
-    const when = [event.name, formatWeekday(event.date)]
-        .filter(Boolean)
-        .join(JOINER);
+    const fights = groupFightCards({ fightCards: event.fightCards })[0]?.fights ?? [];
+    const when = [event.name, formatWeekday(event.date)].filter(Boolean).join(JOINER);
 
     return fights.slice(0, FIGHT_COUNT).flatMap(fight => toPair(fight, when));
 }

@@ -7,32 +7,27 @@ import { parseUnlockKind } from '../lib/parse-unlock-kind';
 import { useUnlock } from '../model/hooks/use-unlock';
 import { UnlockScreen } from './unlock-screen';
 
-type UnlockViewProps = {
+interface UnlockViewProps {
     kind: string | undefined;
     eventSlug: string | undefined;
-};
+}
 
 export function UnlockView({ kind, eventSlug }: UnlockViewProps) {
     const router = useRouter();
-    const { content, shareOn, markSeen } = useUnlock(
-        parseUnlockKind(kind),
-        eventSlug,
-    );
+    const { content, shareOn, markSeen } = useUnlock(parseUnlockKind(kind), eventSlug);
 
     function onContinue() {
         markSeen();
-        if (eventSlug) router.dismissTo(routes.recap(eventSlug));
-        else if (router.canGoBack()) router.back();
-        else router.dismissTo(routes.predictions);
+        if (eventSlug) {
+            router.dismissTo(routes.recap(eventSlug));
+        } else if (router.canGoBack()) {
+            router.back();
+        } else {
+            router.dismissTo(routes.predictions);
+        }
     }
 
     useHardwareBack(true, onContinue);
 
-    return (
-        <UnlockScreen
-            content={content}
-            showShare={shareOn}
-            onContinue={onContinue}
-        />
-    );
+    return <UnlockScreen content={content} showShare={shareOn} onContinue={onContinue} />;
 }

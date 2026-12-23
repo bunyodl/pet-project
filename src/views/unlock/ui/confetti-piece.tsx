@@ -4,14 +4,14 @@ import { cn } from '@/shared/lib/class-names/cn';
 
 import { CONFETTI_TOP, FALL } from '../config/unlock-motion';
 
-type ConfettiPieceProps = {
+interface ConfettiPieceProps {
     left: number;
     width: number;
     height: number;
     colorClass: string;
     durationMs: number;
     delayMs: number;
-};
+}
 
 export function ConfettiPiece({
     left,

@@ -6,11 +6,7 @@ import { isEventTab } from '../../lib/is-event-tab';
 export function useEventTab(finished: boolean) {
     const { tab } = useLocalSearchParams<{ tab?: string }>();
     const router = useRouter();
-    const current: EventTab = isEventTab(tab)
-        ? tab
-        : finished
-          ? 'results'
-          : 'card';
+    const current: EventTab = isEventTab(tab) ? tab : finished ? 'results' : 'card';
 
     return {
         tab: current,

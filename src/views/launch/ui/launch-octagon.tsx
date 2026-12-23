@@ -14,14 +14,12 @@ import {
 
 const AnimatedPolygon = Animated.createAnimatedComponent(Polygon);
 
-type AnimatedPolygonProps = ComponentProps<
-    typeof AnimatedPolygon
->['animatedProps'];
+type AnimatedPolygonProps = ComponentProps<typeof AnimatedPolygon>['animatedProps'];
 
-type LaunchOctagonProps = {
+interface LaunchOctagonProps {
     fillProps: AnimatedPolygonProps;
     outlineProps: AnimatedPolygonProps;
-};
+}
 
 export function LaunchOctagon({ fillProps, outlineProps }: LaunchOctagonProps) {
     return (

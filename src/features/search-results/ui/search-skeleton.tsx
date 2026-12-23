@@ -4,10 +4,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { easing, motion } from '@/shared/config/motion';
 import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
 
-import {
-    GLIMMER_LOW_OPACITY,
-    SKELETON_ROW_COUNT,
-} from '../config/search-glimmer';
+import { GLIMMER_LOW_OPACITY, SKELETON_ROW_COUNT } from '../config/search-glimmer';
 
 const ROWS = Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => index);
 

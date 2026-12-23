@@ -1,18 +1,9 @@
-import {
-    act,
-    fireEvent,
-    render,
-    screen,
-    waitFor,
-} from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { authenticateAsync } from 'expo-local-authentication';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import { FaceIdLock } from '@/features/face-id-lock';
-import {
-    setFaceIdLockEnabled,
-    unlockFaceIdLock,
-} from '@/features/face-id-lock/model/lock-store';
+import { setFaceIdLockEnabled, unlockFaceIdLock } from '@/features/face-id-lock/model/lock-store';
 
 type LockStore = typeof import('@/features/face-id-lock/model/lock-store') &
     typeof import('@/features/face-id-lock/model/lock-snapshot');
@@ -37,26 +28,19 @@ async function spendInBackground(ms: number) {
 function coldStartWithSettingOn(nativeModule: boolean): ColdStart {
     const loaded: Partial<ColdStart> = {};
     jest.isolateModules(() => {
-        jest.doMock(
-            '@/features/face-id-lock/model/face-id-setting-storage',
-            () => ({ readFaceIdSetting: () => true, writeFaceIdSetting() {} }),
-        );
-        jest.doMock(
-            '@/features/face-id-lock/model/local-authentication',
-            () => ({
-                localAuthentication: nativeModule
-                    ? require('expo-local-authentication')
-                    : null,
-            }),
-        );
+        jest.doMock('@/features/face-id-lock/model/face-id-setting-storage', () => ({
+            readFaceIdSetting: () => true,
+            writeFaceIdSetting() {},
+        }));
+        jest.doMock('@/features/face-id-lock/model/local-authentication', () => ({
+            localAuthentication: nativeModule ? require('expo-local-authentication') : null,
+        }));
         const lib: LocalAuthentication = require('expo-local-authentication');
         const reactNative: typeof import('react-native') = require('react-native');
-        jest.mocked(reactNative.AppState.addEventListener).mockImplementation(
-            (_type, handler) => {
-                loaded.changeApp = handler;
-                return { remove: () => {} };
-            },
-        );
+        jest.mocked(reactNative.AppState.addEventListener).mockImplementation((_type, handler) => {
+            loaded.changeApp = handler;
+            return { remove: () => {} };
+        });
         loaded.authenticate = jest.mocked(lib.authenticateAsync);
         loaded.store = {
             ...require('@/features/face-id-lock/model/lock-store'),
@@ -70,12 +54,10 @@ function coldStartWithSettingOn(nativeModule: boolean): ColdStart {
 
 beforeEach(async () => {
     jest.spyOn(Date, 'now').mockImplementation(() => now);
-    jest.spyOn(AppState, 'addEventListener').mockImplementation(
-        (_type, handler) => {
-            changeApp = handler;
-            return { remove: () => {} };
-        },
-    );
+    jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, handler) => {
+        changeApp = handler;
+        return { remove: () => {} };
+    });
     await setFaceIdLockEnabled(true);
     jest.mocked(authenticateAsync).mockClear();
 });
@@ -124,9 +106,7 @@ describe('Face ID lock', () => {
         await render(<FaceIdLock />);
         await spendInBackground(31_000);
 
-        await fireEvent.press(
-            screen.getByRole('button', { name: 'Unlock Greyball' }),
-        );
+        await fireEvent.press(screen.getByRole('button', { name: 'Unlock Greyball' }));
 
         expect(authenticateAsync).toHaveBeenCalledTimes(2);
         expect(screen.getByText(LOCKED)).toBeOnTheScreen();
@@ -161,9 +141,7 @@ describe('Face ID lock on a cold start', () => {
         store.subscribeFaceIdLock(() => {});
 
         expect(authenticate).toHaveBeenCalledTimes(1);
-        await waitFor(() =>
-            expect(store.getFaceIdLockSnapshot().failure).toBe('cancelled'),
-        );
+        await waitFor(() => expect(store.getFaceIdLockSnapshot().failure).toBe('cancelled'));
         expect(store.getFaceIdLockSnapshot().locked).toBe(true);
     });
 
@@ -173,9 +151,7 @@ describe('Face ID lock on a cold start', () => {
 
         store.subscribeFaceIdLock(() => {});
 
-        await waitFor(() =>
-            expect(store.getFaceIdLockSnapshot().locked).toBe(false),
-        );
+        await waitFor(() => expect(store.getFaceIdLockSnapshot().locked).toBe(false));
     });
 
     it('never locks when the native module is missing', async () => {

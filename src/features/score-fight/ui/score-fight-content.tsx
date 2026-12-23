@@ -21,14 +21,14 @@ import { RoundStep } from './round-step';
 import { RoundStepper } from './round-stepper';
 import { ScoreFightHeader } from './score-fight-header';
 
-type ScoreFightContentProps = {
+interface ScoreFightContentProps {
     fightId: number;
     rules: FightRules;
     roundCount: number;
     fighters: readonly [ScoreFightFighter, ScoreFightFighter];
     scoreDraft: ScoreDraft;
     onClose: () => void;
-};
+}
 
 export function ScoreFightContent({
     fightId,
@@ -67,21 +67,19 @@ export function ScoreFightContent({
         round: draft.round,
         roundCount,
     });
-    const verdictName = draft.verdict
-        ? fighters[draft.verdict === 'left' ? 0 : 1].name
-        : null;
+    const verdictName = draft.verdict ? fighters[draft.verdict === 'left' ? 0 : 1].name : null;
     const label = {
         lock:
-            rules === 'fight'
-                ? `Lock Verdict: ${verdictName}`
-                : `Lock Card: ${scored.totalLabel}`,
+            rules === 'fight' ? `Lock Verdict: ${verdictName}` : `Lock Card: ${scored.totalLabel}`,
         'next-round': `Next: Round ${draft.round + 1}`,
         pick: rules === 'fight' ? 'Lock Verdict' : 'Lock Card',
     }[step];
 
     function lock() {
         setConfirming(false);
-        if (!card || !requireOnline()) return;
+        if (!card || !requireOnline()) {
+            return;
+        }
         lockCard.mutate(card, {
             onError: error =>
                 toast.error(
@@ -115,9 +113,7 @@ export function ScoreFightContent({
                         fighters={fighters}
                         pick={draft.current}
                         note={
-                            scored.rounds.find(
-                                entry => entry.round === draft.round,
-                            )?.note ?? null
+                            scored.rounds.find(entry => entry.round === draft.round)?.note ?? null
                         }
                         onPick={draft.pick}
                     />
@@ -129,16 +125,10 @@ export function ScoreFightContent({
                 online={online || step === 'next-round'}
                 loading={lockCard.isPending}
                 onPress={() =>
-                    step === 'next-round'
-                        ? draft.goTo(draft.round + 1)
-                        : setConfirming(true)
+                    step === 'next-round' ? draft.goTo(draft.round + 1) : setConfirming(true)
                 }
             />
-            <LockCardDialog
-                open={confirming}
-                onOpenChange={setConfirming}
-                onConfirm={lock}
-            />
+            <LockCardDialog open={confirming} onOpenChange={setConfirming} onConfirm={lock} />
         </>
     );
 }

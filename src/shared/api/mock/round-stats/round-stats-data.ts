@@ -6,16 +6,7 @@ import type {
     RoundStatsRequest,
 } from '@/shared/api/mock/round-stats/round-stats';
 
-type StatLine = readonly [
-    number,
-    number,
-    number,
-    number,
-    number,
-    number,
-    number,
-    number,
-];
+type StatLine = readonly [number, number, number, number, number, number, number, number];
 
 const DESIGN_ROUNDS: readonly (readonly [StatLine, StatLine])[] = [
     [
@@ -56,7 +47,9 @@ function toFighterStats([
 
 function seedRound(round: number): RoundStats | null {
     const design = DESIGN_ROUNDS[(round - 1) % DESIGN_ROUNDS.length];
-    if (!design) return null;
+    if (!design) {
+        return null;
+    }
     return {
         round,
         left: toFighterStats(design[0]),
@@ -65,8 +58,12 @@ function seedRound(round: number): RoundStats | null {
 }
 
 function endedRoundsOf({ fightId, roundCount, phase }: RoundStatsRequest) {
-    if (phase === 'after') return roundCount;
-    if (phase === 'live') return seedEndedRounds(fightId, roundCount);
+    if (phase === 'after') {
+        return roundCount;
+    }
+    if (phase === 'live') {
+        return seedEndedRounds(fightId, roundCount);
+    }
     return 0;
 }
 

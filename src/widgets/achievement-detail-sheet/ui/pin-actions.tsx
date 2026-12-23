@@ -2,10 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import {
-    ReplacePinList,
-    useAchievementPins,
-} from '@/features/achievement-pins';
+import { ReplacePinList, useAchievementPins } from '@/features/achievement-pins';
 
 import type { AchievementEntry } from '@/shared/api/mock/achievements/achievements';
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
@@ -14,11 +11,11 @@ import { Button } from '@/shared/ui/button';
 
 import { pinLabel } from '../lib/pin-label';
 
-type PinActionsProps = {
+interface PinActionsProps {
     entry: AchievementEntry;
     entries: AchievementEntry[];
     onClose: () => void;
-};
+}
 
 export function PinActions({ entry, entries, onClose }: PinActionsProps) {
     const router = useRouter();
@@ -45,18 +42,18 @@ export function PinActions({ entry, entries, onClose }: PinActionsProps) {
     }
 
     function togglePin() {
-        if (pinned) unpin(entry.id);
-        else if (isFull) setReplacing(true);
-        else pin(entry.id);
+        if (pinned) {
+            unpin(entry.id);
+        } else if (isFull) {
+            setReplacing(true);
+        } else {
+            pin(entry.id);
+        }
     }
 
     return (
         <View className="mt-2 w-full flex-row gap-2.5">
-            <Button
-                variant={pinned ? 'outline' : 'primary'}
-                className="flex-1"
-                onPress={togglePin}
-            >
+            <Button variant={pinned ? 'outline' : 'primary'} className="flex-1" onPress={togglePin}>
                 {pinned ? 'Unpin' : 'Pin to Trophy Case'}
             </Button>
             <FeatureGate name="shareCards">

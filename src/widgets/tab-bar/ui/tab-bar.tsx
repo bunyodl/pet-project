@@ -20,7 +20,9 @@ export function TabBar() {
     const isKeyboardVisible = useKeyboardState(state => state.isVisible);
     const { bottom } = useSafeAreaInsets();
 
-    if (isKeyboardVisible) return null;
+    if (isKeyboardVisible) {
+        return null;
+    }
 
     const paddingBottom = Math.max(MIN_BOTTOM_PADDING, bottom);
 
@@ -29,15 +31,15 @@ export function TabBar() {
             className="border-divider bg-background flex-row border-t px-2 pt-[6px]"
             style={{ height: CONTENT_HEIGHT + paddingBottom, paddingBottom }}
         >
-            {TABS.filter(
-                tab => !tab.feature || isFeatureEnabled(tab.feature),
-            ).map(tab => (
+            {TABS.filter(tab => !tab.feature || isFeatureEnabled(tab.feature)).map(tab => (
                 <TabBarItem
                     key={tab.href}
                     tab={tab}
                     isActive={tab.href === litTab}
                     onPress={() => {
-                        if (currentPath !== tab.href) openTab(tab);
+                        if (currentPath !== tab.href) {
+                            openTab(tab);
+                        }
                     }}
                 />
             ))}

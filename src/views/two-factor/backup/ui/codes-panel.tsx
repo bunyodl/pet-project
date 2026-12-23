@@ -4,9 +4,9 @@ import { MONO_BOLD } from '@/views/two-factor/backup/config/backup-file';
 
 import { Text } from '@/shared/ui/text';
 
-type CodesPanelProps = {
+interface CodesPanelProps {
     codes: string[];
-};
+}
 
 export function CodesPanel({ codes }: CodesPanelProps) {
     return (

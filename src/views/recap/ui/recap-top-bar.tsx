@@ -14,12 +14,7 @@ export function RecapTopBar({ onClose }: { onClose: () => void }) {
             <Text className="text-label-caps text-on-dark-muted font-semibold tracking-[1px] uppercase">
                 Fight-Night Recap
             </Text>
-            <IconButton
-                icon={X}
-                label="Close"
-                variant="dark"
-                onPress={onClose}
-            />
+            <IconButton icon={X} label="Close" variant="dark" onPress={onClose} />
         </View>
     );
 }

@@ -11,11 +11,9 @@ import { StreakFlame } from './streak-flame';
 
 const COPY = {
     label: 'You called it right',
-    caption: (right: number, total: number) =>
-        `${right} of ${total} winners right`,
+    caption: (right: number, total: number) => `${right} of ${total} winners right`,
     streak: (length: number) => `${length} in a row`,
-    streakRange: (from: string, to: string) =>
-        `Your best streak · ${from} to ${to}`,
+    streakRange: (from: string, to: string) => `Your best streak · ${from} to ${to}`,
 };
 
 export function SlideAccuracy({ year }: WrappedSlideProps) {
@@ -41,10 +39,7 @@ export function SlideAccuracy({ year }: WrappedSlideProps) {
                                 {COPY.streak(bestStreak.length)}
                             </Text>
                             <Text className="text-body-sm text-on-dark-muted">
-                                {COPY.streakRange(
-                                    bestStreak.fromMonth,
-                                    bestStreak.toMonth,
-                                )}
+                                {COPY.streakRange(bestStreak.fromMonth, bestStreak.toMonth)}
                             </Text>
                         </View>
                     </View>

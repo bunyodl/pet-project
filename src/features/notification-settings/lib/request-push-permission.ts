@@ -5,8 +5,12 @@ import { reportError } from '@/shared/lib/error-reporter';
 export async function requestPushPermission(): Promise<boolean> {
     try {
         const current = await Notifications.getPermissionsAsync();
-        if (current.granted) return true;
-        if (!current.canAskAgain) return false;
+        if (current.granted) {
+            return true;
+        }
+        if (!current.canAskAgain) {
+            return false;
+        }
         const { granted } = await Notifications.requestPermissionsAsync();
         return granted;
     } catch (error) {

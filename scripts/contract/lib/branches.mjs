@@ -38,10 +38,7 @@ export const runGh = args =>
  * @param {string[]} [branches]
  * @returns {Promise<Record<string, { sha?: string, error?: string }>>}
  */
-export async function readBranchTrees(
-    gh,
-    branches = [...COMPARED_BRANCHES, ...INFO_BRANCHES],
-) {
+export async function readBranchTrees(gh, branches = [...COMPARED_BRANCHES, ...INFO_BRANCHES]) {
     const trees = {};
     for (const branch of branches) {
         const { code, stdout, stderr } = await gh([
@@ -55,9 +52,7 @@ export async function readBranchTrees(
             code === 0 && /^[0-9a-f]{40}$/.test(sha)
                 ? { sha }
                 : {
-                      error:
-                          stderr.trim() ||
-                          `gh exited ${code} with ${JSON.stringify(sha)}`,
+                      error: stderr.trim() || `gh exited ${code} with ${JSON.stringify(sha)}`,
                   };
     }
     return trees;
@@ -75,9 +70,7 @@ export function compareBranchTrees(trees) {
         typeof value === 'string' ? { sha: value } : value,
     ]);
     const details = entries.map(([branch, { sha, error }]) =>
-        sha
-            ? `${branch}: tree ${sha}`
-            : `${branch}: could not be read: ${error}`,
+        sha ? `${branch}: tree ${sha}` : `${branch}: could not be read: ${error}`,
     );
     const compared = COMPARED_BRANCHES.map(
         branch => entries.find(([name]) => name === branch)?.[1],

@@ -61,10 +61,7 @@ async function evaluate(cdp, expression) {
 }
 
 async function click(cdp, selector, settle) {
-    const point = await evaluate(
-        cdp,
-        `(${FIND_SCRIPT})(${JSON.stringify(selector)})`,
-    );
+    const point = await evaluate(cdp, `(${FIND_SCRIPT})(${JSON.stringify(selector)})`);
     if (!point) {
         throw new Error(`--click selector matched nothing: ${selector}`);
     }
@@ -100,10 +97,7 @@ async function shoot(options, origin, cdp) {
     let lifecycle;
     do {
         lifecycle = await cdp.waitFor('Page.lifecycleEvent');
-    } while (
-        lifecycle.name !== 'networkIdle' ||
-        lifecycle.loaderId !== loaderId
-    );
+    } while (lifecycle.name !== 'networkIdle' || lifecycle.loaderId !== loaderId);
     await evaluate(cdp, 'document.fonts.ready.then(() => true)');
     await sleep(options.settle);
     if (options.offline) {
@@ -121,9 +115,7 @@ async function shoot(options, origin, cdp) {
     }
     const size = await evaluate(cdp, '[innerWidth, innerHeight]');
     if (size[0] !== WIDTH || size[1] !== HEIGHT) {
-        throw new Error(
-            `Page viewport is ${size[0]}x${size[1]}, not ${WIDTH}x${HEIGHT}`,
-        );
+        throw new Error(`Page viewport is ${size[0]}x${size[1]}, not ${WIDTH}x${HEIGHT}`);
     }
     if (options.fullPage) {
         const height = await evaluate(cdp, `(${FULL_HEIGHT_SCRIPT})()`);
@@ -141,10 +133,7 @@ async function shoot(options, origin, cdp) {
     const png = Buffer.from(data, 'base64');
     fs.mkdirSync(path.dirname(path.resolve(options.out)), { recursive: true });
     fs.writeFileSync(options.out, png);
-    const finalPath = await evaluate(
-        cdp,
-        'location.pathname + location.search',
-    );
+    const finalPath = await evaluate(cdp, 'location.pathname + location.search');
     console.log(
         `${options.out} ${png.readUInt32BE(16)}x${png.readUInt32BE(20)} ${options.route} -> ${finalPath}`,
     );

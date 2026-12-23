@@ -4,10 +4,7 @@ const DAY = 24 * HOUR;
 
 export type CountdownStage = 'days' | 'day' | 'soon' | 'live' | 'none';
 
-export function getCountdownStage(
-    startsAt: number | null,
-    now: number,
-): CountdownStage {
+export function getCountdownStage(startsAt: number | null, now: number): CountdownStage {
     if (startsAt === null) {
         return 'none';
     }

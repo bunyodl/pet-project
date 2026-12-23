@@ -16,26 +16,22 @@ import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 const GUEST_SETTINGS_OWNER = 'guest';
 
-export function usePushNotifications(
-    predictionSettings: PredictionSettings,
-): void {
+export function usePushNotifications(predictionSettings: PredictionSettings): void {
     const { enabled } = useFeature('pushNotifications');
     const { data: user } = useGetCurrentUser({ enabled });
     const userId = user === undefined ? undefined : (user?.id ?? null);
     const [seen] = useState(createSeenNotifications);
 
     useEffect(() => {
-        if (!enabled) return;
+        if (!enabled) {
+            return;
+        }
         const settingsOwner = userId ?? GUEST_SETTINGS_OWNER;
         return startPushListeners(
             expoNotificationsPort,
             {
                 onForeground: message => {
-                    void showForegroundNotification(
-                        message,
-                        settingsOwner,
-                        predictionSettings,
-                    );
+                    void showForegroundNotification(message, settingsOwner, predictionSettings);
                 },
                 onOpen: path => {
                     router.navigate(routes.fromPath(path ?? routes.home));

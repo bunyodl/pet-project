@@ -1,9 +1,9 @@
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 
-type FeaturedEventErrorProps = {
+interface FeaturedEventErrorProps {
     onRetry: () => void;
-};
+}
 
 export function FeaturedEventError({ onRetry }: FeaturedEventErrorProps) {
     return (

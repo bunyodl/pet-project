@@ -8,13 +8,13 @@ import type { SearchListRow } from '../types/search-list-row.type';
 import { SearchGroupTitle } from './search-group-title';
 import { SearchResultRow } from './search-result-row';
 
-type SearchResultListProps = {
+interface SearchResultListProps {
     rows: SearchListRow[];
     hasNextPage: boolean;
     isFetchingNextPage: boolean;
     fetchNextPage: () => void;
     onOpen: () => void;
-};
+}
 
 export function SearchResultList({
     rows,

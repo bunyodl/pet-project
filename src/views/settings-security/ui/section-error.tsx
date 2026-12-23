@@ -3,10 +3,10 @@ import { View } from 'react-native';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 
-type SectionErrorProps = {
+interface SectionErrorProps {
     message: string;
     onRetry: () => void;
-};
+}
 
 export function SectionError({ message, onRetry }: SectionErrorProps) {
     return (
@@ -15,12 +15,7 @@ export function SectionError({ message, onRetry }: SectionErrorProps) {
                 variant="error"
                 message={message}
                 action={
-                    <Button
-                        variant="white"
-                        size="sm"
-                        shape="pill"
-                        onPress={onRetry}
-                    >
+                    <Button variant="white" size="sm" shape="pill" onPress={onRetry}>
                         Retry
                     </Button>
                 }

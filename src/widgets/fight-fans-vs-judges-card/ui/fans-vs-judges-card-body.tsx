@@ -13,15 +13,12 @@ import { BreakdownLink } from './breakdown-link';
 import { ComparisonBoxTile } from './comparison-box-tile';
 import { ShareMyCardButton } from './share-my-card-button';
 
-type FansVsJudgesCardBodyProps = {
+interface FansVsJudgesCardBodyProps {
     request: FansVsJudgesRequest;
     fighterNames: readonly [string, string];
-};
+}
 
-export function FansVsJudgesCardBody({
-    request,
-    fighterNames,
-}: FansVsJudgesCardBodyProps) {
+export function FansVsJudgesCardBody({ request, fighterNames }: FansVsJudgesCardBodyProps) {
     const { data, isError, refetch } = useFansVsJudges(request);
     const userCard = useUserFightCard(request);
 
@@ -31,12 +28,7 @@ export function FansVsJudgesCardBody({
                 variant="error"
                 message="Fan and judge cards could not be loaded."
                 action={
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        shape="pill"
-                        onPress={() => void refetch()}
-                    >
+                    <Button variant="outline" size="sm" shape="pill" onPress={() => void refetch()}>
                         Retry
                     </Button>
                 }
@@ -44,20 +36,18 @@ export function FansVsJudgesCardBody({
         );
     }
 
-    if (!data) return <Skeleton aria-busy className="h-28 w-full rounded-lg" />;
+    if (!data) {
+        return <Skeleton aria-busy className="h-28 w-full rounded-lg" />;
+    }
 
     return (
         <>
             <View className="flex-row gap-2">
-                {buildComparisonBoxes({ data, userCard, fighterNames }).map(
-                    box => (
-                        <ComparisonBoxTile key={box.id} {...box} />
-                    ),
-                )}
+                {buildComparisonBoxes({ data, userCard, fighterNames }).map(box => (
+                    <ComparisonBoxTile key={box.id} {...box} />
+                ))}
             </View>
-            <BreakdownLink
-                href={routes.fansVsJudges(String(request.fightId))}
-            />
+            <BreakdownLink href={routes.fansVsJudges(String(request.fightId))} />
             <ShareMyCardButton fightId={request.fightId} />
         </>
     );

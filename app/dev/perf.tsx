@@ -4,10 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { QUERY_CACHE_STORAGE_KEY } from '@/shared/lib/offline/query-persistence';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
-import {
-    DEV_QUERY_ROOT,
-    readStartupMarks,
-} from '@/shared/lib/perf/startup-marks';
+import { DEV_QUERY_ROOT, readStartupMarks } from '@/shared/lib/perf/startup-marks';
 
 const MARK_LABELS = {
     jsStart: 'JS start (root layout evaluated)',
@@ -18,7 +15,9 @@ const MARK_LABELS = {
 };
 
 function jsEngine(): string {
-    if ('HermesInternal' in globalThis) return 'Hermes';
+    if ('HermesInternal' in globalThis) {
+        return 'Hermes';
+    }
     return typeof document === 'undefined' ? 'JSC' : 'Browser';
 }
 
@@ -29,8 +28,7 @@ export default function DevPerf() {
     const savedCopy = useQuery({
         queryKey: [DEV_QUERY_ROOT, 'perf', 'saved-copy'],
         queryFn: async () =>
-            (await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY))
-                ?.length ?? 0,
+            (await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY))?.length ?? 0,
         meta: { persist: false },
     });
     const rows = [
@@ -63,9 +61,7 @@ export default function DevPerf() {
                 paddingHorizontal: 16,
             }}
         >
-            <Text className="text-foreground mb-1 text-2xl font-bold">
-                Performance
-            </Text>
+            <Text className="text-foreground mb-1 text-2xl font-bold">Performance</Text>
             <Text className="text-muted-foreground mb-4 text-sm">
                 Marks are ms since the time origin (web: navigation start).
             </Text>
@@ -74,12 +70,8 @@ export default function DevPerf() {
                     key={row.label}
                     className="border-border flex-row justify-between border-b py-3"
                 >
-                    <Text className="text-foreground text-base">
-                        {row.label}
-                    </Text>
-                    <Text className="text-foreground text-base font-semibold">
-                        {row.value}
-                    </Text>
+                    <Text className="text-foreground text-base">{row.label}</Text>
+                    <Text className="text-foreground text-base font-semibold">{row.value}</Text>
                 </View>
             ))}
         </ScrollView>

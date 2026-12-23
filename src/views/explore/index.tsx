@@ -10,8 +10,7 @@ import { TrendingSection } from './ui/trending-section';
 import { WeightClassSection } from './ui/weight-class-section';
 
 export function ExplorePage() {
-    const { fighterCount, organizationCount, refreshing, onRefresh } =
-        useExploreCounts();
+    const { fighterCount, organizationCount, refreshing, onRefresh } = useExploreCounts();
 
     return (
         <ScreenEnter>
@@ -28,10 +27,7 @@ export function ExplorePage() {
                 }
             >
                 <ExploreHeader />
-                <ExploreTiles
-                    fighterCount={fighterCount}
-                    organizationCount={organizationCount}
-                />
+                <ExploreTiles fighterCount={fighterCount} organizationCount={organizationCount} />
                 <RecentViewsSection />
                 <WeightClassSection />
                 <TrendingSection />

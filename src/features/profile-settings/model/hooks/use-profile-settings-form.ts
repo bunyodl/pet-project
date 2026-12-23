@@ -17,11 +17,11 @@ import {
 import { useUpdateProfileSettingsMutation } from './use-update-profile-settings-mutation';
 import { useUsernameAvailability } from './use-username-availability';
 
-type Params = {
+interface Params {
     user: UserDetails;
     extras: ProfileExtras;
     saveExtras: (extras: ProfileExtras) => Promise<void>;
-};
+}
 
 export function useProfileSettingsForm({ user, extras, saveExtras }: Params) {
     const router = useRouter();
@@ -54,10 +54,14 @@ export function useProfileSettingsForm({ user, extras, saveExtras }: Params) {
     };
 
     const submit = form.handleSubmit(async data => {
-        if (sending.current) return;
+        if (sending.current) {
+            return;
+        }
         sending.current = true;
         try {
-            if (!(await availability.verify())) return;
+            if (!(await availability.verify())) {
+                return;
+            }
             const payload = toUpdatePayload(dirtyFields, data);
             if (Object.keys(payload).length > 0) {
                 await mutation.mutateAsync(payload);

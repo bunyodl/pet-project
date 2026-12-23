@@ -9,7 +9,5 @@ export function useSignInReturnTo(): string {
     }>();
     const param = params[AUTH_REDIRECT_QUERY_PARAM];
 
-    return getSafeRedirectPath(
-        (Array.isArray(param) ? param[0] : param) ?? null,
-    );
+    return getSafeRedirectPath((Array.isArray(param) ? param[0] : param) ?? null);
 }

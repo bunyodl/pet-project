@@ -17,7 +17,5 @@ export async function signUpWithEmail(
     },
     options?: CallOptions,
 ) {
-    return withoutToken(
-        await authPost<SignUpData>('/sign-up/email', input, options),
-    );
+    return withoutToken(await authPost<SignUpData>('/sign-up/email', input, options));
 }

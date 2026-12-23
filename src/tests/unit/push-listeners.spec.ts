@@ -33,10 +33,14 @@ function fakePort(lastResponse: PushMessage | null = null) {
     return {
         port,
         receive: (message: PushMessage) => {
-            for (const listener of received) listener(message);
+            for (const listener of received) {
+                listener(message);
+            }
         },
         tap: (message: PushMessage) => {
-            for (const listener of responses) listener(message);
+            for (const listener of responses) {
+                listener(message);
+            }
         },
         listenerCount: () => received.size + responses.size,
     };
@@ -99,8 +103,7 @@ describe('isAllowedBySettings', () => {
             achievements: false,
         };
         const notification = { ...notificationSettingsData, newBouts: false };
-        const allowed = (type: string) =>
-            isAllowedBySettings({ type }, notification, prediction);
+        const allowed = (type: string) => isAllowedBySettings({ type }, notification, prediction);
 
         expect(allowed('picksLive')).toBe(false);
         expect(allowed('achievementUnlocked')).toBe(false);

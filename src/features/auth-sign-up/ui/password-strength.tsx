@@ -11,10 +11,7 @@ import {
     PASSWORD_STRENGTH_SEGMENTS,
 } from '../lib/password-strength';
 
-const SEGMENTS = Array.from(
-    { length: PASSWORD_STRENGTH_SEGMENTS },
-    (_, i) => i,
-);
+const SEGMENTS = Array.from({ length: PASSWORD_STRENGTH_SEGMENTS }, (_, i) => i);
 
 export function PasswordStrength({ password }: { password: string }) {
     const strength = getPasswordStrength(password);
@@ -46,16 +43,10 @@ export function PasswordStrength({ password }: { password: string }) {
                             <Icon
                                 as={met ? Check : Circle}
                                 strokeWidth={met ? 3 : 2}
-                                className={cn(
-                                    'size-3.5',
-                                    met ? 'text-win' : 'text-text-muted',
-                                )}
+                                className={cn('size-3.5', met ? 'text-win' : 'text-text-muted')}
                             />
                             <Text
-                                className={cn(
-                                    'text-caption',
-                                    met ? 'text-win' : 'text-text-muted',
-                                )}
+                                className={cn('text-caption', met ? 'text-win' : 'text-text-muted')}
                             >
                                 {rule.label}
                             </Text>

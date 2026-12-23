@@ -30,12 +30,7 @@ export function FollowedTab({ kind }: { kind: FollowKind }) {
     return (
         <View className="pt-3">
             {items.map(item => (
-                <FollowedRow
-                    key={item.slug}
-                    kind={kind}
-                    item={item}
-                    guard={signedInGuard}
-                />
+                <FollowedRow key={item.slug} kind={kind} item={item} guard={signedInGuard} />
             ))}
         </View>
     );

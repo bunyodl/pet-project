@@ -18,15 +18,15 @@ import { Text, type TextProps } from '@/shared/ui/text';
 
 const Form = FormProvider;
 
-type FormFieldContextValue = { name: string };
-type FormItemContextValue = { id: string };
+interface FormFieldContextValue {
+    name: string;
+}
+interface FormItemContextValue {
+    id: string;
+}
 
-const FormFieldContext = React.createContext<FormFieldContextValue>(
-    {} as FormFieldContextValue,
-);
-const FormItemContext = React.createContext<FormItemContextValue>(
-    {} as FormItemContextValue,
-);
+const FormFieldContext = React.createContext<FormFieldContextValue>({} as FormFieldContextValue);
+const FormItemContext = React.createContext<FormItemContextValue>({} as FormItemContextValue);
 
 function FormField<
     TFieldValues extends FieldValues = FieldValues,
@@ -71,12 +71,7 @@ function FormItem({
 function FormLabel({ textClassName, ...props }: LabelProps) {
     const { error } = useFormField();
 
-    return (
-        <Label
-            textClassName={cn(error && 'text-destructive', textClassName)}
-            {...props}
-        />
-    );
+    return <Label textClassName={cn(error && 'text-destructive', textClassName)} {...props} />;
 }
 
 function FormControl(props: React.ComponentProps<typeof Slot>) {
@@ -107,10 +102,9 @@ function FormMessage({ className, children, ...props }: TextProps) {
 
 // Spreading `field` on a TextInput passes `onChange`, which gets the native
 // event, not the text.
-function toTextInputProps<
-    TFieldValues extends FieldValues,
-    TName extends FieldPath<TFieldValues>,
->(field: ControllerRenderProps<TFieldValues, TName>) {
+function toTextInputProps<TFieldValues extends FieldValues, TName extends FieldPath<TFieldValues>>(
+    field: ControllerRenderProps<TFieldValues, TName>,
+) {
     return {
         value: String(field.value ?? ''),
         onChangeText: field.onChange,

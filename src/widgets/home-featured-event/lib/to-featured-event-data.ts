@@ -1,7 +1,4 @@
-import type {
-    EventDetailsResponse,
-    EventSummaryResponse,
-} from '@/entities/event';
+import type { EventDetailsResponse, EventSummaryResponse } from '@/entities/event';
 import { getPredictionLockDate } from '@/entities/prediction';
 
 import type { FeaturedEventData } from '../types/featured-event-data.type';

@@ -14,16 +14,11 @@ export type FighterHistory = Record<HistoryLevel, HistoryRow[]>;
 
 const PAST_BOUT_TITLE_FLAG_FROM_API = false;
 
-function toRegularFight(
-    fight: CancelledFightingRecordFightResponse,
-): FightingRecordFightResponse {
+function toRegularFight(fight: CancelledFightingRecordFightResponse): FightingRecordFightResponse {
     return { ...fight, weight: fight.weight ?? null };
 }
 
-function toRow(
-    fight: FightingRecordFightResponse,
-    fighterId: number,
-): HistoryRow {
+function toRow(fight: FightingRecordFightResponse, fighterId: number): HistoryRow {
     return {
         id: fight.id,
         result: getFightRowResult(fight, fighterId),
@@ -41,7 +36,9 @@ export function buildHistory(
     mainRecord: FightingRecordDetailsResponse | undefined,
 ): FighterHistory {
     const history: FighterHistory = { pro: [], amateur: [] };
-    if (!mainRecord) return history;
+    if (!mainRecord) {
+        return history;
+    }
 
     const byId = new Map<number, FightingRecordFightResponse>();
     for (const record of records) {
@@ -59,9 +56,7 @@ export function buildHistory(
     }
 
     for (const fight of sortFightsByDateDesc([...byId.values()])) {
-        history[fight.isPro ? 'pro' : 'amateur'].push(
-            toRow(fight, mainRecord.fighterId),
-        );
+        history[fight.isPro ? 'pro' : 'amateur'].push(toRow(fight, mainRecord.fighterId));
     }
 
     return history;

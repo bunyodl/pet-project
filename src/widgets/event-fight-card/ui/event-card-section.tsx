@@ -15,17 +15,19 @@ import {
 import { EventBout } from './event-bout';
 import { EventSectionHeading } from './event-section-heading';
 
-type EventCardSectionProps = {
+interface EventCardSectionProps {
     cardType: string;
     fights: FightDetailsResponse[];
     canPredict: boolean;
     onPredict: (fightId: number) => void;
     leaderOf: (fight: FightDetailsResponse) => string | null;
     faded: boolean;
-};
+}
 
 function getVariant(cardType: string, index: number) {
-    if (cardType !== MAIN_CARD || index >= BIG_BOUT_COUNT) return 'compact';
+    if (cardType !== MAIN_CARD || index >= BIG_BOUT_COUNT) {
+        return 'compact';
+    }
 
     return index === 0 ? 'main' : 'co-main';
 }
@@ -39,12 +41,8 @@ export function EventCardSection({
     faded,
 }: EventCardSectionProps) {
     const [expanded, setExpanded] = useState(false);
-    const collapsible =
-        cardType === PRELIMINARY_CARD && fights.length > PRELIM_VISIBLE_COUNT;
-    const shown =
-        collapsible && !expanded
-            ? fights.slice(0, PRELIM_VISIBLE_COUNT)
-            : fights;
+    const collapsible = cardType === PRELIMINARY_CARD && fights.length > PRELIM_VISIBLE_COUNT;
+    const shown = collapsible && !expanded ? fights.slice(0, PRELIM_VISIBLE_COUNT) : fights;
     const hidden = fights.length - PRELIM_VISIBLE_COUNT;
 
     return (

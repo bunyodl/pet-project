@@ -22,8 +22,7 @@ export function useTopPercent(profile: PredictionProfile | undefined) {
         queryKey: unlockKeys.topPercent(player),
         queryFn: async () =>
             player
-                ? ((await getLeaderboard('all-time', player)).standing
-                      ?.topPercent ?? null)
+                ? ((await getLeaderboard('all-time', player)).standing?.topPercent ?? null)
                 : null,
         enabled: enabled && player !== null,
         networkMode: 'always',

@@ -10,10 +10,7 @@ interface BuildOrganizationAboutTextParams {
     pastEventsCount?: number;
 }
 
-function formatOrganizationName(
-    fullName: string,
-    alias: string | null,
-): string {
+function formatOrganizationName(fullName: string, alias: string | null): string {
     return alias && alias !== fullName ? `${fullName} (${alias})` : fullName;
 }
 
@@ -21,10 +18,7 @@ function buildOrganizationFacts({
     headquarters,
     foundedOn,
     ownedBy,
-}: Pick<
-    BuildOrganizationAboutTextParams,
-    'headquarters' | 'foundedOn' | 'ownedBy'
->): string[] {
+}: Pick<BuildOrganizationAboutTextParams, 'headquarters' | 'foundedOn' | 'ownedBy'>): string[] {
     const facts: string[] = [];
 
     if (headquarters) {
@@ -33,7 +27,9 @@ function buildOrganizationFacts({
 
     if (foundedOn) {
         const year = parseDateOnly(foundedOn)?.getFullYear();
-        if (year) facts.push(`founded in ${String(year)}`);
+        if (year) {
+            facts.push(`founded in ${String(year)}`);
+        }
     }
 
     if (ownedBy) {

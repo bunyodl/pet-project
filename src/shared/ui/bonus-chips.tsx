@@ -3,19 +3,14 @@ import { View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type BonusChipsProps = {
+interface BonusChipsProps {
     winnerXp: number;
     methodXp: number;
     underdogXp?: number;
     className?: string;
-};
+}
 
-function BonusChips({
-    winnerXp,
-    methodXp,
-    underdogXp,
-    className,
-}: BonusChipsProps) {
+function BonusChips({ winnerXp, methodXp, underdogXp, className }: BonusChipsProps) {
     const chips = [
         { label: `Winner +${winnerXp}`, color: 'text-win' },
         { label: `Method +${methodXp}`, color: 'text-win' },
@@ -25,15 +20,8 @@ function BonusChips({
     ];
 
     return (
-        <View
-            className={cn(
-                'bg-win-soft gap-2.5 rounded-lg px-3.5 py-3',
-                className,
-            )}
-        >
-            <Text className="text-body-sm text-text-secondary">
-                Up for grabs
-            </Text>
+        <View className={cn('bg-win-soft gap-2.5 rounded-lg px-3.5 py-3', className)}>
+            <Text className="text-body-sm text-text-secondary">Up for grabs</Text>
             <View className="flex-row gap-1.5">
                 {chips.map(chip => (
                     <View

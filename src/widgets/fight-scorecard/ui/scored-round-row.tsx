@@ -7,21 +7,15 @@ import { Text } from '@/shared/ui/text';
 
 const ROUND_MAX = 10;
 
-type ScoredRoundRowProps = {
+interface ScoredRoundRowProps {
     round: number;
     score: RoundScore;
     editable: boolean;
     note: string | null;
     onChange: () => void;
-};
+}
 
-export function ScoredRoundRow({
-    round,
-    score,
-    editable,
-    note,
-    onChange,
-}: ScoredRoundRowProps) {
+export function ScoredRoundRow({ round, score, editable, note, onChange }: ScoredRoundRowProps) {
     const row = (
         <ScoreRow
             leftScore={score.left}
@@ -45,9 +39,7 @@ export function ScoredRoundRow({
             ) : (
                 row
             )}
-            {note ? (
-                <Text className="text-micro text-text-muted px-1">{note}</Text>
-            ) : null}
+            {note ? <Text className="text-micro text-text-muted px-1">{note}</Text> : null}
         </View>
     );
 }

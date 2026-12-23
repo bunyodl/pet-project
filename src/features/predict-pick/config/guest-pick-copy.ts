@@ -1,7 +1,6 @@
 export const PENDING_PICK_STORAGE_KEY = 'greyball.predict.pending-pick';
 
-export const PENDING_PICK_EXPIRED_MESSAGE =
-    "That event has started. Your pick wasn't saved.";
+export const PENDING_PICK_EXPIRED_MESSAGE = "That event has started. Your pick wasn't saved.";
 
 export const GUEST_GATE_COPY = {
     title: 'Sign In to Lock It In',

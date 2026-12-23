@@ -2,21 +2,23 @@ export type ScreenName = `/${string}`;
 
 type NoFields = Record<string, never>;
 
-type PickMethod =
-    | 'KO/TKO'
-    | 'Submission'
-    | 'Decision'
-    | 'Disqualification'
-    | 'Draw'
-    | 'No Contest';
+type PickMethod = 'KO/TKO' | 'Submission' | 'Decision' | 'Disqualification' | 'Draw' | 'No Contest';
 
-type BoutRef = { event_id: number; bout_id: number };
+interface BoutRef {
+    event_id: number;
+    bout_id: number;
+}
 
-type FollowFields = { kind: 'fighter' | 'organization' };
+interface FollowFields {
+    kind: 'fighter' | 'organization';
+}
 
-type LockFields = { rounds: number; scored_live: boolean };
+interface LockFields {
+    rounds: number;
+    scored_live: boolean;
+}
 
-export type AnalyticsEventMap = {
+export interface AnalyticsEventMap {
     sign_in: { method: 'email' | 'google' | 'apple' };
     sign_up: NoFields;
     pick_start: BoutRef;
@@ -34,9 +36,8 @@ export type AnalyticsEventMap = {
         result_count: number;
     };
     screen_view: { name: ScreenName };
-};
+}
 
 export type AnalyticsEventName = keyof AnalyticsEventMap;
 
-export type AnalyticsPayload<N extends AnalyticsEventName> =
-    AnalyticsEventMap[N];
+export type AnalyticsPayload<N extends AnalyticsEventName> = AnalyticsEventMap[N];

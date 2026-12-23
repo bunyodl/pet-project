@@ -1,16 +1,12 @@
 import * as SwitchPrimitive from '@rn-primitives/switch';
 import { Pressable, View } from 'react-native';
-import Animated, {
-    ReduceMotion,
-    useAnimatedStyle,
-    withTiming,
-} from 'react-native-reanimated';
+import Animated, { ReduceMotion, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
 import { easing, motion } from '@/shared/config/motion';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type SwitchProps = {
+interface SwitchProps {
     checked: boolean;
     onCheckedChange: (checked: boolean) => void;
     disabled?: boolean;
@@ -19,7 +15,7 @@ type SwitchProps = {
     className?: string;
     'aria-label'?: string;
     nativeID?: string;
-};
+}
 
 // The track is 31 high: 7 above and below reach the 44 touch height.
 const HIT_SLOP = { top: 7, bottom: 7, left: 4, right: 4 };
@@ -80,20 +76,11 @@ function Switch({
     }
 
     return (
-        <View
-            className={cn(
-                'min-h-11 flex-row items-center justify-between gap-3',
-                className,
-            )}
-        >
+        <View className={cn('min-h-11 flex-row items-center justify-between gap-3', className)}>
             <View className="flex-1 gap-0.5">
-                <Text className="text-body text-foreground font-medium">
-                    {label}
-                </Text>
+                <Text className="text-body text-foreground font-medium">{label}</Text>
                 {caption !== undefined ? (
-                    <Text className="text-caption text-text-muted">
-                        {caption}
-                    </Text>
+                    <Text className="text-caption text-text-muted">{caption}</Text>
                 ) : null}
             </View>
             {track}

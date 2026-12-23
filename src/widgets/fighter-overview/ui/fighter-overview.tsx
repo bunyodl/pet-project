@@ -14,10 +14,10 @@ import { NextFightCard } from './next-fight-card';
 
 const COUNTDOWN_STEP_MS = 60_000;
 
-type FighterOverviewProps = {
+interface FighterOverviewProps {
     details: FighterDetailsResponse;
     record: FightingRecordDetailsResponse | undefined;
-};
+}
 
 export function FighterOverview({ details, record }: FighterOverviewProps) {
     const { fighterProfile, fightingRecords } = details;
@@ -29,11 +29,7 @@ export function FighterOverview({ details, record }: FighterOverviewProps) {
     return (
         <View className="gap-7 px-4 pt-6 pb-10">
             {nextFight ? (
-                <NextFightCard
-                    fight={nextFight}
-                    fighterId={fighterProfile.id}
-                    now={now}
-                />
+                <NextFightCard fight={nextFight} fighterId={fighterProfile.id} now={now} />
             ) : null}
             {facts.length > 0 ? <FactList rows={facts} /> : null}
             {record ? <FightsForRow record={record} /> : null}

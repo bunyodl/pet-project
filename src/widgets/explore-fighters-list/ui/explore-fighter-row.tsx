@@ -6,10 +6,10 @@ import { ListRow } from '@/shared/ui/list-row';
 
 import type { ExploreFighterItem } from '../types/explore-fighters.type';
 
-type ExploreFighterRowProps = {
+interface ExploreFighterRowProps {
     fighter: ExploreFighterItem;
     guard: FollowGuard;
-};
+}
 
 export function ExploreFighterRow({ fighter, guard }: ExploreFighterRowProps) {
     return (
@@ -18,10 +18,7 @@ export function ExploreFighterRow({ fighter, guard }: ExploreFighterRowProps) {
             leading={
                 <Avatar key={fighter.slug}>
                     {fighter.avatarUri ? (
-                        <AvatarImage
-                            src={fighter.avatarUri}
-                            alt={fighter.name}
-                        />
+                        <AvatarImage src={fighter.avatarUri} alt={fighter.name} />
                     ) : null}
                     <AvatarFallback>{fighter.initials}</AvatarFallback>
                 </Avatar>

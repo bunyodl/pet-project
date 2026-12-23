@@ -1,16 +1,5 @@
-import {
-    onlineManager,
-    timeoutManager,
-    useMutation,
-    useQuery,
-} from '@tanstack/react-query';
-import {
-    act,
-    cleanup,
-    render,
-    screen,
-    waitFor,
-} from '@testing-library/react-native';
+import { onlineManager, timeoutManager, useMutation, useQuery } from '@tanstack/react-query';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
 import { QueryProvider } from '@/app-shell/providers/query-provider';
@@ -70,9 +59,7 @@ describe('QueryProvider offline behaviour', () => {
             </QueryProvider>,
         );
 
-        expect(
-            await screen.findByText('saved copy / paused'),
-        ).toBeOnTheScreen();
+        expect(await screen.findByText('saved copy / paused')).toBeOnTheScreen();
         expect(queryFn).not.toHaveBeenCalled();
 
         await act(async () => onlineManager.setOnline(true));
@@ -93,9 +80,7 @@ describe('QueryProvider offline behaviour', () => {
         await act(async () => screen.getByText('submit').props.onPress());
 
         expect(mutationFn).toHaveBeenCalledTimes(1);
-        await waitFor(() =>
-            expect(screen.getByText('status: error')).toBeOnTheScreen(),
-        );
+        await waitFor(() => expect(screen.getByText('status: error')).toBeOnTheScreen());
 
         await act(async () => onlineManager.setOnline(true));
 

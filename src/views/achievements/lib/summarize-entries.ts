@@ -17,13 +17,13 @@ function findClosest(entries: AchievementEntry[]): AchievementEntry | null {
     return closest;
 }
 
-export type EntriesSummary = {
+export interface EntriesSummary {
     earned: number;
     total: number;
     hiddenTotal: number;
     hiddenLeft: number;
     closest: AchievementEntry | null;
-};
+}
 
 export function summarizeEntries(entries: AchievementEntry[]): EntriesSummary {
     const hidden = entries.filter(entry => entry.category === 'Hidden');

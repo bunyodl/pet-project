@@ -18,9 +18,7 @@ export default function DevScreens() {
                 paddingHorizontal: 16,
             }}
         >
-            <Text className="text-foreground mb-4 text-2xl font-bold">
-                Dev screens
-            </Text>
+            <Text className="text-foreground mb-4 text-2xl font-bold">Dev screens</Text>
             {links.map(({ href, label }) => (
                 <Pressable
                     key={href}
@@ -28,12 +26,8 @@ export default function DevScreens() {
                     className="border-border bg-card mb-2 rounded-lg border px-4 py-3 active:opacity-70"
                     onPress={() => router.push(href as Href)}
                 >
-                    <Text className="text-foreground text-base font-semibold">
-                        {label}
-                    </Text>
-                    <Text className="text-muted-foreground text-sm">
-                        {href}
-                    </Text>
+                    <Text className="text-foreground text-base font-semibold">{label}</Text>
+                    <Text className="text-muted-foreground text-sm">{href}</Text>
                 </Pressable>
             ))}
         </ScrollView>

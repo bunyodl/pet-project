@@ -4,19 +4,13 @@ import {
     recordWrongCode,
 } from '@/shared/api/mock/sign-in-code/failed-codes';
 import { normalizeCode } from '@/shared/api/mock/sign-in-code/normalize';
-import type {
-    SignInCodeCheck,
-    SignInCodeKind,
-} from '@/shared/api/mock/sign-in-code/sign-in-code';
+import type { SignInCodeCheck, SignInCodeKind } from '@/shared/api/mock/sign-in-code/sign-in-code';
 import {
     AUTHENTICATOR_CODE,
     BACKUP_CODE,
     CHALLENGE_TAG,
 } from '@/shared/api/mock/sign-in-code/sign-in-code-data';
-import {
-    isTrusted,
-    trust,
-} from '@/shared/api/mock/sign-in-code/trusted-devices';
+import { isTrusted, trust } from '@/shared/api/mock/sign-in-code/trusted-devices';
 import { withLatency } from '@/shared/api/mock/with-latency';
 import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
 
@@ -55,7 +49,9 @@ export async function checkSignInCode(
 ): Promise<SignInCodeCheck> {
     requireMock();
     const until = lockedUntil(identifier);
-    if (until !== null) return { status: 'locked', until };
+    if (until !== null) {
+        return { status: 'locked', until };
+    }
     await withLatency(null);
     if (normalizeCode(code) === ACCEPTED[kind]) {
         clearFailedCodes(identifier);

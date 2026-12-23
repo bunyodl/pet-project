@@ -6,26 +6,18 @@ import { useSignInMethods } from '@/entities/user';
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
 
-type ChangePasswordSheetProps = {
+interface ChangePasswordSheetProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
-};
+}
 
-export function ChangePasswordSheet({
-    open,
-    onOpenChange,
-}: ChangePasswordSheetProps) {
+export function ChangePasswordSheet({ open, onOpenChange }: ChangePasswordSheetProps) {
     const { data: signInMethods } = useSignInMethods();
     const close = () => onOpenChange(false);
     useHardwareBack(open, close);
 
     return (
-        <BottomSheet
-            open={open}
-            onOpenChange={onOpenChange}
-            title="Change Password"
-            showClose
-        >
+        <BottomSheet open={open} onOpenChange={onOpenChange} title="Change Password" showClose>
             {(signInMethods?.hasPassword ?? true) ? (
                 <ChangePasswordForm onDone={close} />
             ) : (

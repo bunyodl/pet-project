@@ -5,17 +5,13 @@ import { Card } from '@/shared/ui/card';
 
 import { WrappedEntrance } from './wrapped-entrance';
 
-type WrappedStatCardProps = {
+interface WrappedStatCardProps {
     delay: number;
     className?: string;
     children: ReactNode;
-};
+}
 
-export function WrappedStatCard({
-    delay,
-    className,
-    children,
-}: WrappedStatCardProps) {
+export function WrappedStatCard({ delay, className, children }: WrappedStatCardProps) {
     return (
         <WrappedEntrance kind="rise" delay={delay}>
             <Card

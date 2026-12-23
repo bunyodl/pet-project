@@ -18,7 +18,9 @@ export function useSendVerificationEmail() {
                 await sendVerificationEmail(email).catch(() => null),
                 VERIFY_FAILED_MESSAGE,
             );
-            if (message) throw new Error(message);
+            if (message) {
+                throw new Error(message);
+            }
         },
         onSuccess: () => showToast({ message: VERIFY_SENT_MESSAGE }),
         onSettled: () => {
@@ -27,7 +29,9 @@ export function useSendVerificationEmail() {
     });
 
     const send = (email: string) => {
-        if (sending.current) return;
+        if (sending.current) {
+            return;
+        }
         sending.current = true;
         mutation.mutate(email);
     };

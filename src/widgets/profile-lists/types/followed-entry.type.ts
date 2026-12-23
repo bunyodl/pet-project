@@ -1,6 +1,6 @@
 import type { FollowedItem, FollowKind } from '@/shared/api/mock/follow/follow';
 
-export type FollowedEntry = {
+export interface FollowedEntry {
     kind: FollowKind;
     item: FollowedItem;
-};
+}

@@ -25,10 +25,7 @@ async function loadRankChange(
         : null;
 }
 
-export function useRankChange(
-    profile: PredictionProfile | undefined,
-    tonightXp: number,
-) {
+export function useRankChange(profile: PredictionProfile | undefined, tonightXp: number) {
     const { enabled } = useFeature('seasonLeaderboard');
     const player: LeaderboardPlayer | null = profile
         ? {
@@ -40,8 +37,7 @@ export function useRankChange(
 
     const { data } = useQuery({
         queryKey: recapHeaderKeys.rankChange(player, tonightXp),
-        queryFn: () =>
-            player ? loadRankChange(player, tonightXp) : Promise.resolve(null),
+        queryFn: () => (player ? loadRankChange(player, tonightXp) : Promise.resolve(null)),
         enabled: enabled && player !== null,
         networkMode: 'always',
         meta: { persist: false },

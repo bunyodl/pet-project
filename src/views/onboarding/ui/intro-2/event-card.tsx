@@ -1,9 +1,6 @@
 import { View } from 'react-native';
 
-import {
-    CARD_SHADOW_EVENT,
-    EVENT_CARD,
-} from '@/views/onboarding/config/intro-2/intro-2-motion';
+import { CARD_SHADOW_EVENT, EVENT_CARD } from '@/views/onboarding/config/intro-2/intro-2-motion';
 import { FloatingCard } from '@/views/onboarding/ui/intro-2/floating-card';
 import { LiveDot } from '@/views/onboarding/ui/intro-2/live-dot';
 
@@ -19,16 +16,10 @@ export function EventCard() {
         >
             <View className="flex-row items-center gap-1.5">
                 <LiveDot />
-                <Text className="text-on-dark-muted text-[11px]">
-                    SAT, DEC 5
-                </Text>
+                <Text className="text-on-dark-muted text-[11px]">SAT, DEC 5</Text>
             </View>
-            <Text className="text-on-dark text-[16px] font-semibold">
-                Gut Check 42
-            </Text>
-            <Text className="text-on-dark-muted text-[12px]">
-                Reyes vs. Okafor
-            </Text>
+            <Text className="text-on-dark text-[16px] font-semibold">Gut Check 42</Text>
+            <Text className="text-on-dark-muted text-[12px]">Reyes vs. Okafor</Text>
         </FloatingCard>
     );
 }

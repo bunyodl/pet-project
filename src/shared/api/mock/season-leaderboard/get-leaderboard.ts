@@ -22,10 +22,7 @@ const BOARD_FLAGS: Record<LeaderboardBoard, FeatureName> = {
     accuracy: 'accuracyLeaderboard',
 };
 
-const BOARD_VALUES: Record<
-    LeaderboardBoard,
-    (person: LeaderboardPerson) => number
-> = {
+const BOARD_VALUES: Record<LeaderboardBoard, (person: LeaderboardPerson) => number> = {
     season: person => person.season,
     'all-time': person => person.allTime,
     accuracy: person => person.accuracy,
@@ -47,10 +44,7 @@ function seasonEnd(): string {
     return new Date(now.getFullYear(), now.getMonth() + 1, 1).toISOString();
 }
 
-function buildLeaderboard(
-    board: LeaderboardBoard,
-    player: LeaderboardPlayer,
-): Leaderboard {
+function buildLeaderboard(board: LeaderboardBoard, player: LeaderboardPlayer): Leaderboard {
     const boardValue = BOARD_VALUES[board];
     const entries: LeaderboardEntry[] = [...LEADERBOARD_PEOPLE]
         .sort((a, b) => boardValue(b) - boardValue(a))
@@ -80,7 +74,5 @@ export function getLeaderboard(
     if (getFeatureSource(BOARD_FLAGS[board]) === 'mock') {
         return withLatency(buildLeaderboard(board, player));
     }
-    return Promise.reject(
-        new Error(`The ${board} leaderboard has no API yet.`),
-    );
+    return Promise.reject(new Error(`The ${board} leaderboard has no API yet.`));
 }

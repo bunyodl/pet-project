@@ -13,14 +13,14 @@ import { SECTION_DELAYS_MS } from '../config/recap-motion';
 import { RecapFooter } from './recap-footer';
 import { RiseIn } from './rise-in';
 
-type RecapContentProps = {
+interface RecapContentProps {
     eventSlug: string;
     eventName: string;
     fights: UserPicksFight[];
     totals: RecapTotals;
     profile: PredictionProfile | undefined;
     onClose: () => void;
-};
+}
 
 export function RecapContent({
     eventSlug,

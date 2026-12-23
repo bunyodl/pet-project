@@ -5,9 +5,5 @@ import { settledFromFights } from '../lib/settled-from-fights';
 import { NightBreakdown } from './night-breakdown';
 
 export function PicksBreakdown({ fights }: { fights: UserPicksFight[] }) {
-    return (
-        <NightBreakdown
-            breakdown={buildNightBreakdown(settledFromFights(fights))}
-        />
-    );
+    return <NightBreakdown breakdown={buildNightBreakdown(settledFromFights(fights))} />;
 }

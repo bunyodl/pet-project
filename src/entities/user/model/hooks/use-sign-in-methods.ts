@@ -10,19 +10,12 @@ export function useSignInMethods() {
         queryFn: async () => {
             const { data, error } = await authClient.listAccounts();
             if (error) {
-                throw new Error(
-                    getAuthErrorMessage(
-                        error,
-                        'Failed to load connected accounts.',
-                    ),
-                );
+                throw new Error(getAuthErrorMessage(error, 'Failed to load connected accounts.'));
             }
             return data;
         },
         select: accounts => ({
-            hasPassword: accounts.some(
-                account => account.providerId === 'credential',
-            ),
+            hasPassword: accounts.some(account => account.providerId === 'credential'),
             google: accounts.find(account => account.providerId === 'google'),
         }),
         meta: { persist: false },

@@ -12,10 +12,7 @@ export function toPickItems(
 ): PicksListItem[] {
     return events.flatMap(event => {
         const date = formatPickDate(event.date);
-        const meta =
-            status === 'active' && date
-                ? `${event.name} · ${date}`
-                : event.name;
+        const meta = status === 'active' && date ? `${event.name} · ${date}` : event.name;
 
         return event.fights.map((fight): PicksListItem => {
             const face = pickedFighter(fight);
@@ -27,27 +24,17 @@ export function toPickItems(
                     fightId: fight.id,
                     initials: initialsOf(face.fullName),
                     imageUri: face.fightPicURI,
-                    title: boutTitle(
-                        fight.fighter1Card.fullName,
-                        fight.fighter2Card.fullName,
-                    ),
+                    title: boutTitle(fight.fighter1Card.fullName, fight.fighter2Card.fullName),
                     meta,
-                    banner:
-                        status === 'active'
-                            ? activeBanner(fight)
-                            : pastBanner(fight),
+                    banner: status === 'active' ? activeBanner(fight) : pastBanner(fight),
                 },
             };
         });
     });
 }
 
-export function eventNamesByFight(
-    events: readonly UserPicksEvent[],
-): Map<number, string> {
+export function eventNamesByFight(events: readonly UserPicksEvent[]): Map<number, string> {
     return new Map(
-        events.flatMap(event =>
-            event.fights.map(fight => [fight.id, event.name] as const),
-        ),
+        events.flatMap(event => event.fights.map(fight => [fight.id, event.name] as const)),
     );
 }

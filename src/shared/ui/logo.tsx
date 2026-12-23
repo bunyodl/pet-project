@@ -12,17 +12,13 @@ const MARKS: Record<LogoVariant, { Mark: SvgAsset; height: number }> = {
     wordmark: { Mark: GreyballLogo, height: 22 },
 };
 
-type LogoProps = {
+interface LogoProps {
     variant: LogoVariant;
     height?: number;
     'aria-label'?: string;
-};
+}
 
-function Logo({
-    variant,
-    height,
-    'aria-label': label = 'Greyball',
-}: LogoProps) {
+function Logo({ variant, height, 'aria-label': label = 'Greyball' }: LogoProps) {
     const { Mark, height: defaultHeight } = MARKS[variant];
 
     return <Mark height={height ?? defaultHeight} aria-label={label} />;

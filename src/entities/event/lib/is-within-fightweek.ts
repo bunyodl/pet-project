@@ -2,11 +2,11 @@ import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
 
 import { getFightweekBounds } from './get-fightweek-bounds';
 
-export function isWithinFightweek(
-    dateString: string | null | undefined,
-): boolean {
+export function isWithinFightweek(dateString: string | null | undefined): boolean {
     const eventDate = parseDateOnly(dateString);
-    if (!eventDate) return false;
+    if (!eventDate) {
+        return false;
+    }
 
     const { today, upperBound } = getFightweekBounds();
 

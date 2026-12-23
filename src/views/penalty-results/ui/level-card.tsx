@@ -24,28 +24,17 @@ export function LevelCard({ standing }: { standing: PenaltyStanding }) {
             <View className="flex-row items-center gap-3.5">
                 <Medal aria-hidden {...LEVEL_MEDAL} />
                 <View className="flex-1 gap-0.5">
-                    <Text className="text-card-title text-ink font-bold">
-                        {card.title}
-                    </Text>
-                    <Text className="text-caption text-text-muted">
-                        {card.total}
-                    </Text>
+                    <Text className="text-card-title text-ink font-bold">{card.title}</Text>
+                    <Text className="text-caption text-text-muted">{card.total}</Text>
                 </View>
                 <StreakPill streak={standing.winStreak} />
             </View>
             <View className="gap-2">
                 <Progress value={card.percent} aria-label="Level progress" />
-                <TierFloorMarker
-                    tier={standing.tier}
-                    level={standing.level}
-                    end={card.end}
-                />
+                <TierFloorMarker tier={standing.tier} level={standing.level} end={card.end} />
             </View>
             {card.atFloor ? (
-                <View
-                    role="status"
-                    className="bg-primary-tint rounded-md px-3.5 py-3"
-                >
+                <View role="status" className="bg-primary-tint rounded-md px-3.5 py-3">
                     <Text className="text-body-sm text-primary-text">
                         {`You’re at your ${standing.tier} floor. Wrong picks can’t take you any lower.`}
                     </Text>

@@ -12,10 +12,7 @@ import { TextField } from '@/shared/ui/text-field';
 import { applyServerFieldErrors } from '../lib/apply-server-field-errors';
 import { useAfterSignUp } from '../model/hooks/use-after-sign-up';
 import { useSignUpMutation } from '../model/hooks/use-sign-up-mutation';
-import {
-    type SignUpFormData,
-    signUpFormSchema,
-} from '../model/schemas/sign-up-form.schema';
+import { type SignUpFormData, signUpFormSchema } from '../model/schemas/sign-up-form.schema';
 import { ConsentRow } from './consent-row';
 import { EmailTakenLink } from './email-taken-link';
 import { PasswordStrength } from './password-strength';
@@ -35,7 +32,9 @@ export function SignUpForm({ redirectTo }: { redirectTo: string }) {
     const bannerMessage = signUp.error?.field ? null : signUp.error?.message;
 
     const submit = form.handleSubmit(data => {
-        if (sending.current || !requireOnline()) return;
+        if (sending.current || !requireOnline()) {
+            return;
+        }
         sending.current = true;
 
         signUp.mutate(
@@ -117,9 +116,7 @@ export function SignUpForm({ redirectTo }: { redirectTo: string }) {
                         onAgreedChange={value => form.setValue('agreed', value)}
                     />
                 </View>
-                {bannerMessage ? (
-                    <Banner variant="error" message={bannerMessage} />
-                ) : null}
+                {bannerMessage ? <Banner variant="error" message={bannerMessage} /> : null}
                 <Button
                     size="cta"
                     loading={signUp.isPending}

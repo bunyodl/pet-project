@@ -12,10 +12,10 @@ import { SportsSection } from '@/views/onboarding/ui/personalize/sports-section'
 
 import type { PersonalizeOptions } from '@/shared/api/mock/personalize/personalize';
 
-type PersonalizeFormProps = {
+interface PersonalizeFormProps {
     options: PersonalizeOptions;
     initial: Favourites;
-};
+}
 
 export function PersonalizeForm({ options, initial }: PersonalizeFormProps) {
     const { favourites, toggle } = useFavouritesSelection(initial);

@@ -2,12 +2,7 @@
  * @jest-environment node
  */
 /// <reference types="node" />
-import {
-    newViolations,
-    read,
-    staleEntries,
-    walk,
-} from '../helpers/architecture';
+import { newViolations, read, staleEntries, walk } from '../helpers/architecture';
 import {
     crossSliceLayers,
     exportedNames,
@@ -22,15 +17,13 @@ import {
     unrootedChildren,
 } from '../helpers/imports';
 
-type AllowLists = {
+interface AllowLists {
     sameLayerImports: string[];
     leavingRelativeImports: string[];
     missingRoots: string[];
     unusedBarrelExports: string[];
-};
-const allowed: AllowLists = JSON.parse(
-    read('src/tests/unit/imports-allowlist.json'),
-);
+}
+const allowed: AllowLists = JSON.parse(read('src/tests/unit/imports-allowlist.json'));
 
 const files = [...walk('src'), ...walk('app')];
 const sourceFiles = files.filter(file => !isTest(file));
@@ -40,14 +33,13 @@ describe('architecture imports', () => {
         const found = new Set<string>();
         for (const file of sourceFiles) {
             const own = sliceOf(file);
-            if (!own || !crossSliceLayers.includes(layerOf(own))) continue;
+            if (!own || !crossSliceLayers.includes(layerOf(own))) {
+                continue;
+            }
             for (const { spec } of referencesIn(file)) {
                 const target = resolveTarget(file, spec);
                 const other =
-                    target &&
-                    sliceDirs.find(
-                        dir => target === dir || target.startsWith(`${dir}/`),
-                    );
+                    target && sliceDirs.find(dir => target === dir || target.startsWith(`${dir}/`));
                 if (other && other !== own && layerOf(other) === layerOf(own)) {
                     found.add(`${file} -> ${other}`);
                 }
@@ -68,9 +60,13 @@ describe('architecture imports', () => {
         const found = new Set<string>();
         for (const file of sourceFiles) {
             const own = sliceOf(file);
-            if (!own) continue;
+            if (!own) {
+                continue;
+            }
             for (const { spec } of referencesIn(file)) {
-                if (!spec.startsWith('.')) continue;
+                if (!spec.startsWith('.')) {
+                    continue;
+                }
                 const target = resolveTarget(file, spec) as string;
                 if (target !== own && !target.startsWith(`${own}/`)) {
                     found.add(`${file} -> ${spec}`);
@@ -105,22 +101,28 @@ describe('architecture imports', () => {
         for (const file of sourceFiles) {
             const own = sliceOf(file);
             for (const { spec, names } of referencesIn(file)) {
-                const target = resolveTarget(file, spec)?.replace(
-                    /\/index$/,
-                    '',
-                );
+                const target = resolveTarget(file, spec)?.replace(/\/index$/, '');
                 const slice = target && sliceDirs.find(dir => dir === target);
-                if (!slice || slice === own) continue;
+                if (!slice || slice === own) {
+                    continue;
+                }
                 const seen = used.get(slice);
-                if (seen === 'all') continue;
-                if (names === 'all') used.set(slice, 'all');
-                else used.set(slice, new Set([...(seen ?? []), ...names]));
+                if (seen === 'all') {
+                    continue;
+                }
+                if (names === 'all') {
+                    used.set(slice, 'all');
+                } else {
+                    used.set(slice, new Set([...(seen ?? []), ...names]));
+                }
             }
         }
         const unused = sliceDirs.flatMap(dir => {
             const index = rootIndexOf(dir);
             const seen = used.get(dir);
-            if (seen === 'all') return [];
+            if (seen === 'all') {
+                return [];
+            }
             return exportedNames(`${dir}/${index}`)
                 .filter(name => !seen?.has(name))
                 .map(name => `${dir}: ${name}`);

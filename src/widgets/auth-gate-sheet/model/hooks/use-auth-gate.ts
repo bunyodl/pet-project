@@ -5,7 +5,10 @@ import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 import type { AuthGateIntent } from '../../config/auth-gate-copy';
 
-type GateState = { intent: AuthGateIntent | null; open: boolean };
+interface GateState {
+    intent: AuthGateIntent | null;
+    open: boolean;
+}
 
 export function useAuthGate() {
     const { data: user } = useGetCurrentUser();
@@ -19,8 +22,12 @@ export function useAuthGate() {
             action();
             return;
         }
-        if (user === undefined) return;
-        if (!isFeatureEnabled('signIn') && !isFeatureEnabled('signUp')) return;
+        if (user === undefined) {
+            return;
+        }
+        if (!isFeatureEnabled('signIn') && !isFeatureEnabled('signUp')) {
+            return;
+        }
         setState({ intent, open: true });
     }
 

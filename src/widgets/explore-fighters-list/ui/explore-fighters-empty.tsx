@@ -5,11 +5,11 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 
-type ExploreFightersEmptyProps = {
+interface ExploreFightersEmptyProps {
     errorMessage: string | null;
     filtering: boolean;
     onRetry: () => void;
-};
+}
 
 export function ExploreFightersEmpty({
     errorMessage,
@@ -23,12 +23,7 @@ export function ExploreFightersEmpty({
                     variant="error"
                     message={errorMessage}
                     action={
-                        <Button
-                            variant="white"
-                            size="sm"
-                            shape="pill"
-                            onPress={onRetry}
-                        >
+                        <Button variant="white" size="sm" shape="pill" onPress={onRetry}>
                             Retry
                         </Button>
                     }
@@ -42,9 +37,7 @@ export function ExploreFightersEmpty({
             icon={Users}
             title="No Fighters Found"
             message={
-                filtering
-                    ? 'Try another weight class.'
-                    : 'Fighters appear here as they are added.'
+                filtering ? 'Try another weight class.' : 'Fighters appear here as they are added.'
             }
             className="pt-12"
         />

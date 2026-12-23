@@ -9,10 +9,10 @@ import { Switch } from '@/shared/ui/switch';
 import { WRAPPED_SHARE_SCREEN_COPY as COPY } from '../config/wrapped-share-screen';
 import { ShareSection } from './share-section';
 
-type StatSwitchesProps = {
+interface StatSwitchesProps {
     hidden: WrappedShareOptions['hidden'];
     onChange: (stat: WrappedShareStat, shown: boolean) => void;
-};
+}
 
 export function StatSwitches({ hidden, onChange }: StatSwitchesProps) {
     return (

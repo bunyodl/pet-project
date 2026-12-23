@@ -2,11 +2,8 @@ import type { operations } from '@/shared/api/generated/api.prod';
 
 import type { AppleCredential } from '../types/apple-credential.type';
 
-type SocialSignInBody =
-    operations['socialSignIn']['requestBody']['content']['application/json'];
-type AppleProviderUser = NonNullable<
-    NonNullable<SocialSignInBody['idToken']>['user']
->;
+type SocialSignInBody = operations['socialSignIn']['requestBody']['content']['application/json'];
+type AppleProviderUser = NonNullable<NonNullable<SocialSignInBody['idToken']>['user']>;
 
 function toProviderUser({
     givenName,
@@ -23,10 +20,7 @@ function toProviderUser({
     return user.name || user.email ? user : undefined;
 }
 
-export function toAppleSignInBody(
-    token: string,
-    credential: AppleCredential,
-): SocialSignInBody {
+export function toAppleSignInBody(token: string, credential: AppleCredential): SocialSignInBody {
     const user = toProviderUser(credential);
     return {
         provider: 'apple',

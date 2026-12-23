@@ -30,16 +30,9 @@ export class SpecFetchError extends Error {}
  * }} options
  * @returns {Promise<Record<string, any>>} documents by name
  */
-export async function loadSpecs({
-    names,
-    specsDir,
-    env = process.env,
-    fetchImpl = fetch,
-}) {
+export async function loadSpecs({ names, specsDir, env = process.env, fetchImpl = fetch }) {
     if (specsDir) {
-        return Object.fromEntries(
-            names.map(name => [name, readSavedSpec(specsDir, name)]),
-        );
+        return Object.fromEntries(names.map(name => [name, readSavedSpec(specsDir, name)]));
     }
     // Every variable is checked before the first request is sent.
     for (const name of names) {
@@ -80,9 +73,7 @@ async function fetchSpec(name, env, fetchImpl) {
             headers: { Authorization: env[envVar] },
         });
     } catch (error) {
-        throw new SpecFetchError(
-            `${name}: GET ${url} failed: ${error.message}`,
-        );
+        throw new SpecFetchError(`${name}: GET ${url} failed: ${error.message}`);
     }
     if (response.status === 401 || response.status === 403) {
         throw new UsageError(
@@ -91,15 +82,11 @@ async function fetchSpec(name, env, fetchImpl) {
         );
     }
     if (!response.ok) {
-        throw new SpecFetchError(
-            `${name}: GET ${url} answered ${response.status}`,
-        );
+        throw new SpecFetchError(`${name}: GET ${url} answered ${response.status}`);
     }
     try {
         return await response.json();
     } catch (error) {
-        throw new SpecFetchError(
-            `${name}: ${url} did not return JSON: ${error.message}`,
-        );
+        throw new SpecFetchError(`${name}: ${url} did not return JSON: ${error.message}`);
     }
 }
