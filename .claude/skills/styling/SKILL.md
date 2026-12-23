@@ -45,21 +45,25 @@ Asymmetric corners, utilities in `src/global.css`:
 - `greyball-hero-border`: 20 / 6 / 6 / 20, for share cards and the Wrapped title.
 - `greyball-tile-border`: 18 / 6 / 6 / 18, for the empty-state tile.
 - `greyball-tile-lg-border`: 24 / 6 / 6 / 24, for the offline and server-error tiles.
-Never rebuild a shape from four radius classes.
+- `greyball-icon-tile-border`: 24 / 8 / 8 / 24; `greyball-summary-border`: 22 / 6 / 6 / 22 (Wrapped summary card);
+  `greyball-title-border`: 26 / 8 / 8 / 26 (Wrapped title card).
+Never rebuild a shape from four radius classes. Write a shape as the utility plus `rounded-none`
+(`greyball-border rounded-none`): `cn()` does not know the shapes, so `rounded-none` is what drops a component's own
+`rounded-*` class.
 
 ## Composing
-- `cn()` from `@/shared/lib/class-names/cn` (clsx + tailwind-merge), the caller's `className` last: `cn('rounded-lg bg-card p-4', className)`. It resolves font classes (last wins), type styles against colours, and `rounded-*` against the greyball shapes.
+- `cn()` from `@/shared/lib/class-names/cn` (clsx + tailwind-merge), the caller's `className` last: `cn('rounded-lg bg-card p-4', className)`. It resolves font classes (last wins) and type styles against colours, never `rounded-*` against a greyball shape (see the corner shapes above).
 - A custom utility against a Tailwind class: the CSS cascade decides, not the class order.
 - Variants are `cva`: `variant`, `size`, `shape`, `defaultVariants`. A new look for a kit component is a new kit variant (kit task), never a pile of overrides at the call site. A feature task that needs a missing variant reports it.
 
 ## Fonts
 - Inter and Manrope are bundled. The weight class picks the font file and nothing sets `fontWeight`.
-- `font-normal` (Inter 400, default), `font-medium` (500), `font-semibold` (600), `font-bold` (700), `font-bold-italic` (Inter 700 italic), `font-manrope` (Manrope 400), `font-display` (Manrope 800, the kit's numbers and display text).
+- `font-normal` (Inter 400, default), `font-medium` (500), `font-semibold` (600), `font-bold` (700), `font-extrabold` (Inter 800), `font-bold-italic` (Inter 700 italic), `font-manrope` (Manrope 400), `font-display` (Manrope 800, the kit's numbers and display text).
 - `font-inter` does not exist: drop it. Any other family is reported, never substituted.
 
 ## Shadows
 From classes, not `shadow*` or `elevation` style props:
-- Kit shadows (`@theme static`): `shadow-card`, `shadow-toast`, `shadow-sheet`, `shadow-dialog`, `shadow-knob`, `shadow-focus`, `shadow-selected`, `shadow-legendary` (the legendary achievement badge). Surfaces are flat and bordered: shadows only on floating things.
+- Kit shadows (`@theme static`): `shadow-card`, `shadow-toast`, `shadow-sheet`, `shadow-dialog`, `shadow-title-card` (Wrapped title card), `shadow-knob`, `shadow-focus`, `shadow-selected`, `shadow-legendary` (the legendary achievement badge). Surfaces are flat and bordered: shadows only on floating things.
 - Tailwind scale (`shadow-xs` to `shadow-lg`) and token arbitrary shadows (`shadow-[0px_1px_2px_0px_var(--shadow-soft)]`) still work.
 
 ## Ignored on native (Uniwind free tier, silently)
