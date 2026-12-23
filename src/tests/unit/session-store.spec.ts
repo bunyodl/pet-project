@@ -40,6 +40,30 @@ describe('session store', () => {
         expect(listener).not.toHaveBeenCalled();
     });
 
+    it('keeps the cookie out of device backups', async () => {
+        const { store, secureStore } = loadStore();
+        await store.setSessionCookie('name=fake-cookie');
+
+        expect(secureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY).not.toBe(secureStore.WHEN_UNLOCKED);
+        expect(secureStore.__accessibilityOf('greyball.session-cookie')).toBe(
+            secureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+        );
+    });
+
+    it('keeps a cookie stored before the update signed in and moves it to this device only', async () => {
+        const { store, secureStore } = loadStore();
+        await secureStore.setItemAsync('greyball.session-cookie', 'name=old-cookie');
+        expect(secureStore.__accessibilityOf('greyball.session-cookie')).toBe(
+            secureStore.WHEN_UNLOCKED,
+        );
+
+        expect(await store.getSessionCookie()).toBe('name=old-cookie');
+        expect(await secureStore.getItemAsync('greyball.session-cookie')).toBe('name=old-cookie');
+        expect(secureStore.__accessibilityOf('greyball.session-cookie')).toBe(
+            secureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+        );
+    });
+
     it('treats a failing secure-store read as no session', async () => {
         const { store, secureStore } = loadStore();
         secureStore.__failNextRead(new Error('keychain unavailable'));

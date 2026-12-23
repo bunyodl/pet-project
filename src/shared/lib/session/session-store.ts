@@ -1,5 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 
+import { THIS_DEVICE_ONLY } from './secure-store-options';
+
 const STORE_KEY = 'greyball.session-cookie';
 
 let current: string | null | undefined;
@@ -15,10 +17,14 @@ function enqueue<T>(task: () => Promise<T>): Promise<T> {
 
 async function readStoredOrNull(): Promise<string | null> {
     try {
-        return await SecureStore.getItemAsync(STORE_KEY);
+        return await SecureStore.getItemAsync(STORE_KEY, THIS_DEVICE_ONLY);
     } catch {
         return null;
     }
+}
+
+async function moveToThisDeviceOnly(cookie: string): Promise<void> {
+    await SecureStore.setItemAsync(STORE_KEY, cookie, THIS_DEVICE_ONLY).catch(() => undefined);
 }
 
 export function getSessionCookie(): Promise<string | null> {
@@ -26,8 +32,12 @@ export function getSessionCookie(): Promise<string | null> {
         return Promise.resolve(current);
     }
     return enqueue(async () => {
+        const stored = current === undefined ? await readStoredOrNull() : null;
         if (current === undefined) {
-            current = await readStoredOrNull();
+            current = stored;
+            if (stored !== null) {
+                await moveToThisDeviceOnly(stored);
+            }
         }
         return current ?? null;
     });
@@ -42,7 +52,7 @@ export function setSessionCookie(cookie: string, options?: { sinceEpoch?: number
         return Promise.resolve();
     }
     current = cookie;
-    return enqueue(() => SecureStore.setItemAsync(STORE_KEY, cookie));
+    return enqueue(() => SecureStore.setItemAsync(STORE_KEY, cookie, THIS_DEVICE_ONLY));
 }
 
 export function endSession(): Promise<void> {
@@ -53,7 +63,7 @@ export function endSession(): Promise<void> {
         const hadCookie =
             previous === undefined ? (await readStoredOrNull()) !== null : previous !== null;
         try {
-            await SecureStore.deleteItemAsync(STORE_KEY);
+            await SecureStore.deleteItemAsync(STORE_KEY, THIS_DEVICE_ONLY);
         } finally {
             if (hadCookie) {
                 for (const listener of listeners) {

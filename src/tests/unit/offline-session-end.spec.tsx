@@ -5,12 +5,23 @@ import { SessionProvider } from '@/app-shell/providers/session-provider';
 
 import { useLogoutMutation } from '@/features/auth-sign-out/model/hooks/use-logout-mutation';
 import { clearLocalUserData } from '@/features/delete-account/lib/clear-local-user-data';
+import { useDeleteAccountMutation } from '@/features/delete-account/model/hooks/use-delete-account-mutation';
 import { readReminders } from '@/features/event-reminder/model/reminder-storage';
 import { emptyFollowState } from '@/features/follow/lib/follow-state';
 import { readFollowState } from '@/features/follow/model/follow-storage';
 import { notificationsFeedKeys } from '@/features/notifications-feed/model/query-keys';
 import { readPredictionSettings } from '@/features/prediction-settings/model/prediction-settings-storage';
+import { readRecentViews } from '@/features/recently-viewed/model/recent-views-storage';
+import {
+    getRecentViews,
+    recordRecentView,
+} from '@/features/recently-viewed/model/recent-views-store';
 import { readSavedEvents } from '@/features/save-event/model/saved-events-storage';
+import {
+    readRecentSearches,
+    writeRecentSearches,
+} from '@/features/search-history/lib/search-history-storage';
+import { searchHistoryQueryKeys } from '@/features/search-history/model/query-keys';
 import { securityQueryKeys } from '@/features/security-settings/model/query-keys';
 
 import { eventQueryKeys } from '@/entities/event';
@@ -83,6 +94,23 @@ const LOCAL_STORES: [string, string][] = [
     [`greyball.round-scoring.${user.id}`, '{"fight-1":[]}'],
     [`greyball.prediction-settings.${user.id}`, '{"confirmPicks":false}'],
 ];
+
+async function seedDeviceHistory(client: QueryClient): Promise<void> {
+    await writeRecentSearches(['khamzat']);
+    client.setQueryData(searchHistoryQueryKeys.all, ['khamzat']);
+    await recordRecentView({
+        kind: 'fighter',
+        slug: 'khamzat-chimaev-76318',
+        name: 'Khamzat Chimaev',
+    });
+}
+
+async function expectDeviceHistoryGone(client: QueryClient): Promise<void> {
+    expect(client.getQueryData(searchHistoryQueryKeys.all)).toBeUndefined();
+    expect(await readRecentSearches()).toEqual([]);
+    await waitFor(() => expect(getRecentViews()).toEqual([]));
+    await waitFor(async () => expect(await readRecentViews()).toEqual([]));
+}
 
 const rawSaved = async () => (await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY)) ?? '';
 
@@ -158,6 +186,7 @@ describe('offline copy at session end', () => {
     it('sign-out removes private data from memory and the saved copy at once', async () => {
         mockApi().on('POST', '/auth/sign-out', { json: { success: true } });
         const client = await seedSignedIn();
+        await seedDeviceHistory(client);
         const { result } = await renderHookWithProviders(() => useLogoutMutation(), {
             queryClient: client,
         });
@@ -166,6 +195,7 @@ describe('offline copy at session end', () => {
 
         await expectOnlyPublicLeft(client);
         await expectLocalStoresKeptForTheirOwner();
+        await expectDeviceHistoryGone(client);
         client.clear();
     });
 
@@ -198,6 +228,22 @@ describe('offline copy at session end', () => {
         for (const [key] of LOCAL_STORES) {
             expect(await queryCacheStorage.getItem(key)).toBeNull();
         }
+        client.clear();
+    });
+
+    it('account deletion also clears search history and recently viewed', async () => {
+        mockApi()
+            .on('POST', '/auth/delete-user', { json: { success: true, message: 'User deleted' } })
+            .on('GET', '/auth/get-session', jsonFixture('user/auth-get-session/signed-in'));
+        const client = await seedSignedIn();
+        await seedDeviceHistory(client);
+        const { result } = await renderHookWithProviders(() => useDeleteAccountMutation(), {
+            queryClient: client,
+        });
+
+        await act(() => result.current.mutateAsync());
+
+        await expectDeviceHistoryGone(client);
         client.clear();
     });
 });

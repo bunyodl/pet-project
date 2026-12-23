@@ -5,7 +5,7 @@ import { predictionQueryKeys } from '@/entities/prediction';
 import { track } from '@/shared/lib/analytics/analytics';
 import { reportError } from '@/shared/lib/error-reporter';
 import { authClient } from '@/shared/lib/session/auth-client';
-import { currentAuthScreen, endAbandonedSession } from '@/shared/lib/session/auth-request';
+import { currentAuthScreen } from '@/shared/lib/session/auth-request';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
@@ -23,18 +23,17 @@ async function isUsernameAvailable(username: string): Promise<boolean> {
 }
 
 async function createAccount({ data }: { data: SignUpFormData }): Promise<SessionUser> {
+    const screen = currentAuthScreen();
     const username = await findFreeUsername(data.email, isUsernameAvailable).catch(() => null);
     if (!username) {
         throw new SignUpError(SIGN_UP_FAILED_MESSAGE);
     }
 
     const result = await authClient.signUp
-        .email({
-            name: data.name.trim(),
-            username,
-            email: data.email,
-            password: data.password,
-        })
+        .email(
+            { name: data.name.trim(), username, email: data.email, password: data.password },
+            { keepCookie: () => !screen.left },
+        )
         .catch(() => {
             throw new SignUpError(SIGN_UP_FAILED_MESSAGE);
         });
@@ -71,9 +70,6 @@ export function useSignUpMutation() {
             track('sign_up', {});
             sendVerificationInBackground(data.email);
             if (screen.left) {
-                void endAbandonedSession().catch(error =>
-                    reportError(error, { source: 'sign-up-abandoned' }),
-                );
                 return;
             }
             queryClient.removeQueries({ queryKey: predictionQueryKeys.all });

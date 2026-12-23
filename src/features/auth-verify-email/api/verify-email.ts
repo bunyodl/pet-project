@@ -7,7 +7,9 @@ export async function verifyEmail(token: string): Promise<{ name: string | null 
     const result = await authRequest<{
         user?: SessionUser;
         status?: boolean;
-    }>(`/verify-email?token=${encodeURIComponent(token)}`).catch(() => null);
+    }>(`/verify-email?token=${encodeURIComponent(token)}`, {
+        session: { kind: 'detached', cookie: null },
+    }).catch(() => null);
 
     if (result === null || result.error || result.data?.status === false) {
         throw new Error(VERIFY_FAILED_MESSAGE);
