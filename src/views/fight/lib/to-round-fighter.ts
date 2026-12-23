@@ -1,7 +1,8 @@
 import type { RoundFighter } from '@/features/score-round';
 
+import { getLastName } from '@/shared/lib/strings/get-last-name';
+
 import type { FightRecordFighter } from '../types/fight-record.type';
-import { getLastName } from './get-last-name';
 
 export function toRoundFighter(fighter: FightRecordFighter): RoundFighter {
     return {

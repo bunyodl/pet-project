@@ -2,10 +2,11 @@ import type { FightHeaderStatus } from '@/widgets/fight-header';
 
 import type { EventDetailsResponse } from '@/entities/event';
 
+import { getLastName } from '@/shared/lib/strings/get-last-name';
+
 import type { FightPhase } from '../types/fight-phase.type';
 import type { FightRecord } from '../types/fight-record.type';
 import { formatKickoff } from './format-kickoff';
-import { getLastName } from './get-last-name';
 
 interface BuildHeaderStatusParams {
     fight: FightRecord;

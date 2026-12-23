@@ -1,13 +1,10 @@
 import type { GetEventFightResponse } from '@/entities/event';
 
+import { getLastName } from '@/shared/lib/strings/get-last-name';
+
 import type { FightSummary } from '../types/fight-summary.type';
 
 const DECISION = 'Decision';
-
-function lastName(fullName: string | null): string {
-    const name = (fullName ?? 'TBA').trim();
-    return name.split(/\s+/).pop() ?? name;
-}
 
 function parseRoundCount(rounds: string | null): number | null {
     const count = Number.parseInt(rounds ?? '', 10);
@@ -32,6 +29,6 @@ export function toFightSummary(fight: GetEventFightResponse['fight']): FightSumm
     }
     return {
         request: { fightId: fight.id, roundCount, winner },
-        fighterNames: [lastName(fight.fighter1.fullName), lastName(fight.fighter2.fullName)],
+        fighterNames: [getLastName(fight.fighter1.fullName), getLastName(fight.fighter2.fullName)],
     };
 }
