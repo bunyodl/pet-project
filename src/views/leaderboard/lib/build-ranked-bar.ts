@@ -15,10 +15,7 @@ function formatDetail(board: LeaderboardBoard, standing: LeaderboardStanding) {
     if (board === 'accuracy') {
         return `${standing.picks} picks · Top ${standing.topPercent}%`;
     }
-    const gain =
-        standing.weeklyRankGain > 0
-            ? ` · ▲${standing.weeklyRankGain} this week`
-            : '';
+    const gain = standing.weeklyRankGain > 0 ? ` · ▲${standing.weeklyRankGain} this week` : '';
     return `Top ${standing.topPercent}%${gain}`;
 }
 

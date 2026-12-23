@@ -5,10 +5,7 @@ import { useFollowing } from '@/features/follow';
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 
-import {
-    ALL_CLASSES,
-    LOAD_ERROR_MESSAGE,
-} from '../../config/explore-fighters-config';
+import { ALL_CLASSES, LOAD_ERROR_MESSAGE } from '../../config/explore-fighters-config';
 import { buildSummary } from '../../lib/build-summary';
 import { buildWeightClassOptions } from '../../lib/build-weight-class-options';
 import { sortFollowedFirst } from '../../lib/sort-followed-first';
@@ -16,9 +13,7 @@ import { toFighterItem } from '../../lib/to-fighter-item';
 import { useFightersQuery } from './use-fighters-query';
 
 export function useExploreFighters(pickedClass: string) {
-    const [frozenFollowed, setFrozenFollowed] = useState<Set<string> | null>(
-        null,
-    );
+    const [frozenFollowed, setFrozenFollowed] = useState<Set<string> | null>(null);
     const query = useFightersQuery();
     const followed = useFollowing('fighter');
     const { refreshing, onRefresh } = usePullToRefresh(query.refetch);
@@ -30,25 +25,20 @@ export function useExploreFighters(pickedClass: string) {
     const filtering = weightClass !== ALL_CLASSES;
 
     const visible = query.fighters
-        .filter(
-            fighter =>
-                !filtering ||
-                fighter.fightingRecord?.weightClass === weightClass,
-        )
+        .filter(fighter => !filtering || fighter.fightingRecord?.weightClass === weightClass)
         .map(toFighterItem);
-    const items = frozenFollowed
-        ? sortFollowedFirst(visible, frozenFollowed)
-        : visible;
+    const items = frozenFollowed ? sortFollowedFirst(visible, frozenFollowed) : visible;
 
     const toggleMostFollowed = () =>
-        setFrozenFollowed(current =>
-            current ? null : new Set(followed.map(item => item.slug)),
-        );
+        setFrozenFollowed(current => (current ? null : new Set(followed.map(item => item.slug))));
 
     let errorMessage: string | null = null;
     if (query.fighters.length === 0) {
-        if (query.error) errorMessage = LOAD_ERROR_MESSAGE;
-        else if (query.waitsOffline) errorMessage = OFFLINE_ACTION_MESSAGE;
+        if (query.error) {
+            errorMessage = LOAD_ERROR_MESSAGE;
+        } else if (query.waitsOffline) {
+            errorMessage = OFFLINE_ACTION_MESSAGE;
+        }
     }
 
     return {

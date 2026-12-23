@@ -16,8 +16,8 @@ export async function getOrganizations(params: GetOrganizationsRequest = {}) {
         ...params,
     };
 
-    return apiClient<
-        APIResponse<GetOrganizationsResponse>,
-        GetOrganizationsRequest
-    >('/organizations', { method: 'GET', params: requestParams });
+    return apiClient<APIResponse<GetOrganizationsResponse>, GetOrganizationsRequest>(
+        '/organizations',
+        { method: 'GET', params: requestParams },
+    );
 }

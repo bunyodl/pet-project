@@ -7,14 +7,7 @@ import { Text } from '@/shared/ui/text';
 import type { RoundCardModel } from '../types/round-card.type';
 import { SideTags } from './side-tags';
 
-export function RoundCard({
-    round,
-    fans,
-    leftTags,
-    rightTags,
-    caption,
-    swing,
-}: RoundCardModel) {
+export function RoundCard({ round, fans, leftTags, rightTags, caption, swing }: RoundCardModel) {
     return (
         <View
             className={cn(

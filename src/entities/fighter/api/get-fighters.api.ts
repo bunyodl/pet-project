@@ -1,10 +1,7 @@
 import apiClient from '@/shared/api/api-client';
 import type { APIResponse } from '@/shared/types/api-response';
 
-import type {
-    GetFightersRequest,
-    GetFightersResponse,
-} from './contracts/get-fighters.contract';
+import type { GetFightersRequest, GetFightersResponse } from './contracts/get-fighters.contract';
 
 const DEFAULT_LIMIT = 10;
 const DEFAULT_OFFSET = 0;
@@ -16,8 +13,8 @@ export async function getFighters(params: GetFightersRequest = {}) {
         ...params,
     };
 
-    return apiClient<APIResponse<GetFightersResponse>, GetFightersRequest>(
-        '/fighters',
-        { method: 'GET', params: requestParams },
-    );
+    return apiClient<APIResponse<GetFightersResponse>, GetFightersRequest>('/fighters', {
+        method: 'GET',
+        params: requestParams,
+    });
 }

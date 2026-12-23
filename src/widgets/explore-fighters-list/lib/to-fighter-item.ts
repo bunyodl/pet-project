@@ -4,13 +4,9 @@ import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
 import type { ExploreFighterItem } from '../types/explore-fighters.type';
 
-export function toFighterItem(
-    fighter: FighterSummaryResponse,
-): ExploreFighterItem {
+export function toFighterItem(fighter: FighterSummaryResponse): ExploreFighterItem {
     const record = fighter.fightingRecord;
-    const meta = [record?.weightClass, record?.organizationName]
-        .filter(Boolean)
-        .join(' · ');
+    const meta = [record?.weightClass, record?.organizationName].filter(Boolean).join(' · ');
 
     return {
         slug: fighter.slug,

@@ -9,11 +9,7 @@ export const UNIT_PREFERENCE_NAMES: Record<UnitPreference, string> = {
     imperial: 'Imperial',
 };
 
-export const IMPERIAL_REGIONS: ReadonlySet<string> = new Set([
-    'US',
-    'LR',
-    'MM',
-]);
+export const IMPERIAL_REGIONS: ReadonlySet<string> = new Set(['US', 'LR', 'MM']);
 
 const REGION_SUBTAG = /^(?:[A-Za-z]{2}|\d{3})$/;
 
@@ -31,10 +27,10 @@ export function resolveUnitSystem(
     preference: UnitPreference,
     region: string | undefined = getPhoneRegion(),
 ): UnitSystem {
-    if (preference !== 'automatic') return preference;
-    return region !== undefined && IMPERIAL_REGIONS.has(region)
-        ? 'imperial'
-        : 'metric';
+    if (preference !== 'automatic') {
+        return preference;
+    }
+    return region !== undefined && IMPERIAL_REGIONS.has(region) ? 'imperial' : 'metric';
 }
 
 export function isUnitPreference(value: unknown): value is UnitPreference {

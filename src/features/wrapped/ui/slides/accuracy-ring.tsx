@@ -1,10 +1,6 @@
 import { use } from 'react';
 import { View } from 'react-native';
-import Animated, {
-    Easing,
-    interpolate,
-    useAnimatedProps,
-} from 'react-native-reanimated';
+import Animated, { Easing, interpolate, useAnimatedProps } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
@@ -35,20 +31,13 @@ export function AccuracyRing({ percent }: { percent: number }) {
     const ring = useAnimatedProps(() => {
         const now = t ? t.get() : SLIDE_SECONDS;
         const linear = Math.min(
-            Math.max(
-                (now - RING.fromSeconds) / (RING.toSeconds - RING.fromSeconds),
-                0,
-            ),
+            Math.max((now - RING.fromSeconds) / (RING.toSeconds - RING.fromSeconds), 0),
             1,
         );
         const { x1, y1, x2, y2 } = ENTRANCE_CURVE;
         const progress = Easing.bezierFn(x1, y1, x2, y2)(linear);
         return {
-            strokeDashoffset: interpolate(
-                progress,
-                [0, 1],
-                [RING.circumference, filled],
-            ),
+            strokeDashoffset: interpolate(progress, [0, 1], [RING.circumference, filled]),
         };
     });
 

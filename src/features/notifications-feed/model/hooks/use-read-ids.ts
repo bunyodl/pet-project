@@ -20,7 +20,9 @@ export function useReadIds(scope: string | null) {
     });
 
     async function markRead(ids: string[]) {
-        if (scope === null || ids.length === 0) return;
+        if (scope === null || ids.length === 0) {
+            return;
+        }
         const current = await queryClient.ensureQueryData({
             queryKey,
             queryFn,

@@ -10,7 +10,6 @@ export function useWeightClass() {
 
     return {
         weightClass: resolveWeightClass(weightClass),
-        selectWeightClass: (value: string) =>
-            router.setParams({ weightClass: value }),
+        selectWeightClass: (value: string) => router.setParams({ weightClass: value }),
     };
 }

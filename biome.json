@@ -1,69 +1,15 @@
 {
     "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
     "root": true,
-    "vcs": {
-        "enabled": true,
-        "clientKind": "git",
-        "useIgnoreFile": true
-    },
+    "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
     "files": {
         "ignoreUnknown": false,
         "includes": [
-            "**",
-            "!**/dist",
-            "!**/.expo",
-            "!**/coverage",
-            "!src/shared/api/generated",
-            "!assets/expo.icon",
-            "!**/*.md",
-            "!.claude",
-            "!src/uniwind-types.d.ts"
+            "**", "!**/dist", "!**/.expo", "!**/coverage", "!src/shared/api/generated", "!assets/expo.icon",
+            "!**/*.md", "!.claude", "!src/uniwind-types.d.ts"
         ]
     },
-    "formatter": {
-        "enabled": true,
-        "indentStyle": "space",
-        "indentWidth": 4,
-        "lineWidth": 80,
-        "lineEnding": "lf"
-    },
-    "linter": {
-        "enabled": true,
-        "domains": {
-            "project": "recommended",
-            "react": "recommended",
-            "reactNative": "recommended",
-            "tailwind": "recommended"
-        },
-        "rules": {
-            "preset": "recommended",
-            "correctness": {
-                "useExhaustiveDependencies": "warn",
-                "noReactNativeRawText": {
-                    "level": "error",
-                    "options": {
-                        "skip": ["Link", "Text", "Button", "Pill", "Badge", "Label", "CardTitle", "AvatarFallback", "BreadcrumbLink", "BreadcrumbPage", "Typography", "TypographyH1", "TypographyH2", "TypographyH3", "TypographyH4", "TypographyH5", "TypographyH6", "TypographyP", "TypographySmall", "TypographySpan", "TabsTrigger", "AccordionTrigger", "AccordionContent", "AlertTitle", "AlertDescription", "DialogTitle", "DialogDescription", "AlertDialogTitle", "AlertDialogDescription", "AlertDialogAction", "AlertDialogCancel", "SheetTitle", "DropdownMenuItem", "StatusBadge", "FormLabel"]
-                    }
-                }
-            },
-            "style": {
-                "noRestrictedImports": "warn",
-                "useImportType": "warn",
-                "useFilenamingConvention": {
-                    "level": "error",
-                    "options": { "filenameCases": ["kebab-case"] }
-                }
-            },
-            "suspicious": {
-                "noArrayIndexKey": "warn",
-                "noConsole": "error",
-                "noImportCycles": "error"
-            },
-            "nursery": {
-                "useTailwindSortedClasses": { "level": "info", "fix": "safe" }
-            }
-        }
-    },
+    "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 4, "lineWidth": 100, "lineEnding": "lf" },
     "javascript": {
         "formatter": {
             "quoteStyle": "single",
@@ -73,20 +19,65 @@
             "arrowParentheses": "asNeeded"
         }
     },
-    "json": {
-        "formatter": {
-            "enabled": false,
-            "trailingCommas": "none"
-        }
-    },
-    "yaml": {
-        "formatter": {
-            "enabled": false
-        }
-    },
-    "css": {
-        "parser": {
-            "tailwindDirectives": true
+    "json": { "formatter": { "enabled": false, "trailingCommas": "none" } },
+    "yaml": { "formatter": { "enabled": false } },
+    "css": { "parser": { "tailwindDirectives": true } },
+    "linter": {
+        "enabled": true,
+        "domains": { "project": "recommended", "react": "recommended", "reactNative": "recommended", "tailwind": "recommended" },
+        "rules": {
+            "preset": "recommended",
+            "complexity": {
+                "noExcessiveCognitiveComplexity": { "level": "error", "options": { "maxAllowedComplexity": 15 } },
+                "noExcessiveLinesPerFunction": { "level": "error", "options": { "maxLines": 40, "skipBlankLines": true } },
+                "useMaxParams": { "level": "error", "options": { "max": 3 } }
+            },
+            "correctness": {
+                "noUnusedImports": "error",
+                "noUnusedVariables": "error",
+                "useExhaustiveDependencies": "warn",
+                "noReactNativeRawText": {
+                    "level": "error",
+                    "options": {
+                        "skip": [
+                            "Link", "Text", "Button", "Pill", "Badge", "Label", "CardTitle", "AvatarFallback",
+                            "BreadcrumbLink", "BreadcrumbPage", "Typography", "TypographyH1", "TypographyH2",
+                            "TypographyH3", "TypographyH4", "TypographyH5", "TypographyH6", "TypographyP",
+                            "TypographySmall", "TypographySpan", "TabsTrigger", "AccordionTrigger", "AccordionContent",
+                            "AlertTitle", "AlertDescription", "DialogTitle", "DialogDescription", "AlertDialogTitle",
+                            "AlertDialogDescription", "AlertDialogAction", "AlertDialogCancel", "SheetTitle",
+                            "DropdownMenuItem", "StatusBadge", "FormLabel"
+                        ]
+                    }
+                }
+            },
+            "performance": { "noBarrelFile": "error", "noReExportAll": "error" },
+            "style": {
+                "noDefaultExport": "error",
+                "noNestedTernary": "error",
+                "noNonNullAssertion": "error",
+                "noParameterAssign": "error",
+                "noProcessEnv": "error",
+                "noUselessElse": "error",
+                "useBlockStatements": "error",
+                "useCollapsedElseIf": "error",
+                "useConsistentTypeDefinitions": { "level": "error", "options": { "style": "interface" } },
+                "useImportType": "error",
+                "useNamingConvention": {
+                    "level": "error",
+                    "options": {
+                        "strictCase": false,
+                        "conventions": [
+                            { "match": "unstable_settings|_layout|__[a-zA-Z]+|\\$schema|\\$ref|[A-Z][a-z]+_[0-9]{3}[A-Za-z_]+|(.+)" },
+                            { "selector": { "kind": "objectLiteralMember" }, "formats": ["camelCase", "snake_case", "CONSTANT_CASE", "PascalCase"] },
+                            { "selector": { "kind": "typeMember" }, "formats": ["camelCase", "snake_case", "CONSTANT_CASE", "PascalCase"] }
+                        ]
+                    }
+                },
+                "useFilenamingConvention": { "level": "error", "options": { "filenameCases": ["kebab-case"] } }
+            },
+            "suspicious": { "noArrayIndexKey": "warn", "noConsole": "error", "noExplicitAny": "error", "noImportCycles": "error" },
+            "nursery": { "useTailwindSortedClasses": { "level": "info", "fix": "safe" } }
         }
     },
     "assist": {
@@ -97,22 +88,14 @@
                     "level": "on",
                     "options": {
                         "groups": [
-                            [":BUN:", ":NODE:"],
-                            ":BLANK_LINE:",
-                            [":PACKAGE:", ":PACKAGE_WITH_PROTOCOL:"],
-                            ":BLANK_LINE:",
-                            "@/app-shell/**",
-                            ":BLANK_LINE:",
-                            "@/views/**",
-                            ":BLANK_LINE:",
-                            "@/widgets/**",
-                            ":BLANK_LINE:",
-                            "@/features/**",
-                            ":BLANK_LINE:",
-                            "@/entities/**",
-                            ":BLANK_LINE:",
-                            "@/shared/**",
-                            ":BLANK_LINE:",
+                            [":BUN:", ":NODE:"], ":BLANK_LINE:",
+                            [":PACKAGE:", ":PACKAGE_WITH_PROTOCOL:"], ":BLANK_LINE:",
+                            "@/app-shell/**", ":BLANK_LINE:",
+                            "@/views/**", ":BLANK_LINE:",
+                            "@/widgets/**", ":BLANK_LINE:",
+                            "@/features/**", ":BLANK_LINE:",
+                            "@/entities/**", ":BLANK_LINE:",
+                            "@/shared/**", ":BLANK_LINE:",
                             [":ALIAS:", ":PATH:"]
                         ]
                     }
@@ -122,194 +105,92 @@
     },
     "overrides": [
         {
-            "includes": ["app/**"],
-            "linter": {
-                "rules": {
-                    "style": { "useFilenamingConvention": "off" }
-                }
-            }
-        },
-        {
             "includes": ["src/shared/**/*.{ts,tsx}"],
-            "linter": {
-                "rules": {
-                    "performance": {
-                        "noBarrelFile": "error",
-                        "noReExportAll": "error"
-                    },
-                    "style": {
-                        "noRestrictedImports": {
-                            "level": "error",
-                            "options": {
-                                "patterns": [
-                                    {
-                                        "group": [
-                                            "@/entities/**",
-                                            "@/features/**",
-                                            "@/widgets/**",
-                                            "@/views/**",
-                                            "@/app-shell/**"
-                                        ],
-                                        "message": "FSD: shared must not import higher layers."
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                }
-            }
+            "linter": { "rules": { "style": { "noRestrictedImports": { "level": "error", "options": { "patterns": [
+                { "group": ["@/entities/**", "@/features/**", "@/widgets/**", "@/views/**", "@/app-shell/**"], "message": "FSD: shared must not import higher layers." }
+            ] } } } } }
         },
         {
             "includes": ["src/entities/**/*.{ts,tsx}"],
-            "linter": {
-                "rules": {
-                    "style": {
-                        "noRestrictedImports": {
-                            "level": "error",
-                            "options": {
-                                "patterns": [
-                                    {
-                                        "group": [
-                                            "@/features/**",
-                                            "@/widgets/**",
-                                            "@/views/**",
-                                            "@/app-shell/**"
-                                        ],
-                                        "message": "FSD: entities must not import higher layers."
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                }
-            }
+            "linter": { "rules": { "style": { "noRestrictedImports": { "level": "error", "options": { "patterns": [
+                { "group": ["@/features/**", "@/widgets/**", "@/views/**", "@/app-shell/**"], "message": "FSD: entities must not import higher layers." }
+            ] } } } } }
         },
         {
             "includes": ["src/features/**/*.{ts,tsx}"],
-            "linter": {
-                "rules": {
-                    "style": {
-                        "noRestrictedImports": {
-                            "level": "error",
-                            "options": {
-                                "patterns": [
-                                    {
-                                        "group": [
-                                            "@/widgets/**",
-                                            "@/views/**",
-                                            "@/app-shell/**"
-                                        ],
-                                        "message": "FSD: features must not import higher layers."
-                                    },
-                                    {
-                                        "group": ["@/entities/*/**"],
-                                        "message": "Import through the slice's root index (@/entities/<slice>), not a path below it."
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                }
-            }
+            "linter": { "rules": { "style": { "noRestrictedImports": { "level": "error", "options": { "patterns": [
+                { "group": ["@/widgets/**", "@/views/**", "@/app-shell/**"], "message": "FSD: features must not import higher layers." },
+                { "group": ["@/entities/*/**"], "message": "Import through the slice's root index (@/entities/<slice>), not a path below it." }
+            ] } } } } }
         },
         {
             "includes": ["src/widgets/**/*.{ts,tsx}"],
-            "linter": {
-                "rules": {
-                    "style": {
-                        "noRestrictedImports": {
-                            "level": "error",
-                            "options": {
-                                "patterns": [
-                                    {
-                                        "group": [
-                                            "@/views/**",
-                                            "@/app-shell/**"
-                                        ],
-                                        "message": "FSD: widgets must not import higher layers."
-                                    },
-                                    {
-                                        "group": [
-                                            "@/entities/*/**",
-                                            "@/features/*/**"
-                                        ],
-                                        "message": "Import through the slice's root index (@/entities/<slice>, @/features/<slice>), not a path below it."
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                }
-            }
+            "linter": { "rules": { "style": { "noRestrictedImports": { "level": "error", "options": { "patterns": [
+                { "group": ["@/views/**", "@/app-shell/**"], "message": "FSD: widgets must not import higher layers." },
+                { "group": ["@/entities/*/**", "@/features/*/**"], "message": "Import through the slice's root index (@/entities/<slice>, @/features/<slice>), not a path below it." }
+            ] } } } } }
         },
         {
             "includes": ["src/views/**/*.{ts,tsx}"],
-            "linter": {
-                "rules": {
-                    "style": {
-                        "noRestrictedImports": {
-                            "level": "error",
-                            "options": {
-                                "patterns": [
-                                    {
-                                        "group": ["@/app-shell/**"],
-                                        "message": "FSD: views must not import higher layers."
-                                    },
-                                    {
-                                        "group": [
-                                            "@/entities/*/**",
-                                            "@/features/*/**",
-                                            "@/widgets/*/**",
-                                            "!@/widgets/prediction/*"
-                                        ],
-                                        "message": "Import through the slice's root index (for example @/widgets/<slice>), not a path below it."
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                }
-            }
+            "linter": { "rules": { "style": { "noRestrictedImports": { "level": "error", "options": { "patterns": [
+                { "group": ["@/app-shell/**"], "message": "FSD: views must not import higher layers." },
+                { "group": ["@/entities/*/**", "@/features/*/**", "@/widgets/*/**", "!@/widgets/prediction/*"], "message": "Import through the slice's root index (for example @/widgets/<slice>), not a path below it." }
+            ] } } } } }
         },
         {
             "includes": ["app/**/*.{ts,tsx}", "src/app-shell/**/*.{ts,tsx}"],
-            "linter": {
-                "rules": {
-                    "style": {
-                        "noRestrictedImports": {
-                            "level": "error",
-                            "options": {
-                                "patterns": [
-                                    {
-                                        "group": [
-                                            "@/entities/*/**",
-                                            "@/features/*/**",
-                                            "@/widgets/*/**",
-                                            "!@/widgets/prediction/*",
-                                            "@/views/*/**",
-                                            "!@/views/auth/*",
-                                            "!@/views/two-factor/*"
-                                        ],
-                                        "message": "Import through the slice's root index (for example @/views/<slice>), not a path below it."
-                                    }
-                                ]
-                            }
-                        }
-                    }
+            "linter": { "rules": { "style": { "noRestrictedImports": { "level": "error", "options": { "patterns": [
+                {
+                    "group": ["@/entities/*/**", "@/features/*/**", "@/widgets/*/**", "!@/widgets/prediction/*", "@/views/*/**", "!@/views/auth/*", "!@/views/two-factor/*"],
+                    "message": "Import through the slice's root index (for example @/views/<slice>), not a path below it."
                 }
-            }
+            ] } } } } }
+        },
+        {
+            "includes": ["src/{app-shell,entities,features,widgets,views}/*/index.{ts,tsx}", "src/views/{auth,two-factor}/*/index.{ts,tsx}"],
+            "linter": { "rules": { "performance": { "noBarrelFile": "off", "noReExportAll": "off" } } }
+        },
+        {
+            "includes": ["app/**"],
+            "linter": { "rules": { "style": { "noDefaultExport": "off", "useFilenamingConvention": "off" } } }
+        },
+        {
+            "includes": ["app/**/_layout.tsx"],
+            "linter": { "rules": { "performance": { "noBarrelFile": "off" } } }
+        },
+        {
+            "includes": ["*.config.{js,ts}", "src/tests/mocks/**"],
+            "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+        },
+        {
+            "includes": ["*.config.{js,ts}", "src/shared/config/env.ts", "src/tests/**", "scripts/**"],
+            "linter": { "rules": { "style": { "noProcessEnv": "off" } } }
+        },
+        {
+            "includes": ["src/tests/**", "**/*.spec.{ts,tsx}"],
+            "linter": { "rules": { "complexity": { "noExcessiveLinesPerFunction": "off" } } }
+        },
+        {
+            "includes": ["**/api/*.api.ts"],
+            "linter": { "rules": { "nursery": { "useExplicitType": "error" } } }
         },
         {
             "includes": [
                 "src/shared/lib/error-reporter.ts",
-                "app/dev/**",
-                "scripts/**",
                 "src/app-shell/error/install-global-error-handler.ts",
-                "src/app-shell/providers/fonts-provider.tsx"
+                "src/app-shell/providers/fonts-provider.tsx",
+                "app/dev/**",
+                "scripts/**"
             ],
+            "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+        },
+        {
+            "includes": ["**"],
             "linter": {
                 "rules": {
-                    "suspicious": { "noConsole": "off" }
+                    "complexity": { "noExcessiveLinesPerFunction": "off", "useMaxParams": "off", "noExcessiveCognitiveComplexity": "off" },
+                    "style": { "noNestedTernary": "off", "noDefaultExport": "off", "noProcessEnv": "off" },
+                    "nursery": { "useExplicitType": "off" }
                 }
             }
         }

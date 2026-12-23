@@ -25,7 +25,9 @@ export function useSaveEvent(summary: SavedEventSummary) {
     const saved = events.some(event => event.slug === summary.slug);
 
     async function showFirstSaveToast() {
-        if (await hasSeenFirstSave()) return;
+        if (await hasSeenFirstSave()) {
+            return;
+        }
         await markFirstSaveSeen();
         showToast({
             message: 'Saved to your Profile',
@@ -46,8 +48,12 @@ export function useSaveEvent(summary: SavedEventSummary) {
 
         queryClient.setQueryData(queryKey, next);
         await writeSavedEvents(scope, next);
-        if (!wasSaved) track('event_saved', {});
-        if (!wasSaved) await showFirstSaveToast();
+        if (!wasSaved) {
+            track('event_saved', {});
+        }
+        if (!wasSaved) {
+            await showFirstSaveToast();
+        }
     }
 
     return { saved, toggle };

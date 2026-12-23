@@ -1,8 +1,5 @@
 import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
-import {
-    AlertDialogAction,
-    AlertDialogCancel,
-} from '@/shared/ui/alert-dialog-buttons';
+import { AlertDialogAction, AlertDialogCancel } from '@/shared/ui/alert-dialog-buttons';
 import {
     AlertDialogDescription,
     AlertDialogFooter,
@@ -10,17 +7,13 @@ import {
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
 
-type NewCodesDialogProps = {
+interface NewCodesDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onConfirm: () => void;
-};
+}
 
-export function NewCodesDialog({
-    open,
-    onOpenChange,
-    onConfirm,
-}: NewCodesDialogProps) {
+export function NewCodesDialog({ open, onOpenChange, onConfirm }: NewCodesDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent>
@@ -32,9 +25,7 @@ export function NewCodesDialog({
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onPress={onConfirm}>
-                        Get New Codes
-                    </AlertDialogAction>
+                    <AlertDialogAction onPress={onConfirm}>Get New Codes</AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>

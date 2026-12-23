@@ -1,12 +1,15 @@
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
-type FindNextBoutParams = {
+interface FindNextBoutParams {
     bouts: FightDetailsResponse[];
     currentFightId: number;
     pickedFightIds: ReadonlySet<number>;
-};
+}
 
-export type NextBout = { fight: FightDetailsResponse; label: string };
+export interface NextBout {
+    fight: FightDetailsResponse;
+    label: string;
+}
 
 export function findNextBout({
     bouts,
@@ -19,7 +22,9 @@ export function findNextBout({
         ({ id, status }) => status === 'scheduled' && !pickedFightIds.has(id),
     );
 
-    if (!fight) return null;
+    if (!fight) {
+        return null;
+    }
 
     const position = bouts.indexOf(fight) + 1;
 

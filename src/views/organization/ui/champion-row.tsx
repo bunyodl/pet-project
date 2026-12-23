@@ -23,28 +23,16 @@ export function ChampionRow({ champion }: { champion: OrganizationChampion }) {
                     </AvatarFallback>
                 </Avatar>
                 <View className="min-w-0 flex-1 gap-0.5">
-                    <Text
-                        numberOfLines={1}
-                        className="text-body text-ink font-semibold"
-                    >
+                    <Text numberOfLines={1} className="text-body text-ink font-semibold">
                         {champion.name}
                     </Text>
-                    <Text
-                        numberOfLines={1}
-                        className="text-caption text-text-muted"
-                    >
+                    <Text numberOfLines={1} className="text-caption text-text-muted">
                         {champion.division}
                     </Text>
                 </View>
                 <View className="bg-gold-bg rounded-pill h-6.5 flex-row items-center gap-1 px-2.5">
-                    <Icon
-                        as={Trophy}
-                        strokeWidth={2.2}
-                        className="text-gold-text size-[13px]"
-                    />
-                    <Text className="text-micro text-gold-text font-semibold">
-                        Champion
-                    </Text>
+                    <Icon as={Trophy} strokeWidth={2.2} className="text-gold-text size-[13px]" />
+                    <Text className="text-micro text-gold-text font-semibold">Champion</Text>
                 </View>
             </Pressable>
         </Link>

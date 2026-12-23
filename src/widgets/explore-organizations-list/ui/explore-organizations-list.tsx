@@ -1,5 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import type { FollowGuard } from '@/features/follow';
 
@@ -31,10 +31,7 @@ export function ExploreOrganizationsList({ guard }: { guard: FollowGuard }) {
                     keyExtractor={item => item.slug}
                     renderItem={({ item }) => (
                         <View className="px-4 pt-2.5">
-                            <ExploreOrganizationRow
-                                organization={item}
-                                guard={guard}
-                            />
+                            <ExploreOrganizationRow organization={item} guard={guard} />
                         </View>
                     )}
                     ListEmptyComponent={
@@ -44,13 +41,17 @@ export function ExploreOrganizationsList({ guard }: { guard: FollowGuard }) {
                         />
                     }
                     ListFooterComponent={
-                        <ExploreOrganizationsFooter
-                            loading={organizations.isFetchingNextPage}
-                        />
+                        <ExploreOrganizationsFooter loading={organizations.isFetchingNextPage} />
                     }
                     {...endReached}
-                    refreshing={organizations.refreshing}
-                    onRefresh={organizations.onRefresh}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={organizations.refreshing}
+                            onRefresh={organizations.onRefresh}
+                            tintColorClassName="accent-primary"
+                            colorsClassName="accent-primary"
+                        />
+                    }
                 />
             )}
         </View>

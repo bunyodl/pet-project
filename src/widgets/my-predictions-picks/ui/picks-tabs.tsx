@@ -4,11 +4,11 @@ import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 
 import type { PicksTab } from '../types/pick-row.type';
 
-type PicksTabsProps = {
+interface PicksTabsProps {
     tab: PicksTab;
     tabs: readonly { value: PicksTab; label: string }[];
     onChange: (tab: PicksTab) => void;
-};
+}
 
 export function PicksTabs({ tab, tabs, onChange }: PicksTabsProps) {
     return (
@@ -18,7 +18,9 @@ export function PicksTabs({ tab, tabs, onChange }: PicksTabsProps) {
                 value={tab}
                 onValueChange={next => {
                     const match = tabs.find(item => item.value === next);
-                    if (match) onChange(match.value);
+                    if (match) {
+                        onChange(match.value);
+                    }
                 }}
             >
                 <TabsList aria-label="Picks">

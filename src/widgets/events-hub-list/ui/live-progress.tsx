@@ -2,7 +2,10 @@ import { View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
 
-type LiveProgressProps = { done: number; total: number };
+interface LiveProgressProps {
+    done: number;
+    total: number;
+}
 
 export function LiveProgress({ done, total }: LiveProgressProps) {
     const segments = Array.from({ length: total }, (_, index) => index);

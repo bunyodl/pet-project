@@ -5,10 +5,7 @@ import type { FeedNotificationTarget } from '@/shared/api/mock/notifications-fee
 import { routes } from '@/shared/config/routes';
 import { reportError } from '@/shared/lib/error-reporter';
 
-import {
-    getFirstFighterSlug,
-    getFirstUpcomingEventSlug,
-} from '../api/get-first-target-slug.api';
+import { getFirstFighterSlug, getFirstUpcomingEventSlug } from '../api/get-first-target-slug.api';
 import { notificationsFeedKeys } from './query-keys';
 
 const TARGET_STALE_MS = 5 * 60_000;
@@ -21,18 +18,19 @@ export async function resolveTargetHref(
     queryClient: QueryClient,
     target: FeedNotificationTarget,
 ): Promise<Href> {
-    if (target.slug) return hrefFor(target.type, target.slug);
+    if (target.slug) {
+        return hrefFor(target.type, target.slug);
+    }
     try {
         const slug = await queryClient.fetchQuery({
             queryKey: notificationsFeedKeys.target(target.type),
-            queryFn:
-                target.type === 'event'
-                    ? getFirstUpcomingEventSlug
-                    : getFirstFighterSlug,
+            queryFn: target.type === 'event' ? getFirstUpcomingEventSlug : getFirstFighterSlug,
             staleTime: TARGET_STALE_MS,
             networkMode: 'always',
         });
-        if (slug) return hrefFor(target.type, slug);
+        if (slug) {
+            return hrefFor(target.type, slug);
+        }
     } catch (error) {
         reportError(error);
     }

@@ -1,11 +1,4 @@
-import Svg, {
-    Defs,
-    G,
-    LinearGradient,
-    Path,
-    RadialGradient,
-    Stop,
-} from 'react-native-svg';
+import Svg, { Defs, G, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
 
 import { type SvgAssetProps, svgAssetProps } from './types';
 
@@ -47,17 +40,11 @@ export function TierProspect(props: SvgAssetProps) {
                 />
             </G>
             <Defs>
-                <LinearGradient
-                    id="paint0_linear_7248_540"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint0_linear_7248_540" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#FDDA11" />
                     <Stop offset="1" stopColor="#FBC80C" />
                 </LinearGradient>
-                <LinearGradient
-                    id="paint1_linear_7248_540"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint1_linear_7248_540" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#F6A000" />
                     <Stop offset="1" stopColor="#FFE815" />
                 </LinearGradient>

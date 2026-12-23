@@ -7,9 +7,5 @@ import {
 import type { UnitPreference } from '@/shared/lib/units/unit-system';
 
 export function useUnitPreference(): UnitPreference {
-    return useSyncExternalStore(
-        subscribeUnitPreference,
-        getUnitPreference,
-        getUnitPreference,
-    );
+    return useSyncExternalStore(subscribeUnitPreference, getUnitPreference, getUnitPreference);
 }

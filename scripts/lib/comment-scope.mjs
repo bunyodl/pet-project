@@ -3,15 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 function walk(root, dir) {
-    return fs
-        .readdirSync(path.join(root, dir), { withFileTypes: true })
-        .flatMap(entry => {
-            const rel = `${dir}/${entry.name}`;
-            if (entry.isDirectory()) {
-                return walk(root, rel);
-            }
-            return /\.(ts|tsx)$/.test(entry.name) ? [rel] : [];
-        });
+    return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap(entry => {
+        const rel = `${dir}/${entry.name}`;
+        if (entry.isDirectory()) {
+            return walk(root, rel);
+        }
+        return /\.(ts|tsx)$/.test(entry.name) ? [rel] : [];
+    });
 }
 
 export function scopedFiles(root) {

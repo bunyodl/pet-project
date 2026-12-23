@@ -13,9 +13,7 @@ export function SeeAllLink() {
                     role="link"
                     className="min-h-13 items-center justify-center active:opacity-70"
                 >
-                    <Text className="text-body text-primary font-medium">
-                        See All
-                    </Text>
+                    <Text className="text-body text-primary font-medium">See All</Text>
                 </Pressable>
             </Link>
         </FeatureGate>

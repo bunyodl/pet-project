@@ -7,9 +7,7 @@ export function TwoFactorBackup() {
         <TwoFactorOnGate>
             {() => (
                 <BackupCodesGate>
-                    {({ codes, setup }) => (
-                        <BackupScreen codes={codes} setup={setup} />
-                    )}
+                    {({ codes, setup }) => <BackupScreen codes={codes} setup={setup} />}
                 </BackupCodesGate>
             )}
         </TwoFactorOnGate>

@@ -19,10 +19,10 @@ import { Typography } from '@/shared/ui/typography-comp';
 import { useResetPasswordMutation } from '../model/hooks/use-reset-password-mutation';
 import { StrongPasswordNote } from './strong-password-note';
 
-type ResetPasswordFormProps = {
+interface ResetPasswordFormProps {
     token: string;
     email?: string;
-};
+}
 
 const SAVE_LABEL = 'Save New Password';
 const MISMATCH_MESSAGE = 'Passwords don’t match yet.';
@@ -44,8 +44,12 @@ export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
 
     const submit = () => {
         setAttempted(true);
-        if (!allRulesValid || !matches || resetPassword.isPending) return;
-        if (!requireOnline()) return;
+        if (!allRulesValid || !matches || resetPassword.isPending) {
+            return;
+        }
+        if (!requireOnline()) {
+            return;
+        }
 
         resetPassword.mutate(
             { newPassword: password, token },
@@ -61,8 +65,7 @@ export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
     };
 
     const serverError =
-        resetPassword.isError &&
-        !(resetPassword.error instanceof ResetLinkRejectedError)
+        resetPassword.isError && !(resetPassword.error instanceof ResetLinkRejectedError)
             ? resetPassword.error.message
             : null;
 
@@ -73,32 +76,20 @@ export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
                     <Typography variant="title" as="h1">
                         Set a New Password
                     </Typography>
-                    <Typography
-                        variant="body-lg"
-                        className="text-text-secondary"
-                    >
-                        {email ? `For ${email}. ` : ''}Pick something you
-                        haven’t used here before.
+                    <Typography variant="body-lg" className="text-text-secondary">
+                        {email ? `For ${email}. ` : ''}Pick something you haven’t used here before.
                     </Typography>
                 </View>
-                {serverError ? (
-                    <Banner variant="error" message={serverError} />
-                ) : null}
+                {serverError ? <Banner variant="error" message={serverError} /> : null}
                 <View className="gap-2">
                     <TextField
                         label="New password"
                         password
                         value={password}
                         onChangeText={setPassword}
-                        error={
-                            attempted && !allRulesValid
-                                ? `Needs: ${missing}`
-                                : undefined
-                        }
+                        error={attempted && !allRulesValid ? `Needs: ${missing}` : undefined}
                         help={
-                            password.length > 0 && !allRulesValid
-                                ? `Needs: ${missing}`
-                                : undefined
+                            password.length > 0 && !allRulesValid ? `Needs: ${missing}` : undefined
                         }
                         autoComplete="new-password"
                         textContentType="newPassword"
@@ -111,11 +102,7 @@ export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
                     password
                     value={confirm}
                     onChangeText={setConfirm}
-                    error={
-                        confirm.length > 0 && !matches
-                            ? MISMATCH_MESSAGE
-                            : undefined
-                    }
+                    error={confirm.length > 0 && !matches ? MISMATCH_MESSAGE : undefined}
                     autoComplete="new-password"
                     textContentType="newPassword"
                     returnKeyType="done"
@@ -125,11 +112,7 @@ export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
             <KeyboardStickyView>
                 <View className="px-6 pb-10">
                     {online ? (
-                        <Button
-                            size="cta"
-                            loading={resetPassword.isPending}
-                            onPress={submit}
-                        >
+                        <Button size="cta" loading={resetPassword.isPending} onPress={submit}>
                             {SAVE_LABEL}
                         </Button>
                     ) : (

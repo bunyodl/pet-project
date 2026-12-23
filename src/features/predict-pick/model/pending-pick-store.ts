@@ -2,14 +2,8 @@ import { showToast } from '@/shared/ui/show-toast';
 
 import { PENDING_PICK_EXPIRED_MESSAGE } from '../config/guest-pick-copy';
 import { isPendingPickStale } from '../lib/is-pending-pick-stale';
-import type {
-    ApplyPendingResult,
-    PendingPick,
-} from '../types/pending-pick.type';
-import {
-    readStoredPendingPick,
-    writeStoredPendingPick,
-} from './pending-pick-storage';
+import type { ApplyPendingResult, PendingPick } from '../types/pending-pick.type';
+import { readStoredPendingPick, writeStoredPendingPick } from './pending-pick-storage';
 
 const listeners = new Set<() => void>();
 let current: PendingPick | null = null;
@@ -20,7 +14,9 @@ let sending = false;
 function set(next: PendingPick | null) {
     changedBeforeHydration = true;
     current = next;
-    for (const listener of listeners) listener();
+    for (const listener of listeners) {
+        listener();
+    }
 }
 
 function dropExpired(): Promise<void> {
@@ -31,7 +27,9 @@ function dropExpired(): Promise<void> {
 
 function hydrate(): Promise<void> {
     hydration ??= readStoredPendingPick().then(async stored => {
-        if (changedBeforeHydration || stored === null) return;
+        if (changedBeforeHydration || stored === null) {
+            return;
+        }
         if (isPendingPickStale(stored, Date.now())) {
             await dropExpired();
             return;
@@ -72,17 +70,23 @@ export async function applyPendingPick(
 ): Promise<ApplyPendingResult> {
     await hydrate();
     const pick = current;
-    if (pick === null) return 'none';
+    if (pick === null) {
+        return 'none';
+    }
     if (isPendingPickStale(pick, Date.now())) {
         await dropExpired();
         return 'expired';
     }
-    if (sending) return 'busy';
+    if (sending) {
+        return 'busy';
+    }
 
     sending = true;
     try {
         await send(pick);
-        if (current === pick) await discardPendingPick();
+        if (current === pick) {
+            await discardPendingPick();
+        }
         return 'applied';
     } finally {
         sending = false;

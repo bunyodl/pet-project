@@ -9,11 +9,7 @@ export interface GroupedFightCard {
 
 const MAIN_CARD = 'Main Card';
 
-const DISPLAY_CARD_TYPE_ORDER = [
-    'Main Card',
-    'Postliminary Card',
-    'Preliminary Card',
-] as const;
+const DISPLAY_CARD_TYPE_ORDER = ['Main Card', 'Postliminary Card', 'Preliminary Card'] as const;
 
 const DISPLAY_CARD_TYPE_SET = new Set(DISPLAY_CARD_TYPE_ORDER);
 
@@ -27,20 +23,11 @@ function getDisplayCardType(cardType: string): string {
     return MAIN_CARD_PRIORITY.has(cardType) ? MAIN_CARD : cardType;
 }
 
-function compareByFightNumber(
-    a: FightDetailsResponse,
-    b: FightDetailsResponse,
-): number {
-    return (
-        (a.fightNumber ?? Number.MAX_SAFE_INTEGER) -
-        (b.fightNumber ?? Number.MAX_SAFE_INTEGER)
-    );
+function compareByFightNumber(a: FightDetailsResponse, b: FightDetailsResponse): number {
+    return (a.fightNumber ?? Number.MAX_SAFE_INTEGER) - (b.fightNumber ?? Number.MAX_SAFE_INTEGER);
 }
 
-function compareMainCardFights(
-    a: FightDetailsResponse,
-    b: FightDetailsResponse,
-): number {
+function compareMainCardFights(a: FightDetailsResponse, b: FightDetailsResponse): number {
     const orderDifference =
         (MAIN_CARD_PRIORITY.get(a.cardType) ?? Number.MAX_SAFE_INTEGER) -
         (MAIN_CARD_PRIORITY.get(b.cardType) ?? Number.MAX_SAFE_INTEGER);
@@ -56,9 +43,7 @@ interface GroupFightCardsParams {
     fightCards: EventFightCardResponse[];
 }
 
-export function groupFightCards({
-    fightCards,
-}: GroupFightCardsParams): GroupedFightCard[] {
+export function groupFightCards({ fightCards }: GroupFightCardsParams): GroupedFightCard[] {
     const groupedFights = new Map<string, FightDetailsResponse[]>();
 
     for (const fightCard of fightCards) {
@@ -93,11 +78,7 @@ export function groupFightCards({
     }
 
     for (const [cardType, fights] of groupedFights) {
-        if (
-            !DISPLAY_CARD_TYPE_SET.has(
-                cardType as (typeof DISPLAY_CARD_TYPE_ORDER)[number],
-            )
-        ) {
+        if (!DISPLAY_CARD_TYPE_SET.has(cardType as (typeof DISPLAY_CARD_TYPE_ORDER)[number])) {
             orderedCards.push({ cardType, fights });
         }
     }

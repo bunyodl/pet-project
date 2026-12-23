@@ -11,14 +11,14 @@ import {
     withTiming,
 } from 'react-native-reanimated';
 
-type LoopAnimationOptions = {
+interface LoopAnimationOptions {
     from: number;
     to: number;
     duration: number;
     reverse?: boolean;
     easing?: EasingFunction | EasingFunctionFactory;
     delay?: number;
-};
+}
 
 export function useLoopAnimation({
     from,
@@ -32,12 +32,10 @@ export function useLoopAnimation({
     const reducedMotion = useReducedMotion();
 
     useEffect(() => {
-        if (reducedMotion) return;
-        const loop = withRepeat(
-            withTiming(to, { duration, easing }),
-            -1,
-            reverse,
-        );
+        if (reducedMotion) {
+            return;
+        }
+        const loop = withRepeat(withTiming(to, { duration, easing }), -1, reverse);
         value.set(delay > 0 ? withDelay(delay, loop) : loop);
         return () => {
             cancelAnimation(value);

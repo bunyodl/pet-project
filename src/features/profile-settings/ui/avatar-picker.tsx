@@ -6,36 +6,21 @@ import { Icon } from '@/shared/ui/icon';
 import { Spinner } from '@/shared/ui/spinner';
 import { Text } from '@/shared/ui/text';
 
-type AvatarPickerProps = {
+interface AvatarPickerProps {
     initials: string;
     imageUrl?: string | null;
     busy: boolean;
     disabled: boolean;
     onPick: () => void;
-};
+}
 
-export function AvatarPicker({
-    initials,
-    imageUrl,
-    busy,
-    disabled,
-    onPick,
-}: AvatarPickerProps) {
+export function AvatarPicker({ initials, imageUrl, busy, disabled, onPick }: AvatarPickerProps) {
     return (
         <View className="items-center gap-3 px-4 pt-7">
-            <Pressable
-                aria-hidden
-                disabled={disabled || busy}
-                onPress={onPick}
-                className="size-26"
-            >
+            <Pressable aria-hidden disabled={disabled || busy} onPress={onPick} className="size-26">
                 <Avatar className="size-26">
-                    {imageUrl ? (
-                        <AvatarImage src={imageUrl} alt="Profile picture" />
-                    ) : null}
-                    <AvatarFallback textClassName="text-[34px]">
-                        {initials}
-                    </AvatarFallback>
+                    {imageUrl ? <AvatarImage src={imageUrl} alt="Profile picture" /> : null}
+                    <AvatarFallback textClassName="text-[34px]">{initials}</AvatarFallback>
                     {busy ? (
                         <View className="bg-scrim absolute inset-0 items-center justify-center">
                             <Spinner className="text-on-dark size-6" />
@@ -52,9 +37,7 @@ export function AvatarPicker({
                 onPress={onPick}
                 className="h-11 justify-center active:opacity-70"
             >
-                <Text className="text-body text-primary-text font-medium">
-                    Change Photo
-                </Text>
+                <Text className="text-body text-primary-text font-medium">Change Photo</Text>
             </Pressable>
         </View>
     );

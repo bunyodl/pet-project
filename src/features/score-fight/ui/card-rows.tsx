@@ -9,11 +9,11 @@ import type { ScoreDraft } from '../types/score-draft.type';
 import type { ScoreFightFighter } from '../types/score-fight.type';
 import { VerdictRow } from './verdict-row';
 
-type CardRowsProps = {
+interface CardRowsProps {
     card: AfterFightCard;
     fighters: readonly [ScoreFightFighter, ScoreFightFighter];
     scoreDraft: ScoreDraft;
-};
+}
 
 export function CardRows({ card, fighters, scoreDraft }: CardRowsProps) {
     if (card.kind === 'fight') {
@@ -31,11 +31,7 @@ export function CardRows({ card, fighters, scoreDraft }: CardRowsProps) {
                         max={ROUND_MAX}
                         label={`Round ${round}`}
                     />
-                    {note ? (
-                        <Text className="text-micro text-text-muted px-1">
-                            {note}
-                        </Text>
-                    ) : null}
+                    {note ? <Text className="text-micro text-text-muted px-1">{note}</Text> : null}
                 </View>
             ))}
             <ScoreRow

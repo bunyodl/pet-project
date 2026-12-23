@@ -4,9 +4,7 @@ import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import { SEARCH_HISTORY_STORAGE_KEY } from '../config/search-history';
 
 function isStringList(value: unknown): value is string[] {
-    return (
-        Array.isArray(value) && value.every(item => typeof item === 'string')
-    );
+    return Array.isArray(value) && value.every(item => typeof item === 'string');
 }
 
 export async function readRecentSearches(): Promise<string[]> {
@@ -21,8 +19,5 @@ export async function readRecentSearches(): Promise<string[]> {
 }
 
 export async function writeRecentSearches(recents: string[]): Promise<void> {
-    await queryCacheStorage.setItem(
-        SEARCH_HISTORY_STORAGE_KEY,
-        JSON.stringify(recents),
-    );
+    await queryCacheStorage.setItem(SEARCH_HISTORY_STORAGE_KEY, JSON.stringify(recents));
 }

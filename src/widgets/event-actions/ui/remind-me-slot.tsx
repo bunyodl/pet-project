@@ -8,24 +8,24 @@ import { RemindMeButton } from './remind-me-button';
 
 const CLOCK_STEP_MS = 60_000;
 
-type RemindMeSlotProps = {
+interface RemindMeSlotProps {
     event: EventDetailsResponse;
     guard: EventActionsGuard;
-};
+}
 
 export function RemindMeSlot({ event, guard }: RemindMeSlotProps) {
     const now = useNow(CLOCK_STEP_MS);
     const startsAt = event.startsAt ? new Date(event.startsAt).getTime() : NaN;
-    const upcoming =
-        event.status !== 'finished' && event.status !== 'cancelled';
+    const upcoming = event.status !== 'finished' && event.status !== 'cancelled';
 
-    if (!isFeatureEnabled('eventReminders') || !upcoming) return null;
-    if (Number.isNaN(startsAt) || startsAt <= now) return null;
+    if (!isFeatureEnabled('eventReminders') || !upcoming) {
+        return null;
+    }
+    if (Number.isNaN(startsAt) || startsAt <= now) {
+        return null;
+    }
 
     return (
-        <RemindMeButton
-            target={{ slug: event.slug, name: event.name, startsAt }}
-            guard={guard}
-        />
+        <RemindMeButton target={{ slug: event.slug, name: event.name, startsAt }} guard={guard} />
     );
 }

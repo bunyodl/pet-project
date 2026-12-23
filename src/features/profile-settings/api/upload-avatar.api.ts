@@ -20,9 +20,10 @@ export async function uploadAvatar(file: PickedAvatar): Promise<string> {
     } as unknown as Blob);
     formData.append('destination', UPLOAD_DESTINATIONS.profile);
 
-    const response = await authenticatedApiClient<
-        APIResponse<{ uploadedFileURI: string }>
-    >('/file-management/files', { method: 'POST', body: formData });
+    const response = await authenticatedApiClient<APIResponse<{ uploadedFileURI: string }>>(
+        '/file-management/files',
+        { method: 'POST', body: formData },
+    );
 
     if (isErrorResponse(response) || !response.data.uploadedFileURI) {
         throw new Error(UPLOAD_ERROR_MESSAGE);

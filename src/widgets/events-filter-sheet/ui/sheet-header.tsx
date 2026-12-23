@@ -3,17 +3,13 @@ import { View } from 'react-native';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
-type SheetHeaderProps = {
+interface SheetHeaderProps {
     title: string;
     actionLabel: string;
     onAction: () => void;
-};
+}
 
-export function SheetHeader({
-    title,
-    actionLabel,
-    onAction,
-}: SheetHeaderProps) {
+export function SheetHeader({ title, actionLabel, onAction }: SheetHeaderProps) {
     return (
         <View className="flex-row items-center justify-between">
             <Text role="heading" className="text-card-title font-semibold">

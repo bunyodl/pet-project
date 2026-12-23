@@ -1,8 +1,4 @@
-import {
-    useFrameCallback,
-    useReducedMotion,
-    useSharedValue,
-} from 'react-native-reanimated';
+import { useFrameCallback, useReducedMotion, useSharedValue } from 'react-native-reanimated';
 
 import { SLIDE_SECONDS } from '../../config/wrapped-timeline';
 

@@ -1,15 +1,8 @@
 import type { AuthClientError } from '@/shared/lib/session/auth-types';
 
-const CAPTCHA_ERROR_CODES = [
-    'MISSING_RESPONSE',
-    'VERIFICATION_FAILED',
-    'UNKNOWN_ERROR',
-];
+const CAPTCHA_ERROR_CODES = ['MISSING_RESPONSE', 'VERIFICATION_FAILED', 'UNKNOWN_ERROR'];
 
-export function getAuthErrorMessage(
-    error: AuthClientError,
-    fallback: string,
-): string {
+export function getAuthErrorMessage(error: AuthClientError, fallback: string): string {
     if (error.status === 429) {
         return 'Too many attempts. Please wait a moment and try again.';
     }

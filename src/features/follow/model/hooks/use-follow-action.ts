@@ -29,15 +29,15 @@ export function useFollowAction(
     function press() {
         guard(
             {
-                kind:
-                    target.kind === 'fighter'
-                        ? 'follow-fighter'
-                        : 'follow-organization',
+                kind: target.kind === 'fighter' ? 'follow-fighter' : 'follow-organization',
                 name: target.name,
             },
             () => {
-                if (following && size === 'profile') setConfirming(true);
-                else void apply();
+                if (following && size === 'profile') {
+                    setConfirming(true);
+                } else {
+                    void apply();
+                }
             },
         );
     }

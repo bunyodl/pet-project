@@ -20,10 +20,11 @@ export function LivePanel({ filters }: { filters: HubFilters }) {
     const { refreshing, onRefresh } = usePullToRefresh(feed.refetch);
     const [first, ...others] = feed.liveEvents;
     const failed = feed.error !== null;
-    const unavailable =
-        feed.events.length === 0 && (feed.isLoading || !online || failed);
+    const unavailable = feed.events.length === 0 && (feed.isLoading || !online || failed);
     const retry = () => {
-        if (requireOnline()) feed.refetch();
+        if (requireOnline()) {
+            feed.refetch();
+        }
     };
 
     let content = <LiveEmpty next={feed.upcomingEvents[0]} />;
@@ -57,7 +58,12 @@ export function LivePanel({ filters }: { filters: HubFilters }) {
         <ScrollView
             contentContainerClassName="pb-6"
             refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                    tintColorClassName="accent-primary"
+                    colorsClassName="accent-primary"
+                />
             }
         >
             {content}

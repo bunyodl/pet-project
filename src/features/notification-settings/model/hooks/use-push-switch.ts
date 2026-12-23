@@ -13,7 +13,9 @@ export function usePushSwitch(savePush: (push: boolean) => void) {
         }
         const granted = await requestPushPermission();
         setDenied(!granted);
-        if (granted) savePush(true);
+        if (granted) {
+            savePush(true);
+        }
     };
 
     return { denied, change };

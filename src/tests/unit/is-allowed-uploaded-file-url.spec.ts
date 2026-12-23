@@ -8,9 +8,7 @@ describe('isAllowedUploadedFileUrl', () => {
             ),
         ).toBe(true);
         expect(
-            isAllowedUploadedFileUrl(
-                'https://greyball-files.s3.amazonaws.com/assets/logo.png',
-            ),
+            isAllowedUploadedFileUrl('https://greyball-files.s3.amazonaws.com/assets/logo.png'),
         ).toBe(true);
     });
 
@@ -23,9 +21,7 @@ describe('isAllowedUploadedFileUrl', () => {
     });
 
     it('rejects external hosts', () => {
-        expect(isAllowedUploadedFileUrl('https://evil.com/avatar.png')).toBe(
-            false,
-        );
+        expect(isAllowedUploadedFileUrl('https://evil.com/avatar.png')).toBe(false);
     });
 
     it('rejects invalid URLs', () => {

@@ -6,10 +6,10 @@ import { Text } from '@/shared/ui/text';
 
 import { FeedRow } from './feed-row';
 
-type FeedGroupSectionProps = {
+interface FeedGroupSectionProps {
     group: FeedGroup;
     onOpen: (item: FeedRowItem) => void;
-};
+}
 
 export function FeedGroupSection({ group, onOpen }: FeedGroupSectionProps) {
     return (

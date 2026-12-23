@@ -7,17 +7,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import {
-    classifyDifference,
-    diffSpecs,
-} from '../../../scripts/contract/lib/diff-specs.mjs';
+import { classifyDifference, diffSpecs } from '../../../scripts/contract/lib/diff-specs.mjs';
 import { validateFixtures } from '../../../scripts/contract/lib/fixtures.mjs';
 import { findProductionHostUses } from '../../../scripts/contract/lib/prod-host.mjs';
 
 const EVENTS_PATH = '/api/v1/events';
-const operations = [
-    { name: 'get-events', entity: 'event', method: 'get', path: EVENTS_PATH },
-];
+const operations = [{ name: 'get-events', entity: 'event', method: 'get', path: EVENTS_PATH }];
 
 // GET /events returns an EventList of Events; Event.parent refers back to
 // Event, so the diff's reference-cycle guard is exercised too.
@@ -75,28 +70,21 @@ const failures = (dev: ReturnType<typeof makeSpec>) =>
 
 describe('prod-vs-dev', () => {
     it('passes identical documents', () => {
-        expect(
-            diffSpecs(makeSpec(), makeSpec(), operations).differences,
-        ).toEqual([]);
+        expect(diffSpecs(makeSpec(), makeSpec(), operations).differences).toEqual([]);
     });
 
     it('fails a nested field whose type changed', () => {
         const dev = makeSpec();
-        dev.components.schemas.Event.properties.venue.properties.capacity.type =
-            'string';
+        dev.components.schemas.Event.properties.venue.properties.capacity.type = 'string';
 
-        expect(failures(dev)).toEqual([
-            expect.objectContaining({ a: 'number', b: 'string' }),
-        ]);
+        expect(failures(dev)).toEqual([expect.objectContaining({ a: 'number', b: 'string' })]);
     });
 
     it('fails an operation removed on one side', () => {
         const dev = makeSpec();
         delete (dev.paths as Record<string, unknown>)[EVENTS_PATH];
 
-        expect(failures(dev)).toEqual([
-            expect.objectContaining({ path: `GET ${EVENTS_PATH}` }),
-        ]);
+        expect(failures(dev)).toEqual([expect.objectContaining({ path: `GET ${EVENTS_PATH}` })]);
     });
 });
 
@@ -154,8 +142,6 @@ describe('prod-host', () => {
         );
         write('scripts/contract/check.mjs', "'https://api.greyball.com'\n");
 
-        expect(findProductionHostUses(dir)).toEqual([
-            { file: 'src/shared/bad.ts', line: 2 },
-        ]);
+        expect(findProductionHostUses(dir)).toEqual([{ file: 'src/shared/bad.ts', line: 2 }]);
     });
 });

@@ -34,7 +34,9 @@ export function FightLiveBanner({
     if (!scoring.enabled || getScoringRules(discipline) !== 'rounds') {
         return null;
     }
-    if (!data || now >= data.nextRoundStartsAt) return null;
+    if (!data || now >= data.nextRoundStartsAt) {
+        return null;
+    }
 
     return (
         <LiveBannerRow

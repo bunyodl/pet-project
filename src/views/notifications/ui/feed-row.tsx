@@ -7,10 +7,10 @@ import { Text } from '@/shared/ui/text';
 
 import { FeedRowIcon } from './feed-row-icon';
 
-type FeedRowProps = {
+interface FeedRowProps {
     item: FeedRowItem;
     onOpen: (item: FeedRowItem) => void;
-};
+}
 
 export function FeedRow({ item, onOpen }: FeedRowProps) {
     return (
@@ -30,15 +30,10 @@ export function FeedRow({ item, onOpen }: FeedRowProps) {
                 >
                     {item.text}
                 </Text>
-                <Text className="text-caption text-text-muted">
-                    {item.timeLabel}
-                </Text>
+                <Text className="text-caption text-text-muted">{item.timeLabel}</Text>
             </View>
             {item.unread ? (
-                <View
-                    aria-hidden
-                    className="bg-primary rounded-pill mt-1.5 size-2.5"
-                />
+                <View aria-hidden className="bg-primary rounded-pill mt-1.5 size-2.5" />
             ) : null}
         </Pressable>
     );

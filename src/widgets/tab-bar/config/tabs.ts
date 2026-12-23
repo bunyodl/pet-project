@@ -9,13 +9,13 @@ export type TabHref =
     | typeof routes.explore.index
     | typeof routes.me;
 
-export type Tab = {
+export interface Tab {
     href: TabHref;
     route: string;
     label: string;
     icon: typeof House;
     feature?: FeatureName;
-};
+}
 
 export const TABS: Tab[] = [
     { href: routes.home, route: 'index', label: 'Home', icon: House },

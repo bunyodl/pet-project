@@ -2,19 +2,17 @@ import type { AfterFightJudging } from '@/shared/api/mock/round-scoring/round-sc
 
 import type { AfterCardBody } from '../types/after-card.type';
 
-type BuildComparisonLineParams = {
+interface BuildComparisonLineParams {
     card: AfterCardBody;
     total: { left: number; right: number };
     judging: AfterFightJudging;
-};
+}
 
-export function buildComparisonLine({
-    card,
-    total,
-    judging,
-}: BuildComparisonLineParams): string {
+export function buildComparisonLine({ card, total, judging }: BuildComparisonLineParams): string {
     const fans = `${judging.fanMatchPercent}% of fans`;
-    if (card.kind === 'fight') return `Your verdict matched ${fans}`;
+    if (card.kind === 'fight') {
+        return `Your verdict matched ${fans}`;
+    }
     const matched = judging.judges.filter(
         judge => judge.left === total.left && judge.right === total.right,
     ).length;

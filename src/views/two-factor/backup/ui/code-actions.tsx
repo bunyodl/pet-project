@@ -7,9 +7,9 @@ import { useDownloadCodes } from '@/views/two-factor/backup/model/hooks/use-down
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 
-type CodeActionsProps = {
+interface CodeActionsProps {
     codes: string[];
-};
+}
 
 export function CodeActions({ codes }: CodeActionsProps) {
     const copy = useCopyCodes();
@@ -17,19 +17,11 @@ export function CodeActions({ codes }: CodeActionsProps) {
 
     return (
         <View className="flex-row gap-2.5">
-            <Button
-                variant="outline"
-                className="flex-1"
-                onPress={() => copy(codes)}
-            >
+            <Button variant="outline" className="flex-1" onPress={() => copy(codes)}>
                 <Icon as={Copy} />
                 Copy
             </Button>
-            <Button
-                variant="outline"
-                className="flex-1"
-                onPress={() => download(codes)}
-            >
+            <Button variant="outline" className="flex-1" onPress={() => download(codes)}>
                 <Icon as={Download} />
                 Download
             </Button>

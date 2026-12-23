@@ -3,15 +3,8 @@ import { type ReactNode, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-    AlertDialog,
-    AlertDialogContent,
-    AlertDialogTrigger,
-} from '@/shared/ui/alert-dialog';
-import {
-    AlertDialogAction,
-    AlertDialogCancel,
-} from '@/shared/ui/alert-dialog-buttons';
+import { AlertDialog, AlertDialogContent, AlertDialogTrigger } from '@/shared/ui/alert-dialog';
+import { AlertDialogAction, AlertDialogCancel } from '@/shared/ui/alert-dialog-buttons';
 import {
     AlertDialogDescription,
     AlertDialogFooter,
@@ -40,9 +33,7 @@ const CHIPS = [
 function Section({ title, children }: { title: string; children: ReactNode }) {
     return (
         <View className="gap-3 px-4">
-            <Text className="text-label-caps text-text-muted font-semibold uppercase">
-                {title}
-            </Text>
+            <Text className="text-label-caps text-text-muted font-semibold uppercase">{title}</Text>
             {children}
         </View>
     );
@@ -89,11 +80,7 @@ function ChipsDemo() {
                     Filter chips
                 </Text>
             </View>
-            <FilterChips
-                options={CHIPS}
-                value={value}
-                onValueChange={setValue}
-            />
+            <FilterChips options={CHIPS} value={value} onValueChange={setValue} />
             <FilterChips options={CHIPS} value={last} onValueChange={setLast} />
             <View className="h-40 flex-row gap-3 px-4">
                 <View className="bg-surface flex-1 gap-2 p-2">
@@ -113,11 +100,7 @@ function ChipsDemo() {
 function HeadersDemo() {
     return (
         <View className="gap-2 px-4">
-            <ScreenHeader
-                onBack={() => undefined}
-                backLabel="Security"
-                step="Step 2 of 3"
-            />
+            <ScreenHeader onBack={() => undefined} backLabel="Security" step="Step 2 of 3" />
             <ScreenHeader onBack={() => undefined} title="Fighters" />
         </View>
     );
@@ -129,18 +112,10 @@ function SheetsDemo() {
 
     return (
         <Section title="Bottom sheet">
-            <Button
-                variant="outline"
-                aria-label="Open sheet"
-                onPress={() => setRemind(true)}
-            >
+            <Button variant="outline" aria-label="Open sheet" onPress={() => setRemind(true)}>
                 Open Sheet
             </Button>
-            <Button
-                variant="outline"
-                aria-label="Open form sheet"
-                onPress={() => setForm(true)}
-            >
+            <Button variant="outline" aria-label="Open form sheet" onPress={() => setForm(true)}>
                 Open Form Sheet
             </Button>
             <BottomSheet
@@ -155,12 +130,8 @@ function SheetsDemo() {
                 }
             >
                 <View className="border-primary bg-primary-wash min-h-[60px] justify-center rounded-lg border-2 px-4">
-                    <Text className="text-body font-semibold">
-                        30 minutes before
-                    </Text>
-                    <Text className="text-caption text-text-muted">
-                        5:30 PM
-                    </Text>
+                    <Text className="text-body font-semibold">30 minutes before</Text>
+                    <Text className="text-caption text-text-muted">5:30 PM</Text>
                 </View>
             </BottomSheet>
             <BottomSheet
@@ -194,8 +165,8 @@ function DialogDemo() {
                     <AlertDialogHeader>
                         <AlertDialogTitle>Clear 42 MB?</AlertDialogTitle>
                         <AlertDialogDescription>
-                            Saved pages are removed from this phone. Your
-                            account, picks and saved events stay safe online.
+                            Saved pages are removed from this phone. Your account, picks and saved
+                            events stay safe online.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -206,10 +177,7 @@ function DialogDemo() {
             </AlertDialog>
             <AlertDialog>
                 <AlertDialogTrigger asChild>
-                    <Button
-                        variant="outline"
-                        aria-label="Open designed confirm dialog"
-                    >
+                    <Button variant="outline" aria-label="Open designed confirm dialog">
                         Open Designed Dialog
                     </Button>
                 </AlertDialogTrigger>
@@ -218,8 +186,8 @@ function DialogDemo() {
                         <AlertDialogIcon as={LogOut} />
                         <AlertDialogTitle>Sign Out?</AlertDialogTitle>
                         <AlertDialogDescription>
-                            Your follows and saved events stay in your account.
-                            You can keep browsing as a guest.
+                            Your follows and saved events stay in your account. You can keep
+                            browsing as a guest.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -230,22 +198,17 @@ function DialogDemo() {
             </AlertDialog>
             <AlertDialog>
                 <AlertDialogTrigger asChild>
-                    <Button
-                        variant="outline"
-                        aria-label="Open designed destructive dialog"
-                    >
+                    <Button variant="outline" aria-label="Open designed destructive dialog">
                         Open Designed Destructive
                     </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent variant="designed" destructive>
                     <AlertDialogHeader>
                         <AlertDialogIcon as={Trash2} />
-                        <AlertDialogTitle>
-                            Delete Your Account?
-                        </AlertDialogTitle>
+                        <AlertDialogTitle>Delete Your Account?</AlertDialogTitle>
                         <AlertDialogDescription>
-                            This permanently removes your profile, follows,
-                            saved events and reminders. It can't be undone.
+                            This permanently removes your profile, follows, saved events and
+                            reminders. It can't be undone.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>

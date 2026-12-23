@@ -19,11 +19,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
             style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
         >
             <View>
-                <Typography
-                    as="h2"
-                    variant="small"
-                    className="text-center leading-7"
-                >
+                <Typography as="h2" variant="small" className="text-center leading-7">
                     {ERROR_TEXT}
                 </Typography>
                 {__DEV__ ? (

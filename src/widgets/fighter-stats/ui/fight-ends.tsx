@@ -8,10 +8,7 @@ import { FightEndRow } from './fight-end-row';
 export function FightEnds({ rows }: { rows: FightEndRowData[] }) {
     return (
         <View className="gap-3">
-            <Text
-                role="heading"
-                className="text-card-title text-ink font-semibold"
-            >
+            <Text role="heading" className="text-card-title text-ink font-semibold">
                 How the Fights End
             </Text>
             {rows.map(row => (

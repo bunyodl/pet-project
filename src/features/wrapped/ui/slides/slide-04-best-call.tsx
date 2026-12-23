@@ -24,7 +24,9 @@ function lastName(name: string): string {
 
 export function SlideBestCall({ year }: WrappedSlideProps) {
     const call = year.bestCall;
-    if (!call) return null;
+    if (!call) {
+        return null;
+    }
     const winner = lastName(call.winner.name);
     const loser = lastName(call.loser.name);
 
@@ -40,13 +42,8 @@ export function SlideBestCall({ year }: WrappedSlideProps) {
                     initials={call.loser.initials}
                     className="border-on-dark/30 opacity-55"
                 />
-                <Text className="text-body text-on-dark/60 font-bold">
-                    {COPY.versus}
-                </Text>
-                <WrappedFace
-                    initials={call.winner.initials}
-                    className="border-gold-bright"
-                />
+                <Text className="text-body text-on-dark/60 font-bold">{COPY.versus}</Text>
+                <WrappedFace initials={call.winner.initials} className="border-gold-bright" />
             </WrappedEntrance>
             <WrappedEntrance kind="rise" delay={0.6}>
                 <Text className="text-page-title text-on-dark leading-[1.3] font-semibold tracking-normal">
@@ -60,9 +57,7 @@ export function SlideBestCall({ year }: WrappedSlideProps) {
             </WrappedEntrance>
             <WrappedStatCard delay={1.2}>
                 <View className="flex-row items-center justify-between">
-                    <Text className="text-body font-semibold">
-                        {COPY.underdogs}
-                    </Text>
+                    <Text className="text-body font-semibold">{COPY.underdogs}</Text>
                     <Text className="font-display text-number-lg text-gold-bright">
                         {String(call.underdogWins)}
                     </Text>

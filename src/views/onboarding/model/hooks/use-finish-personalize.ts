@@ -2,10 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
-import {
-    type Favourites,
-    writeFavourites,
-} from '@/views/onboarding/lib/favourites-storage';
+import { type Favourites, writeFavourites } from '@/views/onboarding/lib/favourites-storage';
 import { readNotifPrimeAsked } from '@/views/onboarding/lib/notif-prime-storage';
 import { SAVED_FAVOURITES_KEY } from '@/views/onboarding/model/hooks/use-saved-favourites';
 
@@ -22,8 +19,7 @@ export function useFinishPersonalize() {
         await writeFavourites(favourites);
         queryClient.setQueryData(SAVED_FAVOURITES_KEY, favourites);
         const askForAlerts =
-            isFeatureEnabled('pushNotifications') &&
-            !(await readNotifPrimeAsked());
+            isFeatureEnabled('pushNotifications') && !(await readNotifPrimeAsked());
         router.replace(askForAlerts ? routes.notifPrime : routes.home);
     };
 

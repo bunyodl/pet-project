@@ -6,10 +6,10 @@ import {
 
 import { COLUMNS } from '../config/grid-config';
 
-export type EntryGroup = {
+export interface EntryGroup {
     category: AchievementCategory;
     rows: AchievementEntry[][];
-};
+}
 
 function toRows(entries: AchievementEntry[]): AchievementEntry[][] {
     const rows: AchievementEntry[][] = [];

@@ -6,10 +6,10 @@ import { Text } from '@/shared/ui/text';
 import type { PickRowData } from '../types/pick-row.type';
 import { PickBanner } from './pick-banner';
 
-type PickRowProps = {
+interface PickRowProps {
     row: PickRowData;
     onPress: () => void;
-};
+}
 
 export function PickRow({ row, onPress }: PickRowProps) {
     return (
@@ -21,22 +21,14 @@ export function PickRow({ row, onPress }: PickRowProps) {
         >
             <View className="flex-row items-center gap-3">
                 <Avatar size="sm" className="size-10">
-                    {row.imageUri ? (
-                        <AvatarImage src={row.imageUri} alt="" />
-                    ) : null}
+                    {row.imageUri ? <AvatarImage src={row.imageUri} alt="" /> : null}
                     <AvatarFallback>{row.initials}</AvatarFallback>
                 </Avatar>
                 <View className="flex-1 gap-0.5">
-                    <Text
-                        numberOfLines={1}
-                        className="text-body text-ink font-semibold"
-                    >
+                    <Text numberOfLines={1} className="text-body text-ink font-semibold">
                         {row.title}
                     </Text>
-                    <Text
-                        numberOfLines={1}
-                        className="text-caption text-text-muted"
-                    >
+                    <Text numberOfLines={1} className="text-caption text-text-muted">
                         {row.meta}
                     </Text>
                 </View>

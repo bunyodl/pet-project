@@ -1,18 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query';
 
-import {
-    eventQueryKeys,
-    useGetEventDetails,
-    useGetEventsInfinite,
-} from '@/entities/event';
+import { eventQueryKeys, useGetEventDetails, useGetEventsInfinite } from '@/entities/event';
 
 import { useFeature } from '@/shared/hooks/use-feature';
 
+import { FEATURED_LIST_PAGE_SIZE, FEATURED_LIST_PARAMS } from '../../config/featured-list';
 import { pickFeaturedEvent } from '../../lib/pick-featured-event';
 import { toFeaturedEventData } from '../../lib/to-featured-event-data';
 import type { FeaturedEventData } from '../../types/featured-event-data.type';
-
-const LIST_PARAMS = { status: 'scheduled', dateAsc: true } as const;
 
 type FeaturedEventState =
     | { status: 'loading' }
@@ -23,13 +18,15 @@ type FeaturedEventState =
 export function useFeaturedEvent(): FeaturedEventState {
     const queryClient = useQueryClient();
     const predictions = useFeature('predictions');
-    const list = useGetEventsInfinite(LIST_PARAMS, { initialPageSize: 10 });
+    const list = useGetEventsInfinite(FEATURED_LIST_PARAMS, {
+        initialPageSize: FEATURED_LIST_PAGE_SIZE,
+    });
     const summary = pickFeaturedEvent(list.events);
     const details = useGetEventDetails(summary?.slug ?? '', Boolean(summary));
 
     const retry = () =>
         queryClient.refetchQueries({
-            queryKey: eventQueryKeys.infiniteList(LIST_PARAMS),
+            queryKey: eventQueryKeys.infiniteList(FEATURED_LIST_PARAMS),
         });
 
     if (list.error && !summary) {
@@ -43,11 +40,7 @@ export function useFeaturedEvent(): FeaturedEventState {
     }
     return {
         status: 'ready',
-        event: toFeaturedEventData(
-            summary,
-            details.data?.event,
-            predictions.enabled,
-        ),
+        event: toFeaturedEventData(summary, details.data?.event, predictions.enabled),
     };
 }
 

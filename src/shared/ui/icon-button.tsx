@@ -7,19 +7,16 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Icon, type IconProps } from '@/shared/ui/icon';
 import { IconClassContext, TextClassContext } from '@/shared/ui/text';
 
-const iconButtonVariants = cva(
-    'size-11 shrink-0 items-center justify-center rounded-full',
-    {
-        variants: {
-            variant: {
-                default: 'border-border bg-background active:bg-surface border',
-                dark: 'bg-on-dark-fill active:opacity-70',
-                saved: 'bg-on-dark active:opacity-90',
-            },
+const iconButtonVariants = cva('size-11 shrink-0 items-center justify-center rounded-full', {
+    variants: {
+        variant: {
+            default: 'border-border bg-background active:bg-surface border',
+            dark: 'bg-on-dark-fill active:opacity-70',
+            saved: 'bg-on-dark active:opacity-90',
         },
-        defaultVariants: { variant: 'default' },
     },
-);
+    defaultVariants: { variant: 'default' },
+});
 
 const iconColorVariants = cva('', {
     variants: {
@@ -31,10 +28,7 @@ const iconColorVariants = cva('', {
     },
 });
 
-type IconButtonProps = Omit<
-    React.ComponentProps<typeof Pressable>,
-    'children' | 'aria-label'
-> &
+type IconButtonProps = Omit<React.ComponentProps<typeof Pressable>, 'children' | 'aria-label'> &
     VariantProps<typeof iconButtonVariants> & {
         icon: IconProps['as'];
         label: string;
@@ -51,10 +45,7 @@ function IconButton({
     ...props
 }: IconButtonProps) {
     const primary = useCSSVariable('--color-primary');
-    const fill =
-        variant === 'saved' && typeof primary === 'string'
-            ? primary
-            : undefined;
+    const fill = variant === 'saved' && typeof primary === 'string' ? primary : undefined;
 
     return (
         <TextClassContext.Provider value={iconColorVariants({ variant })}>
@@ -66,11 +57,7 @@ function IconButton({
                     className={cn(iconButtonVariants({ variant, className }))}
                     {...props}
                 >
-                    <Icon
-                        as={icon}
-                        strokeWidth={2}
-                        {...(fill ? { fill, color: fill } : {})}
-                    />
+                    <Icon as={icon} strokeWidth={2} {...(fill ? { fill, color: fill } : {})} />
                 </Pressable>
             </IconClassContext.Provider>
         </TextClassContext.Provider>

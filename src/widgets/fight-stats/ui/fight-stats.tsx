@@ -27,8 +27,12 @@ export function FightStats({
     });
     const { data, isLoading } = useRoundStats({ ...request, phase });
 
-    if (isLoading) return <FightStatsSkeleton className={className} />;
-    if (!data || data.rounds.length === 0) return null;
+    if (isLoading) {
+        return <FightStatsSkeleton className={className} />;
+    }
+    if (!data || data.rounds.length === 0) {
+        return null;
+    }
 
     return (
         <View className={className}>

@@ -15,9 +15,7 @@ const CHECK = '/auth/is-username-available';
 // No recording of a sign-up answer: no test may create an account, so the
 // success body is constructed from the production schema.
 const SUCCESS = jsonFixture('user/auth-sign-up-email/constructed-success');
-const AVAILABLE = jsonFixture(
-    'user/auth-is-username-available/constructed-available',
-);
+const AVAILABLE = jsonFixture('user/auth-is-username-available/constructed-available');
 
 const clients: QueryClient[] = [];
 
@@ -39,13 +37,13 @@ async function signUp(api = mockApi()) {
 describe('useSignUpMutation', () => {
     // Open mutation timers keep Jest from exiting.
     afterEach(() => {
-        for (const client of clients.splice(0)) client.clear();
+        for (const client of clients.splice(0)) {
+            client.clear();
+        }
     });
 
     it('sends the name, derived username, e-mail and password', async () => {
-        const api = mockApi()
-            .on('POST', CHECK, AVAILABLE)
-            .on('POST', SIGN_UP, SUCCESS);
+        const api = mockApi().on('POST', CHECK, AVAILABLE).on('POST', SIGN_UP, SUCCESS);
         const { run } = await signUp(api);
 
         await act(async () => {
@@ -61,9 +59,7 @@ describe('useSignUpMutation', () => {
     });
 
     it('signs the user in and drops the previous private predictions', async () => {
-        const api = mockApi()
-            .on('POST', CHECK, AVAILABLE)
-            .on('POST', SIGN_UP, SUCCESS);
+        const api = mockApi().on('POST', CHECK, AVAILABLE).on('POST', SIGN_UP, SUCCESS);
         const { run, queryClient } = await signUp(api);
         queryClient.setQueryData(['prediction', 'profile', 'me'], {
             old: true,
@@ -76,9 +72,7 @@ describe('useSignUpMutation', () => {
 
         expect(queryClient.getQueryData(userQueryKeys.me())).toBe(user);
         expect(user).not.toHaveProperty('token');
-        expect(
-            queryClient.getQueryData(['prediction', 'profile', 'me']),
-        ).toBeUndefined();
+        expect(queryClient.getQueryData(['prediction', 'profile', 'me'])).toBeUndefined();
     });
 
     it('maps a taken e-mail to the e-mail field', async () => {

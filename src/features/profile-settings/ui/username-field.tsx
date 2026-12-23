@@ -8,17 +8,13 @@ import type { UsernameStatus } from '../model/hooks/use-username-availability';
 import type { ProfileSettingsFormData } from '../model/schemas/profile-settings.schema';
 import { UsernameStatusIcon } from './username-status-icon';
 
-type UsernameFieldProps = {
+interface UsernameFieldProps {
     status: UsernameStatus;
     disabled: boolean;
     onLeave: () => void;
-};
+}
 
-export function UsernameField({
-    status,
-    disabled,
-    onLeave,
-}: UsernameFieldProps) {
+export function UsernameField({ status, disabled, onLeave }: UsernameFieldProps) {
     const { control } = useFormContext<ProfileSettingsFormData>();
     const showsIcon = status === 'checking' || status === 'available';
 
@@ -35,21 +31,11 @@ export function UsernameField({
                     autoComplete="username"
                     autoCorrect={false}
                     disabled={disabled}
-                    trailing={
-                        showsIcon ? (
-                            <UsernameStatusIcon status={status} />
-                        ) : null
-                    }
-                    help={
-                        status === 'available'
-                            ? 'That username is available.'
-                            : undefined
-                    }
+                    trailing={showsIcon ? <UsernameStatusIcon status={status} /> : null}
+                    help={status === 'available' ? 'That username is available.' : undefined}
                     error={
                         fieldState.error?.message ??
-                        (status === 'taken'
-                            ? USERNAME_TAKEN_MESSAGE
-                            : undefined)
+                        (status === 'taken' ? USERNAME_TAKEN_MESSAGE : undefined)
                     }
                     value={field.value}
                     onChangeText={field.onChange}

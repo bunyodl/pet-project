@@ -6,11 +6,20 @@ import {
     HERO_HEIGHT,
 } from '@/views/onboarding/config/intro-3/crowd-rows';
 
-type Box = { left: number; top: number; width: number; height: number };
+interface Box {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+}
 
-export type CrowdPhone = { arm: Box; device: Box; variant: 'a' | 'b' };
+export interface CrowdPhone {
+    arm: Box;
+    device: Box;
+    variant: 'a' | 'b';
+}
 
-export type CrowdPerson = {
+export interface CrowdPerson {
     key: string;
     box: Box;
     color: string;
@@ -20,18 +29,13 @@ export type CrowdPerson = {
     bobMs: number;
     bobDelayMs: number;
     phone: CrowdPhone | null;
-};
+}
 
 const BOB_STEP_MS = 300;
 const BOB_STAGGER = 0.37;
 const BOB_DELAY_WRAP = 2;
 
-function buildPhone(
-    row: CrowdRow,
-    rowIndex: number,
-    index: number,
-    width: number,
-): CrowdPhone {
+function buildPhone(row: CrowdRow, rowIndex: number, index: number, width: number): CrowdPhone {
     const { head } = row;
     const deviceWidth = Math.round(head * 0.62);
     const deviceHeight = Math.round(head * 0.95);
@@ -72,11 +76,8 @@ function buildRow(row: CrowdRow, rowIndex: number): CrowdPerson[] {
             headLeft: Math.round((width - row.head) / 2),
             bodyTop: Math.round(row.head * 0.85),
             bobMs: row.bobMs + (i % 4) * BOB_STEP_MS,
-            bobDelayMs:
-                Math.round(((i * BOB_STAGGER) % BOB_DELAY_WRAP) * 100) * 10,
-            phone: row.phones.includes(i)
-                ? buildPhone(row, rowIndex, i, width)
-                : null,
+            bobDelayMs: Math.round(((i * BOB_STAGGER) % BOB_DELAY_WRAP) * 100) * 10,
+            phone: row.phones.includes(i) ? buildPhone(row, rowIndex, i, width) : null,
         });
     }
 

@@ -11,18 +11,15 @@ import { useFightScreenData } from '../model/hooks/use-fight-screen-data';
 import type { FightRecord } from '../types/fight-record.type';
 import { FightSections } from './fight-sections';
 
-type FightLoadedProps = {
+interface FightLoadedProps {
     fight: FightRecord;
     refetchFight: () => Promise<unknown>;
-};
+}
 
 export function FightLoaded({ fight, refetchFight }: FightLoadedProps) {
     const { data, refetchStats } = useFightScreenData(fight);
     const { onBack, onShare } = useFightHeaderActions(data.event);
-    const { refreshing, onRefresh } = usePullToRefresh(
-        refetchFight,
-        refetchStats,
-    );
+    const { refreshing, onRefresh } = usePullToRefresh(refetchFight, refetchStats);
 
     return (
         <ScreenEnter>
@@ -33,6 +30,8 @@ export function FightLoaded({ fight, refetchFight }: FightLoadedProps) {
                     <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
                     />
                 }
             >

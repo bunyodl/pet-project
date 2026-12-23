@@ -8,16 +8,15 @@ import { Typography } from '@/shared/ui/typography-comp';
 
 import { RosterItem } from './roster-item';
 
-type OrganizationRosterProps = {
+interface OrganizationRosterProps {
     roster: OrganizationRosterFighter[];
     fightersCount: number;
-};
+}
 
-export function OrganizationRoster({
-    roster,
-    fightersCount,
-}: OrganizationRosterProps) {
-    if (roster.length === 0) return null;
+export function OrganizationRoster({ roster, fightersCount }: OrganizationRosterProps) {
+    if (roster.length === 0) {
+        return null;
+    }
 
     return (
         <View className="gap-3.5 pt-8">

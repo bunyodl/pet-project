@@ -25,7 +25,7 @@ import { LockedState } from './locked-state';
 import { PredictHeader } from './predict-header';
 import { SplitBlock } from './split-block';
 
-type PickBodyProps = {
+interface PickBodyProps {
     event: EventDetailsResponse;
     fight: FightDetailsResponse;
     bouts: FightDetailsResponse[];
@@ -39,7 +39,7 @@ type PickBodyProps = {
     onPickReady?: (pick: ReadyPick) => void;
     onFightChange: (fightId: number) => void;
     onClose: () => void;
-};
+}
 
 export function PickBody({
     event,
@@ -69,8 +69,7 @@ export function PickBody({
             announce(`Locked in: ${pickLine}`);
         },
     });
-    const lockAt =
-        getPredictionLockDate(event.startsAt, event.time)?.getTime() ?? null;
+    const lockAt = getPredictionLockDate(event.startsAt, event.time)?.getTime() ?? null;
     const next = findNextBout({
         bouts,
         currentFightId: fight.id,
@@ -78,7 +77,9 @@ export function PickBody({
     });
     const bout = { event_id: event.id, bout_id: fight.id };
     const chooseWinner = (winnerId: number) => {
-        if (choice.winnerId === null) track('pick_start', bout);
+        if (choice.winnerId === null) {
+            track('pick_start', bout);
+        }
         draft.chooseWinner(winnerId);
     };
     const lockIn = () => {
@@ -92,8 +93,11 @@ export function PickBody({
         }
         const pick = { winnerId: choice.winnerId, method: choice.method };
         track('pick_submit', { ...bout, method: pick.method });
-        if (onPickReady) onPickReady(pick);
-        else submit(pick);
+        if (onPickReady) {
+            onPickReady(pick);
+        } else {
+            submit(pick);
+        }
     };
 
     return (
@@ -109,18 +113,12 @@ export function PickBody({
                 selectedId={choice.winnerId}
                 onSelect={chooseWinner}
             />
-            <SplitBlock
-                fight={fight}
-                stats={stats}
-                blind={settings.blindPick && !locked}
-            />
+            <SplitBlock fight={fight} stats={stats} blind={settings.blindPick && !locked} />
             {locked && pickLine ? (
                 <LockedState
                     pickLine={pickLine}
                     agreement={buildAgreementLine(
-                        choice.winnerId === null
-                            ? null
-                            : getFighterShare(stats, choice.winnerId),
+                        choice.winnerId === null ? null : getFighterShare(stats, choice.winnerId),
                     )}
                     nextLabel={next?.label ?? null}
                     onEdit={draft.edit}
@@ -131,8 +129,7 @@ export function PickBody({
                 <ChoosingState
                     method={choice.method}
                     underdogPicked={
-                        choice.winnerId !== null &&
-                        choice.winnerId === stats?.underdogFighterId
+                        choice.winnerId !== null && choice.winnerId === stats?.underdogFighterId
                     }
                     ctaLabel={buildCtaLabel(fight, choice)}
                     pickLine={pickLine}

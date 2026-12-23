@@ -5,10 +5,7 @@ import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-re
 import { safeTrim } from './safe-trim';
 
 export function formatFightResult(fight: FightDetailsResponse): string {
-    const formattedTime = formatFightTime(
-        fight.finishedAtRound,
-        fight.finishedAtTime,
-    );
+    const formattedTime = formatFightTime(fight.finishedAtRound, fight.finishedAtTime);
     const resultLead = formatResultLead(fight.result, fight.lead);
 
     if (formattedTime && resultLead) {
@@ -38,6 +35,8 @@ export function formatFightTitle(fight: FightDetailsResponse): string {
 }
 
 export function formatRoundsLabel(rounds: string | null): string | null {
-    if (!rounds) return null;
+    if (!rounds) {
+        return null;
+    }
     return Number(rounds) === 1 ? '1 round' : `${rounds} rounds`;
 }

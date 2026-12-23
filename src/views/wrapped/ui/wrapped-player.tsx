@@ -11,10 +11,10 @@ import { WrappedBackground } from './wrapped-background';
 import { WrappedHeader } from './wrapped-header';
 import { WrappedSlideStage } from './wrapped-slide-stage';
 
-type WrappedPlayerProps = {
+interface WrappedPlayerProps {
     story: WrappedStory;
     slide: number;
-};
+}
 
 export function WrappedPlayer({ story, slide }: WrappedPlayerProps) {
     const player = useWrappedPlayer(story, slide);

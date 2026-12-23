@@ -13,11 +13,7 @@ export function SavedEventsEmpty() {
     return (
         <View className="items-center gap-3 px-4 pt-22.5">
             <View className="bg-primary-tint greyball-hero-border size-18 items-center justify-center">
-                <Icon
-                    as={Bookmark}
-                    stroke="light"
-                    className="text-primary size-7.5"
-                />
+                <Icon as={Bookmark} stroke="light" className="text-primary size-7.5" />
             </View>
             <Text
                 role="heading"
@@ -27,14 +23,9 @@ export function SavedEventsEmpty() {
                 No Saved Events Yet
             </Text>
             <Text className="text-body text-text-muted text-center">
-                Tap the bookmark on any event to keep it here and get a reminder
-                before it starts.
+                Tap the bookmark on any event to keep it here and get a reminder before it starts.
             </Text>
-            <Button
-                size="xl"
-                className="mt-2.5"
-                onPress={() => router.push(routes.eventsHub)}
-            >
+            <Button size="xl" className="mt-2.5" onPress={() => router.push(routes.eventsHub)}>
                 Browse Events
             </Button>
         </View>

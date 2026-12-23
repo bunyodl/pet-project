@@ -2,9 +2,7 @@ import type { SavedEventSummary } from '@/features/save-event';
 
 import type { EventDetailsResponse } from '@/entities/event';
 
-export function getEventSummary(
-    event: EventDetailsResponse,
-): SavedEventSummary {
+export function getEventSummary(event: EventDetailsResponse): SavedEventSummary {
     const place = [event.venue, event.location].filter(Boolean).join(', ');
 
     return {

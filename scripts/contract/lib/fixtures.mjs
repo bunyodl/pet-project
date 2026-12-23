@@ -11,14 +11,7 @@ import addFormats from 'ajv-formats';
 import { worstStatus } from './cli.mjs';
 import { successResponseSchema, toStrictJsonSchema } from './strict-schema.mjs';
 
-export const ENTITIES = [
-    'event',
-    'fighter',
-    'organization',
-    'region',
-    'prediction',
-    'user',
-];
+export const ENTITIES = ['event', 'fighter', 'organization', 'region', 'prediction', 'user'];
 
 /**
  * @typedef {{ name: string, entity: string, method: string, path: string }}
@@ -32,9 +25,7 @@ export const ENTITIES = [
  */
 
 const listDir = dir =>
-    fs
-        .readdirSync(dir, { withFileTypes: true })
-        .sort((x, y) => x.name.localeCompare(y.name));
+    fs.readdirSync(dir, { withFileTypes: true }).sort((x, y) => x.name.localeCompare(y.name));
 
 const toPosix = file => file.split(path.sep).join('/');
 
@@ -90,9 +81,7 @@ export function discoverFixtures(dir, operations, { flat = false } = {}) {
             if (byName.has(top.name)) {
                 readCases(path.join(dir, top.name), top.name, top.name);
             } else {
-                ignored.push(
-                    `${top.name}/ (not an operation in operations.json)`,
-                );
+                ignored.push(`${top.name}/ (not an operation in operations.json)`);
             }
             continue;
         }
@@ -105,19 +94,11 @@ export function discoverFixtures(dir, operations, { flat = false } = {}) {
             if (!entry.isDirectory()) {
                 problems.push(`${where}: a file outside an operation folder`);
             } else if (!operation) {
-                problems.push(
-                    `${where}/: not an operation of ${top.name} in operations.json`,
-                );
+                problems.push(`${where}/: not an operation of ${top.name} in operations.json`);
             } else if (operation.entity !== top.name) {
-                problems.push(
-                    `${where}/: belongs under ${operation.entity}/, not ${top.name}/`,
-                );
+                problems.push(`${where}/: belongs under ${operation.entity}/, not ${top.name}/`);
             } else {
-                readCases(
-                    path.join(dir, top.name, entry.name),
-                    entry.name,
-                    where,
-                );
+                readCases(path.join(dir, top.name, entry.name), entry.name, where);
             }
         }
     }
@@ -156,10 +137,7 @@ const valueAt = (data, pointer) =>
     pointer
         .split('/')
         .slice(1)
-        .reduce(
-            (node, key) => node?.[key.replace(/~1/g, '/').replace(/~0/g, '~')],
-            data,
-        );
+        .reduce((node, key) => node?.[key.replace(/~1/g, '/').replace(/~0/g, '~')], data);
 
 /**
  * Ajv errors as one mismatch per (path, kind). Errors that only restate a
@@ -265,18 +243,8 @@ export function gapCovers(gap, mismatch) {
  *   counts: { found: number, checked: number, errors: number,
  *     skipped: number }, unknown: Mismatch[], stale: KnownGap[] }}
  */
-export function validateFixtures({
-    spec,
-    operations,
-    fixturesDir,
-    flat = false,
-    knownGaps,
-}) {
-    const { fixtures, problems, ignored } = discoverFixtures(
-        fixturesDir,
-        operations,
-        { flat },
-    );
+export function validateFixtures({ spec, operations, fixturesDir, flat = false, knownGaps }) {
+    const { fixtures, problems, ignored } = discoverFixtures(fixturesDir, operations, { flat });
     const byName = new Map(operations.map(op => [op.name, op]));
     const ajv = new Ajv({ strict: false, allErrors: true, logger: false });
     addFormats(ajv);
@@ -319,20 +287,14 @@ export function validateFixtures({
             continue;
         }
         counts.checked++;
-        const data = isEnvelope(fixture.body)
-            ? fixture.body.data
-            : fixture.body;
+        const data = isEnvelope(fixture.body) ? fixture.body.data : fixture.body;
         if (!validate(data)) {
             mismatches.push(...toMismatches(id, validate.errors ?? [], data));
         }
     }
 
-    const unknown = mismatches.filter(
-        mismatch => !knownGaps.some(gap => gapCovers(gap, mismatch)),
-    );
-    const stale = knownGaps.filter(
-        gap => !mismatches.some(mismatch => gapCovers(gap, mismatch)),
-    );
+    const unknown = mismatches.filter(mismatch => !knownGaps.some(gap => gapCovers(gap, mismatch)));
+    const stale = knownGaps.filter(gap => !mismatches.some(mismatch => gapCovers(gap, mismatch)));
     const details = [
         `${counts.found} fixtures found, ${counts.checked} checked, ` +
             `${counts.errors + counts.skipped} skipped ` +
@@ -341,13 +303,10 @@ export function validateFixtures({
             `known gaps, ${unknown.length} new, ${stale.length} stale gaps`,
         ...ignored.map(entry => `ignored: ${entry}`),
         ...[...skipped].map(
-            ([operation, cases]) =>
-                `skipped: no schema: ${operation} (${cases.join(', ')})`,
+            ([operation, cases]) => `skipped: no schema: ${operation} (${cases.join(', ')})`,
         ),
         ...problems,
-        ...unknown.map(
-            m => `new mismatch: ${m.fixture} ${m.path} [${m.kind}] ${m.detail}`,
-        ),
+        ...unknown.map(m => `new mismatch: ${m.fixture} ${m.path} [${m.kind}] ${m.detail}`),
         ...stale.map(
             gap =>
                 `stale gap: ${gap.fixture} ${gap.path} [${gap.kind}] no longer ` +

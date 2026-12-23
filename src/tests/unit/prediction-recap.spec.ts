@@ -8,18 +8,8 @@ import { type Envelope, fixture } from '@/tests/mocks/fixtures';
 describe('prediction recap', () => {
     it.each([
         ['first run', null, { level: 8, tier: 'Prospect' }, 'none'],
-        [
-            'same profile',
-            { level: 8, tier: 'Prospect' },
-            { level: 8, tier: 'Prospect' },
-            'none',
-        ],
-        [
-            'level up',
-            { level: 8, tier: 'Prospect' },
-            { level: 9, tier: 'Prospect' },
-            'level',
-        ],
+        ['same profile', { level: 8, tier: 'Prospect' }, { level: 8, tier: 'Prospect' }, 'none'],
+        ['level up', { level: 8, tier: 'Prospect' }, { level: 9, tier: 'Prospect' }, 'level'],
         [
             'tier jump that also changes level',
             { level: 9, tier: 'Prospect' },

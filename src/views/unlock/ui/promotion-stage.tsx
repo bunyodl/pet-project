@@ -1,16 +1,13 @@
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
-import {
-    PREDICTION_TIER_CONFIG,
-    type PredictionTier,
-} from '@/entities/prediction';
+import { PREDICTION_TIER_CONFIG, type PredictionTier } from '@/entities/prediction';
 
 import { MEDAL_IN, MEDAL_OUT, MEDAL_SIZES } from '../config/unlock-motion';
 
-type PromotionStageProps = {
+interface PromotionStageProps {
     tier: PredictionTier;
     previousTier: PredictionTier;
-};
+}
 
 export function PromotionStage({ tier, previousTier }: PromotionStageProps) {
     const reduced = useReducedMotion();
@@ -20,22 +17,12 @@ export function PromotionStage({ tier, previousTier }: PromotionStageProps) {
     return (
         <>
             {reduced ? null : (
-                <Animated.View
-                    aria-hidden
-                    className="absolute"
-                    style={MEDAL_OUT}
-                >
+                <Animated.View aria-hidden className="absolute" style={MEDAL_OUT}>
                     <OldMedal {...MEDAL_SIZES.old} />
                 </Animated.View>
             )}
-            <Animated.View
-                className="absolute"
-                style={reduced ? undefined : MEDAL_IN}
-            >
-                <NewMedal
-                    {...MEDAL_SIZES.new}
-                    aria-label={`${tier} tier medal`}
-                />
+            <Animated.View className="absolute" style={reduced ? undefined : MEDAL_IN}>
+                <NewMedal {...MEDAL_SIZES.new} aria-label={`${tier} tier medal`} />
             </Animated.View>
         </>
     );

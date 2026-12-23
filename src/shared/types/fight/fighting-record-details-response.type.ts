@@ -1,8 +1,4 @@
-import type {
-    DateTimeString,
-    TimeString,
-    URIString,
-} from '@/shared/types/branded.type';
+import type { DateTimeString, TimeString, URIString } from '@/shared/types/branded.type';
 import type { Timestamps } from '@/shared/types/timestamps.type';
 
 import type { FightDiscipline } from './fight-discipline.type';

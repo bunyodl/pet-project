@@ -1,12 +1,7 @@
 import { onlineManager } from '@tanstack/react-query';
 import { act, waitFor } from '@testing-library/react-native';
 
-import {
-    useFollowCounts,
-    useFollowing,
-    useIsFollowing,
-    useToggleFollow,
-} from '@/features/follow';
+import { useFollowCounts, useFollowing, useIsFollowing, useToggleFollow } from '@/features/follow';
 
 import * as useFeatureModule from '@/shared/hooks/use-feature';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
@@ -60,9 +55,7 @@ describe('follow data', () => {
 
         await act(() => result.current.toggle(MARCO));
         await act(() => result.current.toggle(GUT_CHECK));
-        await waitFor(() =>
-            expect(result.current.counts.organizations).toBe(1),
-        );
+        await waitFor(() => expect(result.current.counts.organizations).toBe(1));
         expect(result.current.marco.following).toBe(true);
         expect(result.current.fighters[0]?.name).toBe('Marco Reyes');
         expect(result.current.counts).toEqual({

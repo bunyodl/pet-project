@@ -14,9 +14,7 @@ const VERIFY_EMAIL_SEGMENT = 'verify-email';
 export default function AuthLayout() {
     const { backgroundColor } = useResolveClassNames('bg-background');
     const segments: string[] = useSegments();
-    const [openedOnVerifyEmail] = useState(
-        segments.includes(VERIFY_EMAIL_SEGMENT),
-    );
+    const [openedOnVerifyEmail] = useState(segments.includes(VERIFY_EMAIL_SEGMENT));
 
     const content = (
         <AuthShell>
@@ -32,9 +30,5 @@ export default function AuthLayout() {
         </AuthShell>
     );
 
-    return openedOnVerifyEmail ? (
-        content
-    ) : (
-        <SignedOutOnly>{content}</SignedOutOnly>
-    );
+    return openedOnVerifyEmail ? content : <SignedOutOnly>{content}</SignedOutOnly>;
 }

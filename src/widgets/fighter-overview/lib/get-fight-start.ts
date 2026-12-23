@@ -7,7 +7,5 @@ export function getFightStart({
 }: Pick<ScheduledFighterFightResponse, 'startsAt' | 'date'>): Date | null {
     const instant = startsAt ? new Date(startsAt) : null;
 
-    return instant && !Number.isNaN(instant.getTime())
-        ? instant
-        : parseDateOnly(date);
+    return instant && !Number.isNaN(instant.getTime()) ? instant : parseDateOnly(date);
 }

@@ -10,11 +10,7 @@ export function Crowd() {
     return (
         <View aria-hidden pointerEvents="none" className="absolute inset-0">
             {CROWD.map(person => (
-                <CrowdPerson
-                    key={person.key}
-                    person={person}
-                    animated={!reduced}
-                />
+                <CrowdPerson key={person.key} person={person} animated={!reduced} />
             ))}
         </View>
     );

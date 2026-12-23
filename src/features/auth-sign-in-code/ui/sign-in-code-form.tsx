@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import type {
-    PendingSignIn,
-    SignInCodeKind,
-} from '@/shared/api/mock/sign-in-code/sign-in-code';
+import type { PendingSignIn, SignInCodeKind } from '@/shared/api/mock/sign-in-code/sign-in-code';
 import { openLink } from '@/shared/lib/open-link';
 import { KeyboardAwareScrollView } from '@/shared/ui/keyboard-aware-scroll-view';
 
@@ -48,11 +45,7 @@ export function SignInCodeForm({ pending }: { pending: PendingSignIn }) {
         <KeyboardAwareScrollView contentContainerClassName="grow gap-4.5 px-6 pt-5 pb-8.5">
             <View ref={clearPendingOnUnmount}>
                 {backup ? (
-                    <BackupFields
-                        code={code}
-                        onChangeCode={setCode}
-                        error={error}
-                    />
+                    <BackupFields code={code} onChangeCode={setCode} error={error} />
                 ) : (
                     <AuthenticatorFields
                         code={code}
@@ -76,11 +69,7 @@ export function SignInCodeForm({ pending }: { pending: PendingSignIn }) {
                     }
                 />
                 <FooterLink
-                    label={
-                        backup
-                            ? 'Use authenticator app instead'
-                            : 'Use a backup code'
-                    }
+                    label={backup ? 'Use authenticator app instead' : 'Use a backup code'}
                     onPress={swapKind}
                 />
                 <FooterLink

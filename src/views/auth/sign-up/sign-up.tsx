@@ -1,10 +1,7 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
-import {
-    SocialSignInGroup,
-    useSocialProviders,
-} from '@/widgets/social-sign-in';
+import { SocialSignInGroup, useSocialProviders } from '@/widgets/social-sign-in';
 
 import { useAppleSignIn } from '@/features/auth-apple';
 import { useGoogleSignIn } from '@/features/auth-google';

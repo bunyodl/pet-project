@@ -1,7 +1,4 @@
-import {
-    BRAND_BLUE,
-    WHITE,
-} from '@/views/onboarding/config/shared/onboarding-style';
+import { BRAND_BLUE, WHITE } from '@/views/onboarding/config/shared/onboarding-style';
 import type { SweepBeamsConfig } from '@/views/onboarding/ui/shared/sweep-beams';
 
 export const SWEEP_BEAMS: SweepBeamsConfig = {

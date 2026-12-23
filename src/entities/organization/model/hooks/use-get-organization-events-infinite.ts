@@ -16,10 +16,7 @@ interface UseGetOrganizationEventsInfiniteOptions {
     pageSize?: number;
 }
 
-type OrganizationEventsQueryParams = Omit<
-    GetOrganizationEventsRequest,
-    'offset' | 'limit'
->;
+type OrganizationEventsQueryParams = Omit<GetOrganizationEventsRequest, 'offset' | 'limit'>;
 
 interface UseGetOrganizationEventsInfiniteResult
     extends UseInfiniteEntityQueryResult<OrganizationEventResponse> {
@@ -37,28 +34,27 @@ export function useGetOrganizationEventsInfinite(
 ): UseGetOrganizationEventsInfiniteResult {
     const params: OrganizationEventsQueryParams = { organizationSlug, status };
 
-    const result = useInfiniteEntityQuery<
-        OrganizationEventResponse,
-        OrganizationEventsQueryParams
-    >({
-        queryKey: organizationQueryKeys.infiniteEvents(params),
-        queryFn: async ({ limit, offset, ...queryParams }) => {
-            const page = unwrap(
-                await getOrganizationEvents({
-                    ...queryParams,
-                    limit,
-                    offset,
-                }),
-                'Failed to fetch organization events',
-            );
+    const result = useInfiniteEntityQuery<OrganizationEventResponse, OrganizationEventsQueryParams>(
+        {
+            queryKey: organizationQueryKeys.infiniteEvents(params),
+            queryFn: async ({ limit, offset, ...queryParams }) => {
+                const page = unwrap(
+                    await getOrganizationEvents({
+                        ...queryParams,
+                        limit,
+                        offset,
+                    }),
+                    'Failed to fetch organization events',
+                );
 
-            return { data: page.events, totalCount: page.eventsCount };
+                return { data: page.events, totalCount: page.eventsCount };
+            },
+            params,
+            enabled: enabled && Boolean(organizationSlug),
+            initialPageSize,
+            pageSize,
         },
-        params,
-        enabled: enabled && Boolean(organizationSlug),
-        initialPageSize,
-        pageSize,
-    });
+    );
 
     return {
         ...result,

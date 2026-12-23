@@ -2,10 +2,7 @@ import { View } from 'react-native';
 
 import type { RoundFighter } from '@/features/score-round';
 
-import type {
-    RoundScoringState,
-    SavedRound,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+import type { RoundScoringState, SavedRound } from '@/shared/api/mock/round-scoring/round-scoring';
 import { ScoreRow } from '@/shared/ui/score-row';
 import { Tag } from '@/shared/ui/tag';
 import { Text } from '@/shared/ui/text';
@@ -18,14 +15,14 @@ import { ScoredRoundRow } from './scored-round-row';
 
 const ROUND_MAX = 10;
 
-type ScorecardLiveProps = {
+interface ScorecardLiveProps {
     fighters: readonly [RoundFighter, RoundFighter];
     roundCount: number;
     state: RoundScoringState;
     saved: readonly SavedRound[];
     now: number;
     onScoreRound: (round: number) => void;
-};
+}
 
 export function ScorecardLive({
     fighters,
@@ -55,11 +52,7 @@ export function ScorecardLive({
             {rows.map(row => {
                 if (row.kind === 'locked') {
                     return (
-                        <LockedRoundRow
-                            key={row.round}
-                            round={row.round}
-                            caption={row.caption}
-                        />
+                        <LockedRoundRow key={row.round} round={row.round} caption={row.caption} />
                     );
                 }
                 if (row.kind === 'open') {

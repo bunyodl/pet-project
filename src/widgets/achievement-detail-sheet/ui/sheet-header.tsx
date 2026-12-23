@@ -1,18 +1,10 @@
 import type { AchievementEntry } from '@/shared/api/mock/achievements/achievements';
-import {
-    badgeRarity,
-    isMasked,
-} from '@/shared/api/mock/achievements/badge-rarity';
+import { badgeRarity, isMasked } from '@/shared/api/mock/achievements/badge-rarity';
 import { formatHolderShare } from '@/shared/api/mock/achievements/holder-share';
 import { AchievementBadge } from '@/shared/ui/achievement-badge';
 import { Text } from '@/shared/ui/text';
 
-import {
-    BADGE_SIZE,
-    MASKED_HINT,
-    MASKED_TITLE,
-    SHEET_TITLE_CLASS,
-} from '../config/sheet-config';
+import { BADGE_SIZE, MASKED_HINT, MASKED_TITLE, SHEET_TITLE_CLASS } from '../config/sheet-config';
 import { rarityLabel } from '../lib/rarity-label';
 import { RarityPill } from './rarity-pill';
 
@@ -29,10 +21,7 @@ export function SheetHeader({ entry }: { entry: AchievementEntry }) {
                 label={title}
                 tier={masked ? undefined : entry.tierLabel}
             />
-            <RarityPill
-                rarity={masked ? 'hidden' : entry.rarity}
-                label={rarityLabel(entry)}
-            />
+            <RarityPill rarity={masked ? 'hidden' : entry.rarity} label={rarityLabel(entry)} />
             <Text role="heading" className={SHEET_TITLE_CLASS}>
                 {title}
             </Text>

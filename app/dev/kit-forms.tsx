@@ -19,9 +19,7 @@ const REMIND = [
 function Section({ title, children }: { title: string; children: ReactNode }) {
     return (
         <View className="gap-3">
-            <Text className="text-card-title text-foreground font-semibold">
-                {title}
-            </Text>
+            <Text className="text-card-title text-foreground font-semibold">{title}</Text>
             {children}
         </View>
     );
@@ -55,12 +53,7 @@ function TextFields() {
                 value={wrong}
                 onChangeText={setWrong}
             />
-            <TextField
-                label="Email"
-                invalid
-                value={wrong}
-                onChangeText={setWrong}
-            />
+            <TextField label="Email" invalid value={wrong} onChangeText={setWrong} />
             <TextField
                 label="Password"
                 labelAction={
@@ -90,16 +83,8 @@ function TextFields() {
                 value=""
                 onChangeText={() => {}}
             />
-            <TextField
-                label="Username"
-                disabled
-                value="alex"
-                onChangeText={() => {}}
-            />
-            <SearchField
-                placeholder="Search fighters, events"
-                onPress={() => {}}
-            />
+            <TextField label="Username" disabled value="alex" onChangeText={() => {}} />
+            <SearchField placeholder="Search fighters, events" onPress={() => {}} />
         </View>
     );
 }
@@ -127,34 +112,16 @@ function Switches() {
 
     return (
         <View className="gap-2">
-            <Switch
-                label="Score Blind"
-                checked={blind}
-                onCheckedChange={setBlind}
-            />
+            <Switch label="Score Blind" checked={blind} onCheckedChange={setBlind} />
             <Switch
                 label="Also send the results"
                 caption="Shown once the event ends"
                 checked={results}
                 onCheckedChange={setResults}
             />
-            <Switch
-                label="Disabled on"
-                checked
-                disabled
-                onCheckedChange={() => {}}
-            />
-            <Switch
-                label="Disabled off"
-                checked={false}
-                disabled
-                onCheckedChange={() => {}}
-            />
-            <Switch
-                aria-label="Bare"
-                checked={results}
-                onCheckedChange={setResults}
-            />
+            <Switch label="Disabled on" checked disabled onCheckedChange={() => {}} />
+            <Switch label="Disabled off" checked={false} disabled onCheckedChange={() => {}} />
+            <Switch aria-label="Bare" checked={results} onCheckedChange={setResults} />
         </View>
     );
 }
@@ -198,11 +165,7 @@ function Checks() {
                 label={
                     <Text>
                         I agree to the{' '}
-                        <Text
-                            role="link"
-                            className="text-primary-text"
-                            onPress={() => {}}
-                        >
+                        <Text role="link" className="text-primary-text" onPress={() => {}}>
                             Terms of Service
                         </Text>
                     </Text>

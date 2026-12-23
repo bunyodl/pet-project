@@ -11,9 +11,15 @@ const nestedSlice = /^src\/((?:entities|features|widgets|views)\/[^/]+)/;
 const extensions = ['.ts', '.tsx', '/index.ts', '/index.tsx'];
 
 export function sliceOf(file: string): string {
-    if (file.startsWith('app/')) return 'app';
-    if (file.startsWith('src/shared/')) return 'shared';
-    if (file.startsWith('src/app-shell/')) return 'app-shell';
+    if (file.startsWith('app/')) {
+        return 'app';
+    }
+    if (file.startsWith('src/shared/')) {
+        return 'shared';
+    }
+    if (file.startsWith('src/app-shell/')) {
+        return 'app-shell';
+    }
     return nestedSlice.exec(file)?.[1] ?? file;
 }
 
@@ -37,8 +43,7 @@ function specifiersOf(file: string): string[] {
         if (
             ts.isCallExpression(node) &&
             (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-                (ts.isIdentifier(node.expression) &&
-                    node.expression.text === 'require'))
+                (ts.isIdentifier(node.expression) && node.expression.text === 'require'))
         ) {
             const [argument] = node.arguments;
             if (argument && ts.isStringLiteral(argument)) {
@@ -75,7 +80,9 @@ export function slicesImportingEachFile(): Record<string, Set<string>> {
     for (const file of appFiles) {
         for (const specifier of specifiersOf(file)) {
             const target = resolveSpecifier(specifier, file);
-            if (!target) continue;
+            if (!target) {
+                continue;
+            }
             importers[target] ??= new Set();
             importers[target].add(sliceOf(file));
         }

@@ -30,11 +30,7 @@ export function SpinningMark() {
                 spin,
             ]}
         >
-            <Svg
-                width={SPIN_MARK.size}
-                height={SPIN_MARK.size}
-                viewBox={SPIN_MARK.viewBox}
-            >
+            <Svg width={SPIN_MARK.size} height={SPIN_MARK.size} viewBox={SPIN_MARK.viewBox}>
                 {[SPIN_MARK.outer, SPIN_MARK.inner].map(ring => (
                     <Polygon
                         key={ring.points}

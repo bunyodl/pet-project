@@ -8,10 +8,7 @@ import {
     FLASH_MOTION,
     SWEEP_BEAMS,
 } from '@/views/onboarding/config/intro-1/intro-1-motion';
-import {
-    BODY_TEXT_CLASS,
-    RISE_DELAYS_MS,
-} from '@/views/onboarding/config/shared/onboarding-style';
+import { BODY_TEXT_CLASS, RISE_DELAYS_MS } from '@/views/onboarding/config/shared/onboarding-style';
 import { OctagonFloor } from '@/views/onboarding/ui/intro-1/octagon-floor';
 import { StatCycle } from '@/views/onboarding/ui/intro-1/stat-cycle';
 import { FlashDots } from '@/views/onboarding/ui/shared/flash-dots';
@@ -30,29 +27,21 @@ export function Intro1View() {
             <StatusBar style="light" />
             <HeroFrame tone="navy" height={470} skipHref={routes.intro3}>
                 <SweepBeams config={SWEEP_BEAMS} />
-                <FlashDots
-                    dots={FLASH_DOTS}
-                    glow={FLASH_GLOW}
-                    motion={FLASH_MOTION}
-                />
+                <FlashDots dots={FLASH_DOTS} glow={FLASH_GLOW} motion={FLASH_MOTION} />
                 <OctagonFloor />
                 <StatCycle />
             </HeroFrame>
             <View className="flex-1 px-6 pt-8 pb-11">
                 <ProgressDots step={1} total={3} />
                 <RiseIn delayMs={RISE_DELAYS_MS.title} className="mt-6">
-                    <Text
-                        role="heading"
-                        aria-level={1}
-                        className="text-display font-bold"
-                    >
+                    <Text role="heading" aria-level={1} className="text-display font-bold">
                         Welcome to Greyball
                     </Text>
                 </RiseIn>
                 <RiseIn delayMs={RISE_DELAYS_MS.body} className="mt-3">
                     <Text className={BODY_TEXT_CLASS}>
-                        Making combat sports accessible to all. Every event,
-                        fighter and result, in your pocket.
+                        Making combat sports accessible to all. Every event, fighter and result, in
+                        your pocket.
                     </Text>
                 </RiseIn>
                 <RiseIn delayMs={RISE_DELAYS_MS.action} className="mt-auto">

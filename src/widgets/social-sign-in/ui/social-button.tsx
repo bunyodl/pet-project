@@ -13,13 +13,13 @@ import {
 } from '../config/providers';
 import { AppleIcon } from './apple-icon';
 
-type SocialButtonProps = {
+interface SocialButtonProps {
     provider: SocialProvider;
     labelPrefix: SocialLabelPrefix;
     loading: boolean;
     disabled: boolean;
     onPress: () => void;
-};
+}
 
 export function SocialButton({
     provider,
@@ -53,10 +53,7 @@ export function SocialButton({
             ) : (
                 <GoogleIcon size={MARK_SIZE} />
             )}
-            <Text
-                numberOfLines={1}
-                style={isApple ? undefined : { color: GOOGLE_LABEL_COLOR }}
-            >
+            <Text numberOfLines={1} style={isApple ? undefined : { color: GOOGLE_LABEL_COLOR }}>
                 {`${labelPrefix} ${PROVIDER_NAMES[provider]}`}
             </Text>
         </Button>

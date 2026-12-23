@@ -35,9 +35,7 @@ function readVariant(): Variant {
         return 'development';
     }
     if (!isVariant(value)) {
-        throw new Error(
-            `APP_VARIANT must be development, preview or production, got "${value}"`,
-        );
+        throw new Error(`APP_VARIANT must be development, preview or production, got "${value}"`);
     }
     return value;
 }
@@ -51,32 +49,22 @@ function updatesFor(config: Partial<ExpoConfig>): ExpoConfig['updates'] {
     return { enabled: false };
 }
 
-const imagePath = (name: string, suffix: string) =>
-    `./assets/images/${name}${suffix}.png`;
+const imagePath = (name: string, suffix: string) => `./assets/images/${name}${suffix}.png`;
 
 // Dev and Stage carry a DEV / STAGE badge; production keeps the base files.
-function withVariantImages(
-    config: Partial<ExpoConfig>,
-    suffix: string,
-): Partial<ExpoConfig> {
+function withVariantImages(config: Partial<ExpoConfig>, suffix: string): Partial<ExpoConfig> {
     if (suffix === '') {
         return config;
     }
     const isSplash = (plugin: unknown) =>
         Array.isArray(plugin) && plugin[0] === 'expo-splash-screen';
     if (!config.plugins?.some(isSplash)) {
-        throw new Error(
-            'expo-splash-screen plugin entry not found in app.json',
-        );
+        throw new Error('expo-splash-screen plugin entry not found in app.json');
     }
-    const plugins = config.plugins.map(
-        (plugin): (typeof config.plugins)[number] =>
-            Array.isArray(plugin) && isSplash(plugin)
-                ? [
-                      'expo-splash-screen',
-                      { ...plugin[1], image: imagePath('splash-icon', suffix) },
-                  ]
-                : plugin,
+    const plugins = config.plugins.map((plugin): (typeof config.plugins)[number] =>
+        Array.isArray(plugin) && isSplash(plugin)
+            ? ['expo-splash-screen', { ...plugin[1], image: imagePath('splash-icon', suffix) }]
+            : plugin,
     );
     return {
         ...config,
@@ -107,9 +95,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         throw new Error('app.json must set expo.slug');
     }
     const variant = VARIANTS[readVariant()];
-    const base = withCrashReporting(
-        withVariantImages(config, variant.iconSuffix),
-    );
+    const base = withCrashReporting(withVariantImages(config, variant.iconSuffix));
 
     return {
         ...base,

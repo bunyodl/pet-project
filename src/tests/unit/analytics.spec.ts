@@ -45,8 +45,6 @@ describe('analytics seam', () => {
     });
 
     it('names a screen by its route without groups or slug values', () => {
-        expect(toScreenName(['(site)', 'events', '[eventSlug]'])).toBe(
-            '/events/[eventSlug]',
-        );
+        expect(toScreenName(['(site)', 'events', '[eventSlug]'])).toBe('/events/[eventSlug]');
     });
 });

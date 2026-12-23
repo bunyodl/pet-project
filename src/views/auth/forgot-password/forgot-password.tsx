@@ -17,10 +17,7 @@ export function ForgotPasswordPage() {
 
     return (
         <ScreenEnter>
-            <View
-                className="px-4"
-                style={{ paddingTop: Math.max(insets.top, HEADER_TOP) }}
-            >
+            <View className="px-4" style={{ paddingTop: Math.max(insets.top, HEADER_TOP) }}>
                 <IconButton
                     icon={ArrowLeft}
                     label="Back to sign in"

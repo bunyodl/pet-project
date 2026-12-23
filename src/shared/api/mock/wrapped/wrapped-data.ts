@@ -49,10 +49,5 @@ export const wrappedData: WrappedYear = {
         name: 'The Underdog Whisperer',
         reason: '9 underdog wins called. You trust the fighter the crowd forgets.',
     },
-    otherTitles: [
-        'Finish Hunter',
-        'The Strict Judge',
-        'Mr. Consistent',
-        'Main Event Specialist',
-    ],
+    otherTitles: ['Finish Hunter', 'The Strict Judge', 'Mr. Consistent', 'Main Event Specialist'],
 };

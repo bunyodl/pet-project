@@ -1,12 +1,15 @@
 import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
 
-type EventMomentSource = {
+interface EventMomentSource {
     date: string | null;
     time: string | null;
     startsAt: string | null;
-};
+}
 
-export type EventMoment = { date: Date; hasTime: boolean };
+export interface EventMoment {
+    date: Date;
+    hasTime: boolean;
+}
 
 export function getEventMoment(event: EventMomentSource): EventMoment | null {
     if (event.time && event.startsAt) {

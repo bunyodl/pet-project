@@ -10,10 +10,10 @@ import { getPickStatus } from '../lib/get-pick-status';
 import { getResultLabel } from '../lib/get-result-label';
 import { ResultBout } from './result-bout';
 
-type ResultsSectionProps = {
+interface ResultsSectionProps {
     section: ResultSection;
     predictions: UserEventPrediction[] | undefined;
-};
+}
 
 export function ResultsSection({ section, predictions }: ResultsSectionProps) {
     return (

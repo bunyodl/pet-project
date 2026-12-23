@@ -14,16 +14,10 @@ export function UpcomingEventsSection() {
     }
 
     return (
-        <View
-            role="region"
-            aria-label="Upcoming Events"
-            className="gap-3.5 pt-9"
-        >
+        <View role="region" aria-label="Upcoming Events" className="gap-3.5 pt-9">
             <UpcomingEventsHeader />
             {state.status === 'loading' ? <UpcomingEventsLoading /> : null}
-            {state.status === 'error' ? (
-                <UpcomingEventsError onRetry={state.retry} />
-            ) : null}
+            {state.status === 'error' ? <UpcomingEventsError onRetry={state.retry} /> : null}
             {state.status === 'ready' ? (
                 <ScrollView
                     horizontal

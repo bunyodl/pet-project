@@ -25,16 +25,13 @@ describe('openLink', () => {
     });
 
     it('sends mailto: to the mail app, not the browser', async () => {
-        await expect(openLink('mailto:support@greyball.com')).resolves.toBe(
-            true,
-        );
+        await expect(openLink('mailto:support@greyball.com')).resolves.toBe(true);
         expect(openUrl).toHaveBeenCalledWith('mailto:support@greyball.com');
         expect(openBrowser).not.toHaveBeenCalled();
     });
 
     it('sends an otpauth://totp/ link to the authenticator app', async () => {
-        const uri =
-            'otpauth://totp/Greyball:a%40b.com?secret=JBSWY3DPEHPK3PXP&issuer=Greyball';
+        const uri = 'otpauth://totp/Greyball:a%40b.com?secret=JBSWY3DPEHPK3PXP&issuer=Greyball';
         await expect(openLink(uri)).resolves.toBe(true);
         expect(openUrl).toHaveBeenCalledWith(uri);
         expect(openBrowser).not.toHaveBeenCalled();

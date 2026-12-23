@@ -15,10 +15,10 @@ import type { ShareFormat } from '../types/share-format.type';
 import { FormatTabs } from './format-tabs';
 import { ShareCardLayout } from './share-card-layout';
 
-type ShareCardLoadedProps = {
+interface ShareCardLoadedProps {
     card: ScorecardShareData;
     onBack: () => void;
-};
+}
 
 export function ShareCardLoaded({ card, onBack }: ShareCardLoadedProps) {
     const [format, setFormat] = useState<ShareFormat>('scorecard-story');

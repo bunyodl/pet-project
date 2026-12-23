@@ -20,9 +20,7 @@ export function LeaderboardRow({ entry }: { entry: LeaderboardListEntry }) {
             role="listitem"
             className="border-divider mx-4 min-h-15 flex-row items-center gap-3 border-b py-2"
         >
-            <Text className="font-display text-body-lg w-7 text-center">
-                {entry.rank}
-            </Text>
+            <Text className="font-display text-body-lg w-7 text-center">{entry.rank}</Text>
             <Avatar className="size-10" aria-hidden>
                 <AvatarFallback textClassName="text-caption">
                     {initialsFormatter(entry.name)}
@@ -33,11 +31,7 @@ export function LeaderboardRow({ entry }: { entry: LeaderboardListEntry }) {
                     {entry.name}
                 </Text>
                 <View className="flex-row items-center gap-1">
-                    <Medal
-                        width={MEDAL_WIDTH}
-                        height={MEDAL_HEIGHT}
-                        aria-hidden
-                    />
+                    <Medal width={MEDAL_WIDTH} height={MEDAL_HEIGHT} aria-hidden />
                     <Text className="text-micro text-text-muted shrink">
                         {entry.tier} · {entry.detail}
                     </Text>
@@ -53,9 +47,7 @@ export function LeaderboardRow({ entry }: { entry: LeaderboardListEntry }) {
                     />
                 </FeatureGate>
             ) : null}
-            <Text className="text-body-sm min-w-16 text-right font-bold">
-                {entry.valueLabel}
-            </Text>
+            <Text className="text-body-sm min-w-16 text-right font-bold">{entry.valueLabel}</Text>
         </View>
     );
 }

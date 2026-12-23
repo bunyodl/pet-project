@@ -4,10 +4,7 @@ import { eventQueryKeys, getEvents } from '@/entities/event';
 
 import { unwrap } from '@/shared/api/unwrap';
 
-import type {
-    FilterSheetValue,
-    FilterStatus,
-} from '../../types/filter-sheet.type';
+import type { FilterSheetValue, FilterStatus } from '../../types/filter-sheet.type';
 
 export function useFilteredEventCount(
     status: FilterStatus,
@@ -23,9 +20,7 @@ export function useFilteredEventCount(
 
     return useQuery({
         queryKey: eventQueryKeys.list(params),
-        queryFn: async () =>
-            unwrap(await getEvents(params), 'Failed to count events')
-                .eventCount,
+        queryFn: async () => unwrap(await getEvents(params), 'Failed to count events').eventCount,
         enabled,
         meta: { persist: false },
     });

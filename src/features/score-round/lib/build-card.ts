@@ -1,7 +1,4 @@
-import type {
-    RefereeDeduction,
-    SavedRound,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+import type { RefereeDeduction, SavedRound } from '@/shared/api/mock/round-scoring/round-scoring';
 
 import type { CardRound, RoundScore } from '../types/round-score.type';
 import { applyDeduction } from './apply-deduction';
@@ -16,11 +13,7 @@ export function buildCard(
         const entered = roundScore(winner, margin);
         const score = deductions
             .filter(deduction => deduction.round === round)
-            .reduce(
-                (current, { side, points }) =>
-                    applyDeduction(current, side, points),
-                entered,
-            );
+            .reduce((current, { side, points }) => applyDeduction(current, side, points), entered);
         return { round, winner, margin, entered, score };
     });
     return { rounds, total: cardTotal(rounds.map(({ score }) => score)) };

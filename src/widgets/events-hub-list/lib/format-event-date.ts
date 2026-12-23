@@ -15,11 +15,11 @@ export function formatMonthLabel(event: EventSummaryResponse) {
 
 export function formatTileParts(event: EventSummaryResponse) {
     const start = getEventStart(event);
-    if (!start) return { month: 'TBA', day: '--' };
+    if (!start) {
+        return { month: 'TBA', day: '--' };
+    }
     return {
-        month: start
-            .toLocaleDateString('en-US', { month: 'short' })
-            .toUpperCase(),
+        month: start.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
         day: String(start.getDate()).padStart(2, '0'),
     };
 }
@@ -37,7 +37,9 @@ export function formatShortDate(event: EventSummaryResponse) {
 
 export function formatDateWithTime(event: EventSummaryResponse) {
     const start = getEventStart(event);
-    if (!start || !event.time) return formatShortDate(event);
+    if (!start || !event.time) {
+        return formatShortDate(event);
+    }
     const time = start.toLocaleTimeString('en-US', {
         hour: 'numeric',
         minute: '2-digit',
@@ -47,9 +49,15 @@ export function formatDateWithTime(event: EventSummaryResponse) {
 
 export function formatTimeUntil(event: EventSummaryResponse, now: number) {
     const start = getEventStart(event);
-    if (!start) return null;
+    if (!start) {
+        return null;
+    }
     const left = start.getTime() - now;
-    if (left >= DAY_MS) return `in ${Math.floor(left / DAY_MS)}d`;
-    if (left >= HOUR_MS) return `in ${Math.floor(left / HOUR_MS)}h`;
+    if (left >= DAY_MS) {
+        return `in ${Math.floor(left / DAY_MS)}d`;
+    }
+    if (left >= HOUR_MS) {
+        return `in ${Math.floor(left / HOUR_MS)}h`;
+    }
     return left > 0 ? 'Soon' : null;
 }

@@ -1,17 +1,13 @@
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { useRef, useState } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useListEndReached } from '@/shared/hooks/use-list-end-reached';
 import { FilterChips } from '@/shared/ui/filter-chips';
 
 import { DISCIPLINE_FILTERS } from '../config/explore-events-config';
 import { useExploreEvents } from '../model/hooks/use-explore-events';
-import type {
-    DisciplineFilter,
-    ExploreListItem,
-    ExploreMonth,
-} from '../types/explore-events.type';
+import type { DisciplineFilter, ExploreListItem, ExploreMonth } from '../types/explore-events.type';
 import { ExploreEventRow } from './explore-event-row';
 import { ExploreEventsEmpty } from './explore-events-empty';
 import { ExploreEventsFooter } from './explore-events-footer';
@@ -47,11 +43,7 @@ export function ExploreEventsList() {
                     onValueChange={setDiscipline}
                 />
             </View>
-            <MonthStrip
-                months={events.months}
-                selectedKey={selectedKey}
-                onSelect={selectMonth}
-            />
+            <MonthStrip months={events.months} selectedKey={selectedKey} onSelect={selectMonth} />
             {events.isLoading ? (
                 <ExploreEventsSkeleton />
             ) : (
@@ -76,13 +68,17 @@ export function ExploreEventsList() {
                         />
                     }
                     ListFooterComponent={
-                        <ExploreEventsFooter
-                            loading={events.isFetchingNextPage}
-                        />
+                        <ExploreEventsFooter loading={events.isFetchingNextPage} />
                     }
                     {...endReached}
-                    refreshing={events.refreshing}
-                    onRefresh={events.onRefresh}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={events.refreshing}
+                            onRefresh={events.onRefresh}
+                            tintColorClassName="accent-primary"
+                            colorsClassName="accent-primary"
+                        />
+                    }
                 />
             )}
         </View>

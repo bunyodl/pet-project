@@ -1,8 +1,5 @@
 import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
-import {
-    AlertDialogAction,
-    AlertDialogCancel,
-} from '@/shared/ui/alert-dialog-buttons';
+import { AlertDialogAction, AlertDialogCancel } from '@/shared/ui/alert-dialog-buttons';
 import {
     AlertDialogDescription,
     AlertDialogFooter,
@@ -10,17 +7,13 @@ import {
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
 
-type DiscardDialogProps = {
+interface DiscardDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onDiscard: () => void;
-};
+}
 
-export function DiscardDialog({
-    open,
-    onOpenChange,
-    onDiscard,
-}: DiscardDialogProps) {
+export function DiscardDialog({ open, onOpenChange, onDiscard }: DiscardDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent>
@@ -32,9 +25,7 @@ export function DiscardDialog({
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel>Keep Editing</AlertDialogCancel>
-                    <AlertDialogAction onPress={onDiscard}>
-                        Discard
-                    </AlertDialogAction>
+                    <AlertDialogAction onPress={onDiscard}>Discard</AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>

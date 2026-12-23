@@ -12,14 +12,14 @@ import { toBoutFighter } from '../lib/to-bout-fighter';
 const BOUT_PREFIX = { main: 'Main Event', 'co-main': 'Co-Main' } as const;
 const FADED_CLASS = 'opacity-55';
 
-type EventBoutProps = {
+interface EventBoutProps {
     fight: FightDetailsResponse;
     variant: 'main' | 'co-main' | 'compact';
     canPredict: boolean;
     onPredict: (fightId: number) => void;
     leader?: string | null;
     faded?: boolean;
-};
+}
 
 export function EventBout({
     fight,
@@ -37,17 +37,12 @@ export function EventBout({
     return (
         <BoutCard
             variant={variant}
-            label={getBoutLabel(
-                fight,
-                variant === 'compact' ? undefined : BOUT_PREFIX[variant],
-            )}
+            label={getBoutLabel(fight, variant === 'compact' ? undefined : BOUT_PREFIX[variant])}
             fighterA={toBoutFighter(fight.fighter1Card)}
             fighterB={toBoutFighter(fight.fighter2Card)}
             predictLabel={canPredict ? predictLabel : undefined}
             onPredict={() => onPredict(fight.id)}
-            onOpenFight={
-                isFeatureEnabled('fightScreen') ? openFight : undefined
-            }
+            onOpenFight={isFeatureEnabled('fightScreen') ? openFight : undefined}
             className={faded ? FADED_CLASS : undefined}
         />
     );

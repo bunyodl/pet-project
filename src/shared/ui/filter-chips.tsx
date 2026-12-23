@@ -6,14 +6,17 @@ import { Text } from '@/shared/ui/text';
 
 const GUTTER = 16;
 
-type FilterChipOption<T extends string> = { value: T; label: string };
+interface FilterChipOption<T extends string> {
+    value: T;
+    label: string;
+}
 
-type FilterChipsProps<T extends string> = {
+interface FilterChipsProps<T extends string> {
     options: readonly FilterChipOption<T>[];
     value: T;
     onValueChange: (value: T) => void;
     className?: string;
-};
+}
 
 function FilterChips<T extends string>({
     options,
@@ -43,13 +46,12 @@ function FilterChips<T extends string>({
                         hitSlop={{ top: 4, bottom: 4 }}
                         onPress={() => onValueChange(option.value)}
                         onLayout={event => {
-                            if (!selected || shownSelected.current) return;
+                            if (!selected || shownSelected.current) {
+                                return;
+                            }
                             shownSelected.current = true;
                             scrollRef.current?.scrollTo({
-                                x: Math.max(
-                                    0,
-                                    event.nativeEvent.layout.x - GUTTER,
-                                ),
+                                x: Math.max(0, event.nativeEvent.layout.x - GUTTER),
                                 animated: false,
                             });
                         }}

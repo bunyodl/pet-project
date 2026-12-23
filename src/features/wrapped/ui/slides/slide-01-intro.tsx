@@ -30,11 +30,7 @@ export function SlideIntro({ year }: WrappedSlideProps) {
             </WrappedEntrance>
             <WrappedEntrance kind="rise" delay={1.2}>
                 <Text className="text-body-lg text-on-dark/78 leading-[1.5]">
-                    {COPY.sub(
-                        year.summary.picks,
-                        year.summary.events,
-                        year.title !== null,
-                    )}
+                    {COPY.sub(year.summary.picks, year.summary.events, year.title !== null)}
                 </Text>
             </WrappedEntrance>
         </>

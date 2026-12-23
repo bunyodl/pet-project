@@ -8,7 +8,9 @@ import { tagSides } from './tag-sides';
 const PLAIN_ROUND = '10-9';
 
 function youTag(round: CardRound | undefined) {
-    if (!round) return null;
+    if (!round) {
+        return null;
+    }
     const score = formatScore(round.score);
     return {
         card: round.score,

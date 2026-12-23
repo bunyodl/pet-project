@@ -66,13 +66,8 @@ export function LevelStage({ level }: { level: number }) {
                     }
                 />
             </Svg>
-            <Animated.View
-                className="items-center"
-                style={reduced ? undefined : COUNT_IN}
-            >
-                <Text className="text-body-sm text-on-dark-muted font-semibold">
-                    LEVEL
-                </Text>
+            <Animated.View className="items-center" style={reduced ? undefined : COUNT_IN}>
+                <Text className="text-body-sm text-on-dark-muted font-semibold">LEVEL</Text>
                 <Text className="font-display text-on-dark text-[84px] leading-none">
                     {String(level)}
                 </Text>

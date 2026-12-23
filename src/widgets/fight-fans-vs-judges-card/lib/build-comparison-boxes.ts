@@ -1,30 +1,26 @@
 import { formatScore } from '@/features/score-round';
 
-import type {
-    CardScore,
-    FansVsJudges,
-} from '@/shared/api/mock/fans-vs-judges/fans-vs-judges';
+import type { CardScore, FansVsJudges } from '@/shared/api/mock/fans-vs-judges/fans-vs-judges';
 
 import type { ComparisonBox } from '../types/comparison-box.type';
 import type { UserFightCard } from '../types/user-fight-card.type';
 
 const EVEN = 'Even';
 
-type BuildComparisonBoxesParams = {
+interface BuildComparisonBoxesParams {
     data: FansVsJudges;
     userCard: UserFightCard | null;
     fighterNames: readonly [string, string];
-};
+}
 
 function nameFor(card: CardScore, [left, right]: readonly [string, string]) {
-    if (card.left === card.right) return EVEN;
+    if (card.left === card.right) {
+        return EVEN;
+    }
     return card.left > card.right ? left : right;
 }
 
-function youBox(
-    userCard: UserFightCard | null,
-    names: readonly [string, string],
-): ComparisonBox {
+function youBox(userCard: UserFightCard | null, names: readonly [string, string]): ComparisonBox {
     const box = { id: 'you', label: 'You', highlighted: true } as const;
     if (userCard === null) {
         return {
@@ -45,10 +41,7 @@ function youBox(
     };
 }
 
-function judgesBox(
-    judges: readonly CardScore[],
-    names: readonly [string, string],
-): ComparisonBox {
+function judgesBox(judges: readonly CardScore[], names: readonly [string, string]): ComparisonBox {
     const left = judges.filter(card => card.left > card.right).length;
     const right = judges.filter(card => card.right > card.left).length;
     const votes = score(left, right);

@@ -16,10 +16,7 @@ export const ROUND_DISCIPLINES: ReadonlySet<string> = new Set([
     'Shootboxing',
 ]);
 
-export const FIGHT_DISCIPLINES: ReadonlySet<string> = new Set([
-    'Grappling',
-    'Combat Jiu-Jitsu',
-]);
+export const FIGHT_DISCIPLINES: ReadonlySet<string> = new Set(['Grappling', 'Combat Jiu-Jitsu']);
 
 export const MARGINS = [
     { margin: 1, caption: 'Close' },

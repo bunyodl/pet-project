@@ -1,9 +1,6 @@
 import { Easing } from 'react-native-reanimated';
 
-import {
-    BRAND_BLUE,
-    WHITE,
-} from '@/views/onboarding/config/shared/onboarding-style';
+import { BRAND_BLUE, WHITE } from '@/views/onboarding/config/shared/onboarding-style';
 import type { FlashDot } from '@/views/onboarding/ui/shared/flash-dots';
 import type { SweepBeamsConfig } from '@/views/onboarding/ui/shared/sweep-beams';
 
@@ -28,14 +25,12 @@ const LARGE_DOT_EVERY = 3;
 const LARGE_DOT = 6;
 const SMALL_DOT = 4;
 
-export const FLASH_DOTS: readonly FlashDot[] = FLASH_POINTS.map(
-    ([x, y, delayMs], index) => ({
-        x,
-        y,
-        delayMs,
-        size: index % LARGE_DOT_EVERY === 0 ? LARGE_DOT : SMALL_DOT,
-    }),
-);
+export const FLASH_DOTS: readonly FlashDot[] = FLASH_POINTS.map(([x, y, delayMs], index) => ({
+    x,
+    y,
+    delayMs,
+    size: index % LARGE_DOT_EVERY === 0 ? LARGE_DOT : SMALL_DOT,
+}));
 
 export const FLASH_GLOW = '0 0 10px 3px rgba(255, 255, 255, 0.55)';
 
@@ -61,11 +56,7 @@ export const SWEEP_BEAMS: SweepBeamsConfig = {
     right: { color: BRAND_BLUE, opacity: 0.12, fromDeg: 16, toDeg: -9 },
 };
 
-export const STAT_LINES = [
-    '4,800+ Fighters',
-    '120 Organizations',
-    'Every Result, Live',
-] as const;
+export const STAT_LINES = ['4,800+ Fighters', '120 Organizations', 'Every Result, Live'] as const;
 export const STAT_DELAY_MS = 1200;
 export const STAT_STEP_MS = 3000;
 

@@ -18,17 +18,12 @@ import { buildIdentityLine } from '../lib/build-identity-line';
 export function ProfileIdentity({ user }: { user: UserDetails }) {
     const showCity = useFeature('profileCityBio').enabled;
     const { extras } = useProfileExtras(user.id, showCity);
-    const line = buildIdentityLine(
-        user.createdAt,
-        showCity ? extras?.city : undefined,
-    );
+    const line = buildIdentityLine(user.createdAt, showCity ? extras?.city : undefined);
 
     return (
         <View className="items-center gap-1.5 px-4 pt-2">
             <Avatar key={user.image ?? 'initials'} className="size-24">
-                {user.image ? (
-                    <AvatarImage src={user.image} alt={user.name} />
-                ) : null}
+                {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
                 <AvatarFallback textClassName="text-[32px]">
                     {initialsFormatter(user.name)}
                 </AvatarFallback>
@@ -40,11 +35,7 @@ export function ProfileIdentity({ user }: { user: UserDetails }) {
             >
                 {user.name}
             </Text>
-            {line ? (
-                <Text className="text-body text-text-muted text-center">
-                    {line}
-                </Text>
-            ) : null}
+            {line ? <Text className="text-body text-text-muted text-center">{line}</Text> : null}
             <FeatureGate name="profileSettings">
                 <Link href={routes.editProfile} asChild>
                     <Button

@@ -9,7 +9,9 @@ const TIME_FORMAT = new Intl.DateTimeFormat('en-US', {
 });
 
 export function formatEventWhen(moment: EventMoment | null): string {
-    if (!moment) return 'Date to be announced';
+    if (!moment) {
+        return 'Date to be announced';
+    }
 
     const { date, hasTime } = moment;
     const day = `${WEEKDAY_NAMES[date.getDay()]}, ${SHORT_MONTH_NAMES[date.getMonth()]} ${date.getDate()}`;

@@ -12,22 +12,24 @@ export function getLeaderLabel(
 ): string | null {
     const stats = summary?.predictionStats;
 
-    if (!stats || stats.totalPredictions === 0) return null;
+    if (!stats || stats.totalPredictions === 0) {
+        return null;
+    }
 
     const { winnerVotes } = stats;
     const { fighter1Percentage, fighter2Percentage } = winnerVotes;
 
-    if (fighter1Percentage === fighter2Percentage) return null;
+    if (fighter1Percentage === fighter2Percentage) {
+        return null;
+    }
 
     const leaderId =
-        fighter1Percentage > fighter2Percentage
-            ? winnerVotes.fighter1Id
-            : winnerVotes.fighter2Id;
-    const leader = [fight.fighter1Card, fight.fighter2Card].find(
-        card => card.id === leaderId,
-    );
+        fighter1Percentage > fighter2Percentage ? winnerVotes.fighter1Id : winnerVotes.fighter2Id;
+    const leader = [fight.fighter1Card, fight.fighter2Card].find(card => card.id === leaderId);
 
-    if (!leader) return null;
+    if (!leader) {
+        return null;
+    }
 
     const share = Math.round(Math.max(fighter1Percentage, fighter2Percentage));
 

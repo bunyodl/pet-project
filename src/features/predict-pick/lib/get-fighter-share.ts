@@ -4,7 +4,9 @@ export function getFighterShare(
     stats: FightPredictionStats | undefined,
     fighterId: number,
 ): number | null {
-    if (!stats || stats.totalPredictions === 0) return null;
+    if (!stats || stats.totalPredictions === 0) {
+        return null;
+    }
 
     const votes = stats.winnerVotes;
     if (votes.fighter1Id === fighterId) {

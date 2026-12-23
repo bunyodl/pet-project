@@ -13,9 +13,15 @@ export function WrappedShareView() {
     const { data: user } = useGetCurrentUser();
     const story = useWrapped();
 
-    if (user === null) return <Redirect href={routes.me} />;
-    if (story) return <WrappedShareScreen story={story} />;
-    if (user === undefined) return <View className="bg-background flex-1" />;
+    if (user === null) {
+        return <Redirect href={routes.me} />;
+    }
+    if (story) {
+        return <WrappedShareScreen story={story} />;
+    }
+    if (user === undefined) {
+        return <View className="bg-background flex-1" />;
+    }
 
     return <Redirect href={routes.home} />;
 }

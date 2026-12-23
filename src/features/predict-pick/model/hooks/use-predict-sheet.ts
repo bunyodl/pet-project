@@ -19,15 +19,17 @@ export function usePredictSheet() {
     const returnTo = useCurrentPath();
     const focused = useIsFocused();
     const waitingFightId =
-        user && pending && pending.returnTo === returnTo && focused
-            ? pending.fightId
-            : null;
+        user && pending && pending.returnTo === returnTo && focused ? pending.fightId : null;
     const openFightId = fightId ?? (waitingDismissed ? null : waitingFightId);
 
     return {
         open: ({ fightId: id }: { fightId: number }) => {
-            if (user === undefined) return;
-            if (user === null && !canGuestSignIn()) return;
+            if (user === undefined) {
+                return;
+            }
+            if (user === null && !canGuestSignIn()) {
+                return;
+            }
             setFightId(id);
         },
         sheetProps: {
@@ -35,7 +37,9 @@ export function usePredictSheet() {
             returnTo,
             onFightChange: setFightId,
             onClose: () => {
-                if (waitingFightId !== null) setWaitingDismissed(true);
+                if (waitingFightId !== null) {
+                    setWaitingDismissed(true);
+                }
                 setFightId(null);
             },
         },

@@ -10,15 +10,14 @@ import { EventOrganizerRow } from './event-organizer-row';
 import { EventTitleBlock } from './event-title-block';
 import { EventUpcomingBlock } from './event-upcoming-block';
 
-type EventHeroProps = {
+interface EventHeroProps {
     event: EventDetailsResponse;
     actions?: ReactNode;
     remindSlot?: ReactNode;
-};
+}
 
 export function EventHero({ event, actions, remindSlot }: EventHeroProps) {
-    const upcoming =
-        event.status !== 'finished' && event.status !== 'cancelled';
+    const upcoming = event.status !== 'finished' && event.status !== 'cancelled';
 
     return (
         <View>
@@ -28,12 +27,8 @@ export function EventHero({ event, actions, remindSlot }: EventHeroProps) {
                 <EventTitleBlock event={event} />
                 <EventOrganizerRow organization={event.organization} />
             </View>
-            {upcoming ? (
-                <EventUpcomingBlock event={event} remindSlot={remindSlot} />
-            ) : null}
-            {event.status === 'finished' ? (
-                <EventFinishedBanner eventSlug={event.slug} />
-            ) : null}
+            {upcoming ? <EventUpcomingBlock event={event} remindSlot={remindSlot} /> : null}
+            {event.status === 'finished' ? <EventFinishedBanner eventSlug={event.slug} /> : null}
         </View>
     );
 }

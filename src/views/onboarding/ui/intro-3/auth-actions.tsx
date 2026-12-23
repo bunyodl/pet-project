@@ -8,9 +8,7 @@ import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
 export function AuthActions() {
-    const guestHref = isFeatureEnabled('personalize')
-        ? routes.personalize
-        : routes.home;
+    const guestHref = isFeatureEnabled('personalize') ? routes.personalize : routes.home;
 
     return (
         <View className="mt-auto gap-2.5">
@@ -31,15 +29,10 @@ export function AuthActions() {
             </Link>
             <FeatureGate name="signIn">
                 <Link href={routes.signIn()} asChild>
-                    <Pressable
-                        role="link"
-                        className="min-h-11 items-center justify-center"
-                    >
+                    <Pressable role="link" className="min-h-11 items-center justify-center">
                         <Text className="text-body text-text-secondary">
                             Already have an account?&nbsp;
-                            <Text className="text-primary font-semibold">
-                                Sign In
-                            </Text>
+                            <Text className="text-primary font-semibold">Sign In</Text>
                         </Text>
                     </Pressable>
                 </Link>

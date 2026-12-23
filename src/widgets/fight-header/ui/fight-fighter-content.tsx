@@ -8,9 +8,9 @@ import { Text } from '@/shared/ui/text';
 import { WINNER_RING } from '../config/fight-header-style';
 import type { FightHeaderFighter } from '../types/fight-header-props.type';
 
-type FightFighterContentProps = {
+interface FightFighterContentProps {
     fighter: FightHeaderFighter;
-};
+}
 
 export function FightFighterContent({ fighter }: FightFighterContentProps) {
     return (
@@ -18,10 +18,7 @@ export function FightFighterContent({ fighter }: FightFighterContentProps) {
             <View className="relative">
                 <Avatar className="size-19">
                     {fighter.imageUri ? (
-                        <AvatarImage
-                            src={fighter.imageUri}
-                            alt={fighter.name}
-                        />
+                        <AvatarImage src={fighter.imageUri} alt={fighter.name} />
                     ) : null}
                     <AvatarFallback
                         className="bg-on-dark-fill"
@@ -31,19 +28,14 @@ export function FightFighterContent({ fighter }: FightFighterContentProps) {
                     </AvatarFallback>
                 </Avatar>
                 {fighter.isWinner ? (
-                    <View
-                        aria-hidden
-                        className={cn('absolute rounded-full', WINNER_RING)}
-                    />
+                    <View aria-hidden className={cn('absolute rounded-full', WINNER_RING)} />
                 ) : null}
             </View>
             <Text className="text-body-lg text-on-dark text-center leading-[1.2] font-semibold">
                 {fighter.name}
             </Text>
             {fighter.record ? (
-                <Text className="text-caption text-on-dark-muted">
-                    {fighter.record}
-                </Text>
+                <Text className="text-caption text-on-dark-muted">{fighter.record}</Text>
             ) : null}
         </>
     );

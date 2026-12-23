@@ -7,15 +7,13 @@ import { getSocialIcon } from '@/shared/lib/social/get-social-icon';
 import { SOCIAL_LABELS } from '../config/social-labels';
 import { getSocialHandle } from './get-social-handle';
 
-export type DetailRow = {
+export interface DetailRow {
     label: string;
     value: string;
     url?: string;
-};
+}
 
-function toSocialRow(
-    link: OrganizationDetailsResponse['mediaLinks'][number],
-): DetailRow | null {
+function toSocialRow(link: OrganizationDetailsResponse['mediaLinks'][number]): DetailRow | null {
     const label = SOCIAL_LABELS[getSocialIcon(link.platform)];
     const url = getOpenableUrl(link.linkURI);
 
@@ -30,7 +28,5 @@ export function getDetailRows(details: OrganizationDetailsResponse) {
         ...details.mediaLinks.map(toSocialRow),
     ];
 
-    return rows.filter(
-        (row): row is DetailRow => row !== null && row.value.trim() !== '',
-    );
+    return rows.filter((row): row is DetailRow => row !== null && row.value.trim() !== '');
 }

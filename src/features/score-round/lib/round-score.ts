@@ -1,7 +1,4 @@
-import type {
-    FighterSide,
-    Margin,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+import type { FighterSide, Margin } from '@/shared/api/mock/round-scoring/round-scoring';
 
 import { MUST_POINTS } from '../config/scoring';
 import type { RoundScore } from '../types/round-score.type';

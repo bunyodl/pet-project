@@ -13,9 +13,7 @@ import { BoutRow } from './bout-row';
 export function RecapBouts({ fights }: { fights: UserPicksFight[] }) {
     return (
         <View className="gap-5">
-            {isFeatureEnabled('penalties') ? (
-                <PicksBreakdown fights={fights} />
-            ) : null}
+            {isFeatureEnabled('penalties') ? <PicksBreakdown fights={fights} /> : null}
             {groupBouts(fights).map(group => (
                 <View key={group.title}>
                     <Text

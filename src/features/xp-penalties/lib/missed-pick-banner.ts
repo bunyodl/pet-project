@@ -1,19 +1,19 @@
 import { formatXpDelta } from './format-xp';
 
-type MissedPrediction = { isUnderdogPick: boolean | null; xpEarned: number };
+interface MissedPrediction {
+    isUnderdogPick: boolean | null;
+    xpEarned: number;
+}
 
-type MissedPickBanner = {
+interface MissedPickBanner {
     message: string;
     badge: string;
     tone: 'loss' | 'neutral';
-};
+}
 
 const NO_POINTS = 'NP';
 
-export function missedPickBanner({
-    isUnderdogPick,
-    xpEarned,
-}: MissedPrediction): MissedPickBanner {
+export function missedPickBanner({ isUnderdogPick, xpEarned }: MissedPrediction): MissedPickBanner {
     if (isUnderdogPick) {
         return {
             message: 'Missed, but underdog picks are free',

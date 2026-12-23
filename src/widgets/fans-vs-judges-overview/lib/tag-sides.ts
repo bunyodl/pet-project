@@ -16,12 +16,18 @@ export function tagSides(
     judges: readonly CardScore[],
 ): TagSides {
     const sides: TagSides = { left: [], right: [], even: [] };
-    if (you) sides[sideOf(you.card)].push(you.tag);
+    if (you) {
+        sides[sideOf(you.card)].push(you.tag);
+    }
     const left = judges.filter(card => sideOf(card) === 'left');
     const right = judges.filter(card => sideOf(card) === 'right');
     const even = judges.filter(card => sideOf(card) === 'even');
-    if (left.length > 0) sides.left.push(judgesLabel(left.length));
-    if (right.length > 0) sides.right.push(judgesLabel(right.length));
+    if (left.length > 0) {
+        sides.left.push(judgesLabel(left.length));
+    }
+    if (right.length > 0) {
+        sides.right.push(judgesLabel(right.length));
+    }
     if (even[0]) {
         sides.even.push(`${judgesLabel(even.length)} ${formatScore(even[0])}`);
     }

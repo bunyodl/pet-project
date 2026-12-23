@@ -1,6 +1,9 @@
-export type LiveBout = { current: number; total: number };
+export interface LiveBout {
+    current: number;
+    total: number;
+}
 
-export type FeaturedEventData = {
+export interface FeaturedEventData {
     slug: string;
     name: string;
     title: string;
@@ -12,4 +15,4 @@ export type FeaturedEventData = {
     timeText: string | null;
     boutCount: number;
     predictionsOpen: boolean;
-};
+}

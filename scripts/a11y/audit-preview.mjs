@@ -38,15 +38,12 @@ const LANDMARK_ROLES = new Set([
     'region',
 ]);
 function tabBarState(labels) {
-    const links = [...document.querySelectorAll('[role="link"], a')].filter(
-        element =>
-            labels.includes((element.getAttribute('aria-label') ?? '').trim()),
+    const links = [...document.querySelectorAll('[role="link"], a')].filter(element =>
+        labels.includes((element.getAttribute('aria-label') ?? '').trim()),
     );
     return {
         found: links.length,
-        current: links.filter(
-            element => element.getAttribute('aria-current') === 'page',
-        ).length,
+        current: links.filter(element => element.getAttribute('aria-current') === 'page').length,
     };
 }
 
@@ -66,9 +63,7 @@ function listRoutes() {
             fs
                 .readdirSync(path.join(root, 'app'), { recursive: true })
                 .map(file => String(file).replaceAll('\\', '/'))
-                .filter(
-                    file => /\.[jt]sx?$/.test(file) && !file.startsWith('dev/'),
-                )
+                .filter(file => /\.[jt]sx?$/.test(file) && !file.startsWith('dev/'))
                 .filter(file => !/(^|\/)[_+]|\[/.test(file))
                 .map(file =>
                     file
@@ -84,10 +79,7 @@ function listRoutes() {
 }
 
 function tabLabels() {
-    const source = fs.readFileSync(
-        path.join(root, 'src/widgets/tab-bar/config/tabs.ts'),
-        'utf8',
-    );
+    const source = fs.readFileSync(path.join(root, 'src/widgets/tab-bar/config/tabs.ts'), 'utf8');
     return [...source.matchAll(/label:\s*'([^']+)'/g)].map(match => match[1]);
 }
 
@@ -110,11 +102,7 @@ async function open(cdp, url) {
         let lifecycle;
         do {
             lifecycle = await cdp.waitFor('Page.lifecycleEvent');
-        } while (
-            !done &&
-            (lifecycle.name !== 'networkIdle' ||
-                lifecycle.loaderId !== loaderId)
-        );
+        } while (!done && (lifecycle.name !== 'networkIdle' || lifecycle.loaderId !== loaderId));
     })();
     await Promise.race([idle, timeout(NAVIGATION_LIMIT_MS)]);
     done = true;
@@ -122,11 +110,12 @@ async function open(cdp, url) {
 }
 
 const value = field => field?.value ?? '';
-const property = (node, name) =>
-    node.properties?.find(p => p.name === name)?.value?.value;
+const property = (node, name) => node.properties?.find(p => p.name === name)?.value?.value;
 
 async function boxOf(cdp, node) {
-    if (node.backendDOMNodeId === undefined) return null;
+    if (node.backendDOMNodeId === undefined) {
+        return null;
+    }
     try {
         const { model } = await cdp.send('DOM.getBoxModel', {
             backendNodeId: node.backendDOMNodeId,
@@ -143,35 +132,33 @@ async function auditPage(cdp, labels) {
     let lastLevel = 0;
     const landmarks = new Map();
     for (const node of nodes) {
-        if (node.ignored) continue;
+        if (node.ignored) {
+            continue;
+        }
         const role = value(node.role);
         const name = value(node.name).trim();
         const where = name
             ? `"${name.slice(0, 60)}"`
             : `(${role} #${node.backendDOMNodeId ?? '?'})`;
         if (PRESSABLE_ROLES.has(role)) {
-            if (!name) findings.push(['no name', role, where]);
+            if (!name) {
+                findings.push(['no name', role, where]);
+            }
             const box = await boxOf(cdp, node);
             if (box && (box.width < TARGET_PX || box.height < TARGET_PX)) {
-                findings.push([
-                    'target under 44',
-                    role,
-                    `${where} ${box.width}x${box.height}`,
-                ]);
+                findings.push(['target under 44', role, `${where} ${box.width}x${box.height}`]);
             }
         }
-        if (IMAGE_ROLES.has(role) && !name)
+        if (IMAGE_ROLES.has(role) && !name) {
             findings.push(['image without label', role, where]);
-        if (INPUT_ROLES.has(role) && !name)
+        }
+        if (INPUT_ROLES.has(role) && !name) {
             findings.push(['input without label', role, where]);
+        }
         if (role === 'heading') {
             const level = Number(property(node, 'level') ?? 2);
             if (lastLevel > 0 && level > lastLevel + 1) {
-                findings.push([
-                    'heading skips a level',
-                    `h${lastLevel} -> h${level}`,
-                    where,
-                ]);
+                findings.push(['heading skips a level', `h${lastLevel} -> h${level}`, where]);
             }
             lastLevel = level;
         }
@@ -181,13 +168,11 @@ async function auditPage(cdp, labels) {
         }
     }
     for (const [key, count] of landmarks) {
-        if (count > 1)
+        if (count > 1) {
             findings.push(['duplicate landmark', key, `${count} times`]);
+        }
     }
-    const tabs = await evaluate(
-        cdp,
-        `(${tabBarState})(${JSON.stringify(labels)})`,
-    );
+    const tabs = await evaluate(cdp, `(${tabBarState})(${JSON.stringify(labels)})`);
     if (tabs.found > 0 && tabs.current !== 1) {
         findings.push([
             'tab bar aria-current',
@@ -200,10 +185,11 @@ async function auditPage(cdp, labels) {
 
 function table(route, mode, finalPath, findings) {
     const head = `### ${route} (${mode})${finalPath === route ? '' : ` -> ${finalPath}`}\n`;
-    if (findings.length === 0) return `${head}\nNo findings.\n`;
+    if (findings.length === 0) {
+        return `${head}\nNo findings.\n`;
+    }
     const rows = findings.map(
-        ([what, role, where]) =>
-            `| ${what} | ${role} | ${where.replaceAll('|', '/')} |`,
+        ([what, role, where]) => `| ${what} | ${role} | ${where.replaceAll('|', '/')} |`,
     );
     return `${head}\n| Finding | Role | Element |\n|---|---|---|\n${rows.join('\n')}\n`;
 }
@@ -239,9 +225,7 @@ async function main() {
         for (const route of listRoutes()) {
             const url =
                 server.origin +
-                (mode === 'signed in'
-                    ? SIGN_IN + encodeURIComponent(route)
-                    : route);
+                (mode === 'signed in' ? SIGN_IN + encodeURIComponent(route) : route);
             await open(cdp, url);
             const finalPath = await evaluate(cdp, 'location.pathname');
             const findings = await auditPage(cdp, labels);

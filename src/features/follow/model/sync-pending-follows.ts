@@ -13,7 +13,9 @@ function syncedMessage(count: number): string {
 
 export async function loadFollowState(userId: string): Promise<FollowState> {
     const state = await readFollowState(userId);
-    if (!onlineManager.isOnline() || state.pending.length === 0) return state;
+    if (!onlineManager.isOnline() || state.pending.length === 0) {
+        return state;
+    }
 
     const sent = pendingChanges(state);
     try {
@@ -21,11 +23,10 @@ export async function loadFollowState(userId: string): Promise<FollowState> {
     } catch {
         return state;
     }
-    const { state: settled, count } = settle(
-        await readFollowState(userId),
-        sent,
-    );
+    const { state: settled, count } = settle(await readFollowState(userId), sent);
     await writeFollowState(userId, settled);
-    if (count > 0) showToast({ message: syncedMessage(count) });
+    if (count > 0) {
+        showToast({ message: syncedMessage(count) });
+    }
     return settled;
 }

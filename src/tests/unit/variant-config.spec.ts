@@ -4,10 +4,7 @@
 import { buildEnabledFeatures } from '@/shared/config/feature-flags/build-enabled-features';
 import { featureFlags } from '@/shared/config/feature-flags/registry';
 
-import {
-    compareConfig,
-    summarizeResolved,
-} from '../../../scripts/variants/lib/compare-config.mjs';
+import { compareConfig, summarizeResolved } from '../../../scripts/variants/lib/compare-config.mjs';
 import { flagsFor } from '../../../scripts/variants/lib/flags-for.mjs';
 import { expectedVariant } from '../../../scripts/variants/lib/variant-table.mjs';
 
@@ -21,16 +18,12 @@ const stagePublicConfig = {
     android: {
         package: 'com.greyball.app.stage',
         adaptiveIcon: {
-            foregroundImage:
-                './assets/images/android-icon-foreground-stage.png',
+            foregroundImage: './assets/images/android-icon-foreground-stage.png',
         },
     },
     plugins: [
         'expo-router',
-        [
-            'expo-splash-screen',
-            { image: './assets/images/splash-icon-stage.png' },
-        ],
+        ['expo-splash-screen', { image: './assets/images/splash-icon-stage.png' }],
         'expo-notifications',
         ['expo-local-authentication', { faceIDPermission: 'Face ID' }],
     ],
@@ -88,10 +81,9 @@ describe('variant config check', () => {
                 EXPO_PUBLIC_API_URL: 'https://dev.api.greyball.com/api/v1',
             },
         };
-        const fields = compareConfig(
-            stageExpected,
-            resolve(publicConfig, profile),
-        ).map(difference => difference.field);
+        const fields = compareConfig(stageExpected, resolve(publicConfig, profile)).map(
+            difference => difference.field,
+        );
         expect(fields).toEqual(['scheme', 'apiUrl', 'apiHost', 'plugins']);
     });
 

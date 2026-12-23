@@ -5,9 +5,7 @@ function sum(values: number[]): number {
     return values.reduce((total, value) => total + value, 0);
 }
 
-export function buildNightBreakdown(
-    picks: readonly SettledPick[],
-): NightBreakdown {
+export function buildNightBreakdown(picks: readonly SettledPick[]): NightBreakdown {
     const correct = picks.filter(({ outcome }) => outcome !== 'wrong');
     const misses = picks.filter(({ outcome }) => outcome === 'wrong');
     const costly = misses.filter(({ xpChange }) => xpChange < 0);

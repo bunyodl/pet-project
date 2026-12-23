@@ -5,13 +5,13 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type NotificationCardProps = {
+interface NotificationCardProps {
     motion: object;
     className: string;
     leading: ReactNode;
     title: string;
     detail: string;
-};
+}
 
 const SHADOW = '0 10px 30px rgba(0, 0, 0, 0.25)';
 
@@ -23,7 +23,9 @@ export function NotificationCard({
     detail,
 }: NotificationCardProps) {
     const reduced = useReducedMotion();
-    if (reduced) return null;
+    if (reduced) {
+        return null;
+    }
 
     return (
         <Animated.View
@@ -40,13 +42,9 @@ export function NotificationCard({
                     <Text className="text-on-dark shrink text-sm leading-[1.21] font-semibold">
                         {title}
                     </Text>
-                    <Text className="text-on-dark/60 text-xs leading-[1.21]">
-                        now
-                    </Text>
+                    <Text className="text-on-dark/60 text-xs leading-[1.21]">now</Text>
                 </View>
-                <Text className="text-on-dark/78 text-[13px] leading-[1.21]">
-                    {detail}
-                </Text>
+                <Text className="text-on-dark/78 text-[13px] leading-[1.21]">{detail}</Text>
             </View>
         </Animated.View>
     );

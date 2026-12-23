@@ -4,7 +4,10 @@ import { Pressable } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type SkipPillProps = { href: Href; tone?: 'dark' | 'light' };
+interface SkipPillProps {
+    href: Href;
+    tone?: 'dark' | 'light';
+}
 
 const TONES = {
     dark: { pill: 'bg-on-dark/14', label: 'text-on-dark' },
@@ -21,11 +24,7 @@ export function SkipPill({ href, tone = 'dark' }: SkipPillProps) {
                     TONES[tone].pill,
                 )}
             >
-                <Text
-                    className={cn('text-body font-medium', TONES[tone].label)}
-                >
-                    Skip
-                </Text>
+                <Text className={cn('text-body font-medium', TONES[tone].label)}>Skip</Text>
             </Pressable>
         </Link>
     );

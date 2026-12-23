@@ -19,24 +19,16 @@ export function PastEventRow({ event }: { event: OrganizationEventResponse }) {
                 className="border-divider min-h-11 flex-row items-center gap-3.5 border-b py-3.5 active:opacity-70"
             >
                 <View className="min-w-0 flex-1 gap-0.75">
-                    <Text
-                        numberOfLines={1}
-                        className="text-body text-ink font-semibold"
-                    >
+                    <Text numberOfLines={1} className="text-body text-ink font-semibold">
                         {event.name}
                     </Text>
                     {meta ? (
-                        <Text
-                            numberOfLines={1}
-                            className="text-caption text-text-muted"
-                        >
+                        <Text numberOfLines={1} className="text-caption text-text-muted">
                             {meta}
                         </Text>
                     ) : null}
                 </View>
-                <Text className="text-body-sm text-primary font-medium">
-                    Results
-                </Text>
+                <Text className="text-body-sm text-primary font-medium">Results</Text>
             </Pressable>
         </Link>
     );

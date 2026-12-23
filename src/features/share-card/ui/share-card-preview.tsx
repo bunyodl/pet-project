@@ -5,17 +5,13 @@ import { describeCard } from '../lib/describe-card';
 import type { ShareCardSpec } from '../types/share-card.type';
 import { ShareCard } from './share-card';
 
-type ShareCardPreviewProps = {
+interface ShareCardPreviewProps {
     card: ShareCardSpec;
     maxWidth: number;
     maxHeight: number;
-};
+}
 
-export function ShareCardPreview({
-    card,
-    maxWidth,
-    maxHeight,
-}: ShareCardPreviewProps) {
+export function ShareCardPreview({ card, maxWidth, maxHeight }: ShareCardPreviewProps) {
     const size = CARD_SIZES[card.kind];
     const scale = Math.min(maxWidth / size.width, maxHeight / size.height, 1);
 

@@ -1,13 +1,13 @@
 import type { WrappedYear } from '@/shared/api/mock/wrapped/wrapped';
 
-export type WrappedUser = {
+export interface WrappedUser {
     id: string;
     name: string;
     initials: string;
     image: string | null;
-};
+}
 
-export type WrappedStory = {
+export interface WrappedStory {
     year: WrappedYear;
     user: WrappedUser;
-};
+}

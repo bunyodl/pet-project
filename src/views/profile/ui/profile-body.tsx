@@ -14,10 +14,10 @@ import { SafeTop } from '@/shared/ui/safe-top';
 
 import { useProfileRefresh } from '../model/hooks/use-profile-refresh';
 
-type ProfileSection = {
+interface ProfileSection {
     key: string;
     render: (user: UserDetails) => ReactNode;
-};
+}
 
 const PROFILE_SECTIONS: ProfileSection[] = [
     { key: 'header', render: user => <ProfileHeader user={user} /> },
@@ -48,7 +48,12 @@ export function ProfileBody({ user }: { user: UserDetails }) {
             className="bg-background"
             contentContainerClassName="pb-10"
             refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                    tintColorClassName="accent-primary"
+                    colorsClassName="accent-primary"
+                />
             }
         >
             <SafeTop />

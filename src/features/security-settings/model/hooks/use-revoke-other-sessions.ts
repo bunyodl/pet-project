@@ -15,7 +15,9 @@ export function useRevokeOtherSessions() {
                 await revokeOtherSessions().catch(() => null),
                 REVOKE_OTHERS_FAILED_MESSAGE,
             );
-            if (message) throw new Error(message);
+            if (message) {
+                throw new Error(message);
+            }
         },
         onSettled: async () => {
             sending.current = false;
@@ -26,7 +28,9 @@ export function useRevokeOtherSessions() {
     });
 
     const revokeOthers = () => {
-        if (sending.current) return;
+        if (sending.current) {
+            return;
+        }
         sending.current = true;
         mutation.mutate();
     };

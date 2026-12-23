@@ -16,9 +16,7 @@ import { useCachedFightEvent } from './use-cached-fight-event';
 
 const NO_DEDUCTIONS: RefereeDeduction[] = [];
 
-export function useShareScorecard(
-    fight: GetEventFightResponse['fight'],
-): ShareScorecardState {
+export function useShareScorecard(fight: GetEventFightResponse['fight']): ShareScorecardState {
     const request = toFightRequest(fight);
     const scorecards = useScorecards();
     const judging = useAfterFightJudging(request);
@@ -29,12 +27,11 @@ export function useShareScorecard(
         return { status: scorecards.isError ? 'none' : 'pending' };
     }
     const saved = pickRoundCard(scorecards.data, fight.id);
-    if (saved === null) return { status: 'none' };
+    if (saved === null) {
+        return { status: 'none' };
+    }
 
-    const { rounds, total } = buildCard(
-        saved.rounds,
-        judging.data?.deductions ?? NO_DEDUCTIONS,
-    );
+    const { rounds, total } = buildCard(saved.rounds, judging.data?.deductions ?? NO_DEDUCTIONS);
     return {
         status: 'ready',
         card: {
@@ -46,10 +43,7 @@ export function useShareScorecard(
             rounds: rounds.map(({ round, score }) => ({ round, score })),
             total,
             scoredLive: saved.scoredLive,
-            fansAgree:
-                fight.result && fans.data
-                    ? fansAgree(fans.data.total, total)
-                    : null,
+            fansAgree: fight.result && fans.data ? fansAgree(fans.data.total, total) : null,
         },
     };
 }

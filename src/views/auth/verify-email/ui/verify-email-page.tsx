@@ -6,14 +6,12 @@ import { VerifyEmailFlow } from '@/features/auth-verify-email';
 
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
-type VerifyEmailParams = {
-    token?: string;
-    error?: string;
-    email?: string;
-};
-
 export function VerifyEmailPage({ header }: { header: ReactNode }) {
-    const { token, error, email } = useLocalSearchParams<VerifyEmailParams>();
+    const { token, error, email } = useLocalSearchParams<{
+        token?: string;
+        error?: string;
+        email?: string;
+    }>();
 
     return (
         <ScreenEnter>

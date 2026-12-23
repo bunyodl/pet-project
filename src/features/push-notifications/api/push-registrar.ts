@@ -45,10 +45,7 @@ function describeDevice(
     };
 }
 
-async function register(
-    port: NotificationsPort,
-    userId: string | null,
-): Promise<void> {
+async function register(port: NotificationsPort, userId: string | null): Promise<void> {
     let stored = await readPushDevice();
     const signedOut = stored !== null && stored.userId !== null && !userId;
     const permission = await port.getPermission();
@@ -57,9 +54,13 @@ async function register(
         await clearPushDevice();
         stored = null;
     }
-    if (permission !== 'granted') return;
+    if (permission !== 'granted') {
+        return;
+    }
     const token = await port.getDevicePushToken();
-    if (!token.ok) return;
+    if (!token.ok) {
+        return;
+    }
     const registered = await registrar.register(
         describeDevice(token.token, token.kind, stored?.deviceId),
     );
@@ -72,7 +73,9 @@ export async function syncPushRegistration(
     userId: string | null,
     port: NotificationsPort = expoNotificationsPort,
 ): Promise<void> {
-    if (getFeatureSource('pushNotifications') !== 'api') return;
+    if (getFeatureSource('pushNotifications') !== 'api') {
+        return;
+    }
     try {
         await register(port, userId);
     } catch (error) {

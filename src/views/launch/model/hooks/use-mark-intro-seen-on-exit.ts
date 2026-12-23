@@ -8,7 +8,9 @@ export function useMarkIntroSeenOnExit() {
     const inIntro = segments[0] === '(onboarding)';
 
     useEffect(() => {
-        if (!inIntro) return;
+        if (!inIntro) {
+            return;
+        }
         return () => {
             void markIntroSeen();
         };

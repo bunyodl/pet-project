@@ -11,18 +11,16 @@ function toRow(result: SearchResult): SearchListRow {
     return { type: 'result', key: `${result.kind}-${result.id}`, result };
 }
 
-export function buildResultRows(
-    scope: SearchScope,
-    lists: ResultLists,
-): SearchListRow[] {
-    if (scope !== 'all') return withoutDuplicates(lists[scope]).map(toRow);
+export function buildResultRows(scope: SearchScope, lists: ResultLists): SearchListRow[] {
+    if (scope !== 'all') {
+        return withoutDuplicates(lists[scope]).map(toRow);
+    }
 
     return SEARCH_GROUPS.flatMap(({ kind, title }) => {
         const group = withoutDuplicates(lists[kind]).slice(0, GROUP_SIZE);
-        if (group.length === 0) return [];
-        return [
-            { type: 'title' as const, key: `title-${kind}`, title },
-            ...group.map(toRow),
-        ];
+        if (group.length === 0) {
+            return [];
+        }
+        return [{ type: 'title' as const, key: `title-${kind}`, title }, ...group.map(toRow)];
     });
 }

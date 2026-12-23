@@ -187,11 +187,7 @@ const OPACITY = [
     'bg-success/80',
 ];
 
-const WIDTH_VARIANTS = [
-    'xs:bg-primary',
-    'min-[350px]:bg-primary',
-    'max-md:bg-primary',
-];
+const WIDTH_VARIANTS = ['xs:bg-primary', 'min-[350px]:bg-primary', 'max-md:bg-primary'];
 
 const FONTS = [
     'font-normal',
@@ -248,9 +244,7 @@ const MISC = [
 function Section({ title, children }: { title: string; children: ReactNode }) {
     return (
         <View className="gap-2">
-            <Text className="text-foreground text-lg font-semibold">
-                {title}
-            </Text>
+            <Text className="text-foreground text-lg font-semibold">{title}</Text>
             {children}
         </View>
     );
@@ -265,17 +259,12 @@ export default function TokensScreen() {
     const state = active ? 'active' : 'inactive';
 
     return (
-        <ScrollView
-            className="bg-background flex-1"
-            contentContainerClassName="gap-8 px-4 pt-safe"
-        >
+        <ScrollView className="bg-background flex-1" contentContainerClassName="gap-8 px-4 pt-safe">
             <Section title="Colours">
                 <View className="flex-row flex-wrap gap-3">
                     {COLORS.map(name => (
                         <View key={name} className="w-24 gap-1">
-                            <View
-                                className={`border-control-off h-10 rounded-md border ${name}`}
-                            />
+                            <View className={`border-control-off h-10 rounded-md border ${name}`} />
                             <Caption label={name} />
                         </View>
                     ))}
@@ -285,9 +274,7 @@ export default function TokensScreen() {
                 <View className="flex-row flex-wrap gap-3">
                     {KIT_COLORS.map(name => (
                         <View key={name} className="w-24 gap-1">
-                            <View
-                                className={`border-border h-10 rounded-md border ${name}`}
-                            />
+                            <View className={`border-border h-10 rounded-md border ${name}`} />
                             <Caption label={name} />
                         </View>
                     ))}
@@ -297,9 +284,7 @@ export default function TokensScreen() {
                 {KIT_TYPE.map(name => (
                     <View key={name} className="gap-1">
                         <Caption label={name} />
-                        <Text className={cn('text-ink', name)}>
-                            Gut Check 42 214
-                        </Text>
+                        <Text className={cn('text-ink', name)}>Gut Check 42 214</Text>
                     </View>
                 ))}
             </Section>
@@ -317,9 +302,7 @@ export default function TokensScreen() {
                 <View className="flex-row flex-wrap gap-6">
                     {KIT_SHADOWS.map(name => (
                         <View key={name} className="w-36 gap-2">
-                            <View
-                                className={`bg-background h-16 rounded-lg ${name}`}
-                            />
+                            <View className={`bg-background h-16 rounded-lg ${name}`} />
                             <Caption label={name} />
                         </View>
                     ))}
@@ -347,9 +330,7 @@ export default function TokensScreen() {
                 <View className="flex-row flex-wrap gap-6">
                     {SHADOWS.map(name => (
                         <View key={name} className="w-36 gap-2">
-                            <View
-                                className={`bg-card h-16 rounded-md ${name}`}
-                            />
+                            <View className={`bg-card h-16 rounded-md ${name}`} />
                             <Caption label={name} />
                         </View>
                     ))}
@@ -368,24 +349,17 @@ export default function TokensScreen() {
                     <View key={font} className="gap-1">
                         <Caption label={font} />
                         {TYPE_RAMP.map(size => (
-                            <Text
-                                key={size}
-                                className={cn('text-foreground', font, size)}
-                            >
+                            <Text key={size} className={cn('text-foreground', font, size)}>
                                 {size}
                             </Text>
                         ))}
                         <Text className={`text-foreground ${font} truncate`}>
                             truncate: {LONG_TEXT}
                         </Text>
-                        <Text
-                            className={`text-foreground ${font} line-clamp-1`}
-                        >
+                        <Text className={`text-foreground ${font} line-clamp-1`}>
                             line-clamp-1: {LONG_TEXT}
                         </Text>
-                        <Text
-                            className={`text-foreground ${font} line-clamp-2`}
-                        >
+                        <Text className={`text-foreground ${font} line-clamp-2`}>
                             line-clamp-2: {LONG_TEXT} {LONG_TEXT}
                         </Text>
                     </View>
@@ -448,9 +422,7 @@ export default function TokensScreen() {
                 ))}
             </Section>
             <View className="bg-primary pb-safe">
-                <Text className="text-primary-foreground p-2 font-medium">
-                    pb-safe bar
-                </Text>
+                <Text className="text-primary-foreground p-2 font-medium">pb-safe bar</Text>
             </View>
         </ScrollView>
     );

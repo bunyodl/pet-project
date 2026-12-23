@@ -5,7 +5,9 @@ export function isNotFoundResponse(response: APIErrorResponse): boolean {
 }
 
 export function isNotFoundError(error: unknown): boolean {
-    if (!(error instanceof Error) || !('status' in error)) return false;
+    if (!(error instanceof Error) || !('status' in error)) {
+        return false;
+    }
 
     return error.status === 404 || error.status === 422;
 }

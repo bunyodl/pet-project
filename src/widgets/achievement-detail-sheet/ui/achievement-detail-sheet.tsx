@@ -5,22 +5,20 @@ import { Button } from '@/shared/ui/button';
 import { PinActions } from './pin-actions';
 import { SheetHeader } from './sheet-header';
 
-type AchievementDetailSheetProps = {
+interface AchievementDetailSheetProps {
     entry: AchievementEntry | null;
     entries: AchievementEntry[];
     onClose: () => void;
-};
+}
 
-export function AchievementDetailSheet({
-    entry,
-    entries,
-    onClose,
-}: AchievementDetailSheetProps) {
+export function AchievementDetailSheet({ entry, entries, onClose }: AchievementDetailSheetProps) {
     return (
         <BottomSheet
             open={entry !== null}
             onOpenChange={open => {
-                if (!open) onClose();
+                if (!open) {
+                    onClose();
+                }
             }}
             className="items-center gap-3"
         >
@@ -28,11 +26,7 @@ export function AchievementDetailSheet({
                 <>
                     <SheetHeader entry={entry} />
                     {entry.earnedAt === null ? null : (
-                        <PinActions
-                            entry={entry}
-                            entries={entries}
-                            onClose={onClose}
-                        />
+                        <PinActions entry={entry} entries={entries} onClose={onClose} />
                     )}
                 </>
             )}

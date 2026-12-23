@@ -1,9 +1,4 @@
-import {
-    buildNightBreakdown,
-    formatXp,
-    settleNight,
-    tierFloorXp,
-} from '@/features/xp-penalties';
+import { buildNightBreakdown, formatXp, settleNight, tierFloorXp } from '@/features/xp-penalties';
 
 import type { Penalties } from '@/shared/api/mock/penalties/penalties';
 
@@ -17,9 +12,7 @@ export function buildRecap({ standing, night }: Penalties) {
     const picks = settleNight({ ...night, tier });
     const breakdown = buildNightBreakdown(picks);
     const percent =
-        breakdown.total === 0
-            ? 0
-            : Math.round((breakdown.correct / breakdown.total) * 100);
+        breakdown.total === 0 ? 0 : Math.round((breakdown.correct / breakdown.total) * 100);
 
     return {
         eventName: night.eventName,

@@ -1,10 +1,7 @@
 import type { ComponentRef, RefObject } from 'react';
 import type { View } from 'react-native';
 
-import type {
-    BadgeIconName,
-    Rarity,
-} from '@/shared/ui/achievement-badge-palette';
+import type { BadgeIconName, Rarity } from '@/shared/ui/achievement-badge-palette';
 
 export interface CardScore {
     left: number;

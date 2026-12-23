@@ -24,8 +24,7 @@ function rangesOf(source, text) {
         }
     };
     const isJsxText = node =>
-        node?.kind === ts.SyntaxKind.JsxText ||
-        node?.kind === ts.SyntaxKind.JsxTextAllWhiteSpaces;
+        node?.kind === ts.SyntaxKind.JsxText || node?.kind === ts.SyntaxKind.JsxTextAllWhiteSpaces;
     leaves.forEach((leaf, index) => {
         if (!isJsxText(leaf)) {
             add(ts.getLeadingCommentRanges(text, leaf.pos));
@@ -65,15 +64,13 @@ function contentLines(raw, firstLine, form) {
 
 function toComment(range, text, source, sourceLines) {
     const raw = text.slice(range.pos, range.end);
-    const form =
-        range.kind === ts.SyntaxKind.SingleLineCommentTrivia ? 'line' : 'block';
+    const form = range.kind === ts.SyntaxKind.SingleLineCommentTrivia ? 'line' : 'block';
     const lineOf = pos => source.getLineAndCharacterOfPosition(pos).line + 1;
     const startLine = lineOf(range.pos);
     const endLine = lineOf(Math.max(range.pos, range.end - 1));
     const lines = contentLines(raw, startLine, form);
     const first = lines[0]?.text ?? '';
-    const lineStart =
-        range.pos - source.getLineAndCharacterOfPosition(range.pos).character;
+    const lineStart = range.pos - source.getLineAndCharacterOfPosition(range.pos).character;
     return {
         form,
         startLine,
@@ -123,21 +120,11 @@ function merge(comments) {
  * dropped), `physical` the source lines the block spans with their lengths.
  */
 export function listComments(fileName, text) {
-    const scriptKind = fileName.endsWith('x')
-        ? ts.ScriptKind.TSX
-        : ts.ScriptKind.TS;
-    const source = ts.createSourceFile(
-        fileName,
-        text,
-        ts.ScriptTarget.Latest,
-        true,
-        scriptKind,
-    );
+    const scriptKind = fileName.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+    const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, scriptKind);
     const sourceLines = text.split('\n');
     const blocks = merge(
-        rangesOf(source, text).map(range =>
-            toComment(range, text, source, sourceLines),
-        ),
+        rangesOf(source, text).map(range => toComment(range, text, source, sourceLines)),
     );
     const firstCodeLine = sourceLines.findIndex(line => line.trim() !== '') + 1;
     const first = blocks[0];

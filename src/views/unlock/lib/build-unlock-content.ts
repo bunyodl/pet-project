@@ -26,10 +26,7 @@ function levelContent(facts: UnlockFacts): UnlockContent {
     };
 }
 
-function tierContent(
-    facts: UnlockFacts,
-    topPercent: number | null,
-): UnlockContent {
+function tierContent(facts: UnlockFacts, topPercent: number | null): UnlockContent {
     const { level, tier, previousTier } = facts;
 
     return {
@@ -37,10 +34,7 @@ function tierContent(
         eyebrow: 'New Tier',
         title: `Promoted to ${tier}`,
         body: `From ${previousTier} to ${tier}. Level ${String(level)} and a new medal for your profile.`,
-        pill:
-            topPercent === null
-                ? null
-                : `Top ${String(topPercent)}% of players`,
+        pill: topPercent === null ? null : `Top ${String(topPercent)}% of players`,
         pillTone: 'plain',
         share: SHOW_OFF_MEDAL,
     };
@@ -67,8 +61,8 @@ export function buildUnlockContent(
     if (kind === 'achievement') {
         return achievement ? achievementContent(achievement) : null;
     }
-    if (!facts) return null;
-    return kind === 'level'
-        ? levelContent(facts)
-        : tierContent(facts, topPercent);
+    if (!facts) {
+        return null;
+    }
+    return kind === 'level' ? levelContent(facts) : tierContent(facts, topPercent);
 }

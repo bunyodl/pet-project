@@ -6,31 +6,20 @@ import { Text } from '@/shared/ui/text';
 import type { ScoreFightFighter } from '../types/score-fight.type';
 import { FighterChoiceCard } from './fighter-choice-card';
 
-type FighterChoiceProps = {
+interface FighterChoiceProps {
     question: string;
     fighters: readonly [ScoreFightFighter, ScoreFightFighter];
     winner: FighterSide | undefined;
     onChange: (winner: FighterSide) => void;
-};
+}
 
-export function FighterChoice({
-    question,
-    fighters,
-    winner,
-    onChange,
-}: FighterChoiceProps) {
+export function FighterChoice({ question, fighters, winner, onChange }: FighterChoiceProps) {
     const [left, right] = fighters;
 
     return (
         <View className="gap-2">
-            <Text className="text-body-sm text-ink font-semibold">
-                {question}
-            </Text>
-            <View
-                role="radiogroup"
-                aria-label={question}
-                className="flex-row gap-2"
-            >
+            <Text className="text-body-sm text-ink font-semibold">{question}</Text>
+            <View role="radiogroup" aria-label={question} className="flex-row gap-2">
                 <FighterChoiceCard
                     fighter={left}
                     selected={winner === 'left'}

@@ -36,9 +36,7 @@ function typed<T extends Value>(
     return typeof value === type ? (value as T) : undefined;
 }
 
-export function createMMKV(
-    configuration: Configuration = { id: 'mmkv.default' },
-): MockMMKV {
+export function createMMKV(configuration: Configuration = { id: 'mmkv.default' }): MockMMKV {
     const { id } = configuration;
     const store = () => storeFor(id);
     return {

@@ -3,9 +3,7 @@ import type { SessionUser } from '@/shared/lib/session/auth-types';
 
 const VERIFY_FAILED_MESSAGE = 'The confirmation link was not accepted.';
 
-export async function verifyEmail(
-    token: string,
-): Promise<{ name: string | null }> {
+export async function verifyEmail(token: string): Promise<{ name: string | null }> {
     const result = await authRequest<{
         user?: SessionUser;
         status?: boolean;

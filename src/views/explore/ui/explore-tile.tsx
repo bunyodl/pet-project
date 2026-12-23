@@ -26,13 +26,8 @@ export function ExploreTile({ tile }: { tile: Tile }) {
                     tone.box,
                 )}
             >
-                <Text className={cn('text-[17px] font-semibold', tone.text)}>
-                    {tile.label}
-                </Text>
-                <Text
-                    className={cn('text-caption opacity-80', tone.text)}
-                    numberOfLines={1}
-                >
+                <Text className={cn('text-[17px] font-semibold', tone.text)}>{tile.label}</Text>
+                <Text className={cn('text-caption opacity-80', tone.text)} numberOfLines={1}>
                     {tile.sub}
                 </Text>
             </Pressable>

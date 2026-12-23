@@ -1,9 +1,5 @@
 import { Pressable } from 'react-native';
-import Animated, {
-    useAnimatedStyle,
-    useSharedValue,
-    withTiming,
-} from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import type { Tab } from '@/widgets/tab-bar/config/tabs';
 
@@ -15,11 +11,11 @@ import { Text } from '@/shared/ui/text';
 const PRESSED_OPACITY = 0.7;
 const PRESS_MS = 100;
 
-type TabBarItemProps = {
+interface TabBarItemProps {
     tab: Tab;
     isActive: boolean;
     onPress: () => void;
-};
+}
 
 export function TabBarItem({ tab, isActive, onPress }: TabBarItemProps) {
     const opacity = useSharedValue(1);
@@ -39,16 +35,10 @@ export function TabBarItem({ tab, isActive, onPress }: TabBarItemProps) {
             onPressIn={() => fadeTo(PRESSED_OPACITY)}
             onPressOut={() => fadeTo(1)}
         >
-            <Animated.View
-                className="items-center gap-1 py-[6px]"
-                style={style}
-            >
+            <Animated.View className="items-center gap-1 py-[6px]" style={style}>
                 <Icon
                     as={tab.icon}
-                    className={cn(
-                        'size-6',
-                        isActive ? 'text-primary-text' : 'text-text-muted',
-                    )}
+                    className={cn('size-6', isActive ? 'text-primary-text' : 'text-text-muted')}
                     stroke="light"
                 />
                 <Text

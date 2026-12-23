@@ -11,12 +11,7 @@ export function RankingsError({ onRetry }: { onRetry: () => void }) {
                 title="Could not load rankings"
                 message="Something went wrong on our side. Please try again in a moment."
                 action={
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        shape="pill"
-                        onPress={onRetry}
-                    >
+                    <Button variant="outline" size="sm" shape="pill" onPress={onRetry}>
                         Retry
                     </Button>
                 }

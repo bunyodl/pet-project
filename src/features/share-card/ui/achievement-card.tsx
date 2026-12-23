@@ -17,9 +17,7 @@ export function AchievementCard({ data }: { data: AchievementShareData }) {
                     size={ACHIEVEMENT_BADGE_SIZE}
                     label={data.name}
                 />
-                <Text className="text-title text-on-dark text-center font-bold">
-                    {data.name}
-                </Text>
+                <Text className="text-title text-on-dark text-center font-bold">{data.name}</Text>
                 <Text className="text-body text-on-dark-muted font-semibold">
                     {data.rarityLine}
                 </Text>

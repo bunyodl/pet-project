@@ -7,10 +7,7 @@ import {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import {
-    REDUCED_MOTION_HOLD_MS,
-    tracks,
-} from '@/views/launch/config/launch-motion';
+import { REDUCED_MOTION_HOLD_MS, tracks } from '@/views/launch/config/launch-motion';
 import { playTrack, startValue } from '@/views/launch/lib/keyframe-track';
 
 const REDUCED_BASE = { dashOffset: 0, fillOpacity: 1 };
@@ -63,10 +60,7 @@ export function useLaunchMotion(onDone: () => void) {
             transform: [{ scale: zoomScale.value }],
         })),
         dropStyle: useAnimatedStyle(() => ({
-            transform: [
-                { translateY: dropY.value },
-                { scale: dropScale.value },
-            ],
+            transform: [{ translateY: dropY.value }, { scale: dropScale.value }],
         })),
         fillProps: useAnimatedProps(() => ({ opacity: fillOpacity.value })),
         outlineProps: useAnimatedProps(() => ({

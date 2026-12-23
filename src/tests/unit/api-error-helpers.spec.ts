@@ -1,15 +1,9 @@
 import { isUnauthorizedError } from '@/shared/api/authenticated-api-client';
 import { createAPIResponseError } from '@/shared/api/create-api-response-error';
 import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
-import {
-    isNotFoundError,
-    isNotFoundResponse,
-} from '@/shared/api/handle-api-error';
+import { isNotFoundError, isNotFoundResponse } from '@/shared/api/handle-api-error';
 import { isErrorResponse } from '@/shared/api/is-error-response';
-import type {
-    APIErrorResponse,
-    APIResponse,
-} from '@/shared/types/api-response';
+import type { APIErrorResponse, APIResponse } from '@/shared/types/api-response';
 
 // Recorded dev responses, copied verbatim from reference/api/fixtures.
 // get-event-details/error-unknown-slug.json
@@ -73,10 +67,10 @@ const success: APIResponse<{ eventId: number; fights: unknown[] }> = {
 
 // The error apiClient throws for a non-2xx JSON answer.
 function clientError(body: APIErrorResponse): Error {
-    return Object.assign(
-        new Error((body.data?.message ?? body.message) || 'API Error'),
-        { status: body.code, data: body },
-    );
+    return Object.assign(new Error((body.data?.message ?? body.message) || 'API Error'), {
+        status: body.code,
+        data: body,
+    });
 }
 
 describe('extractApiErrorMessage', () => {
@@ -87,18 +81,14 @@ describe('extractApiErrorMessage', () => {
     });
 
     it('prefers the nested data.message', () => {
-        expect(extractApiErrorMessage(clientError(notFound), 'Fallback')).toBe(
-            'Event not found',
+        expect(extractApiErrorMessage(clientError(notFound), 'Fallback')).toBe('Event not found');
+        expect(extractApiErrorMessage(clientError(validationError), 'Fallback')).toBe(
+            'Invalid input data was provided.',
         );
-        expect(
-            extractApiErrorMessage(clientError(validationError), 'Fallback'),
-        ).toBe('Invalid input data was provided.');
     });
 
     it('uses the envelope message when data is null', () => {
-        expect(
-            extractApiErrorMessage(clientError(badRequest), 'Fallback'),
-        ).toBe('Bad Request');
+        expect(extractApiErrorMessage(clientError(badRequest), 'Fallback')).toBe('Bad Request');
         expect(extractApiErrorMessage(clientError(signedOut), 'Fallback')).toBe(
             'Unauthorized error.',
         );
@@ -107,18 +97,12 @@ describe('extractApiErrorMessage', () => {
     it('uses the error message when there is no API data', () => {
         const error = new Error('HTTP error! status: 502');
 
-        expect(extractApiErrorMessage(error, 'Fallback')).toBe(
-            'HTTP error! status: 502',
-        );
+        expect(extractApiErrorMessage(error, 'Fallback')).toBe('HTTP error! status: 502');
     });
 
     it('returns the fallback for the generic "API Error" message', () => {
-        expect(extractApiErrorMessage(new Error('API Error'), 'Fallback')).toBe(
-            'Fallback',
-        );
-        expect(extractApiErrorMessage(new Error(''), 'Fallback')).toBe(
-            'Fallback',
-        );
+        expect(extractApiErrorMessage(new Error('API Error'), 'Fallback')).toBe('Fallback');
+        expect(extractApiErrorMessage(new Error(''), 'Fallback')).toBe('Fallback');
     });
 });
 
@@ -134,12 +118,8 @@ describe('isErrorResponse', () => {
     });
 
     it('treats null data as an error from code 300', () => {
-        expect(isErrorResponse({ ...success, code: 300, data: null })).toBe(
-            true,
-        );
-        expect(isErrorResponse({ ...success, code: 299, data: null })).toBe(
-            false,
-        );
+        expect(isErrorResponse({ ...success, code: 300, data: null })).toBe(true);
+        expect(isErrorResponse({ ...success, code: 299, data: null })).toBe(false);
     });
 });
 
@@ -158,12 +138,8 @@ describe('createAPIResponseError', () => {
     it('uses the fallback message, as the web does', () => {
         // The web passes the envelope, not an Error, to
         // extractApiErrorMessage, so the message is always the fallback.
-        expect(createAPIResponseError(notFound, 'Could not load').message).toBe(
-            'Could not load',
-        );
-        expect(createAPIResponseError(signedOut, 'Sign in').message).toBe(
-            'Sign in',
-        );
+        expect(createAPIResponseError(notFound, 'Could not load').message).toBe('Could not load');
+        expect(createAPIResponseError(signedOut, 'Sign in').message).toBe('Sign in');
     });
 });
 
@@ -180,9 +156,7 @@ describe('isNotFoundResponse', () => {
 describe('isNotFoundError', () => {
     it('is true for an Error with status 422 or 404', () => {
         expect(isNotFoundError(clientError(notFound))).toBe(true);
-        expect(
-            isNotFoundError(Object.assign(new Error('x'), { status: 404 })),
-        ).toBe(true);
+        expect(isNotFoundError(Object.assign(new Error('x'), { status: 404 }))).toBe(true);
     });
 
     it('is false for other statuses and for non-Errors', () => {

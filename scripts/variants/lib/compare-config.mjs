@@ -3,9 +3,7 @@ import { hostOf } from './variant-table.mjs';
 const pluginName = plugin => (Array.isArray(plugin) ? plugin[0] : plugin);
 
 function splashImageOf(plugins) {
-    const splash = plugins.find(
-        plugin => pluginName(plugin) === 'expo-splash-screen',
-    );
+    const splash = plugins.find(plugin => pluginName(plugin) === 'expo-splash-screen');
     return Array.isArray(splash) ? (splash[1]?.image ?? null) : null;
 }
 
@@ -19,19 +17,13 @@ function agreeing(first, second) {
 }
 
 // Flattens `expo config` (public and introspect) and the EAS profile into the expectedVariant shape.
-export function summarizeResolved({
-    publicConfig,
-    introspect,
-    profile,
-    fileExists,
-}) {
+export function summarizeResolved({ publicConfig, introspect, profile, fileExists }) {
     const env = profile?.env ?? {};
     const plugins = publicConfig.plugins ?? [];
     const entitlements = introspect?.ios?.entitlements ?? {};
     const images = {
         icon: publicConfig.icon ?? null,
-        androidIcon:
-            publicConfig.android?.adaptiveIcon?.foregroundImage ?? null,
+        androidIcon: publicConfig.android?.adaptiveIcon?.foregroundImage ?? null,
         splashImage: splashImageOf(plugins),
     };
     const updates = publicConfig.updates ?? {};
@@ -46,9 +38,7 @@ export function summarizeResolved({
         webOrigin: env.EXPO_PUBLIC_WEB_ORIGIN ?? null,
         envVariant: agreeing(env.APP_VARIANT, env.EXPO_PUBLIC_APP_VARIANT),
         ...images,
-        imagesOnDisk: Object.values(images).every(
-            file => file !== null && fileExists(file),
-        ),
+        imagesOnDisk: Object.values(images).every(file => file !== null && fileExists(file)),
         updatesEnabled:
             updates.enabled !== false &&
             typeof updates.url === 'string' &&
@@ -56,13 +46,9 @@ export function summarizeResolved({
         updatesChannel: profile?.channel ?? null,
         runtimeVersion: publicConfig.runtimeVersion?.policy ?? null,
         plugins: plugins.map(pluginName),
-        appleSignIn: Array.isArray(
-            entitlements['com.apple.developer.applesignin'],
-        ),
+        appleSignIn: Array.isArray(entitlements['com.apple.developer.applesignin']),
         pushEntitlement: typeof entitlements['aps-environment'] === 'string',
-        faceIdUsage:
-            typeof introspect?.ios?.infoPlist?.NSFaceIDUsageDescription ===
-            'string',
+        faceIdUsage: typeof introspect?.ios?.infoPlist?.NSFaceIDUsageDescription === 'string',
     };
 }
 

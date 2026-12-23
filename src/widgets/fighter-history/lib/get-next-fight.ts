@@ -4,17 +4,15 @@ import type {
     ScheduledFighterFightResponse,
 } from '@/shared/types/fight/fighting-record-details-response.type';
 
-export type NextFight = { fight: ScheduledFighterFightResponse; start: Date };
+export interface NextFight {
+    fight: ScheduledFighterFightResponse;
+    start: Date;
+}
 
-function getFightStart({
-    startsAt,
-    date,
-}: ScheduledFighterFightResponse): Date | null {
+function getFightStart({ startsAt, date }: ScheduledFighterFightResponse): Date | null {
     const instant = startsAt ? new Date(startsAt) : null;
 
-    return instant && !Number.isNaN(instant.getTime())
-        ? instant
-        : parseDateOnly(date);
+    return instant && !Number.isNaN(instant.getTime()) ? instant : parseDateOnly(date);
 }
 
 function startOfDay(time: number): number {

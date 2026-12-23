@@ -4,8 +4,7 @@ export function getSafeRedirectPath(redirectParam: string | null) {
     }
 
     const isInternalPath = redirectParam.startsWith('/');
-    const isProtocolRelative =
-        redirectParam.startsWith('//') || redirectParam.startsWith('/\\');
+    const isProtocolRelative = redirectParam.startsWith('//') || redirectParam.startsWith('/\\');
 
     if (!isInternalPath || isProtocolRelative) {
         return '/';

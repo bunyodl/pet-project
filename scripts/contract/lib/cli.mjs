@@ -22,9 +22,7 @@ const OPTIONS = {
  * @param {string[]} accepted option names
  */
 export function parseContractArgs(argv, accepted) {
-    const options = Object.fromEntries(
-        accepted.map(name => [name, OPTIONS[name]]),
-    );
+    const options = Object.fromEntries(accepted.map(name => [name, OPTIONS[name]]));
     let values;
     try {
         ({ values } = parseArgs({
@@ -38,9 +36,7 @@ export function parseContractArgs(argv, accepted) {
     }
     return {
         specsDir: values.specs ? path.resolve(values.specs) : undefined,
-        fixturesDir: values.fixtures
-            ? path.resolve(values.fixtures)
-            : undefined,
+        fixturesDir: values.fixtures ? path.resolve(values.fixtures) : undefined,
         flat: values.flat === true,
         skipBackendBranches: values['skip-backend-branches'] === true,
     };
@@ -53,9 +49,7 @@ export function parseContractArgs(argv, accepted) {
 
 /** @param {StepResult} result */
 export function formatStep({ name, status, details }) {
-    return [`${name}: ${status}`, ...details.map(line => `    ${line}`)].join(
-        '\n',
-    );
+    return [`${name}: ${status}`, ...details.map(line => `    ${line}`)].join('\n');
 }
 
 /** The worst of several statuses: FAILED, then warning, then ok. */

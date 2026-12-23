@@ -3,17 +3,22 @@ const CLOCK_FORMAT: Intl.DateTimeFormatOptions = {
     minute: '2-digit',
 };
 
-type StartSource = { time: string | null; startsAt: string | null };
+interface StartSource {
+    time: string | null;
+    startsAt: string | null;
+}
 
-export type StartTime = { clock: string; zone: string | null };
+export interface StartTime {
+    clock: string;
+    zone: string | null;
+}
 
-export function getStartTime({
-    time,
-    startsAt,
-}: StartSource): StartTime | null {
+export function getStartTime({ time, startsAt }: StartSource): StartTime | null {
     const instant = time && startsAt ? new Date(startsAt) : null;
 
-    if (!instant || Number.isNaN(instant.getTime())) return null;
+    if (!instant || Number.isNaN(instant.getTime())) {
+        return null;
+    }
 
     const zone = new Intl.DateTimeFormat('en-US', {
         timeZoneName: 'short',

@@ -7,11 +7,11 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type SettingsGroupProps = {
+interface SettingsGroupProps {
     title: string;
     children: ReactNode;
     className?: string;
-};
+}
 
 function SettingsGroup({ title, children, className }: SettingsGroupProps) {
     return (
@@ -24,42 +24,28 @@ function SettingsGroup({ title, children, className }: SettingsGroupProps) {
             </Text>
             <View className="bg-background border-divider overflow-hidden rounded-xl border">
                 {Children.map(children, (row, index) => (
-                    <View
-                        className={cn(index > 0 && 'border-divider border-t')}
-                    >
-                        {row}
-                    </View>
+                    <View className={cn(index > 0 && 'border-divider border-t')}>{row}</View>
                 ))}
             </View>
         </View>
     );
 }
 
-type SettingsRowProps = {
+interface SettingsRowProps {
     label: string;
     value?: string;
     trailing?: ReactNode;
     href?: Href;
     onPress?: () => void;
     offline?: boolean;
-};
+}
 
-function SettingsRow({
-    label,
-    value,
-    trailing,
-    href,
-    onPress,
-    offline = false,
-}: SettingsRowProps) {
+function SettingsRow({ label, value, trailing, href, onPress, offline = false }: SettingsRowProps) {
     const pressable = offline || href !== undefined || onPress !== undefined;
     const content = (
         <View className="min-h-14 flex-row items-center gap-3 px-4 py-2.5">
             <Text
-                className={cn(
-                    'text-body-lg flex-1',
-                    offline ? 'text-text-disabled' : 'text-ink',
-                )}
+                className={cn('text-body-lg flex-1', offline ? 'text-text-disabled' : 'text-ink')}
             >
                 {label}
             </Text>
@@ -69,15 +55,10 @@ function SettingsRow({
                 (trailing ?? (
                     <View className="flex-row items-center gap-1">
                         {value ? (
-                            <Text className="text-body-sm text-text-muted">
-                                {value}
-                            </Text>
+                            <Text className="text-body-sm text-text-muted">{value}</Text>
                         ) : null}
                         {pressable ? (
-                            <Icon
-                                as={ChevronRight}
-                                className="text-text-muted size-4"
-                            />
+                            <Icon as={ChevronRight} className="text-text-muted size-4" />
                         ) : null}
                     </View>
                 ))
@@ -109,10 +90,10 @@ function SettingsRow({
     return content;
 }
 
-type SettingsStatusProps = {
+interface SettingsStatusProps {
     tone: 'action' | 'on';
     label: string;
-};
+}
 
 function SettingsStatus({ tone, label }: SettingsStatusProps) {
     return (

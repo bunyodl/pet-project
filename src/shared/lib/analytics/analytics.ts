@@ -1,14 +1,7 @@
-import type {
-    AnalyticsEventName,
-    AnalyticsPayload,
-    ScreenName,
-} from './events';
+import type { AnalyticsEventName, AnalyticsPayload, ScreenName } from './events';
 
 export interface AnalyticsProvider {
-    track<N extends AnalyticsEventName>(
-        name: N,
-        payload: AnalyticsPayload<N>,
-    ): void;
+    track<N extends AnalyticsEventName>(name: N, payload: AnalyticsPayload<N>): void;
     screen(name: ScreenName): void;
     identify?(userId: string): void;
     reset?(): void;
@@ -37,10 +30,7 @@ function send(event: AnalyticsEvent) {
     }
 }
 
-export function track<N extends AnalyticsEventName>(
-    name: N,
-    payload: AnalyticsPayload<N>,
-): void {
+export function track<N extends AnalyticsEventName>(name: N, payload: AnalyticsPayload<N>): void {
     try {
         send({ name, payload } as AnalyticsEvent);
     } catch {}

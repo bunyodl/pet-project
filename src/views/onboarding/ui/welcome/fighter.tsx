@@ -18,7 +18,9 @@ import {
     MIRROR,
 } from '@/views/onboarding/config/welcome/welcome-scene';
 
-type FighterProps = { side: keyof typeof FIGHTERS };
+interface FighterProps {
+    side: keyof typeof FIGHTERS;
+}
 
 const PLACEMENT = {
     left: 'left-[92px]',
@@ -57,10 +59,7 @@ export function Fighter({ side }: FighterProps) {
                         />
                     ))}
                 </G>
-                <Path
-                    d={TRUNKS}
-                    fill={typeof navy === 'string' ? navy : undefined}
-                />
+                <Path d={TRUNKS} fill={typeof navy === 'string' ? navy : undefined} />
                 {GLOVES.map(glove => (
                     <Circle key={glove.cx} {...glove} fill={gloves} />
                 ))}

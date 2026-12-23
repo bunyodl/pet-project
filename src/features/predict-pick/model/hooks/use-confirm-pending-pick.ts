@@ -18,14 +18,14 @@ import { applyPendingPick, savePendingPick } from '../pending-pick-store';
 
 const ACTIVE_PICKS_QUERY = { status: 'active', limit: 1, offset: 0 } as const;
 
-type UseConfirmPendingPickParams = {
+interface UseConfirmPendingPickParams {
     pick: PendingPick | null;
     saved: UserEventPrediction | undefined;
     vibration: boolean;
     onStart: (pick: PendingPick) => void;
     onConfirmed: (firstPick: boolean, winnerId: number) => void;
     onExpired: () => void;
-};
+}
 
 export function useConfirmPendingPick({
     pick,
@@ -52,7 +52,9 @@ export function useConfirmPendingPick({
     }
 
     async function confirm(choice?: ReadyPick) {
-        if (pick === null || sending || !requireOnline()) return;
+        if (pick === null || sending || !requireOnline()) {
+            return;
+        }
         onStart({ ...pick, ...choice });
         const firstPick = isFirstPick({
             profile: profile?.profile,
@@ -60,10 +62,16 @@ export function useConfirmPendingPick({
         });
         setSending(true);
         try {
-            if (choice) await savePendingPick({ ...pick, ...choice });
+            if (choice) {
+                await savePendingPick({ ...pick, ...choice });
+            }
             const result = await applyPendingPick(send);
-            if (result === 'expired') onExpired();
-            if (result !== 'applied') return;
+            if (result === 'expired') {
+                onExpired();
+            }
+            if (result !== 'applied') {
+                return;
+            }
             if (vibration) {
                 void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
             }

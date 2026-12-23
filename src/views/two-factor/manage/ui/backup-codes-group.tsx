@@ -9,10 +9,10 @@ import { useOpenBackupCodes } from '@/features/two-factor';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { SettingsGroup } from '@/shared/ui/settings-group';
 
-type BackupCodesGroupProps = {
+interface BackupCodesGroupProps {
     codesLeft: number;
     total: number;
-};
+}
 
 export function BackupCodesGroup({ codesLeft, total }: BackupCodesGroupProps) {
     const online = useIsOnline();
@@ -28,12 +28,7 @@ export function BackupCodesGroup({ codesLeft, total }: BackupCodesGroupProps) {
                     description="Each code works once"
                     value={`${codesLeft} of ${total}`}
                 />
-                <InfoRow
-                    label="Show Codes"
-                    chevron
-                    offline={!online}
-                    onPress={showSaved.open}
-                />
+                <InfoRow label="Show Codes" chevron offline={!online} onPress={showSaved.open} />
                 <InfoRow
                     label="Get New Codes"
                     description="Your old codes stop working"

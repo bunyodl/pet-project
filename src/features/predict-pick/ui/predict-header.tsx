@@ -4,11 +4,11 @@ import { View } from 'react-native';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
 
-type PredictHeaderProps = {
+interface PredictHeaderProps {
     tag: string;
     title: string;
     onClose: () => void;
-};
+}
 
 export function PredictHeader({ tag, title, onClose }: PredictHeaderProps) {
     return (

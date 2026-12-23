@@ -14,7 +14,9 @@ export function useNow(stepMs: number) {
             stop();
             interval = setInterval(() => setNow(Date.now()), stepMs);
         };
-        if (AppState.currentState === 'active') start();
+        if (AppState.currentState === 'active') {
+            start();
+        }
         const subscription = AppState.addEventListener('change', status => {
             if (status === 'active') {
                 setNow(Date.now());

@@ -5,17 +5,13 @@ import { continueLabel } from '@/views/onboarding/model/personalize/continue-lab
 
 import { Button } from '@/shared/ui/button';
 
-type ContinueBarProps = {
+interface ContinueBarProps {
     favourites: Favourites;
     saving: boolean;
     onContinue: () => void;
-};
+}
 
-export function ContinueBar({
-    favourites,
-    saving,
-    onContinue,
-}: ContinueBarProps) {
+export function ContinueBar({ favourites, saving, onContinue }: ContinueBarProps) {
     return (
         <View className="border-border border-t px-4 pt-3 pb-10">
             <Button size="cta" loading={saving} onPress={onContinue}>

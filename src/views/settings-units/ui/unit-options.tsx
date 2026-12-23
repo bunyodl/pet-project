@@ -1,9 +1,6 @@
 import { View } from 'react-native';
 
-import {
-    UNIT_OPTIONS,
-    WEIGHT_CLASS_FOOTNOTE,
-} from '@/views/settings-units/config/unit-options';
+import { UNIT_OPTIONS, WEIGHT_CLASS_FOOTNOTE } from '@/views/settings-units/config/unit-options';
 
 import { useUnitPreference } from '@/shared/hooks/use-unit-preference';
 import { setUnitPreference } from '@/shared/lib/units/unit-preference-store';
@@ -26,9 +23,7 @@ export function UnitOptions() {
                     />
                 ))}
             </OptionCardGroup>
-            <Text className="text-caption text-text-muted">
-                {WEIGHT_CLASS_FOOTNOTE}
-            </Text>
+            <Text className="text-caption text-text-muted">{WEIGHT_CLASS_FOOTNOTE}</Text>
         </View>
     );
 }

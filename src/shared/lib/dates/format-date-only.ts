@@ -28,13 +28,17 @@ export function formatDateOnly(
     options: DateOnlyFormatOptions = DEFAULT_DATE_FORMAT_OPTIONS,
 ): string | null {
     const parsed = parseDateOnly(date);
-    if (!parsed) return null;
+    if (!parsed) {
+        return null;
+    }
 
     const parts: string[] = [];
 
     if (options.weekday === 'long') {
         const weekday = WEEKDAY_NAMES[parsed.getDay()];
-        if (weekday === undefined) return null;
+        if (weekday === undefined) {
+            return null;
+        }
         parts.push(`${weekday},`);
     }
 
@@ -42,10 +46,11 @@ export function formatDateOnly(
         options.month === 'short'
             ? SHORT_MONTH_NAMES[parsed.getMonth()]
             : MONTH_NAMES[parsed.getMonth()];
-    if (month === undefined) return null;
+    if (month === undefined) {
+        return null;
+    }
     const day = options.day === 'numeric' ? ` ${String(parsed.getDate())}` : '';
-    const year =
-        options.year === 'numeric' ? `, ${String(parsed.getFullYear())}` : '';
+    const year = options.year === 'numeric' ? `, ${String(parsed.getFullYear())}` : '';
     parts.push(`${month}${day}${year}`);
 
     return parts.join(' ');

@@ -16,10 +16,10 @@ import { joinParts } from '../lib/join-parts';
 import { useBackOrHome } from '../model/hooks/use-back-or-home';
 import { HeroPortrait } from './hero-portrait';
 
-type FighterHeroPosterProps = {
+interface FighterHeroPosterProps {
     profile: FighterProfileResponse;
     record: FightingRecordDetailsResponse | undefined;
-};
+}
 
 export function FighterHeroPoster({ profile, record }: FighterHeroPosterProps) {
     const goBack = useBackOrHome();
@@ -28,10 +28,7 @@ export function FighterHeroPoster({ profile, record }: FighterHeroPosterProps) {
 
     return (
         <View className={`${HERO_FILL} relative h-95 overflow-hidden`}>
-            <Text
-                aria-hidden
-                className={`${GHOST_SURNAME} absolute bottom-10 -left-2 uppercase`}
-            >
+            <Text aria-hidden className={`${GHOST_SURNAME} absolute bottom-10 -left-2 uppercase`}>
                 {getGhostSurname(profile)}
             </Text>
             <HeroPortrait
@@ -67,11 +64,7 @@ export function FighterHeroPoster({ profile, record }: FighterHeroPosterProps) {
                 >
                     {profile.fullName}
                 </Typography>
-                {line ? (
-                    <Text className="text-body-sm text-text-secondary">
-                        {line}
-                    </Text>
-                ) : null}
+                {line ? <Text className="text-body-sm text-text-secondary">{line}</Text> : null}
             </View>
         </View>
     );

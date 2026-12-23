@@ -1,9 +1,9 @@
 export type FeedNotificationKind = 'event' | 'fighter' | 'win' | 'warn';
 
-export type FeedNotificationTarget = {
+export interface FeedNotificationTarget {
     type: 'event' | 'fighter';
     slug: string | null;
-};
+}
 
 export interface FeedNotification {
     id: string;

@@ -5,9 +5,7 @@ export function formatChampionMeta(
 ): string {
     const parts = [weightClass, record];
     if (titleDefenses > 0) {
-        parts.push(
-            `${titleDefenses} title ${titleDefenses === 1 ? 'defense' : 'defenses'}`,
-        );
+        parts.push(`${titleDefenses} title ${titleDefenses === 1 ? 'defense' : 'defenses'}`);
     }
     return parts.join(' · ');
 }

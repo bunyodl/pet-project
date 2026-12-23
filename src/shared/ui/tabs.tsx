@@ -37,11 +37,7 @@ function Tabs({
 
     return (
         <styles.TabsVariantContext.Provider value={variant}>
-            <TabsPrimitive.Root
-                asChild
-                value={current ?? ''}
-                onValueChange={setCurrent}
-            >
+            <TabsPrimitive.Root asChild value={current ?? ''} onValueChange={setCurrent}>
                 <View className={cn('flex-col gap-2', className)} {...props} />
             </TabsPrimitive.Root>
         </styles.TabsVariantContext.Provider>
@@ -58,21 +54,14 @@ function TabsList({
         <TabsPrimitive.List asChild>
             <View
                 role="tablist"
-                className={cn(
-                    'flex-row items-center',
-                    styles.listClassNames[variant],
-                    className,
-                )}
+                className={cn('flex-row items-center', styles.listClassNames[variant], className)}
                 {...props}
             />
         </TabsPrimitive.List>
     );
 }
 
-type TabsTriggerProps = Omit<
-    React.ComponentProps<typeof Pressable>,
-    'children'
-> & {
+type TabsTriggerProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> & {
     value: string;
     children?: React.ReactNode;
     className?: string;
@@ -94,16 +83,10 @@ function TabsTrigger({
     const state = value === tabValue ? 'active' : 'inactive';
 
     return (
-        <TextClassContext.Provider
-            value={cn(styles.triggerTextClassNames[variant], textClassName)}
-        >
+        <TextClassContext.Provider value={cn(styles.triggerTextClassNames[variant], textClassName)}>
             <IconClassContext.Provider value="size-4">
                 <TextStateContext.Provider value={state}>
-                    <TabsPrimitive.Trigger
-                        asChild
-                        value={tabValue}
-                        disabled={disabled}
-                    >
+                    <TabsPrimitive.Trigger asChild value={tabValue} disabled={disabled}>
                         <Pressable
                             data-state={state}
                             disabled={disabled}
@@ -116,10 +99,7 @@ function TabsTrigger({
                             {...props}
                         >
                             {live ? (
-                                <View
-                                    aria-hidden
-                                    className="bg-destructive rounded-pill size-2"
-                                />
+                                <View aria-hidden className="bg-destructive rounded-pill size-2" />
                             ) : null}
                             {wrapTextChildren(children, { numberOfLines: 1 })}
                         </Pressable>

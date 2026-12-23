@@ -1,9 +1,6 @@
 import type { RoundScore } from '@/features/score-round';
 
-import type {
-    CardScore,
-    FansVsJudges,
-} from '@/shared/api/mock/fans-vs-judges/fans-vs-judges';
+import type { CardScore, FansVsJudges } from '@/shared/api/mock/fans-vs-judges/fans-vs-judges';
 
 import type { CardRowModel, JudgeTileModel } from '../types/card-row.type';
 
@@ -15,19 +12,11 @@ function cardLabel({ left, right }: CardScore): string {
     return `${left}-${right}`;
 }
 
-export function buildCardRows(
-    data: FansVsJudges,
-    userTotal: RoundScore | null,
-): CardRowModel[] {
+export function buildCardRows(data: FansVsJudges, userTotal: RoundScore | null): CardRowModel[] {
     return data.cards.map(({ card, percent }) => ({
         score: cardLabel(card),
         percent,
-        side:
-            card.left === card.right
-                ? 'even'
-                : card.left > card.right
-                  ? 'left'
-                  : 'right',
+        side: card.left === card.right ? 'even' : card.left > card.right ? 'left' : 'right',
         isYours: sameCard(card, userTotal),
     }));
 }

@@ -32,10 +32,7 @@ export function SessionsGroup() {
                     />
                 ))
             ) : isError ? (
-                <SectionError
-                    message={SESSIONS_FAILED_MESSAGE}
-                    onRetry={() => void refetch()}
-                />
+                <SectionError message={SESSIONS_FAILED_MESSAGE} onRetry={() => void refetch()} />
             ) : (
                 [<SkeletonRow key="first" />, <SkeletonRow key="second" />]
             )}

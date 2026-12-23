@@ -15,15 +15,11 @@ export function ConnectedAccountsContent() {
     const connect = useLinkGoogleAccount();
     const disconnect = useDisconnectGoogleMutation();
     const startConnect = useOnlineAction(() => connect.mutate());
-    const startDisconnect = useOnlineAction((accountId: string) =>
-        disconnect.mutate(accountId),
-    );
+    const startDisconnect = useOnlineAction((accountId: string) => disconnect.mutate(accountId));
 
     const google = signInMethods.data?.google;
     const error =
-        connect.error?.message ??
-        disconnect.error?.message ??
-        signInMethods.error?.message;
+        connect.error?.message ?? disconnect.error?.message ?? signInMethods.error?.message;
 
     return (
         <View className="flex-col gap-3">
@@ -37,9 +33,7 @@ export function ConnectedAccountsContent() {
                     <View className="flex-col">
                         <Text className="text-sm font-medium">Google</Text>
                         <Text className="text-dust text-xs">
-                            {google
-                                ? 'Connected'
-                                : 'Sign in with your Google account'}
+                            {google ? 'Connected' : 'Sign in with your Google account'}
                         </Text>
                     </View>
                 </View>
@@ -50,9 +44,7 @@ export function ConnectedAccountsContent() {
                         onPress={() => startDisconnect(google.id)}
                         disabled={disconnect.isPending}
                     >
-                        {disconnect.isPending
-                            ? 'Disconnecting...'
-                            : 'Disconnect'}
+                        {disconnect.isPending ? 'Disconnecting...' : 'Disconnect'}
                     </Button>
                 ) : (
                     <Button
@@ -66,9 +58,7 @@ export function ConnectedAccountsContent() {
             </View>
 
             {error ? (
-                <Text className="text-destructive text-sm leading-[20px]">
-                    {error}
-                </Text>
+                <Text className="text-destructive text-sm leading-[20px]">{error}</Text>
             ) : null}
         </View>
     );

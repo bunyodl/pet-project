@@ -5,11 +5,7 @@ export function requestPasswordReset(
     input: { email: string; redirectTo: string },
     options?: CallOptions,
 ) {
-    return authPost<{ status: boolean }>(
-        '/request-password-reset',
-        input,
-        options,
-    );
+    return authPost<{ status: boolean }>('/request-password-reset', input, options);
 }
 
 export function changePassword(input: {

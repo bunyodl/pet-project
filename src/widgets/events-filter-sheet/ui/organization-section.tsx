@@ -5,17 +5,16 @@ import { Text } from '@/shared/ui/text';
 
 import { useHubOrganizations } from '../model/hooks/use-hub-organizations';
 
-type OrganizationSectionProps = {
+interface OrganizationSectionProps {
     value: number | null;
     onChange: (organizationId: number | null) => void;
-};
+}
 
-export function OrganizationSection({
-    value,
-    onChange,
-}: OrganizationSectionProps) {
+export function OrganizationSection({ value, onChange }: OrganizationSectionProps) {
     const { data } = useHubOrganizations();
-    if (!data || data.length === 0) return null;
+    if (!data || data.length === 0) {
+        return null;
+    }
 
     const options = data.map(org => ({
         value: String(org.id),

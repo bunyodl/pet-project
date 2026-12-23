@@ -1,5 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { useListEndReached } from '@/shared/hooks/use-list-end-reached';
@@ -15,15 +15,17 @@ import { HubListEmpty } from './hub-list-empty';
 import { MonthHeader } from './month-header';
 import { UpdatedCaption } from './updated-caption';
 
-type HubListProps = {
+interface HubListProps {
     feed: ReturnType<typeof useHubEvents>;
     items: HubItem[];
     mode: 'upcoming' | 'past';
     now: number;
-};
+}
 
 function itemKey(item: HubItem) {
-    if (item.kind === 'month') return `month-${item.label}`;
+    if (item.kind === 'month') {
+        return `month-${item.label}`;
+    }
     return `${item.kind}-${item.event.id}`;
 }
 
@@ -32,7 +34,9 @@ export function HubList({ feed, items, mode, now }: HubListProps) {
     const endReached = useListEndReached(feed);
     const { refreshing, onRefresh } = usePullToRefresh(feed.refetch);
     const retry = () => {
-        if (requireOnline()) feed.refetch();
+        if (requireOnline()) {
+            feed.refetch();
+        }
     };
 
     return (
@@ -68,8 +72,14 @@ export function HubList({ feed, items, mode, now }: HubListProps) {
                 </View>
             }
             {...endReached}
-            refreshing={refreshing}
-            onRefresh={onRefresh}
+            refreshControl={
+                <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                    tintColorClassName="accent-primary"
+                    colorsClassName="accent-primary"
+                />
+            }
             keyboardShouldPersistTaps="handled"
         />
     );

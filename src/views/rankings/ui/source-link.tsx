@@ -5,7 +5,10 @@ import { openLink } from '@/shared/lib/open-link';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type SourceLinkProps = { organization: string; url: string };
+interface SourceLinkProps {
+    organization: string;
+    url: string;
+}
 
 export function SourceLink({ organization, url }: SourceLinkProps) {
     return (

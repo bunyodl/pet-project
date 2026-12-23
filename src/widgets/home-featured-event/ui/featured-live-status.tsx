@@ -3,9 +3,9 @@ import { View } from 'react-native';
 import { Tag } from '@/shared/ui/tag';
 import { Text } from '@/shared/ui/text';
 
-type FeaturedLiveStatusProps = {
+interface FeaturedLiveStatusProps {
     detail: string | null;
-};
+}
 
 export function FeaturedLiveStatus({ detail }: FeaturedLiveStatusProps) {
     return (
@@ -15,14 +15,8 @@ export function FeaturedLiveStatus({ detail }: FeaturedLiveStatusProps) {
         >
             <Tag variant="live" label="LIVE" className="self-center" />
             <View className="flex-1 gap-0.5">
-                <Text className="text-body-lg text-on-dark font-bold">
-                    Prelims underway
-                </Text>
-                {detail ? (
-                    <Text className="text-caption text-on-dark/80">
-                        {detail}
-                    </Text>
-                ) : null}
+                <Text className="text-body-lg text-on-dark font-bold">Prelims underway</Text>
+                {detail ? <Text className="text-caption text-on-dark/80">{detail}</Text> : null}
             </View>
         </View>
     );

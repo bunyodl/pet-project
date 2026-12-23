@@ -4,10 +4,10 @@ import { HISTORY_LEVELS } from '../config/history-filters';
 import { isHistoryLevel } from '../lib/is-history-level';
 import type { HistoryLevel } from '../types/history.type';
 
-type LevelSwitchProps = {
+interface LevelSwitchProps {
     value: HistoryLevel;
     onChange: (level: HistoryLevel) => void;
-};
+}
 
 export function LevelSwitch({ value, onChange }: LevelSwitchProps) {
     return (
@@ -15,7 +15,9 @@ export function LevelSwitch({ value, onChange }: LevelSwitchProps) {
             variant="segment"
             value={value}
             onValueChange={next => {
-                if (isHistoryLevel(next)) onChange(next);
+                if (isHistoryLevel(next)) {
+                    onChange(next);
+                }
             }}
             className="mb-3 px-4"
         >

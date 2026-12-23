@@ -28,11 +28,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Row({ children }: { children: ReactNode }) {
-    return (
-        <View className="flex-row flex-wrap items-center gap-2">
-            {children}
-        </View>
-    );
+    return <View className="flex-row flex-wrap items-center gap-2">{children}</View>;
 }
 
 const noop = () => undefined;
@@ -87,26 +83,17 @@ export default function KitFeedback() {
                     >
                         Loss
                     </Button>
-                    <Button
-                        variant="outline"
-                        onPress={() => toast.success('Profile updated')}
-                    >
+                    <Button variant="outline" onPress={() => toast.success('Profile updated')}>
                         toast.success
                     </Button>
-                    <Button
-                        variant="outline"
-                        onPress={() => toast.error('Something failed')}
-                    >
+                    <Button variant="outline" onPress={() => toast.error('Something failed')}>
                         toast.error
                     </Button>
                 </Row>
             </Section>
             <Section title="Banner">
                 <View className="-mx-4 gap-3.5">
-                    <Banner
-                        variant="offline"
-                        message="You’re offline · showing saved pages"
-                    />
+                    <Banner variant="offline" message="You’re offline · showing saved pages" />
                 </View>
                 <Banner
                     variant="error"
@@ -164,21 +151,13 @@ export default function KitFeedback() {
                 <Row>
                     <View className="h-11 items-center justify-center">
                         <View className="rounded-pill bg-background h-11 w-11 items-center justify-center">
-                            <Icon
-                                as={Bookmark}
-                                className="text-primary size-5"
-                            />
+                            <Icon as={Bookmark} className="text-primary size-5" />
                             <QueuedClockBadge />
                         </View>
                     </View>
                     <View className="flex-row items-center gap-1.5">
-                        <Icon
-                            as={WifiOff}
-                            className="text-text-muted size-3.5"
-                        />
-                        <Text className="text-caption text-text-muted">
-                            queued until synced
-                        </Text>
+                        <Icon as={WifiOff} className="text-text-muted size-3.5" />
+                        <Text className="text-caption text-text-muted">queued until synced</Text>
                     </View>
                 </Row>
             </Section>

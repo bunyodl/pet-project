@@ -18,10 +18,7 @@ import { refreshEventPredictionStats } from '@/entities/prediction/model/hooks/u
 
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
-import {
-    endSession,
-    setSessionCookie,
-} from '@/shared/lib/session/session-store';
+import { endSession, setSessionCookie } from '@/shared/lib/session/session-store';
 
 import { type Envelope, fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, type MockApi, mockApi } from '@/tests/mocks/mock-api';
@@ -46,20 +43,12 @@ let api: MockApi;
 beforeEach(async () => {
     // The session store keeps its cookie in memory between tests.
     await endSession();
-    api = mockApi().on(
-        'GET',
-        '/auth/get-session',
-        jsonFixture('user/auth-get-session/signed-out'),
-    );
+    api = mockApi().on('GET', '/auth/get-session', jsonFixture('user/auth-get-session/signed-out'));
 });
 
 async function signIn() {
     await setSessionCookie(FAKE_COOKIE);
-    api.on(
-        'GET',
-        '/auth/get-session',
-        jsonFixture('user/auth-get-session/signed-in'),
-    );
+    api.on('GET', '/auth/get-session', jsonFixture('user/auth-get-session/signed-in'));
 }
 
 function predictionCalls() {
@@ -95,17 +84,11 @@ describe('event prediction stats', () => {
         const withVotes = fixture<Envelope<{ eventId: number }>>(
             'prediction/get-event-prediction-stats/with-votes',
         );
-        api.on(
-            'GET',
-            STATS_PATH,
-            jsonFixture('prediction/get-event-prediction-stats/with-votes'),
-        );
+        api.on('GET', STATS_PATH, jsonFixture('prediction/get-event-prediction-stats/with-votes'));
         api.on(
             'GET',
             '/predictions/events/nope/stats',
-            jsonFixture(
-                'prediction/get-event-prediction-stats/error-unknown-slug',
-            ),
+            jsonFixture('prediction/get-event-prediction-stats/error-unknown-slug'),
         );
 
         const found = await renderHookWithProviders(() =>
@@ -116,9 +99,7 @@ describe('event prediction stats', () => {
         );
 
         await waitFor(() =>
-            expect(found.result.current.data?.eventId).toBe(
-                withVotes.data.eventId,
-            ),
+            expect(found.result.current.data?.eventId).toBe(withVotes.data.eventId),
         );
         await waitFor(() => expect(missing.result.current.isError).toBe(true));
     });
@@ -134,24 +115,16 @@ describe('event prediction stats', () => {
         );
         await waitFor(() => expect(result.current.data).toBeDefined());
         const before = result.current.data;
-        api.on(
-            'GET',
-            STATS_PATH,
-            jsonFixture('prediction/get-event-prediction-stats/with-votes'),
-        );
+        api.on('GET', STATS_PATH, jsonFixture('prediction/get-event-prediction-stats/with-votes'));
 
         await act(async () => {
             await refreshEventPredictionStats(queryClient, SLUG);
         });
 
-        const after = queryClient.getQueryData(
-            predictionQueryKeys.eventStats(SLUG),
-        );
+        const after = queryClient.getQueryData(predictionQueryKeys.eventStats(SLUG));
         expect(after).not.toEqual(before);
         await waitFor(() => expect(result.current.data).toEqual(after));
-        expect(api.calls.at(-1)?.url.searchParams.get('fresh')).toMatch(
-            /^\d+$/,
-        );
+        expect(api.calls.at(-1)?.url.searchParams.get('fresh')).toMatch(/^\d+$/);
     });
 });
 
@@ -184,9 +157,7 @@ describe('submitting and editing a prediction', () => {
             predictedWinnerId: 810002,
             predictedMethod: 'Submission',
         } as const;
-        const { result } = await renderHookWithProviders(() =>
-            useUpdatePrediction(),
-        );
+        const { result } = await renderHookWithProviders(() => useUpdatePrediction());
 
         let updated: Awaited<ReturnType<typeof updatePrediction>> | undefined;
         await act(async () => {
@@ -204,9 +175,7 @@ describe('submitting and editing a prediction', () => {
         api.on(
             'POST',
             '/predictions',
-            jsonFixture(
-                'prediction/get-predictions-me-profile/error-signed-out',
-            ),
+            jsonFixture('prediction/get-predictions-me-profile/error-signed-out'),
         );
         // The signed-out get-session answer from beforeEach proves it ended.
 
@@ -234,9 +203,11 @@ describe('signed-in reads', () => {
             offset: 0,
         });
 
-        expect(
-            Object.fromEntries(api.calls[0]?.url.searchParams ?? []),
-        ).toEqual({ status: 'past', limit: '3', offset: '0' });
+        expect(Object.fromEntries(api.calls[0]?.url.searchParams ?? [])).toEqual({
+            status: 'past',
+            limit: '3',
+            offset: '0',
+        });
         expect(picks.events[0]?.fights).toHaveLength(5);
     });
 
@@ -264,15 +235,11 @@ describe('signed-in reads', () => {
         api.on(
             'GET',
             `/predictions/event/${EVENT_SLUG}/me`,
-            jsonFixture(
-                'prediction/get-predictions-event-me/constructed-two-picks',
-            ),
+            jsonFixture('prediction/get-predictions-event-me/constructed-two-picks'),
         ).on(
             'GET',
             PICKS_PATH,
-            jsonFixture(
-                'prediction/get-predictions-me-picks/constructed-empty',
-            ),
+            jsonFixture('prediction/get-predictions-me-picks/constructed-empty'),
         );
 
         const { result } = await renderHookWithProviders(() => ({
@@ -280,12 +247,8 @@ describe('signed-in reads', () => {
             picks: useGetUserPicks({ status: 'active', limit: 3, offset: 0 }),
         }));
 
-        await waitFor(() =>
-            expect(result.current.events.data?.predictions).toHaveLength(2),
-        );
-        await waitFor(() =>
-            expect(result.current.picks.data?.eventsCount).toBe(0),
-        );
+        await waitFor(() => expect(result.current.events.data?.predictions).toHaveLength(2));
+        await waitFor(() => expect(result.current.picks.data?.eventsCount).toBe(0));
     });
 
     it('pages picks by the number of events already received', async () => {

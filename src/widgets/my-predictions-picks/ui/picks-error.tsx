@@ -4,10 +4,10 @@ import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 
-type PicksErrorProps = {
+interface PicksErrorProps {
     offline: boolean;
     onRetry: () => void;
-};
+}
 
 export function PicksError({ offline, onRetry }: PicksErrorProps) {
     return (
@@ -21,12 +21,7 @@ export function PicksError({ offline, onRetry }: PicksErrorProps) {
                         : 'Something went wrong on our side. Please try again in a moment.'
                 }
                 action={
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        shape="pill"
-                        onPress={onRetry}
-                    >
+                    <Button variant="outline" size="sm" shape="pill" onPress={onRetry}>
                         Retry
                     </Button>
                 }

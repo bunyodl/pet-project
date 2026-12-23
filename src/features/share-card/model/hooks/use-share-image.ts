@@ -25,7 +25,9 @@ export function useShareImage<K extends ShareCardKind>(
     const card = { kind, data } as ShareCardSpec;
 
     async function share() {
-        if (sharing || ref.current === null) return;
+        if (sharing || ref.current === null) {
+            return;
+        }
         setSharing(true);
         try {
             if (!(await Sharing.isAvailableAsync())) {
@@ -43,10 +45,7 @@ export function useShareImage<K extends ShareCardKind>(
                 dialogTitle: shareLine(card),
             });
             track('share', {
-                kind:
-                    kind === 'recap' || kind === 'achievement'
-                        ? kind
-                        : 'scorecard',
+                kind: kind === 'recap' || kind === 'achievement' ? kind : 'scorecard',
             });
         } catch {
             showToast({ message: CAPTURE_FAILED, tone: 'loss' });

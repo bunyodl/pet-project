@@ -5,24 +5,16 @@ import { WRAPPED_SLIDES } from '@/features/wrapped';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
-import {
-    PREVIEW_NUDGE_SECONDS,
-    PREVIEW_SECONDS,
-} from '../config/wrapped-scene';
+import { PREVIEW_NUDGE_SECONDS, PREVIEW_SECONDS } from '../config/wrapped-scene';
 
-type PreviewControlsProps = {
+interface PreviewControlsProps {
     slide: number;
     seconds: number;
     onSlide: (slide: number) => void;
     onSeek: (seconds: number) => void;
-};
+}
 
-export function PreviewControls({
-    slide,
-    seconds,
-    onSlide,
-    onSeek,
-}: PreviewControlsProps) {
+export function PreviewControls({ slide, seconds, onSlide, onSeek }: PreviewControlsProps) {
     return (
         <View className="bg-background pb-safe-offset-4 gap-3 px-4 pt-4">
             <View className="flex-row flex-wrap gap-1.5">
@@ -44,9 +36,7 @@ export function PreviewControls({
                 <Button
                     size="sm"
                     variant="outline"
-                    onPress={() =>
-                        onSeek(Math.max(0, seconds - PREVIEW_NUDGE_SECONDS))
-                    }
+                    onPress={() => onSeek(Math.max(0, seconds - PREVIEW_NUDGE_SECONDS))}
                 >
                     -0.1
                 </Button>

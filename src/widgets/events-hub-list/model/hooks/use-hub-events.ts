@@ -19,9 +19,7 @@ export function useHubEvents(status: HubStatus, filters: HubFilters) {
         initialPageSize: PAGE_SIZE,
         pageSize: PAGE_SIZE,
     });
-    const events = query.events.filter(event =>
-        matchesCategory(event, filters.category),
-    );
+    const events = query.events.filter(event => matchesCategory(event, filters.category));
 
     return {
         events,

@@ -9,13 +9,12 @@ function storageKey(userId: string): string {
 
 export async function readFollowState(userId: string): Promise<FollowState> {
     const raw = await queryCacheStorage.getItem(storageKey(userId));
-    if (raw === null) return emptyFollowState;
+    if (raw === null) {
+        return emptyFollowState;
+    }
     return { ...emptyFollowState, ...JSON.parse(raw) };
 }
 
-export function writeFollowState(
-    userId: string,
-    state: FollowState,
-): Promise<void> {
+export function writeFollowState(userId: string, state: FollowState): Promise<void> {
     return queryCacheStorage.setItem(storageKey(userId), JSON.stringify(state));
 }

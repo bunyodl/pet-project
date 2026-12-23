@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { AuthGateSheet } from '@/widgets/auth-gate-sheet';
 import { LeaderboardMeBar } from '@/widgets/leaderboard-me-bar';
@@ -35,8 +35,14 @@ export function LeaderboardView() {
                 {query.data ? (
                     <LeaderboardContent
                         leaderboard={query.data}
-                        refreshing={refreshing}
-                        onRefresh={onRefresh}
+                        refreshControl={
+                            <RefreshControl
+                                refreshing={refreshing}
+                                onRefresh={onRefresh}
+                                tintColorClassName="accent-primary"
+                                colorsClassName="accent-primary"
+                            />
+                        }
                     />
                 ) : query.isError ? (
                     <LeaderboardError onRetry={query.refetch} />
@@ -45,10 +51,7 @@ export function LeaderboardView() {
                 )}
             </View>
             {meBar.content ? (
-                <LeaderboardMeBar
-                    content={meBar.content}
-                    onPress={meBar.onPress}
-                />
+                <LeaderboardMeBar content={meBar.content} onPress={meBar.onPress} />
             ) : null}
             <AuthGateSheet {...meBar.sheetProps} />
         </ScreenEnter>

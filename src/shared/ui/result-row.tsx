@@ -9,7 +9,7 @@ const PICK_SPOKEN = {
     wrong: ', your pick was wrong',
 } as const;
 
-type ResultRowProps = {
+interface ResultRowProps {
     label: string;
     winnerName: string;
     loserName: string;
@@ -18,7 +18,7 @@ type ResultRowProps = {
     pick?: 'right' | 'wrong';
     onPress?: () => void;
     className?: string;
-};
+}
 
 function ResultRow({
     label,
@@ -63,9 +63,7 @@ function ResultRow({
                             </View>
                         )}
                     </View>
-                    <Text className="text-caption text-text-muted font-semibold">
-                        VS
-                    </Text>
+                    <Text className="text-caption text-text-muted font-semibold">VS</Text>
                     <Text
                         numberOfLines={1}
                         className={cn(
@@ -77,9 +75,7 @@ function ResultRow({
                     </Text>
                 </View>
                 <View className="flex-row items-center justify-between gap-2">
-                    <Text className="text-caption text-text-secondary shrink">
-                        {method}
-                    </Text>
+                    <Text className="text-caption text-text-secondary shrink">{method}</Text>
                     {pick ? (
                         <Text
                             className={cn(

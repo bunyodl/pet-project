@@ -16,11 +16,7 @@ export function WelcomeHeader() {
                     aria-label="Close"
                     className="bg-on-dark/14 size-11 items-center justify-center rounded-full"
                 >
-                    <Icon
-                        as={X}
-                        strokeWidth={2}
-                        className="text-on-dark size-5"
-                    />
+                    <Icon as={X} strokeWidth={2} className="text-on-dark size-5" />
                 </Pressable>
             </Link>
         </View>

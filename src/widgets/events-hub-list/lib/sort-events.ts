@@ -10,8 +10,8 @@ function mockFollowerScore(event: EventSummaryResponse) {
 }
 
 export function sortEvents(events: EventSummaryResponse[], sort: HubSort) {
-    if (sort === 'soonest') return events;
-    return [...events].sort(
-        (a, b) => mockFollowerScore(b) - mockFollowerScore(a),
-    );
+    if (sort === 'soonest') {
+        return events;
+    }
+    return [...events].sort((a, b) => mockFollowerScore(b) - mockFollowerScore(a));
 }

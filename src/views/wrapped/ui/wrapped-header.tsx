@@ -9,12 +9,12 @@ import { Text } from '@/shared/ui/text';
 
 import { CONTROL_HIT_SLOP } from '../config/wrapped-scene';
 
-type WrappedHeaderProps = {
+interface WrappedHeaderProps {
     story: WrappedStory;
     paused: boolean;
     onTogglePause: () => void;
     onClose: () => void;
-};
+}
 
 export function WrappedHeader({
     story: { user, year },
@@ -26,19 +26,12 @@ export function WrappedHeader({
         <View className="flex-row items-center gap-2.5 px-1">
             <View className="bg-on-dark rounded-full p-0.5">
                 <Avatar size="sm">
-                    {user.image ? (
-                        <AvatarImage src={user.image} alt={user.name} />
-                    ) : null}
-                    <AvatarFallback textClassName="font-bold">
-                        {user.initials}
-                    </AvatarFallback>
+                    {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
+                    <AvatarFallback textClassName="font-bold">{user.initials}</AvatarFallback>
                 </Avatar>
             </View>
             <View className="min-w-0 flex-1">
-                <Text
-                    numberOfLines={1}
-                    className="text-body-sm text-on-dark font-bold"
-                >
+                <Text numberOfLines={1} className="text-body-sm text-on-dark font-bold">
                     {user.name}
                 </Text>
                 <Text className="text-micro text-on-dark-muted">

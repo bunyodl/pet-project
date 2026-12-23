@@ -1,28 +1,22 @@
 import type { Href } from 'expo-router';
-import {
-    KeyRound,
-    type LucideIcon,
-    QrCode,
-    Smartphone,
-} from 'lucide-react-native';
+import { KeyRound, type LucideIcon, QrCode, Smartphone } from 'lucide-react-native';
 
 import { routes } from '@/shared/config/routes';
 
-export type Method = {
+export interface Method {
     id: string;
     title: string;
     description: string;
     icon: LucideIcon;
     href: Href;
     recommended: boolean;
-};
+}
 
 export const METHODS: Method[] = [
     {
         id: 'open-app',
         title: 'Open Authenticator App',
-        description:
-            'Your authenticator is on this phone. One tap adds Greyball.',
+        description: 'Your authenticator is on this phone. One tap adds Greyball.',
         icon: Smartphone,
         href: routes.twoFactor.openApp,
         recommended: true,

@@ -7,18 +7,12 @@ import { Text } from '@/shared/ui/text';
 export function UpcomingEventsHeader() {
     return (
         <View className="flex-row items-center justify-between px-4">
-            <Text
-                role="heading"
-                aria-level={2}
-                className="text-section font-semibold"
-            >
+            <Text role="heading" aria-level={2} className="text-section font-semibold">
                 Upcoming Events
             </Text>
             <Link href={routes.eventsHub} asChild>
                 <Pressable role="link" className="min-h-11 justify-center">
-                    <Text className="text-body-sm text-primary-text font-medium">
-                        See All
-                    </Text>
+                    <Text className="text-body-sm text-primary-text font-medium">See All</Text>
                 </Pressable>
             </Link>
         </View>

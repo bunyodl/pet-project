@@ -7,7 +7,7 @@ import { BoutCancelledBody } from './bout-cancelled-body';
 import { BoutCompactBody } from './bout-compact-body';
 import type { BoutFighter } from './bout-fighter';
 
-type BoutCardProps = {
+interface BoutCardProps {
     variant: 'main' | 'co-main' | 'compact' | 'cancelled' | 'dark';
     label: string;
     fighterA: BoutFighter;
@@ -17,7 +17,7 @@ type BoutCardProps = {
     onPredict?: () => void;
     onOpenFight?: () => void;
     className?: string;
-};
+}
 
 const BIG_CARD_VARIANT = {
     main: 'main',

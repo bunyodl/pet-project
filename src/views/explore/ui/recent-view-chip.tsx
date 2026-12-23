@@ -21,14 +21,10 @@ export function RecentViewChip({ view }: { view: RecentView }) {
                 className="border-border rounded-pill flex-row items-center gap-2.5 border py-2 pr-3.5 pl-2 active:opacity-70"
             >
                 <Avatar aria-hidden size="sm" className="size-9">
-                    <AvatarFallback>
-                        {initialsFormatter(view.name)}
-                    </AvatarFallback>
+                    <AvatarFallback>{initialsFormatter(view.name)}</AvatarFallback>
                 </Avatar>
                 <View>
-                    <Text className="text-body-sm font-semibold">
-                        {view.name}
-                    </Text>
+                    <Text className="text-body-sm font-semibold">{view.name}</Text>
                     <Text className="text-micro text-text-muted">{kind}</Text>
                 </View>
             </Pressable>

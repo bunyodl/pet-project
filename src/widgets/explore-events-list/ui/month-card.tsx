@@ -5,11 +5,11 @@ import { Text } from '@/shared/ui/text';
 
 import type { ExploreMonth } from '../types/explore-events.type';
 
-type MonthCardProps = {
+interface MonthCardProps {
     month: ExploreMonth;
     selected: boolean;
     onPress: () => void;
-};
+}
 
 export function MonthCard({ month, selected, onPress }: MonthCardProps) {
     return (

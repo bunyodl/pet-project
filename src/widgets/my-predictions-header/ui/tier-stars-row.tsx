@@ -16,7 +16,9 @@ export function TierStarsRow({ stars }: { stars: TierStars }) {
     const gold = colorOf(useCSSVariable('--color-gold-border'));
     const empty = colorOf(useCSSVariable('--color-border'));
 
-    if (stars.total === 0) return null;
+    if (stars.total === 0) {
+        return null;
+    }
 
     return (
         <View

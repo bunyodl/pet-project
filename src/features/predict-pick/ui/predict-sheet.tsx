@@ -17,13 +17,17 @@ export function PredictSheet({
     const content = useSheetContext(fightId);
     useHardwareBack(content !== null, onClose);
 
-    if (!content) return null;
+    if (!content) {
+        return null;
+    }
 
     return (
         <BottomSheet
             open
             onOpenChange={next => {
-                if (!next) onClose();
+                if (!next) {
+                    onClose();
+                }
             }}
             className={SHEET_CLASS}
         >

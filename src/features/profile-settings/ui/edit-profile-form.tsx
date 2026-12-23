@@ -23,17 +23,13 @@ import { ProfileTextField } from './profile-text-field';
 import { SecurityLink } from './security-link';
 import { UsernameField } from './username-field';
 
-type EditProfileFormProps = {
+interface EditProfileFormProps {
     user: UserDetails;
     extras: ProfileExtras;
     saveExtras: (extras: ProfileExtras) => Promise<void>;
-};
+}
 
-export function EditProfileForm({
-    user,
-    extras,
-    saveExtras,
-}: EditProfileFormProps) {
+export function EditProfileForm({ user, extras, saveExtras }: EditProfileFormProps) {
     const online = useIsOnline();
     const showCityBio = useFeature('profileCityBio').enabled;
     const [discardOpen, setDiscardOpen] = useState(false);
@@ -48,8 +44,7 @@ export function EditProfileForm({
         disabled: !online || profile.isSaving,
     });
 
-    const cancel = () =>
-        profile.isDirty ? setDiscardOpen(true) : profile.goBack();
+    const cancel = () => (profile.isDirty ? setDiscardOpen(true) : profile.goBack());
     useHardwareBack(true, () => {
         cancel();
         return true;
@@ -80,10 +75,7 @@ export function EditProfileForm({
                 />
                 <View className="gap-5 px-4 pt-3">
                     {profile.bannerMessage ? (
-                        <Banner
-                            variant="error"
-                            message={profile.bannerMessage}
-                        />
+                        <Banner variant="error" message={profile.bannerMessage} />
                     ) : null}
                     <ProfileTextField
                         name="name"
@@ -98,11 +90,7 @@ export function EditProfileForm({
                     />
                     {showCityBio ? (
                         <>
-                            <ProfileTextField
-                                name="city"
-                                label="City"
-                                disabled={fieldsOff}
-                            />
+                            <ProfileTextField name="city" label="City" disabled={fieldsOff} />
                             <BioField disabled={fieldsOff} />
                         </>
                     ) : null}

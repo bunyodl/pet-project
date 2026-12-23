@@ -27,10 +27,7 @@ export function SlideRank({ year }: WrappedSlideProps) {
             label: COPY.bestRankLabel(rank.bestMonth),
         },
         {
-            value: COPY.achievements(
-                rank.achievementsUnlocked,
-                rank.achievementsTotal,
-            ),
+            value: COPY.achievements(rank.achievementsUnlocked, rank.achievementsTotal),
             label: COPY.achievementsLabel,
         },
     ];
@@ -51,16 +48,11 @@ export function SlideRank({ year }: WrappedSlideProps) {
             <WrappedStatCard delay={1}>
                 <View className="flex-row gap-3">
                     {stats.map(stat => (
-                        <View
-                            key={stat.label}
-                            className="min-w-0 flex-1 gap-0.5"
-                        >
+                        <View key={stat.label} className="min-w-0 flex-1 gap-0.5">
                             <Text className="font-display text-[28px] leading-[1.2]">
                                 {stat.value}
                             </Text>
-                            <Text className="text-caption text-on-dark/72">
-                                {stat.label}
-                            </Text>
+                            <Text className="text-caption text-on-dark/72">{stat.label}</Text>
                         </View>
                     ))}
                 </View>

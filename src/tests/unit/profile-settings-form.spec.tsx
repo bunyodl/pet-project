@@ -8,10 +8,7 @@ import { ProfileSettingsForm } from '@/features/profile-settings';
 
 import { enabledFeatures } from '@/shared/config/feature-flags/enabled-features';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
-import {
-    endSession,
-    setSessionCookie,
-} from '@/shared/lib/session/session-store';
+import { endSession, setSessionCookie } from '@/shared/lib/session/session-store';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
@@ -47,11 +44,7 @@ function Overlays({ children }: { children: ReactNode }) {
 async function renderForm() {
     await setSessionCookie(`${SESSION_COOKIE_NAME}=fake-token.fake-signature`);
     const api = mockApi()
-        .on(
-            'GET',
-            '/auth/get-session',
-            jsonFixture('user/auth-get-session/signed-in'),
-        )
+        .on('GET', '/auth/get-session', jsonFixture('user/auth-get-session/signed-in'))
         .on(
             'POST',
             '/auth/is-username-available',
@@ -82,10 +75,7 @@ describe('ProfileSettingsForm', () => {
         const api = await renderForm();
         expect(saveButton()).toBeDisabled();
 
-        await fireEvent.changeText(
-            screen.getByLabelText('Display name'),
-            'Ace Fan Jr',
-        );
+        await fireEvent.changeText(screen.getByLabelText('Display name'), 'Ace Fan Jr');
         await waitFor(() => expect(saveButton()).toBeEnabled());
         await fireEvent.press(saveButton());
 
@@ -99,10 +89,7 @@ describe('ProfileSettingsForm', () => {
 
     it('blocks Save when the username turns out taken', async () => {
         const api = await renderForm();
-        await fireEvent.changeText(
-            screen.getByLabelText('Username'),
-            'taken_one',
-        );
+        await fireEvent.changeText(screen.getByLabelText('Username'), 'taken_one');
         await waitFor(() => expect(saveButton()).toBeEnabled());
 
         await fireEvent.press(saveButton());

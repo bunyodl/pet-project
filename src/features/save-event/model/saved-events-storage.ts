@@ -12,10 +12,7 @@ export async function readSavedEvents(scope: string): Promise<SavedEvent[]> {
     return raw === null ? [] : (JSON.parse(raw) as SavedEvent[]);
 }
 
-export function writeSavedEvents(
-    scope: string,
-    events: SavedEvent[],
-): Promise<void> {
+export function writeSavedEvents(scope: string, events: SavedEvent[]): Promise<void> {
     return queryCacheStorage.setItem(storageKey(scope), JSON.stringify(events));
 }
 

@@ -12,7 +12,7 @@ import { LockInButton } from './lock-in-button';
 import { MethodButtons } from './method-buttons';
 import { RiskRowOutlet } from './risk-row-outlet';
 
-type ChoosingStateProps = {
+interface ChoosingStateProps {
     method: PredictedMethod | null;
     underdogPicked: boolean;
     ctaLabel: string;
@@ -24,7 +24,7 @@ type ChoosingStateProps = {
     picksSettled: boolean;
     onMethod: (method: PredictedMethod) => void;
     onLockIn: () => void;
-};
+}
 
 export function ChoosingState({
     method,

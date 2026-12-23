@@ -3,11 +3,11 @@ import { Pressable } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type FooterLinkProps = {
+interface FooterLinkProps {
     label: string;
     onPress: () => void;
     muted?: boolean;
-};
+}
 
 export function FooterLink({ label, onPress, muted }: FooterLinkProps) {
     return (

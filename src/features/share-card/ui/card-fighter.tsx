@@ -6,11 +6,11 @@ import { Text } from '@/shared/ui/text';
 
 import type { ShareFighter } from '../types/share-card.type';
 
-type CardFighterProps = {
+interface CardFighterProps {
     fighter: ShareFighter;
     side: 'left' | 'right';
     layout: 'stack' | 'row';
-};
+}
 
 export function CardFighter({ fighter, side, layout }: CardFighterProps) {
     const stacked = layout === 'stack';
@@ -33,20 +33,14 @@ export function CardFighter({ fighter, side, layout }: CardFighterProps) {
             >
                 <AvatarFallback
                     className="bg-on-dark-fill"
-                    textClassName={cn(
-                        'text-on-dark',
-                        !stacked && 'text-[15px]',
-                    )}
+                    textClassName={cn('text-on-dark', !stacked && 'text-[15px]')}
                 >
                     {fighter.initials}
                 </AvatarFallback>
             </Avatar>
             <Text
                 numberOfLines={1}
-                className={cn(
-                    'text-on-dark font-bold',
-                    stacked ? 'text-body-sm' : 'text-body',
-                )}
+                className={cn('text-on-dark font-bold', stacked ? 'text-body-sm' : 'text-body')}
             >
                 {fighter.name}
             </Text>

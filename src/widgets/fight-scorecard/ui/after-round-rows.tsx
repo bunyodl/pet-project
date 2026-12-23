@@ -1,9 +1,6 @@
 import type { RoundFighter } from '@/features/score-round';
 
-import type {
-    RefereeDeduction,
-    SavedRound,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+import type { RefereeDeduction, SavedRound } from '@/shared/api/mock/round-scoring/round-scoring';
 import { ScoreRow } from '@/shared/ui/score-row';
 
 import { buildScorecardRows } from '../lib/build-scorecard-rows';
@@ -13,19 +10,14 @@ import { ScoredRoundRow } from './scored-round-row';
 
 const ROUND_MAX = 10;
 
-type AfterRoundRowsProps = {
+interface AfterRoundRowsProps {
     fighters: readonly [RoundFighter, RoundFighter];
     roundCount: number;
     rounds: readonly SavedRound[];
     deductions: RefereeDeduction[];
-};
+}
 
-export function AfterRoundRows({
-    fighters,
-    roundCount,
-    rounds,
-    deductions,
-}: AfterRoundRowsProps) {
+export function AfterRoundRows({ fighters, roundCount, rounds, deductions }: AfterRoundRowsProps) {
     const { rows, total, scoredRounds } = buildScorecardRows({
         roundCount,
         state: toAfterState(roundCount, deductions),
@@ -39,11 +31,7 @@ export function AfterRoundRows({
             {rows.map(row => {
                 if (row.kind === 'locked') {
                     return (
-                        <LockedRoundRow
-                            key={row.round}
-                            round={row.round}
-                            caption={row.caption}
-                        />
+                        <LockedRoundRow key={row.round} round={row.round} caption={row.caption} />
                     );
                 }
                 if (row.kind === 'scored') {

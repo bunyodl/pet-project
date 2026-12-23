@@ -4,15 +4,12 @@ import type { AchievementEntry } from '@/shared/api/mock/achievements/achievemen
 import { entryProgress } from '@/shared/api/mock/achievements/entry-progress';
 import { Text } from '@/shared/ui/text';
 
-type AchievementsClosestProps = {
+interface AchievementsClosestProps {
     entry: AchievementEntry;
     onPress: (id: string) => void;
-};
+}
 
-export function AchievementsClosest({
-    entry,
-    onPress,
-}: AchievementsClosestProps) {
+export function AchievementsClosest({ entry, onPress }: AchievementsClosestProps) {
     const progress = entryProgress(entry);
 
     return (
@@ -25,9 +22,7 @@ export function AchievementsClosest({
             <Text className="text-body-sm text-primary-text font-medium">
                 {`Closest: ${entry.name}`}
             </Text>
-            <Text className="text-body-sm text-primary-text font-bold">
-                {progress}
-            </Text>
+            <Text className="text-body-sm text-primary-text font-bold">{progress}</Text>
         </Pressable>
     );
 }

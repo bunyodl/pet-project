@@ -8,17 +8,13 @@ import { ServerErrorEmptyState } from '@/shared/ui/server-error-empty-state';
 
 import { getErrorCode } from '../lib/get-error-code';
 
-type OrganizationUnavailableProps = {
+interface OrganizationUnavailableProps {
     offline: boolean;
     error: unknown;
     onRetry: () => void;
-};
+}
 
-export function OrganizationUnavailable({
-    offline,
-    error,
-    onRetry,
-}: OrganizationUnavailableProps) {
+export function OrganizationUnavailable({ offline, error, onRetry }: OrganizationUnavailableProps) {
     const router = useRouter();
 
     return (
@@ -31,10 +27,7 @@ export function OrganizationUnavailable({
                         onOpenSaved={() => router.push(routes.saved)}
                     />
                 ) : (
-                    <ServerErrorEmptyState
-                        errorCode={getErrorCode(error)}
-                        onRetry={onRetry}
-                    />
+                    <ServerErrorEmptyState errorCode={getErrorCode(error)} onRetry={onRetry} />
                 )}
             </View>
         </View>

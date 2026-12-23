@@ -73,13 +73,8 @@ describe('search results hooks', () => {
             'Abdullakh Chimaev',
             'Khamzat Chimaev',
         ]);
-        expect(result.current.data.map(row => row.subtitle)).toEqual([
-            'Lightweight',
-            '“Borz”',
-        ]);
-        expect(result.current.data[1]?.link).toBe(
-            '/fighters/khamzat-chimaev-76318',
-        );
+        expect(result.current.data.map(row => row.subtitle)).toEqual(['Lightweight', '“Borz”']);
+        expect(result.current.data[1]?.link).toBe('/fighters/khamzat-chimaev-76318');
         const cached = queryClient
             .getQueryCache()
             .find({ queryKey: fighterQueryKeys.search('Chimaev') });
@@ -104,8 +99,7 @@ describe('search results hooks', () => {
             limit: '10',
             offset: '0',
         });
-        const { organizations } =
-            fixture<Envelope<GetOrganizationsResponse>>(ORGANIZATIONS).data;
+        const { organizations } = fixture<Envelope<GetOrganizationsResponse>>(ORGANIZATIONS).data;
         expect(result.current.data[1]).toMatchObject({
             title: 'Absolute Championship Akhmat',
             subtitle: 'Russia',
@@ -115,9 +109,7 @@ describe('search results hooks', () => {
 
         await act(() => result.current.fetchNextPage());
 
-        await waitFor(() =>
-            expect(result.current.isFetchingNextPage).toBe(false),
-        );
+        await waitFor(() => expect(result.current.isFetchingNextPage).toBe(false));
         expect(query(1, '/organizations')).toMatchObject({
             limit: '5',
             offset: String(organizations.length),

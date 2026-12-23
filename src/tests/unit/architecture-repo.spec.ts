@@ -3,17 +3,11 @@
  */
 /// <reference types="node" />
 import { read } from '../helpers/architecture';
-import {
-    lineCount,
-    ownMarkdownFiles,
-    workflowFiles,
-} from '../helpers/repo-files';
+import { lineCount, ownMarkdownFiles, workflowFiles } from '../helpers/repo-files';
 
 const rangeExceptions = ['expo', 'typescript', '@types/react'];
 const maxMarkdownLines = 120;
-const longMarkdownAllowed = [
-    '.claude/skills/port-from-web/references/expo/false-friends.md',
-];
+const longMarkdownAllowed = ['.claude/skills/port-from-web/references/expo/false-friends.md'];
 const maxLongLineLength = 300;
 const exactVersion = /^\d+\.\d+\.\d+(-[\w.]+)?$/;
 const pinnedAction = /^[\w.-]+\/[\w.-]+(\/[\w./-]+)?@[0-9a-f]{40}$/;

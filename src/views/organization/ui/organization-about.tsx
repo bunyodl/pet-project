@@ -8,7 +8,9 @@ import { ABOUT_LINES } from '../config/organization-config';
 
 export function OrganizationAbout({ text }: { text: string | null }) {
     const [expanded, setExpanded] = useState(false);
-    if (!text) return null;
+    if (!text) {
+        return null;
+    }
 
     return (
         <View className="gap-1.5 px-4 pt-5">

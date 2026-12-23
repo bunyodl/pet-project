@@ -2,11 +2,11 @@ import * as Notifications from 'expo-notifications';
 
 import { reportError } from '@/shared/lib/error-reporter';
 
-type LocalNotification = {
+interface LocalNotification {
     title: string;
     body: string;
     fireAt: number;
-};
+}
 
 export async function scheduleLocalNotification({
     title,
@@ -22,10 +22,10 @@ export async function scheduleLocalNotification({
     });
 }
 
-export async function cancelLocalNotification(
-    id: string | null,
-): Promise<void> {
-    if (id === null) return;
+export async function cancelLocalNotification(id: string | null): Promise<void> {
+    if (id === null) {
+        return;
+    }
     try {
         await Notifications.cancelScheduledNotificationAsync(id);
     } catch (error) {

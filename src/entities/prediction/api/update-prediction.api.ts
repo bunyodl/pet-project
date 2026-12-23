@@ -7,16 +7,14 @@ import type {
     UpdatePredictionResponse,
 } from './contracts/update-prediction.contract';
 
-export async function updatePrediction(
-    predictionId: number,
-    body: UpdatePredictionRequest,
-) {
-    const response = await authenticatedApiClient<
-        APIResponse<UpdatePredictionResponse>
-    >(`/predictions/${String(predictionId)}`, {
-        method: 'PUT',
-        body: JSON.stringify(body),
-    });
+export async function updatePrediction(predictionId: number, body: UpdatePredictionRequest) {
+    const response = await authenticatedApiClient<APIResponse<UpdatePredictionResponse>>(
+        `/predictions/${String(predictionId)}`,
+        {
+            method: 'PUT',
+            body: JSON.stringify(body),
+        },
+    );
 
     return unwrap(response, 'Failed to update prediction');
 }

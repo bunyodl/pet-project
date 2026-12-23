@@ -12,8 +12,11 @@ export function useExploreOrganizations() {
 
     let errorMessage: string | null = null;
     if (query.organizations.length === 0) {
-        if (query.error) errorMessage = LOAD_ERROR_MESSAGE;
-        else if (query.waitsOffline) errorMessage = OFFLINE_ACTION_MESSAGE;
+        if (query.error) {
+            errorMessage = LOAD_ERROR_MESSAGE;
+        } else if (query.waitsOffline) {
+            errorMessage = OFFLINE_ACTION_MESSAGE;
+        }
     }
 
     return {

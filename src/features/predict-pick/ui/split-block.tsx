@@ -11,11 +11,11 @@ import { Text } from '@/shared/ui/text';
 import { getFighterShare } from '../lib/get-fighter-share';
 import { getLastName } from '../lib/get-last-name';
 
-type SplitBlockProps = {
+interface SplitBlockProps {
     fight: FightDetailsResponse;
     stats: FightPredictionStats | undefined;
     blind: boolean;
-};
+}
 
 export function SplitBlock({ fight, stats, blind }: SplitBlockProps) {
     if (blind) {
@@ -32,7 +32,9 @@ export function SplitBlock({ fight, stats, blind }: SplitBlockProps) {
     const left = getFighterShare(stats, fight.fighter1Card.id);
     const right = getFighterShare(stats, fight.fighter2Card.id);
 
-    if (!stats || left === null || right === null) return null;
+    if (!stats || left === null || right === null) {
+        return null;
+    }
 
     return (
         <View className="gap-1.5">

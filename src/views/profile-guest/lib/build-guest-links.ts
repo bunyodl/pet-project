@@ -5,25 +5,19 @@ import type { FeatureName } from '@/shared/config/feature-flags/registry';
 import { routes } from '@/shared/config/routes';
 import { openLink } from '@/shared/lib/open-link';
 
-import {
-    PRIVACY_URL,
-    SUPPORT_URL,
-    TERMS_URL,
-} from '../config/profile-guest-config';
+import { PRIVACY_URL, SUPPORT_URL, TERMS_URL } from '../config/profile-guest-config';
 
-export type GuestLink = {
+export interface GuestLink {
     key: string;
     label: string;
     value?: string;
     href?: Href;
     onPress?: () => void;
-};
+}
 
 type GuestLinkDraft = GuestLink & { flag?: FeatureName };
 
-export function buildGuestLinks(
-    notificationsValue: string | undefined,
-): GuestLink[] {
+export function buildGuestLinks(notificationsValue: string | undefined): GuestLink[] {
     const drafts: GuestLinkDraft[] = [
         {
             key: 'settings',
@@ -56,14 +50,12 @@ export function buildGuestLinks(
         },
         {
             key: 'terms',
-            label: 'Terms of Service',
+            label: 'Terms of Use',
             onPress: () => void openLink(TERMS_URL),
         },
     ];
 
     return drafts
-        .filter(
-            draft => draft.flag === undefined || isFeatureEnabled(draft.flag),
-        )
+        .filter(draft => draft.flag === undefined || isFeatureEnabled(draft.flag))
         .map(({ flag: _flag, ...link }) => link);
 }

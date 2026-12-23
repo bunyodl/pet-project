@@ -9,20 +9,13 @@ function candidates(env, platform) {
     }
     if (platform === 'win32') {
         const programFiles = env.ProgramFiles ?? 'C:\\Program Files';
-        const programFilesX86 =
-            env['ProgramFiles(x86)'] ?? 'C:\\Program Files (x86)';
+        const programFilesX86 = env['ProgramFiles(x86)'] ?? 'C:\\Program Files (x86)';
         const localAppData = env.LocalAppData ?? '';
         return [
             path.join(programFiles, 'Google\\Chrome\\Application\\chrome.exe'),
-            path.join(
-                programFilesX86,
-                'Google\\Chrome\\Application\\chrome.exe',
-            ),
+            path.join(programFilesX86, 'Google\\Chrome\\Application\\chrome.exe'),
             path.join(localAppData, 'Google\\Chrome\\Application\\chrome.exe'),
-            path.join(
-                programFilesX86,
-                'Microsoft\\Edge\\Application\\msedge.exe',
-            ),
+            path.join(programFilesX86, 'Microsoft\\Edge\\Application\\msedge.exe'),
             path.join(programFiles, 'Microsoft\\Edge\\Application\\msedge.exe'),
         ];
     }
@@ -40,10 +33,7 @@ function candidates(env, platform) {
  * Path of an installed Chrome (or Edge); throws listing every place tried.
  * @param {{ env?: Record<string, string | undefined>, platform?: string }} [options]
  */
-export function findChrome({
-    env = process.env,
-    platform = process.platform,
-} = {}) {
+export function findChrome({ env = process.env, platform = process.platform } = {}) {
     const tried = candidates(env, platform);
     const found = tried.find(file => fs.existsSync(file));
     if (found) {
@@ -125,10 +115,7 @@ export async function launchChrome(chromePath) {
             () => {
                 try {
                     return fs
-                        .readFileSync(
-                            path.join(profile, 'DevToolsActivePort'),
-                            'utf8',
-                        )
+                        .readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8')
                         .split('\n')[0];
                 } catch {
                     return '';
@@ -143,8 +130,7 @@ export async function launchChrome(chromePath) {
                     const targets = await (
                         await fetch(`http://127.0.0.1:${port}/json/list`)
                     ).json();
-                    return targets.find(target => target.type === 'page')
-                        ?.webSocketDebuggerUrl;
+                    return targets.find(target => target.type === 'page')?.webSocketDebuggerUrl;
                 } catch {
                     return '';
                 }

@@ -18,7 +18,9 @@ export const OFFLINE_DATA_PARTS: ReadonlyArray<{
     { key: 'other', name: 'Other', swatchClassName: 'bg-primary-tint-border' },
 ];
 
-export const PART_BY_QUERY_ROOT: Readonly<Record<string, OfflineDataPartKey>> =
-    { event: 'events', fighter: 'fighters' };
+export const PART_BY_QUERY_ROOT: Readonly<Record<string, OfflineDataPartKey>> = {
+    event: 'events',
+    fighter: 'fighters',
+};
 
 export const SESSION_QUERY_HASH = hashKey(userQueryKeys.me());

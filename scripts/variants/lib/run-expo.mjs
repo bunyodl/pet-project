@@ -23,11 +23,11 @@ export function variantEnv(baseEnv, profileEnv) {
 }
 
 export async function expoConfig(root, type, env) {
-    const { stdout } = await run(
-        process.execPath,
-        [EXPO_CLI, 'config', '--type', type, '--json'],
-        { cwd: root, env, maxBuffer: 64 * 1024 * 1024 },
-    );
+    const { stdout } = await run(process.execPath, [EXPO_CLI, 'config', '--type', type, '--json'], {
+        cwd: root,
+        env,
+        maxBuffer: 64 * 1024 * 1024,
+    });
     return JSON.parse(stdout);
 }
 
@@ -35,11 +35,7 @@ function sizeOf(dir) {
     return fs
         .readdirSync(dir, { withFileTypes: true, recursive: true })
         .filter(entry => entry.isFile())
-        .reduce(
-            (sum, entry) =>
-                sum + fs.statSync(path.join(entry.parentPath, entry.name)).size,
-            0,
-        );
+        .reduce((sum, entry) => sum + fs.statSync(path.join(entry.parentPath, entry.name)).size, 0);
 }
 
 export function bundleFiles(outDir) {
@@ -99,9 +95,6 @@ export async function exportAndroid(root, env, outDir) {
             error: `export failed (exit ${code}):\n  ${tail}`,
         };
     }
-    const bundleBytes = files.reduce(
-        (sum, file) => sum + fs.statSync(file).size,
-        0,
-    );
+    const bundleBytes = files.reduce((sum, file) => sum + fs.statSync(file).size, 0);
     return { ok: true, ms, files, bundleBytes, totalBytes: sizeOf(outDir) };
 }

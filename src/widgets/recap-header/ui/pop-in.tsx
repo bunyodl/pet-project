@@ -3,19 +3,14 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { POP_KEYFRAMES } from '../config/recap-header-config';
 
-type PopInProps = {
+interface PopInProps {
     durationMs: number;
     delayMs: number;
     className?: string;
     children?: ReactNode;
-};
+}
 
-export function PopIn({
-    durationMs,
-    delayMs,
-    className,
-    children,
-}: PopInProps) {
+export function PopIn({ durationMs, delayMs, className, children }: PopInProps) {
     const reduced = useReducedMotion();
 
     return (

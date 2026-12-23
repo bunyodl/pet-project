@@ -3,9 +3,7 @@ import { readNotificationSettings } from '@/shared/api/mock/notification-setting
 import { withLatency } from '@/shared/api/mock/with-latency';
 import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
 
-export async function getNotificationSettings(
-    ownerId: string,
-): Promise<NotificationSettings> {
+export async function getNotificationSettings(ownerId: string): Promise<NotificationSettings> {
     if (getFeatureSource('pushNotifications') === 'mock') {
         return withLatency(await readNotificationSettings(ownerId));
     }

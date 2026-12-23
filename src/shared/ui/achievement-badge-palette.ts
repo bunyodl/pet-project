@@ -15,23 +15,16 @@ import {
     Zap,
 } from 'lucide-react-native';
 
-const RARITIES = [
-    'common',
-    'rare',
-    'epic',
-    'legendary',
-    'hidden',
-    'locked',
-] as const;
+const RARITIES = ['common', 'rare', 'epic', 'legendary', 'hidden', 'locked'] as const;
 
 type Rarity = (typeof RARITIES)[number];
 
-type RarityClasses = {
+interface RarityClasses {
     box: string;
     ring: string;
     chip: string;
     icon: string;
-};
+}
 
 const RARITY_CLASSES: Record<Rarity, RarityClasses> = {
     common: {

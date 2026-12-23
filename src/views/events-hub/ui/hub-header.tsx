@@ -7,18 +7,10 @@ import { Text } from '@/shared/ui/text';
 export function HubHeader({ onOpenFilters }: { onOpenFilters: () => void }) {
     return (
         <View className="flex-row items-center justify-between px-4">
-            <Text
-                role="heading"
-                aria-level={1}
-                className="text-display font-semibold"
-            >
+            <Text role="heading" aria-level={1} className="text-display font-semibold">
                 Events
             </Text>
-            <IconButton
-                icon={SlidersHorizontal}
-                label="Filter and sort"
-                onPress={onOpenFilters}
-            />
+            <IconButton icon={SlidersHorizontal} label="Filter and sort" onPress={onOpenFilters} />
         </View>
     );
 }

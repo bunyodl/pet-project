@@ -24,12 +24,7 @@ export function LastFive({ results }: { results: LastResult[] }) {
                         STYLE[item.result].circle,
                     )}
                 >
-                    <Text
-                        className={cn(
-                            'text-caption font-bold',
-                            STYLE[item.result].text,
-                        )}
-                    >
+                    <Text className={cn('text-caption font-bold', STYLE[item.result].text)}>
                         {item.result}
                     </Text>
                 </View>

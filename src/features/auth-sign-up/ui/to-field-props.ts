@@ -1,8 +1,4 @@
-import type {
-    ControllerRenderProps,
-    FieldPath,
-    FieldValues,
-} from 'react-hook-form';
+import type { ControllerRenderProps, FieldPath, FieldValues } from 'react-hook-form';
 
 import { toTextInputProps } from '@/shared/ui/form';
 

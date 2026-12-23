@@ -6,10 +6,10 @@ import { Text } from '@/shared/ui/text';
 
 import type { RoundFighter } from '../types/round-score.type';
 
-type FansOnRoundProps = {
+interface FansOnRoundProps {
     fans: FanRound;
     fighters: readonly [RoundFighter, RoundFighter];
-};
+}
 
 export function FansOnRound({ fans, fighters }: FansOnRoundProps) {
     const [left, right] = fighters;

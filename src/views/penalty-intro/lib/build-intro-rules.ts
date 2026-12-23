@@ -1,15 +1,11 @@
-import {
-    formatSigned,
-    formatXpDelta,
-    penaltyForTier,
-} from '@/features/xp-penalties';
+import { formatSigned, formatXpDelta, penaltyForTier } from '@/features/xp-penalties';
 
-export type IntroRule = {
+export interface IntroRule {
     badge: string | null;
     tone: 'loss' | 'win' | 'shield';
     title: string;
     body: string;
-};
+}
 
 export function buildIntroRules(): IntroRule[] {
     const top = formatSigned(-penaltyForTier('Hall of Famer'));

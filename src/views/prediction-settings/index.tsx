@@ -24,17 +24,10 @@ export function PredictionSettingsPage() {
 
     return (
         <ScreenEnter>
-            <ScrollView
-                className="bg-surface-subtle flex-1"
-                contentContainerClassName="pb-10"
-            >
+            <ScrollView className="bg-surface-subtle flex-1" contentContainerClassName="pb-10">
                 <View className="gap-2 px-4">
                     <ScreenHeader onBack={goBack} backLabel="Settings" />
-                    <Text
-                        role="heading"
-                        aria-level={1}
-                        className="text-display font-semibold"
-                    >
+                    <Text role="heading" aria-level={1} className="text-display font-semibold">
                         Predictions
                     </Text>
                 </View>
@@ -49,8 +42,7 @@ export function PredictionSettingsPage() {
                     ))}
                 </View>
                 <Text className="text-caption text-text-muted mx-5 mt-4">
-                    Predicting is unlimited. Settings sync with your account on
-                    greyball.com.
+                    Predicting is unlimited. Settings sync with your account on greyball.com.
                 </Text>
             </ScrollView>
         </ScreenEnter>

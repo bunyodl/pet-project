@@ -25,11 +25,7 @@ export function useSavedEventRow(event: SavedEvent) {
     }
 
     return {
-        status: getSavedEventStatus(
-            event.date,
-            reminder?.lead ?? null,
-            new Date(),
-        ),
+        status: getSavedEventStatus(event.date, reminder?.lead ?? null, new Date()),
         remove,
     };
 }

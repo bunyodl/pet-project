@@ -1,11 +1,7 @@
 import * as ProgressPrimitive from '@rn-primitives/progress';
 import type * as React from 'react';
 import { View } from 'react-native';
-import Animated, {
-    ReduceMotion,
-    useAnimatedStyle,
-    withTiming,
-} from 'react-native-reanimated';
+import Animated, { ReduceMotion, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
 import { motion } from '@/shared/config/motion';
 import { cn } from '@/shared/lib/class-names/cn';
@@ -16,12 +12,7 @@ type ProgressProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
     indicatorClassName?: string;
 };
 
-function Progress({
-    value,
-    className,
-    indicatorClassName,
-    ...props
-}: ProgressProps) {
+function Progress({ value, className, indicatorClassName, ...props }: ProgressProps) {
     const percent = Math.min(100, Math.max(0, value ?? 0));
     const indicatorStyle = useAnimatedStyle(() => ({
         width: withTiming(`${percent}%`, {
@@ -40,10 +31,7 @@ function Progress({
                 {...props}
             >
                 <Animated.View
-                    className={cn(
-                        'bg-primary h-full rounded-full',
-                        indicatorClassName,
-                    )}
+                    className={cn('bg-primary h-full rounded-full', indicatorClassName)}
                     style={indicatorStyle}
                 />
             </View>

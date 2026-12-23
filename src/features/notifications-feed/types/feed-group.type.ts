@@ -2,7 +2,7 @@ import type { FeedNotification } from '@/shared/api/mock/notifications-feed/noti
 
 export type FeedRowItem = FeedNotification & { timeLabel: string };
 
-export type FeedGroup = {
+export interface FeedGroup {
     name: 'Today' | 'Earlier';
     items: FeedRowItem[];
-};
+}

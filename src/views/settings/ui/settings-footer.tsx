@@ -9,10 +9,7 @@ import { Text } from '@/shared/ui/text';
 const WORDMARK_HEIGHT = 20;
 
 export function SettingsFooter() {
-    const version = formatAppVersion(
-        Constants.expoConfig?.version,
-        Constants.nativeBuildVersion,
-    );
+    const version = formatAppVersion(Constants.expoConfig?.version, Constants.nativeBuildVersion);
 
     return (
         <View className="items-center gap-2.5 pt-3.5">

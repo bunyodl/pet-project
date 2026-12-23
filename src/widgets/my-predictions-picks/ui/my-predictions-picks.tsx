@@ -1,7 +1,7 @@
 import { FlashList } from '@shopify/flash-list';
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
 import { usePredictionSettings } from '@/features/prediction-settings';
@@ -17,15 +17,12 @@ import { PicksEmpty } from './picks-empty';
 import { PicksTabs } from './picks-tabs';
 import { ScorecardRow } from './scorecard-row';
 
-type MyPredictionsPicksProps = {
+interface MyPredictionsPicksProps {
     header: ReactNode;
     refetchHeader: () => Promise<unknown>;
-};
+}
 
-export function MyPredictionsPicks({
-    header,
-    refetchHeader,
-}: MyPredictionsPicksProps) {
+export function MyPredictionsPicks({ header, refetchHeader }: MyPredictionsPicksProps) {
     const router = useRouter();
     const picks = useMyPicks(refetchHeader);
     const predictSheet = usePredictSheet();
@@ -37,24 +34,18 @@ export function MyPredictionsPicks({
             <FlashList
                 data={picks.items}
                 keyExtractor={item => item.key}
+                getItemType={item => item.kind}
                 contentContainerClassName="pb-8"
                 ListHeaderComponent={
                     <View>
                         {header}
-                        <PicksTabs
-                            tab={picks.tab}
-                            tabs={picks.tabs}
-                            onChange={picks.setTab}
-                        />
+                        <PicksTabs tab={picks.tab} tabs={picks.tabs} onChange={picks.setTab} />
                     </View>
                 }
                 renderItem={({ item }) => (
                     <View className="px-4">
                         {item.kind === 'card' ? (
-                            <ScorecardRow
-                                card={item.card}
-                                eventName={item.eventName}
-                            />
+                            <ScorecardRow card={item.card} eventName={item.eventName} />
                         ) : (
                             <PickRow
                                 row={item.row}
@@ -63,22 +54,14 @@ export function MyPredictionsPicks({
                                         ? predictSheet.open({
                                               fightId: item.row.fightId,
                                           })
-                                        : router.push(
-                                              routes.fight(
-                                                  String(item.row.fightId),
-                                              ),
-                                          )
+                                        : router.push(routes.fight(String(item.row.fightId)))
                                 }
                             />
                         )}
                     </View>
                 )}
                 ListEmptyComponent={
-                    <PicksEmpty
-                        tab={picks.tab}
-                        status={picks.status}
-                        onRetry={picks.retry}
-                    />
+                    <PicksEmpty tab={picks.tab} status={picks.status} onRetry={picks.retry} />
                 }
                 ListFooterComponent={
                     picks.endReached?.isFetchingNextPage ? (
@@ -88,8 +71,14 @@ export function MyPredictionsPicks({
                     ) : null
                 }
                 {...endReached}
-                refreshing={picks.refreshing}
-                onRefresh={picks.onRefresh}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={picks.refreshing}
+                        onRefresh={picks.onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
+                    />
+                }
             />
             <PredictSheet {...predictSheet.sheetProps} settings={settings} />
         </>

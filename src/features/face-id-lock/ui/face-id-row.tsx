@@ -16,9 +16,7 @@ export function FaceIdRow({ kind }: { kind: BiometricKind }) {
         <View className="min-h-16 flex-row items-center gap-3 px-4 py-2.5">
             <View className="flex-1 gap-0.5">
                 <Text className="text-body-lg text-ink leading-5">{label}</Text>
-                <Text className="text-caption text-text-muted leading-4">
-                    {description}
-                </Text>
+                <Text className="text-caption text-text-muted leading-4">{description}</Text>
             </View>
             <Switch
                 checked={enabled}

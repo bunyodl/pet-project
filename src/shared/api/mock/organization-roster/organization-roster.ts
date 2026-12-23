@@ -1,17 +1,17 @@
-export type OrganizationChampion = {
+export interface OrganizationChampion {
     slug: string;
     name: string;
     division: string;
-};
+}
 
-export type OrganizationRosterFighter = {
+export interface OrganizationRosterFighter {
     slug: string;
     name: string;
-};
+}
 
-export type OrganizationRoster = {
+export interface OrganizationRoster {
     champions: OrganizationChampion[];
     roster: OrganizationRosterFighter[];
     fightersCount: number;
     citiesCount: number;
-};
+}

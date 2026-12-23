@@ -2,10 +2,7 @@ import type { QueryKey } from '@tanstack/react-query';
 
 import { eventQueryKeys, getEvents } from '@/entities/event';
 import { fighterQueryKeys, getFighters } from '@/entities/fighter';
-import {
-    getOrganizations,
-    organizationQueryKeys,
-} from '@/entities/organization';
+import { getOrganizations, organizationQueryKeys } from '@/entities/organization';
 
 import { unwrap } from '@/shared/api/unwrap';
 import {
@@ -36,18 +33,11 @@ interface UseInfiniteSearchOptions {
 interface SearchConfig<TParams, TResult extends SearchResult> {
     queryKey: (query: string) => QueryKey;
     toParams: (query: string) => TParams;
-    fetchPage: (
-        params: TParams & PaginationParams,
-    ) => Promise<InfiniteQueryPage<TResult>>;
+    fetchPage: (params: TParams & PaginationParams) => Promise<InfiniteQueryPage<TResult>>;
 }
 
 function useInfiniteSearch<TParams, TResult extends SearchResult>(
-    {
-        searchQuery,
-        enabled = true,
-        initialPageSize,
-        pageSize,
-    }: UseInfiniteSearchOptions,
+    { searchQuery, enabled = true, initialPageSize, pageSize }: UseInfiniteSearchOptions,
     config: SearchConfig<TParams, TResult>,
 ): UseInfiniteEntityQueryResult<TResult> {
     const query = searchQuery.trim();
@@ -67,10 +57,7 @@ const eventsSearch: SearchConfig<{ fullName: string }, EventSearchResult> = {
     queryKey: eventQueryKeys.search,
     toParams: fullName => ({ fullName }),
     fetchPage: async ({ fullName, limit, offset }) => {
-        const page = unwrap(
-            await getEvents({ fullName, limit, offset }),
-            'Failed to fetch events',
-        );
+        const page = unwrap(await getEvents({ fullName, limit, offset }), 'Failed to fetch events');
 
         return {
             data: page.events.map(toEventResult),
@@ -79,10 +66,7 @@ const eventsSearch: SearchConfig<{ fullName: string }, EventSearchResult> = {
     },
 };
 
-const fightersSearch: SearchConfig<
-    { name: string; nickname: string },
-    FighterSearchResult
-> = {
+const fightersSearch: SearchConfig<{ name: string; nickname: string }, FighterSearchResult> = {
     queryKey: fighterQueryKeys.search,
     toParams: query => ({ name: query, nickname: query }),
     fetchPage: async ({ name, nickname, limit, offset }) => {
@@ -98,24 +82,22 @@ const fightersSearch: SearchConfig<
     },
 };
 
-const organizationsSearch: SearchConfig<
-    { name: string; alias: string },
-    OrganizationSearchResult
-> = {
-    queryKey: organizationQueryKeys.search,
-    toParams: query => ({ name: query, alias: query }),
-    fetchPage: async ({ name, alias, limit, offset }) => {
-        const page = unwrap(
-            await getOrganizations({ name, alias, limit, offset }),
-            'Failed to fetch organizations',
-        );
+const organizationsSearch: SearchConfig<{ name: string; alias: string }, OrganizationSearchResult> =
+    {
+        queryKey: organizationQueryKeys.search,
+        toParams: query => ({ name: query, alias: query }),
+        fetchPage: async ({ name, alias, limit, offset }) => {
+            const page = unwrap(
+                await getOrganizations({ name, alias, limit, offset }),
+                'Failed to fetch organizations',
+            );
 
-        return {
-            data: page.organizations.map(toOrganizationResult),
-            totalCount: page.organizationsCount,
-        };
-    },
-};
+            return {
+                data: page.organizations.map(toOrganizationResult),
+                totalCount: page.organizationsCount,
+            };
+        },
+    };
 
 export const useInfiniteEvents = (options: UseInfiniteSearchOptions) =>
     useInfiniteSearch(options, eventsSearch);

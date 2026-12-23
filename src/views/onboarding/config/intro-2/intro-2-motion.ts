@@ -1,11 +1,11 @@
 import { cubicBezier } from 'react-native-reanimated';
 
-export type Intro2CardMotion = {
+export interface Intro2CardMotion {
     rotation: string;
     popDelayMs: number;
     floatMs: number;
     floatDelayMs: number;
-};
+}
 
 export const GRID_SIZE = 24;
 export const GRID_DOT_RADIUS = 1.3;

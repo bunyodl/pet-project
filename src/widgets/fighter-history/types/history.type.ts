@@ -4,7 +4,7 @@ export type HistoryFilter = 'all' | 'wins' | 'losses' | 'title';
 
 export type HistoryResult = 'W' | 'L' | 'D' | 'NC' | 'C' | null;
 
-export type HistoryRow = {
+export interface HistoryRow {
     id: number;
     result: HistoryResult;
     opponentName: string;
@@ -13,10 +13,10 @@ export type HistoryRow = {
     eventName: string;
     eventSlug: string;
     date: Date | null;
-};
+}
 
-export type HistoryYearGroup = {
+export interface HistoryYearGroup {
     key: string;
     label: string;
     rows: HistoryRow[];
-};
+}

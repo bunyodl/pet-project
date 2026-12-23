@@ -1,8 +1,4 @@
-import {
-    hashKey,
-    type QueryClient,
-    type QueryKey,
-} from '@tanstack/react-query';
+import { hashKey, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { act, cleanup, waitFor } from '@testing-library/react-native';
 
 import { SessionProvider } from '@/app-shell/providers/session-provider';
@@ -25,10 +21,7 @@ import { predictionQueryKeys } from '@/entities/prediction';
 import { authenticatedApiClient } from '@/shared/api/authenticated-api-client';
 import { defaultPredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings-data';
 import { readRoundCards } from '@/shared/api/mock/round-scoring/round-scoring-store';
-import {
-    QUERY_CACHE_STORAGE_KEY,
-    saveQueryCacheNow,
-} from '@/shared/lib/offline/query-persistence';
+import { QUERY_CACHE_STORAGE_KEY, saveQueryCacheNow } from '@/shared/lib/offline/query-persistence';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import { setSessionCookie } from '@/shared/lib/session/session-store';
@@ -74,14 +67,8 @@ const NOT_SAVED: Record<string, [QueryKey, unknown]> = {
     feed: [notificationsFeedKeys.feed(user.id), [{ id: 'n1', read: false }]],
 };
 const PUBLIC: [QueryKey, string][] = [
-    [
-        eventQueryKeys.detailsBySlug(EVENT_SLUG),
-        'event/get-event-details/scheduled-predictions',
-    ],
-    [
-        fighterQueryKeys.detail('khamzat-chimaev-76318'),
-        'fighter/get-fighter-details/many-records',
-    ],
+    [eventQueryKeys.detailsBySlug(EVENT_SLUG), 'event/get-event-details/scheduled-predictions'],
+    [fighterQueryKeys.detail('khamzat-chimaev-76318'), 'fighter/get-fighter-details/many-records'],
     [
         organizationQueryKeys.detail({
             organizationSlug: 'ultimate-fighting-championship-20',
@@ -92,22 +79,16 @@ const PUBLIC: [QueryKey, string][] = [
 const LOCAL_STORES: [string, string][] = [
     [`greyball.follow.${user.id}`, '{"fighters":[{"slug":"khamzat"}]}'],
     [`greyball.saved-events.${user.id}`, '[{"slug":"ufc-300"}]'],
-    [
-        `greyball.event-reminders.${user.id}`,
-        '{"ufc-300":{"notificationId":"n1"}}',
-    ],
+    [`greyball.event-reminders.${user.id}`, '{"ufc-300":{"notificationId":"n1"}}'],
     [`greyball.round-scoring.${user.id}`, '{"fight-1":[]}'],
     [`greyball.prediction-settings.${user.id}`, '{"confirmPicks":false}'],
 ];
 
-const rawSaved = async () =>
-    (await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY)) ?? '';
+const rawSaved = async () => (await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY)) ?? '';
 
 async function savedKeys(): Promise<string[]> {
     const { clientState } = JSON.parse(await rawSaved());
-    return clientState.queries.map(
-        (query: { queryHash: string }) => query.queryHash,
-    );
+    return clientState.queries.map((query: { queryHash: string }) => query.queryHash);
 }
 
 async function seedSignedIn(): Promise<QueryClient> {
@@ -132,10 +113,7 @@ async function seedSignedIn(): Promise<QueryClient> {
 }
 
 async function expectOnlyPublicLeft(client: QueryClient) {
-    const privateKeys = [
-        ...Object.values(PRIVATE),
-        ...Object.values(NOT_SAVED),
-    ];
+    const privateKeys = [...Object.values(PRIVATE), ...Object.values(NOT_SAVED)];
     for (const [key] of privateKeys) {
         expect(client.getQueryData(key)).toBeUndefined();
     }
@@ -158,9 +136,7 @@ async function expectLocalStoresKeptForTheirOwner() {
         expect(await readSavedEvents(stranger)).toEqual([]);
         expect(await readReminders(stranger)).toEqual({});
         expect(await readRoundCards(stranger)).toEqual({});
-        expect(await readPredictionSettings(stranger)).toEqual(
-            defaultPredictionSettings,
-        );
+        expect(await readPredictionSettings(stranger)).toEqual(defaultPredictionSettings);
     }
 }
 
@@ -175,19 +151,16 @@ describe('offline copy at session end', () => {
         const raw = await rawSaved();
 
         expect(raw).toContain(EVENT_SLUG);
-        expect(raw).not.toMatch(
-            /session_token|fake-token|"token"|cookie|password/i,
-        );
+        expect(raw).not.toMatch(/session_token|fake-token|"token"|cookie|password/i);
         client.clear();
     });
 
     it('sign-out removes private data from memory and the saved copy at once', async () => {
         mockApi().on('POST', '/auth/sign-out', { json: { success: true } });
         const client = await seedSignedIn();
-        const { result } = await renderHookWithProviders(
-            () => useLogoutMutation(),
-            { queryClient: client },
-        );
+        const { result } = await renderHookWithProviders(() => useLogoutMutation(), {
+            queryClient: client,
+        });
 
         await act(() => result.current.mutateAsync());
 
@@ -205,21 +178,13 @@ describe('offline copy at session end', () => {
             .on(
                 'GET',
                 '/predictions/me/profile',
-                jsonFixture(
-                    'prediction/get-predictions-me-profile/error-signed-out',
-                ),
+                jsonFixture('prediction/get-predictions-me-profile/error-signed-out'),
             )
             .on('GET', '/auth/get-session', { json: null });
 
-        await act(() =>
-            authenticatedApiClient('/predictions/me/profile').catch(
-                () => undefined,
-            ),
-        );
+        await act(() => authenticatedApiClient('/predictions/me/profile').catch(() => undefined));
 
-        await waitFor(() =>
-            expect(client.getQueryData(userQueryKeys.me())).toBeNull(),
-        );
+        await waitFor(() => expect(client.getQueryData(userQueryKeys.me())).toBeNull());
         await waitFor(async () => expectOnlyPublicLeft(client));
         await expectLocalStoresKeptForTheirOwner();
         client.clear();

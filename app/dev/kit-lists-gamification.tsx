@@ -8,11 +8,7 @@ import { ListRow } from '@/shared/ui/list-row';
 import { OrgMark } from '@/shared/ui/org-mark';
 import { Pill } from '@/shared/ui/pill';
 import { Progress } from '@/shared/ui/progress';
-import {
-    SettingsGroup,
-    SettingsRow,
-    SettingsStatus,
-} from '@/shared/ui/settings-group';
+import { SettingsGroup, SettingsRow, SettingsStatus } from '@/shared/ui/settings-group';
 import { StoryProgress, StoryTapZones } from '@/shared/ui/story-progress';
 import { Switch } from '@/shared/ui/switch';
 import { Text } from '@/shared/ui/text';
@@ -69,9 +65,7 @@ function Lists() {
             <ListRow
                 variant="event"
                 href="/dev"
-                leading={
-                    <View className="bg-navy greyball-border h-21 w-16 rounded-none" />
-                }
+                leading={<View className="bg-navy greyball-border h-21 w-16 rounded-none" />}
                 eyebrow="Sat, Dec 5 · 7:00 PM"
                 title="Gut Check 42"
                 meta="Gut Check · MMA · Dallas, TX"
@@ -94,11 +88,7 @@ function Settings() {
                 <SettingsRow
                     label="Face ID"
                     trailing={
-                        <Switch
-                            checked={faceId}
-                            onCheckedChange={setFaceId}
-                            aria-label="Face ID"
-                        />
+                        <Switch checked={faceId} onCheckedChange={setFaceId} aria-label="Face ID" />
                     }
                 />
                 <SettingsRow
@@ -133,11 +123,7 @@ function Gamification() {
                 </View>
             </Section>
             <Section title="XP bar">
-                <XpBar
-                    value={72}
-                    label="Contender · 4,820 XP"
-                    remaining="1,880 XP to Challenger"
-                />
+                <XpBar value={72} label="Contender · 4,820 XP" remaining="1,880 XP to Challenger" />
                 <Progress value={0} />
                 <Progress value={40} />
                 <Progress value={100} />
@@ -161,22 +147,14 @@ function Story() {
                 onRelease={() => setPaused(false)}
                 className="bg-navy gap-3 rounded-2xl p-3.5"
             >
-                <StoryProgress
-                    count={SLIDES}
-                    index={index}
-                    paused={paused}
-                    onFinish={next}
-                />
+                <StoryProgress count={SLIDES} index={index} paused={paused} onFinish={next} />
                 <View className="h-40 items-center justify-center">
                     <Text className="text-on-dark text-body-sm">
                         {`Slide ${index + 1} of ${SLIDES}${paused ? ' · paused' : ''}`}
                     </Text>
                 </View>
             </StoryTapZones>
-            <Button
-                variant="outline"
-                onPress={() => setPaused(value => !value)}
-            >
+            <Button variant="outline" onPress={() => setPaused(value => !value)}>
                 {paused ? 'Resume' : 'Pause'}
             </Button>
         </Section>

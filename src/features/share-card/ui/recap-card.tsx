@@ -10,9 +10,7 @@ export function RecapCard({ data }: { data: RecapShareData }) {
     return (
         <NavyStoryFrame caption="Fight-Night Recap">
             <View className="flex-1 justify-center gap-7">
-                <Text className="text-display text-on-dark font-bold">
-                    {data.eventName}
-                </Text>
+                <Text className="text-display text-on-dark font-bold">{data.eventName}</Text>
                 <View className="gap-2">
                     <Text className="font-display text-number-xl text-on-dark">
                         {`${String(data.right)}/${String(data.total)}`}

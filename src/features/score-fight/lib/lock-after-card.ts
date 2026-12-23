@@ -8,6 +8,8 @@ export function lockAfterCard(
     fightId: number,
     card: AfterFightCard,
 ): AfterFightCards {
-    if (cards[String(fightId)]) throw new Error(CARD_LOCKED_MESSAGE);
+    if (cards[String(fightId)]) {
+        throw new Error(CARD_LOCKED_MESSAGE);
+    }
     return { ...cards, [fightId]: card };
 }

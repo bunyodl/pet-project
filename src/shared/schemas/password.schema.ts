@@ -14,10 +14,7 @@ export interface PasswordRule {
 }
 
 function hasLetterAndDigit(password: string) {
-    return (
-        PASSWORD_PATTERN_LETTER.test(password) &&
-        PASSWORD_PATTERN_DIGIT.test(password)
-    );
+    return PASSWORD_PATTERN_LETTER.test(password) && PASSWORD_PATTERN_DIGIT.test(password);
 }
 
 export const passwordRules: PasswordRule[] = [
@@ -43,8 +40,7 @@ export const longOrSymbolRule: PasswordRule = {
     id: 'long-or-symbol',
     label: 'At least 12 characters or a symbol',
     validate: password =>
-        password.length >= LONG_PASSWORD_LENGTH ||
-        PASSWORD_PATTERN_SYMBOL.test(password),
+        password.length >= LONG_PASSWORD_LENGTH || PASSWORD_PATTERN_SYMBOL.test(password),
 };
 
 export const passwordSchema = z

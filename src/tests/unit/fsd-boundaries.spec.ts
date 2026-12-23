@@ -22,18 +22,15 @@ const fixtures: Record<string, string> = {
     'src/shared/lib/uses-entity.ts': "import { x } from '@/entities/x';",
     'src/features/a/deep-api.ts': "import { x } from '@/entities/x/api/y';",
     'src/features/a/deep-model.ts': "import { x } from '@/entities/x/model/y';",
-    'src/features/a/deep-config.ts':
-        "import { x } from '@/entities/x/config/y';",
+    'src/features/a/deep-config.ts': "import { x } from '@/entities/x/config/y';",
     'src/features/a/deep-types.ts': "import { x } from '@/entities/x/types/y';",
     'src/features/a/barrel-import.ts': "import { x } from '@/entities/x';",
     'src/widgets/a/deep-feature.ts': "import { x } from '@/features/x/ui/y';",
     'src/widgets/a/barrel-feature.ts': "import { x } from '@/features/x';",
     'src/views/a/deep-widget.ts': "import { x } from '@/widgets/x/model/y';",
     'src/views/a/barrel-widget.ts': "import { x } from '@/widgets/x';",
-    'src/views/a/group-widget-root.ts':
-        "import { x } from '@/widgets/prediction/event-list';",
-    'src/views/a/group-widget-deep.ts':
-        "import { x } from '@/widgets/prediction/event-list/ui/y';",
+    'src/views/a/group-widget-root.ts': "import { x } from '@/widgets/prediction/event-list';",
+    'src/views/a/group-widget-deep.ts': "import { x } from '@/widgets/prediction/event-list/ui/y';",
     'app/deep-view.ts': "import { x } from '@/views/x/ui/y';",
     'app/barrel-view.ts': "import { x } from '@/views/x';",
     'app/group-view-root.ts': "import { x } from '@/views/auth/sign-in';",
@@ -41,11 +38,11 @@ const fixtures: Record<string, string> = {
     'src/app-shell/a/deep-entity.ts': "import { x } from '@/entities/x/lib/y';",
 };
 
-type Diagnostic = {
+interface Diagnostic {
     category: string;
     severity: string;
     location?: { path?: unknown };
-};
+}
 
 let dir: string;
 // Files with a Feature-Sliced import *error*.
@@ -53,16 +50,10 @@ let restricted: string[];
 
 beforeAll(() => {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fsd-boundaries-'));
-    fs.copyFileSync(
-        path.join(repoRoot, 'biome.json'),
-        path.join(dir, 'biome.json'),
-    );
+    fs.copyFileSync(path.join(repoRoot, 'biome.json'), path.join(dir, 'biome.json'));
     for (const [file, importLine] of Object.entries(fixtures)) {
         fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
-        fs.writeFileSync(
-            path.join(dir, file),
-            `${importLine}\n\nexport const y = x;\n`,
-        );
+        fs.writeFileSync(path.join(dir, file), `${importLine}\n\nexport const y = x;\n`);
     }
 
     const result = spawnSync(
@@ -72,11 +63,7 @@ beforeAll(() => {
     );
     const report: { diagnostics: Diagnostic[] } = JSON.parse(result.stdout);
     restricted = report.diagnostics
-        .filter(
-            d =>
-                d.category === 'lint/style/noRestrictedImports' &&
-                d.severity === 'error',
-        )
+        .filter(d => d.category === 'lint/style/noRestrictedImports' && d.severity === 'error')
         .map(d => String(d.location?.path).replaceAll('\\', '/'));
 }, 60_000);
 

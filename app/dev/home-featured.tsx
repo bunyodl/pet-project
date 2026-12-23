@@ -55,9 +55,7 @@ export default function HomeFeaturedDev() {
                 ) : null}
                 {stage === 'loading' ? <FeaturedEventLoading /> : null}
                 {stage === 'empty' ? <FeaturedEventEmpty /> : null}
-                {stage === 'error' ? (
-                    <FeaturedEventError onRetry={() => undefined} />
-                ) : null}
+                {stage === 'error' ? <FeaturedEventError onRetry={() => undefined} /> : null}
             </View>
         </ScrollView>
     );

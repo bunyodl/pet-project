@@ -7,17 +7,13 @@ const POSITION_LABELS: Record<string, string> = {
     'Co-Main Event': 'Co-Main',
 };
 
-type BuildTagLineParams = {
+interface BuildTagLineParams {
     fight: FightRecord;
     eventName: string | undefined;
     cardType: string | null | undefined;
-};
+}
 
-export function buildTagLine({
-    fight,
-    eventName,
-    cardType,
-}: BuildTagLineParams) {
+export function buildTagLine({ fight, eventName, cardType }: BuildTagLineParams) {
     return [
         POSITION_LABELS[cardType ?? fight.type ?? ''],
         fight.isForTitle ? 'Title Fight' : null,

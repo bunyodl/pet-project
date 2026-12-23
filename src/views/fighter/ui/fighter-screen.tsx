@@ -18,10 +18,10 @@ import { pickMainRecord } from '../lib/pick-main-record';
 import { useFighterTab } from '../model/hooks/use-fighter-tab';
 import { FighterTabs } from './fighter-tabs';
 
-type FighterScreenProps = {
+interface FighterScreenProps {
     details: FighterDetailsResponse;
     refetch: () => Promise<unknown>;
-};
+}
 
 export function FighterScreen({ details, refetch }: FighterScreenProps) {
     const { fighterProfile, fightingRecords } = details;
@@ -43,28 +43,19 @@ export function FighterScreen({ details, refetch }: FighterScreenProps) {
                     <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
+                        tintColorClassName="accent-primary"
+                        colorsClassName="accent-primary"
                     />
                 }
             >
-                <FighterHero
-                    profile={fighterProfile}
-                    record={record}
-                    guard={guard}
-                />
+                <FighterHero profile={fighterProfile} record={record} guard={guard} />
                 <FighterRecordCard record={record} />
                 <FighterTabs
                     tab={tab}
                     onTabChange={setTab}
                     panels={{
-                        overview: (
-                            <FighterOverview
-                                details={details}
-                                record={record}
-                            />
-                        ),
-                        fights: (
-                            <FighterHistory details={details} record={record} />
-                        ),
+                        overview: <FighterOverview details={details} record={record} />,
+                        fights: <FighterHistory details={details} record={record} />,
                         stats: <FighterStats record={record} />,
                     }}
                 />

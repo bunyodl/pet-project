@@ -2,21 +2,14 @@ import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fightin
 
 type StatKey = Extract<
     keyof FightingRecordDetailsResponse,
-    | 'slpm'
-    | 'sapm'
-    | 'strAcc'
-    | 'strDef'
-    | 'tdAvg'
-    | 'tdAcc'
-    | 'tdDef'
-    | 'subAvg'
+    'slpm' | 'sapm' | 'strAcc' | 'strDef' | 'tdAvg' | 'tdAcc' | 'tdDef' | 'subAvg'
 >;
 
-export type StatTileConfig = {
+export interface StatTileConfig {
     key: StatKey;
     label: string;
     kind: 'rate' | 'percent';
-};
+}
 
 export const STAT_GROUPS: readonly {
     title: string;

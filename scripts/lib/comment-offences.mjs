@@ -11,8 +11,7 @@ export const HINTS = {
     'web-prod': 'code never compares itself to web or prod',
     banner: 'no section banners',
     'jsdoc-tag': '@param, @returns, @example and @deprecated are never used',
-    'barrel-comment':
-        'an index.ts holds exports only, plus a doc comment that defines the API',
+    'barrel-comment': 'an index.ts holds exports only, plus a doc comment that defines the API',
     'type-file-comment': 'a *.type.ts or api/contracts file holds no comments',
     'commented-out-code': 'delete commented-out code',
 };
@@ -60,9 +59,7 @@ function offencesOfBlock(file, block) {
     }
     if (
         block.lines.some(
-            ({ text: line }) =>
-                BANNER_WORD.test(line) ||
-                (line !== '' && BANNER_RULE.test(line)),
+            ({ text: line }) => BANNER_WORD.test(line) || (line !== '' && BANNER_RULE.test(line)),
         )
     ) {
         here('banner');
@@ -76,10 +73,7 @@ function offencesOfBlock(file, block) {
     if (isTypeFile(file) && !block.license) {
         here('type-file-comment');
     }
-    if (
-        block.form === 'line' &&
-        block.lines.some(({ text: line }) => /[;{}]$/.test(line))
-    ) {
+    if (block.form === 'line' && block.lines.some(({ text: line }) => /[;{}]$/.test(line))) {
         here('commented-out-code');
     }
     return found;

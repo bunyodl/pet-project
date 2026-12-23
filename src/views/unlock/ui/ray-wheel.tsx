@@ -37,9 +37,7 @@ export function RayWheel() {
                         key={angle}
                         points={RAY_POINTS}
                         fill={fill}
-                        fillOpacity={
-                            index % 2 ? RAYS.opacity.odd : RAYS.opacity.even
-                        }
+                        fillOpacity={index % 2 ? RAYS.opacity.odd : RAYS.opacity.even}
                         transform={`rotate(${String(angle)} ${String(CENTER)} ${String(CENTER)})`}
                     />
                 ))}

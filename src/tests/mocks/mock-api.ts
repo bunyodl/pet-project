@@ -85,10 +85,7 @@ function requestMethod(input: RequestInfo | URL, init?: RequestInit): string {
 }
 
 /** `GET https://…`, for error messages. */
-export function describeRequest(
-    input: RequestInfo | URL,
-    init?: RequestInit,
-): string {
+export function describeRequest(input: RequestInfo | URL, init?: RequestInit): string {
     return `${requestMethod(input, init)} ${requestUrl(input)}`;
 }
 
@@ -123,13 +120,8 @@ function describeRoutes(routes: Route[]): string {
         .join(', ');
 }
 
-async function readBody(
-    input: RequestInfo | URL,
-    init: RequestInit | undefined,
-): Promise<unknown> {
-    const raw =
-        init?.body ??
-        (isRequest(input) && input.body ? await input.clone().text() : null);
+async function readBody(input: RequestInfo | URL, init: RequestInit | undefined): Promise<unknown> {
+    const raw = init?.body ?? (isRequest(input) && input.body ? await input.clone().text() : null);
     if (typeof raw !== 'string') {
         return raw ?? undefined;
     }
@@ -157,10 +149,7 @@ function toResponse(reply: MockResponse): Response {
     return new Response(body, { status: reply.status ?? 200, headers });
 }
 
-async function resolveReply(
-    reply: MockReply,
-    call: MockApiCall,
-): Promise<Response> {
+async function resolveReply(reply: MockReply, call: MockApiCall): Promise<Response> {
     const value = typeof reply === 'function' ? await reply(call) : reply;
     if (typeof value === 'function') {
         return resolveReply(value, call);
@@ -180,8 +169,7 @@ function createFakeFetch(state: NonNullable<typeof active>): typeof fetch {
         const routes = `Registered routes: ${describeRoutes(state.routes)}`;
         const onApi =
             url.origin === base.origin &&
-            (url.pathname === basePath ||
-                url.pathname.startsWith(`${basePath}/`));
+            (url.pathname === basePath || url.pathname.startsWith(`${basePath}/`));
         if (!onApi) {
             throw new Error(
                 `mockApi: ${method} ${url.href} is not on the API host ` +
@@ -192,9 +180,7 @@ function createFakeFetch(state: NonNullable<typeof active>): typeof fetch {
             method,
             url,
             path: url.pathname.slice(basePath.length),
-            headers: new Headers(
-                init?.headers ?? (isRequest(input) ? input.headers : {}),
-            ),
+            headers: new Headers(init?.headers ?? (isRequest(input) ? input.headers : {})),
             body: await readBody(input, init),
             init,
         };
@@ -206,9 +192,7 @@ function createFakeFetch(state: NonNullable<typeof active>): typeof fetch {
                 queryMatches(candidate, url),
         );
         if (!route) {
-            throw new Error(
-                `mockApi: no route for ${method} ${url.href}. ${routes}`,
-            );
+            throw new Error(`mockApi: no route for ${method} ${url.href}. ${routes}`);
         }
         return resolveReply(route.reply, call);
     };
@@ -239,9 +223,7 @@ export function mockApi(): MockApi {
             return state.calls;
         },
         callsTo(method, path) {
-            return state.calls.filter(
-                call => call.method === method && samePath(path, call.path),
-            );
+            return state.calls.filter(call => call.method === method && samePath(path, call.path));
         },
     };
     return api;
@@ -261,10 +243,7 @@ export function jsonFixture(id: string, status?: number): MockResponse {
         return { status: json.code, json };
     }
     if (id.split('/').pop()?.startsWith('error-')) {
-        throw new Error(
-            `jsonFixture("${id}"): the body has no envelope; ` +
-                'pass its recorded status',
-        );
+        throw new Error(`jsonFixture("${id}"): the body has no envelope; pass its recorded status`);
     }
     return { status: 200, json };
 }

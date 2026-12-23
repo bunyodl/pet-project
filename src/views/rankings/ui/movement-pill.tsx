@@ -32,10 +32,7 @@ export function MovementPill({ movement }: { movement: RankMovement }) {
         >
             <Text
                 aria-label={spoken}
-                className={cn(
-                    'text-micro font-bold',
-                    TEXT_TONES[movement.kind],
-                )}
+                className={cn('text-micro font-bold', TEXT_TONES[movement.kind])}
             >
                 {label}
             </Text>

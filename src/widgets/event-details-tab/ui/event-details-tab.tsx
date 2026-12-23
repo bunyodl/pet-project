@@ -28,15 +28,8 @@ export function EventDetailsTab({ event }: { event: EventDetailsResponse }) {
     return (
         <View className="gap-6.5 px-4 pt-6 pb-10">
             {start ? <EventScheduleSection start={start} /> : null}
-            {event.mediaLinks.length > 0 ? (
-                <EventWatchSection links={event.mediaLinks} />
-            ) : null}
-            {hasVenue ? (
-                <EventVenueSection
-                    venue={event.venue}
-                    location={event.location}
-                />
-            ) : null}
+            {event.mediaLinks.length > 0 ? <EventWatchSection links={event.mediaLinks} /> : null}
+            {hasVenue ? <EventVenueSection venue={event.venue} location={event.location} /> : null}
         </View>
     );
 }

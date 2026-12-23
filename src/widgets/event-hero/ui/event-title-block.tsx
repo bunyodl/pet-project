@@ -15,18 +15,11 @@ export function EventTitleBlock({ event }: { event: EventDetailsResponse }) {
 
     return (
         <>
-            <Typography
-                variant="page-title"
-                role="heading"
-                aria-level={1}
-                className="text-ink"
-            >
+            <Typography variant="page-title" role="heading" aria-level={1} className="text-ink">
                 {event.fullName}
             </Typography>
             <View className="gap-2.5">
-                {calendar ? (
-                    <EventMetaLine icon={Clock} text={calendar} />
-                ) : null}
+                {calendar ? <EventMetaLine icon={Clock} text={calendar} /> : null}
                 {place ? <EventMetaLine icon={MapPin} text={place} /> : null}
             </View>
         </>

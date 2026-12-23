@@ -12,7 +12,10 @@ import { NET_XP_CLASS, POP } from '../config/recap-motion';
 import type { Recap } from '../lib/build-recap';
 import { MotionIn } from './motion-in';
 
-type RecapHeroProps = { recap: Recap; onClose: () => void };
+interface RecapHeroProps {
+    recap: Recap;
+    onClose: () => void;
+}
 
 export function RecapHero({ recap, onClose }: RecapHeroProps) {
     return (
@@ -24,12 +27,7 @@ export function RecapHero({ recap, onClose }: RecapHeroProps) {
                 <Text className="text-label-caps text-on-dark-muted font-semibold tracking-[1px] uppercase">
                     Fight-Night Recap
                 </Text>
-                <IconButton
-                    icon={X}
-                    label="Close"
-                    variant="dark"
-                    onPress={onClose}
-                />
+                <IconButton icon={X} label="Close" variant="dark" onPress={onClose} />
             </View>
             <Text
                 role="heading"
@@ -49,9 +47,7 @@ export function RecapHero({ recap, onClose }: RecapHeroProps) {
                             {recap.score}
                         </Text>
                     </MotionIn>
-                    <Text className="text-body-sm text-on-dark-muted">
-                        {recap.scoreCaption}
-                    </Text>
+                    <Text className="text-body-sm text-on-dark-muted">{recap.scoreCaption}</Text>
                 </View>
                 <View className="items-end">
                     <MotionIn
@@ -63,9 +59,7 @@ export function RecapHero({ recap, onClose }: RecapHeroProps) {
                             {formatXpDelta(recap.breakdown.net)}
                         </Text>
                     </MotionIn>
-                    <Text className="text-body-sm text-on-dark-muted">
-                        net tonight
-                    </Text>
+                    <Text className="text-body-sm text-on-dark-muted">net tonight</Text>
                 </View>
             </View>
         </View>

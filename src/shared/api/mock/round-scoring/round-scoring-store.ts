@@ -15,10 +15,7 @@ export async function readRoundCards(scope: string): Promise<RoundCards> {
     return isRoundCards(stored) ? stored : {};
 }
 
-export function writeRoundCards(
-    scope: string,
-    cards: RoundCards,
-): Promise<void> {
+export function writeRoundCards(scope: string, cards: RoundCards): Promise<void> {
     return queryCacheStorage.setItem(KEY_PREFIX + scope, JSON.stringify(cards));
 }
 

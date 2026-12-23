@@ -3,10 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ArrowLeft } from 'lucide-react-native';
 import { View } from 'react-native';
 
-import {
-    BODY_TEXT_CLASS,
-    RISE_DELAYS_MS,
-} from '@/views/onboarding/config/shared/onboarding-style';
+import { BODY_TEXT_CLASS, RISE_DELAYS_MS } from '@/views/onboarding/config/shared/onboarding-style';
 import { Intro2Hero } from '@/views/onboarding/ui/intro-2/intro-2-hero';
 import { ProgressDots } from '@/views/onboarding/ui/shared/progress-dots';
 import { RiseIn } from '@/views/onboarding/ui/shared/rise-in';
@@ -24,18 +21,14 @@ export function Intro2View() {
             <View className="flex-1 px-6 pt-8 pb-11">
                 <ProgressDots step={2} total={3} />
                 <RiseIn delayMs={RISE_DELAYS_MS.title} className="mt-6">
-                    <Text
-                        role="heading"
-                        aria-level={1}
-                        className="text-display font-bold"
-                    >
+                    <Text role="heading" aria-level={1} className="text-display font-bold">
                         Explore Combat Sports
                     </Text>
                 </RiseIn>
                 <RiseIn delayMs={RISE_DELAYS_MS.body} className="mt-3">
                     <Text className={BODY_TEXT_CLASS}>
-                        Discover events near you, dig into fighter records and
-                        stats, and catch every result.
+                        Discover events near you, dig into fighter records and stats, and catch
+                        every result.
                     </Text>
                 </RiseIn>
                 <View className="mt-auto flex-row gap-2.5">

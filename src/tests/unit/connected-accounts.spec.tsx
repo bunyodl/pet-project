@@ -34,9 +34,7 @@ describe('ConnectedAccounts', () => {
     });
 
     describe('flag on', () => {
-        beforeEach(() =>
-            jest.replaceProperty(enabledFeatures, 'googleSignIn', true),
-        );
+        beforeEach(() => jest.replaceProperty(enabledFeatures, 'googleSignIn', true));
 
         it('disconnects Google and loads the accounts again', async () => {
             const api = mockGoogleLinked().on('POST', '/auth/unlink-account', {
@@ -49,14 +47,10 @@ describe('ConnectedAccounts', () => {
             expect(await screen.findByText('Connected')).toBeTruthy();
             await fireEvent.press(screen.getByText('Disconnect'));
 
-            await waitFor(() =>
-                expect(api.callsTo('GET', '/auth/list-accounts')).toHaveLength(
-                    2,
-                ),
-            );
-            expect(
-                api.callsTo('POST', '/auth/unlink-account')[0]?.body,
-            ).toEqual({ accountId: 'fake-account-google' });
+            await waitFor(() => expect(api.callsTo('GET', '/auth/list-accounts')).toHaveLength(2));
+            expect(api.callsTo('POST', '/auth/unlink-account')[0]?.body).toEqual({
+                accountId: 'fake-account-google',
+            });
         });
 
         it('shows the reason when the last sign-in way cannot go', async () => {

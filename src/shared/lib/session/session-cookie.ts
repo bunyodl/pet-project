@@ -27,10 +27,14 @@ export function readSessionCookieChange(headers: Headers): SessionCookieChange {
     for (const setCookie of setCookieValues(headers)) {
         const [pair = '', ...attributes] = setCookie.split(';');
         const separator = pair.indexOf('=');
-        if (separator < 0) continue;
+        if (separator < 0) {
+            continue;
+        }
 
         const name = pair.slice(0, separator).trim();
-        if (name !== SESSION_COOKIE_NAME) continue;
+        if (name !== SESSION_COOKIE_NAME) {
+            continue;
+        }
 
         const value = pair.slice(separator + 1).trim();
         const maxAge = attributes

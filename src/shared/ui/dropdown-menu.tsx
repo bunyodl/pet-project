@@ -1,12 +1,6 @@
 import * as DropdownMenuPrimitive from '@rn-primitives/dropdown-menu';
 import * as React from 'react';
-import {
-    Platform,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    View,
-} from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
 import { cn } from '@/shared/lib/class-names/cn';
@@ -14,11 +8,7 @@ import { FullWindowOverlay } from '@/shared/ui/dialog';
 import { Icon } from '@/shared/ui/icon';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
 import { useFloatingFit } from '@/shared/ui/popover';
-import {
-    IconClassContext,
-    TextClassContext,
-    wrapTextChildren,
-} from '@/shared/ui/text';
+import { IconClassContext, TextClassContext, wrapTextChildren } from '@/shared/ui/text';
 
 // Based on React Native Reusables' Uniwind dropdown menu: only the parts the
 // phone layout uses (no label, checkbox / radio items, shortcut, sub-menus).
@@ -41,16 +31,10 @@ function DropdownMenuContent({
     children,
     ...props
 }: DropdownMenuContentProps) {
-    const { triggerPosition, contentLayout } =
-        DropdownMenuPrimitive.useRootContext() as Partial<
-            ReturnType<typeof DropdownMenuPrimitive.useRootContext>
-        >;
-    const fit = useFloatingFit(
-        triggerPosition,
-        contentLayout,
-        side,
-        sideOffset,
-    );
+    const { triggerPosition, contentLayout } = DropdownMenuPrimitive.useRootContext() as Partial<
+        ReturnType<typeof DropdownMenuPrimitive.useRootContext>
+    >;
+    const fit = useFloatingFit(triggerPosition, contentLayout, side, sideOffset);
 
     return (
         <DropdownMenuPrimitive.Portal hostName={portalHost}>
@@ -105,9 +89,7 @@ function DropdownMenuContent({
 function colourIcons(children: React.ReactNode, iconClass: string) {
     return React.Children.map(children, child =>
         React.isValidElement(child) && child.type === Icon ? (
-            <TextClassContext.Provider value={iconClass}>
-                {child}
-            </TextClassContext.Provider>
+            <TextClassContext.Provider value={iconClass}>{child}</TextClassContext.Provider>
         ) : (
             child
         ),
@@ -136,10 +118,7 @@ function DropdownMenuItem({
     ...props
 }: DropdownMenuItemProps) {
     const destructive = variant === 'destructive';
-    const iconClass = cn(
-        'size-4',
-        destructive ? 'text-destructive' : 'text-muted-foreground',
-    );
+    const iconClass = cn('size-4', destructive ? 'text-destructive' : 'text-muted-foreground');
 
     return (
         <TextClassContext.Provider
@@ -178,10 +157,9 @@ function DropdownMenuItem({
 function DropdownMenuSeparator({
     className,
     ...props
-}: Omit<
-    React.ComponentProps<typeof DropdownMenuPrimitive.Separator>,
-    'asChild'
-> & { className?: string }) {
+}: Omit<React.ComponentProps<typeof DropdownMenuPrimitive.Separator>, 'asChild'> & {
+    className?: string;
+}) {
     return (
         <DropdownMenuPrimitive.Separator asChild {...props}>
             <View className={cn('bg-border -mx-1 my-1 h-px', className)} />

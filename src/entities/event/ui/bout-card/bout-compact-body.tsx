@@ -6,14 +6,14 @@ import { Text } from '@/shared/ui/text';
 import type { BoutFighter } from './bout-fighter';
 import { BoutPredictButton } from './bout-predict-button';
 
-type BoutCompactBodyProps = {
+interface BoutCompactBodyProps {
     label: string;
     fighterA: BoutFighter;
     fighterB: BoutFighter;
     predictLabel?: string;
     onPredict?: () => void;
     cancelled?: boolean;
-};
+}
 
 function BoutCompactBody({
     label,
@@ -30,34 +30,20 @@ function BoutCompactBody({
 
     return (
         <>
-            <Text className="text-micro text-text-muted text-center font-semibold">
-                {label}
-            </Text>
+            <Text className="text-micro text-text-muted text-center font-semibold">{label}</Text>
             <View className="flex-row items-center justify-between gap-2">
                 <View className="min-w-0 flex-1">
                     <Text className={nameClass}>{fighterA.name}</Text>
-                    <Text className="text-micro text-text-muted">
-                        {fighterA.record}
-                    </Text>
+                    <Text className="text-micro text-text-muted">{fighterA.record}</Text>
                 </View>
-                <Text className="text-caption text-text-muted font-semibold">
-                    VS
-                </Text>
+                <Text className="text-caption text-text-muted font-semibold">VS</Text>
                 <View className="min-w-0 flex-1 items-end">
-                    <Text className={cn(nameClass, 'text-right')}>
-                        {fighterB.name}
-                    </Text>
-                    <Text className="text-micro text-text-muted">
-                        {fighterB.record}
-                    </Text>
+                    <Text className={cn(nameClass, 'text-right')}>{fighterB.name}</Text>
+                    <Text className="text-micro text-text-muted">{fighterB.record}</Text>
                 </View>
             </View>
             {predictLabel ? (
-                <BoutPredictButton
-                    outline
-                    label={predictLabel}
-                    onPress={onPredict}
-                />
+                <BoutPredictButton outline label={predictLabel} onPress={onPredict} />
             ) : null}
         </>
     );

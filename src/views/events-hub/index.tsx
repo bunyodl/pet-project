@@ -32,11 +32,7 @@ export function EventsHubPage() {
                         onPress={() => router.push(routes.search)}
                     />
                 </FeatureGate>
-                <HubTabs
-                    value={hub.tab}
-                    onChange={hub.setTab}
-                    liveNow={hub.liveNow}
-                />
+                <HubTabs value={hub.tab} onChange={hub.setTab} liveNow={hub.liveNow} />
                 <View className="mt-3.5">
                     <FilterChips
                         options={CATEGORY_OPTIONS}

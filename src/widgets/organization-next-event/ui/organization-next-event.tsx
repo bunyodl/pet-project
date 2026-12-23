@@ -10,22 +10,19 @@ import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
 
 import { NOW_STEP_MS } from '../config/next-event-config';
-import {
-    formatDaysAway,
-    formatNextEventLine,
-} from '../lib/format-next-event-line';
+import { formatDaysAway, formatNextEventLine } from '../lib/format-next-event-line';
 import { pickNextEvent } from '../lib/pick-next-event';
 
-type OrganizationNextEventProps = {
+interface OrganizationNextEventProps {
     scheduled: OrganizationEventResponse[];
-};
+}
 
-export function OrganizationNextEvent({
-    scheduled,
-}: OrganizationNextEventProps) {
+export function OrganizationNextEvent({ scheduled }: OrganizationNextEventProps) {
     const now = useNow(NOW_STEP_MS);
     const next = pickNextEvent(scheduled, now);
-    if (!next) return null;
+    if (!next) {
+        return null;
+    }
 
     const { event, start, daysAway } = next;
     const title = event.title ?? event.name;
@@ -57,10 +54,7 @@ export function OrganizationNextEvent({
                                 {title}
                             </Text>
                             {line ? (
-                                <Text
-                                    numberOfLines={1}
-                                    className="text-caption text-on-dark-muted"
-                                >
+                                <Text numberOfLines={1} className="text-caption text-on-dark-muted">
                                     {line}
                                 </Text>
                             ) : null}

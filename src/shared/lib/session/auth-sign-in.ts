@@ -9,21 +9,13 @@ interface SignInData {
     url?: string | null;
 }
 
-async function signIn(
-    path: string,
-    body: Record<string, string>,
-    options?: CallOptions,
-) {
+async function signIn(path: string, body: Record<string, string>, options?: CallOptions) {
     return withoutToken(await authPost<SignInData>(path, body, options));
 }
 
 export const signInWith = {
-    email: (
-        input: { email: string; password: string },
-        options?: CallOptions,
-    ) => signIn('/sign-in/email', input, options),
-    username: (
-        input: { username: string; password: string },
-        options?: CallOptions,
-    ) => signIn('/sign-in/username', input, options),
+    email: (input: { email: string; password: string }, options?: CallOptions) =>
+        signIn('/sign-in/email', input, options),
+    username: (input: { username: string; password: string }, options?: CallOptions) =>
+        signIn('/sign-in/username', input, options),
 };

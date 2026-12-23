@@ -9,11 +9,7 @@ export function AlertTile() {
             aria-hidden
             className="bg-loss-bg greyball-tile-border size-16 items-center justify-center"
         >
-            <Icon
-                as={CircleAlert}
-                className="text-loss size-[30px]"
-                stroke="light"
-            />
+            <Icon as={CircleAlert} className="text-loss size-[30px]" stroke="light" />
         </View>
     );
 }

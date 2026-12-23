@@ -4,9 +4,9 @@ import type { StatRow } from '@/features/score-round';
 
 import { StatSplit } from '@/shared/ui/stat-split';
 
-type FightStatsRowsProps = {
+interface FightStatsRowsProps {
     rows: readonly StatRow[];
-};
+}
 
 export function FightStatsRows({ rows }: FightStatsRowsProps) {
     return (

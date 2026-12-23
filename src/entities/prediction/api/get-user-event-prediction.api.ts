@@ -6,11 +6,12 @@ import type { APIResponse } from '@/shared/types/api-response';
 import type { GetUserEventPredictionResponse } from './contracts/get-user-event-prediction.contract';
 
 export async function getUserEventPrediction(eventSlug: string) {
-    const response = await authenticatedApiClient<
-        APIResponse<GetUserEventPredictionResponse>
-    >(`/predictions/event/${encodePathSegment(eventSlug)}/me`, {
-        method: 'GET',
-    });
+    const response = await authenticatedApiClient<APIResponse<GetUserEventPredictionResponse>>(
+        `/predictions/event/${encodePathSegment(eventSlug)}/me`,
+        {
+            method: 'GET',
+        },
+    );
 
     return unwrap(response, 'Failed to fetch user event predictions');
 }

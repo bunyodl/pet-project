@@ -6,15 +6,11 @@ import { Text } from '@/shared/ui/text';
 
 import { formatScore } from '../lib/format-score';
 import { winnerOf } from '../lib/winner-of';
-import type {
-    CardRound,
-    RoundFighter,
-    RoundScore,
-} from '../types/round-score.type';
+import type { CardRound, RoundFighter, RoundScore } from '../types/round-score.type';
 import { FansOnRound } from './fans-on-round';
 import { SummaryRow } from './summary-row';
 
-type LockedViewProps = {
+interface LockedViewProps {
     fighters: readonly [RoundFighter, RoundFighter];
     scored: CardRound;
     total: RoundScore;
@@ -23,14 +19,16 @@ type LockedViewProps = {
     editable: boolean;
     onChange: () => void;
     onBack: () => void;
-};
+}
 
 function winnerName(
     scored: CardRound,
     [left, right]: readonly [RoundFighter, RoundFighter],
 ): string {
     const winner = winnerOf(scored.score);
-    if (winner === 'even') return 'Even';
+    if (winner === 'even') {
+        return 'Even';
+    }
     return winner === 'left' ? left.name : right.name;
 }
 
@@ -67,11 +65,7 @@ export function LockedView({
             ) : null}
             <View className="flex-row gap-2">
                 {editable ? (
-                    <Button
-                        variant="outline"
-                        className="h-13"
-                        onPress={onChange}
-                    >
+                    <Button variant="outline" className="h-13" onPress={onChange}>
                         Change
                     </Button>
                 ) : null}

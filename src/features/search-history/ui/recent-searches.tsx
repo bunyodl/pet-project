@@ -5,20 +5,17 @@ import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type RecentSearchesProps = {
+interface RecentSearchesProps {
     recents: string[];
     onPick: (search: string) => void;
     onRemove: (search: string) => void;
     onClear: () => void;
-};
+}
 
-export function RecentSearches({
-    recents,
-    onPick,
-    onRemove,
-    onClear,
-}: RecentSearchesProps) {
-    if (recents.length === 0) return null;
+export function RecentSearches({ recents, onPick, onRemove, onClear }: RecentSearchesProps) {
+    if (recents.length === 0) {
+        return null;
+    }
 
     return (
         <View className="px-4 pt-6">
@@ -47,10 +44,7 @@ export function RecentSearches({
                         onPress={() => onPick(recent)}
                         className="flex-1 flex-row items-center gap-3.5 active:opacity-70"
                     >
-                        <Icon
-                            as={Clock}
-                            className="text-text-muted size-[18px]"
-                        />
+                        <Icon as={Clock} className="text-text-muted size-[18px]" />
                         <Text numberOfLines={1} className="text-body flex-1">
                             {recent}
                         </Text>

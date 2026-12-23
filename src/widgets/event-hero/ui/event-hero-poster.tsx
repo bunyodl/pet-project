@@ -13,10 +13,10 @@ import { useBackOrHome } from '../model/hooks/use-back-or-home';
 
 const POSTER_PADDING = 16;
 
-type EventHeroPosterProps = {
+interface EventHeroPosterProps {
     event: EventDetailsResponse;
     actions?: ReactNode;
-};
+}
 
 export function EventHeroPoster({ event, actions }: EventHeroPosterProps) {
     const goBack = useBackOrHome();
@@ -33,12 +33,7 @@ export function EventHeroPoster({ event, actions }: EventHeroPosterProps) {
                 className="w-full flex-row items-center justify-between"
                 style={{ marginTop: topOffset }}
             >
-                <IconButton
-                    variant="dark"
-                    icon={ChevronLeft}
-                    label="Back"
-                    onPress={goBack}
-                />
+                <IconButton variant="dark" icon={ChevronLeft} label="Back" onPress={goBack} />
                 <View className="flex-row gap-2">{actions}</View>
             </View>
         </EventPoster>

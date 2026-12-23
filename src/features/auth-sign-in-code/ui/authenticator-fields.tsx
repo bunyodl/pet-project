@@ -5,13 +5,13 @@ import { Switch } from '@/shared/ui/switch';
 
 import { CodeIntro } from './code-intro';
 
-type AuthenticatorFieldsProps = {
+interface AuthenticatorFieldsProps {
     code: string;
     onChangeCode: (code: string) => void;
     error?: string;
     trusted: boolean;
     onTrustedChange: (trusted: boolean) => void;
-};
+}
 
 export function AuthenticatorFields({
     code,
@@ -26,12 +26,7 @@ export function AuthenticatorFields({
                 title="Enter Your Code"
                 body="You’re signing in on a new device. Open your authenticator and enter the 6-digit code for Greyball."
             />
-            <OTPInput
-                value={code}
-                onChangeText={onChangeCode}
-                error={error}
-                autoFocus
-            />
+            <OTPInput value={code} onChangeText={onChangeCode} error={error} autoFocus />
             <Switch
                 className="min-h-13"
                 label="Trust this device for 30 days"

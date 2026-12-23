@@ -1,12 +1,12 @@
 import type { PredictionProfile } from '@/entities/prediction';
 
-type LevelLines = {
+interface LevelLines {
     current: string;
     next: string;
     earned: string;
     target: string;
     percent: number;
-};
+}
 
 export function formatXp(value: number): string {
     return value.toLocaleString('en-US');

@@ -142,8 +142,7 @@ export function waitForSlot(locksDir, name, max, options = {}) {
         log = message => console.error(message),
         isAlive,
     } = options;
-    const attempt = () =>
-        tryAcquire(locksDir, name, max, { isAlive, now: Date.now() });
+    const attempt = () => tryAcquire(locksDir, name, max, { isAlive, now: Date.now() });
     const first = attempt();
     if (first) {
         return Promise.resolve(first);
@@ -172,10 +171,7 @@ export function waitForSlot(locksDir, name, max, options = {}) {
             }
         };
         const recheck = setInterval(check, recheckMs);
-        const notice = setInterval(
-            () => log(`waiting for a ${name} slot…`),
-            noticeMs,
-        );
+        const notice = setInterval(() => log(`waiting for a ${name} slot…`), noticeMs);
         log(`waiting for a ${name} slot…`);
         try {
             watcher = fs.watch(locksDir, check);
@@ -188,8 +184,7 @@ export function waitForSlot(locksDir, name, max, options = {}) {
 
 /** Runs fn while holding a slot; no locking when locksDir is null. */
 export async function withSlot(name, max, fn, options = {}) {
-    const locksDir =
-        options.locksDir === undefined ? findLocksDir() : options.locksDir;
+    const locksDir = options.locksDir === undefined ? findLocksDir() : options.locksDir;
     if (!locksDir) {
         return fn();
     }
@@ -213,9 +208,7 @@ export async function withSlot(name, max, fn, options = {}) {
 }
 
 function quoteForShell(arg) {
-    return /^[\w@%+=:,./\\-]+$/.test(arg)
-        ? arg
-        : `"${arg.replace(/"/g, '\\"')}"`;
+    return /^[\w@%+=:,./\\-]+$/.test(arg) ? arg : `"${arg.replace(/"/g, '\\"')}"`;
 }
 
 /** Runs a command with inherited stdio; resolves with its exit code. */
@@ -263,15 +256,11 @@ export function parseArgs(argv) {
 async function main() {
     const parsed = parseArgs(process.argv.slice(2));
     if (!parsed) {
-        console.error(
-            'Usage: node scripts/with-slot.mjs <name> <max> -- <command…>',
-        );
+        console.error('Usage: node scripts/with-slot.mjs <name> <max> -- <command…>');
         process.exit(2);
     }
     const [command, ...args] = parsed.command;
-    const code = await withSlot(parsed.name, parsed.max, () =>
-        runCommand(command, args),
-    );
+    const code = await withSlot(parsed.name, parsed.max, () => runCommand(command, args));
     process.exit(code);
 }
 

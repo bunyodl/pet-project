@@ -21,9 +21,9 @@ describe('judging after the fight', () => {
         const cards = lockAfterCard({}, 7, card);
 
         expect(cards['7']).toEqual(card);
-        expect(() =>
-            lockAfterCard(cards, 7, { ...card, winner: 'right' }),
-        ).toThrow('This card is locked.');
+        expect(() => lockAfterCard(cards, 7, { ...card, winner: 'right' })).toThrow(
+            'This card is locked.',
+        );
     });
 
     it('totals three after-fight rounds with the referee deduction applied', () => {

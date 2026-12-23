@@ -7,7 +7,9 @@ let stopWatching: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
 function emit(): void {
-    for (const listener of listeners) listener();
+    for (const listener of listeners) {
+        listener();
+    }
 }
 
 export function getEnrollment(): TwoFactorEnrollment | null {

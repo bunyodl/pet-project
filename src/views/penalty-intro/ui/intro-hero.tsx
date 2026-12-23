@@ -7,13 +7,7 @@ import { PREDICTION_TIER_CONFIG } from '@/entities/prediction';
 
 import { Text } from '@/shared/ui/text';
 
-import {
-    HALO_PULSE,
-    HALO_SIZE,
-    HERO,
-    MEDAL_IN,
-    MEDAL_SIZE,
-} from '../config/intro-motion';
+import { HALO_PULSE, HALO_SIZE, HERO, MEDAL_IN, MEDAL_SIZE } from '../config/intro-motion';
 
 const TIER = 'Contender';
 
@@ -34,12 +28,7 @@ export function IntroHero() {
                     reduced ? undefined : HALO_PULSE,
                 ]}
             />
-            <Animated.View
-                style={[
-                    { marginTop: HERO.medalTop },
-                    reduced ? undefined : MEDAL_IN,
-                ]}
-            >
+            <Animated.View style={[{ marginTop: HERO.medalTop }, reduced ? undefined : MEDAL_IN]}>
                 <Medal {...MEDAL_SIZE} aria-label={`${TIER} tier medal`} />
             </Animated.View>
             <Text className="text-label-caps text-on-dark-muted font-semibold tracking-[1px] uppercase">

@@ -16,10 +16,10 @@ const toastVariants = cva(
     },
 );
 
-type ToastAction = {
+interface ToastAction {
     label: string;
     onPress: () => void;
-};
+}
 
 type ToastViewProps = VariantProps<typeof toastVariants> & {
     message: string;
@@ -54,9 +54,7 @@ function ToastView({ message, tone, icon, action }: ToastViewProps) {
                     <Text
                         className={cn(
                             'text-body-sm font-bold',
-                            kind === 'loss'
-                                ? 'text-on-dark underline'
-                                : 'text-primary-on-dark',
+                            kind === 'loss' ? 'text-on-dark underline' : 'text-primary-on-dark',
                         )}
                     >
                         {action.label}

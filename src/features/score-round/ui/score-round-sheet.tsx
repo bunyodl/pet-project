@@ -6,13 +6,13 @@ import { useScoreRound } from '../model/hooks/use-score-round';
 import type { RoundFighter } from '../types/round-score.type';
 import { ScoreRoundContent } from './score-round-content';
 
-type ScoreRoundSheetProps = {
+interface ScoreRoundSheetProps {
     fightId: number;
     roundCount: number;
     fighters: readonly [RoundFighter, RoundFighter];
     state: RoundScoringState;
     scoreBlind: boolean;
-};
+}
 
 export function ScoreRoundSheet({ fightId, ...content }: ScoreRoundSheetProps) {
     const { target, close } = useScoreRound();
@@ -24,7 +24,9 @@ export function ScoreRoundSheet({ fightId, ...content }: ScoreRoundSheetProps) {
         <BottomSheet
             open={open}
             onOpenChange={next => {
-                if (!next) close();
+                if (!next) {
+                    close();
+                }
             }}
         >
             {forThisFight ? (

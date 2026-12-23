@@ -14,14 +14,10 @@ import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
 jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
 
 const PAYLOAD = { currentPassword: 'Old-pass-1!', newPassword: 'New-pass-2!' };
-const SIGNED_IN = fixture<{ user: SessionUser }>(
-    'user/auth-sign-in-email/success',
-).user;
+const SIGNED_IN = fixture<{ user: SessionUser }>('user/auth-sign-in-email/success').user;
 const CHANGED_USER = { ...SIGNED_IN, name: 'Changed' };
 
-async function change(result: {
-    current: ReturnType<typeof useUpdatePasswordSettingsMutation>;
-}) {
+async function change(result: { current: ReturnType<typeof useUpdatePasswordSettingsMutation> }) {
     await act(async () => {
         await result.current.mutateAsync(PAYLOAD).catch(() => undefined);
     });
@@ -45,9 +41,7 @@ describe('useUpdatePasswordSettingsMutation', () => {
             ...PAYLOAD,
             revokeOtherSessions: true,
         });
-        expect(queryClient.getQueryData(userQueryKeys.me())).toEqual(
-            CHANGED_USER,
-        );
+        expect(queryClient.getQueryData(userQueryKeys.me())).toEqual(CHANGED_USER);
     });
 
     it('marks the user stale when the answer has no username', async () => {
@@ -63,9 +57,7 @@ describe('useUpdatePasswordSettingsMutation', () => {
         await change(result);
 
         await waitFor(() =>
-            expect(
-                queryClient.getQueryState(userQueryKeys.me())?.isInvalidated,
-            ).toBe(true),
+            expect(queryClient.getQueryState(userQueryKeys.me())?.isInvalidated).toBe(true),
         );
         expect(queryClient.getQueryData(userQueryKeys.me())).toEqual(SIGNED_IN);
     });
@@ -83,17 +75,13 @@ describe('useUpdatePasswordSettingsMutation', () => {
 
         await change(result);
 
-        await waitFor(() =>
-            expect(result.current.error?.message).toBe('Invalid password'),
-        );
+        await waitFor(() => expect(result.current.error?.message).toBe('Invalid password'));
         expect(toast.error).not.toHaveBeenCalled();
     });
 
     it('fails with the fallback when nothing answers', async () => {
         mockApi().on('POST', '/auth/change-password', 'network-error');
-        const { result } = await renderHookWithProviders(() =>
-            useUpdatePasswordSettingsMutation(),
-        );
+        const { result } = await renderHookWithProviders(() => useUpdatePasswordSettingsMutation());
 
         await change(result);
 

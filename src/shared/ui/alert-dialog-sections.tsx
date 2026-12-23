@@ -4,11 +4,7 @@ import { View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
 import { useAlertDialogLook } from '@/shared/ui/alert-dialog-look';
-import {
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-} from '@/shared/ui/dialog';
+import { DialogDescription, DialogFooter, DialogHeader } from '@/shared/ui/dialog';
 import { Icon, type IconProps } from '@/shared/ui/icon';
 import { Text, type TextProps } from '@/shared/ui/text';
 
@@ -27,9 +23,7 @@ function AlertDialogFooter({ className, ...props }: SectionProps) {
     if (variant === 'default') {
         return <DialogFooter className={className} {...props} />;
     }
-    return (
-        <View className={cn('mt-1.5 flex-col gap-2', className)} {...props} />
-    );
+    return <View className={cn('mt-1.5 flex-col gap-2', className)} {...props} />;
 }
 
 function AlertDialogIcon({
@@ -46,11 +40,7 @@ function AlertDialogIcon({
             )}
         >
             <Icon
-                className={cn(
-                    'size-6',
-                    destructive ? 'text-loss' : 'text-ink',
-                    className,
-                )}
+                className={cn('size-6', destructive ? 'text-loss' : 'text-ink', className)}
                 {...props}
             />
         </View>
@@ -61,8 +51,7 @@ function AlertDialogDescription({ className, ...props }: TextProps) {
     return (
         <DialogDescription
             className={cn(
-                useAlertDialogLook().variant === 'designed' &&
-                    'text-body leading-[1.55]',
+                useAlertDialogLook().variant === 'designed' && 'text-body leading-[1.55]',
                 className,
             )}
             {...props}
@@ -78,9 +67,7 @@ function AlertDialogTitle({ className, ...props }: TextProps) {
             <Text
                 role="heading"
                 className={cn(
-                    designed
-                        ? 'text-section font-semibold'
-                        : 'text-card-title font-bold',
+                    designed ? 'text-section font-semibold' : 'text-card-title font-bold',
                     className,
                 )}
                 {...props}

@@ -11,24 +11,23 @@ export interface Favourites {
 }
 
 function isIdList(value: unknown): value is string[] {
-    return (
-        Array.isArray(value) && value.every(item => typeof item === 'string')
-    );
+    return Array.isArray(value) && value.every(item => typeof item === 'string');
 }
 
 function isFavourites(value: unknown): value is Favourites {
-    if (typeof value !== 'object' || value === null) return false;
-    const { sports, organizations, fighters } = value as Record<
-        string,
-        unknown
-    >;
+    if (typeof value !== 'object' || value === null) {
+        return false;
+    }
+    const { sports, organizations, fighters } = value as Record<string, unknown>;
     return isIdList(sports) && isIdList(organizations) && isIdList(fighters);
 }
 
 export async function readFavourites(): Promise<Favourites | null> {
     try {
         const raw = await AsyncStorage.getItem(FAVOURITES_KEY);
-        if (raw === null) return null;
+        if (raw === null) {
+            return null;
+        }
         const parsed: unknown = JSON.parse(raw);
         return isFavourites(parsed) ? parsed : null;
     } catch (error) {
