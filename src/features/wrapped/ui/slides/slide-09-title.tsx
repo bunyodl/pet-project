@@ -22,8 +22,8 @@ export function SlideTitle({ year }: WrappedSlideProps) {
         <>
             <WrappedSlideLabel>{COPY.label(year.year)}</WrappedSlideLabel>
             <WrappedEntrance kind="pop" delay={0.4}>
-                <View className="from-gold-bright to-gold-border greyball-hero-border shadow-dialog gap-2.5 bg-linear-160 px-5.5 py-6.5">
-                    <Text className="text-caption text-ink font-bold tracking-[1.2px]">
+                <View className="from-gold-bright to-gold-border greyball-title-border shadow-title-card gap-2.5 bg-linear-160 px-5.5 py-6.5">
+                    <Text className="text-caption text-ink font-extrabold tracking-[1.2px]">
                         {COPY.brand(year.year)}
                     </Text>
                     <Text className="font-display text-ink text-[40px] leading-none tracking-[-1px]">

@@ -31,6 +31,7 @@
     --font-medium: "Inter_500Medium";
     --font-semibold: "Inter_600SemiBold";
     --font-bold: "Inter_700Bold";
+    --font-extrabold: "Inter_800ExtraBold";
     --font-bold-italic: "Inter_700Bold_Italic";
     --font-manrope: "Manrope_400Regular";
     --font-display: "Manrope_800ExtraBold";
@@ -271,6 +272,7 @@
     --shadow-toast: 0 8px 24px rgb(0 0 0 / 0.18);
     --shadow-sheet: 0 -4px 20px rgb(0 0 0 / 0.06);
     --shadow-dialog: 0 10px 30px rgb(0 0 0 / 0.12);
+    --shadow-title-card: 0 20px 50px rgb(0 0 0 / 0.35);
     --shadow-knob: 0 2px 4px rgb(0 0 0 / 0.2);
     --shadow-focus: 0 0 0 4px rgb(50 119 255 / 0.3);
     --shadow-selected: 0 0 0 3px #ffffff, 0 0 0 5px #3277ff;
@@ -325,8 +327,23 @@
     border-bottom-right-radius: 24px;
 }
 
-/*
- * The web's animate-marquee is not CSS here: Uniwind's free version ignores
- * className animations on native. GM-112 animates it with Reanimated using
- * the web's values: translateX 0 → -50%, 20s, linear, infinite.
- */
+@utility greyball-icon-tile-border {
+    border-top-left-radius: 24px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 24px;
+}
+
+@utility greyball-summary-border {
+    border-top-left-radius: 22px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 22px;
+}
+
+@utility greyball-title-border {
+    border-top-left-radius: 26px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 26px;
+}
