@@ -6,7 +6,7 @@ import {
     UNLOCK_OPTIONS,
 } from '@/features/face-id-lock/config/face-id-lock';
 import { isAwayTooLong } from '@/features/face-id-lock/lib/is-away-too-long';
-import type { LockFailure } from '@/features/face-id-lock/types/lock-failure.type';
+import type { AuthFailure } from '@/features/face-id-lock/types/lock-failure.type';
 
 import { authenticate, isSystemPromptOpen } from './authenticate';
 import { writeFaceIdSetting } from './face-id-setting-storage';
@@ -101,12 +101,14 @@ export async function unlockFaceIdLock(): Promise<void> {
     if (isSystemPromptOpen() || !getFaceIdLockSnapshot().locked) {
         return;
     }
-    const failure = await authenticate(UNLOCK_OPTIONS);
-    updateFaceIdLock(failure ? { failure } : { locked: false, covered: false, failure: null });
+    const result = await authenticate(UNLOCK_OPTIONS);
+    updateFaceIdLock(
+        result ? { failure: result.failure } : { locked: false, covered: false, failure: null },
+    );
     catchUpWithAppState();
 }
 
-export async function setFaceIdLockEnabled(enabled: boolean): Promise<LockFailure | null> {
+export async function setFaceIdLockEnabled(enabled: boolean): Promise<AuthFailure | null> {
     if (isSystemPromptOpen() || enabled === getFaceIdLockSnapshot().enabled) {
         return null;
     }

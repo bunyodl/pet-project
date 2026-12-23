@@ -1,6 +1,6 @@
 import { FAILURE_BY_ERROR } from '@/features/face-id-lock/config/face-id-lock';
-import type { LockFailure } from '@/features/face-id-lock/types/lock-failure.type';
+import type { AuthFailure } from '@/features/face-id-lock/types/lock-failure.type';
 
-export function toLockFailure(error: string): LockFailure {
-    return FAILURE_BY_ERROR[error] ?? 'error';
+export function toLockFailure(code: string): AuthFailure {
+    return { failure: FAILURE_BY_ERROR[code] ?? 'error', code };
 }

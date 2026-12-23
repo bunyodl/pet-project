@@ -8,12 +8,19 @@ import { WrappedFace } from '../wrapped-face';
 import { WrappedSlideLabel } from '../wrapped-slide-label';
 import { WrappedStatCard } from '../wrapped-stat-card';
 
+interface BoutResult {
+    winner: string;
+    loser: string;
+    method: string;
+    event: string;
+}
+
 const COPY = {
     label: 'Your best call',
     versus: 'VS',
     fans: (percent: number, winner: string) =>
         `Only ${percent}% of fans picked ${winner}. You did.`,
-    result: (winner: string, loser: string, method: string, event: string) =>
+    result: ({ winner, loser, method, event }: BoutResult) =>
         `${winner} def. ${loser} by ${method} at ${event}.`,
     underdogs: 'Underdog wins called',
 };
@@ -52,7 +59,7 @@ export function SlideBestCall({ year }: WrappedSlideProps) {
             </WrappedEntrance>
             <WrappedEntrance kind="rise" delay={0.9}>
                 <Text className="text-body-lg text-on-dark/78 leading-[1.5]">
-                    {COPY.result(winner, loser, call.method, call.eventName)}
+                    {COPY.result({ winner, loser, method: call.method, event: call.eventName })}
                 </Text>
             </WrappedEntrance>
             <WrappedStatCard delay={1.2}>

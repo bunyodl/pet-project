@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { BIOMETRIC_COPY } from '@/features/face-id-lock/config/biometric-copy';
-import { SWITCH_FAILURE_COPY } from '@/features/face-id-lock/config/failure-copy';
+import { SHOW_ERROR_CODE } from '@/features/face-id-lock/config/face-id-lock';
+import { toSwitchFailureCopy } from '@/features/face-id-lock/lib/to-switch-failure-copy';
 import { useBiometricSupport } from '@/features/face-id-lock/model/hooks/use-biometric-kind';
 import { useFaceIdLock } from '@/features/face-id-lock/model/hooks/use-face-id-lock';
 import { setFaceIdLockEnabled } from '@/features/face-id-lock/model/lock-store';
 import type { BiometricKind } from '@/features/face-id-lock/types/biometric-kind.type';
-import type { LockFailure } from '@/features/face-id-lock/types/lock-failure.type';
+import type { AuthFailure } from '@/features/face-id-lock/types/lock-failure.type';
 
 import { cn } from '@/shared/lib/class-names/cn';
 import { Switch } from '@/shared/ui/switch';
@@ -16,7 +17,7 @@ import { Text } from '@/shared/ui/text';
 export function FaceIdRow({ kind }: { kind: BiometricKind }) {
     const { enabled } = useFaceIdLock();
     const support = useBiometricSupport();
-    const [failure, setFailure] = useState<LockFailure | null>(null);
+    const [failure, setFailure] = useState<AuthFailure | null>(null);
     const copy = BIOMETRIC_COPY[kind];
     const state = support?.state ?? 'ready';
     const ready = state === 'ready';
@@ -38,8 +39,11 @@ export function FaceIdRow({ kind }: { kind: BiometricKind }) {
                         failure ? 'text-loss' : 'text-text-muted',
                     )}
                 >
-                    {failure ? SWITCH_FAILURE_COPY[failure] : description}
+                    {failure ? toSwitchFailureCopy(failure.failure, kind) : description}
                 </Text>
+                {failure && SHOW_ERROR_CODE ? (
+                    <Text className="text-caption text-text-muted leading-4">{failure.code}</Text>
+                ) : null}
             </View>
             <Switch
                 checked={enabled}

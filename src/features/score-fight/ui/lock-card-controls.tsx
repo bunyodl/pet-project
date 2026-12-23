@@ -1,0 +1,45 @@
+import { useState } from 'react';
+
+import type { NextStep } from '../lib/next-step';
+import { LockCardCta } from './lock-card-cta';
+import { LockCardDialog } from './lock-card-dialog';
+
+interface LockCardControlsProps {
+    label: string;
+    step: NextStep;
+    online: boolean;
+    loading: boolean;
+    onNextRound: () => void;
+    onLock: () => void;
+}
+
+export function LockCardControls({
+    label,
+    step,
+    online,
+    loading,
+    onNextRound,
+    onLock,
+}: LockCardControlsProps) {
+    const [confirming, setConfirming] = useState(false);
+
+    return (
+        <>
+            <LockCardCta
+                label={label}
+                ready={step !== 'pick'}
+                online={online || step === 'next-round'}
+                loading={loading}
+                onPress={() => (step === 'next-round' ? onNextRound() : setConfirming(true))}
+            />
+            <LockCardDialog
+                open={confirming}
+                onOpenChange={setConfirming}
+                onConfirm={() => {
+                    setConfirming(false);
+                    onLock();
+                }}
+            />
+        </>
+    );
+}
