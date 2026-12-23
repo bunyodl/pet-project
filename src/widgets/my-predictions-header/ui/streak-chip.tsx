@@ -1,4 +1,4 @@
-import { Flame } from 'lucide-react-native';
+import Flame from 'lucide-react-native/icons/flame';
 import { View } from 'react-native';
 
 import { Icon } from '@/shared/ui/icon';

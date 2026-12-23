@@ -1,4 +1,4 @@
-import { Share as ShareIcon } from 'lucide-react-native';
+import ShareIcon from 'lucide-react-native/icons/share';
 import { Share } from 'react-native';
 
 import type { EventDetailsResponse } from '@/entities/event';

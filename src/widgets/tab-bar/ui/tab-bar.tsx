@@ -2,6 +2,7 @@ import { View } from 'react-native';
 import { useKeyboardState } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CONTENT_HEIGHT, MIN_BOTTOM_PADDING } from '@/widgets/tab-bar/config/tab-bar-config';
 import { TABS } from '@/widgets/tab-bar/config/tabs';
 import { useLitTab } from '@/widgets/tab-bar/model/hooks/use-lit-tab';
 import { useOpenTab } from '@/widgets/tab-bar/model/hooks/use-open-tab';
@@ -9,9 +10,6 @@ import { TabBarItem } from '@/widgets/tab-bar/ui/tab-bar-item';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
-
-const CONTENT_HEIGHT = 60;
-const MIN_BOTTOM_PADDING = 24;
 
 export function TabBar() {
     const currentPath = useCurrentPath();

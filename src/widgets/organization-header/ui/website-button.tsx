@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react-native';
+import ExternalLink from 'lucide-react-native/icons/external-link';
 
 import { openLink } from '@/shared/lib/open-link';
 import { Button } from '@/shared/ui/button';

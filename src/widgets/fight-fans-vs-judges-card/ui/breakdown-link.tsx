@@ -1,5 +1,5 @@
 import { type Href, Link } from 'expo-router';
-import { ChevronRight } from 'lucide-react-native';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { Pressable } from 'react-native';
 
 import { Icon } from '@/shared/ui/icon';

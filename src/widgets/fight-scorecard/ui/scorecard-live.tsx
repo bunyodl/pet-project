@@ -7,13 +7,12 @@ import { ScoreRow } from '@/shared/ui/score-row';
 import { Tag } from '@/shared/ui/tag';
 import { Text } from '@/shared/ui/text';
 
+import { ROUND_MAX } from '../config/scorecard-config';
 import { buildScorecardRows } from '../lib/build-scorecard-rows';
 import { LockedRoundRow } from './locked-round-row';
 import { OpenRoundRow } from './open-round-row';
 import { ScorecardLegend } from './scorecard-legend';
 import { ScoredRoundRow } from './scored-round-row';
-
-const ROUND_MAX = 10;
 
 interface ScorecardLiveProps {
     fighters: readonly [RoundFighter, RoundFighter];

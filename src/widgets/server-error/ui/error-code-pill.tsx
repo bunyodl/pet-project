@@ -1,5 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
-import { Copy } from 'lucide-react-native';
+import Copy from 'lucide-react-native/icons/copy';
 
 import { Icon } from '@/shared/ui/icon';
 import { Pill } from '@/shared/ui/pill';

@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { Bell } from 'lucide-react-native';
+import Bell from 'lucide-react-native/icons/bell';
 import { View } from 'react-native';
 
 import { useUnreadCount } from '@/features/notifications-feed';

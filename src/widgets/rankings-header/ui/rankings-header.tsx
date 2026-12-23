@@ -7,12 +7,8 @@ import { ScreenHeader } from '@/shared/ui/screen-header';
 import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { Text } from '@/shared/ui/text';
 
+import { RANKINGS_OPTIONS } from '../config/rankings-options';
 import type { RankingsKind } from '../types/rankings-kind.type';
-
-const OPTIONS: { value: RankingsKind; label: string }[] = [
-    { value: 'fans', label: 'Fans' },
-    { value: 'fighters', label: 'Fighters' },
-];
 
 interface RankingsHeaderProps {
     active: RankingsKind;
@@ -44,7 +40,7 @@ export function RankingsHeader({ active }: RankingsHeaderProps) {
                         }}
                     >
                         <TabsList aria-label="Rankings type">
-                            {OPTIONS.map(option => (
+                            {RANKINGS_OPTIONS.map(option => (
                                 <TabsTrigger
                                     key={option.value}
                                     value={option.value}

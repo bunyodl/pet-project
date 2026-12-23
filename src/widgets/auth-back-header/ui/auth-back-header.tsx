@@ -1,5 +1,6 @@
 import { type Href, useRouter } from 'expo-router';
-import { ArrowLeft, X } from 'lucide-react-native';
+import ArrowLeft from 'lucide-react-native/icons/arrow-left';
+import X from 'lucide-react-native/icons/x';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,7 +9,7 @@ import { routes } from '@/shared/config/routes';
 import { IconButton } from '@/shared/ui/icon-button';
 import { PinnedBack } from '@/shared/ui/pinned-back';
 
-const MIN_TOP_PADDING = 56;
+import { MIN_TOP_PADDING } from '../config/auth-back-header-config';
 
 interface AuthBackHeaderProps {
     right?: ReactNode;

@@ -1,11 +1,11 @@
 import { Countdown } from '@/shared/ui/countdown';
 
+import { CELLS_ONLY } from '../config/featured-event-config';
 import type { CountdownStage } from '../lib/get-countdown-stage';
+import { getLiveDetail } from '../lib/get-live-detail';
 import { getLockLine } from '../lib/get-lock-line';
 import type { FeaturedEventData, LiveBout } from '../types/featured-event-data.type';
 import { FeaturedLiveStatus } from './featured-live-status';
-
-const CELLS_ONLY = 'bg-transparent p-0';
 
 interface FeaturedStageProps {
     event: FeaturedEventData;
@@ -14,10 +14,6 @@ interface FeaturedStageProps {
     now: number;
     picked: number | null;
     liveBout: LiveBout | null;
-}
-
-function getLiveDetail(liveBout: LiveBout | null) {
-    return liveBout ? `Bout ${liveBout.current} of ${liveBout.total}` : null;
 }
 
 export function FeaturedStage({

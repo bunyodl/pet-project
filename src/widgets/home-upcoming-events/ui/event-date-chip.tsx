@@ -2,14 +2,12 @@ import { View } from 'react-native';
 
 import { Text } from '@/shared/ui/text';
 
+import { CHIP_RADIUS, DAY_TEXT, MONTH_TEXT } from '../config/upcoming-events-config';
+
 interface EventDateChipProps {
     month: string;
     day: number;
 }
-
-const CHIP_RADIUS = 'rounded-[10px]';
-const MONTH_TEXT = 'text-[11px] leading-[1.1]';
-const DAY_TEXT = 'text-[18px] leading-[1.1]';
 
 export function EventDateChip({ month, day }: EventDateChipProps) {
     return (

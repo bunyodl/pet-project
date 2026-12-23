@@ -8,6 +8,7 @@ import { requireOnline } from '@/shared/lib/offline/require-online';
 import { OfflineUpdatedCaption } from '@/shared/ui/offline-banner';
 import { Spinner } from '@/shared/ui/spinner';
 
+import { getHubItemKey } from '../lib/get-hub-item-key';
 import type { useHubEvents } from '../model/hooks/use-hub-events';
 import type { HubItem } from '../types/hub-list.type';
 import { EventRow } from './event-row';
@@ -20,13 +21,6 @@ interface HubListProps {
     items: HubItem[];
     mode: 'upcoming' | 'past';
     now: number;
-}
-
-function itemKey(item: HubItem) {
-    if (item.kind === 'month') {
-        return `month-${item.label}`;
-    }
-    return `${item.kind}-${item.event.id}`;
 }
 
 export function HubList({ feed, items, mode, now }: HubListProps) {
@@ -42,7 +36,7 @@ export function HubList({ feed, items, mode, now }: HubListProps) {
     return (
         <FlashList
             data={items}
-            keyExtractor={itemKey}
+            keyExtractor={getHubItemKey}
             getItemType={item => item.kind}
             renderItem={({ item }) => {
                 if (item.kind === 'month') {

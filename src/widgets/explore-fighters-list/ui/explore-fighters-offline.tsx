@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { WifiOff } from 'lucide-react-native';
+import WifiOff from 'lucide-react-native/icons/wifi-off';
 
 import { routes } from '@/shared/config/routes';
 import { useFeature } from '@/shared/hooks/use-feature';

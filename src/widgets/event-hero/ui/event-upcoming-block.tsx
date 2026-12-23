@@ -1,4 +1,5 @@
-import { ExternalLink, Ticket } from 'lucide-react-native';
+import ExternalLink from 'lucide-react-native/icons/external-link';
+import Ticket from 'lucide-react-native/icons/ticket';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
@@ -10,7 +11,7 @@ import { Button } from '@/shared/ui/button';
 import { Countdown } from '@/shared/ui/countdown';
 import { Icon } from '@/shared/ui/icon';
 
-const COUNTDOWN_STEP_MS = 60_000;
+import { COUNTDOWN_STEP_MS } from '../config/event-hero-config';
 
 interface EventUpcomingBlockProps {
     event: EventDetailsResponse;

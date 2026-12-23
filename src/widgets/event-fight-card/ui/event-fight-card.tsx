@@ -10,12 +10,11 @@ import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabl
 import { useNow } from '@/shared/hooks/use-now';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
+import { CLOCK_STEP_MS } from '../config/card-sections';
 import { getLeaderLabel } from '../lib/get-leader-label';
 import { EventCancelledSection } from './event-cancelled-section';
 import { EventCardSection } from './event-card-section';
 import { EventNoBouts } from './event-no-bouts';
-
-const CLOCK_STEP_MS = 60_000;
 
 interface EventFightCardProps {
     event: EventDetailsResponse;

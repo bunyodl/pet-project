@@ -1,3 +1,5 @@
+import { Easing } from 'react-native-reanimated';
+
 import type { PredictionTier } from '@/entities/prediction';
 
 export const TIER_ORDER: readonly PredictionTier[] = [
@@ -14,6 +16,12 @@ export const PATH_MEDAL_HEIGHT = { current: 56, other: 40 } as const;
 export const FUTURE_TIER_OPACITY = 0.3;
 export const FUTURE_TIER_FILTER = [{ grayscale: 1 }];
 export const STAR_SIZE = 18;
+export const LEVEL_FILL = {
+    from: 0,
+    duration: 1100,
+    delay: 200,
+    easing: Easing.bezier(0.2, 0.8, 0.2, 1),
+};
 
 export const FLAME_PULSE = {
     halfCycleMs: 800,

@@ -1,4 +1,4 @@
-import { Bell } from 'lucide-react-native';
+import Bell from 'lucide-react-native/icons/bell';
 import { useState } from 'react';
 import { useCSSVariable } from 'uniwind';
 

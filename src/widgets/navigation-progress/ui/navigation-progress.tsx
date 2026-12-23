@@ -1,7 +1,6 @@
 import { usePathname } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import Animated, {
-    Easing,
     ReduceMotion,
     useAnimatedStyle,
     useSharedValue,
@@ -10,12 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const START = 0.08;
-const timing = {
-    duration: 200,
-    easing: Easing.bezier(0.25, 0.1, 0.25, 1),
-    reduceMotion: ReduceMotion.System,
-};
+import { START, TIMING } from '../config/navigation-progress-config';
 
 export function NavigationProgress() {
     const pathname = usePathname();
@@ -31,8 +25,8 @@ export function NavigationProgress() {
         previousPath.current = pathname;
         progress.set(START);
         opacity.set(1);
-        progress.set(withTiming(1, timing));
-        opacity.set(withDelay(timing.duration, withTiming(0, timing), ReduceMotion.System));
+        progress.set(withTiming(1, TIMING));
+        opacity.set(withDelay(TIMING.duration, withTiming(0, TIMING), ReduceMotion.System));
     }, [pathname, progress, opacity]);
 
     const barStyle = useAnimatedStyle(() => ({

@@ -3,13 +3,13 @@ import { View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
+import { LARGE_TITLE } from '../config/auth-gate-style';
+
 interface AuthGateHeadingProps {
     title: string;
     body: string;
     large: boolean;
 }
-
-const LARGE_TITLE = 'text-[22px] font-bold';
 
 export function AuthGateHeading({ title, body, large }: AuthGateHeadingProps) {
     return (
