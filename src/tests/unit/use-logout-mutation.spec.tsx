@@ -63,7 +63,11 @@ describe('useLogoutMutation', () => {
         mockApi().on('POST', '/auth/sign-out', 'network-error');
         const { result, queryClient } = await renderSignedIn();
 
-        await act(() => expect(result.current.mutateAsync()).rejects.toThrow('Failed to sign out'));
+        await act(() =>
+            expect(result.current.mutateAsync()).rejects.toThrow(
+                "We couldn't sign you out. Try again.",
+            ),
+        );
 
         expect(queryClient.getQueryData(['user', 'me'])).toEqual(ME);
         expect(queryClient.getQueryData(['prediction', 'profile', 'me'])).toBeDefined();

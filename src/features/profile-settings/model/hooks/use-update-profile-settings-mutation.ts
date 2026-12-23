@@ -26,9 +26,7 @@ export function useUpdateProfileSettingsMutation() {
             const image = payload.avatar ? await uploadAvatar(payload.avatar) : undefined;
 
             if (exists(image) && !isAllowedUploadedFileUrl(image)) {
-                throw new Error(
-                    'We could not process your profile picture. Please try uploading it again.',
-                );
+                throw new Error("We couldn't use that photo. Try uploading it again.");
             }
 
             const { error } = await authClient.updateUser({

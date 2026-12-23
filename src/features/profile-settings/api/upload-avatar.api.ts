@@ -7,7 +7,7 @@ import type { APIResponse } from '@/shared/types/api-response';
 import { UPLOAD_DESTINATIONS } from '../config/upload-destinations';
 import type { PickedAvatar } from '../types/picked-avatar.type';
 
-const UPLOAD_ERROR_MESSAGE = 'Failed to upload file. Please try again.';
+const UPLOAD_ERROR_MESSAGE = "We couldn't upload your photo. Try again.";
 
 // expo/fetch cannot send a { uri } file part: send an object with bytes() read from the file.
 export async function uploadAvatar(file: PickedAvatar): Promise<string> {

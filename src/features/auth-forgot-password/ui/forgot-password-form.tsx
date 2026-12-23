@@ -12,10 +12,7 @@ import { TextField } from '@/shared/ui/text-field';
 import { Typography } from '@/shared/ui/typography-comp';
 
 import { useForgotPasswordMutation } from '../model/hooks/use-forgot-password-mutation';
-import {
-    forgotPasswordFormSchema,
-    INVALID_EMAIL_MESSAGE,
-} from '../model/schemas/forgot-password-form.schema';
+import { forgotPasswordFormSchema } from '../model/schemas/forgot-password-form.schema';
 
 interface ForgotPasswordFormProps {
     email: string;
@@ -31,9 +28,9 @@ export function ForgotPasswordForm({ email, onEmailChange, onSent }: ForgotPassw
     const forgotPassword = useForgotPasswordMutation();
 
     const trimmed = email.trim();
-    const valid = forgotPasswordFormSchema.safeParse({
-        email: trimmed,
-    }).success;
+    const check = forgotPasswordFormSchema.safeParse({ email: trimmed });
+    const valid = check.success;
+    const emailError = check.error?.issues[0]?.message;
 
     const submit = () => {
         setAttempted(true);
@@ -62,7 +59,7 @@ export function ForgotPasswordForm({ email, onEmailChange, onSent }: ForgotPassw
                     label="Email"
                     value={email}
                     onChangeText={onEmailChange}
-                    error={attempted && !valid ? INVALID_EMAIL_MESSAGE : undefined}
+                    error={attempted ? emailError : undefined}
                     keyboardType="email-address"
                     autoComplete="email"
                     textContentType="emailAddress"
