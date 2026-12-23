@@ -1,4 +1,4 @@
-import type { EventDetailsResponse } from '@/entities/event';
+import { type EventDetailsResponse, getEventStartTime } from '@/entities/event';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { useNow } from '@/shared/hooks/use-now';
@@ -15,13 +15,13 @@ interface RemindMeSlotProps {
 
 export function RemindMeSlot({ event, guard }: RemindMeSlotProps) {
     const now = useNow(CLOCK_STEP_MS);
-    const startsAt = event.startsAt ? new Date(event.startsAt).getTime() : NaN;
+    const startsAt = getEventStartTime(event);
     const upcoming = event.status !== 'finished' && event.status !== 'cancelled';
 
     if (!isFeatureEnabled('eventReminders') || !upcoming) {
         return null;
     }
-    if (Number.isNaN(startsAt) || startsAt <= now) {
+    if (startsAt === null || startsAt <= now) {
         return null;
     }
 
