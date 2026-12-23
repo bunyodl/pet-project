@@ -3,10 +3,10 @@ import { AccessibilityInfo, Platform, View } from 'react-native';
 
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
 
-type FocusTarget = React.RefObject<React.ComponentRef<typeof View> | null>;
+type HostView = React.ComponentRef<typeof View>;
+type FocusTarget = React.RefObject<HostView | null>;
 
 interface OverlayLayer {
-    id: string;
     returnFocusRef?: FocusTarget;
 }
 
@@ -38,15 +38,15 @@ function openLayer(layer: OverlayLayer) {
 }
 
 function closeLayer(layer: OverlayLayer) {
-    if (openLayers.at(-1)?.id === layer.id) {
+    if (openLayers.at(-1) === layer) {
         focusAfterClose = layer;
     }
-    setOpenLayers(openLayers.filter(open => open.id !== layer.id));
+    setOpenLayers(openLayers.filter(open => open !== layer));
 }
 
 function returnFocusOnceClosed(layers: readonly OverlayLayer[]) {
     const closed = focusAfterClose;
-    if (closed === undefined || layers.some(open => open.id === closed.id)) {
+    if (closed === undefined || layers.includes(closed)) {
         return;
     }
     focusAfterClose = undefined;
@@ -68,39 +68,53 @@ function useOpenLayers() {
     return React.useSyncExternalStore(subscribeOpenLayers, getOpenLayers, getOpenLayers);
 }
 
-function useOverlayLayer(returnFocusRef: FocusTarget | undefined) {
-    const id = React.useId();
-    const layers = useOpenLayers();
-
-    React.useEffect(() => {
-        const layer = { id, returnFocusRef };
-        openLayer(layer);
-        return () => closeLayer(layer);
-    }, [id, returnFocusRef]);
-
-    const top = layers.at(-1);
-    return top !== undefined && top.id !== id;
-}
-
 function OverlayBackground({ children }: { children: React.ReactNode }) {
     const layers = useOpenLayers();
-
-    React.useEffect(() => returnFocusOnceClosed(layers), [layers]);
+    const returnFocusAfterCommit = (node: HostView | null) => {
+        if (node) {
+            returnFocusOnceClosed(layers);
+        }
+    };
 
     return (
-        <View collapsable={false} className="flex-1" {...hiddenFromScreenReader(layers.length > 0)}>
+        <View
+            ref={returnFocusAfterCommit}
+            collapsable={false}
+            className="flex-1"
+            {...hiddenFromScreenReader(layers.length > 0)}
+        >
             {children}
         </View>
     );
 }
 
+function LayerMarker({ layer }: { layer: OverlayLayer }) {
+    const [registerWhileMounted] = React.useState(() => (node: HostView | null) => {
+        if (!node) {
+            return;
+        }
+        openLayer(layer);
+        return () => closeLayer(layer);
+    });
+    return <View ref={registerWhileMounted} pointerEvents="none" className="absolute" />;
+}
+
 type OverlayPanelProps = React.ComponentProps<typeof NativeOnlyAnimatedView> & {
+    children?: React.ReactNode;
     returnFocusRef?: FocusTarget;
 };
 
-function OverlayPanel({ returnFocusRef, ...props }: OverlayPanelProps) {
-    const behindAnother = useOverlayLayer(returnFocusRef);
-    return <NativeOnlyAnimatedView {...props} {...hiddenFromScreenReader(behindAnother)} />;
+function OverlayPanel({ returnFocusRef, children, ...props }: OverlayPanelProps) {
+    const [layer] = React.useState<OverlayLayer>(() => ({ returnFocusRef }));
+    const layers = useOpenLayers();
+    const behindAnother = layers.includes(layer) && layers.at(-1) !== layer;
+
+    return (
+        <NativeOnlyAnimatedView {...props} {...hiddenFromScreenReader(behindAnother)}>
+            {children}
+            <LayerMarker layer={layer} />
+        </NativeOnlyAnimatedView>
+    );
 }
 
 export type { FocusTarget };
