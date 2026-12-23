@@ -8,6 +8,7 @@ export type FightRules = 'rounds' | 'fight';
 
 export interface ScoreFightFighter {
     name: string;
+    fullName: string;
     imageUri: string | null;
 }
 
