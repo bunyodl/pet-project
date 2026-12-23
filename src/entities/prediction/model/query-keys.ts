@@ -1,5 +1,5 @@
 import type { GetUserPicksQuery } from '../api/contracts/get-user-picks.contract';
-import type { UserPicksStatus } from '../config/picks-tabs.config';
+import type { UserPicksStatus } from '../config/picks-tabs';
 
 export const predictionQueryKeys = {
     all: ['prediction'] as const,

@@ -1,6 +1,6 @@
-export type { UserPicksStatus } from './config/picks-tabs.config';
+export type { UserPicksStatus } from './config/picks-tabs';
 export type { PredictedMethod } from './config/predicted-methods';
-export { PREDICTION_TIER_CONFIG } from './config/prediction-tier.config';
+export { PREDICTION_TIER_CONFIG } from './config/prediction-tier';
 export { formatAccuracy } from './lib/format-accuracy';
 export { getPredictionLockDate } from './lib/prediction-lock/get-prediction-lock-date';
 export { isPredictionsLocked } from './lib/prediction-lock/is-predictions-locked';
