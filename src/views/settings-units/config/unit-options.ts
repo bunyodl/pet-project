@@ -1,18 +1,18 @@
 import { formatWeightClass } from '@/shared/lib/units/format-units';
 import {
-    resolveUnitSystem,
     UNIT_PREFERENCE_NAMES,
     type UnitPreference,
+    type UnitSystem,
 } from '@/shared/lib/units/unit-system';
 
-export function automaticSubtitle(): string {
-    return `Follows your phone’s region · ${UNIT_PREFERENCE_NAMES[resolveUnitSystem('automatic')]} for you`;
+export function automaticSubtitle(automatic: UnitSystem): string {
+    return `Follows your phone’s region · ${UNIT_PREFERENCE_NAMES[automatic]} for you`;
 }
 
 export const UNIT_OPTIONS: ReadonlyArray<{
     value: UnitPreference;
     title: string;
-    subtitle: () => string;
+    subtitle: (automatic: UnitSystem) => string;
 }> = [
     { value: 'automatic', title: 'Automatic', subtitle: automaticSubtitle },
     {
