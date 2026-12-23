@@ -34,7 +34,12 @@ describe('architecture layout and naming', () => {
     });
 
     it.each(rules)('%s', rule => {
-        expect(listProblems(found[rule], allowed[rule], LAYOUT_FIXES[rule], LIST_FILE)).toEqual([]);
+        expect(
+            listProblems(found[rule], allowed[rule], {
+                fix: LAYOUT_FIXES[rule],
+                listFile: LIST_FILE,
+            }),
+        ).toEqual([]);
     });
 
     it('has one component per .tsx file', () => {
@@ -45,6 +50,8 @@ describe('architecture layout and naming', () => {
                 counts[file] = count;
             }
         }
-        expect(countProblems(counts, allowed.components, COMPONENT_FIX, LIST_FILE)).toEqual([]);
+        expect(
+            countProblems(counts, allowed.components, { fix: COMPONENT_FIX, listFile: LIST_FILE }),
+        ).toEqual([]);
     });
 });

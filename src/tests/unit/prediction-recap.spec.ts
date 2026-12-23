@@ -7,16 +7,26 @@ import { type Envelope, fixture } from '@/tests/mocks/fixtures';
 
 describe('prediction recap', () => {
     it.each([
-        ['first run', null, { level: 8, tier: 'Prospect' }, 'none'],
-        ['same profile', { level: 8, tier: 'Prospect' }, { level: 8, tier: 'Prospect' }, 'none'],
-        ['level up', { level: 8, tier: 'Prospect' }, { level: 9, tier: 'Prospect' }, 'level'],
-        [
-            'tier jump that also changes level',
-            { level: 9, tier: 'Prospect' },
-            { level: 11, tier: 'Contender' },
-            'tier',
-        ],
-    ] as const)('detects %s', (_case, before, after, moment) => {
+        { name: 'first run', before: null, after: { level: 8, tier: 'Prospect' }, moment: 'none' },
+        {
+            name: 'same profile',
+            before: { level: 8, tier: 'Prospect' },
+            after: { level: 8, tier: 'Prospect' },
+            moment: 'none',
+        },
+        {
+            name: 'level up',
+            before: { level: 8, tier: 'Prospect' },
+            after: { level: 9, tier: 'Prospect' },
+            moment: 'level',
+        },
+        {
+            name: 'tier jump that also changes level',
+            before: { level: 9, tier: 'Prospect' },
+            after: { level: 11, tier: 'Contender' },
+            moment: 'tier',
+        },
+    ] as const)('detects $name', ({ before, after, moment }) => {
         expect(detectLevelUp(before, after)).toBe(moment);
     });
 

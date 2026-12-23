@@ -37,6 +37,64 @@ function mergeSiblings(resolved, original) {
 }
 
 const isObject = value => typeof value === 'object' && value !== null;
+const refOf = value => (isObject(value) ? value.$ref : undefined);
+const isBranch = (a, b) => isObject(a) && isObject(b) && Array.isArray(a) === Array.isArray(b);
+
+function leafDifference(a, b, at) {
+    if (a === undefined || b === undefined) {
+        return { path: at, kind: a === undefined ? 'only-in-b' : 'only-in-a', a, b };
+    }
+    if (!isObject(a) || !isObject(b)) {
+        return JSON.stringify(a) === JSON.stringify(b) ? null : { path: at, kind: 'value', a, b };
+    }
+    return { path: at, kind: 'type', a, b };
+}
+
+// Both trees are walked in parallel. A reference cycle is cut by
+// remembering the (refA, refB) pairs already on the current path.
+function walkRef(walker, { a, b, at, seen }) {
+    const refA = refOf(a);
+    const refB = refOf(b);
+    const key = `${refA}|${refB}`;
+    if (seen.has(key)) {
+        return;
+    }
+    if (refA !== refB) {
+        walker.differences.push({
+            path: at,
+            kind: 'ref-name',
+            a: refA,
+            b: refB,
+        });
+    }
+    walk(walker, {
+        a: refA ? mergeSiblings(resolveRef(walker.docA, refA), a) : a,
+        b: refB ? mergeSiblings(resolveRef(walker.docB, refB), b) : b,
+        at,
+        seen: new Set(seen).add(key),
+    });
+}
+
+function walk(walker, { a, b, at, seen }) {
+    if (a === undefined && b === undefined) {
+        return;
+    }
+    walker.nodes++;
+    if (refOf(a) || refOf(b)) {
+        walkRef(walker, { a, b, at, seen });
+        return;
+    }
+    if (!isBranch(a, b)) {
+        const difference = leafDifference(a, b, at);
+        if (difference) {
+            walker.differences.push(difference);
+        }
+        return;
+    }
+    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+        walk(walker, { a: a[key], b: b[key], at: `${at}/${key}`, seen });
+    }
+}
 
 /**
  * @param {any} docA
@@ -45,78 +103,23 @@ const isObject = value => typeof value === 'object' && value !== null;
  * @returns {{ nodes: number, differences: Difference[] }}
  */
 export function diffSpecs(docA, docB, operations) {
-    let nodes = 0;
-    /** @type {Difference[]} */
-    const differences = [];
-
-    // Both trees are walked in parallel. A reference cycle is cut by
-    // remembering the (refA, refB) pairs already on the current path.
-    function walk(a, b, at, seen) {
-        if (a === undefined && b === undefined) {
-            return;
-        }
-        nodes++;
-        const refA = isObject(a) ? a.$ref : undefined;
-        const refB = isObject(b) ? b.$ref : undefined;
-        if (refA || refB) {
-            const key = `${refA}|${refB}`;
-            if (seen.has(key)) {
-                return;
-            }
-            const nextSeen = new Set(seen).add(key);
-            if (refA !== refB) {
-                differences.push({
-                    path: at,
-                    kind: 'ref-name',
-                    a: refA,
-                    b: refB,
-                });
-            }
-            const resolvedA = refA ? mergeSiblings(resolveRef(docA, refA), a) : a;
-            const resolvedB = refB ? mergeSiblings(resolveRef(docB, refB), b) : b;
-            walk(resolvedA, resolvedB, at, nextSeen);
-            return;
-        }
-        if (a === undefined || b === undefined) {
-            differences.push({
-                path: at,
-                kind: a === undefined ? 'only-in-b' : 'only-in-a',
-                a,
-                b,
-            });
-            return;
-        }
-        if (!isObject(a) || !isObject(b)) {
-            if (JSON.stringify(a) !== JSON.stringify(b)) {
-                differences.push({ path: at, kind: 'value', a, b });
-            }
-            return;
-        }
-        if (Array.isArray(a) !== Array.isArray(b)) {
-            differences.push({ path: at, kind: 'type', a, b });
-            return;
-        }
-        for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
-            walk(a[key], b[key], `${at}/${key}`, seen);
-        }
-    }
-
+    /** @type {{ docA: any, docB: any, nodes: number, differences: Difference[] }} */
+    const walker = { docA, docB, nodes: 0, differences: [] };
+    const start = (a, b, at) => walk(walker, { a, b, at, seen: new Set() });
     for (const { method, path } of operations) {
-        walk(
+        start(
             docA.paths?.[path]?.[method],
             docB.paths?.[path]?.[method],
             `${method.toUpperCase()} ${path}`,
-            new Set(),
         );
     }
-    walk(docA.security, docB.security, 'security(global)', new Set());
-    walk(
+    start(docA.security, docB.security, 'security(global)');
+    start(
         docA.components?.securitySchemes,
         docB.components?.securitySchemes,
         'components/securitySchemes',
-        new Set(),
     );
-    return { nodes, differences };
+    return { nodes: walker.nodes, differences: walker.differences };
 }
 
 /**

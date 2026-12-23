@@ -30,71 +30,73 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     );
 }
 
-export default function KitFightData() {
-    const insets = useSafeAreaInsets();
-
+function MainBoutCards() {
     return (
-        <ScrollView
-            className="bg-background flex-1"
-            contentContainerClassName="gap-8 px-4"
-            contentContainerStyle={{
-                paddingTop: insets.top + 16,
-                paddingBottom: insets.bottom + 32,
-            }}
-        >
-            <Section title="BoutCard">
-                <BoutCard
-                    variant="main"
-                    label="Main Event · Lightweight · 5 Rounds"
-                    fighterA={REYES}
-                    fighterB={OKAFOR}
-                    predictLabel="Predict · 72% Reyes"
-                    onOpenFight={() => {}}
-                />
-                <BoutCard
-                    variant="main"
-                    label="Fighters link to their pages"
-                    fighterA={REYES_LINK}
-                    fighterB={OKAFOR_LINK}
-                    onOpenFight={() => {}}
-                />
-                <BoutCard
-                    variant="co-main"
-                    label="Co-Main · Welterweight · 3 Rounds"
-                    fighterA={VOLKOV}
-                    fighterB={BAUER}
-                    predictLabel="Predict · 55% Volkov"
-                    onOpenFight={() => {}}
-                />
-                <BoutCard
-                    variant="compact"
-                    label="Welterweight · 3 Rounds"
-                    fighterA={VOLKOV}
-                    fighterB={BAUER}
-                    predictLabel="Predict"
-                />
-                <BoutCard
-                    variant="compact"
-                    label="Flyweight · 3 Rounds"
-                    fighterA={REYES}
-                    fighterB={OKAFOR}
-                />
-                <BoutCard
-                    variant="cancelled"
-                    label="Bantamweight · 3 Rounds"
-                    fighterA={VOLKOV}
-                    fighterB={BAUER}
-                    reason="Silva withdrew with an injury"
-                />
-                <BoutCard
-                    variant="dark"
-                    label="Main Event · Lightweight · 5 Rounds"
-                    fighterA={REYES}
-                    fighterB={OKAFOR}
-                    predictLabel="Predict · 72% Reyes"
-                />
-            </Section>
+        <>
+            <BoutCard
+                variant="main"
+                label="Main Event · Lightweight · 5 Rounds"
+                fighterA={REYES}
+                fighterB={OKAFOR}
+                predictLabel="Predict · 72% Reyes"
+                onOpenFight={() => {}}
+            />
+            <BoutCard
+                variant="main"
+                label="Fighters link to their pages"
+                fighterA={REYES_LINK}
+                fighterB={OKAFOR_LINK}
+                onOpenFight={() => {}}
+            />
+            <BoutCard
+                variant="co-main"
+                label="Co-Main · Welterweight · 3 Rounds"
+                fighterA={VOLKOV}
+                fighterB={BAUER}
+                predictLabel="Predict · 55% Volkov"
+                onOpenFight={() => {}}
+            />
+        </>
+    );
+}
 
+function OtherBoutCards() {
+    return (
+        <>
+            <BoutCard
+                variant="compact"
+                label="Welterweight · 3 Rounds"
+                fighterA={VOLKOV}
+                fighterB={BAUER}
+                predictLabel="Predict"
+            />
+            <BoutCard
+                variant="compact"
+                label="Flyweight · 3 Rounds"
+                fighterA={REYES}
+                fighterB={OKAFOR}
+            />
+            <BoutCard
+                variant="cancelled"
+                label="Bantamweight · 3 Rounds"
+                fighterA={VOLKOV}
+                fighterB={BAUER}
+                reason="Silva withdrew with an injury"
+            />
+            <BoutCard
+                variant="dark"
+                label="Main Event · Lightweight · 5 Rounds"
+                fighterA={REYES}
+                fighterB={OKAFOR}
+                predictLabel="Predict · 72% Reyes"
+            />
+        </>
+    );
+}
+
+function SplitSections() {
+    return (
+        <>
             <Section title="ScoreRow">
                 <ScoreRow leftScore={10} rightScore={9} max={10} label="Round 1" />
                 <ScoreRow leftScore={9} rightScore={10} max={10} label="Round 2" />
@@ -126,7 +128,13 @@ export default function KitFightData() {
                 <FanSplit leftPercent={71} drawPercent={24} rightPercent={5} label="Round 3" />
                 <FanSplit leftPercent={28} rightPercent={72} label="Community · 412 picks" />
             </Section>
+        </>
+    );
+}
 
+function CountdownSections() {
+    return (
+        <>
             <Section title="Countdown">
                 <Countdown
                     startsAt={START}
@@ -159,44 +167,81 @@ export default function KitFightData() {
                 <BonusChips winnerXp={10} methodXp={5} underdogXp={5} />
                 <BonusChips winnerXp={10} methodXp={5} />
             </Section>
+        </>
+    );
+}
 
+function WinResultRows() {
+    return (
+        <>
+            <ResultRow
+                label="Main Event · Lightweight"
+                winnerName="M. Reyes"
+                loserName="D. Okafor"
+                method="Decision (Split) · R5 5:00"
+                pick="right"
+                onPress={() => {}}
+            />
+            <ResultRow
+                label="Co-Main · Welterweight"
+                winnerName="D. Volkov"
+                loserName="C. Bauer"
+                method="KO/TKO · R2 3:12"
+                pick="wrong"
+            />
+        </>
+    );
+}
+
+function DrawResultRows() {
+    return (
+        <>
+            <ResultRow
+                draw
+                label="Bantamweight"
+                winnerName="A. Nurlanova"
+                loserName="R. Castillo with a long name"
+                method="Draw (Majority) · R3 5:00"
+                pick="wrong"
+            />
+            <ResultRow
+                draw
+                label="Lightweight"
+                winnerName="M. Reyes"
+                loserName="D. Okafor"
+                method="No Contest · R2 1:12"
+            />
+            <ResultRow
+                label="Flyweight"
+                winnerName="A. Nurlanova"
+                loserName="R. Castillo"
+                method="Submission · R1 2:40"
+            />
+        </>
+    );
+}
+
+export default function KitFightData() {
+    const insets = useSafeAreaInsets();
+
+    return (
+        <ScrollView
+            className="bg-background flex-1"
+            contentContainerClassName="gap-8 px-4"
+            contentContainerStyle={{
+                paddingTop: insets.top + 16,
+                paddingBottom: insets.bottom + 32,
+            }}
+        >
+            <Section title="BoutCard">
+                <MainBoutCards />
+                <OtherBoutCards />
+            </Section>
+            <SplitSections />
+            <CountdownSections />
             <Section title="ResultRow">
-                <ResultRow
-                    label="Main Event · Lightweight"
-                    winnerName="M. Reyes"
-                    loserName="D. Okafor"
-                    method="Decision (Split) · R5 5:00"
-                    pick="right"
-                    onPress={() => {}}
-                />
-                <ResultRow
-                    label="Co-Main · Welterweight"
-                    winnerName="D. Volkov"
-                    loserName="C. Bauer"
-                    method="KO/TKO · R2 3:12"
-                    pick="wrong"
-                />
-                <ResultRow
-                    draw
-                    label="Bantamweight"
-                    winnerName="A. Nurlanova"
-                    loserName="R. Castillo with a long name"
-                    method="Draw (Majority) · R3 5:00"
-                    pick="wrong"
-                />
-                <ResultRow
-                    draw
-                    label="Lightweight"
-                    winnerName="M. Reyes"
-                    loserName="D. Okafor"
-                    method="No Contest · R2 1:12"
-                />
-                <ResultRow
-                    label="Flyweight"
-                    winnerName="A. Nurlanova"
-                    loserName="R. Castillo"
-                    method="Submission · R1 2:40"
-                />
+                <WinResultRows />
+                <DrawResultRows />
             </Section>
         </ScrollView>
     );

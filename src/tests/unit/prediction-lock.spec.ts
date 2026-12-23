@@ -112,16 +112,26 @@ describe('prediction-lock', () => {
         ).toBe('locked');
     });
 
-    it.each<[boolean, FightPredictionAvailability, boolean, string]>([
-        [false, 'open', false, 'vs'],
-        [true, 'finished', true, 'vs'],
-        [true, 'locked', true, 'pick-readonly'],
-        [true, 'locked', false, 'locked'],
-        [true, 'open', true, 'edit'],
-        [true, 'open', false, 'predict'],
+    it.each<{
+        isToggleOn: boolean;
+        availability: FightPredictionAvailability;
+        hasSavedPrediction: boolean;
+        expected: string;
+    }>([
+        { isToggleOn: false, availability: 'open', hasSavedPrediction: false, expected: 'vs' },
+        { isToggleOn: true, availability: 'finished', hasSavedPrediction: true, expected: 'vs' },
+        {
+            isToggleOn: true,
+            availability: 'locked',
+            hasSavedPrediction: true,
+            expected: 'pick-readonly',
+        },
+        { isToggleOn: true, availability: 'locked', hasSavedPrediction: false, expected: 'locked' },
+        { isToggleOn: true, availability: 'open', hasSavedPrediction: true, expected: 'edit' },
+        { isToggleOn: true, availability: 'open', hasSavedPrediction: false, expected: 'predict' },
     ])(
-        'center action: switch %s, %s, saved pick %s -> %s',
-        (isToggleOn, availability, hasSavedPrediction, expected) => {
+        'center action: switch $isToggleOn, $availability, saved pick $hasSavedPrediction -> $expected',
+        ({ isToggleOn, availability, hasSavedPrediction, expected }) => {
             expect(
                 getPredictionCenterAction({
                     isToggleOn,

@@ -56,12 +56,13 @@ function mergeArrays(base, ours, theirs) {
     return kept;
 }
 
-function mergeObjects(base, ours, theirs, path) {
+function mergeObjects({ base, ours, theirs }, path) {
     const has = (object, key) => object !== undefined && Object.hasOwn(object, key);
     const entries = [];
     for (const key of Object.keys(ours)) {
         if (has(theirs, key)) {
-            entries.push([key, mergeValue(base?.[key], ours[key], theirs[key], [...path, key])]);
+            const sides = { base: base?.[key], ours: ours[key], theirs: theirs[key] };
+            entries.push([key, mergeValue(sides, [...path, key])]);
         } else if (!has(base, key)) {
             entries.push([key, ours[key]]);
         }
@@ -74,7 +75,7 @@ function mergeObjects(base, ours, theirs, path) {
     return Object.fromEntries(entries);
 }
 
-function mergeValue(base, ours, theirs, path) {
+function mergeValue({ base, ours, theirs }, path) {
     const kind = kindOf(ours);
     if (kind !== kindOf(theirs)) {
         throw new ShapeConflict(
@@ -86,7 +87,7 @@ function mergeValue(base, ours, theirs, path) {
         return mergeArrays(baseValue, ours, theirs);
     }
     if (kind === 'object') {
-        return mergeObjects(baseValue, ours, theirs, path);
+        return mergeObjects({ base: baseValue, ours, theirs }, path);
     }
     if (kind === 'number') {
         return Math.min(ours, theirs);
@@ -102,7 +103,7 @@ function mergeValue(base, ours, theirs, path) {
 
 export function mergeAllowlist(base, ours, theirs) {
     try {
-        return { ok: true, value: mergeValue(base, ours, theirs, []) };
+        return { ok: true, value: mergeValue({ base, ours, theirs }, []) };
     } catch (error) {
         if (error instanceof ShapeConflict) {
             return { ok: false, reason: error.message };

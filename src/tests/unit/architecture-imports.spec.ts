@@ -28,6 +28,32 @@ const allowed: AllowLists = JSON.parse(read('src/tests/unit/imports-allowlist.js
 const files = [...walk('src'), ...walk('app')];
 const sourceFiles = files.filter(file => !isTest(file));
 
+type Used = Map<string, Set<string> | 'all'>;
+
+function leavingImports(file: string, own: string): string[] {
+    return referencesIn(file)
+        .filter(({ spec }) => spec.startsWith('.'))
+        .filter(({ spec }) => {
+            const target = resolveTarget(file, spec) as string;
+            return target !== own && !target.startsWith(`${own}/`);
+        })
+        .map(({ spec }) => `${file} -> ${spec}`);
+}
+
+function importedSlice(file: string, spec: string, own: string | undefined): string | undefined {
+    const target = resolveTarget(file, spec)?.replace(/\/index$/, '');
+    const slice = target && sliceDirs.find(dir => dir === target);
+    return slice && slice !== own ? slice : undefined;
+}
+
+function recordUse(used: Used, slice: string, names: string[] | 'all'): void {
+    const seen = used.get(slice);
+    if (seen === 'all') {
+        return;
+    }
+    used.set(slice, names === 'all' ? 'all' : new Set([...(seen ?? []), ...names]));
+}
+
 describe('architecture imports', () => {
     it('has no import of a sibling slice in the same layer', () => {
         const found = new Set<string>();
@@ -57,22 +83,12 @@ describe('architecture imports', () => {
     });
 
     it('has no relative import that leaves its slice', () => {
-        const found = new Set<string>();
-        for (const file of sourceFiles) {
-            const own = sliceOf(file);
-            if (!own) {
-                continue;
-            }
-            for (const { spec } of referencesIn(file)) {
-                if (!spec.startsWith('.')) {
-                    continue;
-                }
-                const target = resolveTarget(file, spec) as string;
-                if (target !== own && !target.startsWith(`${own}/`)) {
-                    found.add(`${file} -> ${spec}`);
-                }
-            }
-        }
+        const found = new Set(
+            sourceFiles.flatMap(file => {
+                const own = sliceOf(file);
+                return own ? leavingImports(file, own) : [];
+            }),
+        );
         const list = [...found];
         expect(
             newViolations(
@@ -97,23 +113,13 @@ describe('architecture imports', () => {
     });
 
     it('exports from a slice root only what another slice imports', () => {
-        const used = new Map<string, Set<string> | 'all'>();
+        const used: Used = new Map();
         for (const file of sourceFiles) {
             const own = sliceOf(file);
             for (const { spec, names } of referencesIn(file)) {
-                const target = resolveTarget(file, spec)?.replace(/\/index$/, '');
-                const slice = target && sliceDirs.find(dir => dir === target);
-                if (!slice || slice === own) {
-                    continue;
-                }
-                const seen = used.get(slice);
-                if (seen === 'all') {
-                    continue;
-                }
-                if (names === 'all') {
-                    used.set(slice, 'all');
-                } else {
-                    used.set(slice, new Set([...(seen ?? []), ...names]));
+                const slice = importedSlice(file, spec, own);
+                if (slice) {
+                    recordUse(used, slice, names);
                 }
             }
         }

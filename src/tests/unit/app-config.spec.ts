@@ -45,10 +45,25 @@ afterEach(() => {
 
 describe('app.config.ts', () => {
     it.each([
-        ['development', 'Greyball Dev', 'greyball-dev', 'com.greyball.app.dev'],
-        ['preview', 'Greyball Stage', 'greyball-stage', 'com.greyball.app.stage'],
-        ['production', 'Greyball', 'greyball', 'com.greyball.app'],
-    ])('resolves the %s variant', (variant, name, scheme, identifier) => {
+        {
+            variant: 'development',
+            name: 'Greyball Dev',
+            scheme: 'greyball-dev',
+            identifier: 'com.greyball.app.dev',
+        },
+        {
+            variant: 'preview',
+            name: 'Greyball Stage',
+            scheme: 'greyball-stage',
+            identifier: 'com.greyball.app.stage',
+        },
+        {
+            variant: 'production',
+            name: 'Greyball',
+            scheme: 'greyball',
+            identifier: 'com.greyball.app',
+        },
+    ])('resolves the $variant variant', ({ variant, name, scheme, identifier }) => {
         const config = resolve(variant);
         expect(config.name).toBe(name);
         expect(config.scheme).toBe(scheme);

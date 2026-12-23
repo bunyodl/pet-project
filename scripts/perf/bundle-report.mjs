@@ -80,7 +80,7 @@ function lineStarts(code, isBytecode) {
 }
 
 // Attributes each mapped run of generated code to its source, from `start` up to `end` (absolute offsets).
-function attributePlain(map, starts, origin, end, add, tail) {
+function attributePlain({ map, origin }, { starts, end, add, tail }) {
     let source = 0;
     let previous = null;
     const flush = next => {
@@ -114,7 +114,7 @@ function attributePlain(map, starts, origin, end, add, tail) {
     }
 }
 
-function attribute(map, code, isBytecode, add) {
+function attribute(map, { code, isBytecode }, add) {
     const starts = lineStarts(code, isBytecode);
     const at = ({ line, column }) => starts[line] + column;
     const sections = map.sections ?? [{ offset: { line: 0, column: 0 }, map }];
@@ -126,7 +126,10 @@ function attribute(map, code, isBytecode, add) {
             add(section.map.sources[0], end - start);
         } else {
             const tail = isBytecode ? HERMES_TABLES : null;
-            attributePlain(section.map, starts, section.offset, end, add, tail);
+            attributePlain(
+                { map: section.map, origin: section.offset },
+                { starts, end, add, tail },
+            );
         }
     });
 }
@@ -171,27 +174,25 @@ function table(header, rows) {
     ].join('\n');
 }
 
-function report({ dir, top }) {
-    const root = process.cwd();
-    const files = walk(dir);
-    const code = files.filter(file => CODE_FILE.test(file));
-    const assets = files.filter(file => !CODE_FILE.test(file) && !file.endsWith('.map'));
-    const byPackage = new Map();
-    const byGroup = new Map();
-    const packages = new Set();
-    let mappedTotal = 0;
-    const add = (source, bytes) => {
+function createTally(root) {
+    const tally = { byPackage: new Map(), byGroup: new Map(), packages: new Set(), mapped: 0 };
+    tally.add = (source, bytes) => {
         const rel = relativeSource(source, root);
         const packageName = packageOf(rel);
         if (packageName) {
-            packages.add(packageName);
+            tally.packages.add(packageName);
         }
         const name = packageName ?? rel.split('/').slice(0, 2).join('/');
-        byPackage.set(name, (byPackage.get(name) ?? 0) + bytes);
+        tally.byPackage.set(name, (tally.byPackage.get(name) ?? 0) + bytes);
         const group = groupOf(rel);
-        byGroup.set(group, (byGroup.get(group) ?? 0) + bytes);
-        mappedTotal += bytes;
+        tally.byGroup.set(group, (tally.byGroup.get(group) ?? 0) + bytes);
+        tally.mapped += bytes;
     };
+    return tally;
+}
+
+function measureCode(dir, code) {
+    const tally = createTally(process.cwd());
     let codeTotal = 0;
     const unmapped = [];
     for (const file of code) {
@@ -205,22 +206,24 @@ function report({ dir, top }) {
             continue;
         }
         const map = JSON.parse(fs.readFileSync(mapFile, 'utf8'));
-        attribute(map, bytes, file.endsWith('.hbc'), add);
+        attribute(map, { code: bytes, isBytecode: file.endsWith('.hbc') }, tally.add);
     }
-    const codeRows = code
+    return { tally, codeTotal, unmapped };
+}
+
+const bySize = (dir, files) =>
+    files
         .map(file => [path.relative(dir, file), fs.statSync(file).size])
         .sort((a, b) => b[1] - a[1]);
-    const lines = [
-        `# Bundle report: ${path.basename(dir)}`,
-        '',
-        `JS total: ${kb(codeTotal)} in ${code.length} files; mapped ${kb(mappedTotal)}.`,
-        unmapped.length ? `No source map: ${unmapped.join(', ')}.` : '',
-        '',
+
+const section = (title, body) => [title, '', body, ''];
+
+function codeSection({ dir, top }, code, codeTotal) {
+    return section(
         `## Bundle files (top ${top})`,
-        '',
         table(
             ['File', 'Size', 'Share'],
-            codeRows
+            bySize(dir, code)
                 .slice(0, top)
                 .map(([file, size]) => [
                     `\`${file.replaceAll('\\', '/')}\``,
@@ -228,39 +231,62 @@ function report({ dir, top }) {
                     share(size, codeTotal),
                 ]),
         ),
-        '',
-        '## Share by group (packages and app layers)',
-        '',
-        table(
-            ['Group', 'Size', 'Share'],
-            sorted(byGroup).map(([name, size]) => [name, kb(size), share(size, mappedTotal)]),
-        ),
-        '',
-        `## Share by package (top ${top})`,
-        '',
-        table(
-            ['Package or folder', 'Size', 'Share'],
-            sorted(byPackage)
-                .slice(0, top)
-                .map(([name, size]) => [`\`${name}\``, kb(size), share(size, mappedTotal)]),
-        ),
-        '',
+    );
+}
+
+function assetSection({ dir, top }, assets) {
+    return section(
         `## Largest assets (top ${top})`,
-        '',
         table(
             ['Asset', 'Size'],
-            assets
-                .map(file => [path.relative(dir, file), fs.statSync(file).size])
-                .sort((a, b) => b[1] - a[1])
+            bySize(dir, assets)
                 .slice(0, top)
                 .map(([file, size]) => [`\`${file.replaceAll('\\', '/')}\``, kb(size)]),
         ),
+    );
+}
+
+function shareTables(top, { byGroup, byPackage, mapped }) {
+    return [
+        ...section(
+            '## Share by group (packages and app layers)',
+            table(
+                ['Group', 'Size', 'Share'],
+                sorted(byGroup).map(([name, size]) => [name, kb(size), share(size, mapped)]),
+            ),
+        ),
+        ...section(
+            `## Share by package (top ${top})`,
+            table(
+                ['Package or folder', 'Size', 'Share'],
+                sorted(byPackage)
+                    .slice(0, top)
+                    .map(([name, size]) => [`\`${name}\``, kb(size), share(size, mapped)]),
+            ),
+        ),
+    ];
+}
+
+function report({ dir, top }) {
+    const files = walk(dir);
+    const code = files.filter(file => CODE_FILE.test(file));
+    const assets = files.filter(file => !CODE_FILE.test(file) && !file.endsWith('.map'));
+    const { tally, codeTotal, unmapped } = measureCode(dir, code);
+    const { byPackage, packages, mapped } = tally;
+    const lines = [
+        `# Bundle report: ${path.basename(dir)}`,
         '',
+        `JS total: ${kb(codeTotal)} in ${code.length} files; mapped ${kb(mapped)}.`,
+        unmapped.length ? `No source map: ${unmapped.join(', ')}.` : '',
+        '',
+        ...codeSection({ dir, top }, code, codeTotal),
+        ...shareTables(top, tally),
+        ...assetSection({ dir, top }, assets),
         `## Packages over ${FINDING_SHARE * 100} % of the JS`,
         '',
         ...sorted(byPackage)
-            .filter(([name, size]) => packages.has(name) && size / mappedTotal > FINDING_SHARE)
-            .map(([name, size]) => `- \`${name}\`: ${kb(size)} (${share(size, mappedTotal)})`),
+            .filter(([name, size]) => packages.has(name) && size / mapped > FINDING_SHARE)
+            .map(([name, size]) => `- \`${name}\`: ${kb(size)} (${share(size, mapped)})`),
     ];
     return lines.join('\n');
 }

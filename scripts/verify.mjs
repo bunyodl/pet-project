@@ -23,7 +23,7 @@ const steps = [
     ['jest', [binOf('jest', 'jest'), '--maxWorkers=2', ...jestArgs]],
 ];
 
-const results = await withSlot('checks', 3, async () => {
+const results = await withSlot({ name: 'checks', max: 3 }, async () => {
     const codes = [];
     for (const [name, args] of steps) {
         console.log(`\n> ${name}`);

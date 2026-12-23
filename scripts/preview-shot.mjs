@@ -78,7 +78,7 @@ async function click(cdp, selector, settle) {
     await sleep(settle);
 }
 
-async function shoot(options, origin, cdp) {
+async function openRoute(cdp, options, origin) {
     await cdp.send('Page.enable');
     await cdp.send('Page.setLifecycleEventsEnabled', { enabled: true });
     await cdp.send('Emulation.setDeviceMetricsOverride', {
@@ -100,33 +100,31 @@ async function shoot(options, origin, cdp) {
     } while (lifecycle.name !== 'networkIdle' || lifecycle.loaderId !== loaderId);
     await evaluate(cdp, 'document.fonts.ready.then(() => true)');
     await sleep(options.settle);
-    if (options.offline) {
-        await cdp.send('Network.enable');
-        await cdp.send('Network.emulateNetworkConditions', {
-            offline: true,
-            latency: 0,
-            downloadThroughput: -1,
-            uploadThroughput: -1,
-        });
-        await sleep(options.settle);
-    }
-    for (const selector of options.clicks) {
-        await click(cdp, selector, options.settle);
-    }
-    const size = await evaluate(cdp, '[innerWidth, innerHeight]');
-    if (size[0] !== WIDTH || size[1] !== HEIGHT) {
-        throw new Error(`Page viewport is ${size[0]}x${size[1]}, not ${WIDTH}x${HEIGHT}`);
-    }
-    if (options.fullPage) {
-        const height = await evaluate(cdp, `(${FULL_HEIGHT_SCRIPT})()`);
-        await cdp.send('Emulation.setDeviceMetricsOverride', {
-            width: WIDTH,
-            height: Math.min(Math.ceil(height), MAX_FULL_HEIGHT),
-            deviceScaleFactor: options.scale,
-            mobile: true,
-        });
-        await sleep(options.settle);
-    }
+}
+
+async function goOffline(cdp, settle) {
+    await cdp.send('Network.enable');
+    await cdp.send('Network.emulateNetworkConditions', {
+        offline: true,
+        latency: 0,
+        downloadThroughput: -1,
+        uploadThroughput: -1,
+    });
+    await sleep(settle);
+}
+
+async function fitFullPage(cdp, options) {
+    const height = await evaluate(cdp, `(${FULL_HEIGHT_SCRIPT})()`);
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: WIDTH,
+        height: Math.min(Math.ceil(height), MAX_FULL_HEIGHT),
+        deviceScaleFactor: options.scale,
+        mobile: true,
+    });
+    await sleep(options.settle);
+}
+
+async function saveScreenshot(cdp, options) {
     const { data } = await cdp.send('Page.captureScreenshot', {
         format: 'png',
     });
@@ -137,6 +135,24 @@ async function shoot(options, origin, cdp) {
     console.log(
         `${options.out} ${png.readUInt32BE(16)}x${png.readUInt32BE(20)} ${options.route} -> ${finalPath}`,
     );
+}
+
+async function shoot(options, origin, cdp) {
+    await openRoute(cdp, options, origin);
+    if (options.offline) {
+        await goOffline(cdp, options.settle);
+    }
+    for (const selector of options.clicks) {
+        await click(cdp, selector, options.settle);
+    }
+    const size = await evaluate(cdp, '[innerWidth, innerHeight]');
+    if (size[0] !== WIDTH || size[1] !== HEIGHT) {
+        throw new Error(`Page viewport is ${size[0]}x${size[1]}, not ${WIDTH}x${HEIGHT}`);
+    }
+    if (options.fullPage) {
+        await fitFullPage(cdp, options);
+    }
+    await saveScreenshot(cdp, options);
 }
 
 let server;

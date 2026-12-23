@@ -27,14 +27,9 @@ const FIRST_ROUND: SavedRound = {
     scoredLive: true,
 };
 
-export default function FightScoringScreen() {
-    const [phase, setPhase] = useState<RoundScoringPhase>('live');
-    const now = useNow(1000);
-    const { open } = useScoreRound();
-    const { settings, setSetting } = usePredictionSettings();
+function useSeededUser(): { userId: string | undefined; seeded: boolean } {
     const { data: user } = useGetCurrentUser();
     const userId = user?.id;
-
     const seeded = useQuery({
         queryKey: ['dev-fight-scoring-seed', userId],
         queryFn: async () => {
@@ -47,36 +42,57 @@ export default function FightScoringScreen() {
         staleTime: Number.POSITIVE_INFINITY,
         meta: { persist: false },
     });
+    return { userId, seeded: seeded.data === true };
+}
+
+function ScoringControls({
+    phase,
+    onPhase,
+}: {
+    phase: RoundScoringPhase;
+    onPhase: (phase: RoundScoringPhase) => void;
+}) {
+    const { settings, setSetting } = usePredictionSettings();
+    return (
+        <View className="flex-row flex-wrap gap-2 px-4 pt-4">
+            {PHASES.map(item => (
+                <Pill
+                    key={item}
+                    variant={item === phase ? 'primary' : 'off'}
+                    onPress={() => onPhase(item)}
+                >
+                    {item}
+                </Pill>
+            ))}
+            <Pill
+                variant={settings.scoreBlind ? 'primary' : 'off'}
+                onPress={() => setSetting('scoreBlind', !settings.scoreBlind)}
+            >
+                score blind
+            </Pill>
+        </View>
+    );
+}
+
+export default function FightScoringScreen() {
+    const [phase, setPhase] = useState<RoundScoringPhase>('live');
+    const now = useNow(1000);
+    const { open } = useScoreRound();
+    const { userId, seeded } = useSeededUser();
 
     return (
         <ScrollView
             className="bg-background flex-1"
             contentContainerClassName="pt-safe gap-4 pb-12"
         >
-            <View className="flex-row flex-wrap gap-2 px-4 pt-4">
-                {PHASES.map(item => (
-                    <Pill
-                        key={item}
-                        variant={item === phase ? 'primary' : 'off'}
-                        onPress={() => setPhase(item)}
-                    >
-                        {item}
-                    </Pill>
-                ))}
-                <Pill
-                    variant={settings.scoreBlind ? 'primary' : 'off'}
-                    onPress={() => setSetting('scoreBlind', !settings.scoreBlind)}
-                >
-                    score blind
-                </Pill>
-            </View>
+            <ScoringControls phase={phase} onPhase={setPhase} />
             {userId ? null : (
                 <Text className="text-caption text-text-muted px-4">
                     Signed out: open this through /dev/preview-session?to=/dev/fight-scoring to keep
                     a card.
                 </Text>
             )}
-            {seeded.data ? (
+            {seeded ? (
                 <FightScorecard
                     className="mx-4"
                     fightId={FIGHT_ID}

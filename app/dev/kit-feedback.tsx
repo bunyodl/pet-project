@@ -33,18 +33,9 @@ function Row({ children }: { children: ReactNode }) {
 
 const noop = () => undefined;
 
-export default function KitFeedback() {
-    const insets = useSafeAreaInsets();
-
+function ToastSections() {
     return (
-        <ScrollView
-            className="bg-background flex-1"
-            contentContainerClassName="gap-8 px-4"
-            contentContainerStyle={{
-                paddingTop: insets.top + 16,
-                paddingBottom: insets.bottom + 120,
-            }}
-        >
+        <>
             <Section title="Toast (inline)">
                 <View className="-mx-4 gap-3.5">
                     <ToastView
@@ -91,40 +82,52 @@ export default function KitFeedback() {
                     </Button>
                 </Row>
             </Section>
-            <Section title="Banner">
-                <View className="-mx-4 gap-3.5">
-                    <Banner variant="offline" message="You’re offline · showing saved pages" />
-                </View>
-                <Banner
-                    variant="error"
-                    message="That email and password don’t match. Try again or reset your password."
-                />
-                <Banner
-                    variant="error"
-                    title="This Event Was Cancelled"
-                    message="Predictions are closed and reminders were turned off."
-                />
-                <Banner
-                    variant="error"
-                    title="This Section Failed To Load"
-                    message="Check your connection and try again."
-                    action={
-                        <Button size="sm" variant="outline">
-                            Retry
-                        </Button>
-                    }
-                />
-                <Banner
-                    variant="notice"
-                    title="Notifications are off for Greyball"
-                    message="We can’t remind you until they’re on."
-                    action={
-                        <Button size="sm" variant="ink" shape="pill">
-                            Turn On
-                        </Button>
-                    }
-                />
-            </Section>
+        </>
+    );
+}
+
+function BannerSection() {
+    return (
+        <Section title="Banner">
+            <View className="-mx-4 gap-3.5">
+                <Banner variant="offline" message="You’re offline · showing saved pages" />
+            </View>
+            <Banner
+                variant="error"
+                message="That email and password don’t match. Try again or reset your password."
+            />
+            <Banner
+                variant="error"
+                title="This Event Was Cancelled"
+                message="Predictions are closed and reminders were turned off."
+            />
+            <Banner
+                variant="error"
+                title="This Section Failed To Load"
+                message="Check your connection and try again."
+                action={
+                    <Button size="sm" variant="outline">
+                        Retry
+                    </Button>
+                }
+            />
+            <Banner
+                variant="notice"
+                title="Notifications are off for Greyball"
+                message="We can’t remind you until they’re on."
+                action={
+                    <Button size="sm" variant="ink" shape="pill">
+                        Turn On
+                    </Button>
+                }
+            />
+        </Section>
+    );
+}
+
+function TagSections() {
+    return (
+        <>
             <Section title="Status tags">
                 <Row>
                     <Tag variant="live" label="LIVE" />
@@ -146,6 +149,13 @@ export default function KitFeedback() {
                     <Tag variant="blue" label="3 judges" />
                 </Row>
             </Section>
+        </>
+    );
+}
+
+function OfflineSections() {
+    return (
+        <>
             <Section title="Offline states">
                 <OfflineDisabledButton label="Predict · needs a connection" />
                 <Row>
@@ -174,6 +184,26 @@ export default function KitFeedback() {
                     onContactSupport={noop}
                 />
             </Section>
+        </>
+    );
+}
+
+export default function KitFeedback() {
+    const insets = useSafeAreaInsets();
+
+    return (
+        <ScrollView
+            className="bg-background flex-1"
+            contentContainerClassName="gap-8 px-4"
+            contentContainerStyle={{
+                paddingTop: insets.top + 16,
+                paddingBottom: insets.bottom + 120,
+            }}
+        >
+            <ToastSections />
+            <BannerSection />
+            <TagSections />
+            <OfflineSections />
         </ScrollView>
     );
 }

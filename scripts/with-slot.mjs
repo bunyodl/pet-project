@@ -106,7 +106,7 @@ function removeStaleSlot(file, options) {
 }
 
 /** Takes a free (or stale) slot; returns its owner record or null. */
-export function tryAcquire(locksDir, name, max, options = {}) {
+export function tryAcquire({ locksDir, name, max }, options = {}) {
     const { now = Date.now(), pid = process.pid } = options;
     for (let n = 1; n <= max; n++) {
         const file = path.join(locksDir, `${name}-${n}.lock`);
@@ -135,14 +135,14 @@ export function release(owner) {
  * Waits for a slot: retries when a slot file disappears and on a timer
  * (for stale slots and missed watch events), never in a busy loop.
  */
-export function waitForSlot(locksDir, name, max, options = {}) {
+export function waitForSlot({ locksDir, name, max }, options = {}) {
     const {
         recheckMs = RECHECK_MS,
         noticeMs = NOTICE_MS,
         log = message => console.error(message),
         isAlive,
     } = options;
-    const attempt = () => tryAcquire(locksDir, name, max, { isAlive, now: Date.now() });
+    const attempt = () => tryAcquire({ locksDir, name, max }, { isAlive, now: Date.now() });
     const first = attempt();
     if (first) {
         return Promise.resolve(first);
@@ -183,12 +183,12 @@ export function waitForSlot(locksDir, name, max, options = {}) {
 }
 
 /** Runs fn while holding a slot; no locking when locksDir is null. */
-export async function withSlot(name, max, fn, options = {}) {
+export async function withSlot({ name, max }, fn, options = {}) {
     const locksDir = options.locksDir === undefined ? findLocksDir() : options.locksDir;
     if (!locksDir) {
         return fn();
     }
-    const owner = await waitForSlot(locksDir, name, max, options);
+    const owner = await waitForSlot({ locksDir, name, max }, options);
     const onExit = () => release(owner);
     const onSignal = signal => {
         release(owner);
@@ -260,7 +260,7 @@ async function main() {
         process.exit(2);
     }
     const [command, ...args] = parsed.command;
-    const code = await withSlot(parsed.name, parsed.max, () => runCommand(command, args));
+    const code = await withSlot(parsed, () => runCommand(command, args));
     process.exit(code);
 }
 
