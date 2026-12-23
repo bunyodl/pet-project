@@ -2,7 +2,7 @@ import { ScrollView, View } from 'react-native';
 
 import { Skeleton } from '@/shared/ui/skeleton';
 
-const FACT_ROWS = [0, 1, 2, 3];
+import { SKELETON_FACT_ROWS } from '../config/fighter-skeleton';
 
 export function FighterSkeleton() {
     return (
@@ -27,7 +27,7 @@ export function FighterSkeleton() {
             </View>
             <View className="gap-3 px-4 pt-5.5">
                 <Skeleton className="h-24 rounded-xl" />
-                {FACT_ROWS.map(row => (
+                {SKELETON_FACT_ROWS.map(row => (
                     <Skeleton key={row} className="h-6 rounded-lg" />
                 ))}
             </View>

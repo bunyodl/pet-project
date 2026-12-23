@@ -5,6 +5,7 @@ import { fighterQueryKeys } from '@/entities/fighter';
 import { organizationQueryKeys } from '@/entities/organization';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { requireOnline } from '@/shared/lib/offline/require-online';
 
 import { PAGE_SIZE } from '../../config/search-limits';
 import { SEARCH_SCOPES } from '../../config/search-scopes';
@@ -46,15 +47,17 @@ export function useSearchResults({ query, scope }: UseSearchResultsOptions) {
     const active = scope === 'all' ? kinds.map(kind => searches[kind]) : [searches[scope]];
     const scoped = scope === 'all' ? undefined : searches[scope];
 
-    const retry = () =>
-        Promise.all(
-            kinds.map(kind =>
-                queryClient.refetchQueries({
-                    queryKey: SEARCH_KEYS[kind](query),
-                    predicate: found => found.state.status !== 'success',
-                }),
-            ),
-        );
+    const retry = () => {
+        if (!requireOnline()) {
+            return;
+        }
+        for (const kind of kinds) {
+            void queryClient.refetchQueries({
+                queryKey: SEARCH_KEYS[kind](query),
+                predicate: found => found.state.status !== 'success',
+            });
+        }
+    };
 
     return {
         scopes: SEARCH_SCOPES.filter(({ value }) => value === 'all' || kinds.includes(value)),

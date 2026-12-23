@@ -5,12 +5,18 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 
+import { ExploreEventsOffline } from './explore-events-offline';
+
 interface ExploreEventsEmptyProps {
     errorMessage: string | null;
+    offline: boolean;
     onRetry: () => void;
 }
 
-export function ExploreEventsEmpty({ errorMessage, onRetry }: ExploreEventsEmptyProps) {
+export function ExploreEventsEmpty({ errorMessage, offline, onRetry }: ExploreEventsEmptyProps) {
+    if (offline) {
+        return <ExploreEventsOffline onRetry={onRetry} />;
+    }
     if (errorMessage) {
         return (
             <View className="px-4 pt-5.5">

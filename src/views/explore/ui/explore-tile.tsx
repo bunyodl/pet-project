@@ -4,17 +4,11 @@ import { Pressable } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-import type { ExploreTile as Tile, TileTone } from '../lib/build-tiles';
-
-const TONE: Record<TileTone, { box: string; text: string }> = {
-    navy: { box: 'bg-navy', text: 'text-on-dark' },
-    ink: { box: 'bg-ink', text: 'text-on-dark' },
-    soft: { box: 'bg-primary-soft', text: 'text-ink' },
-    surface: { box: 'bg-surface', text: 'text-ink' },
-};
+import { TILE_TONES } from '../config/explore-config';
+import type { ExploreTile as Tile } from '../lib/build-tiles';
 
 export function ExploreTile({ tile }: { tile: Tile }) {
-    const tone = TONE[tile.tone];
+    const tone = TILE_TONES[tile.tone];
 
     return (
         <Link href={tile.href} asChild>

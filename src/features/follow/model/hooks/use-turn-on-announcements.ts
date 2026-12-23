@@ -13,7 +13,7 @@ import { saveFollowState } from '../save-follow-state';
 async function neverAsked(): Promise<boolean> {
     try {
         const { status } = await Notifications.getPermissionsAsync();
-        return String(status) === 'undetermined';
+        return status === Notifications.PermissionStatus.UNDETERMINED;
     } catch (error) {
         reportError(error);
         return false;

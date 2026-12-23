@@ -1,6 +1,7 @@
 export const EVENTS_QUERY = { status: 'scheduled', dateAsc: true } as const;
 
 export const PAGE_SIZE = 20;
+export const LOAD_ERROR_MESSAGE = "Events didn't load.";
 export const SKELETON_ROWS = Array.from({ length: 6 }, (_, index) => index);
 export const WEEK_LENGTH_DAYS = 7;
 export const LAST_WEEK_INDEX = 4;

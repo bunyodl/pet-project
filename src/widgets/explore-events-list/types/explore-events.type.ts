@@ -26,5 +26,6 @@ export interface ExploreMonth {
     key: string;
     year: string;
     label: string;
+    count: number;
     itemIndex: number;
 }
