@@ -1,3 +1,4 @@
+export { useShareCapture } from './model/hooks/use-share-capture';
 export { useShareImage } from './model/hooks/use-share-image';
 export type {
     RecapShareData,

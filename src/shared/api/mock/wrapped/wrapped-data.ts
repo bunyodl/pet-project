@@ -17,8 +17,10 @@ export const wrappedData: WrappedYear = {
     },
     fighterOfTheYear: {
         fighter: { name: 'Aliya Nurlanova', initials: 'AN' },
+        gender: 'female',
         timesPicked: 12,
         timesRight: 10,
+        timesPickedAgainst: 0,
         record: { wins: 4, losses: 0 },
     },
     organizationOfTheYear: { name: 'Gut Check', initials: 'GC', events: 19 },
