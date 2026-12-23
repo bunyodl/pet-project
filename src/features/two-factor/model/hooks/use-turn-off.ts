@@ -30,7 +30,7 @@ export function useTurnOff(code: string) {
             await queryClient.invalidateQueries({
                 queryKey: twoFactorQueryKeys.status(userId),
             });
-            router.replace(routes.settings.security);
+            router.dismissTo(routes.settings.security);
             showToast({ message: TURNED_OFF_MESSAGE });
         },
     });

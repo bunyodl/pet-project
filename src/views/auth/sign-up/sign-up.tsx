@@ -7,6 +7,7 @@ import { useAppleSignIn } from '@/features/auth-apple';
 import { useGoogleSignIn } from '@/features/auth-google';
 import { SignUpForm } from '@/features/auth-sign-up';
 
+import { watchAuthScreen } from '@/shared/lib/session/auth-request';
 import { KeyboardAwareScrollView } from '@/shared/ui/keyboard-aware-scroll-view';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
@@ -27,7 +28,7 @@ export function SignUpPage({ header }: { header: ReactNode }) {
                 contentContainerClassName="pb-safe-offset-10"
             >
                 {header}
-                <View className="gap-6 px-6 pt-7">
+                <View ref={watchAuthScreen} className="gap-6 px-6 pt-7">
                     <SignUpIntro />
                     {hasSocial ? (
                         <>

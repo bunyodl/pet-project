@@ -3,12 +3,13 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { verifyEmail } from '../../api/verify-email';
+import { verifyEmailQueryKeys } from '../query-keys';
 
 export function useVerifyEmailQuery(token: string | undefined) {
     const queryClient = useQueryClient();
 
     return useQuery({
-        queryKey: ['verify-email', token],
+        queryKey: verifyEmailQueryKeys.token(token),
         enabled: Boolean(token),
         retry: false,
         staleTime: Number.POSITIVE_INFINITY,

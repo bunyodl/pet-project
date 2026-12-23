@@ -3,6 +3,7 @@ import { Controller } from 'react-hook-form';
 import { View } from 'react-native';
 
 import { requireOnline } from '@/shared/lib/offline/require-online';
+import { watchAuthScreen } from '@/shared/lib/session/auth-request';
 import { Banner } from '@/shared/ui/banner';
 import { toTextInputProps } from '@/shared/ui/form';
 
@@ -27,7 +28,7 @@ export function SignInForm({ socialSignIn }: SignInFormProps) {
     });
 
     return (
-        <View className="flex-1 gap-6">
+        <View ref={watchAuthScreen} className="flex-1 gap-6">
             <SignInHeading />
 
             {signIn.isError ? <Banner variant="error" message={signIn.error.message} /> : null}

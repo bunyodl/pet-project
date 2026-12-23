@@ -33,7 +33,8 @@ export function useVerifyCode(code: string) {
             await queryClient.invalidateQueries({
                 queryKey: twoFactorQueryKeys.status(userId),
             });
-            router.replace(routes.twoFactor.backup);
+            router.dismissTo(routes.settings.security);
+            router.push(routes.twoFactor.backup);
         },
     });
 

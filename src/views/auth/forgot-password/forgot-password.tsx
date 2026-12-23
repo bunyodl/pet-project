@@ -14,15 +14,12 @@ const HEADER_TOP = 56;
 export function ForgotPasswordPage() {
     const router = useRouter();
     const insets = useSafeAreaInsets();
+    const back = () => (router.canGoBack() ? router.back() : router.replace(routes.signIn()));
 
     return (
         <ScreenEnter>
             <View className="px-4" style={{ paddingTop: Math.max(insets.top, HEADER_TOP) }}>
-                <IconButton
-                    icon={ArrowLeft}
-                    label="Back to sign in"
-                    onPress={() => router.replace(routes.signIn())}
-                />
+                <IconButton icon={ArrowLeft} label="Back to sign in" onPress={back} />
             </View>
             <ForgotPasswordFlow />
         </ScreenEnter>

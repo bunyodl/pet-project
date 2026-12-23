@@ -8,7 +8,7 @@ import { Text } from '@/shared/ui/text';
 export function ForgotPasswordLink() {
     return (
         <FeatureGate name="forgotPassword">
-            <Link href={routes.forgotPassword} replace asChild>
+            <Link href={routes.forgotPassword} asChild>
                 <Pressable
                     role="link"
                     hitSlop={6}
