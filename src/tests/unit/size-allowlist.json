@@ -1,6 +1,5 @@
 {
     "files": {
-        "src/shared/assets/svg/tier-hall-of-famer.tsx": 193,
         "src/shared/types/fight/fighting-record-details-response.type.ts": 170
     },
     "app": {},

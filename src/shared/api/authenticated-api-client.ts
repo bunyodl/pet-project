@@ -1,9 +1,10 @@
 // React Native has no cookie jar: the session cookie is added by hand.
-import apiClient, { type DefaultParams, type RequestConfig } from '@/shared/api/api-client';
+import { apiClient } from '@/shared/api/api-client';
 import { reportError } from '@/shared/lib/error-reporter';
 import { authClient } from '@/shared/lib/session/auth-client';
 import { endSession, getSessionCookie } from '@/shared/lib/session/session-store';
 import { sessionFetch } from '@/shared/lib/session/transport';
+import type { DefaultParams, RequestConfig } from '@/shared/types/api-request.type';
 
 const SESSION_ENDED_MESSAGE = 'Your session has ended. Please sign in again.';
 const REQUEST_FAILED_MESSAGE = 'Something went wrong. Please try again.';
@@ -43,30 +44,29 @@ export async function authenticatedApiClient<T, P = DefaultParams>(
             reportUnauthorized: false,
         });
     } catch (error) {
-        const isUnauthorized = isUnauthorizedError(error);
-        if (!isUnauthorized && !(error instanceof TypeError)) {
-            throw error;
-        }
-
-        const sessionState = await getSessionState();
-
-        if (isUnauthorized && sessionState === 'live') {
-            const errorData = error instanceof Error && 'data' in error ? error.data : undefined;
-            reportError(error, {
-                endpoint,
-                status: 401,
-                method: config.method ?? 'GET',
-                errorData,
-            });
-            throw new Error(REQUEST_FAILED_MESSAGE, { cause: error });
-        }
-
-        const isSessionEnded = isUnauthorized || sessionState === 'none';
-        if (!isSessionEnded) {
-            throw error;
-        }
-
-        await endSession();
-        throw Object.assign(new Error(SESSION_ENDED_MESSAGE), { status: 401 });
+        return await rethrowForSession(error, endpoint, config.method ?? 'GET');
     }
+}
+
+async function rethrowForSession(error: unknown, endpoint: string, method: string): Promise<never> {
+    const isUnauthorized = isUnauthorizedError(error);
+    if (!isUnauthorized && !(error instanceof TypeError)) {
+        throw error;
+    }
+
+    const sessionState = await getSessionState();
+
+    if (isUnauthorized && sessionState === 'live') {
+        const errorData = error instanceof Error && 'data' in error ? error.data : undefined;
+        reportError(error, { endpoint, status: 401, method, errorData });
+        throw new Error(REQUEST_FAILED_MESSAGE, { cause: error });
+    }
+
+    const isSessionEnded = isUnauthorized || sessionState === 'none';
+    if (!isSessionEnded) {
+        throw error;
+    }
+
+    await endSession();
+    throw Object.assign(new Error(SESSION_ENDED_MESSAGE), { status: 401 });
 }

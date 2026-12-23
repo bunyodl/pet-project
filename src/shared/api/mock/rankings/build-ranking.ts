@@ -14,6 +14,13 @@ export const down = (places: number): RankMovement => ({
 
 type Row = [name: string, record: string, movement: RankMovement];
 
+interface RankingInput {
+    weightClass: string;
+    organization: string;
+    champion: [name: string, record: string, titleDefenses: number];
+    rows: Row[];
+}
+
 function slugOf(name: string): string {
     return name
         .normalize('NFD')
@@ -22,12 +29,12 @@ function slugOf(name: string): string {
         .replace(/[^a-z]+/g, '-');
 }
 
-export function ranking(
-    weightClass: string,
-    organization: string,
-    champion: [name: string, record: string, titleDefenses: number],
-    rows: Row[],
-): WeightClassRanking {
+export function ranking({
+    weightClass,
+    organization,
+    champion,
+    rows,
+}: RankingInput): WeightClassRanking {
     const [championName, championRecord, titleDefenses] = champion;
     const fighters: RankedFighter[] = rows.map(([name, record, movement], index) => ({
         rank: index + 1,

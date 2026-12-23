@@ -26,6 +26,20 @@ type TextFieldProps = Omit<InputProps, 'aria-invalid'> & {
     labelClassName?: string;
 };
 
+function fieldMessage(error: string | undefined, help: string | undefined): React.ReactNode {
+    if (error !== undefined) {
+        return (
+            <Text role="alert" className="text-caption text-loss">
+                {error}
+            </Text>
+        );
+    }
+    if (help !== undefined) {
+        return <Text className="text-caption text-text-muted">{help}</Text>;
+    }
+    return null;
+}
+
 function TextField({
     label,
     help,
@@ -76,13 +90,7 @@ function TextField({
                 ) : null}
                 {trailing ? <View className="absolute top-1 right-1">{trailing}</View> : null}
             </View>
-            {error !== undefined ? (
-                <Text role="alert" className="text-caption text-loss">
-                    {error}
-                </Text>
-            ) : help !== undefined ? (
-                <Text className="text-caption text-text-muted">{help}</Text>
-            ) : null}
+            {fieldMessage(error, help)}
         </View>
     );
 }
