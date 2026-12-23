@@ -10,7 +10,12 @@ export function useSignInMethods() {
         queryFn: async () => {
             const { data, error } = await authClient.listAccounts();
             if (error) {
-                throw new Error(getAuthErrorMessage(error, 'Failed to load connected accounts.'));
+                throw new Error(
+                    getAuthErrorMessage(
+                        error,
+                        "We couldn't load your connected accounts. Try again.",
+                    ),
+                );
             }
             return data;
         },

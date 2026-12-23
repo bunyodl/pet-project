@@ -49,7 +49,11 @@ describe('SignInForm', () => {
 
         await fillAndSubmit();
 
-        expect(await screen.findByText('Invalid email or password')).toBeTruthy();
+        expect(
+            await screen.findByText(
+                "That email and password don't match. Try again or reset your password.",
+            ),
+        ).toBeTruthy();
         expect(screen.getByLabelText('Email').props.value).toBe('ace@example.com');
         expect(screen.getByLabelText('Password').props.value).toBe('');
         expect(mockLeave).not.toHaveBeenCalled();

@@ -5,7 +5,7 @@ import { toast } from 'sonner-native';
 import { prepareAvatar } from '../../lib/prepare-avatar';
 import type { PickedAvatar } from '../../types/picked-avatar.type';
 
-const PICKER_ERROR_MESSAGE = 'Failed to crop image. Please try another file.';
+const PICKER_ERROR_MESSAGE = "We couldn't crop that photo. Try another one.";
 
 interface UseAvatarCropSessionParams {
     onChange: (file: PickedAvatar | null) => void;

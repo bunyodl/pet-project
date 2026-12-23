@@ -94,7 +94,7 @@ describe('useUpdateProfileSettingsMutation', () => {
 
         await waitFor(() =>
             expect(mutation.current.error?.message).toBe(
-                'We could not process your profile picture. Please try uploading it again.',
+                "We couldn't use that photo. Try uploading it again.",
             ),
         );
         expect(api.callsTo('POST', '/auth/update-user')).toHaveLength(0);
@@ -110,7 +110,7 @@ describe('useUpdateProfileSettingsMutation', () => {
 
         await waitFor(() =>
             expect(mutation.current.error).toMatchObject({
-                message: 'That username is taken.',
+                message: 'That username is taken. Try another one.',
                 field: 'username',
             }),
         );

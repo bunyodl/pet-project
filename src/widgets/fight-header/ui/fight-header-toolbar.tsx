@@ -13,7 +13,9 @@ interface FightHeaderToolbarProps {
 export function FightHeaderToolbar({ backLabel, onBack, onShare }: FightHeaderToolbarProps) {
     return (
         <View className="flex-row items-center justify-between">
-            <PinnedBack>
+            <PinnedBack
+                scrolled={<IconButton icon={ArrowLeft} label={backLabel} onPress={onBack} />}
+            >
                 <IconButton variant="dark" icon={ArrowLeft} label={backLabel} onPress={onBack} />
             </PinnedBack>
             {onShare ? (

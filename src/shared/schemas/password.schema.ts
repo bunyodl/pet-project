@@ -45,8 +45,8 @@ export const longOrSymbolRule: PasswordRule = {
 
 export const passwordSchema = z
     .string()
-    .min(1, 'Password is required')
-    .min(MIN_PASSWORD_LENGTH, 'Password must be at least 8 characters')
+    .min(1, 'Add a password')
+    .min(MIN_PASSWORD_LENGTH, 'Use at least 8 characters')
     .refine(hasLetterAndDigit, {
-        message: 'Password must contain at least one letter and one number',
+        message: 'Use at least one letter and one number',
     });

@@ -9,7 +9,8 @@ import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
 
 const PASSWORD = 'made-up-password';
-const FALLBACK = 'Failed to sign in. Please try again.';
+const WRONG_CREDENTIALS = "That email and password don't match. Try again or reset your password.";
+const FALLBACK = "We couldn't sign you in. Try again.";
 const SUCCESS = jsonFixture('user/auth-sign-in-email/success');
 const INVALID = jsonFixture('user/auth-sign-in-email/error-invalid-credentials', 401);
 
@@ -84,12 +85,12 @@ describe('useSignInMutation', () => {
         });
     });
 
-    it('reads the API message of a 401', async () => {
+    it('uses the design copy over the API message of a 401', async () => {
         const api = mockApi().on('POST', '/auth/sign-in/email', INVALID);
         const { run } = await signIn('ace@example.com', api);
 
         await act(async () => {
-            await expect(run()).rejects.toThrow('Invalid email or password');
+            await expect(run()).rejects.toThrow(WRONG_CREDENTIALS);
         });
     });
 
@@ -101,9 +102,7 @@ describe('useSignInMutation', () => {
         const { run } = await signIn('ace@example.com', api);
 
         await act(async () => {
-            await expect(run()).rejects.toThrow(
-                "That email and password don't match. Try again or reset your password.",
-            );
+            await expect(run()).rejects.toThrow(WRONG_CREDENTIALS);
         });
     });
 
@@ -116,9 +115,7 @@ describe('useSignInMutation', () => {
         const { run } = await signIn('ace@example.com', api);
 
         await act(async () => {
-            await expect(run()).rejects.toThrow(
-                'Too many attempts. Please wait a moment and try again.',
-            );
+            await expect(run()).rejects.toThrow('Too many tries. Wait a moment, then try again.');
         });
     });
 

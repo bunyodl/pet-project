@@ -36,6 +36,7 @@
             "expo-secure-store",
             "expo-build-properties",
             "expo-notifications",
+            "expo-localization",
             [
                 "expo-local-authentication",
                 {

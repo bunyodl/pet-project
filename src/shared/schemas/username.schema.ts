@@ -7,7 +7,7 @@ const USERNAME_MAX_LENGTH = 20;
 
 export const usernameSchema = z
     .string()
-    .min(1, 'Username is required')
-    .min(USERNAME_MIN_LENGTH, `Username must be at least ${USERNAME_MIN_LENGTH} characters`)
-    .max(USERNAME_MAX_LENGTH, `Username must be ${USERNAME_MAX_LENGTH} characters or fewer`)
-    .regex(USERNAME_PATTERN, 'Username can only contain letters, numbers, and underscores');
+    .min(1, 'Add a username')
+    .min(USERNAME_MIN_LENGTH, `Use at least ${USERNAME_MIN_LENGTH} characters`)
+    .max(USERNAME_MAX_LENGTH, `Keep it to ${USERNAME_MAX_LENGTH} characters or fewer`)
+    .regex(USERNAME_PATTERN, 'Use only letters, numbers and underscores');
