@@ -1,8 +1,11 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import type { FilterSheetValue } from '@/widgets/events-filter-sheet';
 import type { HubTab } from '@/widgets/events-hub-list';
 import { useScheduledEvents } from '@/widgets/events-hub-list';
+
+import { TAB_OPTIONS } from '../../config/hub-config';
 
 const NO_SHEET_FILTERS: FilterSheetValue = {
     sort: 'soonest',
@@ -11,7 +14,9 @@ const NO_SHEET_FILTERS: FilterSheetValue = {
 };
 
 export function useEventsHubState() {
-    const [pickedTab, setPickedTab] = useState<HubTab | null>(null);
+    const router = useRouter();
+    const params = useLocalSearchParams<{ tab?: string }>();
+    const pickedTab = TAB_OPTIONS.find(option => option.value === params.tab)?.value;
     const [category, setCategory] = useState('all');
     const [sheetFilters, setSheetFilters] = useState(NO_SHEET_FILTERS);
     const [sheetOpen, setSheetOpen] = useState(false);
@@ -22,7 +27,7 @@ export function useEventsHubState() {
 
     return {
         tab,
-        setTab: setPickedTab,
+        setTab: (next: HubTab) => router.setParams({ tab: next }),
         category,
         setCategory,
         filters,

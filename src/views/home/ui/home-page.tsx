@@ -1,13 +1,18 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
-import { HomeFeaturedEvent, useFeaturedListLoading } from '@/widgets/home-featured-event';
+import {
+    HomeFeaturedEvent,
+    useFeaturedListLoading,
+    useFeaturedListOffline,
+} from '@/widgets/home-featured-event';
 import { HomeFeaturedOrganizations } from '@/widgets/home-featured-organizations';
 import { HomeFightingThisWeek } from '@/widgets/home-fighting-this-week';
 import { HomeGuestPrompt } from '@/widgets/home-guest-prompt';
 import { HomeQuickLinks } from '@/widgets/home-quick-links';
 import { HomeRecentResults } from '@/widgets/home-recent-results';
 import { HomeUpcomingEvents } from '@/widgets/home-upcoming-events';
+import { OfflineScreen } from '@/widgets/offline-screen';
 
 import { WrappedHomeCard } from '@/features/wrapped';
 
@@ -36,9 +41,13 @@ export function HomePage() {
             }),
     );
     const firstLoad = useFeaturedListLoading();
+    const offline = useFeaturedListOffline();
 
     if (firstLoad) {
         return <HomeSkeleton />;
+    }
+    if (offline) {
+        return <OfflineScreen onRetry={onRefresh} />;
     }
 
     return (
@@ -60,7 +69,7 @@ export function HomePage() {
                 <FeatureGate name="wrapped">
                     <WrappedHomeCard />
                 </FeatureGate>
-                <HomeFeaturedEvent guardPredict={openSheet => openSheet()} />
+                <HomeFeaturedEvent />
                 <HomeQuickLinks />
                 <HomeUpcomingEvents />
                 <HomeRecentResults />

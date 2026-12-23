@@ -16,10 +16,8 @@ interface FeaturedStageProps {
     liveBout: LiveBout | null;
 }
 
-function getLiveDetail(event: FeaturedEventData, liveBout: LiveBout | null) {
-    const mainCard = event.timeText ? `Main card at ${event.timeText}` : null;
-    const bout = liveBout ? `Bout ${liveBout.current} of ${liveBout.total}` : null;
-    return [bout, mainCard].filter(Boolean).join(' · ') || null;
+function getLiveDetail(liveBout: LiveBout | null) {
+    return liveBout ? `Bout ${liveBout.current} of ${liveBout.total}` : null;
 }
 
 export function FeaturedStage({
@@ -31,7 +29,7 @@ export function FeaturedStage({
     liveBout,
 }: FeaturedStageProps) {
     if (stage === 'live') {
-        return <FeaturedLiveStatus detail={getLiveDetail(event, liveBout)} />;
+        return <FeaturedLiveStatus detail={getLiveDetail(liveBout)} />;
     }
 
     const subline =
