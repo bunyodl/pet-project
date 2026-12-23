@@ -16,7 +16,7 @@ export function toFeaturedEventData(
 ): FeaturedEventData {
     const fightCards = details?.fightCards ?? [];
     const startsAt = getEventStartTime(event);
-    const lockAt = getPredictionLockDate(event.startsAt, event.time);
+    const lockAt = getPredictionLockDate(event);
 
     return {
         slug: event.slug,

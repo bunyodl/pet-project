@@ -11,9 +11,7 @@ interface FightPredictionAvailabilityParams extends EventScheduleParams {
 
 export function getFightPredictionAvailability({
     fight,
-    startsAt,
-    eventTime,
-    now,
+    ...schedule
 }: FightPredictionAvailabilityParams): FightPredictionAvailability {
     const { resultOutcome } = getEventFightOutcome(fight);
 
@@ -21,7 +19,7 @@ export function getFightPredictionAvailability({
         return 'finished';
     }
 
-    if (isPredictionsLocked({ startsAt, eventTime, now })) {
+    if (isPredictionsLocked(schedule)) {
         return 'locked';
     }
 

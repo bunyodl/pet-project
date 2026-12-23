@@ -68,7 +68,7 @@ export function useSheetStep({
             fightId: fight.id,
             ...pick,
             savedAt: new Date(Date.now()).toISOString(),
-            lockAt: getPredictionLockDate(event.startsAt, event.time)?.getTime() ?? null,
+            lockAt: getPredictionLockDate(event)?.getTime() ?? null,
             returnTo: returnTo ?? String(routes.fight(String(fight.id))),
         });
         setStep({ kind: 'saved', pick });

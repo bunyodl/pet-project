@@ -45,7 +45,7 @@ const CASES: Case[] = [
     {
         link: '/penalty/intro',
         target: routes.penalty.intro,
-        note: 'flag off (penalties), pushed without the resolver: Stack.Protected opens Home',
+        note: 'flag off (penalties), pushed without the resolver: Stack.Protected blocks it, the app stays on this screen',
     },
 ];
 
