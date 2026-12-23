@@ -2,6 +2,7 @@ import { Link, useRouter } from 'expo-router';
 import { Settings2 } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
+import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { routes } from '@/shared/config/routes';
 import { IconButton } from '@/shared/ui/icon-button';
 import { ScreenHeader } from '@/shared/ui/screen-header';
@@ -22,13 +23,15 @@ export function NotificationsHeader({ onMarkAllRead }: NotificationsHeaderProps)
                     onBack={() => router.navigate(routes.home)}
                     className="flex-1"
                 />
-                <Link href={routes.settings.notifications} asChild>
-                    <IconButton
-                        icon={Settings2}
-                        label="Notification settings"
-                        className="border-0 bg-transparent"
-                    />
-                </Link>
+                <FeatureGate name="pushNotifications">
+                    <Link href={routes.settings.notifications} asChild>
+                        <IconButton
+                            icon={Settings2}
+                            label="Notification settings"
+                            className="border-0 bg-transparent"
+                        />
+                    </Link>
+                </FeatureGate>
             </View>
             <View className="flex-row items-center justify-between gap-3">
                 <Text role="heading" aria-level={1} className="text-display font-semibold">
