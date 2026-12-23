@@ -1,6 +1,5 @@
-import { type QueryClient, useIsRestoring, useQueryClient } from '@tanstack/react-query';
-import { type Href, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect } from 'react';
+import { type QueryClient, useIsRestoring, useQuery, useQueryClient } from '@tanstack/react-query';
+import { type Href, Redirect, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 
 import type { components, operations } from '@/shared/api/generated/api.prod';
@@ -111,18 +110,23 @@ export default function PreviewSession() {
     const params = useLocalSearchParams();
     const queryClient = useQueryClient();
     const isRestoring = useIsRestoring();
-    const router = useRouter();
     const { to, streak, google, avatar } = params;
+    const seeded = useQuery({
+        queryKey: ['dev', 'preview-session', streak, google, avatar],
+        queryFn: async () => {
+            markPreviewSession();
+            await seed(queryClient, { streak, google, avatar });
+            return true;
+        },
+        enabled: !isRestoring,
+        gcTime: 0,
+        retry: false,
+        networkMode: 'always',
+        meta: { persist: false },
+    });
 
-    useEffect(() => {
-        if (isRestoring) {
-            return;
-        }
-        markPreviewSession();
-        void seed(queryClient, { streak, google, avatar }).then(() =>
-            router.replace(targetPath(to) as Href),
-        );
-    }, [isRestoring, queryClient, router, to, streak, google, avatar]);
-
+    if (seeded.isSuccess) {
+        return <Redirect href={targetPath(to) as Href} />;
+    }
     return <View className="bg-background flex-1" />;
 }

@@ -2,11 +2,11 @@ import { useSegments } from 'expo-router';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { PRIVATE_SEGMENTS } from '@/app-shell/config/route-segments';
+
 import { SessionGate } from '@/entities/user';
 
 import { Spinner } from '@/shared/ui/spinner';
-
-const PRIVATE_SEGMENTS = ['me'];
 
 export function SiteSessionGate({ children }: { children: ReactNode }) {
     const segments: string[] = useSegments();

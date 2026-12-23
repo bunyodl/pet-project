@@ -1,12 +1,10 @@
-import {
-    Bell,
-    Bookmark,
-    ChevronLeft,
-    ExternalLink,
-    Plus,
-    Share,
-    Ticket,
-} from 'lucide-react-native';
+import Bell from 'lucide-react-native/icons/bell';
+import Bookmark from 'lucide-react-native/icons/bookmark';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
+import ExternalLink from 'lucide-react-native/icons/external-link';
+import Plus from 'lucide-react-native/icons/plus';
+import Share from 'lucide-react-native/icons/share';
+import Ticket from 'lucide-react-native/icons/ticket';
 import { type ReactNode, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

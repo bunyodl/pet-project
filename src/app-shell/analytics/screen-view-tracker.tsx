@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 
 import { track } from '@/shared/lib/analytics/analytics';
 import { toScreenName } from '@/shared/lib/analytics/screen-name';
+import { setCrashRoute } from '@/shared/lib/crash-reporting/crash-reporting';
 
 export function ScreenViewTracker() {
     const pathname = usePathname();
@@ -14,6 +15,7 @@ export function ScreenViewTracker() {
             return;
         }
         trackedPath.current = pathname;
+        setCrashRoute(pathname);
         track('screen_view', { name });
     }, [pathname, name]);
 
