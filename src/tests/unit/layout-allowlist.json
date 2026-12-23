@@ -1,19 +1,12 @@
 {
-    "segment": [
-        "src/views/auth/forgot-password/forgot-password.tsx",
-        "src/views/auth/sign-in/sign-in.tsx",
-        "src/views/auth/sign-up/sign-up.tsx"
-    ],
+    "segment": [],
     "shared-top-level": [],
     "hook-location": [],
     "lib-tsx": [],
     "lib-hook-import": [],
     "type-location": [],
     "contract-location": [],
-    "name-case": [
-        "src/entities/prediction/config/picks-tabs.config.ts",
-        "src/entities/prediction/config/prediction-tier.config.ts"
-    ],
+    "name-case": [],
     "hook-export": [],
     "type-only": [],
     "components": {}
