@@ -42,6 +42,7 @@ type AlertDialogContentProps = Omit<
     portalHost?: string;
     variant?: AlertDialogVariant;
     destructive?: boolean;
+    dismissable?: boolean;
 };
 
 const DESIGNED_CARD = 'max-w-[calc(100vw-3rem)] gap-3.5 p-6';
@@ -51,12 +52,13 @@ function AlertDialogContent({
     portalHost,
     variant = 'default',
     destructive = false,
+    dismissable,
     children,
     ...props
 }: AlertDialogContentProps) {
     const { onOpenChange } = AlertDialogPrimitive.useRootContext();
     const designed = variant === 'designed';
-    const closeOnScrimPress = designed && !destructive;
+    const closeOnScrimPress = dismissable ?? (designed && !destructive);
 
     return (
         <AlertDialogPortal hostName={portalHost}>

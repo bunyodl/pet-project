@@ -39,6 +39,14 @@ async function openDialog() {
     expect(await screen.findByText(TITLE)).toBeOnTheScreen();
 }
 
+function scrimOf(title: string) {
+    let element = screen.getByText(title).parent;
+    while (element && element.props.role !== 'alertdialog') {
+        element = element.parent;
+    }
+    return element?.parent as never;
+}
+
 // The dialog's own button comes after the page button in the tree.
 const confirmButton = () => screen.getAllByRole('button', { name: 'Sign Out' }).at(-1);
 
@@ -64,6 +72,15 @@ describe('SignOutButton', () => {
 
         await waitFor(() => expect(screen.queryByText(TITLE)).not.toBeOnTheScreen());
         expect(api.calls).toHaveLength(0);
+    });
+
+    it('a scrim tap leaves the dialog open', async () => {
+        await renderButton();
+
+        await openDialog();
+        await fireEvent.press(scrimOf(TITLE));
+
+        expect(screen.getByText(TITLE)).toBeOnTheScreen();
     });
 
     it('signs out once when confirmed and lands on the profile', async () => {

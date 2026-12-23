@@ -21,7 +21,7 @@ interface SignOutOthersDialogProps {
 export function SignOutOthersDialog({ open, onOpenChange, onConfirm }: SignOutOthersDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent variant="designed">
+            <AlertDialogContent variant="designed" dismissable={false}>
                 <AlertDialogHeader>
                     <AlertDialogIcon as={LogOut} />
                     <AlertDialogTitle>Sign Out Other Devices?</AlertDialogTitle>
