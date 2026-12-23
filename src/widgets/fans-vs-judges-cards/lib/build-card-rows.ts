@@ -12,11 +12,18 @@ function cardLabel({ left, right }: CardScore): string {
     return `${left}-${right}`;
 }
 
+function sideOf({ left, right }: CardScore): CardRowModel['side'] {
+    if (left === right) {
+        return 'even';
+    }
+    return left > right ? 'left' : 'right';
+}
+
 export function buildCardRows(data: FansVsJudges, userTotal: RoundScore | null): CardRowModel[] {
     return data.cards.map(({ card, percent }) => ({
         score: cardLabel(card),
         percent,
-        side: card.left === card.right ? 'even' : card.left > card.right ? 'left' : 'right',
+        side: sideOf(card),
         isYours: sameCard(card, userTotal),
     }));
 }

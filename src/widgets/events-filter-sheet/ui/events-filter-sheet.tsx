@@ -1,18 +1,14 @@
 import { useState } from 'react';
-import { View } from 'react-native';
 
 import { useGetRegions } from '@/entities/region';
 
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
-import { Button } from '@/shared/ui/button';
 
 import { useFilteredEventCount } from '../model/hooks/use-filtered-event-count';
 import type { FilterSheetValue, FilterStatus } from '../types/filter-sheet.type';
-import { LocationRow } from './location-row';
-import { OrganizationSection } from './organization-section';
-import { RegionPicker } from './region-picker';
-import { SheetHeader } from './sheet-header';
-import { SortSection } from './sort-section';
+import { FilterStep } from './filter-step';
+import { RegionStep } from './region-step';
+import { ShowEventsButton } from './show-events-button';
 
 interface EventsFilterSheetProps {
     open: boolean;
@@ -20,13 +16,6 @@ interface EventsFilterSheetProps {
     status: FilterStatus;
     value: FilterSheetValue;
     onChange: (value: FilterSheetValue) => void;
-}
-
-function countLabel(count: number | undefined) {
-    if (count === undefined) {
-        return 'Show Events';
-    }
-    return `Show ${count} ${count === 1 ? 'Event' : 'Events'}`;
 }
 
 export function EventsFilterSheet({
@@ -53,44 +42,27 @@ export function EventsFilterSheet({
             onOpenChange={setOpen}
             cta={
                 pickingRegion ? undefined : (
-                    <Button size="cta" onPress={() => setOpen(false)}>
-                        {countLabel(count)}
-                    </Button>
+                    <ShowEventsButton count={count} onPress={() => setOpen(false)} />
                 )
             }
         >
             {pickingRegion ? (
-                <View className="gap-3.5">
-                    <SheetHeader
-                        title="Location"
-                        actionLabel="Back"
-                        onAction={() => setPickingRegion(false)}
-                    />
-                    <RegionPicker
-                        value={value.regionId}
-                        onSelect={regionId => {
-                            onChange({ ...value, regionId });
-                            setPickingRegion(false);
-                        }}
-                    />
-                </View>
+                <RegionStep
+                    value={value.regionId}
+                    onSelect={regionId => {
+                        onChange({ ...value, regionId });
+                        setPickingRegion(false);
+                    }}
+                    onBack={() => setPickingRegion(false)}
+                />
             ) : (
-                <View className="gap-5">
-                    <SheetHeader
-                        title="Filter & Sort"
-                        actionLabel="Done"
-                        onAction={() => setOpen(false)}
-                    />
-                    <SortSection
-                        value={value.sort}
-                        onChange={sort => onChange({ ...value, sort })}
-                    />
-                    <OrganizationSection
-                        value={value.organizationId}
-                        onChange={organizationId => onChange({ ...value, organizationId })}
-                    />
-                    <LocationRow regionName={regionName} onPress={() => setPickingRegion(true)} />
-                </View>
+                <FilterStep
+                    value={value}
+                    onChange={onChange}
+                    regionName={regionName}
+                    onDone={() => setOpen(false)}
+                    onPickRegion={() => setPickingRegion(true)}
+                />
             )}
         </BottomSheet>
     );

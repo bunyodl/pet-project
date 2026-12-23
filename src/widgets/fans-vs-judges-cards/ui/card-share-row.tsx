@@ -8,8 +8,9 @@ import { ShareTrack } from './share-track';
 
 export function CardShareRow({ score, percent, side, isYours }: CardRowModel) {
     const even = side === 'even';
-    const leftFill = side === 'left' ? percent : even ? percent / 2 : 0;
-    const rightFill = side === 'right' ? percent : even ? percent / 2 : 0;
+    const fill = even ? percent / 2 : percent;
+    const leftFill = side === 'right' ? 0 : fill;
+    const rightFill = side === 'left' ? 0 : fill;
     const label = `${percent}%`;
 
     return (
