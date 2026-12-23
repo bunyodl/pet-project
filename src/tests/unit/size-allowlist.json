@@ -4,7 +4,6 @@
     },
     "app": {},
     "kit": {
-        "src/shared/ui/bottom-sheet.tsx": 157,
         "src/shared/ui/button.tsx": 190,
         "src/shared/ui/dialog.tsx": 193,
         "src/shared/ui/dropdown-menu.tsx": 176,
