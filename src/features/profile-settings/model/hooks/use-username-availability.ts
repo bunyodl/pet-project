@@ -1,8 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
+import { reportError } from '@/shared/lib/error-reporter';
 import { authClient } from '@/shared/lib/session/auth-client';
 import { usernameSchema } from '@/shared/schemas/username.schema';
+
+import { usernameAvailabilityKeys } from '../query-keys';
 
 const CACHE_MS = 30_000;
 
@@ -16,15 +19,13 @@ async function fetchAvailable(username: string): Promise<boolean> {
     return data.available;
 }
 
-const availabilityKey = (username: string) => ['username-available', username] as const;
-
 export function useUsernameAvailability(current: string, typed: string) {
     const queryClient = useQueryClient();
     const [checked, setChecked] = useState(current);
     const worthChecking = typed !== current && usernameSchema.safeParse(typed).success;
 
     const query = useQuery({
-        queryKey: availabilityKey(checked),
+        queryKey: usernameAvailabilityKeys.name(checked),
         queryFn: () => fetchAvailable(checked),
         enabled: worthChecking && checked === typed,
         retry: false,
@@ -54,11 +55,12 @@ export function useUsernameAvailability(current: string, typed: string) {
         setChecked(typed);
         try {
             return await queryClient.fetchQuery({
-                queryKey: availabilityKey(typed),
+                queryKey: usernameAvailabilityKeys.name(typed),
                 queryFn: () => fetchAvailable(typed),
                 staleTime: CACHE_MS,
             });
-        } catch {
+        } catch (error) {
+            reportError(error, { source: 'username-availability' });
             return true;
         }
     };

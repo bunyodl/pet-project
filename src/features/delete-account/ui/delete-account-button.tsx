@@ -42,21 +42,21 @@ export function DeleteAccountButton() {
         }
     };
 
-    if (!online) {
-        return <OfflineDisabledButton label="Delete Account" />;
-    }
-
     return (
         <>
-            <Button
-                variant="ghost"
-                size="xl"
-                className="active:bg-loss-bg w-full"
-                textClassName="text-body text-loss font-medium"
-                onPress={() => setOpen(true)}
-            >
-                Delete Account
-            </Button>
+            {online ? (
+                <Button
+                    variant="ghost"
+                    size="xl"
+                    className="active:bg-loss-bg w-full"
+                    textClassName="text-body text-loss font-medium"
+                    onPress={() => setOpen(true)}
+                >
+                    Delete Account
+                </Button>
+            ) : (
+                <OfflineDisabledButton label="Delete Account" />
+            )}
             <DeleteAccountDialog
                 open={open}
                 pending={isPending}

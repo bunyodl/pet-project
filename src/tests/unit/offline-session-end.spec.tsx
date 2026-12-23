@@ -1,5 +1,6 @@
 import { hashKey, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { act, cleanup, waitFor } from '@testing-library/react-native';
+import * as Notifications from 'expo-notifications';
 
 import { SessionProvider } from '@/app-shell/providers/session-provider';
 
@@ -32,6 +33,7 @@ import { predictionQueryKeys } from '@/entities/prediction';
 import { authenticatedApiClient } from '@/shared/api/authenticated-api-client';
 import { defaultPredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings-data';
 import { readRoundCards } from '@/shared/api/mock/round-scoring/round-scoring-store';
+import { wrappedData } from '@/shared/api/mock/wrapped/wrapped-data';
 import { QUERY_CACHE_STORAGE_KEY, saveQueryCacheNow } from '@/shared/lib/offline/query-persistence';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
@@ -93,6 +95,8 @@ const LOCAL_STORES: [string, string][] = [
     [`greyball.event-reminders.${user.id}`, '{"ufc-300":{"notificationId":"n1"}}'],
     [`greyball.round-scoring.${user.id}`, '{"fight-1":[]}'],
     [`greyball.prediction-settings.${user.id}`, '{"confirmPicks":false}'],
+    [`greyball.notifications-feed.read.${user.id}`, '["n1"]'],
+    [`greyball.wrapped-invite-dismissed.${wrappedData.year}.${user.id}`, '1'],
 ];
 
 const VIEWED = { kind: 'fighter', slug: 'khamzat-chimaev-76318', name: 'Khamzat Chimaev' } as const;
@@ -239,6 +243,7 @@ describe('offline copy at session end', () => {
         for (const [key] of LOCAL_STORES) {
             expect(await queryCacheStorage.getItem(key)).toBeNull();
         }
+        expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('n1');
         client.clear();
     });
 

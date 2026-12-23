@@ -1,11 +1,10 @@
 import { Pressable, View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
+import { showNeedsConnection } from '@/shared/lib/offline/show-needs-connection';
 import { SafeTop } from '@/shared/ui/safe-top';
 import { Spinner } from '@/shared/ui/spinner';
 import { Text } from '@/shared/ui/text';
-
-import { showNeedsConnection } from '../lib/show-needs-connection';
 
 interface ProfileFormHeaderProps {
     canSave: boolean;
