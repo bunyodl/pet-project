@@ -13,7 +13,7 @@ interface ResultRowProps {
     label: string;
     winnerName: string;
     loserName: string;
-    method: string;
+    method?: string;
     draw?: boolean;
     pick?: 'right' | 'wrong';
     onPress?: () => void;
@@ -33,7 +33,7 @@ function ResultRow({
     return (
         <Pressable
             role="link"
-            aria-label={`${label}: ${winnerName} ${draw ? 'versus' : 'beat'} ${loserName}, ${method}${pick ? PICK_SPOKEN[pick] : ''}`}
+            aria-label={`${label}: ${winnerName} ${draw ? 'versus' : 'beat'} ${loserName}${method ? `, ${method}` : ''}${pick ? PICK_SPOKEN[pick] : ''}`}
             onPress={onPress}
             className={cn('active:opacity-70', className)}
         >
@@ -75,7 +75,9 @@ function ResultRow({
                     </Text>
                 </View>
                 <View className="flex-row items-center justify-between gap-2">
-                    <Text className="text-caption text-text-secondary shrink">{method}</Text>
+                    {method ? (
+                        <Text className="text-caption text-text-secondary shrink">{method}</Text>
+                    ) : null}
                     {pick ? (
                         <Text
                             className={cn(

@@ -20,7 +20,7 @@ interface ResultBoutProps {
 export function ResultBout({ fight, label, pick }: ResultBoutProps) {
     const router = useRouter();
     const outcome = getEventFightOutcome(fight);
-    const method = formatFightMethod(fight) ?? '';
+    const method = formatFightMethod(fight) ?? undefined;
     const fightId = String(fight.id);
     const draw = outcome.resultOutcome !== 'win';
     const scorecards = !draw && fight.result === 'Decision' && isFeatureEnabled('fansVsJudges');
@@ -37,7 +37,7 @@ export function ResultBout({ fight, label, pick }: ResultBoutProps) {
             label={label}
             winnerName={shortenFighterName(winner.fullName)}
             loserName={shortenFighterName(loser.fullName)}
-            method={scorecards ? `${method} · ${FAN_SCORECARDS}` : method}
+            method={scorecards ? [method, FAN_SCORECARDS].filter(Boolean).join(' · ') : method}
             draw={draw}
             pick={draw ? undefined : pick}
             onPress={scorecards ? () => router.push(routes.fansVsJudges(fightId)) : openFight}

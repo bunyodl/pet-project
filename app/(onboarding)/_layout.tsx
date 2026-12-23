@@ -1,32 +1,39 @@
 import { Stack } from 'expo-router';
 import { useResolveClassNames } from 'uniwind';
 
+import { GatedOffExit } from '@/app-shell/navigation/gated-off-exit';
+
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { renderGatedScreens } from '@/shared/config/route-gates/render-gated-screens';
+import type { ScreenGate } from '@/shared/config/route-gates/screen-gate';
+
+const STEP_GATES: ScreenGate[] = [
+    { flag: 'onboarding', screens: ['intro-1', 'intro-2', 'intro-3', 'welcome'] },
+    { flag: 'personalize', screens: ['personalize'] },
+    { flag: 'pushNotifications', screens: ['notif-prime'] },
+];
+
+const EXIT_GATES: ScreenGate[] = [
+    { flag: 'onboarding', screens: STEP_GATES.flatMap(({ screens }) => screens) },
+    ...STEP_GATES,
+];
 
 export default function OnboardingLayout() {
     const { backgroundColor } = useResolveClassNames('bg-background');
-    const onboarding = isFeatureEnabled('onboarding');
 
     return (
-        <Stack
-            screenOptions={{
-                animation: 'none',
-                headerShown: false,
-                contentStyle: { backgroundColor },
-            }}
-        >
-            <Stack.Protected guard={onboarding}>
-                <Stack.Screen name="intro-1" />
-                <Stack.Screen name="intro-2" />
-                <Stack.Screen name="intro-3" />
-                <Stack.Screen name="welcome" />
-            </Stack.Protected>
-            <Stack.Protected guard={onboarding && isFeatureEnabled('personalize')}>
-                <Stack.Screen name="personalize" />
-            </Stack.Protected>
-            <Stack.Protected guard={onboarding && isFeatureEnabled('pushNotifications')}>
-                <Stack.Screen name="notif-prime" />
-            </Stack.Protected>
-        </Stack>
+        <GatedOffExit gates={EXIT_GATES}>
+            <Stack
+                screenOptions={{
+                    animation: 'none',
+                    headerShown: false,
+                    contentStyle: { backgroundColor },
+                }}
+            >
+                <Stack.Protected guard={isFeatureEnabled('onboarding')}>
+                    {renderGatedScreens(STEP_GATES)}
+                </Stack.Protected>
+            </Stack>
+        </GatedOffExit>
     );
 }
