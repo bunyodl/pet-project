@@ -48,6 +48,8 @@
     --text-page-title: 26px;
     --text-page-title--line-height: 1.2;
     --text-page-title--letter-spacing: -0.3px;
+    --text-heading: 24px;
+    --text-heading--line-height: 1.2;
     --text-section: 20px;
     --text-section--line-height: 1.3;
     --text-card-title: 18px;
@@ -166,6 +168,13 @@
     --color-fighter-nickname: oklch(0.702 0.0196 250);
     --color-fighter-text: oklch(0.1569 0.0196 30);
 
+    /* Fighter profile: portrait fill and the win/loss method bars */
+    --color-fighter-portrait: oklch(0.8866 0.0544 261.28);
+    --color-method-win-submission: oklch(0.6 0.15 263);
+    --color-method-win-decision: oklch(0.8 0.08 263);
+    --color-method-loss-submission: oklch(0.62 0.17 29);
+    --color-method-loss-decision: oklch(0.8 0.08 29);
+
     /* Avatar fallback colors */
     --color-avatar-fallback-bg: oklch(0.968 0.023 264);
 
@@ -282,7 +291,7 @@
     border-bottom-right-radius: 12px;
 }
 
-/* The kit's hero corner (share cards, Wrapped title) and empty-state tile. */
+/* The kit's hero corner (share cards, Wrapped title) and the empty-state tiles. */
 @utility greyball-hero-border {
     border-top-left-radius: 20px;
     border-top-right-radius: 6px;
@@ -295,6 +304,13 @@
     border-top-right-radius: 6px;
     border-bottom-left-radius: 6px;
     border-bottom-right-radius: 18px;
+}
+
+@utility greyball-tile-lg-border {
+    border-top-left-radius: 24px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 24px;
 }
 
 /*
