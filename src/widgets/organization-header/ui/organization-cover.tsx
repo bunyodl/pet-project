@@ -32,7 +32,9 @@ export function OrganizationCover({ slug, alias }: OrganizationCoverProps) {
                 className="absolute inset-x-4 flex-row items-center justify-between"
                 style={{ top: topOffset }}
             >
-                <PinnedBack>
+                <PinnedBack
+                    scrolled={<IconButton icon={ArrowLeft} label="Back" onPress={goBack} />}
+                >
                     <IconButton icon={ArrowLeft} label="Back" variant="dark" onPress={goBack} />
                 </PinnedBack>
                 <IconButton

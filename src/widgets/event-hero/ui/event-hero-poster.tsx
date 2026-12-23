@@ -34,7 +34,9 @@ export function EventHeroPoster({ event, actions }: EventHeroPosterProps) {
                 className="w-full flex-row items-center justify-between"
                 style={{ marginTop: topOffset }}
             >
-                <PinnedBack>
+                <PinnedBack
+                    scrolled={<IconButton icon={ChevronLeft} label="Back" onPress={goBack} />}
+                >
                     <IconButton variant="dark" icon={ChevronLeft} label="Back" onPress={goBack} />
                 </PinnedBack>
                 <View className="flex-row gap-2">{actions}</View>
