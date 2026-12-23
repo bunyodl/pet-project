@@ -70,4 +70,13 @@ describe('session store', () => {
 
         expect(await store.getSessionCookie()).toBeNull();
     });
+
+    it('reads the keychain again after a failed read', async () => {
+        const { store, secureStore } = loadStore();
+        await secureStore.setItemAsync('greyball.session-cookie', 'name=fake-cookie');
+        secureStore.__failNextRead(new Error('keychain locked'));
+
+        expect(await store.getSessionCookie()).toBeNull();
+        expect(await store.getSessionCookie()).toBe('name=fake-cookie');
+    });
 });

@@ -9,6 +9,9 @@ import { getBackupCodes, verifyCode } from '@/shared/api/mock/two-factor/get-two
 import { routes } from '@/shared/config/routes';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { requireOnline } from '@/shared/lib/offline/require-online';
+import { showToast } from '@/shared/ui/show-toast';
+
+const TURN_ON_FAILED_MESSAGE = "We couldn't turn on two-factor. Try again in a moment.";
 
 interface Attempt {
     userId: string;
@@ -33,15 +36,21 @@ export function useVerifyCode(code: string) {
             await queryClient.invalidateQueries({
                 queryKey: twoFactorQueryKeys.status(userId),
             });
+        },
+        onError: () => showToast({ message: TURN_ON_FAILED_MESSAGE, tone: 'loss' }),
+    });
+
+    const showBackupCodes = (accepted: boolean) => {
+        if (accepted) {
             router.dismissTo(routes.settings.security);
             router.push(routes.twoFactor.backup);
-        },
-    });
+        }
+    };
 
     return {
         submit: () => {
             if (user && requireOnline()) {
-                mutation.mutate({ userId: user.id, code });
+                mutation.mutate({ userId: user.id, code }, { onSuccess: showBackupCodes });
             }
         },
         pending: mutation.isPending,

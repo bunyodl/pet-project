@@ -1,12 +1,13 @@
 import { useMutation } from '@tanstack/react-query';
 import { useRef } from 'react';
 
-import { sendVerificationEmail } from '@/features/security-settings/api/send-verification-email';
 import {
     VERIFY_FAILED_MESSAGE,
     VERIFY_SENT_MESSAGE,
 } from '@/features/security-settings/config/security-messages';
 import { failureMessage } from '@/features/security-settings/lib/failure-message';
+
+import { sendVerificationEmail } from '@/entities/user';
 
 import { showToast } from '@/shared/ui/show-toast';
 

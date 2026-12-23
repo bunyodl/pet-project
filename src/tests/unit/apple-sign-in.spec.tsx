@@ -1,9 +1,12 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { act } from '@testing-library/react-native';
+import { act, waitFor } from '@testing-library/react-native';
 
 import { useAppleSignIn } from '@/features/auth-apple';
 import { requestAppleCredential } from '@/features/auth-apple/api/apple-native';
 
+import { watchAuthScreen } from '@/shared/lib/session/auth-request';
+import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
+import { endSession, getSessionCookie } from '@/shared/lib/session/session-store';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 import { showToast } from '@/shared/ui/show-toast';
 
@@ -23,6 +26,10 @@ jest.mock('@/features/auth-apple/api/apple-native', () => ({
 
 const STUB_IDENTITY_TOKEN = 'stub-apple-identity-token';
 const SUCCESS = jsonFixture('user/auth-sign-in-social/constructed-success');
+
+const FAKE_SET_COOKIE = {
+    'set-cookie': `${SESSION_COOKIE_NAME}=fake-social.fake-signature; Path=/; Max-Age=604800`,
+};
 
 const clients: QueryClient[] = [];
 
@@ -95,5 +102,45 @@ describe('Apple sign-in', () => {
         expect(api.calls).toHaveLength(0);
         expect(showToast).not.toHaveBeenCalled();
         expect(mockLeave).not.toHaveBeenCalled();
+    });
+
+    it('does not sign in after the screen is gone', async () => {
+        await endSession();
+        jest.mocked(requestAppleCredential).mockResolvedValue({
+            identityToken: STUB_IDENTITY_TOKEN,
+            givenName: null,
+            familyName: null,
+            email: null,
+        });
+        let release = () => {};
+        const held = new Promise<void>(resolve => {
+            release = resolve;
+        });
+        const api = mockApi()
+            .on('POST', '/auth/sign-in/social', async () => {
+                await held;
+                return { ...SUCCESS, headers: FAKE_SET_COOKIE };
+            })
+            .on('POST', '/auth/sign-out', { json: { success: true } });
+        const hook = await renderHookWithProviders(() => useAppleSignIn('/events'));
+        clients.push(hook.queryClient);
+        const leaveScreen = watchAuthScreen();
+
+        let pressed: Promise<void> = Promise.resolve();
+        await act(async () => {
+            pressed = hook.result.current();
+        });
+        await waitFor(() => expect(api.callsTo('POST', '/auth/sign-in/social')).toHaveLength(1));
+        leaveScreen();
+        release();
+        await act(async () => {
+            await pressed;
+        });
+
+        await waitFor(() => expect(api.callsTo('POST', '/auth/sign-out')).toHaveLength(1));
+        expect(await getSessionCookie()).toBeNull();
+        expect(hook.queryClient.getQueryData(userQueryKeys.me())).toBeUndefined();
+        expect(mockLeave).not.toHaveBeenCalled();
+        expect(showToast).not.toHaveBeenCalled();
     });
 });

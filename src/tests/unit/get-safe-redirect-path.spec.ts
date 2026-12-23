@@ -24,4 +24,19 @@ describe('getSafeRedirectPath', () => {
     it('returns / for paths not starting with /', () => {
         expect(getSafeRedirectPath('evil.com')).toBe('/');
     });
+
+    it('keeps the query of an internal path', () => {
+        expect(getSafeRedirectPath('/events-hub?tab=past')).toBe('/events-hub?tab=past');
+    });
+
+    it.each([
+        ['a dot-dot segment', '/me/../settings'],
+        ['a dot segment', '/./events-hub'],
+        ['a backslash after the first character', '/events\\evil.com'],
+        ['a space', '/events hub'],
+        ['a control character', '/events\nhub'],
+        ['a delete character', '/events\u007fhub'],
+    ])('returns / for a path with %s', (_label, path) => {
+        expect(getSafeRedirectPath(path)).toBe('/');
+    });
 });
