@@ -34,7 +34,7 @@ export function WrappedHeader({
                 <Text numberOfLines={1} className="text-body-sm text-on-dark font-bold">
                     {user.name}
                 </Text>
-                <Text className="text-micro text-on-dark-muted">
+                <Text className="text-micro text-on-dark-soft">
                     {WRAPPED_COPY.brand(year.year)}
                 </Text>
             </View>
