@@ -1,12 +1,5 @@
-import { HaveAccountLink, SignUpPage } from '@/views/auth/sign-up';
-import { AuthBackHeader } from '@/views/auth-shell';
-
-import { routes } from '@/shared/config/routes';
+import { SignUpPage } from '@/views/auth/sign-up';
 
 export default function SignUpRoute() {
-    return (
-        <SignUpPage
-            header={<AuthBackHeader fallbackHref={routes.welcome} right={<HaveAccountLink />} />}
-        />
-    );
+    return <SignUpPage />;
 }

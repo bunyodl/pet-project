@@ -19,12 +19,13 @@ const CLOCK_STEP_MS = 60_000;
 
 interface EventFightCardProps {
     event: EventDetailsResponse;
-    guardPredict: (action: () => void) => void;
 }
 
-export function EventFightCard({ event, guardPredict }: EventFightCardProps) {
+export function EventFightCard({ event }: EventFightCardProps) {
     const now = useNow(CLOCK_STEP_MS);
-    const upcoming = event.status !== 'finished' && event.status !== 'cancelled';
+    const cancelled = event.status === 'cancelled';
+    const upcoming = event.status !== 'finished' && !cancelled;
+    const cancelledFights = cancelled ? [] : event.cancelledFights;
     const predictionsOn = isFeatureEnabled('predictions');
     const { data: stats } = useGetEventPredictionStats({
         eventSlug: event.slug,
@@ -36,8 +37,8 @@ export function EventFightCard({ event, guardPredict }: EventFightCardProps) {
     const canPredictFight = (fight: FightDetailsResponse) =>
         predictionsOn && !isPickingClosed({ event, fight, now });
 
-    if (groups.length === 0 && event.cancelledFights.length === 0) {
-        return <EventNoBouts cancelled={event.status === 'cancelled'} />;
+    if (groups.length === 0 && cancelledFights.length === 0) {
+        return <EventNoBouts cancelled={cancelled} />;
     }
 
     return (
@@ -48,19 +49,17 @@ export function EventFightCard({ event, guardPredict }: EventFightCardProps) {
                     cardType={group.cardType}
                     fights={group.fights}
                     canPredictFight={canPredictFight}
-                    onPredict={fightId => guardPredict(() => predictSheet.open({ fightId }))}
+                    onPredict={fightId => predictSheet.open({ fightId })}
                     leaderOf={fight =>
                         getLeaderLabel(
                             fight,
                             stats?.fights.find(item => item.fightId === fight.id),
                         )
                     }
-                    faded={event.status === 'cancelled'}
+                    faded={cancelled}
                 />
             ))}
-            {event.cancelledFights.length > 0 ? (
-                <EventCancelledSection fights={event.cancelledFights} />
-            ) : null}
+            {cancelledFights.length > 0 ? <EventCancelledSection fights={cancelledFights} /> : null}
             <PredictSheet {...predictSheet.sheetProps} settings={settings} />
         </View>
     );

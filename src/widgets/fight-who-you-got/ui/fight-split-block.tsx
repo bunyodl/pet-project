@@ -7,10 +7,12 @@ import { Skeleton } from '@/shared/ui/skeleton';
 import { Text } from '@/shared/ui/text';
 
 import type { FightSplit, FightSplitStatus } from '../types/fight-who-you-got-props.type';
+import { FightSplitBlind } from './fight-split-blind';
 
 interface FightSplitBlockProps {
     fighterNames: readonly [string, string];
     split: FightSplit | null;
+    blind: boolean;
     status: FightSplitStatus;
     onRetry: () => void;
     locked: boolean;
@@ -19,10 +21,15 @@ interface FightSplitBlockProps {
 export function FightSplitBlock({
     fighterNames,
     split,
+    blind,
     status,
     onRetry,
     locked,
 }: FightSplitBlockProps) {
+    if (blind) {
+        return <FightSplitBlind />;
+    }
+
     if (status === 'error') {
         return (
             <Banner

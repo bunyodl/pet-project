@@ -1,19 +1,23 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { SignInForm } from '@/features/auth-sign-in';
+import { useSignInMutation } from '@/features/auth-sign-in/model/hooks/use-sign-in-mutation';
 import { SignInCodeForm, SignInCodeGate } from '@/features/auth-sign-in-code';
 
+import { isTrustedDevice } from '@/shared/api/mock/sign-in-code/get-sign-in-code';
+import { clearPendingSignIn } from '@/shared/api/mock/sign-in-code/pending-sign-in';
 import { startEnrollment, verifyCode } from '@/shared/api/mock/two-factor/get-two-factor';
 import { decodeSetupKey } from '@/shared/api/mock/two-factor/setup-key';
 import { totpCode } from '@/shared/api/mock/two-factor/totp';
 import { routes } from '@/shared/config/routes';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
-import { renderWithProviders } from '@/tests/mocks/render-with-providers';
+import { renderHookWithProviders, renderWithProviders } from '@/tests/mocks/render-with-providers';
 
 const mockPush = jest.fn();
 const mockLeave = jest.fn();
+const mockBack = jest.fn();
 let mockSource = 'mock';
 
 jest.mock('expo-router', () => ({
@@ -26,7 +30,7 @@ jest.mock('expo-router', () => ({
     useLocalSearchParams: () => ({}),
     useRouter: () => ({
         push: mockPush,
-        back: jest.fn(),
+        back: (...args: unknown[]) => mockBack(...args),
         canGoBack: () => true,
         replace: jest.fn(),
     }),
@@ -39,6 +43,7 @@ jest.mock('@/shared/config/feature-flags/get-feature-source', () => ({
 }));
 
 const SUCCESS = jsonFixture('user/auth-sign-in-email/success');
+const INVALID = jsonFixture('user/auth-sign-in-email/error-invalid-credentials', 401);
 const TOTP_STEP_SECONDS = 30;
 
 let client: QueryClient | undefined;
@@ -62,12 +67,16 @@ async function typeCode(code: string) {
 }
 
 describe('sign-in code challenge', () => {
-    afterEach(() => client?.clear());
+    afterEach(() => {
+        client?.clear();
+        clearPendingSignIn();
+    });
 
     beforeEach(() => {
         mockSource = 'mock';
         mockPush.mockClear();
         mockLeave.mockClear();
+        mockBack.mockClear();
     });
 
     it('sends no sign-in request until a correct code is entered', async () => {
@@ -112,6 +121,34 @@ describe('sign-in code challenge', () => {
 
         await waitFor(() => expect(mockLeave).toHaveBeenCalledWith('/'));
         expect(api.callsTo('POST', '/auth/sign-in/email')).toHaveLength(1);
+    });
+
+    it('opens the code screen once on a double tap', async () => {
+        const hook = await renderHookWithProviders(() => useSignInMutation());
+        client = hook.queryClient;
+        const variables = { data: { identifier: 'twice+2fa@example.com', password: 'pass-1234' } };
+
+        await act(async () => {
+            hook.result.current.mutate(variables);
+            hook.result.current.mutate(variables);
+        });
+
+        await waitFor(() => expect(mockPush).toHaveBeenCalledWith(routes.signInCode));
+        expect(mockPush).toHaveBeenCalledTimes(1);
+    });
+
+    it('trusts the device only after the password is accepted', async () => {
+        const email = 'wrong-password+2fa@example.com';
+        const api = mockApi().on('POST', '/auth/sign-in/email', INVALID);
+        await signIn(email);
+        await waitFor(() => expect(mockPush).toHaveBeenCalledWith(routes.signInCode));
+
+        await openCodeScreen();
+        await typeCode('123456');
+
+        await waitFor(() => expect(mockBack).toHaveBeenCalled());
+        expect(api.callsTo('POST', '/auth/sign-in/email')).toHaveLength(1);
+        expect(await isTrustedDevice(email)).toBe(false);
     });
 
     it('signs in directly with an email without the tag', async () => {

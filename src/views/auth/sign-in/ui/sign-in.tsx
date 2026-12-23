@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { AuthBackHeader } from '@/widgets/auth-back-header';
 
 import { SignInForm, useSignInReturnTo } from '@/features/auth-sign-in';
 
@@ -8,12 +8,12 @@ import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { CreateAccountLine } from './create-account-line';
 import { SocialSignIn } from './social-sign-in';
 
-export function SignInPage({ header }: { header: ReactNode }) {
+export function SignInPage() {
     const returnTo = useSignInReturnTo();
 
     return (
         <ScreenEnter>
-            {header}
+            <AuthBackHeader />
             <KeyboardAwareScrollView contentContainerClassName="grow px-6 pt-7 pb-10">
                 <SignInForm socialSignIn={<SocialSignIn returnTo={returnTo} />} />
                 <CreateAccountLine returnTo={returnTo} />

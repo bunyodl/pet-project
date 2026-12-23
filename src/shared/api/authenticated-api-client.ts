@@ -57,8 +57,7 @@ async function rethrowForSession(error: unknown, endpoint: string, method: strin
     const sessionState = await getSessionState();
 
     if (isUnauthorized && sessionState === 'live') {
-        const errorData = error instanceof Error && 'data' in error ? error.data : undefined;
-        reportError(error, { endpoint, status: 401, method, errorData });
+        reportError(error, { endpoint, status: 401, method });
         throw new Error(REQUEST_FAILED_MESSAGE, { cause: error });
     }
 

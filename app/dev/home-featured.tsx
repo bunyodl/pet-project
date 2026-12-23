@@ -22,7 +22,6 @@ const EVENT: FeaturedEventData = {
     startsAt: START,
     lockAt: START,
     whenLine: 'Sat, Dec 5 · 7:00 PM · Grand Arena, Dallas',
-    timeText: '7:00 PM',
     boutCount: 11,
     predictionsOpen: true,
 };
@@ -50,7 +49,6 @@ export default function HomeFeaturedDev() {
                         now={now}
                         picked={4}
                         liveBout={{ current: 3, total: 11 }}
-                        guardPredict={action => action()}
                     />
                 ) : null}
                 {stage === 'loading' ? <FeaturedEventLoading /> : null}

@@ -23,11 +23,12 @@ export function useVerifySignInCode(pending: PendingSignIn) {
             if (check.status !== 'accepted') {
                 return check;
             }
-            if (trusted) {
-                await trustDevice(pending.identifier);
-            }
             if (!(await pending.resume())) {
                 backToSignIn();
+                return check;
+            }
+            if (trusted) {
+                await trustDevice(pending.identifier);
             }
             return check;
         },

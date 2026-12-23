@@ -503,7 +503,7 @@ describe('apiClient error reporting', () => {
         expect(report).not.toHaveBeenCalled();
     });
 
-    it('reports a 401 by default, with the body', async () => {
+    it('reports a 401 by default, without the server body', async () => {
         mockFetch(jsonResponse(401, signedOut));
         const { apiClient, report } = loadClient();
 
@@ -514,7 +514,6 @@ describe('apiClient error reporting', () => {
             endpoint: '/predictions/me/profile',
             status: 401,
             method: 'GET',
-            errorData: signedOut,
         });
     });
 

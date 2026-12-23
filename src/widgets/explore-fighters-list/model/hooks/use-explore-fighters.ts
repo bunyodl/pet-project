@@ -11,15 +11,6 @@ import { sortFollowedFirst } from '../../lib/sort-followed-first';
 import { toFighterItem } from '../../lib/to-fighter-item';
 import { useFightersQuery } from './use-fighters-query';
 
-type FightersQuery = ReturnType<typeof useFightersQuery>;
-
-function loadErrorMessage(query: FightersQuery): string | null {
-    if (query.fighters.length > 0) {
-        return null;
-    }
-    return query.error || query.waitsOffline ? LOAD_ERROR_MESSAGE : null;
-}
-
 export function useExploreFighters(pickedClass: string) {
     const [frozenFollowed, setFrozenFollowed] = useState<Set<string> | null>(null);
     const query = useFightersQuery();
@@ -55,11 +46,12 @@ export function useExploreFighters(pickedClass: string) {
                 ? null
                 : buildSummary({ weightClass: shownClass, shown: items.length, total }),
         isLoading: query.isLoading && query.fighters.length === 0,
-        errorMessage: loadErrorMessage(query),
+        errorMessage: query.failed ? LOAD_ERROR_MESSAGE : null,
+        offline: query.offline,
         hasNextPage: query.hasNextPage,
         isFetchingNextPage: query.isFetchingNextPage,
         fetchNextPage: query.fetchNextPage,
-        refetch: query.refetch,
+        retry: query.retry,
         refreshing,
         onRefresh,
     };

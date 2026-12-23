@@ -9,7 +9,7 @@ import { useLastSeenLevel } from './use-last-seen-level';
 export function useLevelUpWatch({ enabled }: { enabled: boolean }) {
     const { data: user } = useGetCurrentUser();
     const scope = user ? String(user.id) : null;
-    const { data } = useGetUserPredictionProfile({ enabled });
+    const { data } = useGetUserPredictionProfile({ enabled, silentError: true });
     const profile = data?.profile;
     const stored = useLastSeenLevel(enabled ? scope : null);
     const current: LevelSnapshot | null = profile

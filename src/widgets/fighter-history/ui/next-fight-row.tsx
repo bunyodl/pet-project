@@ -1,12 +1,13 @@
 import { Link } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
+import type { NextFight } from '@/entities/fighter';
+
 import { routes } from '@/shared/config/routes';
 import { Tag } from '@/shared/ui/tag';
 import { Text } from '@/shared/ui/text';
 
 import { formatShortDate } from '../lib/format-short-date';
-import type { NextFight } from '../lib/get-next-fight';
 
 interface NextFightRowProps {
     next: NextFight;

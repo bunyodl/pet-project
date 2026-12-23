@@ -16,11 +16,11 @@ function enqueue<T>(task: () => Promise<T>): Promise<T> {
     return run;
 }
 
-async function readStoredOrNull(): Promise<string | null> {
+async function readStored(): Promise<string | null | undefined> {
     try {
         return await SecureStore.getItemAsync(STORE_KEY, THIS_DEVICE_ONLY);
     } catch {
-        return null;
+        return undefined;
     }
 }
 
@@ -33,8 +33,8 @@ export function getSessionCookie(): Promise<string | null> {
         return Promise.resolve(current);
     }
     return enqueue(async () => {
-        const stored = current === undefined ? await readStoredOrNull() : null;
-        if (current === undefined) {
+        const stored = current === undefined ? await readStored() : undefined;
+        if (current === undefined && stored !== undefined) {
             current = stored;
             if (stored !== null) {
                 await moveToThisDeviceOnly(stored);
@@ -62,7 +62,7 @@ export function endSession(): Promise<void> {
     epoch += 1;
     return enqueue(async () => {
         const hadCookie =
-            previous === undefined ? (await readStoredOrNull()) !== null : previous !== null;
+            previous === undefined ? ((await readStored()) ?? null) !== null : previous !== null;
         try {
             await SecureStore.deleteItemAsync(STORE_KEY, THIS_DEVICE_ONLY);
         } finally {
