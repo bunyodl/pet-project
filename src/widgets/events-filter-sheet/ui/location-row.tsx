@@ -5,7 +5,7 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-import { ANY_REGION } from '../config/filter-sheet-config';
+import { ANY_CITY } from '../config/filter-sheet-config';
 
 interface LocationRowProps {
     regionName: string | null;
@@ -18,12 +18,12 @@ export function LocationRow({ regionName, onPress }: LocationRowProps) {
             <Text className="text-body-sm font-semibold">Location</Text>
             <Pressable
                 role="button"
-                aria-label={`Location, ${regionName ?? ANY_REGION}`}
+                aria-label={`Location, ${regionName ?? ANY_CITY}`}
                 onPress={onPress}
                 className="border-border h-12 flex-row items-center justify-between rounded-lg border px-3.5 active:opacity-70"
             >
                 <Text className={cn('text-body', regionName === null && 'text-text-muted')}>
-                    {regionName ?? ANY_REGION}
+                    {regionName ?? ANY_CITY}
                 </Text>
                 <Icon as={ChevronRight} className="text-text-muted size-5" />
             </Pressable>
