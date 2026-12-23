@@ -40,15 +40,18 @@ export function scorecardBanner({
     return { message: `${yours}${fans}`, badge: 'Final', tone: 'win' };
 }
 
+function whenLabel(card: Scorecard, finished: boolean): string {
+    if (isLiveCard(card, finished)) {
+        return 'live now';
+    }
+    return card.scoredLive ? 'Scored live' : 'After the decision';
+}
+
 export function scorecardMeta(
     card: Scorecard,
     finished: boolean,
     eventName: string | null,
 ): string {
-    const when = isLiveCard(card, finished)
-        ? 'live now'
-        : card.scoredLive
-          ? 'Scored live'
-          : 'After the decision';
+    const when = whenLabel(card, finished);
     return eventName ? `${eventName} · ${when}` : `${when.charAt(0).toUpperCase()}${when.slice(1)}`;
 }

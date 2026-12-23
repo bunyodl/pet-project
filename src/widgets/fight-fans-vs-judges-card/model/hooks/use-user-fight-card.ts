@@ -17,7 +17,8 @@ export function useUserFightCard(request: FansVsJudgesRequest): UserFightCard | 
     if (live.length === 0 && locked?.kind === 'fight') {
         return { kind: 'fight', winner: locked.winner };
     }
-    const saved = live.length > 0 ? live : locked?.kind === 'rounds' ? locked.rounds : [];
+    const lockedRounds = locked?.kind === 'rounds' ? locked.rounds : [];
+    const saved = live.length > 0 ? live : lockedRounds;
     if (saved.length === 0) {
         return null;
     }

@@ -42,12 +42,11 @@ export function ScorecardAfter({
     const { target, close } = useScoreRound();
     const deductions = judging.data?.deductions ?? NO_DEDUCTIONS;
     const forThisFight = target !== null && target.fightId === fightId;
+    const lockedAfter: AfterCard | null = locked ? { scoredLive: false, card: locked } : null;
     const after: AfterCard | null =
         live.length > 0
             ? { scoredLive: true, card: { kind: 'rounds', rounds: live } }
-            : locked
-              ? { scoredLive: false, card: locked }
-              : null;
+            : lockedAfter;
 
     return (
         <View className={className}>
