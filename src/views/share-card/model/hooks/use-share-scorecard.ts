@@ -1,7 +1,7 @@
 import { useFansVsJudges } from '@/widgets/fight-fans-vs-judges-card';
 
 import { useAfterFightJudging, useScorecards } from '@/features/score-fight';
-import { buildCard } from '@/features/score-round';
+import { buildCard, withinRounds } from '@/features/score-round';
 
 import type { GetEventFightResponse } from '@/entities/event';
 
@@ -31,7 +31,10 @@ export function useShareScorecard(fight: GetEventFightResponse['fight']): ShareS
         return { status: 'none' };
     }
 
-    const { rounds, total } = buildCard(saved.rounds, judging.data?.deductions ?? NO_DEDUCTIONS);
+    const { rounds, total } = buildCard(
+        withinRounds(saved.rounds, request.roundCount || null),
+        judging.data?.deductions ?? NO_DEDUCTIONS,
+    );
     return {
         status: 'ready',
         card: {

@@ -1,3 +1,5 @@
+import { completedRoundCount } from '@/features/score-round';
+
 import type { GetEventFightResponse } from '@/entities/event';
 
 import type { FansVsJudgesRequest } from '@/shared/api/mock/fans-vs-judges/fans-vs-judges';
@@ -13,10 +15,10 @@ function winnerSide(fight: GetEventFightResponse['fight']): FansVsJudgesRequest[
 }
 
 export function toFightRequest(fight: GetEventFightResponse['fight']): FansVsJudgesRequest {
-    const roundCount = Number.parseInt(fight.rounds ?? '', 10);
+    const scheduled = Number.parseInt(fight.rounds ?? '', 10);
     return {
         fightId: fight.id,
-        roundCount: Math.max(roundCount || 0, 0),
+        roundCount: completedRoundCount(Math.max(scheduled || 0, 0), fight.finishedAtRound) ?? 0,
         winner: winnerSide(fight),
     };
 }

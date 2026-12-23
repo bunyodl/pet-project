@@ -5,19 +5,18 @@ import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
 const LABEL = 'Turn Off Two-Factor';
 
 interface TurnOffButtonProps {
-    ready: boolean;
     pending: boolean;
     onPress: () => void;
 }
 
-export function TurnOffButton({ ready, pending, onPress }: TurnOffButtonProps) {
+export function TurnOffButton({ pending, onPress }: TurnOffButtonProps) {
     const online = useIsOnline();
 
     if (!online) {
         return <OfflineDisabledButton label={LABEL} />;
     }
     return (
-        <Button variant="danger" disabled={!ready} loading={pending} onPress={onPress}>
+        <Button variant="danger" loading={pending} onPress={onPress}>
             {LABEL}
         </Button>
     );

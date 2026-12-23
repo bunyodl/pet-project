@@ -26,7 +26,7 @@ function BackLink({ label, onBack, chip = false }: BackLinkProps) {
     return (
         <Pressable
             role="button"
-            aria-label={`Back to ${label}`}
+            aria-label={label === 'Back' ? label : `Back to ${label}`}
             hitSlop={8}
             onPress={onBack}
             className={cn(
@@ -35,7 +35,9 @@ function BackLink({ label, onBack, chip = false }: BackLinkProps) {
             )}
         >
             <Icon as={ChevronLeft} className="text-primary size-5" />
-            <Text className="text-body text-primary font-medium">{label}</Text>
+            <Text numberOfLines={1} className="text-body text-primary font-medium">
+                {label}
+            </Text>
         </Pressable>
     );
 }

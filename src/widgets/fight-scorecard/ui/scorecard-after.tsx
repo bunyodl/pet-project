@@ -12,7 +12,7 @@ import type { RefereeDeduction } from '@/shared/api/mock/round-scoring/round-sco
 import { Button } from '@/shared/ui/button';
 
 import { makeScoreDraft } from '../lib/make-score-draft';
-import type { AfterCard } from '../types/after-card.type';
+import { pickAfterCard } from '../lib/pick-after-card';
 import type { FightScorecardProps } from '../types/fight-scorecard-props.type';
 import { AfterCardSection } from './after-card-section';
 
@@ -42,11 +42,7 @@ export function ScorecardAfter({
     const { target, close } = useScoreRound();
     const deductions = judging.data?.deductions ?? NO_DEDUCTIONS;
     const forThisFight = target !== null && target.fightId === fightId;
-    const lockedAfter: AfterCard | null = locked ? { scoredLive: false, card: locked } : null;
-    const after: AfterCard | null =
-        live.length > 0
-            ? { scoredLive: true, card: { kind: 'rounds', rounds: live } }
-            : lockedAfter;
+    const after = pickAfterCard(live, locked, roundCount);
 
     return (
         <View className={className}>
@@ -58,6 +54,7 @@ export function ScorecardAfter({
                     deductions={deductions}
                     judging={judging.data}
                     decision={result?.decision ?? null}
+                    judged={result?.judged ?? true}
                 />
             ) : (
                 <Button onPress={() => onScoreRound(1)}>Score This Fight</Button>
