@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { ArrowLeft } from 'lucide-react-native';
+import ArrowLeft from 'lucide-react-native/icons/arrow-left';
 import { View } from 'react-native';
 
 import { BODY_TEXT_CLASS, RISE_DELAYS_MS } from '@/views/onboarding/config/shared/onboarding-style';

@@ -1,4 +1,5 @@
-import { Copy, Download } from 'lucide-react-native';
+import Copy from 'lucide-react-native/icons/copy';
+import Download from 'lucide-react-native/icons/download';
 import { View } from 'react-native';
 
 import { useCopyCodes } from '@/views/two-factor/backup/model/hooks/use-copy-codes';

@@ -1,4 +1,4 @@
-import { Trophy } from 'lucide-react-native';
+import Trophy from 'lucide-react-native/icons/trophy';
 
 import { EmptyState } from '@/shared/ui/empty-state';
 

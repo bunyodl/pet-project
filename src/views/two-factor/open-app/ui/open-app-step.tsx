@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
-import { ExternalLink } from 'lucide-react-native';
-import { Platform } from 'react-native';
+import ExternalLink from 'lucide-react-native/icons/external-link';
 
+import { STORE_NAME } from '@/views/two-factor/open-app/config/open-app';
 import { useOpenAuthenticator } from '@/views/two-factor/open-app/model/hooks/use-open-authenticator';
 import { AppHandoffCard } from '@/views/two-factor/open-app/ui/app-handoff-card';
 
@@ -12,8 +12,6 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-
-const STORE_NAME = Platform.OS === 'android' ? 'Play Store' : 'App Store';
 
 interface OpenAppStepProps {
     otpauthUri: string;

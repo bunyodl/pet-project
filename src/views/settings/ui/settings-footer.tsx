@@ -1,12 +1,11 @@
 import Constants from 'expo-constants';
 import { View } from 'react-native';
 
+import { WORDMARK_HEIGHT } from '@/views/settings/config/settings-footer';
 import { formatAppVersion } from '@/views/settings/lib/format-app-version';
 
 import { Logo } from '@/shared/ui/logo';
 import { Text } from '@/shared/ui/text';
-
-const WORDMARK_HEIGHT = 20;
 
 export function SettingsFooter() {
     const version = formatAppVersion(Constants.expoConfig?.version, Constants.nativeBuildVersion);

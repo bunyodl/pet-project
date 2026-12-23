@@ -42,3 +42,11 @@ export const CROWD_ROWS: readonly CrowdRow[] = [
         bobMs: 2500,
     },
 ];
+
+export const PHONE_SHAPE = {
+    armTilt: '14deg',
+    deviceTilt: '10deg',
+    screenOpacity: 0.3,
+    radius: 4,
+    screenRadius: 2,
+} as const;

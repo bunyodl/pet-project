@@ -1,4 +1,4 @@
-import { CircleAlert } from 'lucide-react-native';
+import CircleAlert from 'lucide-react-native/icons/circle-alert';
 
 import { NotificationSettingsSkeleton } from '@/views/settings-notifications/ui/notification-settings-skeleton';
 

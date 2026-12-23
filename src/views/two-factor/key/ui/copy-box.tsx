@@ -1,4 +1,4 @@
-import { Copy } from 'lucide-react-native';
+import Copy from 'lucide-react-native/icons/copy';
 import { View } from 'react-native';
 
 import { MONO_BOLD } from '@/views/two-factor/key/config/mono-bold';

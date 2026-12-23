@@ -1,4 +1,4 @@
-import { SlidersHorizontal } from 'lucide-react-native';
+import SlidersHorizontal from 'lucide-react-native/icons/sliders-horizontal';
 import { View } from 'react-native';
 
 import { IconButton } from '@/shared/ui/icon-button';

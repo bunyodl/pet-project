@@ -1,6 +1,13 @@
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 import Svg, { Polygon } from 'react-native-svg';
 
+import {
+    BEAM_ORIGIN,
+    sweep,
+    TIP_END,
+    TIP_START,
+} from '@/views/onboarding/config/shared/sweep-beams';
+
 interface BeamSide {
     color: string;
     opacity: number;
@@ -17,22 +24,6 @@ export interface SweepBeamsConfig {
     left: BeamSide;
     right: BeamSide;
 }
-
-const BEAM_ORIGIN = '50% 0%';
-const TIP_START = 0.46;
-const TIP_END = 0.54;
-
-const sweep = ({ fromDeg, toDeg }: BeamSide, durationMs: number) =>
-    ({
-        animationName: {
-            '0%': { transform: [{ rotate: `${fromDeg}deg` }] },
-            '50%': { transform: [{ rotate: `${toDeg}deg` }] },
-            '100%': { transform: [{ rotate: `${fromDeg}deg` }] },
-        },
-        animationDuration: durationMs,
-        animationTimingFunction: 'ease-in-out',
-        animationIterationCount: 'infinite',
-    }) as const;
 
 export function SweepBeams({ config }: { config: SweepBeamsConfig }) {
     const reduced = useReducedMotion();

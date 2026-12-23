@@ -28,8 +28,6 @@ import { HomeHeader } from './home-header';
 import { HomeSearch } from './home-search';
 import { HomeSkeleton } from './home-skeleton';
 
-const BOTTOM_SPACE = 'h-8';
-
 export function HomePage() {
     const queryClient = useQueryClient();
     const { refreshing, onRefresh } = usePullToRefresh(
@@ -76,7 +74,7 @@ export function HomePage() {
                 <HomeFightingThisWeek />
                 <HomeFeaturedOrganizations />
                 <HomeGuestPrompt />
-                <View className={BOTTOM_SPACE} />
+                <View className="h-8" />
             </ScrollView>
         </ScreenEnter>
     );

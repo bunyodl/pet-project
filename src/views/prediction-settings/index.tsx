@@ -1,26 +1,18 @@
-import { router } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 
 import { usePredictionSettings } from '@/features/prediction-settings';
 
-import { routes } from '@/shared/config/routes';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { ScreenHeader } from '@/shared/ui/screen-header';
 import { Text } from '@/shared/ui/text';
 
 import { visibleGroups } from './lib/visible-groups';
+import { useLeavePredictionSettings } from './model/hooks/use-leave-prediction-settings';
 import { SettingsGroupSection } from './ui/settings-group-section';
-
-function goBack() {
-    if (router.canGoBack()) {
-        router.back();
-    } else {
-        router.replace(routes.settings.index);
-    }
-}
 
 export function PredictionSettingsPage() {
     const { settings, setSetting } = usePredictionSettings();
+    const goBack = useLeavePredictionSettings();
 
     return (
         <ScreenEnter>

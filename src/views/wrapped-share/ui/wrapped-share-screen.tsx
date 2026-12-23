@@ -1,4 +1,4 @@
-import { Share } from 'lucide-react-native';
+import Share from 'lucide-react-native/icons/share';
 import { ScrollView, View } from 'react-native';
 
 import { useShareCapture } from '@/features/share-card';

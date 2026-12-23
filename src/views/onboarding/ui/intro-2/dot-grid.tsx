@@ -4,22 +4,10 @@ import Svg, { Circle, Defs, Pattern, Rect } from 'react-native-svg';
 import {
     GRID_DOT_OPACITY,
     GRID_DOT_RADIUS,
-    GRID_DRIFT_MS,
+    GRID_DRIFT,
     GRID_SIZE,
 } from '@/views/onboarding/config/intro-2/intro-2-motion';
 import { BRAND_BLUE } from '@/views/onboarding/config/shared/onboarding-style';
-
-const DRIFT = {
-    animationName: {
-        from: { transform: [{ translateX: 0 }, { translateY: 0 }] },
-        to: {
-            transform: [{ translateX: GRID_SIZE }, { translateY: GRID_SIZE }],
-        },
-    },
-    animationDuration: GRID_DRIFT_MS,
-    animationTimingFunction: 'linear',
-    animationIterationCount: 'infinite',
-} as const;
 
 export function DotGrid() {
     const reduced = useReducedMotion();
@@ -28,7 +16,7 @@ export function DotGrid() {
         <Animated.View
             aria-hidden
             className="absolute -top-6 right-0 bottom-0 -left-6"
-            style={reduced ? undefined : DRIFT}
+            style={reduced ? undefined : GRID_DRIFT}
         >
             <Svg width="100%" height="100%">
                 <Defs>

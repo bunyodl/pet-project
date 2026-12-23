@@ -2,7 +2,7 @@ import { View } from 'react-native';
 
 import { Skeleton } from '@/shared/ui/skeleton';
 
-const ROWS = ['a', 'b', 'c', 'd'] as const;
+import { ROWS } from '../config/view-skeleton';
 
 export function ViewSkeleton() {
     return (

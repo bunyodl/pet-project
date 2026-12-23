@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { Bell } from 'lucide-react-native';
+import Bell from 'lucide-react-native/icons/bell';
 import { View } from 'react-native';
 
 import { BELL_TILE_CLASS } from '@/views/onboarding/config/notif-prime/notif-prime-content';

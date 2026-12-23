@@ -2,14 +2,10 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
-import { RING, RING_DRAW, RING_TURN } from '../config/unlock-motion';
+import { RING, RING_CENTER, RING_DRAW, RING_TURN } from '../config/unlock-motion';
+import { asColor } from '../lib/as-color';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-const CENTER = RING.size / 2;
-
-function asColor(value: string | number | undefined): string | undefined {
-    return typeof value === 'string' ? value : undefined;
-}
 
 export function LevelRing() {
     const reduced = useReducedMotion();
@@ -24,16 +20,16 @@ export function LevelRing() {
             style={{ position: 'absolute', transform: RING_TURN }}
         >
             <Circle
-                cx={CENTER}
-                cy={CENTER}
+                cx={RING_CENTER}
+                cy={RING_CENTER}
                 r={RING.radius}
                 fill="none"
                 stroke={track}
                 strokeWidth={RING.stroke}
             />
             <AnimatedCircle
-                cx={CENTER}
-                cy={CENTER}
+                cx={RING_CENTER}
+                cy={RING_CENTER}
                 r={RING.radius}
                 fill="none"
                 stroke={progress}

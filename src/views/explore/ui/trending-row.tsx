@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { TrendingUp } from 'lucide-react-native';
+import TrendingUp from 'lucide-react-native/icons/trending-up';
 import { Pressable } from 'react-native';
 
 import { Icon } from '@/shared/ui/icon';
