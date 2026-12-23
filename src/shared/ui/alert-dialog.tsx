@@ -9,7 +9,7 @@ import {
     FullWindowOverlay,
     OverlayBackdrop,
 } from '@/shared/ui/dialog';
-import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
+import { type FocusTarget, OverlayPanel } from '@/shared/ui/overlay-layer';
 
 const AlertDialog = AlertDialogPrimitive.Root;
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
@@ -43,6 +43,7 @@ type AlertDialogContentProps = Omit<
     variant?: AlertDialogVariant;
     destructive?: boolean;
     dismissable?: boolean;
+    returnFocusRef?: FocusTarget;
 };
 
 const DESIGNED_CARD = 'max-w-[calc(100vw-3rem)] gap-3.5 p-6';
@@ -53,6 +54,7 @@ function AlertDialogContent({
     variant = 'default',
     destructive = false,
     dismissable,
+    returnFocusRef,
     children,
     ...props
 }: AlertDialogContentProps) {
@@ -68,21 +70,23 @@ function AlertDialogContent({
                 >
                     <AlertDialogPrimitive.Content asChild {...props}>
                         {designed ? (
-                            <NativeOnlyAnimatedView
+                            <OverlayPanel
                                 as="Pressable"
                                 accessible={false}
                                 entering={dialogContentEntering}
+                                returnFocusRef={returnFocusRef}
                                 className={cn(dialogContentClassName, DESIGNED_CARD, className)}
                             >
                                 {children}
-                            </NativeOnlyAnimatedView>
+                            </OverlayPanel>
                         ) : (
-                            <NativeOnlyAnimatedView
+                            <OverlayPanel
                                 entering={dialogContentEntering}
+                                returnFocusRef={returnFocusRef}
                                 className={cn(dialogContentClassName, className)}
                             >
                                 {children}
-                            </NativeOnlyAnimatedView>
+                            </OverlayPanel>
                         )}
                     </AlertDialogPrimitive.Content>
                 </AlertDialogOverlay>
