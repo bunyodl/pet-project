@@ -2,7 +2,7 @@ import { type QueryClient, timeoutManager, useMutation } from '@tanstack/react-q
 import { waitFor } from '@testing-library/react-native';
 import { toast } from 'sonner-native';
 
-import apiClient from '@/shared/api/api-client';
+import { apiClient } from '@/shared/api/api-client';
 import { makeQueryClient } from '@/shared/api/query-client';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';

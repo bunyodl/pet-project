@@ -26,7 +26,8 @@ export function makeQueryClient(): QueryClient {
             },
         }),
         mutationCache: new MutationCache({
-            onError: (error, _variables, _onMutateResult, mutation) => {
+            onError: (...args) => {
+                const [error, , , mutation] = args;
                 if (mutation.options.onError || mutation.meta?.silentError) {
                     return;
                 }

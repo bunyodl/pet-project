@@ -1,6 +1,7 @@
 import type { APIErrorResponse } from '@/shared/types/api-response';
 
 type ApiClientModule = typeof import('@/shared/api/api-client');
+type EnvModule = typeof import('@/shared/config/env');
 type ErrorReporterModule = typeof import('@/shared/lib/error-reporter');
 
 interface FakeResponse {
@@ -132,7 +133,12 @@ function loadClient() {
     const report = jest.fn();
     reporter.setErrorReporter(report);
     const client = jest.requireActual<ApiClientModule>('@/shared/api/api-client');
-    return { apiClient: client.default, isApiError: client.isApiError, report };
+    return { apiClient: client.apiClient, isApiError: client.isApiError, report };
+}
+
+function mockMissingEnv(name: 'EXPO_PUBLIC_API_URL' | 'EXPO_PUBLIC_WEB_ORIGIN'): void {
+    const { env } = jest.requireActual<EnvModule>('@/shared/config/env');
+    jest.doMock('@/shared/config/env', () => ({ env: { ...env, [name]: undefined } }));
 }
 
 async function captureError(promise: Promise<unknown>): Promise<unknown> {
@@ -149,6 +155,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+    jest.dontMock('@/shared/config/env');
     globalThis.fetch = originalFetch;
     setEnv('EXPO_PUBLIC_API_URL', originalApiUrl);
     setEnv('EXPO_PUBLIC_WEB_ORIGIN', originalWebOrigin);
@@ -327,7 +334,7 @@ describe('apiClient Origin', () => {
     });
 
     it('refuses a write without a configured origin', async () => {
-        setEnv('EXPO_PUBLIC_WEB_ORIGIN', undefined);
+        mockMissingEnv('EXPO_PUBLIC_WEB_ORIGIN');
         const fetchMock = mockFetch();
         const { apiClient } = loadClient();
 
@@ -338,7 +345,7 @@ describe('apiClient Origin', () => {
     });
 
     it('still reads without a configured origin', async () => {
-        setEnv('EXPO_PUBLIC_WEB_ORIGIN', undefined);
+        mockMissingEnv('EXPO_PUBLIC_WEB_ORIGIN');
         const fetchMock = mockFetch();
         const { apiClient } = loadClient();
 
@@ -391,7 +398,7 @@ describe('apiClient request options', () => {
     });
 
     it('rejects when the API URL is not configured', async () => {
-        setEnv('EXPO_PUBLIC_API_URL', undefined);
+        mockMissingEnv('EXPO_PUBLIC_API_URL');
         const fetchMock = mockFetch();
         const { apiClient } = loadClient();
 

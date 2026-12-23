@@ -34,7 +34,7 @@ function DropdownMenuContent({
     const { triggerPosition, contentLayout } = DropdownMenuPrimitive.useRootContext() as Partial<
         ReturnType<typeof DropdownMenuPrimitive.useRootContext>
     >;
-    const fit = useFloatingFit(triggerPosition, contentLayout, side, sideOffset);
+    const fit = useFloatingFit({ triggerPosition, contentLayout, side, sideOffset });
 
     return (
         <DropdownMenuPrimitive.Portal hostName={portalHost}>

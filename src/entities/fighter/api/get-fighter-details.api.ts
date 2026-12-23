@@ -1,4 +1,4 @@
-import apiClient from '@/shared/api/api-client';
+import { apiClient } from '@/shared/api/api-client';
 import { encodePathSegment } from '@/shared/lib/urls/encode-path-segment';
 import type { APIResponse } from '@/shared/types/api-response';
 

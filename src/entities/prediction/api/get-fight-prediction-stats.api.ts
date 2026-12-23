@@ -1,4 +1,4 @@
-import apiClient from '@/shared/api/api-client';
+import { apiClient } from '@/shared/api/api-client';
 import type { APIErrorResponse, APIResponse } from '@/shared/types/api-response';
 
 import type { GetFightPredictionStatsResponse } from './contracts/get-fight-prediction-stats.contract';

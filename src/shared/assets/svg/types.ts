@@ -13,7 +13,6 @@ export function svgAssetProps(
     { width, height, 'aria-label': label, ...rest }: SvgAssetProps,
     w: number,
     h: number,
-    viewBox = `0 0 ${w} ${h}`,
 ): SvgProps {
     let outWidth = w;
     let outHeight = h;
@@ -31,7 +30,7 @@ export function svgAssetProps(
         ...rest,
         width: outWidth,
         height: outHeight,
-        viewBox,
+        viewBox: `0 0 ${w} ${h}`,
         ...(label ? { 'aria-label': label, role: 'img' } : { 'aria-hidden': true }),
     };
 }

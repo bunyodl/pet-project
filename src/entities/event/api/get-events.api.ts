@@ -1,4 +1,4 @@
-import apiClient from '@/shared/api/api-client';
+import { apiClient } from '@/shared/api/api-client';
 import type { APIResponse } from '@/shared/types/api-response';
 
 import type { GetEventsRequest, GetEventsResponse } from './contracts/get-events.contract';
