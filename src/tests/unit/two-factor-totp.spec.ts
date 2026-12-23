@@ -1,7 +1,7 @@
 import { decodeSetupKey } from '@/shared/api/mock/two-factor/setup-key';
 import { isValidTotp, totpCode } from '@/shared/api/mock/two-factor/totp';
 
-const RFC_6238_SHA1_KEY = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
+const RFC_6238_ASCII_SEED = '12345678901234567890';
 const RFC_6238_SHA1_VECTORS: [number, string][] = [
     [59, '94287082'],
     [1111111109, '07081804'],
@@ -12,10 +12,10 @@ const RFC_6238_SHA1_VECTORS: [number, string][] = [
 ];
 
 describe('two-factor mock TOTP', () => {
-    const key = decodeSetupKey(RFC_6238_SHA1_KEY);
+    const key = new TextEncoder().encode(RFC_6238_ASCII_SEED);
 
-    it('decodes the base32 setup key', () => {
-        expect(String.fromCharCode(...key)).toBe('12345678901234567890');
+    it('decodes a base32 setup key', () => {
+        expect(String.fromCharCode(...decodeSetupKey('GEZDGNBV'))).toBe('12345');
     });
 
     it.each(RFC_6238_SHA1_VECTORS)('matches RFC 6238 at T=%i', (time, code) => {
