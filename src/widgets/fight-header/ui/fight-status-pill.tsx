@@ -21,7 +21,7 @@ export function FightStatusPill({ status }: FightStatusPillProps) {
                 live ? 'bg-live/18' : 'bg-on-dark-fill',
             )}
         >
-            {live ? <PulseDot className="size-2" /> : null}
+            {live ? <PulseDot variant="ripple" className="size-2" /> : null}
             <Text className="text-caption text-on-dark text-center font-semibold">
                 {status.text}
             </Text>
