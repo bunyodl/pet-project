@@ -42,7 +42,7 @@ and constant inline objects, so no manual memo was added. No key uses the index;
 | List | Kind | Key (from data) | `getItemType` | Remote images per row |
 |---|---|---|---|---|
 | Events hub | FlashList | `month-<label>`, `<kind>-<event id>` | yes (month, featured, event) | event row 0, featured card 1 poster |
-| Explore events | FlashList | week key, event id | yes (week, event) | 1 thumb poster |
+| Explore events | FlashList | week key, event id | yes (week, event) | 1 thumb poster (`recyclingKey` set) |
 | Explore fighters | FlashList | slug | one kind | 1 avatar |
 | Explore organizations | FlashList | slug | one kind | 1 logo (`recyclingKey` set) |
 | Search | FlashList | `<kind>-<id>`, `title-<kind>` | yes (title, result) | 1 avatar |
@@ -55,9 +55,9 @@ and constant inline objects, so no manual memo was added. No key uses the index;
 
 ## Images
 Every remote image is `expo-image` with `contentFit` in a fixed box (`EventPoster`, `Avatar`, `HeroPortrait`, both org
-logos); `cachePolicy` is the default, `disk`. In recycled lists the logo sets `recyclingKey`, `AvatarImage` is keyed by `src`
-(same effect); `EventPoster` has neither, so a recycled Explore events row can show the old poster on native. Kit proposal:
-`recyclingKey={src}` in `src/shared/ui/event-poster.tsx` (not changed here). At 3x: hero 390x300 pt (1170x900 px), thumb
+logos); `cachePolicy` is the default, `disk`. In recycled lists the Explore organizations logo sets `recyclingKey`
+(its URI), `EventPoster` sets `recyclingKey={src}` (GM-821) and `AvatarImage` is keyed by `src` (same effect), so a
+recycled row clears the old image. At 3x: hero 390x300 pt (1170x900 px), thumb
 64x84 pt (192x252 px), avatar 34-64 pt (102-192 px), portrait 230x300 pt (690x900 px), logo 52/88 pt (156/264 px).
 
 The 10 largest remote images in the fixtures (33 URLs, one ranged GET each, `Range: bytes=0-131071`, desktop Chrome user
