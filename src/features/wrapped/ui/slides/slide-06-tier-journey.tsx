@@ -63,8 +63,8 @@ export function SlideTierJourney({ year }: WrappedSlideProps) {
                     <WrappedBar
                         percent={percent}
                         delay={1.8}
-                        className="h-2.5"
-                        fillClassName="rounded-xs"
+                        className="h-2.5 rounded-full"
+                        fillClassName="rounded-full"
                     />
                     <Text className="text-caption text-on-dark/70">
                         {COPY.toNext(journey.xpToNext, journey.next)}

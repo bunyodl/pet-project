@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 import { Text } from '@/shared/ui/text';
 
 import type { WrappedSlideProps } from '../../types/wrapped-slide.type';
@@ -25,17 +26,13 @@ const COPY = {
     underdogs: 'Underdog wins called',
 };
 
-function lastName(name: string): string {
-    return name.trim().split(/\s+/).at(-1) ?? name;
-}
-
 export function SlideBestCall({ year }: WrappedSlideProps) {
     const call = year.bestCall;
     if (!call) {
         return null;
     }
-    const winner = lastName(call.winner.name);
-    const loser = lastName(call.loser.name);
+    const winner = getLastName(call.winner.name);
+    const loser = getLastName(call.loser.name);
 
     return (
         <>
@@ -49,7 +46,7 @@ export function SlideBestCall({ year }: WrappedSlideProps) {
                     initials={call.loser.initials}
                     className="border-on-dark/30 opacity-55"
                 />
-                <Text className="text-body text-on-dark/60 font-bold">{COPY.versus}</Text>
+                <Text className="text-body text-on-dark/60 font-extrabold">{COPY.versus}</Text>
                 <WrappedFace initials={call.winner.initials} className="border-gold-bright" />
             </WrappedEntrance>
             <WrappedEntrance kind="rise" delay={0.6}>

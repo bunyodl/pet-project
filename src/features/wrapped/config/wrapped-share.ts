@@ -28,12 +28,5 @@ export const WRAPPED_SHARE_STATS: readonly {
 export const WRAPPED_SHARE_COPY = {
     anonymous: 'Greyball fan',
     fallbackTitle: (year: number) => `My ${year} in fights`,
-    picks: 'picks',
-    right: 'picks right',
-    streak: 'best streak',
-    predictors: 'of predictors',
-    rounds: 'rounds scored',
-    percent: (value: number) => `${value}%`,
-    top: (percent: number) => `Top ${percent}%`,
     preview: (title: string, name: string) => `Image preview: ${title}, ${name}`,
 };
