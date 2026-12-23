@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import type { AchievementEntry } from '@/shared/api/mock/achievements/achievements';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { Text } from '@/shared/ui/text';
 
 import { COLUMNS, SPACER_KEYS } from '../config/grid-config';
@@ -9,7 +10,7 @@ import { AchievementCell } from './achievement-cell';
 interface AchievementGroupProps {
     title: string;
     rows: AchievementEntry[][];
-    onSelect: (id: string) => void;
+    onSelect: (id: string, opener: FocusTarget) => void;
 }
 
 export function AchievementGroup({ title, rows, onSelect }: AchievementGroupProps) {

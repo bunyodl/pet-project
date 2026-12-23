@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { Text } from '@/shared/ui/text';
 
 import type { PickRowData } from '../types/pick-row.type';
@@ -9,11 +10,13 @@ import { PickBanner } from './pick-banner';
 interface PickRowProps {
     row: PickRowData;
     onPress: () => void;
+    ref?: FocusTarget;
 }
 
-export function PickRow({ row, onPress }: PickRowProps) {
+export function PickRow({ row, onPress, ref }: PickRowProps) {
     return (
         <Pressable
+            ref={ref}
             role="button"
             aria-label={`${row.title}, ${row.banner.message}`}
             onPress={onPress}

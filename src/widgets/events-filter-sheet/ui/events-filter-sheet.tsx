@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useGetRegions } from '@/entities/region';
 
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 import { useFilteredEventCount } from '../model/hooks/use-filtered-event-count';
 import type { FilterSheetValue, FilterStatus } from '../types/filter-sheet.type';
@@ -16,6 +17,7 @@ interface EventsFilterSheetProps {
     status: FilterStatus;
     value: FilterSheetValue;
     onChange: (value: FilterSheetValue) => void;
+    returnFocusRef?: FocusTarget;
 }
 
 export function EventsFilterSheet({
@@ -24,6 +26,7 @@ export function EventsFilterSheet({
     status,
     value,
     onChange,
+    returnFocusRef,
 }: EventsFilterSheetProps) {
     const [pickingRegion, setPickingRegion] = useState(false);
     const { data: regions } = useGetRegions();
@@ -40,6 +43,7 @@ export function EventsFilterSheet({
         <BottomSheet
             open={open}
             onOpenChange={setOpen}
+            returnFocusRef={returnFocusRef}
             cta={
                 pickingRegion ? undefined : (
                     <ShowEventsButton count={count} onPress={() => setOpen(false)} />

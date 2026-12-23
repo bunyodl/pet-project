@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { Button } from '@/shared/ui/button';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 import {
     PRELIM_VISIBLE_COUNT,
@@ -18,7 +19,7 @@ interface EventCardSectionProps {
     cardType: string;
     fights: FightDetailsResponse[];
     canPredictFight: (fight: FightDetailsResponse) => boolean;
-    onPredict: (fightId: number) => void;
+    onPredict: (fightId: number, opener: FocusTarget) => void;
     leaderOf: (fight: FightDetailsResponse) => string | null;
     faded: boolean;
 }

@@ -6,6 +6,7 @@ import { routes } from '@/shared/config/routes';
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 import { type AuthGateIntent, getAuthGateCopy } from '../config/auth-gate-copy';
 import { PREDICT_SHEET, SHEET } from '../config/auth-gate-style';
@@ -19,9 +20,16 @@ interface AuthGateSheetProps {
     open: boolean;
     onClose: () => void;
     socialSignIn?: ReactNode;
+    returnFocusRef?: FocusTarget;
 }
 
-export function AuthGateSheet({ intent, open, onClose, socialSignIn }: AuthGateSheetProps) {
+export function AuthGateSheet({
+    intent,
+    open,
+    onClose,
+    socialSignIn,
+    returnFocusRef,
+}: AuthGateSheetProps) {
     const router = useRouter();
     const returnTo = useCurrentPath();
     useHardwareBack(open, onClose);
@@ -53,6 +61,7 @@ export function AuthGateSheet({ intent, open, onClose, socialSignIn }: AuthGateS
                 }
             }}
             className={isPredict ? PREDICT_SHEET : SHEET}
+            returnFocusRef={returnFocusRef}
         >
             {intent.kind === 'save-event' ? <BookmarkBadge /> : null}
             <AuthGateHeading title={copy.title} body={copy.body} large={isPredict} />

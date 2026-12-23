@@ -1,6 +1,6 @@
 import LogOut from 'lucide-react-native/icons/log-out';
 import Trash from 'lucide-react-native/icons/trash';
-import { type ReactNode, useState } from 'react';
+import { type ComponentRef, type ReactNode, useRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -110,18 +110,31 @@ function HeadersDemo() {
 function SheetsDemo() {
     const [remind, setRemind] = useState(false);
     const [form, setForm] = useState(false);
+    const remindRef = useRef<ComponentRef<typeof View>>(null);
+    const formRef = useRef<ComponentRef<typeof View>>(null);
 
     return (
         <Section title="Bottom sheet">
-            <Button variant="outline" aria-label="Open sheet" onPress={() => setRemind(true)}>
+            <Button
+                ref={remindRef}
+                variant="outline"
+                aria-label="Open sheet"
+                onPress={() => setRemind(true)}
+            >
                 Open Sheet
             </Button>
-            <Button variant="outline" aria-label="Open form sheet" onPress={() => setForm(true)}>
+            <Button
+                ref={formRef}
+                variant="outline"
+                aria-label="Open form sheet"
+                onPress={() => setForm(true)}
+            >
                 Open Form Sheet
             </Button>
             <BottomSheet
                 open={remind}
                 onOpenChange={setRemind}
+                returnFocusRef={remindRef}
                 title="Remind Me"
                 subtitle="Gut Check 42 · Sat, Dec 5"
                 cta={
@@ -138,6 +151,7 @@ function SheetsDemo() {
             <BottomSheet
                 open={form}
                 onOpenChange={setForm}
+                returnFocusRef={formRef}
                 title="Add a Note"
                 subtitle="Only you can see it"
                 showClose

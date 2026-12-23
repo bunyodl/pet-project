@@ -1,8 +1,11 @@
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
+
 export interface ScoreRoundTarget {
     fightId: number;
     round: number;
     isOpen: boolean;
     version: number;
+    opener?: FocusTarget;
 }
 
 let target: ScoreRoundTarget | null = null;
@@ -26,12 +29,13 @@ export function subscribeScoreRoundTarget(listener: () => void) {
     };
 }
 
-export function openScoreRound(fightId: number, round: number) {
+export function openScoreRound(fightId: number, round: number, opener?: FocusTarget) {
     publish({
         fightId,
         round,
         isOpen: true,
         version: (target?.version ?? 0) + 1,
+        opener,
     });
 }
 

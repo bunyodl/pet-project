@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { Text } from '@/shared/ui/text';
 
 import { type BoutFighter, BoutFighterColumn } from './bout-fighter';
@@ -12,6 +13,7 @@ interface BoutBigBodyProps {
     fighterB: BoutFighter;
     predictLabel?: string;
     onPredict?: () => void;
+    predictRef?: FocusTarget;
     onOpenFight?: () => void;
     dark?: boolean;
     main?: boolean;
@@ -23,6 +25,7 @@ function BoutBigBody({
     fighterB,
     predictLabel,
     onPredict,
+    predictRef,
     onOpenFight,
     dark,
     main,
@@ -56,7 +59,9 @@ function BoutBigBody({
                 </Text>
                 <BoutFighterColumn fighter={fighterB} dark={dark} main={main} />
             </View>
-            {predictLabel ? <BoutPredictButton label={predictLabel} onPress={onPredict} /> : null}
+            {predictLabel ? (
+                <BoutPredictButton ref={predictRef} label={predictLabel} onPress={onPredict} />
+            ) : null}
         </>
     );
 }

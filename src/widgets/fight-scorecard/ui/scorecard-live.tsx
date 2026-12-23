@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import type { RoundFighter } from '@/features/score-round';
 
 import type { RoundScoringState, SavedRound } from '@/shared/api/mock/round-scoring/round-scoring';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { ScoreRow } from '@/shared/ui/score-row';
 import { Tag } from '@/shared/ui/tag';
 import { Text } from '@/shared/ui/text';
@@ -20,7 +21,7 @@ interface ScorecardLiveProps {
     state: RoundScoringState;
     saved: readonly SavedRound[];
     now: number;
-    onScoreRound: (round: number) => void;
+    onScoreRound: (round: number, opener: FocusTarget) => void;
 }
 
 export function ScorecardLive({
@@ -59,7 +60,7 @@ export function ScorecardLive({
                         <OpenRoundRow
                             key={row.round}
                             round={row.round}
-                            onScore={() => onScoreRound(row.round)}
+                            onScore={opener => onScoreRound(row.round, opener)}
                         />
                     );
                 }
@@ -70,7 +71,7 @@ export function ScorecardLive({
                         score={row.score}
                         editable={row.editable}
                         note={row.note}
-                        onChange={() => onScoreRound(row.round)}
+                        onChange={opener => onScoreRound(row.round, opener)}
                     />
                 );
             })}

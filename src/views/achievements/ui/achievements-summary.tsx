@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { Progress } from '@/shared/ui/progress';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { Text } from '@/shared/ui/text';
@@ -9,7 +10,7 @@ import { AchievementsClosest } from './achievements-closest';
 
 interface AchievementsSummaryProps {
     summary: EntriesSummary | null;
-    onOpen: (id: string) => void;
+    onOpen: (id: string, opener: FocusTarget) => void;
 }
 
 export function AchievementsSummary({ summary, onOpen }: AchievementsSummaryProps) {

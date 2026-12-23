@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
+import type { View } from 'react-native';
 
 import { SIGN_OUT_OTHERS_LABEL } from '@/views/settings-security/config/security-view';
 import { SignOutOthersDialog } from '@/views/settings-security/ui/sign-out-others-dialog';
@@ -13,6 +14,7 @@ import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
 export function SignOutOthersButton() {
     const online = useIsOnline();
     const [open, setOpen] = useState(false);
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
     const { revokeOthers, isPending } = useRevokeOtherSessions();
     const sessions = useSessions();
     useHardwareBack(open, () => setOpen(false));
@@ -27,6 +29,7 @@ export function SignOutOthersButton() {
     return (
         <>
             <Button
+                ref={openerRef}
                 variant="ghost"
                 size="xl"
                 loading={isPending}
@@ -36,7 +39,12 @@ export function SignOutOthersButton() {
             >
                 {SIGN_OUT_OTHERS_LABEL}
             </Button>
-            <SignOutOthersDialog open={open} onOpenChange={setOpen} onConfirm={revokeOthers} />
+            <SignOutOthersDialog
+                open={open}
+                onOpenChange={setOpen}
+                onConfirm={revokeOthers}
+                returnFocusRef={openerRef}
+            />
         </>
     );
 }

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
+import type { View } from 'react-native';
 
 import { Button } from '@/shared/ui/button';
 
@@ -8,11 +9,13 @@ import { ClearOfflineDataDialog } from './clear-offline-data-dialog';
 
 export function ClearOfflineDataButton({ totalBytes }: { totalBytes: number }) {
     const [open, setOpen] = useState(false);
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
     const { mutate, isPending } = useClearOfflineData();
 
     return (
         <>
             <Button
+                ref={openerRef}
                 variant="text"
                 size="2xl"
                 shape="default"
@@ -29,6 +32,7 @@ export function ClearOfflineDataButton({ totalBytes }: { totalBytes: number }) {
                 open={open}
                 onOpenChange={setOpen}
                 onConfirm={() => mutate(totalBytes)}
+                returnFocusRef={openerRef}
             />
         </>
     );

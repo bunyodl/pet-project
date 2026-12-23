@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { useCurrentPath } from '@/shared/hooks/use-current-path';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { showToast } from '@/shared/ui/show-toast';
 
 import { usePendingPick } from './use-pending-pick';
@@ -19,6 +20,7 @@ export function usePredictSheet() {
     const [fightId, setFightId] = useState<number | null>(null);
     const [eventSlug, setEventSlug] = useState<string | null>(null);
     const [waitingDismissed, setWaitingDismissed] = useState(false);
+    const [opener, setOpener] = useState<FocusTarget>();
     const { data: user } = useGetCurrentUser();
     const pending = usePendingPick();
     const returnTo = useCurrentPath();
@@ -32,17 +34,27 @@ export function usePredictSheet() {
     const target = canOpen ? requested : { fightId: null, eventSlug };
 
     return {
-        open: ({ fightId: id, eventSlug: slug }: { fightId: number; eventSlug?: string }) => {
+        open: ({
+            fightId: id,
+            eventSlug: slug,
+            opener: from,
+        }: {
+            fightId: number;
+            eventSlug?: string;
+            opener?: FocusTarget;
+        }) => {
             if (user === null && !canGuestSignIn()) {
                 showToast({ message: SIGN_IN_UNAVAILABLE_MESSAGE });
                 return;
             }
             setEventSlug(slug ?? null);
+            setOpener(from);
             setFightId(id);
         },
         sheetProps: {
             ...target,
             returnTo,
+            returnFocusRef: opener,
             onFightChange: (id: number) => {
                 setEventSlug(target.eventSlug);
                 setFightId(id);

@@ -1,3 +1,4 @@
+import { type ComponentRef, useRef } from 'react';
 import { View } from 'react-native';
 
 import {
@@ -38,6 +39,7 @@ export function ScorecardAfter({
         winner: result?.winner ?? null,
     });
     const { target, close } = useScoreRound();
+    const scoreRef = useRef<ComponentRef<typeof View>>(null);
     const deductions = judging.data?.deductions ?? NO_DEDUCTIONS;
     const forThisFight = target !== null && target.fightId === fightId;
     const after = pickAfterCard(live, locked, roundCount);
@@ -55,7 +57,9 @@ export function ScorecardAfter({
                     judged={result?.judged ?? true}
                 />
             ) : (
-                <Button onPress={() => onScoreRound(1)}>Score This Fight</Button>
+                <Button ref={scoreRef} onPress={() => onScoreRound(1, scoreRef)}>
+                    Score This Fight
+                </Button>
             )}
             <ScoreFightSheet
                 open={forThisFight && target.isOpen}
@@ -66,6 +70,7 @@ export function ScorecardAfter({
                 fighters={fighters}
                 scoreDraft={makeScoreDraft(deductions, fighters)}
                 onClose={close}
+                returnFocusRef={scoreRef}
             />
         </View>
     );

@@ -6,17 +6,24 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 interface NewCodesDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onConfirm: () => void;
+    returnFocusRef?: FocusTarget;
 }
 
-export function NewCodesDialog({ open, onOpenChange, onConfirm }: NewCodesDialogProps) {
+export function NewCodesDialog({
+    open,
+    onOpenChange,
+    onConfirm,
+    returnFocusRef,
+}: NewCodesDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent>
+            <AlertDialogContent returnFocusRef={returnFocusRef}>
                 <AlertDialogHeader>
                     <AlertDialogTitle>Get New Backup Codes?</AlertDialogTitle>
                     <AlertDialogDescription>

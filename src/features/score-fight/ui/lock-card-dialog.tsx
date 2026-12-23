@@ -6,17 +6,24 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 interface LockCardDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onConfirm: () => void;
+    returnFocusRef?: FocusTarget;
 }
 
-export function LockCardDialog({ open, onOpenChange, onConfirm }: LockCardDialogProps) {
+export function LockCardDialog({
+    open,
+    onOpenChange,
+    onConfirm,
+    returnFocusRef,
+}: LockCardDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent variant="designed">
+            <AlertDialogContent variant="designed" returnFocusRef={returnFocusRef}>
                 <AlertDialogHeader>
                     <AlertDialogTitle>Lock This Card?</AlertDialogTitle>
                     <AlertDialogDescription>

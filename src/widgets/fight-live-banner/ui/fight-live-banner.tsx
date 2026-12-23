@@ -1,3 +1,6 @@
+import { type ComponentRef, useRef } from 'react';
+import type { View } from 'react-native';
+
 import { formatCountdown, getScoringRules } from '@/features/score-round';
 
 import { useFeature } from '@/shared/hooks/use-feature';
@@ -21,6 +24,7 @@ export function FightLiveBanner({
 }: FightLiveBannerProps) {
     const scoring = useFeature('roundScoringLive');
     const now = useNow(CLOCK_STEP_MS);
+    const bannerRef = useRef<ComponentRef<typeof View>>(null);
     const request = { fightId, roundCount: roundCount ?? 0 };
     const phase = getRoundScoringPhase({ startsAt, eventFinished, forcePhase, now });
     const { data } = useLiveRound({ ...request, phase });
@@ -34,10 +38,11 @@ export function FightLiveBanner({
 
     return (
         <LiveBannerRow
+            ref={bannerRef}
             round={data.endedRound}
             countdown={formatCountdown(data.nextRoundStartsAt, now)}
             className={className}
-            onPress={() => onScore(data.endedRound)}
+            onPress={() => onScore(data.endedRound, bannerRef)}
         />
     );
 }

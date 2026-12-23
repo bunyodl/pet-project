@@ -1,5 +1,6 @@
 import Bell from 'lucide-react-native/icons/bell';
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
+import type { View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
 import {
@@ -22,6 +23,7 @@ interface RemindMeButtonProps {
 
 export function RemindMeButton({ target, guard }: RemindMeButtonProps) {
     const [open, setOpen] = useState(false);
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
     const { reminder } = useEventReminder(target);
     const tint = useCSSVariable('--color-primary-text');
     const fill = reminder && typeof tint === 'string' ? tint : undefined;
@@ -29,6 +31,7 @@ export function RemindMeButton({ target, guard }: RemindMeButtonProps) {
     return (
         <>
             <Button
+                ref={openerRef}
                 variant={reminder ? 'ghost' : 'outline'}
                 size="xl"
                 shape="default"
@@ -39,14 +42,19 @@ export function RemindMeButton({ target, guard }: RemindMeButtonProps) {
                         ? `Reminder on, ${getLeadOption(reminder.lead).title.toLowerCase()}. Change reminder`
                         : 'Remind me about this event'
                 }
-                onPress={() => guard({ kind: 'remind' }, () => setOpen(true))}
+                onPress={() => guard({ kind: 'remind' }, () => setOpen(true), openerRef)}
             >
                 <Icon as={Bell} className="size-4.5" {...(fill ? { fill, color: fill } : {})} />
                 {reminder
                     ? `Reminder On · ${getLeadOption(reminder.lead).shortTitle}`
                     : 'Remind Me'}
             </Button>
-            <RemindSheet target={target} open={open} onOpenChange={setOpen} />
+            <RemindSheet
+                target={target}
+                open={open}
+                onOpenChange={setOpen}
+                returnFocusRef={openerRef}
+            />
         </>
     );
 }
