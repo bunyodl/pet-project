@@ -28,7 +28,7 @@ function ServerErrorEmptyState({
             tone="error"
             icon={CircleAlert}
             title="Something Went Wrong"
-            message="We could not load this right now. Try again in a moment."
+            message="This didn't load. Give it a moment, then try again."
         >
             <Button onPress={onRetry}>Try Again</Button>
             {onContactSupport ? (

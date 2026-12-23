@@ -33,7 +33,7 @@ function useOrganizationDetails(slugs: readonly string[]) {
             queryFn: async () =>
                 unwrap(
                     await getOrganizationDetails({ organizationSlug }),
-                    'Failed to fetch organization details',
+                    "We couldn't load this organization. Try again.",
                 ),
             staleTime: DETAILS_STALE_TIME_MS,
         })),
@@ -46,7 +46,7 @@ function useFallbackOrganizations(enabled: boolean) {
         queryFn: async () =>
             unwrap(
                 await getOrganizations({ limit: MAX_ORGANIZATIONS }),
-                'Failed to fetch organizations',
+                "We couldn't load organizations. Try again.",
             ).organizations,
         enabled,
     });

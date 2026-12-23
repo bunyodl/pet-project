@@ -19,11 +19,11 @@ export function ShareCardPending({ failure, onBack, onRetry }: ShareCardPendingP
                 <Banner
                     variant="error"
                     className="mt-4"
-                    title={failure === 'offline' ? "You're offline" : 'Could not load the fight'}
+                    title={failure === 'offline' ? "You're offline" : "The fight didn't load"}
                     message={
                         failure === 'offline'
                             ? 'This fight is not saved on your phone yet. Connect to load it.'
-                            : 'Something went wrong on our side. Please try again in a moment.'
+                            : "That's on our side. Give it a moment, then tap Retry."
                     }
                     action={
                         <Button variant="outline" size="sm" shape="pill" onPress={onRetry}>
