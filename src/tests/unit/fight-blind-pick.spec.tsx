@@ -36,15 +36,15 @@ describe('Fight screen blind pick', () => {
         expect(isSplitBlind({ blindPick: false, canPredict: true, picked: false })).toBe(false);
     });
 
-    it('draws the blind line in place of the community split', () => {
-        renderSplit(true);
+    it('draws the blind line in place of the community split', async () => {
+        await renderSplit(true);
 
         expect(screen.getByText(BLIND_LINE)).toBeOnTheScreen();
         expect(screen.queryByText('412 picks')).toBeNull();
     });
 
-    it('draws the community split when blind is off', () => {
-        renderSplit(false);
+    it('draws the community split when blind is off', async () => {
+        await renderSplit(false);
 
         expect(screen.getByText('412 picks')).toBeOnTheScreen();
         expect(screen.queryByText(BLIND_LINE)).toBeNull();
