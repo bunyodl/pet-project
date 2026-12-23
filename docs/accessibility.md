@@ -12,6 +12,7 @@ Scripts (run by hand): `node scripts/a11y/contrast-report.mjs` and, after `pnpm 
 - Decorative images and shapes are `aria-hidden`; information images carry `alt` or `aria-label`.
 - Toasts are `role="status"` (Android live region); form errors are `role="alert"`.
 - `announce()` (`src/shared/lib/announce.ts`) speaks a message once; the same message within `ANNOUNCE_REPEAT_MS` (1 s) is dropped. Used for "Locked in" (predict sheet) and the Home featured countdown stage changes (less than a day, less than an hour, live).
+- Story slides (Wrapped): kit `StoryTapZones` with `position` is one adjustable control ("Slide N of M"); swipe up / down (VoiceOver, TalkBack) runs Next slide / Previous slide.
 - Colour is never the only signal: results carry a `W` tag and "Your pick ✓ / ✗" (spoken as "your pick was right / wrong"), tags and status pills carry words, `TierMedal` names the tier, `FanSplit` and `ScoreRow` print the numbers and speak them in one label.
 
 ## Fixed-height places
@@ -58,11 +59,12 @@ Reanimated `withTiming` / `withSpring` and layout animations (`FadeIn`, `Keyfram
 
 | Animation | How it respects the setting |
 |---|---|
-| Kit: BottomSheet, Dialog, Popover, DropdownMenu, Switch, Progress, StoryProgress, ScreenEnter, AchievementBadge, FollowOrgPrompt, toast rise | `ReduceMotion.System` (explicit or default) |
+| Kit: BottomSheet, Dialog, Popover, DropdownMenu, Switch, Progress, ScreenEnter, AchievementBadge, FollowOrgPrompt, toast rise | `ReduceMotion.System` (explicit or default) |
+| Kit: StoryProgress | `ReduceMotion.Never`: the fill is the slide timer; the caller pauses it under reduced motion (no auto-advance) |
 | Loops: `useLoopAnimation` (PulseDot, Skeleton, Spinner, streak flames, live banner, Wrapped glow and mark) | does not start under reduced motion: a still frame |
 | Launch (`use-launch-motion.ts`) | `useReducedMotion`: draws its reduced still state |
 | Onboarding intros, Welcome scene, crowd, notifications, flash dots | `useReducedMotion`: no CSS animation, or the decoration is not drawn |
-| Wrapped slides | `StoryProgress` (`ReduceMotion.System`), loops above |
+| Wrapped slides | end state, `StoryProgress` paused (no auto-advance), loops above |
 | Unlock (confetti, rays, rise), penalty intro / recap, recap header, podium | `useReducedMotion` in each piece |
 | Events hub tab panel | 150 ms opacity cross-fade (CSS transition): kept, no movement |
 | Tab bar press fade | 100 ms opacity `withTiming`: follows the system |
@@ -90,6 +92,7 @@ Reanimated `withTiming` / `withSpring` and layout animations (`FadeIn`, `Keyfram
 | Featured event card is not one link for the screen reader | `featured-event-card.tsx` (`accessible={false}`) | Keeps the inner Predict button reachable; the title and CTA are read one by one |
 | Contrast pairs above | tokens | Token changes belong to a design decision |
 | Dynamic routes not audited on the web | `[x]` routes (event, fighter, organization) | The audit script, like smoke, has no id to open; checked by reading the code only |
+| Wrapped auto-advances while a screen reader speaks | `wrapped-player.tsx` | With Reduce Motion off, slides move on after 5 s; pausing for screen readers needs a screen-reader listener (a mount effect) |
 | Web audit not run in this pass | `scripts/a11y/audit-preview.mjs` | Fast track: the script is committed; run it after `pnpm preview:export` |
 
 ## Phone checks for the owner
@@ -98,4 +101,5 @@ Reanimated `withTiming` / `withSpring` and layout animations (`FadeIn`, `Keyfram
 2. TalkBack (Android): the same path; open a sheet and swipe: note whether the screen behind is read.
 3. Largest text (iOS Larger Accessibility Sizes, Android font size max): tab bar, bout cards, countdown, score rows, date tiles, share cards.
 4. Reduce Motion on: launch, onboarding, Unlock, Wrapped, sheets open without sliding.
+   In Wrapped with VoiceOver or TalkBack on: focus the slide area, hear "Slide 1 of N", swipe up / down to change the slide.
 5. Home featured event close to its start: hears "... starts in less than an hour" once, then "... is live now".

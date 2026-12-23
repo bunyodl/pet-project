@@ -2,14 +2,16 @@ import { useRouter } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { View } from 'react-native';
 
-import { useWrappedInvite, WRAPPED_COPY, WrappedGlow, WrappedInviteBody } from '@/features/wrapped';
-
 import { routes } from '@/shared/config/routes';
 import { track } from '@/shared/lib/analytics/analytics';
 import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
 
 import { CARD_GLOW_SIZE, DISMISS_HIT_SLOP } from '../config/home-card-config';
+import { WRAPPED_COPY } from '../config/wrapped-copy';
+import { useWrappedInvite } from '../model/hooks/use-wrapped-invite';
+import { WrappedGlow } from './wrapped-glow';
+import { WrappedInviteBody } from './wrapped-invite-body';
 
 export function WrappedHomeCard() {
     const router = useRouter();

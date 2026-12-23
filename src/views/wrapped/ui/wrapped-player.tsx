@@ -5,7 +5,8 @@ import { useWrappedPlayer, type WrappedStory } from '@/features/wrapped';
 
 import { routes } from '@/shared/config/routes';
 import { useSafeTopHeight } from '@/shared/ui/safe-top';
-import { StoryProgress, StoryTapZones } from '@/shared/ui/story-progress';
+import { StoryProgress } from '@/shared/ui/story-progress';
+import { StoryTapZones } from '@/shared/ui/story-tap-zones';
 
 import { WrappedBackground } from './wrapped-background';
 import { WrappedHeader } from './wrapped-header';
@@ -41,6 +42,7 @@ export function WrappedPlayer({ story, slide }: WrappedPlayerProps) {
                 onBack={player.back}
                 onHold={player.hold}
                 onRelease={player.release}
+                position={{ index: player.index, count: player.count }}
             >
                 {null}
             </StoryTapZones>

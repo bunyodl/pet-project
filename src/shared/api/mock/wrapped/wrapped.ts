@@ -19,10 +19,14 @@ export interface WrappedBestCall {
     underdogWins: number;
 }
 
+export type WrappedFighterGender = 'female' | 'male';
+
 export interface WrappedFighterOfTheYear {
     fighter: WrappedPerson;
+    gender: WrappedFighterGender | null;
     timesPicked: number;
     timesRight: number;
+    timesPickedAgainst: number;
     record: { wins: number; losses: number };
 }
 

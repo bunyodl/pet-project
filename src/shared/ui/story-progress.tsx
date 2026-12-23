@@ -1,11 +1,5 @@
-import { type ReactNode, useEffect, useEffectEvent, useState } from 'react';
-import { type LayoutChangeEvent, View } from 'react-native';
-import {
-    GestureDetector,
-    useExclusiveGestures,
-    useLongPressGesture,
-    useTapGesture,
-} from 'react-native-gesture-handler';
+import { useEffect, useEffectEvent } from 'react';
+import { View } from 'react-native';
 import Animated, {
     cancelAnimation,
     ReduceMotion,
@@ -17,9 +11,6 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { easing, motion } from '@/shared/config/motion';
 import { cn } from '@/shared/lib/class-names/cn';
-
-const BACK_ZONE = 0.3;
-const HOLD_MS = 250;
 
 interface StoryFillProps {
     paused: boolean;
@@ -91,53 +82,5 @@ function StoryProgress({ count, index, paused = false, onFinish, className }: St
     );
 }
 
-interface StoryTapZonesProps {
-    onNext: () => void;
-    onBack: () => void;
-    onHold: () => void;
-    onRelease: () => void;
-    children: ReactNode;
-    className?: string;
-}
-
-function StoryTapZones({
-    onNext,
-    onBack,
-    onHold,
-    onRelease,
-    children,
-    className,
-}: StoryTapZonesProps) {
-    const [width, setWidth] = useState(0);
-    const tap = useTapGesture({
-        runOnJS: true,
-        onActivate: event => {
-            if (event.x < width * BACK_ZONE) {
-                onBack();
-            } else {
-                onNext();
-            }
-        },
-    });
-    const hold = useLongPressGesture({
-        runOnJS: true,
-        minDuration: HOLD_MS,
-        onActivate: onHold,
-        onDeactivate: onRelease,
-    });
-    const gesture = useExclusiveGestures(hold, tap);
-
-    return (
-        <GestureDetector gesture={gesture}>
-            <View
-                className={className}
-                onLayout={(event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width)}
-            >
-                {children}
-            </View>
-        </GestureDetector>
-    );
-}
-
-export type { StoryProgressProps, StoryTapZonesProps };
-export { StoryProgress, StoryTapZones };
+export type { StoryProgressProps };
+export { StoryProgress };

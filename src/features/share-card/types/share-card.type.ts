@@ -53,13 +53,18 @@ export interface ShareCardDataByKind {
 
 export type ShareCardKind = keyof ShareCardDataByKind;
 
+export type CaptureKind = ShareCardKind | 'wrapped';
+
 export type ShareCardSpec = {
     [K in ShareCardKind]: { kind: K; data: ShareCardDataByKind[K] };
 }[ShareCardKind];
 
-export interface ShareImage {
+export interface ShareCapture {
     ref: RefObject<ComponentRef<typeof View> | null>;
-    card: ShareCardSpec;
     share: () => Promise<void>;
     sharing: boolean;
+}
+
+export interface ShareImage extends ShareCapture {
+    card: ShareCardSpec;
 }
