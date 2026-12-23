@@ -6,11 +6,11 @@ import { Text } from '@/shared/ui/text';
 
 import { EYEBROW_BELOW_SAFE_TOP, RISE_DELAYS_MS } from '../config/unlock-motion';
 import type { UnlockContent } from '../types/unlock-content.type';
-import { AchievementShareButton } from './achievement-share-button';
 import { Confetti } from './confetti';
 import { RayWheel } from './ray-wheel';
 import { UnlockPill } from './unlock-pill';
 import { UnlockRise } from './unlock-rise';
+import { UnlockShareButton } from './unlock-share-button';
 import { UnlockStage } from './unlock-stage';
 
 interface UnlockScreenProps {
@@ -62,18 +62,7 @@ export function UnlockScreen({ content, showShare, onContinue }: UnlockScreenPro
                 delayMs={RISE_DELAYS_MS.footer}
                 className="pb-safe-offset-10 mt-auto w-full gap-2.5 px-5"
             >
-                {content && showShare ? (
-                    content.stage.kind === 'achievement' ? (
-                        <AchievementShareButton
-                            achievement={content.stage.achievement}
-                            label={content.share}
-                        />
-                    ) : (
-                        <Button variant="white" size="cta">
-                            {content.share}
-                        </Button>
-                    )
-                ) : null}
+                {content && showShare ? <UnlockShareButton content={content} /> : null}
                 <Button
                     variant="text"
                     className="h-12"

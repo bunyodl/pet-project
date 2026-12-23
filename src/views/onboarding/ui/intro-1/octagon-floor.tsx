@@ -1,23 +1,20 @@
 import Animated from 'react-native-reanimated';
-import Svg, { Circle, Polygon } from 'react-native-svg';
+import Svg, { Circle } from 'react-native-svg';
 
 import {
-    DASH_LENGTH,
     FADE_RADIUS,
     FLOOR_BOX,
     FLOOR_PERSPECTIVE,
     FLOOR_TILT,
     FLOOR_VIEWBOX,
-    INNER_OCTAGON,
-    OUTER_OCTAGON,
     RING_CENTER,
-    RING_RADIUS,
 } from '@/views/onboarding/config/intro-1/intro-1-motion';
-import { BRAND_BLUE, WHITE } from '@/views/onboarding/config/shared/onboarding-style';
+import { WHITE } from '@/views/onboarding/config/shared/onboarding-style';
 import { useOctagonFloor } from '@/views/onboarding/model/hooks/use-octagon-floor';
+import { FloorOctagons } from '@/views/onboarding/ui/intro-1/floor-octagons';
+import { FloorRipples } from '@/views/onboarding/ui/intro-1/floor-ripples';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-const AnimatedPolygon = Animated.createAnimatedComponent(Polygon);
 
 const FLOOR_TRANSFORM = [{ perspective: FLOOR_PERSPECTIVE }, { rotateX: FLOOR_TILT }];
 
@@ -36,36 +33,11 @@ export function OctagonFloor() {
             }}
         >
             <Svg width={FLOOR_BOX} height={FLOOR_BOX} viewBox={FLOOR_VIEWBOX} fill="none">
-                <AnimatedCircle
-                    cx={RING_CENTER.x}
-                    cy={RING_CENTER.y}
-                    r={RING_RADIUS}
-                    stroke={BRAND_BLUE}
-                    animatedProps={blueRippleProps}
+                <FloorRipples
+                    blueRippleProps={blueRippleProps}
+                    whiteRippleProps={whiteRippleProps}
                 />
-                <AnimatedCircle
-                    cx={RING_CENTER.x}
-                    cy={RING_CENTER.y}
-                    r={RING_RADIUS}
-                    stroke={WHITE}
-                    strokeOpacity={0.5}
-                    animatedProps={whiteRippleProps}
-                />
-                <AnimatedPolygon
-                    points={OUTER_OCTAGON}
-                    stroke={WHITE}
-                    strokeOpacity={0.85}
-                    strokeWidth={3}
-                    strokeDasharray={DASH_LENGTH}
-                    animatedProps={outerProps}
-                />
-                <AnimatedPolygon
-                    points={INNER_OCTAGON}
-                    stroke={BRAND_BLUE}
-                    strokeWidth={2}
-                    strokeDasharray={DASH_LENGTH}
-                    animatedProps={innerProps}
-                />
+                <FloorOctagons outerProps={outerProps} innerProps={innerProps} />
                 <AnimatedCircle
                     cx={RING_CENTER.x}
                     cy={RING_CENTER.y}

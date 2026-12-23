@@ -27,56 +27,57 @@ function isTypeFile(file) {
     return /\.type\.ts$/.test(file) || file.includes('/api/contracts/');
 }
 
-function offencesOfBlock(file, block) {
-    const found = [];
-    const at = (rule, line, text) => found.push({ rule, line, text });
-    const first = block.lines[0];
-    const text = block.lines.map(line => line.text).join(' / ');
-    const words = text.replace(/https?:\/\/\S+/g, '');
-    const here = (rule, line = block.startLine) => at(rule, line, text);
+const isBanner = line => BANNER_WORD.test(line) || (line !== '' && BANNER_RULE.test(line));
 
-    for (const { line, length } of block.physical) {
-        if (length > 120) {
-            at('line-length', line, `${length} characters: ${first?.text}`);
-        }
+const CONTENT_RULES = [
+    ['task-id', ({ text }) => /GM-\d+/.test(text)],
+    ['ruling-id', ({ text }) => /\bR\d{1,3}\b/.test(text)],
+    ['web-prod', ({ words }) => /\b(web|prod)\b|reference\/web/i.test(words)],
+    ['banner', ({ block }) => block.lines.some(({ text: line }) => isBanner(line))],
+    ['jsdoc-tag', ({ text }) => /@(param|returns?|example|deprecated)\b/.test(text)],
+    ['barrel-comment', ({ file, block }) => isBarrel(file) && !block.doc],
+    ['type-file-comment', ({ file, block }) => isTypeFile(file) && !block.license],
+    [
+        'commented-out-code',
+        ({ block }) =>
+            block.form === 'line' && block.lines.some(({ text: line }) => /[;{}]$/.test(line)),
+    ],
+];
+
+function lengthOffences(block) {
+    const first = block.lines[0];
+    return block.physical
+        .filter(({ length }) => length > 120)
+        .map(({ line, length }) => ({
+            rule: 'line-length',
+            line,
+            text: `${length} characters: ${first?.text}`,
+        }));
+}
+
+function sizeRule(block) {
+    if (block.header && block.lines.length > 2) {
+        return 'header-length';
     }
+    if (!block.header && block.lines.length > 3) {
+        return 'block-length';
+    }
+    return null;
+}
+
+function offencesOfBlock(file, block) {
+    const found = lengthOffences(block);
     if (block.directive) {
         return found;
     }
-    if (block.header && block.lines.length > 2) {
-        here('header-length');
-    } else if (!block.header && block.lines.length > 3) {
-        here('block-length');
-    }
-    if (/GM-\d+/.test(text)) {
-        here('task-id');
-    }
-    if (/\bR\d{1,3}\b/.test(text)) {
-        here('ruling-id');
-    }
-    if (/\b(web|prod)\b|reference\/web/i.test(words)) {
-        here('web-prod');
-    }
-    if (
-        block.lines.some(
-            ({ text: line }) => BANNER_WORD.test(line) || (line !== '' && BANNER_RULE.test(line)),
-        )
-    ) {
-        here('banner');
-    }
-    if (/@(param|returns?|example|deprecated)\b/.test(text)) {
-        here('jsdoc-tag');
-    }
-    if (isBarrel(file) && !block.doc) {
-        here('barrel-comment');
-    }
-    if (isTypeFile(file) && !block.license) {
-        here('type-file-comment');
-    }
-    if (block.form === 'line' && block.lines.some(({ text: line }) => /[;{}]$/.test(line))) {
-        here('commented-out-code');
-    }
-    return found;
+    const text = block.lines.map(line => line.text).join(' / ');
+    const context = { file, block, text, words: text.replace(/https?:\/\/\S+/g, '') };
+    const size = sizeRule(block);
+    const rules = [
+        ...(size ? [size] : []),
+        ...CONTENT_RULES.filter(([, breaks]) => breaks(context)).map(([rule]) => rule),
+    ];
+    return [...found, ...rules.map(rule => ({ rule, line: block.startLine, text }))];
 }
 
 /** Every rule the comment blocks of one file break: { rule, line, text }. */

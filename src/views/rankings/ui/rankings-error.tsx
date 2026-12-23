@@ -8,8 +8,8 @@ export function RankingsError({ onRetry }: { onRetry: () => void }) {
         <View className="px-4 pt-6">
             <Banner
                 variant="error"
-                title="Could not load rankings"
-                message="Something went wrong on our side. Please try again in a moment."
+                title="Rankings didn't load"
+                message="That's on our side. Give it a moment, then tap Retry."
                 action={
                     <Button variant="outline" size="sm" shape="pill" onPress={onRetry}>
                         Retry

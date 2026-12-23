@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { markNotifPrimeAsked } from '@/views/onboarding/lib/notif-prime-storage';
@@ -8,6 +8,7 @@ import { routes } from '@/shared/config/routes';
 
 export function useNotifPrimeActions() {
     const router = useRouter();
+    const { from } = useLocalSearchParams<{ from?: string }>();
     const [busy, setBusy] = useState(false);
 
     const leave = async (askSystem: boolean) => {
@@ -15,6 +16,10 @@ export function useNotifPrimeActions() {
         await markNotifPrimeAsked();
         if (askSystem) {
             await requestAlertPermission();
+        }
+        if (from !== undefined && router.canGoBack()) {
+            router.back();
+            return;
         }
         router.replace(routes.home);
     };

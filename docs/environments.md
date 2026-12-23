@@ -20,8 +20,9 @@ the app reads at run time. Settings and their validation: `docs/environment.md`.
 | Feature sources | `api`, `mock` or `off` | `api` or `off` | `api` or `off` |
 
 All three share the plugins in `app.json` (`expo-router`, `expo-splash-screen`, `expo-secure-store`,
-`expo-build-properties`, `expo-notifications`, `expo-local-authentication`, `expo-image-picker`), Sign in with Apple
-(`ios.usesAppleSignIn`), `runtimeVersion: appVersion` and the update URL of the EAS project in `app.json`. The Sentry
+`expo-build-properties`, `expo-notifications`, `expo-localization`, `expo-local-authentication`, `expo-image-picker`),
+Sign in with Apple
+(`ios.usesAppleSignIn`), `runtimeVersion: fingerprint` and the update URL of the EAS project in `app.json`. The Sentry
 plugin is added only when `EXPO_PUBLIC_SENTRY_DSN` is set (`docs/crash-reporting.md`).
 
 ## Running a variant locally

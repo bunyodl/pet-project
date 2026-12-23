@@ -24,7 +24,7 @@ export function useGetOrganizationEvents(
         queryFn: async () => {
             const response = await getOrganizationEvents(params);
 
-            return unwrap(response, 'Failed to fetch organization events');
+            return unwrap(response, "We couldn't load this organization's events. Try again.");
         },
         enabled: (options?.enabled ?? true) && Boolean(params.organizationSlug),
         staleTime: STALE_TIME_MS,

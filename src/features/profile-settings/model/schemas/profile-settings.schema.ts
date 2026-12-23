@@ -30,19 +30,19 @@ export const profileSettingsSchema = z.object({
     name: z
         .string()
         .trim()
-        .min(1, 'Display name is required')
-        .max(NAME_MAX_LENGTH, `Display name must be ${NAME_MAX_LENGTH} characters or fewer`),
+        .min(1, 'Add a display name so people know who you are')
+        .max(NAME_MAX_LENGTH, `Keep it to ${NAME_MAX_LENGTH} characters or fewer`),
     username: usernameSchema,
     city: z.string().trim().max(CITY_MAX_LENGTH),
     bio: z.string().max(BIO_MAX_LENGTH),
     avatar: z
         .custom<PickedAvatar>(isPickedAvatar, {
-            message: 'Please upload a valid file',
+            message: "That file didn't work. Pick another photo",
         })
         .nullable()
         .optional()
         .refine(file => !file || file.size <= MAX_AVATAR_SIZE_BYTES, {
-            message: 'Profile picture must be 5MB or less',
+            message: 'Pick a photo of 5MB or less',
         })
         .refine(file => !file || isAllowedAvatarFile(file), {
             message: ALLOWED_AVATAR_FORMATS_ERROR_MESSAGE,

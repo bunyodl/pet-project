@@ -13,6 +13,18 @@ import { VerifyingSkeleton } from './verifying-skeleton';
 const FADE_IN = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
 const FADE_OUT = FadeOut.duration(motion.fast).reduceMotion(ReduceMotion.System);
 
+type FlowView = 'inbox' | 'verifying' | 'verified';
+
+function flowView(hasToken: boolean, verify: { isPending: boolean; isSuccess: boolean }): FlowView {
+    if (!hasToken) {
+        return 'inbox';
+    }
+    if (verify.isPending) {
+        return 'verifying';
+    }
+    return verify.isSuccess ? 'verified' : 'inbox';
+}
+
 interface VerifyEmailFlowProps {
     token?: string;
     error?: string;
@@ -24,13 +36,7 @@ export function VerifyEmailFlow({ token, error, email }: VerifyEmailFlowProps) {
     const { data: user } = useGetCurrentUser();
 
     const rejected = Boolean(error) || verify.isError;
-    const view = !token
-        ? 'inbox'
-        : verify.isPending
-          ? 'verifying'
-          : verify.isSuccess
-            ? 'verified'
-            : 'inbox';
+    const view = flowView(Boolean(token), verify);
 
     return (
         <Animated.View

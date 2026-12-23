@@ -183,16 +183,6 @@
                 "scripts/**"
             ],
             "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
-        },
-        {
-            "includes": ["**"],
-            "linter": {
-                "rules": {
-                    "complexity": { "noExcessiveLinesPerFunction": "off", "useMaxParams": "off", "noExcessiveCognitiveComplexity": "off" },
-                    "style": { "noNestedTernary": "off", "noDefaultExport": "off", "noProcessEnv": "off" },
-                    "nursery": { "useExplicitType": "off" }
-                }
-            }
         }
     ]
 }

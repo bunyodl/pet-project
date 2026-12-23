@@ -1,21 +1,18 @@
 import { FlashList } from '@shopify/flash-list';
-import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { RefreshControl, View } from 'react-native';
 
 import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
 import { usePredictionSettings } from '@/features/prediction-settings';
 
-import { routes } from '@/shared/config/routes';
 import { useListEndReached } from '@/shared/hooks/use-list-end-reached';
-import { Spinner } from '@/shared/ui/spinner';
 
 import { NO_MORE_PAGES } from '../config/picks-config';
 import { useMyPicks } from '../model/hooks/use-my-picks';
-import { PickRow } from './pick-row';
 import { PicksEmpty } from './picks-empty';
+import { PicksFooter } from './picks-footer';
+import { PicksListRow } from './picks-list-row';
 import { PicksTabs } from './picks-tabs';
-import { ScorecardRow } from './scorecard-row';
 
 interface MyPredictionsPicksProps {
     header: ReactNode;
@@ -23,7 +20,6 @@ interface MyPredictionsPicksProps {
 }
 
 export function MyPredictionsPicks({ header, refetchHeader }: MyPredictionsPicksProps) {
-    const router = useRouter();
     const picks = useMyPicks(refetchHeader);
     const predictSheet = usePredictSheet();
     const { settings } = usePredictionSettings();
@@ -43,33 +39,12 @@ export function MyPredictionsPicks({ header, refetchHeader }: MyPredictionsPicks
                     </View>
                 }
                 renderItem={({ item }) => (
-                    <View className="px-4">
-                        {item.kind === 'card' ? (
-                            <ScorecardRow card={item.card} eventName={item.eventName} />
-                        ) : (
-                            <PickRow
-                                row={item.row}
-                                onPress={() =>
-                                    picks.tab === 'active'
-                                        ? predictSheet.open({
-                                              fightId: item.row.fightId,
-                                          })
-                                        : router.push(routes.fight(String(item.row.fightId)))
-                                }
-                            />
-                        )}
-                    </View>
+                    <PicksListRow item={item} tab={picks.tab} onPredict={predictSheet.open} />
                 )}
                 ListEmptyComponent={
                     <PicksEmpty tab={picks.tab} status={picks.status} onRetry={picks.retry} />
                 }
-                ListFooterComponent={
-                    picks.endReached?.isFetchingNextPage ? (
-                        <View className="items-center py-4">
-                            <Spinner />
-                        </View>
-                    ) : null
-                }
+                ListFooterComponent={picks.endReached?.isFetchingNextPage ? <PicksFooter /> : null}
                 {...endReached}
                 refreshControl={
                     <RefreshControl

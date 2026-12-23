@@ -34,7 +34,8 @@ export function ProfilePredictionCard() {
                         <Text numberOfLines={1} className="text-caption text-on-dark-muted">
                             {buildPredictionLine(profile, seasonRank)}
                         </Text>
-                    ) : isPending ? (
+                    ) : null}
+                    {!profile && isPending ? (
                         <Skeleton className="bg-on-dark-fill h-3.5 w-40" />
                     ) : null}
                 </View>

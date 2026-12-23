@@ -1,9 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import type { PredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings';
-import { defaultPredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings-data';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
+import { defaultPredictionSettings } from '../../config/default-prediction-settings';
+import type { PredictionSettings } from '../../types/prediction-settings.type';
 import { readPredictionSettings, writePredictionSettings } from '../prediction-settings-storage';
 import { predictionSettingsKeys } from '../query-keys';
 

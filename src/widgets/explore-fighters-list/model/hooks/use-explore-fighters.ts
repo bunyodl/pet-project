@@ -11,6 +11,15 @@ import { sortFollowedFirst } from '../../lib/sort-followed-first';
 import { toFighterItem } from '../../lib/to-fighter-item';
 import { useFightersQuery } from './use-fighters-query';
 
+type FightersQuery = ReturnType<typeof useFightersQuery>;
+
+function loadErrorMessage(query: FightersQuery): string | null {
+    if (query.fighters.length > 0) {
+        return null;
+    }
+    return query.error || query.waitsOffline ? LOAD_ERROR_MESSAGE : null;
+}
+
 export function useExploreFighters(pickedClass: string) {
     const [frozenFollowed, setFrozenFollowed] = useState<Set<string> | null>(null);
     const query = useFightersQuery();
@@ -31,12 +40,8 @@ export function useExploreFighters(pickedClass: string) {
     const toggleMostFollowed = () =>
         setFrozenFollowed(current => (current ? null : new Set(followed.map(item => item.slug))));
 
-    let errorMessage: string | null = null;
-    if (query.fighters.length === 0) {
-        if (query.error || query.waitsOffline) {
-            errorMessage = LOAD_ERROR_MESSAGE;
-        }
-    }
+    const { total } = query;
+    const shownClass = filtering ? weightClass : null;
 
     return {
         items,
@@ -46,15 +51,11 @@ export function useExploreFighters(pickedClass: string) {
         weightClass,
         filtering,
         summary:
-            query.total === null
+            total === null
                 ? null
-                : buildSummary({
-                      weightClass: filtering ? weightClass : null,
-                      shown: items.length,
-                      total: query.total,
-                  }),
+                : buildSummary({ weightClass: shownClass, shown: items.length, total }),
         isLoading: query.isLoading && query.fighters.length === 0,
-        errorMessage,
+        errorMessage: loadErrorMessage(query),
         hasNextPage: query.hasNextPage,
         isFetchingNextPage: query.isFetchingNextPage,
         fetchNextPage: query.fetchNextPage,

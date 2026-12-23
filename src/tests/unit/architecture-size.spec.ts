@@ -58,6 +58,8 @@ describe('architecture size', () => {
         ['kit', KIT_MAX_LINES, (file: string) => file.startsWith('src/shared/ui/')],
     ] as const)('%s stay within the line limit', (section, limit, inScope) => {
         const counts = over(checked.filter(inScope), limit);
-        expect(countProblems(counts, allowed[section], FIXES[section], LIST_FILE)).toEqual([]);
+        expect(
+            countProblems(counts, allowed[section], { fix: FIXES[section], listFile: LIST_FILE }),
+        ).toEqual([]);
     });
 });

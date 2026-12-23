@@ -10,9 +10,8 @@ import {
 
 export const AVATAR_MAX_DIMENSION = 1024;
 
-const PROCESS_ERROR_MESSAGE = 'Could not process this photo. Try JPG or PNG.';
-const TOO_LARGE_ERROR_MESSAGE =
-    'Cropped image must be 5MB or less. Try a smaller crop area or another image.';
+const PROCESS_ERROR_MESSAGE = "We couldn't use that photo. Try a JPG or PNG.";
+const TOO_LARGE_ERROR_MESSAGE = 'That crop is over 5MB. Crop a smaller area or pick another photo.';
 
 interface PickedAsset {
     uri: string;
@@ -21,9 +20,15 @@ interface PickedAsset {
     width: number;
 }
 
+function base64Padding(base64: string): number {
+    if (base64.endsWith('==')) {
+        return 2;
+    }
+    return base64.endsWith('=') ? 1 : 0;
+}
+
 export function getBase64ByteLength(base64: string): number {
-    const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
-    return (base64.length * 3) / 4 - padding;
+    return (base64.length * 3) / 4 - base64Padding(base64);
 }
 
 async function exportPng(asset: PickedAsset) {

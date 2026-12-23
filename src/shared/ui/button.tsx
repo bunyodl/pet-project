@@ -58,6 +58,7 @@ const buttonVariants = cva('shrink-0 flex-row items-center justify-center gap-2'
             disabled: true,
             className: 'opacity-50',
         },
+        { variant: 'white', size: 'sm', shape: 'pill', className: 'h-9 px-3.5' },
         { size: 'sm', hasIcon: true, className: 'px-2.5' },
         { size: 'lg', hasIcon: true, className: 'px-4' },
         { size: 'xl', hasIcon: true, className: 'px-4' },
@@ -90,6 +91,7 @@ const buttonTextVariants = cva('shrink font-medium', {
         disabled: { true: null, false: null },
     },
     compoundVariants: [
+        { variant: 'white', size: 'sm', className: 'text-body-sm text-ink font-semibold' },
         {
             variant: [...KIT_VARIANTS],
             disabled: true,
@@ -100,14 +102,7 @@ const buttonTextVariants = cva('shrink font-medium', {
 });
 
 // Touch area 44pt on phones: the visible heights are 32 to 56.
-const HIT_SLOP = {
-    default: 0,
-    cta: 0,
-    sm: 6,
-    lg: 2,
-    xl: 0,
-    '2xl': 0,
-} as const;
+const HIT_SLOP = { default: 0, cta: 0, sm: 6, lg: 2, xl: 0, '2xl': 0 } as const;
 
 type ButtonProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> &
     Omit<VariantProps<typeof buttonVariants>, 'disabled'> & {

@@ -62,7 +62,7 @@ function contentLines(raw, firstLine, form) {
     return lines;
 }
 
-function toComment(range, text, source, sourceLines) {
+function toComment(range, { text, source, sourceLines }) {
     const raw = text.slice(range.pos, range.end);
     const form = range.kind === ts.SyntaxKind.SingleLineCommentTrivia ? 'line' : 'block';
     const lineOf = pos => source.getLineAndCharacterOfPosition(pos).line + 1;
@@ -124,7 +124,7 @@ export function listComments(fileName, text) {
     const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, scriptKind);
     const sourceLines = text.split('\n');
     const blocks = merge(
-        rangesOf(source, text).map(range => toComment(range, text, source, sourceLines)),
+        rangesOf(source, text).map(range => toComment(range, { text, source, sourceLines })),
     );
     const firstCodeLine = sourceLines.findIndex(line => line.trim() !== '') + 1;
     const first = blocks[0];

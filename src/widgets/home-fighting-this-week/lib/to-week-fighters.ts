@@ -10,12 +10,14 @@ import { formatWeekday } from './format-weekday';
 const FIGHT_COUNT = 2;
 const JOINER = ' · ';
 
-function toWeekFighter(
-    fightId: number,
-    card: FightFighterCardResponse,
-    other: FightFighterCardResponse,
-    when: string,
-): WeekFighter {
+interface WeekFighterInput {
+    fightId: number;
+    card: FightFighterCardResponse;
+    other: FightFighterCardResponse;
+    when: string;
+}
+
+function toWeekFighter({ fightId, card, other, when }: WeekFighterInput): WeekFighter {
     return {
         key: `${fightId}-${card.id}`,
         slug: card.slug,
@@ -31,8 +33,8 @@ function toPair(fight: FightDetailsResponse, when: string): WeekFighter[] {
     const { id, fighter1Card, fighter2Card } = fight;
 
     return [
-        toWeekFighter(id, fighter1Card, fighter2Card, when),
-        toWeekFighter(id, fighter2Card, fighter1Card, when),
+        toWeekFighter({ fightId: id, card: fighter1Card, other: fighter2Card, when }),
+        toWeekFighter({ fightId: id, card: fighter2Card, other: fighter1Card, when }),
     ];
 }
 

@@ -4,11 +4,15 @@ export function loadJson<T>(file: string): T {
     return JSON.parse(read(file)) as T;
 }
 
+export interface ProblemText {
+    fix: string;
+    listFile: string;
+}
+
 export function listProblems(
     found: string[],
     allowed: string[],
-    fix: string,
-    listFile: string,
+    { fix, listFile }: ProblemText,
 ): string[] {
     const added = found.filter(file => !allowed.includes(file)).map(file => `${file}: ${fix}`);
     const stale = allowed
@@ -20,8 +24,7 @@ export function listProblems(
 export function countProblems(
     found: Record<string, number>,
     allowed: Record<string, number>,
-    fix: string,
-    listFile: string,
+    { fix, listFile }: ProblemText,
 ): string[] {
     const added = Object.entries(found)
         .filter(([file, count]) => count > (allowed[file] ?? 0))

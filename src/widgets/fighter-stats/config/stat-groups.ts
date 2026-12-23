@@ -47,10 +47,10 @@ export const STAT_GROUPS: readonly {
     },
 ];
 
-const WIN_SUBMISSION_FILL = 'bg-[oklch(0.6_0.15_263)]';
-const WIN_DECISION_FILL = 'bg-[oklch(0.8_0.08_263)]';
-const LOSS_SUBMISSION_FILL = 'bg-[oklch(0.62_0.17_29)]';
-const LOSS_DECISION_FILL = 'bg-[oklch(0.8_0.08_29)]';
+const WIN_SUBMISSION_FILL = 'bg-method-win-submission';
+const WIN_DECISION_FILL = 'bg-method-win-decision';
+const LOSS_SUBMISSION_FILL = 'bg-method-loss-submission';
+const LOSS_DECISION_FILL = 'bg-method-loss-decision';
 
 export const END_METHODS = [
     {

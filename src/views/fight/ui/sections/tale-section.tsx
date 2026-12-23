@@ -9,7 +9,10 @@ export function TaleSection({ data }: { data: FightScreenData }) {
     return (
         <View className="mx-4 mt-6">
             <FightTaleOfTheTape
-                fighters={[toTapeFighter(data.fight.fighter1), toTapeFighter(data.fight.fighter2)]}
+                fighters={[
+                    toTapeFighter(data.fight.fighter1, data.ages[0]),
+                    toTapeFighter(data.fight.fighter2, data.ages[1]),
+                ]}
             />
         </View>
     );

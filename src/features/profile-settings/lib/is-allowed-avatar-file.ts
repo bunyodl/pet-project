@@ -69,7 +69,7 @@ export function buildAvatarFormatsMessage(mimeTypes: readonly string[]) {
     return formatList(labels);
 }
 
-export const ALLOWED_AVATAR_FORMATS_ERROR_MESSAGE = `Profile picture must be a valid image (${buildAvatarFormatsMessage(ALLOWED_AVATAR_MIME_TYPES)})`;
+export const ALLOWED_AVATAR_FORMATS_ERROR_MESSAGE = `Pick a photo in ${buildAvatarFormatsMessage(ALLOWED_AVATAR_MIME_TYPES)}`;
 
 const SCRIPTABLE_AVATAR_MIME_TYPES = [
     'image/svg+xml',

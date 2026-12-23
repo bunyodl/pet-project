@@ -22,9 +22,11 @@ export function ShareCardScreen({ fightId }: { fightId: number }) {
         return <NotFoundView />;
     }
 
+    const offline = fetchStatus === 'paused' ? 'offline' : null;
+
     return (
         <ShareCardPending
-            failure={error ? 'error' : fetchStatus === 'paused' ? 'offline' : null}
+            failure={error ? 'error' : offline}
             onBack={onBack}
             onRetry={() => void refetch()}
         />

@@ -1,22 +1,19 @@
+import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
+
 const PREDICTION_LOCK_WINDOW_MS = 60 * 60 * 1000;
 
-export function getPredictionLockDate(
-    startsAt: string | null | undefined,
-    eventTime: string | null | undefined,
-): Date | null {
-    if (!startsAt) {
-        return null;
+export interface PredictionLockSource {
+    date: string | null;
+    time: string | null;
+    startsAt: string | null;
+}
+
+export function getPredictionLockDate({ date, time, startsAt }: PredictionLockSource): Date | null {
+    const instant = time && startsAt ? Date.parse(startsAt) : Number.NaN;
+
+    if (Number.isNaN(instant)) {
+        return parseDateOnly(date);
     }
 
-    const eventStart = new Date(startsAt);
-
-    if (Number.isNaN(eventStart.getTime())) {
-        return null;
-    }
-
-    if (!eventTime) {
-        return eventStart;
-    }
-
-    return new Date(eventStart.getTime() - PREDICTION_LOCK_WINDOW_MS);
+    return new Date(instant - PREDICTION_LOCK_WINDOW_MS);
 }

@@ -29,7 +29,7 @@ export function useUnlock(kind: UnlockKind | null, eventSlug?: string) {
     const { enabled: shareOn } = useFeature('shareCards');
 
     return {
-        content: kind ? buildUnlockContent(kind, facts, achievement, topPercent) : null,
+        content: kind ? buildUnlockContent({ kind, facts, achievement, topPercent }) : null,
         shareOn,
         markSeen: () => {
             if (levelMoment && scope && current) {

@@ -1,16 +1,16 @@
 import { Share } from 'lucide-react-native';
 import { ScrollView, View } from 'react-native';
 
-import { useShareImage } from '@/features/share-card';
+import { useShareCapture } from '@/features/share-card';
 import { useWrappedShareOptions, WrappedSharePreview, type WrappedStory } from '@/features/wrapped';
 
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
+import { PinnedLayer } from '@/shared/ui/pinned-back';
 import { ScreenHeader } from '@/shared/ui/screen-header';
 import { Text } from '@/shared/ui/text';
 
 import { WRAPPED_SHARE_SCREEN_COPY as COPY } from '../config/wrapped-share-screen';
-import { toCaptureData } from '../lib/to-capture-data';
 import { useBackToYear } from '../model/hooks/use-back-to-year';
 import { BackgroundPicker } from './background-picker';
 import { StatSwitches } from './stat-switches';
@@ -19,10 +19,10 @@ import { WrappedShareCapture } from './wrapped-share-capture';
 export function WrappedShareScreen({ story }: { story: WrappedStory }) {
     const back = useBackToYear();
     const { options, setBackground, setShown } = useWrappedShareOptions();
-    const image = useShareImage('recap', toCaptureData(story));
+    const image = useShareCapture('wrapped');
 
     return (
-        <View className="bg-background flex-1">
+        <PinnedLayer className="bg-background">
             <ScrollView contentContainerClassName="pb-safe-offset-8.5">
                 <ScreenHeader step={COPY.step} onBack={back} className="px-4" />
                 <View className="gap-4.5 px-5 pt-3">
@@ -62,6 +62,6 @@ export function WrappedShareScreen({ story }: { story: WrappedStory }) {
                 </View>
             </ScrollView>
             <WrappedShareCapture captureRef={image.ref} story={story} options={options} />
-        </View>
+        </PinnedLayer>
     );
 }

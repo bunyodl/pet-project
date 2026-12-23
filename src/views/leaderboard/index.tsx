@@ -25,6 +25,11 @@ export function LeaderboardView() {
     const query = useLeaderboard(board);
     const { refreshing, onRefresh } = usePullToRefresh(query.refetch);
     const meBar = useMeBar(board, query.data?.standing);
+    const fallback = query.isError ? (
+        <LeaderboardError onRetry={query.refetch} />
+    ) : (
+        <LeaderboardSkeleton />
+    );
 
     return (
         <ScreenEnter>
@@ -44,10 +49,8 @@ export function LeaderboardView() {
                             />
                         }
                     />
-                ) : query.isError ? (
-                    <LeaderboardError onRetry={query.refetch} />
                 ) : (
-                    <LeaderboardSkeleton />
+                    fallback
                 )}
             </View>
             {meBar.content ? (

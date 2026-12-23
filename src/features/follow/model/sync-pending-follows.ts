@@ -1,6 +1,7 @@
 import { onlineManager } from '@tanstack/react-query';
 
 import { sendFollowChanges } from '@/shared/api/mock/follow/get-follow';
+import { reportError } from '@/shared/lib/error-reporter';
 import { showToast } from '@/shared/ui/show-toast';
 
 import { pendingChanges, settle } from '../lib/settle-pending';
@@ -20,7 +21,8 @@ export async function loadFollowState(userId: string): Promise<FollowState> {
     const sent = pendingChanges(state);
     try {
         await sendFollowChanges(sent);
-    } catch {
+    } catch (error) {
+        reportError(error);
         return state;
     }
     const { state: settled, count } = settle(await readFollowState(userId), sent);

@@ -1,6 +1,7 @@
-import type { PredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings';
-import { defaultPredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings-data';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
+
+import { defaultPredictionSettings } from '../config/default-prediction-settings';
+import type { PredictionSettings } from '../types/prediction-settings.type';
 
 function storageKey(scope: string): string {
     return `greyball.prediction-settings.${scope}`;

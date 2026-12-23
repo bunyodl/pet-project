@@ -20,6 +20,7 @@ export function isPickingClosed({ event, fight, now }: IsPickingClosedParams): b
         isPredictionsLocked({
             startsAt: event.startsAt,
             eventTime: event.time,
+            eventDate: event.date,
             now: new Date(now),
         })
     );

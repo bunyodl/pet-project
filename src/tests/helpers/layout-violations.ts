@@ -85,6 +85,85 @@ function hookLocationOk(file: string, rel: string, inSlice: boolean) {
     return inSlice && rel.startsWith('model/hooks/');
 }
 
+interface FileFacts {
+    file: string;
+    root?: string;
+    rel: string;
+    name: string;
+    text: string;
+    isHookFile: boolean;
+    inLib: boolean;
+}
+
+function factsOf(file: string, roots: string[]): FileFacts {
+    const { root, rel } = inPlace(file, roots);
+    const name = baseName(file);
+    return {
+        file,
+        root,
+        rel,
+        name,
+        text: read(file),
+        isHookFile: /^use-/.test(name) && !isSpec(file),
+        inLib: root ? rel.startsWith('lib/') : file.startsWith('src/shared/lib/'),
+    };
+}
+
+function nameCaseBroken({ file, name }: FileFacts): boolean {
+    if (!file.startsWith('src/') || NAME_EXEMPT.some(re => re.test(file))) {
+        return false;
+    }
+    const folders = file.split('/').slice(1, -1);
+    return !KEBAB_FILE.test(name) || !folders.every(folder => KEBAB_FOLDER.test(folder));
+}
+
+const FILE_RULES: Array<[LayoutRule, (facts: FileFacts) => boolean]> = [
+    [
+        'hook-location',
+        ({ file, rel, root, isHookFile }) =>
+            isHookFile &&
+            !file.startsWith('src/tests/') &&
+            !file.startsWith('app/') &&
+            !hookLocationOk(file, rel, root !== undefined),
+    ],
+    ['lib-tsx', ({ inLib, name }) => inLib && name.endsWith('.tsx')],
+    ['lib-hook-import', ({ inLib, isHookFile, text }) => inLib && !isHookFile && importsHook(text)],
+    [
+        'type-location',
+        ({ root, rel, name }) =>
+            root !== undefined &&
+            (/\.type\.tsx?$/.test(name) || /^model\/types(\/|\.ts)/.test(rel)) &&
+            !rel.startsWith('types/'),
+    ],
+    [
+        'contract-location',
+        ({ name, rel }) => /\.contract\.ts$/.test(name) && !/(^|\/)api\/contracts\//.test(rel),
+    ],
+    ['name-case', nameCaseBroken],
+    [
+        'hook-export',
+        ({ isHookFile, text }) =>
+            isHookFile && !/export\s+(async\s+)?(function|const)\s+use[A-Z]/.test(text),
+    ],
+    [
+        'type-only',
+        ({ name, text }) =>
+            /\.type\.ts$/.test(name) &&
+            /^export\s+(declare\s+)?(const|let|var|function|class|enum)\b/m.test(text),
+    ],
+];
+
+function folderEntries({ file, root }: FileFacts): Array<[LayoutRule, string]> {
+    const entries: Array<[LayoutRule, string]> = root
+        ? segmentEntries(file, root).map(entry => ['segment', entry])
+        : [];
+    const sharedEntry = /^src\/shared\/([^/]+)/.exec(file)?.[1];
+    if (sharedEntry && !SHARED_TOP_LEVEL.includes(sharedEntry)) {
+        entries.push(['shared-top-level', `src/shared/${sharedEntry}`]);
+    }
+    return entries;
+}
+
 export function findLayoutViolations(): Found {
     const files = sourceFiles.filter(file => !file.endsWith('.d.ts'));
     const roots = findSliceRoots(files);
@@ -92,57 +171,14 @@ export function findLayoutViolations(): Found {
         Object.keys(LAYOUT_FIXES).map(rule => [rule, new Set<string>()]),
     ) as Record<LayoutRule, Set<string>>;
     for (const file of files) {
-        const { root, rel } = inPlace(file, roots);
-        const name = baseName(file);
-        const text = read(file);
-        const isTest = file.startsWith('src/tests/');
-        if (root) {
-            for (const entry of segmentEntries(file, root)) {
-                found.segment.add(entry);
+        const facts = factsOf(file, roots);
+        for (const [rule, entry] of folderEntries(facts)) {
+            found[rule].add(entry);
+        }
+        for (const [rule, breaks] of FILE_RULES) {
+            if (breaks(facts)) {
+                found[rule].add(file);
             }
-        }
-        const sharedEntry = /^src\/shared\/([^/]+)/.exec(file)?.[1];
-        if (sharedEntry && !SHARED_TOP_LEVEL.includes(sharedEntry)) {
-            found['shared-top-level'].add(`src/shared/${sharedEntry}`);
-        }
-        const isHookFile = /^use-/.test(name) && !isSpec(file);
-        if (
-            isHookFile &&
-            !isTest &&
-            !file.startsWith('app/') &&
-            !hookLocationOk(file, rel, root !== undefined)
-        ) {
-            found['hook-location'].add(file);
-        }
-        const inLib = root ? rel.startsWith('lib/') : file.startsWith('src/shared/lib/');
-        if (inLib && name.endsWith('.tsx')) {
-            found['lib-tsx'].add(file);
-        }
-        if (inLib && !isHookFile && importsHook(text)) {
-            found['lib-hook-import'].add(file);
-        }
-        const isTypeFile = /\.type\.tsx?$/.test(name) || /^model\/types(\/|\.ts)/.test(rel);
-        if (root && isTypeFile && !rel.startsWith('types/')) {
-            found['type-location'].add(file);
-        }
-        if (/\.contract\.ts$/.test(name) && !/(^|\/)api\/contracts\//.test(rel)) {
-            found['contract-location'].add(file);
-        }
-        const nameChecked = file.startsWith('src/') && !NAME_EXEMPT.some(re => re.test(file));
-        if (nameChecked) {
-            const folders = file.split('/').slice(1, -1);
-            if (!KEBAB_FILE.test(name) || !folders.every(f => KEBAB_FOLDER.test(f))) {
-                found['name-case'].add(file);
-            }
-        }
-        if (isHookFile && !/export\s+(async\s+)?(function|const)\s+use[A-Z]/.test(text)) {
-            found['hook-export'].add(file);
-        }
-        if (
-            /\.type\.ts$/.test(name) &&
-            /^export\s+(declare\s+)?(const|let|var|function|class|enum)\b/m.test(text)
-        ) {
-            found['type-only'].add(file);
         }
     }
     return Object.fromEntries(

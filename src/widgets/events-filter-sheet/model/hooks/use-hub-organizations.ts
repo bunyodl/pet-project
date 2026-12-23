@@ -12,7 +12,7 @@ export function useHubOrganizations() {
         queryFn: async () =>
             unwrap(
                 await getOrganizations({ limit: ORGANIZATION_LIMIT }),
-                'Failed to fetch organizations',
+                "We couldn't load organizations. Try again.",
             ).organizations,
     });
 }

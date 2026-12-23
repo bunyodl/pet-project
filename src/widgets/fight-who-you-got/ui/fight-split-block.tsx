@@ -20,7 +20,7 @@ export function FightSplitBlock({ fighterNames, split, status, onRetry }: FightS
         return (
             <Banner
                 variant="error"
-                message="Fan picks could not be loaded."
+                message="We couldn't load the fan picks. Try again."
                 action={
                     <Pill size="sm" variant="outline" onPress={onRetry}>
                         Try Again

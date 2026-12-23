@@ -27,7 +27,7 @@ const stagePublicConfig = {
         'expo-notifications',
         ['expo-local-authentication', { faceIDPermission: 'Face ID' }],
     ],
-    runtimeVersion: { policy: 'appVersion' },
+    runtimeVersion: { policy: 'fingerprint' },
     updates: { url: 'https://u.expo.dev/project-id' },
 };
 

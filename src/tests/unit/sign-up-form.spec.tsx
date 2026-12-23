@@ -72,7 +72,7 @@ describe('SignUpForm', () => {
         await fill('abcde12');
         await agreeAndSubmit();
 
-        expect(await screen.findByText('Password must be at least 8 characters')).toBeTruthy();
+        expect(await screen.findByText('Use at least 8 characters')).toBeTruthy();
         expect(api.callsTo('POST', SIGN_UP)).toHaveLength(0);
 
         await fireEvent.changeText(screen.getByLabelText('Password'), 'abcdef12');

@@ -5,7 +5,9 @@ import type { APIResponse } from '@/shared/types/api-response';
 
 import type { GetUserEventPredictionResponse } from './contracts/get-user-event-prediction.contract';
 
-export async function getUserEventPrediction(eventSlug: string) {
+export async function getUserEventPrediction(
+    eventSlug: string,
+): Promise<GetUserEventPredictionResponse> {
     const response = await authenticatedApiClient<APIResponse<GetUserEventPredictionResponse>>(
         `/predictions/event/${encodePathSegment(eventSlug)}/me`,
         {
@@ -13,5 +15,5 @@ export async function getUserEventPrediction(eventSlug: string) {
         },
     );
 
-    return unwrap(response, 'Failed to fetch user event predictions');
+    return unwrap(response, "We couldn't load your picks for this event. Try again.");
 }

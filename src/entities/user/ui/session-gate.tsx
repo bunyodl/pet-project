@@ -31,7 +31,7 @@ export function SessionGate({ children, required, fallback = null }: SessionGate
 
     return (
         <View className="flex-col items-center gap-4 py-24">
-            <Text className="text-center">We couldn't check your session. Please try again.</Text>
+            <Text className="text-center">We couldn't check if you're signed in. Try again.</Text>
             <Button onPress={retry}>Try again</Button>
         </View>
     );

@@ -7,11 +7,13 @@ import type {
     CreatePredictionResponse,
 } from './contracts/create-prediction.contract';
 
-export async function createPrediction(body: CreatePredictionRequest) {
+export async function createPrediction(
+    body: CreatePredictionRequest,
+): Promise<CreatePredictionResponse> {
     const response = await authenticatedApiClient<APIResponse<CreatePredictionResponse>>(
         '/predictions',
         { method: 'POST', body: JSON.stringify(body) },
     );
 
-    return unwrap(response, 'Failed to create prediction');
+    return unwrap(response, "We couldn't save your pick. Try again.");
 }

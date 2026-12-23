@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 
+import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
@@ -27,9 +28,15 @@ export function GuestPromptCard({ onDismiss }: GuestPromptCardProps) {
                 </Text>
             </View>
             <View className="flex-row gap-2">
-                <Button size="xl" className="flex-1" onPress={() => router.push(routes.signUp())}>
-                    Create Account
-                </Button>
+                <FeatureGate name="signUp">
+                    <Button
+                        size="xl"
+                        className="flex-1"
+                        onPress={() => router.push(routes.signUp())}
+                    >
+                        Create Account
+                    </Button>
+                </FeatureGate>
                 <Button
                     variant="ghost"
                     size="xl"

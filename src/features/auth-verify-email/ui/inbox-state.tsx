@@ -39,11 +39,8 @@ export function InboxState({ email, rejected }: InboxStateProps) {
         });
     };
 
-    const notice = resend.isError
-        ? resend.error.message
-        : rejected && !resend.isSuccess
-          ? REJECTED_MESSAGE
-          : null;
+    const rejectedNotice = rejected && !resend.isSuccess ? REJECTED_MESSAGE : null;
+    const notice = resend.isError ? resend.error.message : rejectedNotice;
 
     return (
         <View className="flex-1">

@@ -23,16 +23,18 @@ import { TextClassContext } from '@/shared/ui/text';
 
 type Side = 'top' | 'bottom';
 
+interface FloatingFitInput {
+    triggerPosition: LayoutPosition | null | undefined;
+    contentLayout: LayoutRectangle | null | undefined;
+    side: Side | undefined;
+    sideOffset: number;
+}
+
 // Native only (web: Radix places the content, CSS variables size it). Keeps
 // the content between the safe area and the keyboard: its max height is the
 // room on its side, and it flips to the other side like Radix when cut short
 // there and the other side has more room.
-function useFloatingFit(
-    triggerPosition: LayoutPosition | null | undefined,
-    contentLayout: LayoutRectangle | null | undefined,
-    side: Side | undefined,
-    sideOffset: number,
-) {
+function useFloatingFit({ triggerPosition, contentLayout, side, sideOffset }: FloatingFitInput) {
     const window = useWindowDimensions();
     const safeArea = useSafeAreaInsets();
     const keyboard = useKeyboardState(state => (state.isVisible ? state.height : 0));
@@ -129,7 +131,7 @@ function PopoverContent({
     const { triggerPosition, contentLayout } = PopoverPrimitive.useRootContext() as Partial<
         ReturnType<typeof PopoverPrimitive.useRootContext>
     >;
-    const fit = useFloatingFit(triggerPosition, contentLayout, side, sideOffset);
+    const fit = useFloatingFit({ triggerPosition, contentLayout, side, sideOffset });
 
     return (
         <PopoverPrimitive.Portal hostName={portalHost}>
@@ -139,9 +141,7 @@ function PopoverContent({
                         as="Pressable"
                         entering={FadeIn.duration(200).reduceMotion(ReduceMotion.System)}
                         exiting={FadeOut.reduceMotion(ReduceMotion.System)}
-                        style={Platform.select({
-                            native: StyleSheet.absoluteFill,
-                        })}
+                        style={Platform.select({ native: StyleSheet.absoluteFill })}
                     >
                         <TextClassContext.Provider value="text-popover-foreground">
                             <PopoverPrimitive.Content

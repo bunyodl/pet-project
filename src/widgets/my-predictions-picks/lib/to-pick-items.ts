@@ -1,3 +1,5 @@
+import type { Scorecard } from '@/features/score-fight';
+
 import type { UserPicksEvent, UserPicksStatus } from '@/entities/prediction';
 
 import type { PicksListItem } from '../types/pick-row.type';
@@ -19,6 +21,7 @@ export function toPickItems(
             return {
                 kind: 'pick',
                 key: `${status}-${String(fight.id)}`,
+                eventSlug: event.slug,
                 row: {
                     key: String(fight.id),
                     fightId: fight.id,
@@ -31,6 +34,18 @@ export function toPickItems(
             };
         });
     });
+}
+
+export function toCardItems(
+    cards: readonly Scorecard[],
+    names: ReadonlyMap<number, string>,
+): PicksListItem[] {
+    return cards.map(card => ({
+        kind: 'card',
+        key: `card-${String(card.fightId)}`,
+        card,
+        eventName: names.get(card.fightId) ?? null,
+    }));
 }
 
 export function eventNamesByFight(events: readonly UserPicksEvent[]): Map<number, string> {

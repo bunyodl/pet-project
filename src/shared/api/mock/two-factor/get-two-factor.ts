@@ -43,7 +43,7 @@ export async function getTwoFactorStatus(userId: string): Promise<TwoFactorStatu
 export async function startEnrollment(email: string): Promise<TwoFactorEnrollment> {
     requireMock();
     const key = createSetupKey();
-    await writePendingSetupKey(key);
+    await writePendingSetupKey(key, email);
     return {
         setupKey: formatSetupKey(key),
         otpauthUri: buildOtpauthUri(email, key),

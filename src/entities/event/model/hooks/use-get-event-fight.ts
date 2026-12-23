@@ -12,7 +12,7 @@ export function useGetEventFight(fightId: number) {
         queryFn: async () => {
             const response = await getEventFight(fightId);
 
-            return unwrap(response, 'Failed to fetch event fight');
+            return unwrap(response, "We couldn't load this fight. Try again.");
         },
         staleTime: 1000 * 60 * 5,
         enabled: Boolean(fightId),

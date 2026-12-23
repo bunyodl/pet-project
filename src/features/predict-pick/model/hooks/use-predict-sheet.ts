@@ -13,31 +13,38 @@ function canGuestSignIn(): boolean {
 
 export function usePredictSheet() {
     const [fightId, setFightId] = useState<number | null>(null);
+    const [eventSlug, setEventSlug] = useState<string | null>(null);
     const [waitingDismissed, setWaitingDismissed] = useState(false);
     const { data: user } = useGetCurrentUser();
     const pending = usePendingPick();
     const returnTo = useCurrentPath();
     const focused = useIsFocused();
-    const waitingFightId =
-        user && pending && pending.returnTo === returnTo && focused ? pending.fightId : null;
-    const openFightId = fightId ?? (waitingDismissed ? null : waitingFightId);
+    const waiting = user && pending && pending.returnTo === returnTo && focused ? pending : null;
+    const target =
+        fightId === null && !waitingDismissed && waiting
+            ? { fightId: waiting.fightId, eventSlug: waiting.eventSlug }
+            : { fightId, eventSlug };
 
     return {
-        open: ({ fightId: id }: { fightId: number }) => {
+        open: ({ fightId: id, eventSlug: slug }: { fightId: number; eventSlug?: string }) => {
             if (user === undefined) {
                 return;
             }
             if (user === null && !canGuestSignIn()) {
                 return;
             }
+            setEventSlug(slug ?? null);
             setFightId(id);
         },
         sheetProps: {
-            fightId: openFightId,
+            ...target,
             returnTo,
-            onFightChange: setFightId,
+            onFightChange: (id: number) => {
+                setEventSlug(target.eventSlug);
+                setFightId(id);
+            },
             onClose: () => {
-                if (waitingFightId !== null) {
+                if (waiting !== null) {
                     setWaitingDismissed(true);
                 }
                 setFightId(null);

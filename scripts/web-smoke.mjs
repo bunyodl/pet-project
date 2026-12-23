@@ -133,13 +133,29 @@ try {
 console.log(`routes in Chrome (${routes.length}): ${problems.length ? 'FAILED' : 'ok'}`);
 finish();
 
-/** Opens one URL and returns the uncaught errors and console errors. */
-async function openRoute(webSocketUrl, url) {
+function openSocket(webSocketUrl) {
     const socket = new WebSocket(webSocketUrl);
-    await new Promise((resolve, reject) => {
-        socket.addEventListener('open', resolve, { once: true });
+    return new Promise((resolve, reject) => {
+        socket.addEventListener('open', () => resolve(socket), { once: true });
         socket.addEventListener('error', reject, { once: true });
     });
+}
+
+function messageError(message) {
+    if (message.method === 'Runtime.exceptionThrown') {
+        const details = message.params.exceptionDetails;
+        return (details.exception?.description ?? details.text).split('\n')[0];
+    }
+    if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
+        return message.params.args
+            .map(arg => arg.value ?? arg.description ?? '')
+            .join(' ')
+            .split('\n')[0];
+    }
+    return null;
+}
+
+function listen(socket) {
     const errors = [];
     const pending = new Map();
     let nextId = 1;
@@ -156,17 +172,9 @@ async function openRoute(webSocketUrl, url) {
             idle.add(message.params.loaderId);
             onIdle();
         }
-        if (message.method === 'Runtime.exceptionThrown') {
-            const details = message.params.exceptionDetails;
-            errors.push((details.exception?.description ?? details.text).split('\n')[0]);
-        }
-        if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
-            errors.push(
-                message.params.args
-                    .map(arg => arg.value ?? arg.description ?? '')
-                    .join(' ')
-                    .split('\n')[0],
-            );
+        const error = messageError(message);
+        if (error !== null) {
+            errors.push(error);
         }
     });
     const send = (method, params = {}) =>
@@ -175,6 +183,18 @@ async function openRoute(webSocketUrl, url) {
             pending.set(id, resolve);
             socket.send(JSON.stringify({ id, method, params }));
         });
+    const waitIdle = loaderId =>
+        new Promise(resolve => {
+            onIdle = () => idle.has(loaderId) && resolve();
+            onIdle();
+        });
+    return { errors, send, waitIdle };
+}
+
+/** Opens one URL and returns the uncaught errors and console errors. */
+async function openRoute(webSocketUrl, url) {
+    const socket = await openSocket(webSocketUrl);
+    const { errors, send, waitIdle } = listen(socket);
     await send('Page.enable');
     await send('Page.setLifecycleEventsEnabled', { enabled: true });
     await send('Runtime.enable');
@@ -186,13 +206,7 @@ async function openRoute(webSocketUrl, url) {
     });
     const { loaderId } = await send('Page.navigate', { url });
     // Single-page export: the route's code chunk loads after the page load.
-    await Promise.race([
-        new Promise(resolve => {
-            onIdle = () => idle.has(loaderId) && resolve();
-            onIdle();
-        }),
-        new Promise(resolve => setTimeout(resolve, 15_000)),
-    ]);
+    await Promise.race([waitIdle(loaderId), new Promise(resolve => setTimeout(resolve, 15_000))]);
     // Effects run after the last request.
     await new Promise(resolve => setTimeout(resolve, 2000));
     await send('Page.navigate', { url: 'about:blank' });

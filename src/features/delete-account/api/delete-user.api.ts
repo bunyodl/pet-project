@@ -1,5 +1,11 @@
 import { authPost } from '@/shared/lib/session/auth-request';
+import type { AuthResult } from '@/shared/lib/session/auth-types';
 
-export function deleteUser() {
-    return authPost<{ success: boolean; message: string }>('/delete-user', {});
+interface DeleteUserData {
+    success: boolean;
+    message: string;
+}
+
+export function deleteUser(): Promise<AuthResult<DeleteUserData>> {
+    return authPost<DeleteUserData>('/delete-user', {});
 }

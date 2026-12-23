@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import Animated, { Keyframe, ReduceMotion } from 'react-native-reanimated';
 
+import { PinnedLayer } from '@/shared/ui/pinned-back';
+
 // Fade in while rising 10 px, 250 ms; stays still when the system asks for
 // reduced motion.
 const ENTER = new Keyframe({
@@ -14,7 +16,7 @@ const ENTER = new Keyframe({
 export function ScreenEnter({ children }: { children: ReactNode }) {
     return (
         <Animated.View entering={ENTER} className="flex-1">
-            {children}
+            <PinnedLayer>{children}</PinnedLayer>
         </Animated.View>
     );
 }

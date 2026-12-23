@@ -8,6 +8,13 @@ const EMAIL_TAKEN_CODES = ['USER_ALREADY_EXISTS', 'USER_ALREADY_EXISTS_USE_ANOTH
 const EMAIL_CODES = ['INVALID_EMAIL'];
 const PASSWORD_CODES = ['PASSWORD_TOO_SHORT', 'PASSWORD_TOO_LONG', 'INVALID_PASSWORD'];
 
+const CODE_MESSAGES: Record<string, string> = {
+    INVALID_EMAIL: "That email doesn't look right",
+    PASSWORD_TOO_SHORT: 'That password is too short. Try a longer one.',
+    PASSWORD_TOO_LONG: 'That password is too long. Try a shorter one.',
+    INVALID_PASSWORD: "That password won't work. Try another one.",
+};
+
 export type SignUpErrorField = 'email' | 'password';
 
 export class SignUpError extends Error {
@@ -30,7 +37,7 @@ export function toSignUpError(error: AuthClientError): SignUpError {
         return new SignUpError(SIGN_UP_FAILED_MESSAGE);
     }
 
-    const message = getAuthErrorMessage(error, SIGN_UP_FAILED_MESSAGE);
+    const message = CODE_MESSAGES[code] ?? getAuthErrorMessage(error, SIGN_UP_FAILED_MESSAGE);
     if (EMAIL_CODES.includes(code)) {
         return new SignUpError(message, 'email');
     }

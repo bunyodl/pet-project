@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+import type { UserDetails } from '@/shared/lib/session/auth-types';
 
 export type SessionPageState = 'pending' | 'signed-in' | 'signed-out' | 'error';
 
@@ -10,15 +11,20 @@ export function useSessionPageState(): {
 } {
     const { data: currentUser, isError, refetch } = useGetCurrentUser();
 
-    const state: SessionPageState = currentUser
-        ? 'signed-in'
-        : currentUser === null
-          ? 'signed-out'
-          : isError
-            ? 'error'
-            : 'pending';
+    return { state: getSessionPageState(currentUser, isError), retry: () => void refetch() };
+}
 
-    return { state, retry: () => void refetch() };
+function getSessionPageState(
+    currentUser: UserDetails | null | undefined,
+    isError: boolean,
+): SessionPageState {
+    if (currentUser) {
+        return 'signed-in';
+    }
+    if (currentUser === null) {
+        return 'signed-out';
+    }
+    return isError ? 'error' : 'pending';
 }
 
 /**

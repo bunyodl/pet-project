@@ -35,7 +35,7 @@ export function useGetEventsInfinite(
                     limit,
                     offset,
                 }),
-                'Failed to fetch events',
+                "We couldn't load events. Try again.",
             );
 
             return { data: page.events, totalCount: page.eventCount };

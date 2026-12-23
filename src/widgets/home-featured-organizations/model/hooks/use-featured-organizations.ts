@@ -26,30 +26,38 @@ type FeaturedOrganizationsState =
     | { status: 'empty' }
     | { status: 'ready'; organizations: FeaturedOrganization[] };
 
-export function useFeaturedOrganizations(): FeaturedOrganizationsState {
-    const queryClient = useQueryClient();
-    const events = useGetEventsInfinite(EVENT_PARAMS, { initialPageSize: 10 });
-    const slugs = pickOrganizationSlugs(events.events);
-    const details = useQueries({
+function useOrganizationDetails(slugs: readonly string[]) {
+    return useQueries({
         queries: slugs.map(organizationSlug => ({
             queryKey: organizationQueryKeys.detail({ organizationSlug }),
             queryFn: async () =>
                 unwrap(
                     await getOrganizationDetails({ organizationSlug }),
-                    'Failed to fetch organization details',
+                    "We couldn't load this organization. Try again.",
                 ),
             staleTime: DETAILS_STALE_TIME_MS,
         })),
     });
-    const fallback = useQuery({
+}
+
+function useFallbackOrganizations(enabled: boolean) {
+    return useQuery({
         queryKey: FALLBACK_KEY,
         queryFn: async () =>
             unwrap(
                 await getOrganizations({ limit: MAX_ORGANIZATIONS }),
-                'Failed to fetch organizations',
+                "We couldn't load organizations. Try again.",
             ).organizations,
-        enabled: !events.isLoading && slugs.length === 0,
+        enabled,
     });
+}
+
+export function useFeaturedOrganizations(): FeaturedOrganizationsState {
+    const queryClient = useQueryClient();
+    const events = useGetEventsInfinite(EVENT_PARAMS, { initialPageSize: 10 });
+    const slugs = pickOrganizationSlugs(events.events);
+    const details = useOrganizationDetails(slugs);
+    const fallback = useFallbackOrganizations(!events.isLoading && slugs.length === 0);
 
     const retry = () => {
         void queryClient.refetchQueries({

@@ -8,7 +8,8 @@ import { HomeGuestPrompt } from '@/widgets/home-guest-prompt';
 import { HomeQuickLinks } from '@/widgets/home-quick-links';
 import { HomeRecentResults } from '@/widgets/home-recent-results';
 import { HomeUpcomingEvents } from '@/widgets/home-upcoming-events';
-import { WrappedHomeCard } from '@/widgets/wrapped-home-card';
+
+import { WrappedHomeCard } from '@/features/wrapped';
 
 import { eventQueryKeys } from '@/entities/event';
 import { organizationQueryKeys } from '@/entities/organization';
@@ -27,7 +28,7 @@ const BOTTOM_SPACE = 'h-8';
 export function HomePage() {
     const queryClient = useQueryClient();
     const { refreshing, onRefresh } = usePullToRefresh(
-        () => queryClient.refetchQueries({ queryKey: eventQueryKeys.all }),
+        () => queryClient.refetchQueries({ queryKey: eventQueryKeys.all, type: 'active' }),
         () =>
             queryClient.refetchQueries({
                 queryKey: organizationQueryKeys.all,

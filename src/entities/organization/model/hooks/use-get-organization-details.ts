@@ -19,7 +19,7 @@ export function useGetOrganizationDetails(
         queryFn: async () => {
             const response = await getOrganizationDetails(params);
 
-            return unwrap(response, 'Failed to fetch organization details');
+            return unwrap(response, "We couldn't load this organization. Try again.");
         },
         enabled: Boolean(params.organizationSlug),
         staleTime: STALE_TIME_MS,

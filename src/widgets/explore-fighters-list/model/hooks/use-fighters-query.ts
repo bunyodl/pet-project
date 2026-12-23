@@ -13,7 +13,7 @@ export function useFightersQuery() {
         queryFn: async ({ pageParam }) => {
             const page = unwrap(
                 await getFighters({ limit: PAGE_SIZE, offset: pageParam }),
-                'Failed to fetch fighters',
+                "We couldn't load fighters. Try again.",
             );
             return { fighters: page.fighters, total: page.fightersCount };
         },

@@ -4,9 +4,11 @@ import { useFeature } from '@/shared/hooks/use-feature';
 import { useNow } from '@/shared/hooks/use-now';
 
 import { getFightPhase } from '../../lib/get-fight-phase';
+import { toStatsStatus } from '../../lib/to-stats-status';
 import type { FightRecord } from '../../types/fight-record.type';
-import type { FightScreenData, FightStatsStatus } from '../../types/fight-screen-data.type';
+import type { FightScreenData } from '../../types/fight-screen-data.type';
 import { useFightEvent } from './use-fight-event';
+import { useFighterAges } from './use-fighter-ages';
 
 const CLOCK_STEP_MS = 60_000;
 
@@ -17,25 +19,26 @@ export function useFightScreenData(fight: FightRecord) {
     const { event } = lookup;
     const eventSlug = event?.slug ?? '';
     const phase = getFightPhase({ fight, event, now });
+    const ages = useFighterAges(fight, now);
     const stats = useGetEventPredictionStats({
         eventSlug,
         enabled: predictionsOn && eventSlug !== '',
     });
     const picks = useGetUserEventPredictions(eventSlug, phase === 'after');
 
-    const statsStatus: FightStatsStatus = stats.isError
-        ? 'error'
-        : stats.data
-          ? 'ready'
-          : event
-            ? 'pending'
-            : lookup.status;
+    const statsStatus = toStatsStatus({
+        isError: stats.isError,
+        hasData: Boolean(stats.data),
+        hasEvent: Boolean(event),
+        lookupStatus: lookup.status,
+    });
 
     const data: FightScreenData = {
         fight,
         event,
         phase,
         now,
+        ages,
         stats: {
             summary: stats.data?.fights.find(({ fightId }) => fightId === fight.id),
             status: statsStatus,

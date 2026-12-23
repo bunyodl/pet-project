@@ -11,10 +11,10 @@ project in `app.json` (`owner`, `extra.eas.projectId`). No token goes in a file,
 - Cannot: native packages (anything added to or removed from `package.json` that has native code), config plugins,
   `app.json` / `app.config.ts` native settings (identifiers, scheme, permissions text, entitlements, splash, icons),
   the Expo SDK or React Native version. Each of these needs a new build.
-- The runtime version is `appVersion` (`app.config.ts`): a build accepts every update with the same `version`
-  (`1.0.0` today). It does not notice native changes, so publishing JavaScript that needs a native module the
-  installed build lacks crashes that build. After a native change, bump `version` in `app.json` or make a new build
-  before publishing.
+- The runtime version uses the `fingerprint` policy (`app.config.ts`): a hash of the native inputs (native packages,
+  config plugins, the resolved app config). A native change gives a new runtime version, so the installed build
+  does not get that update; make a new build for it. Publish with the same `APP_VARIANT` as the build, or the
+  fingerprint differs and no build receives the update.
 
 ## Pre-publish checklist
 

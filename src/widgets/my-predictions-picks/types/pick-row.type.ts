@@ -2,6 +2,8 @@ import type { Scorecard } from '@/features/score-fight';
 
 export type PicksTab = 'active' | 'past' | 'cards';
 
+export type PicksStatus = 'loading' | 'error' | 'offline' | 'ready';
+
 export type PickTone = 'pending' | 'win' | 'loss' | 'neutral' | 'live';
 
 export interface PickBannerData {
@@ -21,5 +23,5 @@ export interface PickRowData {
 }
 
 export type PicksListItem =
-    | { kind: 'pick'; key: string; row: PickRowData }
+    | { kind: 'pick'; key: string; eventSlug: string; row: PickRowData }
     | { kind: 'card'; key: string; card: Scorecard; eventName: string | null };

@@ -1,8 +1,8 @@
 import { type ComponentRef, useRef } from 'react';
-import { Pressable, ScrollView } from 'react-native';
+import { ScrollView } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
-import { Text } from '@/shared/ui/text';
+import { FilterChip } from '@/shared/ui/filter-chip';
 
 const GUTTER = 16;
 
@@ -27,6 +27,14 @@ function FilterChips<T extends string>({
     const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
     const shownSelected = useRef(false);
 
+    const showSelected = (x: number) => {
+        if (shownSelected.current) {
+            return;
+        }
+        shownSelected.current = true;
+        scrollRef.current?.scrollTo({ x: Math.max(0, x - GUTTER), animated: false });
+    };
+
     return (
         <ScrollView
             ref={scrollRef}
@@ -36,44 +44,15 @@ function FilterChips<T extends string>({
             className={cn('h-9 grow-0', className)}
             contentContainerClassName="gap-2 px-4"
         >
-            {options.map(option => {
-                const selected = option.value === value;
-                return (
-                    <Pressable
-                        key={option.value}
-                        role="radio"
-                        aria-checked={selected}
-                        hitSlop={{ top: 4, bottom: 4 }}
-                        onPress={() => onValueChange(option.value)}
-                        onLayout={event => {
-                            if (!selected || shownSelected.current) {
-                                return;
-                            }
-                            shownSelected.current = true;
-                            scrollRef.current?.scrollTo({
-                                x: Math.max(0, event.nativeEvent.layout.x - GUTTER),
-                                animated: false,
-                            });
-                        }}
-                        className={cn(
-                            'rounded-pill h-9 items-center justify-center border px-3.5',
-                            selected
-                                ? 'bg-foreground border-foreground'
-                                : 'border-border bg-background',
-                        )}
-                    >
-                        <Text
-                            numberOfLines={1}
-                            className={cn(
-                                'text-body-sm font-medium',
-                                selected ? 'text-on-dark' : 'text-foreground',
-                            )}
-                        >
-                            {option.label}
-                        </Text>
-                    </Pressable>
-                );
-            })}
+            {options.map(option => (
+                <FilterChip
+                    key={option.value}
+                    label={option.label}
+                    selected={option.value === value}
+                    onPress={() => onValueChange(option.value)}
+                    onSelectedLayout={showSelected}
+                />
+            ))}
         </ScrollView>
     );
 }

@@ -6,7 +6,7 @@ import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
 export const QUERY_STALE_TIME_MS = 60_000;
 export const QUERY_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
-const ACTION_FAILED_MESSAGE = 'Something went wrong. Please try again.';
+const ACTION_FAILED_MESSAGE = "That didn't go through. Try again in a moment.";
 
 declare module '@tanstack/react-query' {
     interface Register {
@@ -26,7 +26,8 @@ export function makeQueryClient(): QueryClient {
             },
         }),
         mutationCache: new MutationCache({
-            onError: (error, _variables, _onMutateResult, mutation) => {
+            onError: (...args) => {
+                const [error, , , mutation] = args;
                 if (mutation.options.onError || mutation.meta?.silentError) {
                     return;
                 }

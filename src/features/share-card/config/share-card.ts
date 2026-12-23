@@ -1,10 +1,11 @@
-import type { ShareCardKind } from '../types/share-card.type';
+import type { CaptureKind } from '../types/share-card.type';
 
-export const CARD_SIZES: Record<ShareCardKind, { width: number; height: number }> = {
+export const CARD_SIZES: Record<CaptureKind, { width: number; height: number }> = {
     'scorecard-story': { width: 360, height: 640 },
     'scorecard-post': { width: 480, height: 480 },
     recap: { width: 360, height: 640 },
     achievement: { width: 360, height: 640 },
+    wrapped: { width: 360, height: 640 },
 };
 
 export const EXPORT_WIDTH = 1080;

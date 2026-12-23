@@ -24,8 +24,8 @@ function commonCardLine(
     if (!top) {
         return fans;
     }
-    const side = sideOf(top.card);
-    const name = side === 'even' ? 'Even' : side === 'left' ? leftName : rightName;
+    const names = { even: 'Even', left: leftName, right: rightName };
+    const name = names[sideOf(top.card)];
     return `${fans} · most common card ${formatScore(top.card)} ${name} (${top.percent}%)`;
 }
 

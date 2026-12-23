@@ -103,6 +103,64 @@ function devImports(file: string): string[] {
         .map(target => `${file} imports ${target}`);
 }
 
+interface BuildExclusion {
+    mock: string;
+    feature: string;
+    devScreen: boolean;
+    devLayout: boolean;
+}
+
+const EXCLUSION_PROBE = `
+const path = require('node:path');
+const config = require(path.resolve('metro.config.js'));
+const file = name => path.resolve(name);
+const resolveTo = filePath =>
+    config.resolver.resolveRequest(
+        { originModulePath: file('src/views/home/index.ts'), resolveRequest: () => ({ type: 'sourceFile', filePath }) },
+        'probe',
+        'ios',
+    ).type;
+const blocks = name => [config.resolver.blockList ?? []].flat().some(pattern => pattern.test(file(name)));
+process.stdout.write(JSON.stringify({
+    mock: resolveTo(file('src/shared/api/mock/wrapped/wrapped-data.ts')),
+    feature: resolveTo(file('src/features/wrapped/index.ts')),
+    devScreen: blocks('app/dev/kit-base.tsx'),
+    devLayout: blocks('app/dev/_layout.tsx'),
+}));
+`;
+
+function buildExclusion(variant: string): BuildExclusion {
+    const output = execFileSync(process.execPath, ['-e', EXCLUSION_PROBE], {
+        cwd: repoRoot,
+        encoding: 'utf8',
+        env: { ...process.env, EXPO_PUBLIC_APP_VARIANT: variant, EXPO_NO_DOTENV: '1' },
+    });
+    return JSON.parse(output) as BuildExclusion;
+}
+
+describe('release hygiene: Stage and Production bundles leave out dev-only code', () => {
+    it.each(['preview', 'production'])(
+        '%s: mock modules are empty, dev screens are left out',
+        variant => {
+            expect(buildExclusion(variant)).toEqual({
+                mock: 'empty',
+                feature: 'sourceFile',
+                devScreen: true,
+                devLayout: false,
+            });
+        },
+    );
+
+    it('development keeps the mock layer and the dev screens', () => {
+        expect(buildExclusion('development')).toEqual({
+            mock: 'sourceFile',
+            feature: 'sourceFile',
+            devScreen: false,
+            devLayout: false,
+        });
+    });
+});
+
 describe('release hygiene: what ships is clean', () => {
     it('has no console.log in shipped code', () => {
         expect(linesMatching(shippedCode, CONSOLE_LOG)).toEqual([]);

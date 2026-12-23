@@ -29,6 +29,16 @@ function candidates(env, platform) {
         .flatMap(dir => names.map(name => path.join(dir, name)));
 }
 
+function placesTried({ env, platform, tried }) {
+    if (env.CHROME_PATH) {
+        return tried;
+    }
+    if (platform === 'linux') {
+        return ['CHROME_PATH', 'google-chrome, chromium, chromium-browser on PATH'];
+    }
+    return ['CHROME_PATH', ...tried];
+}
+
 /**
  * Path of an installed Chrome (or Edge); throws listing every place tried.
  * @param {{ env?: Record<string, string | undefined>, platform?: string }} [options]
@@ -39,11 +49,7 @@ export function findChrome({ env = process.env, platform = process.platform } = 
     if (found) {
         return found;
     }
-    const places = env.CHROME_PATH
-        ? tried
-        : platform === 'linux'
-          ? ['CHROME_PATH', 'google-chrome, chromium, chromium-browser on PATH']
-          : ['CHROME_PATH', ...tried];
+    const places = placesTried({ env, platform, tried });
     throw new Error(
         `Chrome not found. Tried: ${places.join('; ')}. Set CHROME_PATH to a Chrome or Edge executable.`,
     );
@@ -65,6 +71,50 @@ async function waitFor(read, what, child) {
     throw new Error(`Chrome did not give ${what} in time`);
 }
 
+async function stopChrome(child, profile) {
+    if (child.exitCode === null) {
+        if (process.platform === 'win32') {
+            spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F']);
+        } else {
+            child.kill('SIGKILL');
+        }
+        await new Promise(resolve => {
+            if (child.exitCode !== null) {
+                resolve();
+            } else {
+                child.once('exit', resolve);
+            }
+        });
+    }
+    try {
+        fs.rmSync(profile, {
+            recursive: true,
+            force: true,
+            maxRetries: 10,
+        });
+    } catch {
+        // A Windows file lock (EPERM) leaves a temp folder behind; the
+        // run itself has finished, so it must not fail.
+    }
+}
+
+function readDebugPort(profile) {
+    try {
+        return fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0];
+    } catch {
+        return '';
+    }
+}
+
+async function readPageUrl(port) {
+    try {
+        const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+        return targets.find(target => target.type === 'page')?.webSocketDebuggerUrl;
+    } catch {
+        return '';
+    }
+}
+
 /**
  * Starts headless Chrome with a remote debugging port and a fresh profile.
  * @returns {Promise<{ webSocketUrl: string, close(): Promise<void> }>}
@@ -84,60 +134,10 @@ export async function launchChrome(chromePath) {
         ],
         { stdio: 'ignore' },
     );
-    const close = async () => {
-        if (child.exitCode === null) {
-            if (process.platform === 'win32') {
-                spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F']);
-            } else {
-                child.kill('SIGKILL');
-            }
-            await new Promise(resolve => {
-                if (child.exitCode !== null) {
-                    resolve();
-                } else {
-                    child.once('exit', resolve);
-                }
-            });
-        }
-        try {
-            fs.rmSync(profile, {
-                recursive: true,
-                force: true,
-                maxRetries: 10,
-            });
-        } catch {
-            // A Windows file lock (EPERM) leaves a temp folder behind; the
-            // run itself has finished, so it must not fail.
-        }
-    };
+    const close = () => stopChrome(child, profile);
     try {
-        const port = await waitFor(
-            () => {
-                try {
-                    return fs
-                        .readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8')
-                        .split('\n')[0];
-                } catch {
-                    return '';
-                }
-            },
-            'a debugging port',
-            child,
-        );
-        const webSocketUrl = await waitFor(
-            async () => {
-                try {
-                    const targets = await (
-                        await fetch(`http://127.0.0.1:${port}/json/list`)
-                    ).json();
-                    return targets.find(target => target.type === 'page')?.webSocketDebuggerUrl;
-                } catch {
-                    return '';
-                }
-            },
-            'a page',
-            child,
-        );
+        const port = await waitFor(() => readDebugPort(profile), 'a debugging port', child);
+        const webSocketUrl = await waitFor(() => readPageUrl(port), 'a page', child);
         return { webSocketUrl, close };
     } catch (error) {
         await close();

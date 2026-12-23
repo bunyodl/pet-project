@@ -17,7 +17,7 @@ A link from outside (mail, browser, another app) only opens a screen: no write, 
   `.` or `..` segments.
 - Shows Page Not Found: a well-formed path with no table row (also a parameter outside `A-Z a-z 0-9 . _ ~ -`). It
   resolves to `/page-not-found`, which no route declares, so the router shows `app/+not-found.tsx`.
-- A table route whose flag is off opens Home through `Stack.Protected` in its layout. A signed-out user on a signed-in
+- A table route whose flag is off is not opened (`Stack.Protected` in its layout, no redirect). A signed-out user on a signed-in
   route meets the existing guards (`SessionGate`), which send them to Sign In with the safe return path.
 - Dev check: `/dev/links` lists one button per table row plus the reject cases and a flag-off route.
 

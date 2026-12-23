@@ -30,10 +30,12 @@ export function FansVsJudgesScreen({ fightId }: { fightId: number }) {
         return <NotFoundView />;
     }
 
+    const offline = fetchStatus === 'paused' ? 'offline' : null;
+
     return (
         <FansVsJudgesPending
             fightId={fightId}
-            failure={error ? 'error' : fetchStatus === 'paused' ? 'offline' : null}
+            failure={error ? 'error' : offline}
             onRetry={() => void refetch()}
         />
     );

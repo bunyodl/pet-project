@@ -4,6 +4,9 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { SignInForm } from '@/features/auth-sign-in';
 import { SignInCodeForm, SignInCodeGate } from '@/features/auth-sign-in-code';
 
+import { startEnrollment, verifyCode } from '@/shared/api/mock/two-factor/get-two-factor';
+import { decodeSetupKey } from '@/shared/api/mock/two-factor/setup-key';
+import { totpCode } from '@/shared/api/mock/two-factor/totp';
 import { routes } from '@/shared/config/routes';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
@@ -36,6 +39,7 @@ jest.mock('@/shared/config/feature-flags/get-feature-source', () => ({
 }));
 
 const SUCCESS = jsonFixture('user/auth-sign-in-email/success');
+const TOTP_STEP_SECONDS = 30;
 
 let client: QueryClient | undefined;
 
@@ -81,6 +85,30 @@ describe('sign-in code challenge', () => {
 
         await fireEvent.changeText(screen.getByLabelText('6-digit code'), '1');
         await typeCode('123456');
+
+        await waitFor(() => expect(mockLeave).toHaveBeenCalledWith('/'));
+        expect(api.callsTo('POST', '/auth/sign-in/email')).toHaveLength(1);
+    });
+
+    it('accepts a real authenticator code for the saved setup key', async () => {
+        const email = 'totp+2fa@example.com';
+        const key = decodeSetupKey((await startEnrollment(email)).setupKey);
+        const codeAt = (steps: number) =>
+            totpCode(key, Math.floor(Date.now() / 1000) + steps * TOTP_STEP_SECONDS);
+        expect(await verifyCode('user-totp', codeAt(0))).toBe(true);
+
+        const api = mockApi().on('POST', '/auth/sign-in/email', SUCCESS);
+        await signIn(email);
+        await waitFor(() => expect(mockPush).toHaveBeenCalledWith(routes.signInCode));
+
+        await openCodeScreen();
+        await typeCode(codeAt(3));
+
+        expect(await screen.findByRole('alert')).toBeTruthy();
+        expect(api.calls).toHaveLength(0);
+
+        await fireEvent.changeText(screen.getByLabelText('6-digit code'), '1');
+        await typeCode(codeAt(0));
 
         await waitFor(() => expect(mockLeave).toHaveBeenCalledWith('/'));
         expect(api.callsTo('POST', '/auth/sign-in/email')).toHaveLength(1);

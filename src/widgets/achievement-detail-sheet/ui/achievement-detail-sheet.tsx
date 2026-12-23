@@ -26,7 +26,7 @@ export function AchievementDetailSheet({ entry, entries, onClose }: AchievementD
                 <>
                     <SheetHeader entry={entry} />
                     {entry.earnedAt === null ? null : (
-                        <PinActions entry={entry} entries={entries} onClose={onClose} />
+                        <PinActions entry={entry} entries={entries} />
                     )}
                 </>
             )}

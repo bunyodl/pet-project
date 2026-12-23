@@ -1,6 +1,6 @@
-import apiClient from '@/shared/api/api-client';
+import { apiClient } from '@/shared/api/api-client';
 import { encodePathSegment } from '@/shared/lib/urls/encode-path-segment';
-import type { APIResponse } from '@/shared/types/api-response';
+import type { APIErrorResponse, APIResponse } from '@/shared/types/api-response';
 
 import type {
     GetOrganizationEventsRequest,
@@ -15,7 +15,9 @@ type OrganizationEventsQueryParams = Omit<GetOrganizationEventsRequest, 'organiz
 export async function getOrganizationEvents({
     organizationSlug,
     ...params
-}: GetOrganizationEventsRequest) {
+}: GetOrganizationEventsRequest): Promise<
+    APIResponse<GetOrganizationEventsResponse> | APIErrorResponse
+> {
     const queryParams: OrganizationEventsQueryParams = {
         limit: DEFAULT_LIMIT,
         offset: DEFAULT_OFFSET,

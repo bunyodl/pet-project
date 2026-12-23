@@ -11,6 +11,7 @@ import {
     CHALLENGE_TAG,
 } from '@/shared/api/mock/sign-in-code/sign-in-code-data';
 import { isTrusted, trust } from '@/shared/api/mock/sign-in-code/trusted-devices';
+import { acceptSignInCode } from '@/shared/api/mock/two-factor/authenticator-code';
 import { withLatency } from '@/shared/api/mock/with-latency';
 import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
 
@@ -18,6 +19,17 @@ const ACCEPTED: Record<SignInCodeKind, string> = {
     authenticator: normalizeCode(AUTHENTICATOR_CODE),
     backup: normalizeCode(BACKUP_CODE),
 };
+
+async function isAccepted(
+    identifier: string,
+    kind: SignInCodeKind,
+    code: string,
+): Promise<boolean> {
+    if (code === ACCEPTED[kind]) {
+        return true;
+    }
+    return kind === 'authenticator' && acceptSignInCode(identifier, code);
+}
 
 function requireMock(): void {
     if (getFeatureSource('signInCode') !== 'mock') {
@@ -53,7 +65,7 @@ export async function checkSignInCode(
         return { status: 'locked', until };
     }
     await withLatency(null);
-    if (normalizeCode(code) === ACCEPTED[kind]) {
+    if (await isAccepted(identifier, kind, normalizeCode(code))) {
         clearFailedCodes(identifier);
         return { status: 'accepted' };
     }

@@ -52,12 +52,19 @@ function achievementContent(achievement: AchievementUnlock): UnlockContent {
     };
 }
 
-export function buildUnlockContent(
-    kind: UnlockKind,
-    facts: UnlockFacts | null,
-    achievement: AchievementUnlock | null,
-    topPercent: number | null,
-): UnlockContent | null {
+interface UnlockContentInput {
+    kind: UnlockKind;
+    facts: UnlockFacts | null;
+    achievement: AchievementUnlock | null;
+    topPercent: number | null;
+}
+
+export function buildUnlockContent({
+    kind,
+    facts,
+    achievement,
+    topPercent,
+}: UnlockContentInput): UnlockContent | null {
     if (kind === 'achievement') {
         return achievement ? achievementContent(achievement) : null;
     }

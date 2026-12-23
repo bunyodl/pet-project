@@ -54,6 +54,11 @@ const COLORS = [
     'bg-result-draw',
     'bg-fighter-nickname',
     'bg-fighter-text',
+    'bg-fighter-portrait',
+    'bg-method-win-submission',
+    'bg-method-win-decision',
+    'bg-method-loss-submission',
+    'bg-method-loss-decision',
     'bg-avatar-fallback-bg',
     'bg-cancelled-text',
     'bg-cancelled-fight-text',
@@ -119,6 +124,7 @@ const KIT_TYPE = [
     'text-display font-bold',
     'text-title font-bold',
     'text-page-title font-semibold',
+    'text-heading font-bold',
     'text-section font-semibold',
     'text-card-title font-semibold',
     'text-label-caps font-semibold uppercase',
@@ -147,6 +153,7 @@ const KIT_RADII = [
     'rounded-pill',
     'greyball-hero-border',
     'greyball-tile-border',
+    'greyball-tile-lg-border',
 ];
 
 const KIT_SHADOWS = [
@@ -254,12 +261,9 @@ function Caption({ label }: { label: string }) {
     return <Text className="text-text-muted text-xs font-normal">{label}</Text>;
 }
 
-export default function TokensScreen() {
-    const [active, setActive] = useState(false);
-    const state = active ? 'active' : 'inactive';
-
+function ColourSections() {
     return (
-        <ScrollView className="bg-background flex-1" contentContainerClassName="gap-8 px-4 pt-safe">
+        <>
             <Section title="Colours">
                 <View className="flex-row flex-wrap gap-3">
                     {COLORS.map(name => (
@@ -288,6 +292,13 @@ export default function TokensScreen() {
                     </View>
                 ))}
             </Section>
+        </>
+    );
+}
+
+function KitShapeSections() {
+    return (
+        <>
             <Section title="Kit radii">
                 <View className="flex-row flex-wrap gap-3">
                     {KIT_RADII.map(name => (
@@ -316,6 +327,13 @@ export default function TokensScreen() {
                     </View>
                 ))}
             </Section>
+        </>
+    );
+}
+
+function LegacySections() {
+    return (
+        <>
             <Section title="Radius and greyball-border">
                 <View className="flex-row flex-wrap gap-3">
                     {RADII.map(name => (
@@ -344,67 +362,92 @@ export default function TokensScreen() {
                 <View className="border-primary h-10 border" />
                 <Caption label="border border-primary" />
             </Section>
-            <Section title="Type ramp">
-                {FONTS.map(font => (
-                    <View key={font} className="gap-1">
-                        <Caption label={font} />
-                        {TYPE_RAMP.map(size => (
-                            <Text key={size} className={cn('text-foreground', font, size)}>
-                                {size}
-                            </Text>
-                        ))}
-                        <Text className={`text-foreground ${font} truncate`}>
-                            truncate: {LONG_TEXT}
+        </>
+    );
+}
+
+function TypeRampSection() {
+    return (
+        <Section title="Type ramp">
+            {FONTS.map(font => (
+                <View key={font} className="gap-1">
+                    <Caption label={font} />
+                    {TYPE_RAMP.map(size => (
+                        <Text key={size} className={cn('text-foreground', font, size)}>
+                            {size}
                         </Text>
-                        <Text className={`text-foreground ${font} line-clamp-1`}>
-                            line-clamp-1: {LONG_TEXT}
-                        </Text>
-                        <Text className={`text-foreground ${font} line-clamp-2`}>
-                            line-clamp-2: {LONG_TEXT} {LONG_TEXT}
-                        </Text>
-                    </View>
-                ))}
-            </Section>
-            <Section title="States">
-                {[false, true].map(disabled => (
-                    <Pressable
-                        key={String(disabled)}
-                        accessibilityRole="button"
-                        accessibilityLabel={disabled ? 'Disabled' : 'Enabled'}
-                        disabled={disabled}
-                        className="bg-primary active:bg-primary/90 items-center rounded-md py-2 disabled:opacity-50"
-                    >
-                        <Text className="text-primary-foreground font-medium">
-                            {disabled ? 'disabled' : 'active:bg-primary/90'}
-                        </Text>
-                    </Pressable>
-                ))}
-                <Caption label="active:bg-primary/90 disabled:opacity-50" />
-                <TextInput
-                    accessibilityLabel="Focus test"
-                    placeholder="focus:border-ring"
-                    className="border-input text-foreground focus:border-ring h-10 rounded-md border px-3 font-normal"
-                />
-                <Caption label="border-input focus:border-ring" />
+                    ))}
+                    <Text className={`text-foreground ${font} truncate`}>
+                        truncate: {LONG_TEXT}
+                    </Text>
+                    <Text className={`text-foreground ${font} line-clamp-1`}>
+                        line-clamp-1: {LONG_TEXT}
+                    </Text>
+                    <Text className={`text-foreground ${font} line-clamp-2`}>
+                        line-clamp-2: {LONG_TEXT} {LONG_TEXT}
+                    </Text>
+                </View>
+            ))}
+        </Section>
+    );
+}
+
+function StateControls() {
+    return (
+        <>
+            {[false, true].map(disabled => (
                 <Pressable
-                    accessibilityRole="switch"
-                    accessibilityLabel="Toggle data-state"
-                    accessibilityState={{ checked: active }}
-                    onPress={() => setActive(value => !value)}
+                    key={String(disabled)}
+                    accessibilityRole="button"
+                    accessibilityLabel={disabled ? 'Disabled' : 'Enabled'}
+                    disabled={disabled}
+                    className="bg-primary active:bg-primary/90 items-center rounded-md py-2 disabled:opacity-50"
                 >
-                    <View
-                        data-state={state}
-                        className="bg-muted data-[state=active]:bg-primary rounded-md p-3"
-                    >
-                        <Text
-                            data-state={state}
-                            className="text-foreground data-[state=active]:text-primary-foreground font-normal"
-                        >
-                            data-state={state} (tap)
-                        </Text>
-                    </View>
+                    <Text className="text-primary-foreground font-medium">
+                        {disabled ? 'disabled' : 'active:bg-primary/90'}
+                    </Text>
                 </Pressable>
-            </Section>
+            ))}
+            <Caption label="active:bg-primary/90 disabled:opacity-50" />
+            <TextInput
+                accessibilityLabel="Focus test"
+                placeholder="focus:border-ring"
+                className="border-input text-foreground focus:border-ring h-10 rounded-md border px-3 font-normal"
+            />
+            <Caption label="border-input focus:border-ring" />
+        </>
+    );
+}
+
+function DataStateToggle() {
+    const [active, setActive] = useState(false);
+    const state = active ? 'active' : 'inactive';
+
+    return (
+        <Pressable
+            accessibilityRole="switch"
+            accessibilityLabel="Toggle data-state"
+            accessibilityState={{ checked: active }}
+            onPress={() => setActive(value => !value)}
+        >
+            <View
+                data-state={state}
+                className="bg-muted data-[state=active]:bg-primary rounded-md p-3"
+            >
+                <Text
+                    data-state={state}
+                    className="text-foreground data-[state=active]:text-primary-foreground font-normal"
+                >
+                    data-state={state} (tap)
+                </Text>
+            </View>
+        </Pressable>
+    );
+}
+
+function LayoutSections() {
+    return (
+        <>
             <Section title="Width variants">
                 {WIDTH_VARIANTS.map(name => (
                     <View key={name} className="gap-1">
@@ -424,6 +467,22 @@ export default function TokensScreen() {
             <View className="bg-primary pb-safe">
                 <Text className="text-primary-foreground p-2 font-medium">pb-safe bar</Text>
             </View>
+        </>
+    );
+}
+
+export default function TokensScreen() {
+    return (
+        <ScrollView className="bg-background flex-1" contentContainerClassName="gap-8 px-4 pt-safe">
+            <ColourSections />
+            <KitShapeSections />
+            <LegacySections />
+            <TypeRampSection />
+            <Section title="States">
+                <StateControls />
+                <DataStateToggle />
+            </Section>
+            <LayoutSections />
         </ScrollView>
     );
 }
