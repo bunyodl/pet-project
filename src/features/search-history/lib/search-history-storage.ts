@@ -1,7 +1,6 @@
 import { reportError } from '@/shared/lib/error-reporter';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
-
-import { SEARCH_HISTORY_STORAGE_KEY } from '../config/search-history';
+import { SEARCH_HISTORY_STORAGE_KEY } from '@/shared/lib/session/device-history';
 
 function isStringList(value: unknown): value is string[] {
     return Array.isArray(value) && value.every(item => typeof item === 'string');

@@ -29,4 +29,5 @@ export interface LinkedAccount {
 
 export interface CallOptions {
     headers?: Record<string, string>;
+    keepCookie?: () => boolean;
 }

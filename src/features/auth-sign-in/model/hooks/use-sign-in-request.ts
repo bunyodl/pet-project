@@ -3,10 +3,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { predictionQueryKeys } from '@/entities/prediction';
 
 import { track } from '@/shared/lib/analytics/analytics';
-import { reportError } from '@/shared/lib/error-reporter';
 import { authClient } from '@/shared/lib/session/auth-client';
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
-import { currentAuthScreen, endAbandonedSession } from '@/shared/lib/session/auth-request';
+import { currentAuthScreen } from '@/shared/lib/session/auth-request';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
@@ -17,9 +16,11 @@ const WRONG_CREDENTIALS_MESSAGE =
     "That email and password don't match. Try again or reset your password.";
 
 function signInRequest({ identifier, password }: SignInFormData) {
+    const screen = currentAuthScreen();
+    const options = { keepCookie: () => !screen.left };
     return isEmailIdentifier(identifier)
-        ? authClient.signIn.email({ email: identifier, password })
-        : authClient.signIn.username({ username: identifier, password });
+        ? authClient.signIn.email({ email: identifier, password }, options)
+        : authClient.signIn.username({ username: identifier, password }, options);
 }
 
 async function sendSignIn({ data }: { data: SignInFormData }): Promise<SessionUser> {
@@ -47,9 +48,6 @@ export function useSignInRequest() {
         onMutate: currentAuthScreen,
         onSuccess: (user, _variables, screen) => {
             if (screen.left) {
-                void endAbandonedSession().catch(error =>
-                    reportError(error, { source: 'sign-in-abandoned' }),
-                );
                 return;
             }
             queryClient.removeQueries({ queryKey: predictionQueryKeys.all });

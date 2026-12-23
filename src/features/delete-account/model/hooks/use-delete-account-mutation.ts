@@ -31,7 +31,7 @@ export function useDeleteAccountMutation() {
             }
             const results = await Promise.allSettled([
                 endSession(),
-                user ? clearLocalUserData(user) : undefined,
+                user ? clearLocalUserData(user, queryClient) : undefined,
                 clearPrivateData(queryClient),
             ]);
             for (const result of results) {

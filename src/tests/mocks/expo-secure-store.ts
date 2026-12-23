@@ -4,6 +4,7 @@ import type * as SecureStore from 'expo-secure-store';
 
 const actual: typeof SecureStore = jest.requireActual('expo-secure-store');
 const store = new Map<string, string>();
+const accessibility = new Map<string, number>();
 let nextReadError: unknown;
 let failNextRead = false;
 
@@ -35,10 +36,11 @@ function read(key: string): string | null {
     return store.get(key) ?? null;
 }
 
-function write(key: string, value: string): void {
+function write(key: string, value: string, options?: SecureStore.SecureStoreOptions): void {
     ensureValidKey(key);
     ensureValidValue(value);
     store.set(key, value);
+    accessibility.set(key, options?.keychainAccessible ?? actual.WHEN_UNLOCKED);
 }
 
 export const {
@@ -63,26 +65,36 @@ export async function getItemAsync(key: string): Promise<string | null> {
     return read(key);
 }
 
-export async function setItemAsync(key: string, value: string): Promise<void> {
-    write(key, value);
+export async function setItemAsync(
+    key: string,
+    value: string,
+    options?: SecureStore.SecureStoreOptions,
+): Promise<void> {
+    write(key, value, options);
 }
 
 export async function deleteItemAsync(key: string): Promise<void> {
     ensureValidKey(key);
     store.delete(key);
+    accessibility.delete(key);
 }
 
 export function getItem(key: string): string | null {
     return read(key);
 }
 
-export function setItem(key: string, value: string): void {
-    write(key, value);
+export function setItem(
+    key: string,
+    value: string,
+    options?: SecureStore.SecureStoreOptions,
+): void {
+    write(key, value, options);
 }
 
 /** Test control: empties the store. Runs after every test. */
 export function __reset(): void {
     store.clear();
+    accessibility.clear();
     failNextRead = false;
     nextReadError = undefined;
 }
@@ -91,4 +103,9 @@ export function __reset(): void {
 export function __failNextRead(error: unknown): void {
     failNextRead = true;
     nextReadError = error;
+}
+
+/** Test control: the iOS keychain class the item was last written with. */
+export function __accessibilityOf(key: string): number | undefined {
+    return accessibility.get(key);
 }
