@@ -1,5 +1,5 @@
-const SUBMISSION_FILL = 'bg-[oklch(0.7323_0.1231_263.6)]';
-const LOSS_FILL = 'bg-[oklch(0.6471_0.1569_20)]';
+const SUBMISSION_FILL = 'bg-sidebar-accent';
+const LOSS_FILL = 'bg-fighter-lost';
 
 export const RECORD_NUMBER = 'font-display text-[40px] leading-none tracking-[-1px]';
 

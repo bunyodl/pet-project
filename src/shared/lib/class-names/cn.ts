@@ -7,6 +7,7 @@ const TYPE_STYLES = [
     'display',
     'title',
     'page-title',
+    'heading',
     'section',
     'card-title',
     'label-caps',
