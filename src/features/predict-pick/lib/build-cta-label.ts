@@ -1,8 +1,8 @@
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import type { PickChoice } from '../types/predict-pick.type';
 import { buildPickLine } from './build-pick-line';
-import { getLastName } from './get-last-name';
 
 export function buildCtaLabel(fight: FightDetailsResponse, choice: PickChoice): string {
     const pickLine = buildPickLine(fight, choice);

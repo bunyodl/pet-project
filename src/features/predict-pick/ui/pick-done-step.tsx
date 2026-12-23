@@ -8,6 +8,7 @@ import {
 } from '@/entities/prediction';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { Button } from '@/shared/ui/button';
 import { FanSplit } from '@/shared/ui/fan-split';
@@ -15,7 +16,6 @@ import { Text } from '@/shared/ui/text';
 
 import { buildLevelLine } from '../lib/build-level-line';
 import { getFighterShare } from '../lib/get-fighter-share';
-import { getLastName } from '../lib/get-last-name';
 
 const MEDAL_HEIGHT = 60;
 
