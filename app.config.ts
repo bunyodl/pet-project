@@ -8,18 +8,21 @@ const VARIANTS = {
         identifier: 'com.greyball.app.dev',
         scheme: 'greyball-dev',
         iconSuffix: '-dev',
+        release: false,
     },
     preview: {
         name: 'Greyball Stage',
         identifier: 'com.greyball.app.stage',
         scheme: 'greyball-stage',
         iconSuffix: '-stage',
+        release: true,
     },
     production: {
         name: 'Greyball',
         identifier: 'com.greyball.app',
         scheme: 'greyball',
         iconSuffix: '',
+        release: true,
     },
 } as const;
 
@@ -80,6 +83,23 @@ function withVariantImages(config: Partial<ExpoConfig>, suffix: string): Partial
     };
 }
 
+type Plugin = NonNullable<ExpoConfig['plugins']>[number];
+
+const RELEASE_PLUGINS: Record<string, Plugin> = {
+    'expo-notifications': ['expo-notifications', { mode: 'production' }],
+};
+const RELEASE_DEV_CLIENT: Plugin = ['expo-dev-client', { addGeneratedScheme: false }];
+
+function withReleasePlugins(config: Partial<ExpoConfig>, release: boolean): Partial<ExpoConfig> {
+    if (!release) {
+        return config;
+    }
+    const plugins = (config.plugins ?? []).map(plugin =>
+        typeof plugin === 'string' ? (RELEASE_PLUGINS[plugin] ?? plugin) : plugin,
+    );
+    return { ...config, plugins: [...plugins, RELEASE_DEV_CLIENT] };
+}
+
 const SENTRY_PLUGIN = '@sentry/react-native/expo';
 
 function withCrashReporting(config: Partial<ExpoConfig>): Partial<ExpoConfig> {
@@ -95,7 +115,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         throw new Error('app.json must set expo.slug');
     }
     const variant = VARIANTS[readVariant()];
-    const base = withCrashReporting(withVariantImages(config, variant.iconSuffix));
+    const base = withCrashReporting(
+        withReleasePlugins(withVariantImages(config, variant.iconSuffix), variant.release),
+    );
 
     return {
         ...base,
@@ -108,7 +130,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
             usesAppleSignIn: true,
         },
         android: { ...base.android, package: variant.identifier },
-        runtimeVersion: { policy: 'appVersion' },
+        runtimeVersion: { policy: 'fingerprint' },
         updates: updatesFor(config),
     };
 };

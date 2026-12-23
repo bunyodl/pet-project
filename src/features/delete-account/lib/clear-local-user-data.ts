@@ -8,6 +8,8 @@ import { clearAfterFightCards } from '@/shared/api/mock/round-scoring/after-figh
 import { clearRoundCards } from '@/shared/api/mock/round-scoring/round-scoring-store';
 import { forgetTrust } from '@/shared/api/mock/sign-in-code/trusted-devices';
 import { deleteBackupCodes } from '@/shared/api/mock/two-factor/backup-codes-storage';
+import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
+import type { FeatureName } from '@/shared/config/feature-flags/registry';
 import { reportError } from '@/shared/lib/error-reporter';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
@@ -38,6 +40,10 @@ async function cancelUserReminders(userId: string): Promise<void> {
     await queryCacheStorage.removeItem(remindersKey(userId));
 }
 
+function whenMock(feature: FeatureName, clear: () => Promise<void>): Promise<void> {
+    return getFeatureSource(feature) === 'mock' ? clear() : Promise.resolve();
+}
+
 type DeletedUser = Pick<SessionUser, 'id' | 'email' | 'username'>;
 
 export async function clearLocalUserData({
@@ -46,14 +52,14 @@ export async function clearLocalUserData({
     username,
 }: DeletedUser): Promise<void> {
     await Promise.all([
-        clearNotificationSettings(userId),
-        clearAchievementPins(userId),
-        clearRoundCards(userId),
-        clearAfterFightCards(userId),
+        whenMock('pushNotifications', () => clearNotificationSettings(userId)),
+        whenMock('achievements', () => clearAchievementPins(userId)),
+        whenMock('roundScoringLive', () => clearRoundCards(userId)),
+        whenMock('roundScoringAfterFight', () => clearAfterFightCards(userId)),
         cancelUserReminders(userId),
-        deleteBackupCodes(userId),
-        forgetTrust(email),
-        ...(username ? [forgetTrust(username)] : []),
+        whenMock('twoFactor', () => deleteBackupCodes(userId)),
+        whenMock('signInCode', () => forgetTrust(email)),
+        ...(username ? [whenMock('signInCode', () => forgetTrust(username))] : []),
         AsyncStorage.removeItem(FAVOURITES_KEY),
         ...USER_KEYS_IN_QUERY_CACHE_STORAGE.map(key => queryCacheStorage.removeItem(key(userId))),
     ]);

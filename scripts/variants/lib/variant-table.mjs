@@ -73,7 +73,7 @@ export function expectedVariant(name, { productionApiUrl }) {
         imagesOnDisk: true,
         updatesEnabled: true,
         updatesChannel: name,
-        runtimeVersion: 'appVersion',
+        runtimeVersion: 'fingerprint',
         plugins: REQUIRED_PLUGINS,
         appleSignIn: true,
         pushEntitlement: true,

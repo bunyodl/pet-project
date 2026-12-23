@@ -5,6 +5,7 @@ import {
     writeAchievementPins,
 } from '@/shared/api/mock/achievements/achievement-pins-store';
 import { TROPHY_CASE_SIZE } from '@/shared/api/mock/achievements/select-trophy-case';
+import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 import { achievementPinsKeys } from '../query-keys';
@@ -21,6 +22,7 @@ export function useAchievementPins() {
     const { data } = useQuery({
         queryKey,
         queryFn: () => readAchievementPins(scope),
+        enabled: getFeatureSource('achievements') === 'mock',
         placeholderData: NO_PINS,
         staleTime: Number.POSITIVE_INFINITY,
         networkMode: 'always',
