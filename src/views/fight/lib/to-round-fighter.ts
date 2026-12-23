@@ -6,6 +6,7 @@ import { getLastName } from './get-last-name';
 export function toRoundFighter(fighter: FightRecordFighter): RoundFighter {
     return {
         name: getLastName(fighter.fullName ?? 'TBA'),
+        fullName: fighter.fullName ?? 'TBA',
         imageUri: fighter.profilePicURI,
     };
 }

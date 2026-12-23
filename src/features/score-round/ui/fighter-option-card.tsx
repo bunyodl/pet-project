@@ -27,7 +27,7 @@ export function FighterOptionCard({ fighter, selected, onSelect }: FighterOption
         >
             <Avatar className="size-12">
                 {fighter.imageUri ? <AvatarImage src={fighter.imageUri} alt="" /> : null}
-                <AvatarFallback>{initialsFormatter(fighter.name)}</AvatarFallback>
+                <AvatarFallback>{initialsFormatter(fighter.fullName)}</AvatarFallback>
             </Avatar>
             <Text className="text-body font-semibold" numberOfLines={1}>
                 {fighter.name}

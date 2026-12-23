@@ -1,6 +1,7 @@
 import { getFightRowResult, sortFightsByDateDesc } from '@/entities/fighter';
 
 import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
+import { formatFightMethod } from '@/shared/lib/fight/format-fight-method';
 import type {
     CancelledFightingRecordFightResponse,
     FightingRecordDetailsResponse,
@@ -8,7 +9,6 @@ import type {
 } from '@/shared/types/fight/fighting-record-details-response.type';
 
 import type { HistoryLevel, HistoryRow } from '../types/history.type';
-import { formatFightMethod } from './format-fight-method';
 
 export type FighterHistory = Record<HistoryLevel, HistoryRow[]>;
 

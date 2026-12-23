@@ -5,7 +5,10 @@ import {
     useRecap,
 } from '@/features/prediction-recap';
 
+import { useGetUserPredictionProfile } from '@/entities/prediction';
+
 import { useFeature } from '@/shared/hooks/use-feature';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 import { buildUnlockContent } from '../../lib/build-unlock-content';
 import { factsFromProfile } from '../../lib/facts-from-profile';
@@ -25,11 +28,20 @@ export function useUnlock(kind: UnlockKind | null, eventSlug?: string) {
         ? factsFromProfile(profile, watch.previous?.tier ?? null, tonightXp)
         : null;
     const topPercent = useTopPercent(kind === 'tier' ? profile : undefined);
-    const achievement = useAchievementUnlock(kind === 'achievement');
+    const { achievement, settled: achievementSettled } = useAchievementUnlock(
+        kind === 'achievement',
+    );
+    const user = useGetCurrentUser();
+    const profileQuery = useGetUserPredictionProfile({ enabled: levelMoment });
+    const levelSettled = !user.isPending && (!user.data || !profileQuery.isPending);
     const { enabled: shareOn } = useFeature('shareCards');
 
+    const content = kind ? buildUnlockContent({ kind, facts, achievement, topPercent }) : null;
+    const settled = kind === 'achievement' ? achievementSettled : levelSettled;
+
     return {
-        content: kind ? buildUnlockContent({ kind, facts, achievement, topPercent }) : null,
+        content,
+        empty: content === null && (kind === null || settled),
         shareOn,
         markSeen: () => {
             if (levelMoment && scope && current) {

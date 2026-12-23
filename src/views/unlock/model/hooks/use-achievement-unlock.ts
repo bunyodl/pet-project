@@ -7,7 +7,7 @@ import { unlockKeys } from '../query-keys';
 
 export function useAchievementUnlock(wanted: boolean) {
     const { enabled } = useFeature('achievements');
-    const { data } = useQuery({
+    const { data, isPending } = useQuery({
         queryKey: unlockKeys.achievement(),
         queryFn: getAchievementUnlock,
         enabled: enabled && wanted,
@@ -15,5 +15,8 @@ export function useAchievementUnlock(wanted: boolean) {
         meta: { persist: false },
     });
 
-    return enabled ? (data ?? null) : null;
+    return {
+        achievement: enabled ? (data ?? null) : null,
+        settled: !enabled || !isPending,
+    };
 }

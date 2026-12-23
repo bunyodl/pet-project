@@ -7,8 +7,8 @@ import { toAfterCard } from '@/features/score-fight/lib/to-after-card';
 import type { AfterFightCard } from '@/shared/api/mock/round-scoring/round-scoring';
 
 const FIGHTERS = [
-    { name: 'Nurlanova', imageUri: null },
-    { name: 'Castillo', imageUri: null },
+    { name: 'Nurlanova', fullName: 'Aliya Nurlanova', imageUri: null },
+    { name: 'Castillo', fullName: 'Rosa Castillo', imageUri: null },
 ] as const;
 
 describe('judging after the fight', () => {
