@@ -32,7 +32,7 @@ export function useTurnOnAnnouncements() {
         const current = await queryClient.ensureQueryData(followQuery(user.id));
         await saveFollowState(queryClient, user.id, setNotifyOnAnnounce(current, slug));
         if (await neverAsked()) {
-            router.push(routes.notifPrime);
+            router.push({ pathname: routes.notifPrime, params: { from: 'follow' } });
         }
     };
 }

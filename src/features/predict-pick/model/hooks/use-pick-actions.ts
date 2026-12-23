@@ -24,6 +24,7 @@ function isEventClosed(event: EventDetailsResponse): boolean {
     return isPredictionsLocked({
         startsAt: event.startsAt,
         eventTime: event.time,
+        eventDate: event.date,
         now: new Date(Date.now()),
     });
 }

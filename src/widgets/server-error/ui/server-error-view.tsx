@@ -20,10 +20,10 @@ export function ServerErrorView({ error, onRetry }: ServerErrorViewProps) {
 
     return (
         <View className="bg-background flex-1 items-center px-8 pt-37.5">
-            <View className="greyball-tile-border bg-loss-bg size-21 items-center justify-center">
+            <View className="greyball-tile-lg-border bg-loss-bg size-21 items-center justify-center">
                 <Icon as={CircleAlert} strokeWidth={1.8} className="text-loss size-9.5" />
             </View>
-            <Text role="heading" className="mt-6 text-center text-[24px] leading-[1.2] font-bold">
+            <Text role="heading" className="text-heading mt-6 text-center font-bold">
                 Something Went Wrong
             </Text>
             <Text className="text-body-lg text-text-secondary mt-2.5 text-center">

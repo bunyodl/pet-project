@@ -23,7 +23,7 @@ export function WhoYouGotSection({ data }: { data: FightScreenData }) {
         return null;
     }
 
-    const lockDate = event ? getPredictionLockDate(event.startsAt, event.time) : null;
+    const lockDate = event ? getPredictionLockDate(event) : null;
     const lockAt = lockDate?.getTime() ?? null;
     const canPredict =
         event?.predictionsEnabled === true &&

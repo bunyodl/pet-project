@@ -31,7 +31,7 @@ export function ProfileIdentity({ user }: { user: UserDetails }) {
             <Text
                 role="heading"
                 aria-level={1}
-                className="text-ink mt-2.5 text-center text-[24px] leading-[1.2] font-bold"
+                className="text-heading text-ink mt-2.5 text-center font-bold"
             >
                 {user.name}
             </Text>

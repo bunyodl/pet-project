@@ -37,7 +37,7 @@ export function PickState({ pick, sendingPick = false, ...props }: PickStateProp
             }
             ctaLabel={buildCtaLabel(fight, choice)}
             pickLine={pickLine}
-            lockAt={getPredictionLockDate(event.startsAt, event.time)?.getTime() ?? null}
+            lockAt={getPredictionLockDate(event)?.getTime() ?? null}
             now={props.now}
             confirm={props.settings.confirmBeforeSubmitting}
             pending={pick.pending || sendingPick}
