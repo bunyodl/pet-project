@@ -1,6 +1,6 @@
 import { reportError } from '@/shared/lib/error-reporter';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
-import { RECENT_VIEWS_STORAGE_KEY } from '@/shared/lib/session/device-history-keys';
+import { RECENT_VIEWS_STORAGE_KEY } from '@/shared/lib/session/device-history';
 
 import { parseRecentViews } from '../lib/parse-recent-views';
 import type { RecentView } from '../types/recent-view.type';

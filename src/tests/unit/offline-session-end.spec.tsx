@@ -95,14 +95,19 @@ const LOCAL_STORES: [string, string][] = [
     [`greyball.prediction-settings.${user.id}`, '{"confirmPicks":false}'],
 ];
 
+const VIEWED = { kind: 'fighter', slug: 'khamzat-chimaev-76318', name: 'Khamzat Chimaev' } as const;
+
 async function seedDeviceHistory(client: QueryClient): Promise<void> {
     await writeRecentSearches(['khamzat']);
     client.setQueryData(searchHistoryQueryKeys.all, ['khamzat']);
-    await recordRecentView({
-        kind: 'fighter',
-        slug: 'khamzat-chimaev-76318',
-        name: 'Khamzat Chimaev',
-    });
+    await recordRecentView(VIEWED);
+}
+
+async function expectDeviceHistoryKept(client: QueryClient): Promise<void> {
+    expect(client.getQueryData(searchHistoryQueryKeys.all)).toEqual(['khamzat']);
+    expect(await readRecentSearches()).toEqual(['khamzat']);
+    expect(getRecentViews()).toEqual([VIEWED]);
+    expect(await readRecentViews()).toEqual([VIEWED]);
 }
 
 async function expectDeviceHistoryGone(client: QueryClient): Promise<void> {
@@ -195,12 +200,13 @@ describe('offline copy at session end', () => {
 
         await expectOnlyPublicLeft(client);
         await expectLocalStoresKeptForTheirOwner();
-        await expectDeviceHistoryGone(client);
+        await expectDeviceHistoryKept(client);
         client.clear();
     });
 
     it('a 401 session end removes the same private data', async () => {
         const client = await seedSignedIn();
+        await seedDeviceHistory(client);
         await renderWithProviders(<SessionProvider>{null}</SessionProvider>, {
             queryClient: client,
         });
@@ -217,13 +223,14 @@ describe('offline copy at session end', () => {
         await waitFor(() => expect(client.getQueryData(userQueryKeys.me())).toBeNull());
         await waitFor(async () => expectOnlyPublicLeft(client));
         await expectLocalStoresKeptForTheirOwner();
+        await expectDeviceHistoryKept(client);
         client.clear();
     });
 
     it('account deletion removes the local per-user stores', async () => {
         const client = await seedSignedIn();
 
-        await clearLocalUserData(user);
+        await clearLocalUserData(user, client);
 
         for (const [key] of LOCAL_STORES) {
             expect(await queryCacheStorage.getItem(key)).toBeNull();

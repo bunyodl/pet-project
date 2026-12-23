@@ -1,4 +1,4 @@
-import { onSessionEnded } from '@/shared/lib/session/session-store';
+import { onDeviceHistoryCleared } from '@/shared/lib/session/device-history';
 
 import { MAX_RECENT_VIEWS } from '../config/recent-views-config';
 import { addRecentView, isSameView } from '../lib/add-recent-view';
@@ -54,6 +54,6 @@ export function clearRecentViews(): Promise<void> {
     return update(() => NONE);
 }
 
-onSessionEnded(() => {
+onDeviceHistoryCleared(() => {
     void clearRecentViews();
 });

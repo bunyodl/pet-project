@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { QueryClient } from '@tanstack/react-query';
 import * as Notifications from 'expo-notifications';
 
 import { clearAchievementPins } from '@/shared/api/mock/achievements/achievement-pins-store';
@@ -13,6 +14,7 @@ import type { FeatureName } from '@/shared/config/feature-flags/registry';
 import { reportError } from '@/shared/lib/error-reporter';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
+import { clearDeviceHistory } from '@/shared/lib/session/device-history';
 
 const FAVOURITES_KEY = 'greyball.favourites';
 
@@ -46,11 +48,10 @@ function whenMock(feature: FeatureName, clear: () => Promise<void>): Promise<voi
 
 type DeletedUser = Pick<SessionUser, 'id' | 'email' | 'username'>;
 
-export async function clearLocalUserData({
-    id: userId,
-    email,
-    username,
-}: DeletedUser): Promise<void> {
+export async function clearLocalUserData(
+    { id: userId, email, username }: DeletedUser,
+    queryClient: QueryClient,
+): Promise<void> {
     await Promise.all([
         whenMock('pushNotifications', () => clearNotificationSettings(userId)),
         whenMock('achievements', () => clearAchievementPins(userId)),
@@ -61,6 +62,7 @@ export async function clearLocalUserData({
         whenMock('signInCode', () => forgetTrust(email)),
         ...(username ? [whenMock('signInCode', () => forgetTrust(username))] : []),
         AsyncStorage.removeItem(FAVOURITES_KEY),
+        clearDeviceHistory(queryClient),
         ...USER_KEYS_IN_QUERY_CACHE_STORAGE.map(key => queryCacheStorage.removeItem(key(userId))),
     ]);
 }
