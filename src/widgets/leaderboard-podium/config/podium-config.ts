@@ -8,14 +8,14 @@ export const PODIUM_SLOTS = [
     {
         height: 104,
         avatarClassName: 'size-14',
-        ringClassName: 'border-[oklch(0.78_0.01_264)]',
-        blockClassName: 'bg-[oklch(0.78_0.01_264)]',
+        ringClassName: 'border-podium-silver',
+        blockClassName: 'bg-podium-silver',
     },
     {
         height: 88,
         avatarClassName: 'size-14',
-        ringClassName: 'border-[oklch(0.62_0.1_50)]',
-        blockClassName: 'bg-[oklch(0.62_0.1_50)]',
+        ringClassName: 'border-podium-bronze',
+        blockClassName: 'bg-podium-bronze',
     },
 ] as const;
 

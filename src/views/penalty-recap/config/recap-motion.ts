@@ -27,4 +27,4 @@ export const BAR_FILL = {
 
 export const LEVEL_MEDAL = { width: 32, height: 40 } as const;
 
-export const NET_XP_CLASS = 'text-[34px] leading-none text-[oklch(0.86_0.13_150)]';
+export const NET_XP_CLASS = 'text-[34px] leading-none text-win-on-dark';

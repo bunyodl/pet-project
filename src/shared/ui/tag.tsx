@@ -8,14 +8,15 @@ import { Text } from '@/shared/ui/text';
 const tagVariants = cva('flex-row items-center gap-1.25 self-start px-2', {
     variants: {
         variant: {
-            win: 'bg-win-bg h-5.5 rounded-sm',
-            loss: 'bg-loss-bg h-5.5 rounded-sm',
-            gold: 'bg-gold-bg h-5.5 rounded-sm',
-            blue: 'bg-primary-soft h-5.5 rounded-sm',
-            live: 'bg-live h-6 rounded-sm',
+            win: 'bg-win-bg h-5.5',
+            loss: 'bg-loss-bg h-5.5',
+            gold: 'bg-gold-bg h-5.5',
+            blue: 'bg-primary-soft h-5.5',
+            live: 'bg-live h-6',
         },
+        shape: { tag: 'rounded-sm', pill: 'rounded-pill' },
     },
-    defaultVariants: { variant: 'blue' },
+    defaultVariants: { variant: 'blue', shape: 'tag' },
 });
 
 const tagTextVariants = cva('font-bold', {
@@ -36,9 +37,9 @@ type TagProps = VariantProps<typeof tagVariants> & {
     className?: string;
 };
 
-function Tag({ variant, label, className }: TagProps) {
+function Tag({ variant, shape, label, className }: TagProps) {
     return (
-        <View className={cn(tagVariants({ variant }), className)}>
+        <View className={cn(tagVariants({ variant, shape }), className)}>
             {variant === 'live' ? <PulseDot className="bg-on-dark" /> : null}
             <Text className={tagTextVariants({ variant })}>{label}</Text>
         </View>
