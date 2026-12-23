@@ -12,6 +12,7 @@ import { useFeature } from '@/shared/hooks/use-feature';
 import { buildSplit } from '../../lib/build-split';
 import { findEventFight } from '../../lib/find-event-fight';
 import { getLastName } from '../../lib/get-last-name';
+import { isSplitBlind } from '../../lib/is-split-blind';
 import type { FightScreenData } from '../../types/fight-screen-data.type';
 
 export function WhoYouGotSection({ data }: { data: FightScreenData }) {
@@ -31,6 +32,11 @@ export function WhoYouGotSection({ data }: { data: FightScreenData }) {
         event !== undefined &&
         (eventFight === undefined || isPickingClosed({ event, fight: eventFight, now }));
     const canPredict = event !== undefined && !locked && phase === 'before';
+    const blind = isSplitBlind({
+        blindPick: settings.blindPick,
+        canPredict,
+        picked: data.userPick !== undefined,
+    });
 
     return (
         <View className="mx-4 mt-5">
@@ -39,10 +45,12 @@ export function WhoYouGotSection({ data }: { data: FightScreenData }) {
                     getLastName(fight.fighter1.fullName ?? 'TBA'),
                     getLastName(fight.fighter2.fullName ?? 'TBA'),
                 ]}
-                split={buildSplit({
-                    summary: stats.summary,
-                    leftFighterId: fight.fighter1.id,
-                })}
+                blind={blind}
+                split={
+                    blind
+                        ? null
+                        : buildSplit({ summary: stats.summary, leftFighterId: fight.fighter1.id })
+                }
                 splitStatus={stats.status}
                 onRetrySplit={stats.retry}
                 lockAt={lockAt}
