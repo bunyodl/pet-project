@@ -10,5 +10,5 @@ export async function getUserPicks(query: GetUserPicksQuery): Promise<GetUserPic
         GetUserPicksQuery
     >('/predictions/me/picks', { method: 'GET', params: query });
 
-    return unwrap(response, 'Failed to load user picks');
+    return unwrap(response, "We couldn't load your picks. Try again.");
 }

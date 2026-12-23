@@ -19,6 +19,7 @@ export function NewPasswordField({
     allRulesValid,
     missing,
 }: NewPasswordFieldProps) {
+    const needs = allRulesValid ? undefined : `Use ${missing.toLowerCase()}`;
     return (
         <View className="gap-2">
             <TextField
@@ -26,8 +27,8 @@ export function NewPasswordField({
                 password
                 value={password}
                 onChangeText={onChangeText}
-                error={attempted && !allRulesValid ? `Needs: ${missing}` : undefined}
-                help={password.length > 0 && !allRulesValid ? `Needs: ${missing}` : undefined}
+                error={attempted ? needs : undefined}
+                help={password.length > 0 ? needs : undefined}
                 autoComplete="new-password"
                 textContentType="newPassword"
                 returnKeyType="next"

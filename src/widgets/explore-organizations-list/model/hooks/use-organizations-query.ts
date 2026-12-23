@@ -13,7 +13,7 @@ export function useOrganizationsQuery() {
         queryFn: async ({ pageParam }) => {
             const page = unwrap(
                 await getOrganizations({ limit: PAGE_SIZE, offset: pageParam }),
-                'Failed to fetch organizations',
+                "We couldn't load organizations. Try again.",
             );
             return {
                 organizations: page.organizations,

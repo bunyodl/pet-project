@@ -10,9 +10,8 @@ import {
 
 export const AVATAR_MAX_DIMENSION = 1024;
 
-const PROCESS_ERROR_MESSAGE = 'Could not process this photo. Try JPG or PNG.';
-const TOO_LARGE_ERROR_MESSAGE =
-    'Cropped image must be 5MB or less. Try a smaller crop area or another image.';
+const PROCESS_ERROR_MESSAGE = "We couldn't use that photo. Try a JPG or PNG.";
+const TOO_LARGE_ERROR_MESSAGE = 'That crop is over 5MB. Crop a smaller area or pick another photo.';
 
 interface PickedAsset {
     uri: string;
