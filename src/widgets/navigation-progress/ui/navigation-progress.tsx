@@ -25,18 +25,14 @@ export function NavigationProgress() {
     const opacity = useSharedValue(0);
 
     useEffect(() => {
-        if (previousPath.current === pathname) return;
+        if (previousPath.current === pathname) {
+            return;
+        }
         previousPath.current = pathname;
         progress.set(START);
         opacity.set(1);
         progress.set(withTiming(1, timing));
-        opacity.set(
-            withDelay(
-                timing.duration,
-                withTiming(0, timing),
-                ReduceMotion.System,
-            ),
-        );
+        opacity.set(withDelay(timing.duration, withTiming(0, timing), ReduceMotion.System));
     }, [pathname, progress, opacity]);
 
     const barStyle = useAnimatedStyle(() => ({

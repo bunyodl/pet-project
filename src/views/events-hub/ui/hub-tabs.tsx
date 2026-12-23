@@ -6,11 +6,11 @@ import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 
 import { TAB_OPTIONS } from '../config/hub-config';
 
-type HubTabsProps = {
+interface HubTabsProps {
     value: HubTab;
     onChange: (tab: HubTab) => void;
     liveNow: boolean;
-};
+}
 
 export function HubTabs({ value, onChange, liveNow }: HubTabsProps) {
     return (
@@ -19,10 +19,10 @@ export function HubTabs({ value, onChange, liveNow }: HubTabsProps) {
                 variant="track"
                 value={value}
                 onValueChange={next => {
-                    const tab = TAB_OPTIONS.find(
-                        option => option.value === next,
-                    );
-                    if (tab) onChange(tab.value);
+                    const tab = TAB_OPTIONS.find(option => option.value === next);
+                    if (tab) {
+                        onChange(tab.value);
+                    }
                 }}
             >
                 <TabsList>

@@ -6,9 +6,9 @@ import { formatDay } from '@/views/two-factor/manage/lib/format-day';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type StatusCardProps = {
+interface StatusCardProps {
     enrolledAt: string;
-};
+}
 
 export function StatusCard({ enrolledAt }: StatusCardProps) {
     return (

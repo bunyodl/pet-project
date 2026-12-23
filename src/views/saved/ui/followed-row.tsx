@@ -7,22 +7,18 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { ListRow } from '@/shared/ui/list-row';
 import { OrgMark } from '@/shared/ui/org-mark';
 
-type FollowedRowProps = {
+interface FollowedRowProps {
     kind: FollowKind;
     item: FollowedItem;
     guard: FollowGuard;
-};
+}
 
 export function FollowedRow({ kind, item, guard }: FollowedRowProps) {
     const initials = initialsFormatter(item.name);
 
     return (
         <ListRow
-            href={
-                kind === 'fighter'
-                    ? routes.fighter(item.slug)
-                    : routes.organization(item.slug)
-            }
+            href={kind === 'fighter' ? routes.fighter(item.slug) : routes.organization(item.slug)}
             leading={
                 kind === 'fighter' ? (
                     <Avatar key={item.slug}>

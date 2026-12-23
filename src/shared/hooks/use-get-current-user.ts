@@ -8,14 +8,14 @@ interface UseGetCurrentUserOptions {
     enabled?: boolean;
 }
 
-export function useGetCurrentUser({
-    enabled = true,
-}: UseGetCurrentUserOptions = {}) {
+export function useGetCurrentUser({ enabled = true }: UseGetCurrentUserOptions = {}) {
     return useQuery({
         queryKey: userQueryKeys.me(),
         queryFn: async () => {
             const { data, error } = await authClient.getSession();
-            if (error) throw error;
+            if (error) {
+                throw error;
+            }
             return (data?.user ?? null) as UserDetails | null;
         },
         staleTime: 1000 * 60 * 5,

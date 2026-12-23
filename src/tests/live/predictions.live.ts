@@ -10,17 +10,14 @@ import { getUserPicks } from '@/entities/prediction/api/get-user-picks.api';
 import { authClient } from '@/shared/lib/session/auth-client';
 
 import { type Envelope, fixture } from '@/tests/mocks/fixtures';
-import {
-    assertLive,
-    describeSignedIn,
-    liveCredentials,
-    pause,
-} from './live-env';
+import { assertLive, describeSignedIn, liveCredentials, pause } from './live-env';
 
 assertLive();
 
 function kind(value: unknown): string {
-    if (value === null) return 'null';
+    if (value === null) {
+        return 'null';
+    }
     return Array.isArray(value) ? 'array' : typeof value;
 }
 
@@ -29,18 +26,22 @@ function kind(value: unknown): string {
  * either side passes: the fixture and the account hold different data.
  */
 function shapeDiffs(actual: unknown, expected: unknown, at = '$'): string[] {
-    if (actual === null || expected === null) return [];
+    if (actual === null || expected === null) {
+        return [];
+    }
     if (kind(actual) !== kind(expected)) {
         return [`${at}: ${kind(actual)}, fixture ${kind(expected)}`];
     }
     if (Array.isArray(actual) && Array.isArray(expected)) {
         const [model] = expected;
-        if (model === undefined) return [];
-        return actual.flatMap((item, index) =>
-            shapeDiffs(item, model, `${at}[${index}]`),
-        );
+        if (model === undefined) {
+            return [];
+        }
+        return actual.flatMap((item, index) => shapeDiffs(item, model, `${at}[${index}]`));
     }
-    if (typeof actual !== 'object' || typeof expected !== 'object') return [];
+    if (typeof actual !== 'object' || typeof expected !== 'object') {
+        return [];
+    }
     const have = actual as Record<string, unknown>;
     const want = expected as Record<string, unknown>;
     const keys = new Set([...Object.keys(have), ...Object.keys(want)]);
@@ -100,33 +101,24 @@ describeSignedIn('predictions on dev', () => {
     });
 
     it('reads the predictions and the community stats of the first event', async () => {
-        const first = (
-            await getUserPicks({ status: 'active', limit: 3, offset: 0 })
-        ).events[0];
+        const first = (await getUserPicks({ status: 'active', limit: 3, offset: 0 })).events[0];
         const slug =
             first?.slug ??
-            (await getUserPicks({ status: 'past', limit: 3, offset: 0 }))
-                .events[0]?.slug;
+            (await getUserPicks({ status: 'past', limit: 3, offset: 0 })).events[0]?.slug;
         expect(slug).toEqual(expect.any(String));
-        if (!slug) return;
+        if (!slug) {
+            return;
+        }
 
         const mine = await getUserEventPrediction(slug);
         const stats = await getEventPredictionStats({ eventSlug: slug });
 
         expect(
-            shapeDiffs(
-                mine,
-                data(
-                    'prediction/get-predictions-event-me/constructed-two-picks',
-                ),
-            ),
+            shapeDiffs(mine, data('prediction/get-predictions-event-me/constructed-two-picks')),
         ).toEqual([]);
         expect(stats.code).toBe(200);
         expect(
-            shapeDiffs(
-                stats.data,
-                data('prediction/get-event-prediction-stats/with-votes'),
-            ),
+            shapeDiffs(stats.data, data('prediction/get-event-prediction-stats/with-votes')),
         ).toEqual([]);
     });
 });

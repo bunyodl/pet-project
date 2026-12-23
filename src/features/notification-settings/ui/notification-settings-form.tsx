@@ -12,13 +12,11 @@ import { RemindLeadPicker } from '@/features/notification-settings/ui/remind-lea
 
 import type { NotificationSettings } from '@/shared/api/mock/notification-settings/notification-settings';
 
-type NotificationSettingsFormProps = {
+interface NotificationSettingsFormProps {
     settings: NotificationSettings;
-};
+}
 
-export function NotificationSettingsForm({
-    settings,
-}: NotificationSettingsFormProps) {
+export function NotificationSettingsForm({ settings }: NotificationSettingsFormProps) {
     const { mutate } = useUpdateNotificationSettings();
     const { denied, change } = usePushSwitch(push => mutate({ push }));
 
@@ -42,9 +40,7 @@ export function NotificationSettingsForm({
             ))}
             <RemindLeadPicker
                 minutes={settings.defaultReminderLeadMinutes}
-                onChange={defaultReminderLeadMinutes =>
-                    mutate({ defaultReminderLeadMinutes })
-                }
+                onChange={defaultReminderLeadMinutes => mutate({ defaultReminderLeadMinutes })}
             />
         </View>
     );

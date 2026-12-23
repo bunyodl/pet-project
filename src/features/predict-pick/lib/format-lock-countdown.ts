@@ -8,8 +8,12 @@ export function formatLockCountdown(lockAt: number, now: number): string {
     const hours = Math.floor((remaining % DAY_MS) / HOUR_MS);
     const minutes = Math.max(1, Math.floor((remaining % HOUR_MS) / MINUTE_MS));
 
-    if (days > 0) return `${days}d ${hours}h`;
-    if (hours > 0) return `${hours}h ${minutes}m`;
+    if (days > 0) {
+        return `${days}d ${hours}h`;
+    }
+    if (hours > 0) {
+        return `${hours}h ${minutes}m`;
+    }
 
     return `${minutes}m`;
 }

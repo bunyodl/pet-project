@@ -11,7 +11,9 @@ import { useSeasonStanding } from '../model/hooks/use-season-standing';
 export function RankPill({ profile }: { profile: PredictionProfile }) {
     const standing = useSeasonStanding(profile);
 
-    if (!standing) return null;
+    if (!standing) {
+        return null;
+    }
 
     return (
         <Link href={routes.leaderboard} asChild>

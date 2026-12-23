@@ -1,13 +1,16 @@
-type WhenSource = {
+interface WhenSource {
     date: string | null;
     time: string | null;
     timezone: string | null;
     startsAt: string | null;
     venue: string | null;
     location: string | null;
-};
+}
 
-type EventWhen = { whenLine: string; timeText: string | null };
+interface EventWhen {
+    whenLine: string;
+    timeText: string | null;
+}
 
 const JOINER = ' · ';
 
@@ -54,8 +57,7 @@ export function formatEventWhen(event: WhenSource): EventWhen {
     }
 
     const day = event.date ? new Date(`${event.date}T00:00:00Z`) : null;
-    const dayText =
-        day && !Number.isNaN(day.getTime()) ? formatDay(day, 'UTC') : '';
+    const dayText = day && !Number.isNaN(day.getTime()) ? formatDay(day, 'UTC') : '';
     return {
         whenLine: [dayText, place].filter(Boolean).join(JOINER),
         timeText: null,

@@ -15,14 +15,13 @@ import { TextField } from '@/shared/ui/text-field';
 
 import { useSignInMutation } from '../model/hooks/use-sign-in-mutation';
 import { useSignInReturnTo } from '../model/hooks/use-sign-in-return-to';
-import {
-    type SignInFormData,
-    signInFormSchema,
-} from '../model/schemas/sign-in-form.schema';
+import { type SignInFormData, signInFormSchema } from '../model/schemas/sign-in-form.schema';
 import { SignInHeading } from './sign-in-heading';
 import { SignInPasswordField } from './sign-in-password-field';
 
-type SignInFormProps = { socialSignIn?: ReactNode };
+interface SignInFormProps {
+    socialSignIn?: ReactNode;
+}
 
 export function SignInForm({ socialSignIn }: SignInFormProps) {
     const returnTo = useSignInReturnTo();
@@ -36,7 +35,9 @@ export function SignInForm({ socialSignIn }: SignInFormProps) {
     });
 
     const submit = form.handleSubmit(data => {
-        if (signIn.isPending || !requireOnline()) return;
+        if (signIn.isPending || !requireOnline()) {
+            return;
+        }
 
         signIn.mutate(
             { data },
@@ -51,9 +52,7 @@ export function SignInForm({ socialSignIn }: SignInFormProps) {
         <View className="flex-1 gap-6">
             <SignInHeading />
 
-            {signIn.isError ? (
-                <Banner variant="error" message={signIn.error.message} />
-            ) : null}
+            {signIn.isError ? <Banner variant="error" message={signIn.error.message} /> : null}
 
             <View className="gap-4.5">
                 <Controller
@@ -93,11 +92,7 @@ export function SignInForm({ socialSignIn }: SignInFormProps) {
             </View>
 
             {online ? (
-                <Button
-                    size="cta"
-                    loading={signIn.isPending}
-                    onPress={() => void submit()}
-                >
+                <Button size="cta" loading={signIn.isPending} onPress={() => void submit()}>
                     Sign In
                 </Button>
             ) : (

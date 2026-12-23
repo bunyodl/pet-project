@@ -10,7 +10,4 @@ export const UNKNOWN_NAME = 'TBA';
 export const NO_POINTS = 'NP';
 export const UNDERDOG_NOTE = 'underdog';
 
-export const NO_WINNER_METHODS: ReadonlySet<string> = new Set([
-    'Draw',
-    'No Contest',
-]);
+export const NO_WINNER_METHODS: ReadonlySet<string> = new Set(['Draw', 'No Contest']);

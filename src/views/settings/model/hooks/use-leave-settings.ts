@@ -5,6 +5,5 @@ import { routes } from '@/shared/config/routes';
 export function useLeaveSettings() {
     const router = useRouter();
 
-    return () =>
-        router.canGoBack() ? router.back() : router.replace(routes.me);
+    return () => (router.canGoBack() ? router.back() : router.replace(routes.me));
 }

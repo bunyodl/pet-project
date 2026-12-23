@@ -17,15 +17,12 @@ import { PicksEmpty } from './picks-empty';
 import { PicksTabs } from './picks-tabs';
 import { ScorecardRow } from './scorecard-row';
 
-type MyPredictionsPicksProps = {
+interface MyPredictionsPicksProps {
     header: ReactNode;
     refetchHeader: () => Promise<unknown>;
-};
+}
 
-export function MyPredictionsPicks({
-    header,
-    refetchHeader,
-}: MyPredictionsPicksProps) {
+export function MyPredictionsPicks({ header, refetchHeader }: MyPredictionsPicksProps) {
     const router = useRouter();
     const picks = useMyPicks(refetchHeader);
     const predictSheet = usePredictSheet();
@@ -42,20 +39,13 @@ export function MyPredictionsPicks({
                 ListHeaderComponent={
                     <View>
                         {header}
-                        <PicksTabs
-                            tab={picks.tab}
-                            tabs={picks.tabs}
-                            onChange={picks.setTab}
-                        />
+                        <PicksTabs tab={picks.tab} tabs={picks.tabs} onChange={picks.setTab} />
                     </View>
                 }
                 renderItem={({ item }) => (
                     <View className="px-4">
                         {item.kind === 'card' ? (
-                            <ScorecardRow
-                                card={item.card}
-                                eventName={item.eventName}
-                            />
+                            <ScorecardRow card={item.card} eventName={item.eventName} />
                         ) : (
                             <PickRow
                                 row={item.row}
@@ -64,22 +54,14 @@ export function MyPredictionsPicks({
                                         ? predictSheet.open({
                                               fightId: item.row.fightId,
                                           })
-                                        : router.push(
-                                              routes.fight(
-                                                  String(item.row.fightId),
-                                              ),
-                                          )
+                                        : router.push(routes.fight(String(item.row.fightId)))
                                 }
                             />
                         )}
                     </View>
                 )}
                 ListEmptyComponent={
-                    <PicksEmpty
-                        tab={picks.tab}
-                        status={picks.status}
-                        onRetry={picks.retry}
-                    />
+                    <PicksEmpty tab={picks.tab} status={picks.status} onRetry={picks.retry} />
                 }
                 ListFooterComponent={
                     picks.endReached?.isFetchingNextPage ? (

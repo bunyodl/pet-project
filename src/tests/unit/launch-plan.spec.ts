@@ -1,7 +1,4 @@
-import {
-    markIntroSeen,
-    readIntroSeen,
-} from '@/views/launch/lib/intro-seen-storage';
+import { markIntroSeen, readIntroSeen } from '@/views/launch/lib/intro-seen-storage';
 import { resolveLaunchPlan } from '@/views/launch/lib/resolve-launch-plan';
 
 const PLAIN_START = {
@@ -16,16 +13,12 @@ describe('launch plan', () => {
     });
 
     it('sends a returning user to home', () => {
-        expect(resolveLaunchPlan({ ...PLAIN_START, introSeen: true })).toBe(
-            'home',
-        );
+        expect(resolveLaunchPlan({ ...PLAIN_START, introSeen: true })).toBe('home');
     });
 
     it('opens a deep link at once, first run or not', () => {
         const initialUrl = 'greyball://events/gut-check-42';
-        expect(resolveLaunchPlan({ ...PLAIN_START, initialUrl })).toBe(
-            'deep-link',
-        );
+        expect(resolveLaunchPlan({ ...PLAIN_START, initialUrl })).toBe('deep-link');
     });
 
     it('does not take the Expo Go start address for a link', () => {
@@ -34,9 +27,7 @@ describe('launch plan', () => {
     });
 
     it('shows no launch or intro while the onboarding flag is off', () => {
-        expect(
-            resolveLaunchPlan({ ...PLAIN_START, onboardingEnabled: false }),
-        ).toBe('off');
+        expect(resolveLaunchPlan({ ...PLAIN_START, onboardingEnabled: false })).toBe('off');
     });
 });
 

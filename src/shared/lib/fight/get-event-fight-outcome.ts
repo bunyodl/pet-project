@@ -10,9 +10,7 @@ export interface EventFightOutcomeResult {
     resultOutcome: ResultOutcome;
 }
 
-export function getEventFightOutcome(
-    fight: FightDetailsResponse,
-): EventFightOutcomeResult {
+export function getEventFightOutcome(fight: FightDetailsResponse): EventFightOutcomeResult {
     const result = fight.result?.toLowerCase();
 
     if (result === 'draw') {

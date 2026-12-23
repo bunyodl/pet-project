@@ -22,25 +22,16 @@ function main() {
         console.log('install-hooks: not a git checkout, hooks skipped.');
         return;
     }
-    const dirs = git(
-        'rev-parse',
-        '--path-format=absolute',
-        '--git-dir',
-        '--git-common-dir',
-    );
+    const dirs = git('rev-parse', '--path-format=absolute', '--git-dir', '--git-common-dir');
     const [gitDir, commonDir] = dirs.stdout.trim().split('\n');
     const isLinkedWorktree = gitDir !== commonDir;
-    const lefthookRoot = isLinkedWorktree
-        ? path.dirname(commonDir)
-        : import.meta.dirname;
+    const lefthookRoot = isLinkedWorktree ? path.dirname(commonDir) : import.meta.dirname;
     const require = createRequire(path.join(lefthookRoot, 'package.json'));
     let manifestPath;
     try {
         manifestPath = require.resolve('lefthook/package.json');
     } catch {
-        console.log(
-            `install-hooks: no lefthook in ${lefthookRoot}, hooks skipped.`,
-        );
+        console.log(`install-hooks: no lefthook in ${lefthookRoot}, hooks skipped.`);
         return;
     }
     if (isLinkedWorktree) {
@@ -52,9 +43,7 @@ function main() {
         stdio: 'inherit',
     });
     if (result.status !== 0) {
-        console.warn(
-            'install-hooks: `lefthook install` failed; run it by hand.',
-        );
+        console.warn('install-hooks: `lefthook install` failed; run it by hand.');
     }
 }
 

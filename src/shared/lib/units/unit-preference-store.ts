@@ -13,13 +13,17 @@ let preference: UnitPreference = DEFAULT_UNIT_PREFERENCE;
 let chosenBeforeLoad = false;
 
 function emit() {
-    for (const listener of listeners) listener();
+    for (const listener of listeners) {
+        listener();
+    }
 }
 
 const loaded = queryCacheStorage
     .getItem(UNIT_PREFERENCE_STORAGE_KEY)
     .then(stored => {
-        if (chosenBeforeLoad || !isUnitPreference(stored)) return;
+        if (chosenBeforeLoad || !isUnitPreference(stored)) {
+            return;
+        }
         preference = stored;
         emit();
     })
@@ -41,7 +45,5 @@ export async function setUnitPreference(next: UnitPreference): Promise<void> {
     preference = next;
     emit();
     await loaded;
-    await queryCacheStorage
-        .setItem(UNIT_PREFERENCE_STORAGE_KEY, next)
-        .catch(reportError);
+    await queryCacheStorage.setItem(UNIT_PREFERENCE_STORAGE_KEY, next).catch(reportError);
 }

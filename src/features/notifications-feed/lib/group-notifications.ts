@@ -1,15 +1,9 @@
 import type { FeedNotification } from '@/shared/api/mock/notifications-feed/notifications-feed';
 
 import type { FeedGroup, FeedRowItem } from '../types/feed-group.type';
-import {
-    formatNotificationTime,
-    isSameLocalDay,
-} from './format-notification-time';
+import { formatNotificationTime, isSameLocalDay } from './format-notification-time';
 
-export function groupNotifications(
-    notifications: FeedNotification[],
-    now: number,
-): FeedGroup[] {
+export function groupNotifications(notifications: FeedNotification[], now: number): FeedGroup[] {
     const today: FeedRowItem[] = [];
     const earlier: FeedRowItem[] = [];
 

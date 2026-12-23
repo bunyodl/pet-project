@@ -33,7 +33,9 @@ const MODELS: Record<LeaderboardBoard, BoardModel> = {
 };
 
 function valueFor(board: LeaderboardBoard, player: LeaderboardPlayer) {
-    if (board === 'season') return Math.round(player.totalXp * SEASON_XP_SHARE);
+    if (board === 'season') {
+        return Math.round(player.totalXp * SEASON_XP_SHARE);
+    }
     return board === 'all-time' ? player.totalXp : player.accuracy;
 }
 
@@ -42,18 +44,15 @@ export function buildStanding(
     player: LeaderboardPlayer,
 ): LeaderboardStanding | null {
     const value = valueFor(board, player);
-    const unqualified =
-        value <= 0 ||
-        (board === 'accuracy' && player.picks < MIN_ACCURACY_PICKS);
-    if (unqualified) return null;
+    const unqualified = value <= 0 || (board === 'accuracy' && player.picks < MIN_ACCURACY_PICKS);
+    if (unqualified) {
+        return null;
+    }
 
     const { population, anchorValue, anchorRank, scale } = MODELS[board];
     const rank = Math.min(
         population,
-        Math.max(
-            1,
-            Math.round(anchorRank * Math.exp((anchorValue - value) / scale)),
-        ),
+        Math.max(1, Math.round(anchorRank * Math.exp((anchorValue - value) / scale))),
     );
     return {
         rank,

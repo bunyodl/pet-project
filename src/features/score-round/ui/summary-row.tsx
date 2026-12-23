@@ -3,19 +3,14 @@ import { View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type SummaryRowProps = {
+interface SummaryRowProps {
     label: string;
     value: string;
     caption: string;
     highlighted?: boolean;
-};
+}
 
-export function SummaryRow({
-    label,
-    value,
-    caption,
-    highlighted = false,
-}: SummaryRowProps) {
+export function SummaryRow({ label, value, caption, highlighted = false }: SummaryRowProps) {
     return (
         <View
             className={cn(
@@ -24,12 +19,8 @@ export function SummaryRow({
             )}
         >
             <Text className="text-micro text-text-muted">{label}</Text>
-            <Text className="font-display text-number-lg text-ink">
-                {value}
-            </Text>
-            <Text className="text-caption text-ink font-semibold">
-                {caption}
-            </Text>
+            <Text className="font-display text-number-lg text-ink">{value}</Text>
+            <Text className="text-caption text-ink font-semibold">{caption}</Text>
         </View>
     );
 }

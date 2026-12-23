@@ -15,9 +15,7 @@ export function SignInPage({ header }: { header: ReactNode }) {
         <ScreenEnter>
             {header}
             <KeyboardAwareScrollView contentContainerClassName="grow px-6 pt-7 pb-10">
-                <SignInForm
-                    socialSignIn={<SocialSignIn returnTo={returnTo} />}
-                />
+                <SignInForm socialSignIn={<SocialSignIn returnTo={returnTo} />} />
                 <CreateAccountLine returnTo={returnTo} />
             </KeyboardAwareScrollView>
         </ScreenEnter>

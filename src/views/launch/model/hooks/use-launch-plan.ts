@@ -1,10 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 
-import {
-    type LaunchPlan,
-    resolveLaunchPlan,
-} from '@/views/launch/lib/resolve-launch-plan';
+import { type LaunchPlan, resolveLaunchPlan } from '@/views/launch/lib/resolve-launch-plan';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 
@@ -22,7 +19,9 @@ export function useLaunchPlan(): LaunchPlan | null {
 
     const onboardingEnabled = isFeatureEnabled('onboarding');
 
-    if (!onboardingEnabled) return 'off';
+    if (!onboardingEnabled) {
+        return 'off';
+    }
     if (initialUrl.data === undefined || introSeen.data === undefined) {
         return null;
     }

@@ -9,21 +9,19 @@ import {
 
 import { requireOnline } from '@/shared/lib/offline/require-online';
 
-type UseSubmitPickParams = {
+interface UseSubmitPickParams {
     fightId: number;
     saved: UserEventPrediction | undefined;
     vibration: boolean;
     onLocked: () => void;
-};
+}
 
-type PickToSend = { winnerId: number; method: PredictedMethod };
+interface PickToSend {
+    winnerId: number;
+    method: PredictedMethod;
+}
 
-export function useSubmitPick({
-    fightId,
-    saved,
-    vibration,
-    onLocked,
-}: UseSubmitPickParams) {
+export function useSubmitPick({ fightId, saved, vibration, onLocked }: UseSubmitPickParams) {
     const create = useCreatePrediction();
     const update = useUpdatePrediction();
 
@@ -37,16 +35,15 @@ export function useSubmitPick({
     return {
         pending: create.isPending || update.isPending,
         submit: ({ winnerId, method }: PickToSend) => {
-            if (!requireOnline()) return;
+            if (!requireOnline()) {
+                return;
+            }
             const body = {
                 predictedWinnerId: winnerId,
                 predictedMethod: method,
             };
             if (saved) {
-                update.mutate(
-                    { predictionId: saved.predictionId, body },
-                    { onSuccess },
-                );
+                update.mutate({ predictionId: saved.predictionId, body }, { onSuccess });
             } else {
                 create.mutate({ fightId, ...body }, { onSuccess });
             }

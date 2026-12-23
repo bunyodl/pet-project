@@ -4,11 +4,7 @@ import { useState } from 'react';
 import { CodeActions } from '@/views/two-factor/backup/ui/code-actions';
 import { CodesPanel } from '@/views/two-factor/backup/ui/codes-panel';
 
-import {
-    clearShownBackupCodes,
-    StepIntro,
-    StepScreen,
-} from '@/features/two-factor';
+import { clearShownBackupCodes, StepIntro, StepScreen } from '@/features/two-factor';
 
 import { routes } from '@/shared/config/routes';
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
@@ -16,10 +12,10 @@ import { Button } from '@/shared/ui/button';
 import { Checkbox } from '@/shared/ui/checkbox';
 import { Text } from '@/shared/ui/text';
 
-type BackupScreenProps = {
+interface BackupScreenProps {
     codes: string[];
     setup: boolean;
-};
+}
 
 export function BackupScreen({ codes, setup }: BackupScreenProps) {
     const router = useRouter();
@@ -43,9 +39,7 @@ export function BackupScreen({ codes, setup }: BackupScreenProps) {
                     <Button
                         size="cta"
                         disabled={!saved}
-                        onPress={() =>
-                            leave(router.replace, routes.twoFactor.done)
-                        }
+                        onPress={() => leave(router.replace, routes.twoFactor.done)}
                     >
                         Finish
                     </Button>
@@ -63,8 +57,8 @@ export function BackupScreen({ codes, setup }: BackupScreenProps) {
             <CodesPanel codes={codes} />
             <CodeActions codes={codes} />
             <Text className="text-caption text-text-muted leading-normal">
-                We never email these. You can see how many are left, or get new
-                ones, in Settings → Security.
+                We never email these. You can see how many are left, or get new ones, in Settings →
+                Security.
             </Text>
             {setup ? (
                 <Checkbox

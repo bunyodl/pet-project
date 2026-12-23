@@ -5,12 +5,12 @@ import { useSocialPress } from '../model/hooks/use-social-press';
 import { useSocialProviders } from '../model/hooks/use-social-providers';
 import { SocialButton } from './social-button';
 
-type SocialSignInGroupProps = {
+interface SocialSignInGroupProps {
     labelPrefix: SocialLabelPrefix;
     onApple?: () => unknown;
     onGoogle?: () => unknown;
     providers?: SocialProvider[];
-};
+}
 
 export function SocialSignInGroup({
     labelPrefix,

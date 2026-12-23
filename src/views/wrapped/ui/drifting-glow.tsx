@@ -1,7 +1,4 @@
-import Animated, {
-    interpolate,
-    useAnimatedStyle,
-} from 'react-native-reanimated';
+import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated';
 
 import { WrappedGlow } from '@/features/wrapped';
 
@@ -22,22 +19,14 @@ export function DriftingGlow({ blob }: { blob: DriftBlob }) {
             { translateX: interpolate(progress.get(), [0, 1], [from.x, to.x]) },
             { translateY: interpolate(progress.get(), [0, 1], [from.y, to.y]) },
             {
-                scale: interpolate(
-                    progress.get(),
-                    [0, 1],
-                    [from.scale, to.scale],
-                ),
+                scale: interpolate(progress.get(), [0, 1], [from.scale, to.scale]),
             },
         ],
     }));
 
     return (
         <Animated.View
-            style={[
-                { position: 'absolute', opacity: blob.opacity },
-                blob.position,
-                drift,
-            ]}
+            style={[{ position: 'absolute', opacity: blob.opacity }, blob.position, drift]}
         >
             <WrappedGlow size={blob.size} />
         </Animated.View>

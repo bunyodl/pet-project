@@ -6,7 +6,7 @@ import { Text } from '@/shared/ui/text';
 import { type BoutFighter, BoutFighterColumn } from './bout-fighter';
 import { BoutPredictButton } from './bout-predict-button';
 
-type BoutBigBodyProps = {
+interface BoutBigBodyProps {
     label: string;
     fighterA: BoutFighter;
     fighterB: BoutFighter;
@@ -15,7 +15,7 @@ type BoutBigBodyProps = {
     onOpenFight?: () => void;
     dark?: boolean;
     main?: boolean;
-};
+}
 
 function BoutBigBody({
     label,
@@ -56,9 +56,7 @@ function BoutBigBody({
                 </Text>
                 <BoutFighterColumn fighter={fighterB} dark={dark} main={main} />
             </View>
-            {predictLabel ? (
-                <BoutPredictButton label={predictLabel} onPress={onPredict} />
-            ) : null}
+            {predictLabel ? <BoutPredictButton label={predictLabel} onPress={onPredict} /> : null}
         </>
     );
 }

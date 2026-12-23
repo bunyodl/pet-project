@@ -9,10 +9,10 @@ import { ServerErrorEmptyState } from '@/shared/ui/server-error-empty-state';
 
 import { TwoFactorStepSkeleton } from './two-factor-step-skeleton';
 
-type TwoFactorOnGateProps = {
+interface TwoFactorOnGateProps {
     children: (status: TwoFactorStatus) => ReactNode;
     skeleton?: ReactNode;
-};
+}
 
 export function TwoFactorOnGate({
     children,
@@ -22,14 +22,13 @@ export function TwoFactorOnGate({
 
     if (status === undefined) {
         return isError ? (
-            <ServerErrorEmptyState
-                errorCode="TWO_FACTOR_STATUS"
-                onRetry={refetch}
-            />
+            <ServerErrorEmptyState errorCode="TWO_FACTOR_STATUS" onRetry={refetch} />
         ) : (
             skeleton
         );
     }
-    if (!status.enabled) return <Redirect href={routes.settings.security} />;
+    if (!status.enabled) {
+        return <Redirect href={routes.settings.security} />;
+    }
     return children(status);
 }

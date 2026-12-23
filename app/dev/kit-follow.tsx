@@ -20,11 +20,7 @@ function Caption({ text }: { text: string }) {
 }
 
 function Row({ children }: { children: ReactNode }) {
-    return (
-        <View className="flex-row flex-wrap items-center gap-3">
-            {children}
-        </View>
-    );
+    return <View className="flex-row flex-wrap items-center gap-3">{children}</View>;
 }
 
 function noop() {}
@@ -92,11 +88,7 @@ function Interactive() {
 function Prompt() {
     return (
         <Section title="Organisation prompt">
-            <FollowOrgPrompt
-                name="Gut Check"
-                onTurnOn={noop}
-                onDismiss={noop}
-            />
+            <FollowOrgPrompt name="Gut Check" onTurnOn={noop} onDismiss={noop} />
         </Section>
     );
 }

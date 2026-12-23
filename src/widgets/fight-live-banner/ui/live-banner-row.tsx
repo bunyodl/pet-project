@@ -7,19 +7,14 @@ import { Text } from '@/shared/ui/text';
 
 import { NUDGE_HALF_MS, NUDGE_OFFSET } from '../config/live-banner';
 
-type LiveBannerRowProps = {
+interface LiveBannerRowProps {
     round: number;
     countdown: string;
     className?: string;
     onPress: () => void;
-};
+}
 
-export function LiveBannerRow({
-    round,
-    countdown,
-    className,
-    onPress,
-}: LiveBannerRowProps) {
+export function LiveBannerRow({ round, countdown, className, onPress }: LiveBannerRowProps) {
     const offset = useLoopAnimation({
         from: 0,
         to: NUDGE_OFFSET,
@@ -40,9 +35,7 @@ export function LiveBannerRow({
                 className="greyball-border bg-primary flex-row items-center gap-3.5 p-4 active:opacity-90"
             >
                 <View className="bg-on-dark/18 size-11 items-center justify-center rounded-full">
-                    <Text className="text-card-title font-display text-on-dark">
-                        {`R${round}`}
-                    </Text>
+                    <Text className="text-card-title font-display text-on-dark">{`R${round}`}</Text>
                 </View>
                 <View className="flex-1 gap-0.5">
                     <Text className="text-body-lg text-on-dark font-semibold">

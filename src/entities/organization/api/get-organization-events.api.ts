@@ -10,10 +10,7 @@ import type {
 const DEFAULT_LIMIT = 10;
 const DEFAULT_OFFSET = 0;
 
-type OrganizationEventsQueryParams = Omit<
-    GetOrganizationEventsRequest,
-    'organizationSlug'
->;
+type OrganizationEventsQueryParams = Omit<GetOrganizationEventsRequest, 'organizationSlug'>;
 
 export async function getOrganizationEvents({
     organizationSlug,
@@ -25,11 +22,11 @@ export async function getOrganizationEvents({
         ...params,
     };
 
-    return apiClient<
-        APIResponse<GetOrganizationEventsResponse>,
-        OrganizationEventsQueryParams
-    >(`/organizations/${encodePathSegment(organizationSlug)}/events`, {
-        method: 'GET',
-        params: queryParams,
-    });
+    return apiClient<APIResponse<GetOrganizationEventsResponse>, OrganizationEventsQueryParams>(
+        `/organizations/${encodePathSegment(organizationSlug)}/events`,
+        {
+            method: 'GET',
+            params: queryParams,
+        },
+    );
 }

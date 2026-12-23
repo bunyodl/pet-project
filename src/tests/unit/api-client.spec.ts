@@ -103,12 +103,8 @@ function htmlResponse(status: number): FakeResponse {
     };
 }
 
-function fakeFetch(
-    response: FakeResponse = jsonResponse(200, success),
-): FetchMock {
-    return jest.fn<Promise<FakeResponse>, [string, RequestInit]>(() =>
-        Promise.resolve(response),
-    );
+function fakeFetch(response: FakeResponse = jsonResponse(200, success)): FetchMock {
+    return jest.fn<Promise<FakeResponse>, [string, RequestInit]>(() => Promise.resolve(response));
 }
 
 function mockFetch(response?: FakeResponse): FetchMock {
@@ -119,7 +115,9 @@ function mockFetch(response?: FakeResponse): FetchMock {
 
 function lastCall(fetchMock: FetchMock): { url: URL; init: RequestInit } {
     const call = fetchMock.mock.calls.at(-1);
-    if (!call) throw new Error('fetch was not called');
+    if (!call) {
+        throw new Error('fetch was not called');
+    }
     return { url: new URL(call[0]), init: call[1] };
 }
 
@@ -130,14 +128,10 @@ function sentHeaders(fetchMock: FetchMock): Headers {
 // The env is read at module load, so every test loads a fresh copy.
 function loadClient() {
     jest.resetModules();
-    const reporter = jest.requireActual<ErrorReporterModule>(
-        '@/shared/lib/error-reporter',
-    );
+    const reporter = jest.requireActual<ErrorReporterModule>('@/shared/lib/error-reporter');
     const report = jest.fn();
     reporter.setErrorReporter(report);
-    const client = jest.requireActual<ApiClientModule>(
-        '@/shared/api/api-client',
-    );
+    const client = jest.requireActual<ApiClientModule>('@/shared/api/api-client');
     return { apiClient: client.default, isApiError: client.isApiError, report };
 }
 
@@ -254,9 +248,7 @@ describe('apiClient Content-Type', () => {
 
         await apiClient('/example-post', { method, body: '{}' });
 
-        expect(sentHeaders(fetchMock).get('Content-Type')).toBe(
-            'application/json',
-        );
+        expect(sentHeaders(fetchMock).get('Content-Type')).toBe('application/json');
     });
 
     it.each([
@@ -331,9 +323,7 @@ describe('apiClient Origin', () => {
             headers: { Origin: 'https://other.example.com' },
         });
 
-        expect(sentHeaders(fetchMock).get('Origin')).toBe(
-            'https://other.example.com',
-        );
+        expect(sentHeaders(fetchMock).get('Origin')).toBe('https://other.example.com');
     });
 
     it('refuses a write without a configured origin', async () => {
@@ -341,9 +331,7 @@ describe('apiClient Origin', () => {
         const fetchMock = mockFetch();
         const { apiClient } = loadClient();
 
-        await expect(
-            apiClient('/example-post', { method: 'POST' }),
-        ).rejects.toThrow(
+        await expect(apiClient('/example-post', { method: 'POST' })).rejects.toThrow(
             'EXPO_PUBLIC_WEB_ORIGIN environment variable is not configured',
         );
         expect(fetchMock).not.toHaveBeenCalled();
@@ -427,19 +415,16 @@ describe('apiClient responses', () => {
         [validationError, 'Invalid input data was provided.', 422],
         [badRequest, 'Bad Request', 400],
         [signedOut, 'Unauthorized error.', 401],
-    ])(
-        'rejects a JSON error body with an ApiError (%#)',
-        async (body, message, status) => {
-            mockFetch(jsonResponse(status, body));
-            const { apiClient, isApiError } = loadClient();
+    ])('rejects a JSON error body with an ApiError (%#)', async (body, message, status) => {
+        mockFetch(jsonResponse(status, body));
+        const { apiClient, isApiError } = loadClient();
 
-            const error = await captureError(apiClient('/events'));
+        const error = await captureError(apiClient('/events'));
 
-            expect(isApiError(error)).toBe(true);
-            expect(error).toBeInstanceOf(Error);
-            expect(error).toMatchObject({ message, status, data: body });
-        },
-    );
+        expect(isApiError(error)).toBe(true);
+        expect(error).toBeInstanceOf(Error);
+        expect(error).toMatchObject({ message, status, data: body });
+    });
 
     it('falls back to "API Error" when the body has no message', async () => {
         mockFetch(jsonResponse(500, { ...badRequest, code: 500, message: '' }));
@@ -500,9 +485,7 @@ describe('apiClient error reporting', () => {
         mockFetch(htmlResponse(500));
         const { apiClient, report } = loadClient();
 
-        const error = await captureError(
-            apiClient('/example-post', { method: 'POST' }),
-        );
+        const error = await captureError(apiClient('/example-post', { method: 'POST' }));
 
         expect(report).toHaveBeenCalledTimes(1);
         expect(report).toHaveBeenCalledWith(error, {

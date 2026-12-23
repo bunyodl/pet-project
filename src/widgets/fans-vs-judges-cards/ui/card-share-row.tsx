@@ -39,9 +39,7 @@ export function CardShareRow({ score, percent, side, isYours }: CardRowModel) {
             <View className="w-16 items-center gap-0.5">
                 <Text className="font-display text-number-sm">{score}</Text>
                 {isYours ? (
-                    <Text className="text-tab-label text-primary-text font-bold">
-                        Your card
-                    </Text>
+                    <Text className="text-tab-label text-primary-text font-bold">Your card</Text>
                 ) : null}
             </View>
             <View className="flex-1 flex-row items-center gap-2">

@@ -5,7 +5,11 @@ export function groupTitle(
     hiddenLeft: number,
     hiddenTotal: number,
 ): string {
-    if (category !== 'Hidden') return category;
-    if (hiddenLeft === 0) return `Hidden · all ${String(hiddenTotal)} found`;
+    if (category !== 'Hidden') {
+        return category;
+    }
+    if (hiddenLeft === 0) {
+        return `Hidden · all ${String(hiddenTotal)} found`;
+    }
     return `Hidden · ${String(hiddenLeft)} of ${String(hiddenTotal)} left to find`;
 }

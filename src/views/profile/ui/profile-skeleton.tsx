@@ -7,11 +7,7 @@ import { ProfileRowSkeleton } from './profile-row-skeleton';
 
 export function ProfileSkeleton() {
     return (
-        <View
-            aria-busy
-            aria-label="Loading profile"
-            className="bg-background flex-1"
-        >
+        <View aria-busy aria-label="Loading profile" className="bg-background flex-1">
             <SafeTop />
             <View className="flex-row justify-end gap-2 px-4">
                 <Skeleton className="size-11 rounded-full" />

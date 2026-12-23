@@ -4,22 +4,13 @@ import { View } from 'react-native';
 import type { FollowKind } from '@/shared/api/mock/follow/follow';
 import { useFeature } from '@/shared/hooks/use-feature';
 import { cn } from '@/shared/lib/class-names/cn';
-import {
-    FollowButton,
-    type FollowButtonProps,
-} from '@/shared/ui/follow-button';
-import {
-    FollowOrgPrompt,
-    type FollowOrgPromptProps,
-} from '@/shared/ui/follow-org-prompt';
+import { FollowButton, type FollowButtonProps } from '@/shared/ui/follow-button';
+import { FollowOrgPrompt, type FollowOrgPromptProps } from '@/shared/ui/follow-org-prompt';
 
-import {
-    type FollowGuard,
-    useFollowAction,
-} from '../model/hooks/use-follow-action';
+import { type FollowGuard, useFollowAction } from '../model/hooks/use-follow-action';
 import { UnfollowDialog } from './unfollow-dialog';
 
-type FollowActionProps = {
+interface FollowActionProps {
     kind: FollowKind;
     slug: string;
     name: string;
@@ -31,7 +22,7 @@ type FollowActionProps = {
     promptVariant?: FollowOrgPromptProps['variant'];
     beside?: ReactNode;
     className?: string;
-};
+}
 
 export function FollowAction({
     kind,
@@ -47,13 +38,11 @@ export function FollowAction({
     className,
 }: FollowActionProps) {
     const { enabled } = useFeature('follow');
-    const action = useFollowAction(
-        { kind, slug, name, meta, avatarUri },
-        size,
-        guard,
-    );
+    const action = useFollowAction({ kind, slug, name, meta, avatarUri }, size, guard);
 
-    if (!enabled && !beside) return null;
+    if (!enabled && !beside) {
+        return null;
+    }
 
     const button = (
         <FollowButton

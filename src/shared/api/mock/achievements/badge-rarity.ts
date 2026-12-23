@@ -6,6 +6,8 @@ export function isMasked(entry: AchievementEntry): boolean {
 }
 
 export function badgeRarity(entry: AchievementEntry): Rarity {
-    if (isMasked(entry)) return 'hidden';
+    if (isMasked(entry)) {
+        return 'hidden';
+    }
     return entry.earnedAt === null ? 'locked' : entry.rarity;
 }

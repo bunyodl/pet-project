@@ -10,15 +10,11 @@ function storageKey(ownerId: string): string {
     return `${KEY_PREFIX}${ownerId}`;
 }
 
-function isStoredSettings(
-    value: unknown,
-): value is Partial<NotificationSettings> {
+function isStoredSettings(value: unknown): value is Partial<NotificationSettings> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-export async function readNotificationSettings(
-    ownerId: string,
-): Promise<NotificationSettings> {
+export async function readNotificationSettings(ownerId: string): Promise<NotificationSettings> {
     try {
         const raw = await AsyncStorage.getItem(storageKey(ownerId));
         const stored: unknown = raw === null ? null : JSON.parse(raw);
@@ -38,8 +34,6 @@ export async function writeNotificationSettings(
     await AsyncStorage.setItem(storageKey(ownerId), JSON.stringify(settings));
 }
 
-export async function clearNotificationSettings(
-    ownerId: string,
-): Promise<void> {
+export async function clearNotificationSettings(ownerId: string): Promise<void> {
     await AsyncStorage.removeItem(storageKey(ownerId));
 }

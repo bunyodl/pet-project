@@ -15,25 +15,23 @@ interface SessionGateProps {
     fallback?: ReactNode;
 }
 
-export function SessionGate({
-    children,
-    required,
-    fallback = null,
-}: SessionGateProps) {
+export function SessionGate({ children, required, fallback = null }: SessionGateProps) {
     const { state, retry } = useSessionPageState();
     const currentPath = useCurrentPath();
 
-    if (!required || state === 'signed-in') return children;
+    if (!required || state === 'signed-in') {
+        return children;
+    }
     if (state === 'signed-out') {
         return <Redirect href={signInHref(currentPath)} />;
     }
-    if (state === 'pending') return fallback;
+    if (state === 'pending') {
+        return fallback;
+    }
 
     return (
         <View className="flex-col items-center gap-4 py-24">
-            <Text className="text-center">
-                We couldn't check your session. Please try again.
-            </Text>
+            <Text className="text-center">We couldn't check your session. Please try again.</Text>
             <Button onPress={retry}>Try again</Button>
         </View>
     );

@@ -3,19 +3,14 @@ import { OptionCardGroup } from '@/shared/ui/option-card';
 
 import { FighterOption } from './fighter-option';
 
-type FighterOptionsProps = {
+interface FighterOptionsProps {
     fight: FightDetailsResponse;
     underdogId: number | null;
     selectedId: number | null;
     onSelect: (fighterId: number) => void;
-};
+}
 
-export function FighterOptions({
-    fight,
-    underdogId,
-    selectedId,
-    onSelect,
-}: FighterOptionsProps) {
+export function FighterOptions({ fight, underdogId, selectedId, onSelect }: FighterOptionsProps) {
     return (
         <OptionCardGroup aria-label="Who you got" className="gap-2.5">
             {[fight.fighter1Card, fight.fighter2Card].map(card => (

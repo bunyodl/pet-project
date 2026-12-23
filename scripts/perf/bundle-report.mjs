@@ -4,12 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const FINDING_SHARE = 0.05;
-const BASE64 =
-    'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const BASE64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const DIGITS = new Map([...BASE64].map((char, value) => [char, value]));
 const CODE_FILE = /\.(js|hbc)$/;
-const HERMES_TABLES =
-    'hermes:tables (strings, debug info after the last function)';
+const HERMES_TABLES = 'hermes:tables (strings, debug info after the last function)';
 const PACKAGE_GROUPS = [
     ['react-native', /^(react-native|react-native-web)$/],
     ['react', /^(react|react-dom|scheduler)$/],
@@ -37,9 +35,7 @@ function parseArgs(argv) {
     const topIndex = argv.indexOf('--top');
     const top = topIndex === -1 ? 15 : Number(argv[topIndex + 1]);
     if (!dir || !fs.existsSync(dir) || !Number.isFinite(top)) {
-        throw new Error(
-            'Usage: node scripts/perf/bundle-report.mjs <export dir> [--top <n>]',
-        );
+        throw new Error('Usage: node scripts/perf/bundle-report.mjs <export dir> [--top <n>]');
     }
     return { dir: path.resolve(dir), top };
 }
@@ -70,10 +66,14 @@ function decodeVlq(text) {
 }
 
 function lineStarts(code, isBytecode) {
-    if (isBytecode) return [0, code.length];
+    if (isBytecode) {
+        return [0, code.length];
+    }
     const starts = [0];
     for (let i = 0; i < code.length; i++) {
-        if (code[i] === 0x0a) starts.push(i + 1);
+        if (code[i] === 0x0a) {
+            starts.push(i + 1);
+        }
     }
     starts.push(code.length);
     return starts;
@@ -84,15 +84,17 @@ function attributePlain(map, starts, origin, end, add, tail) {
     let source = 0;
     let previous = null;
     const flush = next => {
-        if (previous) add(map.sources[previous.source], next - previous.at);
+        if (previous) {
+            add(map.sources[previous.source], next - previous.at);
+        }
     };
     map.mappings.split(';').forEach((group, lineIndex) => {
-        const lineStart =
-            starts[origin.line + lineIndex] +
-            (lineIndex === 0 ? origin.column : 0);
+        const lineStart = starts[origin.line + lineIndex] + (lineIndex === 0 ? origin.column : 0);
         let column = 0;
         for (const segment of group.split(',')) {
-            if (!segment) continue;
+            if (!segment) {
+                continue;
+            }
             const [columnDelta, sourceDelta] = decodeVlq(segment);
             column += columnDelta;
             const at = Math.min(lineStart + column, end);
@@ -140,7 +142,9 @@ function relativeSource(source, root) {
 
 function packageOf(source) {
     const parts = source.split('node_modules/');
-    if (parts.length < 2) return null;
+    if (parts.length < 2) {
+        return null;
+    }
     const rest = parts.at(-1).split('/');
     return rest[0].startsWith('@') ? `${rest[0]}/${rest[1]}` : rest[0];
 }
@@ -148,14 +152,10 @@ function packageOf(source) {
 function groupOf(source) {
     const name = packageOf(source);
     if (name) {
-        return (
-            PACKAGE_GROUPS.find(([, test]) => test.test(name))?.[0] ??
-            'other packages'
-        );
+        return PACKAGE_GROUPS.find(([, test]) => test.test(name))?.[0] ?? 'other packages';
     }
     return (
-        APP_LAYERS.find(([, test]) => test.test(source))?.[0] ??
-        'other (runtime, virtual modules)'
+        APP_LAYERS.find(([, test]) => test.test(source))?.[0] ?? 'other (runtime, virtual modules)'
     );
 }
 
@@ -175,9 +175,7 @@ function report({ dir, top }) {
     const root = process.cwd();
     const files = walk(dir);
     const code = files.filter(file => CODE_FILE.test(file));
-    const assets = files.filter(
-        file => !CODE_FILE.test(file) && !file.endsWith('.map'),
-    );
+    const assets = files.filter(file => !CODE_FILE.test(file) && !file.endsWith('.map'));
     const byPackage = new Map();
     const byGroup = new Map();
     const packages = new Set();
@@ -185,7 +183,9 @@ function report({ dir, top }) {
     const add = (source, bytes) => {
         const rel = relativeSource(source, root);
         const packageName = packageOf(rel);
-        if (packageName) packages.add(packageName);
+        if (packageName) {
+            packages.add(packageName);
+        }
         const name = packageName ?? rel.split('/').slice(0, 2).join('/');
         byPackage.set(name, (byPackage.get(name) ?? 0) + bytes);
         const group = groupOf(rel);
@@ -197,8 +197,8 @@ function report({ dir, top }) {
     for (const file of code) {
         const bytes = fs.readFileSync(file);
         codeTotal += bytes.length;
-        const mapFile = [`${file}.map`, file.replace(CODE_FILE, '.map')].find(
-            candidate => fs.existsSync(candidate),
+        const mapFile = [`${file}.map`, file.replace(CODE_FILE, '.map')].find(candidate =>
+            fs.existsSync(candidate),
         );
         if (!mapFile) {
             unmapped.push(path.relative(dir, file));
@@ -233,11 +233,7 @@ function report({ dir, top }) {
         '',
         table(
             ['Group', 'Size', 'Share'],
-            sorted(byGroup).map(([name, size]) => [
-                name,
-                kb(size),
-                share(size, mappedTotal),
-            ]),
+            sorted(byGroup).map(([name, size]) => [name, kb(size), share(size, mappedTotal)]),
         ),
         '',
         `## Share by package (top ${top})`,
@@ -246,11 +242,7 @@ function report({ dir, top }) {
             ['Package or folder', 'Size', 'Share'],
             sorted(byPackage)
                 .slice(0, top)
-                .map(([name, size]) => [
-                    `\`${name}\``,
-                    kb(size),
-                    share(size, mappedTotal),
-                ]),
+                .map(([name, size]) => [`\`${name}\``, kb(size), share(size, mappedTotal)]),
         ),
         '',
         `## Largest assets (top ${top})`,
@@ -261,23 +253,14 @@ function report({ dir, top }) {
                 .map(file => [path.relative(dir, file), fs.statSync(file).size])
                 .sort((a, b) => b[1] - a[1])
                 .slice(0, top)
-                .map(([file, size]) => [
-                    `\`${file.replaceAll('\\', '/')}\``,
-                    kb(size),
-                ]),
+                .map(([file, size]) => [`\`${file.replaceAll('\\', '/')}\``, kb(size)]),
         ),
         '',
         `## Packages over ${FINDING_SHARE * 100} % of the JS`,
         '',
         ...sorted(byPackage)
-            .filter(
-                ([name, size]) =>
-                    packages.has(name) && size / mappedTotal > FINDING_SHARE,
-            )
-            .map(
-                ([name, size]) =>
-                    `- \`${name}\`: ${kb(size)} (${share(size, mappedTotal)})`,
-            ),
+            .filter(([name, size]) => packages.has(name) && size / mappedTotal > FINDING_SHARE)
+            .map(([name, size]) => `- \`${name}\`: ${kb(size)} (${share(size, mappedTotal)})`),
     ];
     return lines.join('\n');
 }

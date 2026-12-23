@@ -7,11 +7,7 @@ export const signUpFormSchema = z.object({
     email: z
         .string()
         .min(1, 'E-mail is required')
-        .pipe(
-            z.email(
-                'Please enter your email address using the format name@example.com',
-            ),
-        ),
+        .pipe(z.email('Please enter your email address using the format name@example.com')),
     password: passwordSchema,
     agreed: z.boolean().refine(Boolean, 'Agree to the terms to continue'),
 });

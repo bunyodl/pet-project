@@ -22,10 +22,7 @@ export function PenaltyRecapScreen({ penalties }: { penalties: Penalties }) {
             className="bg-background flex-1"
             contentContainerClassName="grow pb-safe-offset-10"
         >
-            <RecapHero
-                recap={recap}
-                onClose={() => router.navigate(routes.penalty.results)}
-            />
+            <RecapHero recap={recap} onClose={() => router.navigate(routes.penalty.results)} />
             <MotionIn
                 keyframes={RISE.keyframes}
                 durationMs={RISE.durationMs}

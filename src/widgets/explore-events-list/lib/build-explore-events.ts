@@ -3,25 +3,18 @@ import { formatEventDisplayName } from '@/entities/event';
 
 import { SHORT_MONTH_NAMES } from '@/shared/lib/dates/month-names';
 
-import {
-    LAST_WEEK_INDEX,
-    WEEK_LENGTH_DAYS,
-} from '../config/explore-events-config';
-import type {
-    ExploreEventItem,
-    ExploreListItem,
-    ExploreMonth,
-} from '../types/explore-events.type';
+import { LAST_WEEK_INDEX, WEEK_LENGTH_DAYS } from '../config/explore-events-config';
+import type { ExploreEventItem, ExploreListItem, ExploreMonth } from '../types/explore-events.type';
 import { formatEventWhen } from './format-event-when';
 import { getEventDiscipline } from './get-event-discipline';
 import { type EventMoment, getEventMoment } from './get-event-moment';
 
-type Group = {
+interface Group {
     key: string;
     label: string;
     month: Omit<ExploreMonth, 'itemIndex'> | null;
     events: ExploreEventItem[];
-};
+}
 
 const TBA_GROUP: Group = {
     key: 'tba',
@@ -34,10 +27,7 @@ function weekGroup(date: Date): Omit<Group, 'events'> {
     const year = date.getFullYear();
     const monthIndex = date.getMonth();
     const month = SHORT_MONTH_NAMES[monthIndex];
-    const week = Math.min(
-        Math.floor((date.getDate() - 1) / WEEK_LENGTH_DAYS),
-        LAST_WEEK_INDEX,
-    );
+    const week = Math.min(Math.floor((date.getDate() - 1) / WEEK_LENGTH_DAYS), LAST_WEEK_INDEX);
     const first = week * WEEK_LENGTH_DAYS + 1;
     const last =
         week === LAST_WEEK_INDEX
@@ -55,10 +45,7 @@ function weekGroup(date: Date): Omit<Group, 'events'> {
     };
 }
 
-function toEventItem(
-    event: EventSummaryResponse,
-    when: string,
-): ExploreEventItem {
+function toEventItem(event: EventSummaryResponse, when: string): ExploreEventItem {
     const discipline = getEventDiscipline(event);
 
     return {
@@ -100,10 +87,7 @@ export function buildExploreEvents(events: EventSummaryResponse[]) {
     const months: ExploreMonth[] = [];
 
     for (const group of groups.values()) {
-        if (
-            group.month &&
-            !months.some(({ key }) => key === group.month?.key)
-        ) {
+        if (group.month && !months.some(({ key }) => key === group.month?.key)) {
             months.push({ ...group.month, itemIndex: items.length });
         }
         items.push({

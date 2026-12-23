@@ -8,17 +8,13 @@ import { Icon } from '@/shared/ui/icon';
 import { Input } from '@/shared/ui/input';
 import { SafeTop } from '@/shared/ui/safe-top';
 
-type SearchTopBarProps = {
+interface SearchTopBarProps {
     value: string;
     onChangeText: (text: string) => void;
     onCancel: () => void;
-};
+}
 
-export function SearchTopBar({
-    value,
-    onChangeText,
-    onCancel,
-}: SearchTopBarProps) {
+export function SearchTopBar({ value, onChangeText, onCancel }: SearchTopBarProps) {
     const [focused, setFocused] = useState(true);
 
     return (

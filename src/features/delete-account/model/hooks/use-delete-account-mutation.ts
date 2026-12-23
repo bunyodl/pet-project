@@ -20,13 +20,15 @@ export function useDeleteAccountMutation() {
     return useMutation<DeleteOutcome, Error, void>({
         mutationFn: async () => {
             const { data, error } = await deleteUser();
-            if (error) throw new DeleteAccountError(error.status);
-            return data.message === DELETED_MESSAGE
-                ? 'deleted'
-                : 'confirmation-emailed';
+            if (error) {
+                throw new DeleteAccountError(error.status);
+            }
+            return data.message === DELETED_MESSAGE ? 'deleted' : 'confirmation-emailed';
         },
         onSuccess: async outcome => {
-            if (outcome !== 'deleted') return;
+            if (outcome !== 'deleted') {
+                return;
+            }
             const results = await Promise.allSettled([
                 endSession(),
                 user ? clearLocalUserData(user) : undefined,

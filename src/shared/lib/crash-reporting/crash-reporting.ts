@@ -27,9 +27,13 @@ function loadSentryOnFirstUse(dsn: string): SentryAdapter | null {
 }
 
 function getAdapter(): SentryAdapter | null {
-    if (adapter !== undefined) return adapter;
+    if (adapter !== undefined) {
+        return adapter;
+    }
     const dsn = env.EXPO_PUBLIC_SENTRY_DSN;
-    if (!isCrashReportingOn() || dsn === undefined) return null;
+    if (!isCrashReportingOn() || dsn === undefined) {
+        return null;
+    }
     adapter = loadSentryOnFirstUse(dsn);
     return adapter;
 }
@@ -46,17 +50,18 @@ function send(
     }
 }
 
-export function captureError(
-    error: unknown,
-    context?: Record<string, unknown>,
-): string | null {
+export function captureError(error: unknown, context?: Record<string, unknown>): string | null {
     const sentry = getAdapter();
-    if (!sentry) return null;
+    if (!sentry) {
+        return null;
+    }
     if (typeof error !== 'object' || error === null) {
         return send(sentry, error, context);
     }
     const known = references.get(error);
-    if (known !== undefined) return known;
+    if (known !== undefined) {
+        return known;
+    }
     const reference = send(sentry, error, context);
     references.set(error, reference);
     return reference;

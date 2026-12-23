@@ -37,24 +37,15 @@ export function WrappedSummaryCard({ year, user }: WrappedStory) {
         >
             <View className="flex-row items-center gap-3">
                 <Avatar className="size-12">
-                    {user.image ? (
-                        <AvatarImage src={user.image} alt={user.name} />
-                    ) : null}
-                    <AvatarFallback textClassName="font-bold">
-                        {user.initials}
-                    </AvatarFallback>
+                    {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
+                    <AvatarFallback textClassName="font-bold">{user.initials}</AvatarFallback>
                 </Avatar>
                 <View className="min-w-0 flex-1">
-                    <Text
-                        numberOfLines={1}
-                        className="text-card-title font-bold"
-                    >
+                    <Text numberOfLines={1} className="text-card-title font-bold">
                         {user.name}
                     </Text>
                     {year.title ? (
-                        <Text className="text-caption text-on-dark/72">
-                            {year.title.name}
-                        </Text>
+                        <Text className="text-caption text-on-dark/72">{year.title.name}</Text>
                     ) : null}
                 </View>
                 <Logo variant="white-g" height={LOGO_HEIGHT} />
@@ -62,15 +53,10 @@ export function WrappedSummaryCard({ year, user }: WrappedStory) {
             <View className="flex-row flex-wrap gap-y-3">
                 {stats.map(stat => (
                     <View key={stat.label} className="w-1/3 gap-0.5 pr-3">
-                        <Text
-                            numberOfLines={1}
-                            className="font-display text-number-cell"
-                        >
+                        <Text numberOfLines={1} className="font-display text-number-cell">
                             {stat.value}
                         </Text>
-                        <Text className="text-micro text-on-dark/72">
-                            {stat.label}
-                        </Text>
+                        <Text className="text-micro text-on-dark/72">{stat.label}</Text>
                     </View>
                 ))}
                 <WrappedTierMedal

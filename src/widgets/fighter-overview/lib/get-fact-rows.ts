@@ -1,14 +1,13 @@
 import type { FighterProfileResponse } from '@/entities/fighter';
 
-import {
-    formatHeight,
-    formatReach,
-    formatWeightClass,
-} from '@/shared/lib/units/format-units';
+import { formatHeight, formatReach, formatWeightClass } from '@/shared/lib/units/format-units';
 import type { UnitSystem } from '@/shared/lib/units/unit-system';
 import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
-export type FactRow = { label: string; value: string };
+export interface FactRow {
+    label: string;
+    value: string;
+}
 
 export function getFactRows(
     profile: FighterProfileResponse,

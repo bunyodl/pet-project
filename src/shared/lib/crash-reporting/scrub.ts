@@ -1,6 +1,5 @@
 const PRIVATE_KEY = /token|cookie|password|authorization|email/i;
-const QUERY_AFTER_URL_OR_PATH =
-    /((?:https?:\/\/|\/)[^\s?#"'<>]*)[?#][^\s"'<>]*/g;
+const QUERY_AFTER_URL_OR_PATH = /((?:https?:\/\/|\/)[^\s?#"'<>]*)[?#][^\s"'<>]*/g;
 const MAX_DEPTH = 8;
 const TOO_DEEP = '[too deep]';
 
@@ -25,9 +24,15 @@ export function stripUrlQueries(text: string | undefined): string | undefined {
 }
 
 function scrubValue(value: unknown, depth: number): unknown {
-    if (typeof value === 'string') return stripUrlQueries(value);
-    if (typeof value !== 'object' || value === null) return value;
-    if (depth >= MAX_DEPTH) return TOO_DEEP;
+    if (typeof value === 'string') {
+        return stripUrlQueries(value);
+    }
+    if (typeof value !== 'object' || value === null) {
+        return value;
+    }
+    if (depth >= MAX_DEPTH) {
+        return TOO_DEEP;
+    }
     if (Array.isArray(value)) {
         return value.map(item => scrubValue(item, depth + 1));
     }

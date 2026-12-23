@@ -5,12 +5,12 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type ExploreFightersSummaryProps = {
+interface ExploreFightersSummaryProps {
     summary: string | null;
     sortable: boolean;
     mostFollowed: boolean;
     onToggleSort: () => void;
-};
+}
 
 export function ExploreFightersSummary({
     summary,
@@ -20,9 +20,7 @@ export function ExploreFightersSummary({
 }: ExploreFightersSummaryProps) {
     return (
         <View className="flex-row items-center justify-between px-4 pt-4 pb-1">
-            <Text className="text-caption text-text-muted">
-                {summary ?? ''}
-            </Text>
+            <Text className="text-caption text-text-muted">{summary ?? ''}</Text>
             {sortable ? (
                 <Pressable
                     role="button"
@@ -41,10 +39,7 @@ export function ExploreFightersSummary({
                     <Icon
                         as={ChevronDown}
                         strokeWidth={2.2}
-                        className={cn(
-                            'size-3.5',
-                            mostFollowed ? 'text-primary-text' : 'text-ink',
-                        )}
+                        className={cn('size-3.5', mostFollowed ? 'text-primary-text' : 'text-ink')}
                     />
                 </Pressable>
             ) : null}

@@ -15,10 +15,10 @@ import { Icon } from '@/shared/ui/icon';
 
 import type { EventActionsGuard } from '../types/event-actions-guard';
 
-type RemindMeButtonProps = {
+interface RemindMeButtonProps {
     target: ReminderTarget;
     guard: EventActionsGuard;
-};
+}
 
 export function RemindMeButton({ target, guard }: RemindMeButtonProps) {
     const [open, setOpen] = useState(false);
@@ -41,11 +41,7 @@ export function RemindMeButton({ target, guard }: RemindMeButtonProps) {
                 }
                 onPress={() => guard({ kind: 'remind' }, () => setOpen(true))}
             >
-                <Icon
-                    as={Bell}
-                    className="size-4.5"
-                    {...(fill ? { fill, color: fill } : {})}
-                />
+                <Icon as={Bell} className="size-4.5" {...(fill ? { fill, color: fill } : {})} />
                 {reminder
                     ? `Reminder On · ${getLeadOption(reminder.lead).shortTitle}`
                     : 'Remind Me'}

@@ -1,10 +1,10 @@
 import type { PredictionProfile } from '@/entities/prediction';
 
-type LevelRow = {
+interface LevelRow {
     title: string;
     xp: string;
     percent: number;
-};
+}
 
 function formatXp(value: number): string {
     return value.toLocaleString('en-US');

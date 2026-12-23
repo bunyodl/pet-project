@@ -7,9 +7,7 @@ import type {
     GetFighterDetailsResponse,
 } from './contracts/get-fighter-details.contract';
 
-export async function getFighterDetails({
-    fighterSlug,
-}: GetFighterDetailsRequest) {
+export async function getFighterDetails({ fighterSlug }: GetFighterDetailsRequest) {
     return apiClient<APIResponse<GetFighterDetailsResponse>>(
         `/fighters/${encodePathSegment(fighterSlug)}/details`,
         { method: 'GET' },

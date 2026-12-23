@@ -10,7 +10,9 @@ import { SectionTitle } from './section-title';
 export function RecentViewsSection() {
     const { views, clear } = useRecentViews();
 
-    if (views.length === 0) return null;
+    if (views.length === 0) {
+        return null;
+    }
 
     return (
         <View className="gap-3.5 pt-8">
@@ -23,9 +25,7 @@ export function RecentViewsSection() {
                     onPress={clear}
                     className="min-h-11 justify-center active:opacity-70"
                 >
-                    <Text className="text-body-sm text-primary font-medium">
-                        Clear
-                    </Text>
+                    <Text className="text-body-sm text-primary font-medium">Clear</Text>
                 </Pressable>
             </View>
             <ScrollView
@@ -35,10 +35,7 @@ export function RecentViewsSection() {
                 contentContainerClassName="gap-3 px-4"
             >
                 {views.map(view => (
-                    <RecentViewChip
-                        key={`${view.kind}:${view.slug}`}
-                        view={view}
-                    />
+                    <RecentViewChip key={`${view.kind}:${view.slug}`} view={view} />
                 ))}
             </ScrollView>
         </View>

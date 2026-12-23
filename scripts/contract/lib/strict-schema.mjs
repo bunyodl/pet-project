@@ -32,10 +32,7 @@ function convert(node) {
         out[key] =
             key === 'properties'
                 ? Object.fromEntries(
-                      Object.entries(value).map(([name, schema]) => [
-                          name,
-                          convert(schema),
-                      ]),
+                      Object.entries(value).map(([name, schema]) => [name, convert(schema)]),
                   )
                 : convert(value);
     }
@@ -73,10 +70,7 @@ function addNull(schema) {
  */
 export function toStrictJsonSchema(spec, schema) {
     const definitions = Object.fromEntries(
-        Object.entries(spec.components?.schemas ?? {}).map(([name, s]) => [
-            name,
-            convert(s),
-        ]),
+        Object.entries(spec.components?.schemas ?? {}).map(([name, s]) => [name, convert(s)]),
     );
     return {
         $schema: 'http://json-schema.org/draft-07/schema#',

@@ -9,13 +9,14 @@ import { WrappedSlideLabel } from '../wrapped-slide-label';
 const COPY = {
     label: (year: number) => `Your ${year} title`,
     brand: (year: number) => `GREYBALL WRAPPED · ${year}`,
-    others: (titles: string[]) =>
-        `Other titles this year: ${titles.join(', ')}.`,
+    others: (titles: string[]) => `Other titles this year: ${titles.join(', ')}.`,
 };
 
 export function SlideTitle({ year }: WrappedSlideProps) {
     const title = year.title;
-    if (!title) return null;
+    if (!title) {
+        return null;
+    }
 
     return (
         <>
@@ -28,9 +29,7 @@ export function SlideTitle({ year }: WrappedSlideProps) {
                     <Text className="font-display text-ink text-[40px] leading-none tracking-[-1px]">
                         {title.name}
                     </Text>
-                    <Text className="text-body text-ink leading-[1.45]">
-                        {title.reason}
-                    </Text>
+                    <Text className="text-body text-ink leading-[1.45]">{title.reason}</Text>
                 </View>
             </WrappedEntrance>
             {year.otherTitles.length > 0 ? (

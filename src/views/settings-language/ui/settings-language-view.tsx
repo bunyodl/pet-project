@@ -24,9 +24,8 @@ export function SettingsLanguageView() {
                             />
                         </OptionCardGroup>
                         <Text className="text-caption text-text-muted">
-                            More languages are on the way. When your phone’s
-                            language is supported, Greyball switches to it by
-                            itself.
+                            More languages are on the way. When your phone’s language is supported,
+                            Greyball switches to it by itself.
                         </Text>
                     </View>
                 </ScrollView>

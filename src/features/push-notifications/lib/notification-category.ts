@@ -43,11 +43,17 @@ export function isAllowedBySettings(
     settings: NotificationSettings,
     predictionSettings: PredictionSettings,
 ): boolean {
-    if (!settings.push) return false;
+    if (!settings.push) {
+        return false;
+    }
     const type = typeOf(data);
-    if (type === null) return true;
+    if (type === null) {
+        return true;
+    }
     const notificationSwitch = NOTIFICATION_SWITCH_BY_TYPE[type];
-    if (notificationSwitch) return settings[notificationSwitch];
+    if (notificationSwitch) {
+        return settings[notificationSwitch];
+    }
     const predictionSwitch = PREDICTION_SWITCH_BY_TYPE[type];
     return predictionSwitch ? predictionSettings[predictionSwitch] : true;
 }

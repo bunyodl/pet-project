@@ -11,7 +11,11 @@ const RISE = {
     animationFillMode: 'both',
 } as const;
 
-type RiseInProps = { delayMs: number; className?: string; children: ReactNode };
+interface RiseInProps {
+    delayMs: number;
+    className?: string;
+    children: ReactNode;
+}
 
 export function RiseIn({ delayMs, className, children }: RiseInProps) {
     const reduced = useReducedMotion();

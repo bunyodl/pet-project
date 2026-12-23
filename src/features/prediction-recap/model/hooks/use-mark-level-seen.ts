@@ -8,10 +8,7 @@ export function useMarkLevelSeen() {
     const queryClient = useQueryClient();
 
     return (scope: string, snapshot: LevelSnapshot): Promise<void> => {
-        queryClient.setQueryData(
-            predictionRecapKeys.lastSeenLevel(scope),
-            snapshot,
-        );
+        queryClient.setQueryData(predictionRecapKeys.lastSeenLevel(scope), snapshot);
         return writeLastSeenLevel(scope, snapshot);
     };
 }

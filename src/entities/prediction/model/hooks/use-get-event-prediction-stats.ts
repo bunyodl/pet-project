@@ -13,10 +13,7 @@ interface UseGetEventPredictionStatsParam {
     enabled: boolean;
 }
 
-async function fetchEventPredictionStats(
-    eventSlug: string,
-    bypassEdgeCache = false,
-) {
+async function fetchEventPredictionStats(eventSlug: string, bypassEdgeCache = false) {
     const response = await getEventPredictionStats({
         eventSlug,
         bypassEdgeCache,
@@ -39,10 +36,7 @@ export function useGetEventPredictionStats({
     });
 }
 
-export async function refreshEventPredictionStats(
-    queryClient: QueryClient,
-    eventSlug: string,
-) {
+export async function refreshEventPredictionStats(queryClient: QueryClient, eventSlug: string) {
     const queryKey = predictionQueryKeys.eventStats(eventSlug);
 
     // A fetch already in flight was sent before this vote, and prefetch would reuse it.

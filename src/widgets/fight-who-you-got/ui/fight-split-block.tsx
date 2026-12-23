@@ -6,24 +6,16 @@ import { Pill } from '@/shared/ui/pill';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { Text } from '@/shared/ui/text';
 
-import type {
-    FightSplit,
-    FightSplitStatus,
-} from '../types/fight-who-you-got-props.type';
+import type { FightSplit, FightSplitStatus } from '../types/fight-who-you-got-props.type';
 
-type FightSplitBlockProps = {
+interface FightSplitBlockProps {
     fighterNames: readonly [string, string];
     split: FightSplit | null;
     status: FightSplitStatus;
     onRetry: () => void;
-};
+}
 
-export function FightSplitBlock({
-    fighterNames,
-    split,
-    status,
-    onRetry,
-}: FightSplitBlockProps) {
+export function FightSplitBlock({ fighterNames, split, status, onRetry }: FightSplitBlockProps) {
     if (status === 'error') {
         return (
             <Banner
@@ -51,15 +43,12 @@ export function FightSplitBlock({
     }
 
     const [leftName, rightName] = fighterNames;
-    const picks =
-        split.totalPicks === 1 ? '1 pick' : `${split.totalPicks} picks`;
+    const picks = split.totalPicks === 1 ? '1 pick' : `${split.totalPicks} picks`;
 
     return (
         <View className="gap-1.5">
             <View className="flex-row justify-between">
-                <Text className="text-micro text-text-muted shrink font-semibold">
-                    {leftName}
-                </Text>
+                <Text className="text-micro text-text-muted shrink font-semibold">{leftName}</Text>
                 <Text className="text-micro text-text-muted shrink text-right font-semibold">
                     {rightName}
                 </Text>

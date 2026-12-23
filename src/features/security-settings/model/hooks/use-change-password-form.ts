@@ -32,14 +32,20 @@ export function useChangePasswordForm(onDone: () => void) {
     const wrongPassword = mutation.error instanceof WrongPasswordError;
 
     const setCurrent = (value: string) => {
-        if (mutation.isError) mutation.reset();
+        if (mutation.isError) {
+            mutation.reset();
+        }
         setCurrentValue(value);
     };
 
     const submit = () => {
         setAttempted(true);
-        if (current.length === 0 || !allRulesValid || !matches) return;
-        if (sending.current || !requireOnline()) return;
+        if (current.length === 0 || !allRulesValid || !matches) {
+            return;
+        }
+        if (sending.current || !requireOnline()) {
+            return;
+        }
         sending.current = true;
         mutation.mutate(
             { currentPassword: current, newPassword: password },
@@ -82,10 +88,7 @@ export function useChangePasswordForm(onDone: () => void) {
         strong: allRulesValid,
         serverError:
             mutation.error && !wrongPassword
-                ? extractApiErrorMessage(
-                      mutation.error,
-                      PASSWORD_FAILED_MESSAGE,
-                  )
+                ? extractApiErrorMessage(mutation.error, PASSWORD_FAILED_MESSAGE)
                 : null,
         isPending: mutation.isPending,
         submit,

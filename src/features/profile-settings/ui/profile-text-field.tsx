@@ -5,19 +5,14 @@ import { TextField } from '@/shared/ui/text-field';
 
 import type { ProfileSettingsFormData } from '../model/schemas/profile-settings.schema';
 
-type ProfileTextFieldProps = {
+interface ProfileTextFieldProps {
     name: 'name' | 'city';
     label: string;
     disabled: boolean;
     autoComplete?: 'name';
-};
+}
 
-export function ProfileTextField({
-    name,
-    label,
-    disabled,
-    autoComplete,
-}: ProfileTextFieldProps) {
+export function ProfileTextField({ name, label, disabled, autoComplete }: ProfileTextFieldProps) {
     const { control } = useFormContext<ProfileSettingsFormData>();
 
     return (

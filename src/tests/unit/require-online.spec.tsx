@@ -4,10 +4,7 @@ import { toast } from 'sonner-native';
 
 import { useOnlineAction } from '@/features/auth-google/model/hooks/use-online-action';
 
-import {
-    OFFLINE_ACTION_MESSAGE,
-    requireOnline,
-} from '@/shared/lib/offline/require-online';
+import { OFFLINE_ACTION_MESSAGE, requireOnline } from '@/shared/lib/offline/require-online';
 
 jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
 

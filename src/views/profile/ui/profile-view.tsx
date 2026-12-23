@@ -11,7 +11,9 @@ import { ProfileSkeleton } from './profile-skeleton';
 export function ProfileView({ guest }: { guest: ReactNode }) {
     const { data: user, isError, refetch } = useGetCurrentUser();
 
-    if (user === null) return guest;
+    if (user === null) {
+        return guest;
+    }
     if (user === undefined) {
         return isError ? (
             <ProfileSessionError onRetry={() => void refetch()} />

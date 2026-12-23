@@ -16,7 +16,10 @@ import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
 import { buildRankedBar } from '../../lib/build-ranked-bar';
 
-type MeBar = { content: MeBarContent | null; onPress?: () => void };
+interface MeBar {
+    content: MeBarContent | null;
+    onPress?: () => void;
+}
 
 export function useMeBar(
     board: LeaderboardBoard,

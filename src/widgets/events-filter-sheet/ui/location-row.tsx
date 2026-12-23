@@ -7,7 +7,10 @@ import { Text } from '@/shared/ui/text';
 
 import { ANY_REGION } from '../config/filter-sheet-config';
 
-type LocationRowProps = { regionName: string | null; onPress: () => void };
+interface LocationRowProps {
+    regionName: string | null;
+    onPress: () => void;
+}
 
 export function LocationRow({ regionName, onPress }: LocationRowProps) {
     return (
@@ -19,12 +22,7 @@ export function LocationRow({ regionName, onPress }: LocationRowProps) {
                 onPress={onPress}
                 className="border-border h-12 flex-row items-center justify-between rounded-lg border px-3.5 active:opacity-70"
             >
-                <Text
-                    className={cn(
-                        'text-body',
-                        regionName === null && 'text-text-muted',
-                    )}
-                >
+                <Text className={cn('text-body', regionName === null && 'text-text-muted')}>
                     {regionName ?? ANY_REGION}
                 </Text>
                 <Icon as={ChevronRight} className="text-text-muted size-5" />

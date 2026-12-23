@@ -9,8 +9,7 @@ const segment = /^[\w.-]+$/;
 function fixturePath(id: string): string | undefined {
     const parts = id.split('/');
     const valid =
-        parts.length === 3 &&
-        parts.every(part => segment.test(part) && !/^\.+$/.test(part));
+        parts.length === 3 && parts.every(part => segment.test(part) && !/^\.+$/.test(part));
     return valid ? `${path.join(fixturesDir, ...parts)}.json` : undefined;
 }
 
@@ -43,9 +42,7 @@ export function fixture<T = unknown>(id: string): T {
     const file = fixturePath(id);
     if (file === undefined || !fs.existsSync(file)) {
         const operation = id.split('/').slice(0, 2).join('/');
-        const known = listFixtures().filter(other =>
-            other.startsWith(`${operation}/`),
-        );
+        const known = listFixtures().filter(other => other.startsWith(`${operation}/`));
         throw new Error(
             `Unknown fixture "${id}". Fixtures of ${operation}: ` +
                 (known.length > 0 ? known.join(', ') : 'none'),

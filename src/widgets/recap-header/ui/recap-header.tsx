@@ -15,21 +15,15 @@ import { useRankChange } from '../model/hooks/use-rank-change';
 import { HeaderStat } from './header-stat';
 import { ResultDots } from './result-dots';
 
-type RecapHeaderProps = {
+interface RecapHeaderProps {
     eventName: string;
     totals: RecapTotals;
     fights: UserPicksFight[];
     profile: PredictionProfile | undefined;
     onClose: () => void;
-};
+}
 
-export function RecapHeader({
-    eventName,
-    totals,
-    fights,
-    profile,
-    onClose,
-}: RecapHeaderProps) {
+export function RecapHeader({ eventName, totals, fights, profile, onClose }: RecapHeaderProps) {
     const rankChange = useRankChange(profile, totals.xp);
     const [countDelay, xpDelay] = NUMBER_POP.delaysMs;
 
@@ -42,12 +36,7 @@ export function RecapHeader({
                 <Text className="text-label-caps text-on-dark-muted font-semibold tracking-[1px] uppercase">
                     Fight-Night Recap
                 </Text>
-                <IconButton
-                    icon={X}
-                    label="Close"
-                    variant="dark"
-                    onPress={onClose}
-                />
+                <IconButton icon={X} label="Close" variant="dark" onPress={onClose} />
             </View>
             <Text
                 role="heading"

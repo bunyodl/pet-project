@@ -7,14 +7,14 @@ import { Text } from '@/shared/ui/text';
 
 import { FansVsJudgesCardBody } from './fans-vs-judges-card-body';
 
-type FightFansVsJudgesCardProps = {
+interface FightFansVsJudgesCardProps {
     fightId: number;
     result: string | null;
     winner: FighterSide | null;
     roundCount: number | null;
     fighterNames: readonly [string, string];
     className?: string;
-};
+}
 
 export function FightFansVsJudgesCard({
     fightId,
@@ -26,8 +26,12 @@ export function FightFansVsJudgesCard({
 }: FightFansVsJudgesCardProps) {
     const { enabled } = useFeature('fansVsJudges');
 
-    if (!enabled || result !== 'Decision' || winner === null) return null;
-    if (roundCount === null) return null;
+    if (!enabled || result !== 'Decision' || winner === null) {
+        return null;
+    }
+    if (roundCount === null) {
+        return null;
+    }
 
     return (
         <View className={cn('gap-3', className)}>

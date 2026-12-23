@@ -8,9 +8,9 @@ import { Text } from '@/shared/ui/text';
 
 import type { WeekFighter } from '../types/week-fighter.type';
 
-type WeekFighterCardProps = {
+interface WeekFighterCardProps {
     fighter: WeekFighter;
-};
+}
 
 const NAME_LEADING = 'leading-[1.25]';
 const VERSUS_LEADING = 'leading-[1.4]';
@@ -23,12 +23,8 @@ export function WeekFighterCard({ fighter }: WeekFighterCardProps) {
                 className="border-border w-37.5 items-center gap-1.5 rounded-xl border px-3 py-3.5 active:opacity-70"
             >
                 <Avatar size="lg">
-                    {fighter.imageUri ? (
-                        <AvatarImage src={fighter.imageUri} alt="" />
-                    ) : null}
-                    <AvatarFallback>
-                        {initialsFormatter(fighter.name)}
-                    </AvatarFallback>
+                    {fighter.imageUri ? <AvatarImage src={fighter.imageUri} alt="" /> : null}
+                    <AvatarFallback>{initialsFormatter(fighter.name)}</AvatarFallback>
                 </Avatar>
                 <Text
                     numberOfLines={2}
@@ -37,18 +33,12 @@ export function WeekFighterCard({ fighter }: WeekFighterCardProps) {
                     {fighter.name}
                 </Text>
                 {fighter.record ? (
-                    <Text className="text-micro text-text-muted">
-                        {fighter.record}
-                    </Text>
+                    <Text className="text-micro text-text-muted">{fighter.record}</Text>
                 ) : null}
                 <View className="border-border mt-0.5 self-stretch border-t pt-2">
-                    <Text
-                        className={`text-micro text-text-secondary ${VERSUS_LEADING}`}
-                    >
+                    <Text className={`text-micro text-text-secondary ${VERSUS_LEADING}`}>
                         {`vs. ${fighter.opponent}\n`}
-                        <Text className="text-ink font-bold">
-                            {fighter.when}
-                        </Text>
+                        <Text className="text-ink font-bold">{fighter.when}</Text>
                     </Text>
                 </View>
             </Pressable>

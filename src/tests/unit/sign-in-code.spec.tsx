@@ -48,9 +48,7 @@ async function signIn(email: string) {
 
 async function openCodeScreen() {
     await renderWithProviders(
-        <SignInCodeGate>
-            {pending => <SignInCodeForm pending={pending} />}
-        </SignInCodeGate>,
+        <SignInCodeGate>{pending => <SignInCodeForm pending={pending} />}</SignInCodeGate>,
     );
 }
 
@@ -72,9 +70,7 @@ describe('sign-in code challenge', () => {
         const api = mockApi().on('POST', '/auth/sign-in/email', SUCCESS);
         await signIn('qa+2fa@example.com');
 
-        await waitFor(() =>
-            expect(mockPush).toHaveBeenCalledWith(routes.signInCode),
-        );
+        await waitFor(() => expect(mockPush).toHaveBeenCalledWith(routes.signInCode));
         expect(api.calls).toHaveLength(0);
 
         await openCodeScreen();

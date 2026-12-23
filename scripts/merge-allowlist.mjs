@@ -26,9 +26,7 @@ const byCodeUnit = (a, b) => {
 
 // New entries go before the first kept one that sorts after them, else at the end.
 function insertSorted(list, entry, keyOf) {
-    const at = list.findIndex(
-        item => byCodeUnit(keyOf(item), keyOf(entry)) > 0,
-    );
+    const at = list.findIndex(item => byCodeUnit(keyOf(item), keyOf(entry)) > 0);
     list.splice(at === -1 ? list.length : at, 0, entry);
 }
 
@@ -59,15 +57,11 @@ function mergeArrays(base, ours, theirs) {
 }
 
 function mergeObjects(base, ours, theirs, path) {
-    const has = (object, key) =>
-        object !== undefined && Object.hasOwn(object, key);
+    const has = (object, key) => object !== undefined && Object.hasOwn(object, key);
     const entries = [];
     for (const key of Object.keys(ours)) {
         if (has(theirs, key)) {
-            entries.push([
-                key,
-                mergeValue(base?.[key], ours[key], theirs[key], [...path, key]),
-            ]);
+            entries.push([key, mergeValue(base?.[key], ours[key], theirs[key], [...path, key])]);
         } else if (!has(base, key)) {
             entries.push([key, ours[key]]);
         }
@@ -87,8 +81,7 @@ function mergeValue(base, ours, theirs, path) {
             `${path.join('/') || 'top level'}: ours is ${kind}, theirs is ${kindOf(theirs)}`,
         );
     }
-    const baseValue =
-        base !== undefined && kindOf(base) === kind ? base : undefined;
+    const baseValue = base !== undefined && kindOf(base) === kind ? base : undefined;
     if (kind === 'array') {
         return mergeArrays(baseValue, ours, theirs);
     }
@@ -104,9 +97,7 @@ function mergeValue(base, ours, theirs, path) {
     if (sameJson(ours, baseValue)) {
         return theirs;
     }
-    throw new ShapeConflict(
-        `${path.join('/') || 'top level'}: both sides changed the value`,
-    );
+    throw new ShapeConflict(`${path.join('/') || 'top level'}: both sides changed the value`);
 }
 
 export function mergeAllowlist(base, ours, theirs) {
@@ -134,11 +125,7 @@ function parse(label, text) {
 }
 
 export function mergeAllowlistText(baseText, oursText, theirsText) {
-    const parsed = [
-        parse('base', baseText),
-        parse('ours', oursText),
-        parse('theirs', theirsText),
-    ];
+    const parsed = [parse('base', baseText), parse('ours', oursText), parse('theirs', theirsText)];
     const bad = parsed.find(side => !side.ok);
     if (bad) {
         return { ok: false, reason: bad.reason };
@@ -161,11 +148,7 @@ function main([basePath, oursPath, theirsPath]) {
         return 1;
     }
     const read = file => fs.readFileSync(file, 'utf8');
-    const merged = mergeAllowlistText(
-        read(basePath),
-        read(oursPath),
-        read(theirsPath),
-    );
+    const merged = mergeAllowlistText(read(basePath), read(oursPath), read(theirsPath));
     if (!merged.ok) {
         console.error(`merge-allowlist: ${merged.reason}`);
         return 1;
@@ -174,9 +157,6 @@ function main([basePath, oursPath, theirsPath]) {
     return 0;
 }
 
-if (
-    process.argv[1] &&
-    import.meta.url === pathToFileURL(process.argv[1]).href
-) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     process.exitCode = main(process.argv.slice(2));
 }

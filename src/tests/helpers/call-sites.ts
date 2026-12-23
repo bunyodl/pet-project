@@ -8,12 +8,16 @@ export const appFiles = [...walk('src'), ...walk('app')].filter(
 );
 
 function calleeMatches(callee: ts.Expression, names: readonly string[]) {
-    if (ts.isIdentifier(callee)) return names.includes(callee.text);
-    if (!ts.isPropertyAccessExpression(callee)) return false;
-    if (names.includes(callee.name.text)) return true;
-    return ts.isIdentifier(callee.expression)
-        ? names.includes(callee.expression.text)
-        : false;
+    if (ts.isIdentifier(callee)) {
+        return names.includes(callee.text);
+    }
+    if (!ts.isPropertyAccessExpression(callee)) {
+        return false;
+    }
+    if (names.includes(callee.name.text)) {
+        return true;
+    }
+    return ts.isIdentifier(callee.expression) ? names.includes(callee.expression.text) : false;
 }
 
 export function countCalls(file: string, names: readonly string[]): number {
@@ -26,10 +30,7 @@ export function countCalls(file: string, names: readonly string[]): number {
     );
     let count = 0;
     const visit = (node: ts.Node) => {
-        if (
-            ts.isCallExpression(node) &&
-            calleeMatches(node.expression, names)
-        ) {
+        if (ts.isCallExpression(node) && calleeMatches(node.expression, names)) {
             count += 1;
         }
         ts.forEachChild(node, visit);
@@ -44,9 +45,13 @@ export function callsByFile(
 ): Record<string, number> {
     const counts: Record<string, number> = {};
     for (const file of appFiles) {
-        if (skip(file)) continue;
+        if (skip(file)) {
+            continue;
+        }
         const count = countCalls(file, names);
-        if (count > 0) counts[file] = count;
+        if (count > 0) {
+            counts[file] = count;
+        }
     }
     return counts;
 }
@@ -71,10 +76,7 @@ export function countViolations(
 ): { tooMany: string[]; stale: string[] } {
     const tooMany = Object.entries(found)
         .filter(([file, count]) => count > (allowed[file] ?? 0))
-        .map(
-            ([file, count]) =>
-                `${file}: ${count} found, ${allowed[file] ?? 0} allowed. ${fix}`,
-        );
+        .map(([file, count]) => `${file}: ${count} found, ${allowed[file] ?? 0} allowed. ${fix}`);
     const stale = Object.entries(allowed)
         .filter(([file, count]) => (found[file] ?? 0) < count)
         .map(

@@ -8,9 +8,6 @@ export type UploadDestination = ValueOf<typeof UPLOAD_DESTINATIONS>;
 
 const MEGABYTE = 1024 * 1024;
 
-export const UPLOAD_DESTINATION_MAX_SIZE_BYTES: Record<
-    UploadDestination,
-    number
-> = {
+export const UPLOAD_DESTINATION_MAX_SIZE_BYTES: Record<UploadDestination, number> = {
     [UPLOAD_DESTINATIONS.profile]: 5 * MEGABYTE,
 };

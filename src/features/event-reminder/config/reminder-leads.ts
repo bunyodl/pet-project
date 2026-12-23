@@ -2,13 +2,13 @@ import type { ReminderLead } from '@/shared/api/mock/event-reminders/event-remin
 
 const MINUTE_MS = 60_000;
 
-export type ReminderLeadOption = {
+export interface ReminderLeadOption {
     lead: ReminderLead;
     title: string;
     shortTitle: string;
     offsetMs: number;
     notificationBody: string;
-};
+}
 
 export const REMINDER_LEADS: ReminderLeadOption[] = [
     {
@@ -35,7 +35,5 @@ export const REMINDER_LEADS: ReminderLeadOption[] = [
 ];
 
 export function getLeadOption(lead: ReminderLead): ReminderLeadOption {
-    return REMINDER_LEADS.find(
-        option => option.lead === lead,
-    ) as ReminderLeadOption;
+    return REMINDER_LEADS.find(option => option.lead === lead) as ReminderLeadOption;
 }

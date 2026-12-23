@@ -26,7 +26,9 @@ export function seedEndedRounds(fightId: number, roundCount: number): number {
 }
 
 export function seedDeductions(fightId: number): RefereeDeduction[] {
-    if (fightId % 2 === 0) return [];
+    if (fightId % 2 === 0) {
+        return [];
+    }
     return [{ round: 1, side: 'right', points: 1, reason: 'fence grab' }];
 }
 
@@ -58,16 +60,11 @@ export function seedFanMatch(fightId: number): number {
     return FAN_MATCH_PERCENT + seedOf(fightId);
 }
 
-export function seedJudges(
-    roundCount: number,
-    winner: FighterSide | null,
-): JudgeCard[] {
+export function seedJudges(roundCount: number, winner: FighterSide | null): JudgeCard[] {
     const most = roundCount * ROUND_POINTS;
     return JUDGE_DROPS.map(drop => {
         const top = most - drop.winner;
         const bottom = most - drop.loser;
-        return winner === 'right'
-            ? { left: bottom, right: top }
-            : { left: top, right: bottom };
+        return winner === 'right' ? { left: bottom, right: top } : { left: top, right: bottom };
     });
 }

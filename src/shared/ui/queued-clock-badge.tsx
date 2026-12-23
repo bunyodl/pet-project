@@ -4,9 +4,9 @@ import { View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 
-type QueuedClockBadgeProps = {
+interface QueuedClockBadgeProps {
     className?: string;
-};
+}
 
 function QueuedClockBadge({ className }: QueuedClockBadgeProps) {
     return (
@@ -18,11 +18,7 @@ function QueuedClockBadge({ className }: QueuedClockBadgeProps) {
                 className,
             )}
         >
-            <Icon
-                as={Clock}
-                strokeWidth={2.2}
-                className="text-text-muted size-3"
-            />
+            <Icon as={Clock} strokeWidth={2.2} className="text-text-muted size-3" />
         </View>
     );
 }

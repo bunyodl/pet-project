@@ -13,15 +13,11 @@ import type { BiometricKind } from '@/features/face-id-lock/types/biometric-kind
 import { useFeature } from '@/shared/hooks/use-feature';
 
 async function readBiometricKind(): Promise<BiometricKind | null> {
-    const [hardware, enrolled] = await Promise.all([
-        hasHardwareAsync(),
-        isEnrolledAsync(),
-    ]);
-    if (!hardware || !enrolled) return null;
-    return toBiometricKind(
-        Platform.OS,
-        await supportedAuthenticationTypesAsync(),
-    );
+    const [hardware, enrolled] = await Promise.all([hasHardwareAsync(), isEnrolledAsync()]);
+    if (!hardware || !enrolled) {
+        return null;
+    }
+    return toBiometricKind(Platform.OS, await supportedAuthenticationTypesAsync());
 }
 
 export function useBiometricKind(): BiometricKind | null {

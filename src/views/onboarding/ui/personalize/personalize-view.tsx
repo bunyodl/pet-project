@@ -32,9 +32,7 @@ export function PersonalizeView() {
                             title="Something Went Wrong"
                             message="We could not load this right now. Try again in a moment."
                         >
-                            <Button onPress={() => options.refetch()}>
-                                Try Again
-                            </Button>
+                            <Button onPress={() => options.refetch()}>Try Again</Button>
                         </EmptyState>
                     </View>
                 ) : (

@@ -14,16 +14,15 @@ function lastName(fullName: string | null): string {
 }
 
 function fighterById(fight: UserPicksFight, id: number | null) {
-    if (id === fight.fighter1Card.id) return fight.fighter1Card;
+    if (id === fight.fighter1Card.id) {
+        return fight.fighter1Card;
+    }
     return id === fight.fighter2Card.id ? fight.fighter2Card : null;
 }
 
 function resultLine(fight: UserPicksFight, right: boolean): string {
     const winner = fighterById(fight, fight.winnerId);
-    const round =
-        fight.finishedAtRound === null
-            ? null
-            : `R${String(fight.finishedAtRound)}`;
+    const round = fight.finishedAtRound === null ? null : `R${String(fight.finishedAtRound)}`;
     const method = [fight.fightResult, round].filter(Boolean).join(', ');
     const underdog = right && fight.prediction.isUnderdogPick;
 

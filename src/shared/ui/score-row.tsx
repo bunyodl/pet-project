@@ -3,14 +3,14 @@ import { View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type ScoreRowProps = {
+interface ScoreRowProps {
     leftScore: number;
     rightScore: number;
     max: number;
     label: string;
     tieLabel?: string;
     className?: string;
-};
+}
 
 function fillWidth(score: number, max: number) {
     const share = max > 0 ? (score / max) * 100 : 0;
@@ -49,9 +49,7 @@ function ScoreRow({
                 {leftScore}
             </Text>
             <View className="flex-1 gap-1.5">
-                <Text className="text-micro text-text-muted text-center font-semibold">
-                    {text}
-                </Text>
+                <Text className="text-micro text-text-muted text-center font-semibold">{text}</Text>
                 <View className="h-2 flex-row gap-0.5">
                     <View className="bg-surface flex-1 flex-row justify-end overflow-hidden rounded-l-xs">
                         <View

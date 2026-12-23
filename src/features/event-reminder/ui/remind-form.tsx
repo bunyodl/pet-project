@@ -7,20 +7,22 @@ import { useNotificationPermission } from '../model/hooks/use-notification-permi
 import { NotificationsOffNotice } from './notifications-off-notice';
 import { RemindChoices } from './remind-choices';
 
-type RemindFormProps = {
+interface RemindFormProps {
     target: ReminderTarget;
     onClose: () => void;
-};
+}
 
 export function RemindForm({ target, onClose }: RemindFormProps) {
     const { granted, checking } = useNotificationPermission();
     const { reminder, setReminder, removeReminder } = useEventReminder(target);
-    const [options] = useState(() =>
-        getReminderOptions(target.startsAt, Date.now()),
-    );
+    const [options] = useState(() => getReminderOptions(target.startsAt, Date.now()));
 
-    if (checking) return null;
-    if (!granted) return <NotificationsOffNotice onLeave={onClose} />;
+    if (checking) {
+        return null;
+    }
+    if (!granted) {
+        return <NotificationsOffNotice onLeave={onClose} />;
+    }
 
     return (
         <RemindChoices

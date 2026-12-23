@@ -49,10 +49,7 @@ function Connection() {
 
     return (
         <Section title="Connection">
-            <Button
-                variant="outline"
-                onPress={() => onlineManager.setOnline(!online)}
-            >
+            <Button variant="outline" onPress={() => onlineManager.setOnline(!online)}>
                 {online ? 'Go offline' : 'Go online'}
             </Button>
         </Section>
@@ -80,10 +77,7 @@ function Lists() {
 
 function Direct() {
     const toggle = useToggleFollow();
-    const { following, queued } = useIsFollowing(
-        ORGANIZATION.kind,
-        ORGANIZATION.slug,
-    );
+    const { following, queued } = useIsFollowing(ORGANIZATION.kind, ORGANIZATION.slug);
 
     return (
         <Section title="Hooks only">
@@ -104,12 +98,7 @@ function Actions({ guard }: { guard: FollowGuard }) {
                 <FollowAction {...ORGANIZATION} size="profile" guard={guard} />
             </Section>
             <Section title="Fighter, list size">
-                <FollowAction
-                    {...FIGHTER}
-                    size="list"
-                    guard={guard}
-                    className="self-start"
-                />
+                <FollowAction {...FIGHTER} size="list" guard={guard} className="self-start" />
             </Section>
         </>
     );
@@ -130,11 +119,7 @@ export default function FollowDemo() {
             }}
         >
             <Text className="text-page-title font-semibold">Follow data</Text>
-            <Button
-                onPress={() =>
-                    router.replace('/dev/preview-session?to=/dev/follow')
-                }
-            >
+            <Button onPress={() => router.replace('/dev/preview-session?to=/dev/follow')}>
                 Sign in as a preview user
             </Button>
             <Connection />

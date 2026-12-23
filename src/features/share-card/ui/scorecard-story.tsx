@@ -4,11 +4,7 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Logo } from '@/shared/ui/logo';
 import { Text } from '@/shared/ui/text';
 
-import {
-    CARD_SIZES,
-    ROOMY_ROUND_COUNT,
-    STORY_FOOTER,
-} from '../config/share-card';
+import { CARD_SIZES, ROOMY_ROUND_COUNT, STORY_FOOTER } from '../config/share-card';
 import type { ScorecardShareData } from '../types/share-card.type';
 import { CardFighter } from './card-fighter';
 import { CardScoreRows } from './card-score-rows';
@@ -41,24 +37,13 @@ export function ScorecardStory({ data }: { data: ScorecardShareData }) {
             <View
                 className={cn(
                     'flex-1 px-5.5 pt-7.5 pb-5',
-                    data.rounds.length > ROOMY_ROUND_COUNT
-                        ? 'gap-3'
-                        : 'gap-6.5',
+                    data.rounds.length > ROOMY_ROUND_COUNT ? 'gap-3' : 'gap-6.5',
                 )}
             >
-                <CardScoreRows
-                    rounds={data.rounds}
-                    total={data.total}
-                    totalLabel="Total"
-                />
-                <CardTags
-                    scoredLive={data.scoredLive}
-                    fansAgree={data.fansAgree}
-                />
+                <CardScoreRows rounds={data.rounds} total={data.total} totalLabel="Total" />
+                <CardTags scoredLive={data.scoredLive} fansAgree={data.fansAgree} />
                 <View className="bg-ink greyball-border mt-auto h-11.5 items-center justify-center">
-                    <Text className="text-body-sm text-on-dark font-bold">
-                        {STORY_FOOTER}
-                    </Text>
+                    <Text className="text-body-sm text-on-dark font-bold">{STORY_FOOTER}</Text>
                 </View>
             </View>
         </View>

@@ -17,8 +17,7 @@ const predefinedTimingFunctions = [
 ];
 const timeUnit = /^\d+(\.\d+)?(ms|s)$/;
 const cssFunctionString = /['"`]\s*(cubic-bezier|steps|linear)\(/;
-const timingFunctionString =
-    /(?:animation|transition)TimingFunction:\s*'([^']*)'/g;
+const timingFunctionString = /(?:animation|transition)TimingFunction:\s*'([^']*)'/g;
 const timeString = /(?:animation|transition)(?:Duration|Delay):\s*'([^']*)'/g;
 
 const appFiles = sourceFiles.filter(file => !file.startsWith('src/tests/'));

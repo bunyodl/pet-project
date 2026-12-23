@@ -13,10 +13,10 @@ import {
     useInfiniteOrganizations,
 } from './use-infinite-search';
 
-type UseSearchResultsOptions = {
+interface UseSearchResultsOptions {
     query: string;
     scope: SearchScope;
-};
+}
 
 export function useSearchResults({ query, scope }: UseSearchResultsOptions) {
     const queryClient = useQueryClient();
@@ -31,8 +31,7 @@ export function useSearchResults({ query, scope }: UseSearchResultsOptions) {
         events: useInfiniteEvents(options('events')),
         organizations: useInfiniteOrganizations(options('organizations')),
     };
-    const active =
-        scope === 'all' ? Object.values(searches) : [searches[scope]];
+    const active = scope === 'all' ? Object.values(searches) : [searches[scope]];
     const scoped = scope === 'all' ? undefined : searches[scope];
 
     const retry = () =>

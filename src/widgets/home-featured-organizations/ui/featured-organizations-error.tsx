@@ -1,13 +1,11 @@
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 
-type FeaturedOrganizationsErrorProps = {
+interface FeaturedOrganizationsErrorProps {
     onRetry: () => void;
-};
+}
 
-export function FeaturedOrganizationsError({
-    onRetry,
-}: FeaturedOrganizationsErrorProps) {
+export function FeaturedOrganizationsError({ onRetry }: FeaturedOrganizationsErrorProps) {
     return (
         <Banner
             variant="error"

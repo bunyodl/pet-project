@@ -10,7 +10,9 @@ function capitalise(word: string): string {
 }
 
 export function rarityLabel(entry: AchievementEntry): string {
-    if (isMasked(entry)) return 'Hidden';
+    if (isMasked(entry)) {
+        return 'Hidden';
+    }
     const rarity = capitalise(entry.rarity);
     if (entry.earnedAt !== null) {
         const date = formatDateOnly(entry.earnedAt, SHORT_DATE);

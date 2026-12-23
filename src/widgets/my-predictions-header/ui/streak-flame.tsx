@@ -22,11 +22,7 @@ export function StreakFlame() {
 
     return (
         <Animated.View style={style}>
-            <Icon
-                as={Flame}
-                className="text-chart-1 size-3.5"
-                strokeWidth={2.2}
-            />
+            <Icon as={Flame} className="text-chart-1 size-3.5" strokeWidth={2.2} />
         </Animated.View>
     );
 }

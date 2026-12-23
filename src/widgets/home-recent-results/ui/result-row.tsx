@@ -9,9 +9,9 @@ import { Text } from '@/shared/ui/text';
 
 import type { ResultRowData } from '../types/result-row-data.type';
 
-type ResultRowProps = {
+interface ResultRowProps {
     row: ResultRowData;
-};
+}
 
 export function ResultRow({ row }: ResultRowProps) {
     const { winner, loser, method } = row;
@@ -24,30 +24,19 @@ export function ResultRow({ row }: ResultRowProps) {
                 className="border-divider flex-row items-center gap-3.5 border-b py-3.5 active:opacity-70"
             >
                 <Avatar className="size-11">
-                    {winner.imageUri ? (
-                        <AvatarImage src={winner.imageUri} alt="" />
-                    ) : null}
+                    {winner.imageUri ? <AvatarImage src={winner.imageUri} alt="" /> : null}
                     <AvatarFallback textClassName="text-body font-semibold">
                         {initialsFormatter(winner.name)}
                     </AvatarFallback>
                 </Avatar>
                 <View className="flex-1 gap-0.75">
                     <Text className="text-body text-ink font-semibold">
-                        {winner.name}{' '}
-                        <Text className="text-text-muted font-normal">
-                            def.
-                        </Text>{' '}
+                        {winner.name} <Text className="text-text-muted font-normal">def.</Text>{' '}
                         {loser.name}
                     </Text>
-                    <Text className="text-caption text-text-muted">
-                        {method}
-                    </Text>
+                    <Text className="text-caption text-text-muted">{method}</Text>
                 </View>
-                <Tag
-                    variant="win"
-                    label="W"
-                    className="h-6 min-w-7 justify-center rounded-full"
-                />
+                <Tag variant="win" label="W" className="h-6 min-w-7 justify-center rounded-full" />
             </Pressable>
         </Link>
     );

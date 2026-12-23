@@ -24,11 +24,7 @@ interface UseGetUserPicksInfiniteResult {
 
 export function useGetUserPicksInfinite(
     status: UserPicksStatus,
-    {
-        enabled = true,
-        initialPageSize,
-        pageSize,
-    }: UseGetUserPicksInfiniteOptions = {},
+    { enabled = true, initialPageSize, pageSize }: UseGetUserPicksInfiniteOptions = {},
 ): UseGetUserPicksInfiniteResult {
     const { data: currentUser } = useGetCurrentUser();
 

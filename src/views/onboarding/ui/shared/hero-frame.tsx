@@ -14,25 +14,18 @@ const TONES = {
 
 const HEIGHTS = { 430: 'h-[430px]', 470: 'h-[470px]' } as const;
 
-type HeroFrameProps = {
+interface HeroFrameProps {
     tone: keyof typeof TONES;
     height: keyof typeof HEIGHTS;
     skipHref?: Href;
     children: ReactNode;
-};
+}
 
-export function HeroFrame({
-    tone,
-    height,
-    skipHref,
-    children,
-}: HeroFrameProps) {
+export function HeroFrame({ tone, height, skipHref, children }: HeroFrameProps) {
     const { ground, logo, skip } = TONES[tone];
 
     return (
-        <View
-            className={`${ground} ${HEIGHTS[height]} overflow-hidden rounded-br-[40px]`}
-        >
+        <View className={`${ground} ${HEIGHTS[height]} overflow-hidden rounded-br-[40px]`}>
             {children}
             <View className="absolute top-[62px] left-5">
                 <Logo variant={logo} height={30} />

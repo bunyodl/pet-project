@@ -7,23 +7,16 @@ import { Text } from '@/shared/ui/text';
 import type { EntriesSummary } from '../lib/summarize-entries';
 import { AchievementsClosest } from './achievements-closest';
 
-type AchievementsSummaryProps = {
+interface AchievementsSummaryProps {
     summary: EntriesSummary | null;
     onOpen: (id: string) => void;
-};
+}
 
-export function AchievementsSummary({
-    summary,
-    onOpen,
-}: AchievementsSummaryProps) {
+export function AchievementsSummary({ summary, onOpen }: AchievementsSummaryProps) {
     return (
         <View className="mt-2 gap-2 px-4">
             <View className="flex-row items-baseline justify-between">
-                <Text
-                    role="heading"
-                    aria-level={1}
-                    className="text-display font-semibold"
-                >
+                <Text role="heading" aria-level={1} className="text-display font-semibold">
                     Achievements
                 </Text>
                 {summary === null ? (
@@ -41,11 +34,7 @@ export function AchievementsSummary({
                 )}
             </View>
             <Progress
-                value={
-                    summary === null
-                        ? 0
-                        : (summary.earned / summary.total) * 100
-                }
+                value={summary === null ? 0 : (summary.earned / summary.total) * 100}
                 className="h-2 rounded-xs"
                 indicatorClassName="rounded-xs"
             />

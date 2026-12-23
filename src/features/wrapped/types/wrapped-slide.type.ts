@@ -11,12 +11,12 @@ export type WrappedFooterProps = WrappedSlideProps & {
     onRestart: () => void;
 };
 
-export type WrappedSlide = {
+export interface WrappedSlide {
     slide: number;
     Content: ComponentType<WrappedSlideProps>;
     Footer?: ComponentType<WrappedFooterProps>;
     hasData: (year: WrappedYear) => boolean;
-};
+}
 
 export type SlideStep =
     | { to: 'slide'; slide: number }

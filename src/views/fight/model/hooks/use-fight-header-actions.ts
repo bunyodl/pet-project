@@ -11,9 +11,13 @@ export function useFightHeaderActions(event: EventDetailsResponse | undefined) {
     const router = useRouter();
 
     function onBack() {
-        if (event) router.dismissTo(routes.event(event.slug));
-        else if (router.canGoBack()) router.back();
-        else router.replace(routes.home);
+        if (event) {
+            router.dismissTo(routes.event(event.slug));
+        } else if (router.canGoBack()) {
+            router.back();
+        } else {
+            router.replace(routes.home);
+        }
     }
 
     const onShare = event

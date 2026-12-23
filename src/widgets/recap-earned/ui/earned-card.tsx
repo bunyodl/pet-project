@@ -7,10 +7,10 @@ import { Text } from '@/shared/ui/text';
 
 import { EARNED_BADGE_SIZE } from '../config/recap-earned-config';
 
-type EarnedCardProps = {
+interface EarnedCardProps {
     achievement: EarnedAchievement;
     onPress: () => void;
-};
+}
 
 export function EarnedCard({ achievement, onPress }: EarnedCardProps) {
     const label = rarityShortLabel(achievement.rarity, achievement.holderShare);
@@ -29,10 +29,7 @@ export function EarnedCard({ achievement, onPress }: EarnedCardProps) {
                 label={achievement.name}
             />
             <View className="shrink gap-0.5">
-                <Text
-                    numberOfLines={1}
-                    className="text-body-sm text-ink font-semibold"
-                >
+                <Text numberOfLines={1} className="text-body-sm text-ink font-semibold">
                     {achievement.name}
                 </Text>
                 <Text className="text-micro text-text-muted">{label}</Text>

@@ -8,11 +8,7 @@ import { getCancelledBoutLabel } from '../lib/get-bout-label';
 import { toBoutFighter } from '../lib/to-bout-fighter';
 import { EventSectionHeading } from './event-section-heading';
 
-export function EventCancelledSection({
-    fights,
-}: {
-    fights: FightDetailsResponse[];
-}) {
+export function EventCancelledSection({ fights }: { fights: FightDetailsResponse[] }) {
     return (
         <View className="gap-2.5 pt-5.5">
             <EventSectionHeading

@@ -50,24 +50,17 @@ try {
     process.exit(error instanceof UsageError ? EXIT_USAGE : EXIT_FAILED);
 }
 const { prod, dev } = specs;
-const { operations } = readJson(
-    path.join(repoRoot, 'src/shared/api/operations.json'),
-);
+const { operations } = readJson(path.join(repoRoot, 'src/shared/api/operations.json'));
 
 const steps = {
     operations: () => {
-        const missing = operations.filter(
-            ({ method, path: p }) => !prod.paths?.[p]?.[method],
-        );
+        const missing = operations.filter(({ method, path: p }) => !prod.paths?.[p]?.[method]);
         return {
             status: missing.length ? 'FAILED' : 'ok',
             details: [
                 `${operations.length - missing.length} of ${operations.length} ` +
                     'operations exist in the production document',
-                ...missing.map(
-                    op =>
-                        `missing: ${op.name} ${op.method.toUpperCase()} ${op.path}`,
-                ),
+                ...missing.map(op => `missing: ${op.name} ${op.method.toUpperCase()} ${op.path}`),
             ],
         };
     },
@@ -79,35 +72,27 @@ const steps = {
         }));
         return {
             status: worstStatus(
-                classified.map(({ severity }) =>
-                    severity === 'failed' ? 'FAILED' : 'warning',
-                ),
+                classified.map(({ severity }) => (severity === 'failed' ? 'FAILED' : 'warning')),
             ),
             details: [
                 `${operations.length} operations, ${nodes} nodes compared, ` +
                     `${differences.length} differences`,
                 ...classified.map(
                     ({ difference: d, label }) =>
-                        `[${label}] ${d.path}: ` +
-                        `prod ${show(d.a)} -> dev ${show(d.b)}`,
+                        `[${label}] ${d.path}: ` + `prod ${show(d.a)} -> dev ${show(d.b)}`,
                 ),
             ],
         };
     },
     'types-fresh': async () => {
-        const committedFile = path.join(
-            repoRoot,
-            'src/shared/api/generated/api.prod.d.ts',
-        );
+        const committedFile = path.join(repoRoot, 'src/shared/api/generated/api.prod.d.ts');
         if (!fs.existsSync(committedFile)) {
             return {
                 status: 'FAILED',
                 details: ['api.prod.d.ts is missing: run pnpm contract:types'],
             };
         }
-        const committed = normaliseLineEndings(
-            fs.readFileSync(committedFile, 'utf8'),
-        );
+        const committed = normaliseLineEndings(fs.readFileSync(committedFile, 'utf8'));
         const fresh = await generateTypes(prod);
         return fresh === committed
             ? {
@@ -136,8 +121,7 @@ const steps = {
         return validateFixtures({
             spec: prod,
             operations,
-            fixturesDir:
-                args.fixturesDir ?? path.join(repoRoot, 'src/tests/fixtures'),
+            fixturesDir: args.fixturesDir ?? path.join(repoRoot, 'src/tests/fixtures'),
             flat: args.flat,
             knownGaps,
         });
@@ -152,9 +136,7 @@ const steps = {
                           `${file}:${line} names the production API host ` +
                           'outside the allowed locations',
                   )
-                : [
-                      'the production API host is named only in allowed locations',
-                  ],
+                : ['the production API host is named only in allowed locations'],
         };
     },
 };
@@ -168,8 +150,6 @@ for (const [name, run] of Object.entries(steps)) {
         result = { status: 'FAILED', details: [`error: ${error.message}`] };
     }
     failed ||= result.status === 'FAILED';
-    console.log(
-        formatStep({ name, status: result.status, details: result.details }),
-    );
+    console.log(formatStep({ name, status: result.status, details: result.details }));
 }
 process.exitCode = failed ? EXIT_FAILED : 0;

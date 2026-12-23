@@ -23,9 +23,7 @@ export function useUpdateProfileSettingsMutation() {
     return useMutation({
         meta: { silentError: true },
         mutationFn: async (payload: UpdateProfileSettingsMutationInput) => {
-            const image = payload.avatar
-                ? await uploadAvatar(payload.avatar)
-                : undefined;
+            const image = payload.avatar ? await uploadAvatar(payload.avatar) : undefined;
 
             if (exists(image) && !isAllowedUploadedFileUrl(image)) {
                 throw new Error(

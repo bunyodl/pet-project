@@ -5,10 +5,10 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 
-type ExploreOrganizationsEmptyProps = {
+interface ExploreOrganizationsEmptyProps {
     errorMessage: string | null;
     onRetry: () => void;
-};
+}
 
 export function ExploreOrganizationsEmpty({
     errorMessage,
@@ -22,12 +22,7 @@ export function ExploreOrganizationsEmpty({
                     title="Could not load organizations"
                     message={errorMessage}
                     action={
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            shape="pill"
-                            onPress={onRetry}
-                        >
+                        <Button variant="outline" size="sm" shape="pill" onPress={onRetry}>
                             Retry
                         </Button>
                     }

@@ -15,14 +15,9 @@ const args = process.argv.slice(2);
 const requireAuth = args.includes('--require-auth');
 const jestArgs = args.filter(arg => arg !== '--require-auth');
 
-if (
-    !process.env.GREYBALL_LANDING_DEV_EMAIL ||
-    !process.env.GREYBALL_LANDING_DEV_PASSWORD
-) {
+if (!process.env.GREYBALL_LANDING_DEV_EMAIL || !process.env.GREYBALL_LANDING_DEV_PASSWORD) {
     if (requireAuth) {
-        console.error(
-            'GREYBALL_LANDING_DEV_EMAIL and GREYBALL_LANDING_DEV_PASSWORD are required.',
-        );
+        console.error('GREYBALL_LANDING_DEV_EMAIL and GREYBALL_LANDING_DEV_PASSWORD are required.');
         process.exit(2);
     }
     console.log('signed-in live tests will be skipped');
@@ -30,10 +25,7 @@ if (
 console.log(`API: ${forced.EXPO_PUBLIC_API_URL}`);
 
 const jestPackagePath = require.resolve('jest/package.json');
-const jestBin = path.resolve(
-    path.dirname(jestPackagePath),
-    require(jestPackagePath).bin,
-);
+const jestBin = path.resolve(path.dirname(jestPackagePath), require(jestPackagePath).bin);
 const slot = path.resolve(import.meta.dirname, 'with-slot.mjs');
 
 const result = spawnSync(

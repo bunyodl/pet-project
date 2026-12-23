@@ -35,8 +35,7 @@ function Overlays({ children }: { children: ReactNode }) {
     );
 }
 
-const renderButton = () =>
-    renderWithProviders(<SignOutButton />, { wrapper: Overlays });
+const renderButton = () => renderWithProviders(<SignOutButton />, { wrapper: Overlays });
 
 async function openDialog() {
     await fireEvent.press(screen.getByRole('button', { name: 'Sign Out' }));
@@ -44,8 +43,7 @@ async function openDialog() {
 }
 
 // The dialog's own button comes after the page button in the tree.
-const confirmButton = () =>
-    screen.getAllByRole('button', { name: 'Sign Out' }).at(-1);
+const confirmButton = () => screen.getAllByRole('button', { name: 'Sign Out' }).at(-1);
 
 describe('SignOutButton', () => {
     beforeEach(() => {
@@ -68,9 +66,7 @@ describe('SignOutButton', () => {
 
         await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
 
-        await waitFor(() =>
-            expect(screen.queryByText(TITLE)).not.toBeOnTheScreen(),
-        );
+        await waitFor(() => expect(screen.queryByText(TITLE)).not.toBeOnTheScreen());
         expect(api.calls).toHaveLength(0);
     });
 
@@ -83,14 +79,12 @@ describe('SignOutButton', () => {
         await openDialog();
         const confirm = confirmButton();
         expect(confirm).toBeDefined();
-        if (confirm) await fireEvent.press(confirm);
+        if (confirm) {
+            await fireEvent.press(confirm);
+        }
 
-        await waitFor(() =>
-            expect(api.callsTo('POST', '/auth/sign-out')).toHaveLength(1),
-        );
-        await waitFor(() =>
-            expect(mockReplace).toHaveBeenCalledWith(routes.me),
-        );
+        await waitFor(() => expect(api.callsTo('POST', '/auth/sign-out')).toHaveLength(1));
+        await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(routes.me));
         expect(toastError).not.toHaveBeenCalled();
     });
 
@@ -115,11 +109,11 @@ describe('SignOutButton', () => {
 
         await openDialog();
         const confirm = confirmButton();
-        if (confirm) await fireEvent.press(confirm);
+        if (confirm) {
+            await fireEvent.press(confirm);
+        }
 
-        await waitFor(() =>
-            expect(toastError).toHaveBeenCalledWith('Server exploded'),
-        );
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith('Server exploded'));
         expect(mockReplace).not.toHaveBeenCalled();
     });
 });

@@ -7,17 +7,13 @@ import { ServerErrorEmptyState } from '@/shared/ui/server-error-empty-state';
 
 import { getErrorCode } from '../lib/get-error-code';
 
-type FighterUnavailableProps = {
+interface FighterUnavailableProps {
     offline: boolean;
     error: unknown;
     onRetry: () => void;
-};
+}
 
-export function FighterUnavailable({
-    offline,
-    error,
-    onRetry,
-}: FighterUnavailableProps) {
+export function FighterUnavailable({ offline, error, onRetry }: FighterUnavailableProps) {
     const router = useRouter();
 
     return (
@@ -28,10 +24,7 @@ export function FighterUnavailable({
                     onOpenSaved={() => router.push(routes.saved)}
                 />
             ) : (
-                <ServerErrorEmptyState
-                    errorCode={getErrorCode(error)}
-                    onRetry={onRetry}
-                />
+                <ServerErrorEmptyState errorCode={getErrorCode(error)} onRetry={onRetry} />
             )}
         </View>
     );

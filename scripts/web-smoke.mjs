@@ -20,16 +20,15 @@ const problems = [];
 const PAGES = 4;
 // Native packages the app loads only outside Expo Go (see
 // src/shared/lib/offline/storage.ts: Expo Go falls back to AsyncStorage).
-const OUTSIDE_EXPO_GO = new Set([
-    'react-native-mmkv',
-    'react-native-nitro-modules',
-]);
+const OUTSIDE_EXPO_GO = new Set(['react-native-mmkv', 'react-native-nitro-modules']);
 
 // 1. Native dependencies.
 const bundled = require('expo/bundledNativeModules.json');
 const { dependencies } = require(path.join(root, 'package.json'));
 for (const name of Object.keys(dependencies)) {
-    if (name === 'expo') continue;
+    if (name === 'expo') {
+        continue;
+    }
     let dir;
     try {
         dir = path.dirname(require.resolve(`${name}/package.json`));
@@ -71,14 +70,9 @@ const exported = spawnSync(
 // Node sometimes crashes on exit after a complete export (Windows
 // 0xC0000005), so the output decides, not the exit code.
 const log = `${exported.stdout}\n${exported.stderr}`;
-if (
-    !log.includes('Exported:') ||
-    !fs.existsSync(path.join(OUT, 'index.html'))
-) {
+if (!log.includes('Exported:') || !fs.existsSync(path.join(OUT, 'index.html'))) {
     const tail = log.trimEnd().split('\n').slice(-15);
-    problems.push(
-        `web export failed (exit ${exported.status}):\n  ${tail.join('\n  ')}`,
-    );
+    problems.push(`web export failed (exit ${exported.status}):\n  ${tail.join('\n  ')}`);
     console.log('web export: FAILED');
     finish();
 }
@@ -125,10 +119,7 @@ try {
     await Promise.all(
         tabs.map(async webSocketUrl => {
             for (let route = queue.shift(); route; route = queue.shift()) {
-                const errors = await openRoute(
-                    webSocketUrl,
-                    server.origin + route,
-                );
+                const errors = await openRoute(webSocketUrl, server.origin + route);
                 for (const error of errors) {
                     problems.push(`${route}: ${error}`);
                 }
@@ -139,9 +130,7 @@ try {
     await chrome.close();
     await server.close();
 }
-console.log(
-    `routes in Chrome (${routes.length}): ${problems.length ? 'FAILED' : 'ok'}`,
-);
+console.log(`routes in Chrome (${routes.length}): ${problems.length ? 'FAILED' : 'ok'}`);
 finish();
 
 /** Opens one URL and returns the uncaught errors and console errors. */
@@ -163,23 +152,15 @@ async function openRoute(webSocketUrl, url) {
             pending.get(message.id)?.(message.result);
             return;
         }
-        if (
-            message.method === 'Page.lifecycleEvent' &&
-            message.params.name === 'networkIdle'
-        ) {
+        if (message.method === 'Page.lifecycleEvent' && message.params.name === 'networkIdle') {
             idle.add(message.params.loaderId);
             onIdle();
         }
         if (message.method === 'Runtime.exceptionThrown') {
             const details = message.params.exceptionDetails;
-            errors.push(
-                (details.exception?.description ?? details.text).split('\n')[0],
-            );
+            errors.push((details.exception?.description ?? details.text).split('\n')[0]);
         }
-        if (
-            message.method === 'Runtime.consoleAPICalled' &&
-            message.params.type === 'error'
-        ) {
+        if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
             errors.push(
                 message.params.args
                     .map(arg => arg.value ?? arg.description ?? '')

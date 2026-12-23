@@ -54,9 +54,7 @@ export function hostOf(url) {
 export function expectedVariant(name, { productionApiUrl }) {
     const row = VARIANT_TABLE[name];
     if (!row) {
-        throw new Error(
-            `unknown variant "${name}", expected ${VARIANT_NAMES.join(', ')}`,
-        );
+        throw new Error(`unknown variant "${name}", expected ${VARIANT_NAMES.join(', ')}`);
     }
     const apiUrl = row.apiUrl ?? productionApiUrl;
     return {
@@ -86,14 +84,10 @@ export function expectedVariant(name, { productionApiUrl }) {
 export function productionHostProblems(productionApiUrl) {
     const host = hostOf(productionApiUrl);
     if (!host) {
-        return [
-            `production API URL is missing or not a URL: ${productionApiUrl}`,
-        ];
+        return [`production API URL is missing or not a URL: ${productionApiUrl}`];
     }
     const others = VARIANT_NAMES.filter(name => name !== 'production').filter(
         name => hostOf(VARIANT_TABLE[name].apiUrl) === host,
     );
-    return others.map(
-        name => `production API host ${host} is the ${name} host`,
-    );
+    return others.map(name => `production API host ${host} is the ${name} host`);
 }

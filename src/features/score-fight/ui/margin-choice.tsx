@@ -7,22 +7,16 @@ import { Text } from '@/shared/ui/text';
 
 import { MARGINS } from '../config/score-fight';
 
-type MarginChoiceProps = {
+interface MarginChoiceProps {
     margin: Margin | undefined;
     onChange: (margin: Margin) => void;
-};
+}
 
 export function MarginChoice({ margin, onChange }: MarginChoiceProps) {
     return (
         <View className="gap-2">
-            <Text className="text-body-sm text-ink font-semibold">
-                By how much?
-            </Text>
-            <View
-                role="radiogroup"
-                aria-label="By how much?"
-                className="flex-row gap-2"
-            >
+            <Text className="text-body-sm text-ink font-semibold">By how much?</Text>
+            <View role="radiogroup" aria-label="By how much?" className="flex-row gap-2">
                 {MARGINS.map(option => {
                     const selected = margin === option.margin;
                     return (
@@ -47,9 +41,7 @@ export function MarginChoice({ margin, onChange }: MarginChoiceProps) {
                             <Text
                                 className={cn(
                                     'text-micro font-medium',
-                                    selected
-                                        ? 'text-on-dark'
-                                        : 'text-text-muted',
+                                    selected ? 'text-on-dark' : 'text-text-muted',
                                 )}
                             >
                                 {option.caption}

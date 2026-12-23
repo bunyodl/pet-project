@@ -33,9 +33,7 @@ const CLOSE_DISTANCE = 100;
 const CLOSE_VELOCITY = 800;
 
 const scrimIn = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
-const scrimOut = FadeOut.duration(motion.fast).reduceMotion(
-    ReduceMotion.System,
-);
+const scrimOut = FadeOut.duration(motion.fast).reduceMotion(ReduceMotion.System);
 const panelIn = SlideInDown.duration(motion.fast)
     .easing(easing.rise)
     .reduceMotion(ReduceMotion.System);
@@ -43,7 +41,7 @@ const panelOut = SlideOutDown.duration(motion.fast)
     .easing(easing.rise)
     .reduceMotion(ReduceMotion.System);
 
-type BottomSheetProps = {
+interface BottomSheetProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     title?: string;
@@ -52,7 +50,7 @@ type BottomSheetProps = {
     showClose?: boolean;
     children?: React.ReactNode;
     className?: string;
-};
+}
 
 function SheetPanel({
     onOpenChange,
@@ -73,10 +71,7 @@ function SheetPanel({
             dragY.value = Math.max(0, event.translationY);
         },
         onDeactivate: event => {
-            if (
-                event.translationY > CLOSE_DISTANCE ||
-                event.velocityY > CLOSE_VELOCITY
-            ) {
+            if (event.translationY > CLOSE_DISTANCE || event.velocityY > CLOSE_VELOCITY) {
                 scheduleOnRN(close);
             } else {
                 dragY.value = withTiming(0, {
@@ -97,10 +92,7 @@ function SheetPanel({
                     style={[
                         dragStyle,
                         {
-                            paddingBottom: Math.max(
-                                insets.bottom,
-                                BOTTOM_PADDING,
-                            ),
+                            paddingBottom: Math.max(insets.bottom, BOTTOM_PADDING),
                         },
                     ]}
                     className={cn(
@@ -113,17 +105,12 @@ function SheetPanel({
                         <View className="flex-row items-start gap-3">
                             <View className="flex-1 gap-0.5">
                                 {title === undefined ? null : (
-                                    <Text
-                                        role="heading"
-                                        className="text-section font-semibold"
-                                    >
+                                    <Text role="heading" className="text-section font-semibold">
                                         {title}
                                     </Text>
                                 )}
                                 {subtitle === undefined ? null : (
-                                    <Text className="text-body-sm text-text-muted">
-                                        {subtitle}
-                                    </Text>
+                                    <Text className="text-body-sm text-text-muted">{subtitle}</Text>
                                 )}
                             </View>
                             {showClose ? (
@@ -148,10 +135,7 @@ function BottomSheet({ open, onOpenChange, ...panel }: BottomSheetProps) {
                 <FullWindowOverlay>
                     <GestureHandlerRootView style={StyleSheet.absoluteFill}>
                         <DialogPrimitive.Overlay asChild>
-                            <OverlayBackdrop
-                                entering={scrimIn}
-                                exiting={scrimOut}
-                            />
+                            <OverlayBackdrop entering={scrimIn} exiting={scrimOut} />
                         </DialogPrimitive.Overlay>
                         <DialogPrimitive.Content asChild>
                             <NativeOnlyAnimatedView
@@ -159,10 +143,7 @@ function BottomSheet({ open, onOpenChange, ...panel }: BottomSheetProps) {
                                 exiting={panelOut}
                                 className="absolute inset-x-0 bottom-0 z-50"
                             >
-                                <SheetPanel
-                                    onOpenChange={onOpenChange}
-                                    {...panel}
-                                />
+                                <SheetPanel onOpenChange={onOpenChange} {...panel} />
                             </NativeOnlyAnimatedView>
                         </DialogPrimitive.Content>
                     </GestureHandlerRootView>

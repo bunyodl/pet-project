@@ -59,9 +59,7 @@ export function startStaticServer(distDir) {
             return;
         }
         response.writeHead(status, {
-            'content-type':
-                TYPES[path.extname(file).toLowerCase()] ??
-                'application/octet-stream',
+            'content-type': TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream',
         });
         fs.createReadStream(file).pipe(response);
     });

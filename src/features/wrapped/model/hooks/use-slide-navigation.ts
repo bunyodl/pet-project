@@ -3,11 +3,7 @@ import { useIsFocused, useRouter } from 'expo-router';
 import { routes } from '@/shared/config/routes';
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 
-import {
-    hardwareBackStep,
-    nextStep,
-    previousStep,
-} from '../../lib/slide-steps';
+import { hardwareBackStep, nextStep, previousStep } from '../../lib/slide-steps';
 import type { SlideStep } from '../../types/wrapped-slide.type';
 
 export function useSlideNavigation(slides: number[], current: number) {

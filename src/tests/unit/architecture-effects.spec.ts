@@ -2,11 +2,7 @@
  * @jest-environment node
  */
 /// <reference types="node" />
-import {
-    callsByFile,
-    countViolations,
-    loadCountList,
-} from '../helpers/call-sites';
+import { callsByFile, countViolations, loadCountList } from '../helpers/call-sites';
 
 const effectFix =
     'Derive it in render, use the event handler, or the query layer; an effect only for a subscription or an animation, in one named hook.';

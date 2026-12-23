@@ -7,7 +7,10 @@ import { Text } from '@/shared/ui/text';
 
 import { getLinkHost } from '../lib/get-link-host';
 
-type EventWatchRowProps = { platform: string; linkURI: string };
+interface EventWatchRowProps {
+    platform: string;
+    linkURI: string;
+}
 
 export function EventWatchRow({ platform, linkURI }: EventWatchRowProps) {
     const openable = getOpenableUrl(linkURI) !== null;
@@ -25,16 +28,10 @@ export function EventWatchRow({ platform, linkURI }: EventWatchRowProps) {
                 <Icon as={Tv} className="text-ink size-5" />
             </View>
             <View className="flex-1">
-                <Text className="text-body text-ink font-semibold">
-                    {platform}
-                </Text>
-                {host ? (
-                    <Text className="text-caption text-text-muted">{host}</Text>
-                ) : null}
+                <Text className="text-body text-ink font-semibold">{platform}</Text>
+                {host ? <Text className="text-caption text-text-muted">{host}</Text> : null}
             </View>
-            {openable ? (
-                <Icon as={ExternalLink} className="text-text-muted size-4.5" />
-            ) : null}
+            {openable ? <Icon as={ExternalLink} className="text-text-muted size-4.5" /> : null}
         </Pressable>
     );
 }

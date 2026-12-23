@@ -16,22 +16,18 @@ export function routeUrls(): string[] {
             route
                 .split('/')
                 .filter(segment => !/^\(.*\)$/.test(segment))
-                .map(segment =>
-                    segment.replace(/^\[(.+)\]$/, PLACEHOLDER_PARAM),
-                )
+                .map(segment => segment.replace(/^\[(.+)\]$/, PLACEHOLDER_PARAM))
                 .join('/'),
         )
-        .map(
-            path =>
-                `/${path.replace(/(^|\/)index$/, '')}`.replace(/\/$/, '') ||
-                '/',
-        )
+        .map(path => `/${path.replace(/(^|\/)index$/, '')}`.replace(/\/$/, '') || '/')
         .sort();
 }
 
 /** Loads every route file, so compiling the app is not billed to one screen. */
 export function loadAllRoutes() {
     for (const file of walk('app')) {
-        if (file !== DEV_INDEX_FILE) require(path.join(repoRoot, file));
+        if (file !== DEV_INDEX_FILE) {
+            require(path.join(repoRoot, file));
+        }
     }
 }

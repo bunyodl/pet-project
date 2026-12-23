@@ -1,11 +1,7 @@
 import { View } from 'react-native';
 
 import { usePredictionSettings } from '@/features/prediction-settings';
-import {
-    ScoreRoundSheet,
-    useRoundScoring,
-    useSavedRounds,
-} from '@/features/score-round';
+import { ScoreRoundSheet, useRoundScoring, useSavedRounds } from '@/features/score-round';
 
 import { Banner } from '@/shared/ui/banner';
 import { Pill } from '@/shared/ui/pill';
@@ -39,7 +35,9 @@ export function ScorecardBody({
     const { settings } = usePredictionSettings();
     const state = scoring.data;
 
-    if (state?.phase === 'after') return null;
+    if (state?.phase === 'after') {
+        return null;
+    }
 
     return (
         <View className={className}>
@@ -48,22 +46,14 @@ export function ScorecardBody({
                     variant="error"
                     message="Your scorecard could not be loaded."
                     action={
-                        <Pill
-                            size="sm"
-                            variant="outline"
-                            onPress={() => void scoring.refetch()}
-                        >
+                        <Pill size="sm" variant="outline" onPress={() => void scoring.refetch()}>
                             Try Again
                         </Pill>
                     }
                 />
             ) : null}
-            {scoring.isPending ? (
-                <Skeleton aria-busy className="h-48 w-full" />
-            ) : null}
-            {state?.phase === 'before' ? (
-                <ScorecardBefore roundCount={roundCount} />
-            ) : null}
+            {scoring.isPending ? <Skeleton aria-busy className="h-48 w-full" /> : null}
+            {state?.phase === 'before' ? <ScorecardBefore roundCount={roundCount} /> : null}
             {state?.phase === 'live' ? (
                 <>
                     <ScorecardLive

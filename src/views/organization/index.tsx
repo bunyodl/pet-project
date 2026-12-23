@@ -40,7 +40,9 @@ export function OrganizationPage({ slug }: { slug: string }) {
                     error={details.error}
                     onRetry={() => {
                         void details.refetch();
-                        for (const refetch of refetchers) void refetch();
+                        for (const refetch of refetchers) {
+                            void refetch();
+                        }
                     }}
                 />
             );

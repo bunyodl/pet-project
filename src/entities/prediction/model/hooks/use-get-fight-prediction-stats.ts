@@ -13,8 +13,7 @@ export function useGetFightPredictionStats(fightId: number, enabled: boolean) {
         queryFn: async () => {
             const response = await getFightPredictionStats(fightId);
 
-            return unwrap(response, 'Failed to fetch fight prediction stats')
-                .fightPredictionStats;
+            return unwrap(response, 'Failed to fetch fight prediction stats').fightPredictionStats;
         },
         staleTime: EDGE_CACHE_MS,
         enabled,

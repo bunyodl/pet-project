@@ -47,13 +47,8 @@ export function startSentry({ dsn, variant }: SentryStart): void {
     });
 }
 
-export function sendError(
-    error: unknown,
-    context: Record<string, unknown> | undefined,
-): string {
-    return toReference(
-        Sentry.captureException(error, { extra: scrubData(context) }),
-    );
+export function sendError(error: unknown, context: Record<string, unknown> | undefined): string {
+    return toReference(Sentry.captureException(error, { extra: scrubData(context) }));
 }
 
 export function setUserId(id: string | null): void {

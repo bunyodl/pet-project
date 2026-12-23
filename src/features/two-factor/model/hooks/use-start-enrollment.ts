@@ -16,7 +16,9 @@ export function useStartEnrollment() {
     });
 
     return (href: Href) => {
-        if (!user || !requireOnline()) return;
+        if (!user || !requireOnline()) {
+            return;
+        }
         mutate(user.email, { onSuccess: () => router.push(href) });
     };
 }

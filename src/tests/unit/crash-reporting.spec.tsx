@@ -3,21 +3,12 @@ import { act } from '@testing-library/react-native';
 import { CrashUserSync } from '@/app-shell/providers/crash-user-sync';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import {
-    captureError,
-    setCrashUser,
-} from '@/shared/lib/crash-reporting/crash-reporting';
+import { captureError, setCrashUser } from '@/shared/lib/crash-reporting/crash-reporting';
 import { scrubBreadcrumb, scrubData } from '@/shared/lib/crash-reporting/scrub';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
-import {
-    endSession,
-    setSessionCookie,
-} from '@/shared/lib/session/session-store';
+import { endSession, setSessionCookie } from '@/shared/lib/session/session-store';
 
-import {
-    createTestQueryClient,
-    renderWithProviders,
-} from '@/tests/mocks/render-with-providers';
+import { createTestQueryClient, renderWithProviders } from '@/tests/mocks/render-with-providers';
 
 const mockSentry = {
     init: jest.fn(),
@@ -34,9 +25,7 @@ jest.mock('@sentry/react-native', () => ({
 }));
 jest.mock('@/shared/config/env', () => ({
     env: {
-        ...jest.requireActual<typeof import('@/shared/config/env')>(
-            '@/shared/config/env',
-        ).env,
+        ...jest.requireActual<typeof import('@/shared/config/env')>('@/shared/config/env').env,
         EXPO_PUBLIC_SENTRY_DSN: 'https://abc123@o1.ingest.sentry.io/42',
     },
 }));
@@ -70,9 +59,9 @@ describe('crash reporting', () => {
             message: 'GET https://dev.api.greyball.com/events',
             data: { url: '/users/me' },
         });
-        expect(
-            scrubData({ form: { password: 'secret', city: 'Austin' } }),
-        ).toEqual({ form: { city: 'Austin' } });
+        expect(scrubData({ form: { password: 'secret', city: 'Austin' } })).toEqual({
+            form: { city: 'Austin' },
+        });
     });
 
     it('clears the user id on sign-out', async () => {

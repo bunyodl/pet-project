@@ -1,10 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import Animated, {
-    FadeIn,
-    FadeOut,
-    ReduceMotion,
-} from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
 import { motion } from '@/shared/config/motion';
 
@@ -12,9 +8,7 @@ import { ForgotPasswordForm } from './forgot-password-form';
 import { LinkSent } from './link-sent';
 
 const FADE_IN = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
-const FADE_OUT = FadeOut.duration(motion.fast).reduceMotion(
-    ReduceMotion.System,
-);
+const FADE_OUT = FadeOut.duration(motion.fast).reduceMotion(ReduceMotion.System);
 
 export function ForgotPasswordFlow() {
     const [email, setEmail] = useState('');
@@ -29,11 +23,7 @@ export function ForgotPasswordFlow() {
                     exiting={FADE_OUT}
                     className="absolute inset-0"
                 >
-                    <ForgotPasswordForm
-                        email={email}
-                        onEmailChange={setEmail}
-                        onSent={setSentTo}
-                    />
+                    <ForgotPasswordForm email={email} onEmailChange={setEmail} onSent={setSentTo} />
                 </Animated.View>
             ) : (
                 <Animated.View

@@ -1,9 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {
-    focusManager,
-    onlineManager,
-    timeoutManager,
-} from '@tanstack/react-query';
+import { focusManager, onlineManager, timeoutManager } from '@tanstack/react-query';
 
 import { __reset as resetClipboard } from './mocks/expo-clipboard';
 import { __reset as resetNotifications } from './mocks/expo-notifications';

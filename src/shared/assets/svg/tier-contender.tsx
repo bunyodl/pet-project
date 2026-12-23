@@ -1,12 +1,4 @@
-import Svg, {
-    Defs,
-    G,
-    LinearGradient,
-    Mask,
-    Path,
-    RadialGradient,
-    Stop,
-} from 'react-native-svg';
+import Svg, { Defs, G, LinearGradient, Mask, Path, RadialGradient, Stop } from 'react-native-svg';
 
 import { type SvgAssetProps, svgAssetProps } from './types';
 
@@ -90,38 +82,23 @@ export function TierContender(props: SvgAssetProps) {
                 />
             </G>
             <Defs>
-                <LinearGradient
-                    id="paint0_linear_7248_609"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint0_linear_7248_609" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#FDD911" />
                     <Stop offset="1" stopColor="#FBC80C" />
                 </LinearGradient>
-                <LinearGradient
-                    id="paint1_linear_7248_609"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint1_linear_7248_609" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#F9A826" />
                     <Stop offset="1" stopColor="#F9A826" />
                 </LinearGradient>
-                <LinearGradient
-                    id="paint2_linear_7248_609"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint2_linear_7248_609" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#FCC90D" />
                     <Stop offset="1" stopColor="#FDD811" />
                 </LinearGradient>
-                <LinearGradient
-                    id="paint3_linear_7248_609"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint3_linear_7248_609" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#F9A826" />
                     <Stop offset="1" stopColor="#F9A826" />
                 </LinearGradient>
-                <LinearGradient
-                    id="paint4_linear_7248_609"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint4_linear_7248_609" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#FFE815" />
                     <Stop offset="1" stopColor="#F6A000" />
                 </LinearGradient>

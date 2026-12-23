@@ -30,20 +30,17 @@ describe('parseEnv', () => {
             ...development,
             EXPO_PUBLIC_API_URL: 'https://dev.api.greyball.com/api/v1/',
         });
-        expect(env.EXPO_PUBLIC_API_URL).toBe(
-            'https://dev.api.greyball.com/api/v1',
-        );
+        expect(env.EXPO_PUBLIC_API_URL).toBe('https://dev.api.greyball.com/api/v1');
     });
 
-    it.each([
-        'EXPO_PUBLIC_API_URL',
-        'EXPO_PUBLIC_WEB_ORIGIN',
-        'EXPO_PUBLIC_APP_VARIANT',
-    ])('rejects a missing %s and names it', name => {
-        const message = errorOf({ ...development, [name]: undefined });
-        expect(message).toMatch(/^Invalid environment:/);
-        expect(message).toContain(`${name} is required`);
-    });
+    it.each(['EXPO_PUBLIC_API_URL', 'EXPO_PUBLIC_WEB_ORIGIN', 'EXPO_PUBLIC_APP_VARIANT'])(
+        'rejects a missing %s and names it',
+        name => {
+            const message = errorOf({ ...development, [name]: undefined });
+            expect(message).toMatch(/^Invalid environment:/);
+            expect(message).toContain(`${name} is required`);
+        },
+    );
 
     it('treats an empty value as missing', () => {
         expect(errorOf({ ...development, EXPO_PUBLIC_API_URL: '' })).toContain(
@@ -71,33 +68,26 @@ describe('parseEnv', () => {
         'https://www.dev.greyball.com/events',
         'https://www.dev.greyball.com?x=1',
     ])('rejects the web origin %s', origin => {
-        expect(
-            errorOf({ ...development, EXPO_PUBLIC_WEB_ORIGIN: origin }),
-        ).toContain('EXPO_PUBLIC_WEB_ORIGIN must be a bare https:// origin');
+        expect(errorOf({ ...development, EXPO_PUBLIC_WEB_ORIGIN: origin })).toContain(
+            'EXPO_PUBLIC_WEB_ORIGIN must be a bare https:// origin',
+        );
     });
 
     it('rejects an unknown variant', () => {
-        expect(
-            errorOf({ ...development, EXPO_PUBLIC_APP_VARIANT: 'staging' }),
-        ).toContain(
+        expect(errorOf({ ...development, EXPO_PUBLIC_APP_VARIANT: 'staging' })).toContain(
             'EXPO_PUBLIC_APP_VARIANT must be development, preview or production',
         );
     });
 
-    it.each(['development', 'preview'])(
-        'rejects the production API under %s',
-        variant => {
-            expect(
-                errorOf({
-                    ...development,
-                    EXPO_PUBLIC_API_URL: productionApiUrl,
-                    EXPO_PUBLIC_APP_VARIANT: variant,
-                }),
-            ).toContain(
-                `EXPO_PUBLIC_API_URL must not point at production in the ${variant} variant`,
-            );
-        },
-    );
+    it.each(['development', 'preview'])('rejects the production API under %s', variant => {
+        expect(
+            errorOf({
+                ...development,
+                EXPO_PUBLIC_API_URL: productionApiUrl,
+                EXPO_PUBLIC_APP_VARIANT: variant,
+            }),
+        ).toContain(`EXPO_PUBLIC_API_URL must not point at production in the ${variant} variant`);
+    });
 
     it('accepts the production API under production', () => {
         const env = parseEnv({
@@ -125,9 +115,7 @@ describe('parseEnv', () => {
             EXPO_PUBLIC_WEB_ORIGIN: undefined,
         });
         expect(message).toContain('EXPO_PUBLIC_WEB_ORIGIN is required');
-        expect(message).toContain(
-            'EXPO_PUBLIC_API_URL must not point at production',
-        );
+        expect(message).toContain('EXPO_PUBLIC_API_URL must not point at production');
     });
 
     describe('EXPO_PUBLIC_DEV_ROUTES', () => {
@@ -154,15 +142,12 @@ describe('parseEnv', () => {
         it('is rejected under preview', () => {
             expect(
                 errorOf({
-                    EXPO_PUBLIC_API_URL:
-                        'https://stage.api.greyball.com/api/v1',
+                    EXPO_PUBLIC_API_URL: 'https://stage.api.greyball.com/api/v1',
                     EXPO_PUBLIC_WEB_ORIGIN: 'https://www.stage.greyball.com',
                     EXPO_PUBLIC_APP_VARIANT: 'preview',
                     EXPO_PUBLIC_DEV_ROUTES: '1',
                 }),
-            ).toContain(
-                'EXPO_PUBLIC_DEV_ROUTES is not allowed in the preview variant',
-            );
+            ).toContain('EXPO_PUBLIC_DEV_ROUTES is not allowed in the preview variant');
         });
 
         it('is rejected under production', () => {
@@ -173,15 +158,13 @@ describe('parseEnv', () => {
                     EXPO_PUBLIC_APP_VARIANT: 'production',
                     EXPO_PUBLIC_DEV_ROUTES: '1',
                 }),
-            ).toContain(
-                'EXPO_PUBLIC_DEV_ROUTES is not allowed in the production variant',
-            );
+            ).toContain('EXPO_PUBLIC_DEV_ROUTES is not allowed in the production variant');
         });
 
         it('rejects any other value', () => {
-            expect(
-                errorOf({ ...development, EXPO_PUBLIC_DEV_ROUTES: 'yes' }),
-            ).toContain('EXPO_PUBLIC_DEV_ROUTES must be 1, 0 or unset');
+            expect(errorOf({ ...development, EXPO_PUBLIC_DEV_ROUTES: 'yes' })).toContain(
+                'EXPO_PUBLIC_DEV_ROUTES must be 1, 0 or unset',
+            );
         });
     });
 });

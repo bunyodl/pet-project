@@ -20,7 +20,9 @@ export function createSeenNotifications(): SeenNotifications {
 }
 
 function isFirst(seen: Set<string>, id: string): boolean {
-    if (seen.has(id)) return false;
+    if (seen.has(id)) {
+        return false;
+    }
     seen.add(id);
     return true;
 }
@@ -36,11 +38,15 @@ export function startPushListeners(
         }
     };
     const stopReceived = port.addReceivedListener(message => {
-        if (isFirst(seen.received, message.id)) handlers.onForeground(message);
+        if (isFirst(seen.received, message.id)) {
+            handlers.onForeground(message);
+        }
     });
     const stopResponse = port.addResponseListener(open);
     const coldStart = port.getLastResponse();
-    if (coldStart) open(coldStart);
+    if (coldStart) {
+        open(coldStart);
+    }
     return () => {
         stopReceived();
         stopResponse();

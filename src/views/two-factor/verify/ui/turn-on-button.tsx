@@ -4,16 +4,18 @@ import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
 
 const LABEL = 'Turn On Two-Factor';
 
-type TurnOnButtonProps = {
+interface TurnOnButtonProps {
     ready: boolean;
     pending: boolean;
     onPress: () => void;
-};
+}
 
 export function TurnOnButton({ ready, pending, onPress }: TurnOnButtonProps) {
     const online = useIsOnline();
 
-    if (!online) return <OfflineDisabledButton label={LABEL} />;
+    if (!online) {
+        return <OfflineDisabledButton label={LABEL} />;
+    }
     return (
         <Button disabled={!ready} loading={pending} onPress={onPress}>
             {LABEL}

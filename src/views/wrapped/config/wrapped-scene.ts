@@ -2,14 +2,14 @@ import { Easing } from 'react-native-reanimated';
 
 export const EASE_IN_OUT = Easing.bezier(0.42, 0, 0.58, 1);
 
-export type DriftBlob = {
+export interface DriftBlob {
     size: number;
     position: { left?: number; right?: number; top?: number; bottom?: number };
     opacity: number;
     halfCycleMs: number;
     from: { x: number; y: number; scale: number };
     to: { x: number; y: number; scale: number };
-};
+}
 
 export const DRIFT_BLOBS: DriftBlob[] = [
     {

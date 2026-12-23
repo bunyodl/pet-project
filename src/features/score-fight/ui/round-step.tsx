@@ -5,12 +5,12 @@ import type { RoundPick, ScoreFightFighter } from '../types/score-fight.type';
 import { FighterChoice } from './fighter-choice';
 import { MarginChoice } from './margin-choice';
 
-type RoundStepProps = {
+interface RoundStepProps {
     fighters: readonly [ScoreFightFighter, ScoreFightFighter];
     pick: RoundPick;
     note: string | null;
     onPick: (pick: RoundPick) => void;
-};
+}
 
 export function RoundStep({ fighters, pick, note, onPick }: RoundStepProps) {
     return (
@@ -21,13 +21,8 @@ export function RoundStep({ fighters, pick, note, onPick }: RoundStepProps) {
                 winner={pick.winner}
                 onChange={(winner: FighterSide) => onPick({ winner })}
             />
-            <MarginChoice
-                margin={pick.margin}
-                onChange={margin => onPick({ margin })}
-            />
-            {note ? (
-                <Text className="text-micro text-text-muted px-1">{note}</Text>
-            ) : null}
+            <MarginChoice margin={pick.margin} onChange={margin => onPick({ margin })} />
+            {note ? <Text className="text-micro text-text-muted px-1">{note}</Text> : null}
         </>
     );
 }

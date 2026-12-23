@@ -16,7 +16,9 @@ export function SignOutOthersButton() {
     const { revokeOthers, isPending } = useRevokeOtherSessions();
     useHardwareBack(open, () => setOpen(false));
 
-    if (!online) return <OfflineDisabledButton label={SIGN_OUT_OTHERS_LABEL} />;
+    if (!online) {
+        return <OfflineDisabledButton label={SIGN_OUT_OTHERS_LABEL} />;
+    }
 
     return (
         <>
@@ -30,11 +32,7 @@ export function SignOutOthersButton() {
             >
                 {SIGN_OUT_OTHERS_LABEL}
             </Button>
-            <SignOutOthersDialog
-                open={open}
-                onOpenChange={setOpen}
-                onConfirm={revokeOthers}
-            />
+            <SignOutOthersDialog open={open} onOpenChange={setOpen} onConfirm={revokeOthers} />
         </>
     );
 }

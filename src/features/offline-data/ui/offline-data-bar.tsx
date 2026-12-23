@@ -6,9 +6,7 @@ import { OFFLINE_DATA_PARTS } from '../config/offline-data-parts';
 import type { OfflineDataSize } from '../types/offline-data-size.type';
 
 export function OfflineDataBar({ size }: { size: OfflineDataSize }) {
-    const filled = OFFLINE_DATA_PARTS.filter(
-        part => size.partBytes[part.key] > 0,
-    );
+    const filled = OFFLINE_DATA_PARTS.filter(part => size.partBytes[part.key] > 0);
 
     return (
         <View

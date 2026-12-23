@@ -2,10 +2,7 @@ import * as AlertDialogPrimitive from '@rn-primitives/alert-dialog';
 import type * as React from 'react';
 
 import { cn } from '@/shared/lib/class-names/cn';
-import {
-    AlertDialogLookContext,
-    type AlertDialogVariant,
-} from '@/shared/ui/alert-dialog-look';
+import { AlertDialogLookContext, type AlertDialogVariant } from '@/shared/ui/alert-dialog-look';
 import {
     dialogContentClassName,
     dialogContentEntering,
@@ -27,17 +24,11 @@ type AlertDialogOverlayProps = Omit<
     onPress?: () => void;
 };
 
-function AlertDialogOverlay({
-    className,
-    children,
-    ...props
-}: AlertDialogOverlayProps) {
+function AlertDialogOverlay({ className, children, ...props }: AlertDialogOverlayProps) {
     return (
         <FullWindowOverlay>
             <AlertDialogPrimitive.Overlay asChild {...props}>
-                <OverlayBackdrop className={className}>
-                    {children}
-                </OverlayBackdrop>
+                <OverlayBackdrop className={className}>{children}</OverlayBackdrop>
             </AlertDialogPrimitive.Overlay>
         </FullWindowOverlay>
     );
@@ -71,11 +62,7 @@ function AlertDialogContent({
         <AlertDialogPortal hostName={portalHost}>
             <AlertDialogLookContext.Provider value={{ variant, destructive }}>
                 <AlertDialogOverlay
-                    onPress={
-                        closeOnScrimPress
-                            ? () => onOpenChange(false)
-                            : undefined
-                    }
+                    onPress={closeOnScrimPress ? () => onOpenChange(false) : undefined}
                 >
                     <AlertDialogPrimitive.Content asChild {...props}>
                         {designed ? (
@@ -83,21 +70,14 @@ function AlertDialogContent({
                                 as="Pressable"
                                 accessible={false}
                                 entering={dialogContentEntering}
-                                className={cn(
-                                    dialogContentClassName,
-                                    DESIGNED_CARD,
-                                    className,
-                                )}
+                                className={cn(dialogContentClassName, DESIGNED_CARD, className)}
                             >
                                 {children}
                             </NativeOnlyAnimatedView>
                         ) : (
                             <NativeOnlyAnimatedView
                                 entering={dialogContentEntering}
-                                className={cn(
-                                    dialogContentClassName,
-                                    className,
-                                )}
+                                className={cn(dialogContentClassName, className)}
                             >
                                 {children}
                             </NativeOnlyAnimatedView>

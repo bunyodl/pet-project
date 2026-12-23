@@ -48,9 +48,7 @@ export function parseShotArgs(argv) {
         }
     }
     if (positional.length !== 2 || !positional[0]?.startsWith('/')) {
-        throw new Error(
-            `Need a route starting with / and an output file. ${USAGE}`,
-        );
+        throw new Error(`Need a route starting with / and an output file. ${USAGE}`);
     }
     [result.route, result.out] = positional;
     return result;

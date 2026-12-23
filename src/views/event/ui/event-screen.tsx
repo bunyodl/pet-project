@@ -65,9 +65,7 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                             variant="error"
                             title="This Event Was Cancelled"
                             message={`${event.organization.name} announced the cancellation. Predictions are closed and reminders were turned off.`}
-                            action={
-                                <RefundLink ticketingURI={event.ticketingURI} />
-                            }
+                            action={<RefundLink ticketingURI={event.ticketingURI} />}
                         />
                     </View>
                 ) : null}
@@ -76,10 +74,7 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     onTabChange={setTab}
                     panels={{
                         card: (
-                            <EventFightCard
-                                event={event}
-                                guardPredict={openSheet => openSheet()}
-                            />
+                            <EventFightCard event={event} guardPredict={openSheet => openSheet()} />
                         ),
                         details: <EventDetailsTab event={event} />,
                         results: <EventResultsTab event={event} />,

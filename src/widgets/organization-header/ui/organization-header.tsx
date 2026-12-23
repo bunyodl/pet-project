@@ -12,25 +12,19 @@ import { OrganizationCover } from './organization-cover';
 import { OrganizationLogoTile } from './organization-logo-tile';
 import { WebsiteButton } from './website-button';
 
-type OrganizationHeaderProps = {
+interface OrganizationHeaderProps {
     details: OrganizationDetailsResponse;
     guard: FollowGuard;
-};
+}
 
-export function OrganizationHeader({
-    details,
-    guard,
-}: OrganizationHeaderProps) {
+export function OrganizationHeader({ details, guard }: OrganizationHeaderProps) {
     const websiteUrl = findWebsiteUrl(details.mediaLinks);
 
     return (
         <View>
             <OrganizationCover slug={details.slug} alias={details.alias} />
             <View className="items-center gap-2.5 px-4">
-                <OrganizationLogoTile
-                    name={details.fullName}
-                    logoUri={details.logoURI}
-                />
+                <OrganizationLogoTile name={details.fullName} logoUri={details.logoURI} />
                 <Typography
                     variant="page-title"
                     role="heading"
@@ -54,9 +48,7 @@ export function OrganizationHeader({
                     guard={guard}
                     buttonVariant="ink"
                     promptVariant="plain"
-                    beside={
-                        websiteUrl ? <WebsiteButton url={websiteUrl} /> : null
-                    }
+                    beside={websiteUrl ? <WebsiteButton url={websiteUrl} /> : null}
                     className="mt-2 w-full"
                 />
             </View>

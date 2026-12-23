@@ -42,10 +42,7 @@ function Text({ className, ...props }: TextProps) {
 
 // Web puts bare strings inside any element; native needs them in a Text.
 // Adjacent strings and numbers share one Text so `{n} items` stays one run.
-function wrapTextChildren(
-    children: React.ReactNode,
-    props?: TextProps,
-): React.ReactNode {
+function wrapTextChildren(children: React.ReactNode, props?: TextProps): React.ReactNode {
     const result: React.ReactNode[] = [];
     let run: (string | number)[] = [];
     const flush = () => {
@@ -71,10 +68,4 @@ function wrapTextChildren(
 }
 
 export type { TextProps };
-export {
-    IconClassContext,
-    Text,
-    TextClassContext,
-    TextStateContext,
-    wrapTextChildren,
-};
+export { IconClassContext, Text, TextClassContext, TextStateContext, wrapTextChildren };

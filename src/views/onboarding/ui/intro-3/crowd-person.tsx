@@ -5,7 +5,10 @@ import { BOB } from '@/views/onboarding/config/intro-3/crowd-motion';
 import type { CrowdPerson as Person } from '@/views/onboarding/model/intro-3/build-crowd';
 import { Phone } from '@/views/onboarding/ui/intro-3/phone';
 
-type CrowdPersonProps = { person: Person; animated: boolean };
+interface CrowdPersonProps {
+    person: Person;
+    animated: boolean;
+}
 
 export function CrowdPerson({ person, animated }: CrowdPersonProps) {
     const { box, color, head, headLeft, bodyTop, phone } = person;

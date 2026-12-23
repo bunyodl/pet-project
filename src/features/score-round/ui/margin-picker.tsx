@@ -7,18 +7,14 @@ import { Text } from '@/shared/ui/text';
 
 import { MARGINS, MUST_POINTS } from '../config/scoring';
 
-type MarginPickerProps = {
+interface MarginPickerProps {
     margin: Margin | undefined;
     onChange: (margin: Margin) => void;
-};
+}
 
 export function MarginPicker({ margin, onChange }: MarginPickerProps) {
     return (
-        <View
-            role="radiogroup"
-            aria-label="By how much?"
-            className="flex-row gap-2"
-        >
+        <View role="radiogroup" aria-label="By how much?" className="flex-row gap-2">
             {MARGINS.map(option => {
                 const selected = margin === option.margin;
                 const score = `${MUST_POINTS}-${MUST_POINTS - option.margin}`;

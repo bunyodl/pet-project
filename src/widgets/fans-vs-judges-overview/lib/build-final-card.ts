@@ -6,11 +6,11 @@ import type { FinalCardModel } from '../types/round-card.type';
 import { sideOf } from './side-of';
 import { tagSides } from './tag-sides';
 
-type BuildFinalCardParams = {
+interface BuildFinalCardParams {
     data: FansVsJudges;
     userTotal: RoundScore | null;
     fighterNames: readonly [string, string];
-};
+}
 
 function commonCardLine(
     { cards, fanCount }: FansVsJudges,
@@ -18,14 +18,14 @@ function commonCardLine(
 ): string {
     const fans = `${fanCount.toLocaleString('en-US')} fans`;
     const top = cards.reduce<FansVsJudges['cards'][number] | null>(
-        (best, entry) =>
-            best === null || entry.percent > best.percent ? entry : best,
+        (best, entry) => (best === null || entry.percent > best.percent ? entry : best),
         null,
     );
-    if (!top) return fans;
+    if (!top) {
+        return fans;
+    }
     const side = sideOf(top.card);
-    const name =
-        side === 'even' ? 'Even' : side === 'left' ? leftName : rightName;
+    const name = side === 'even' ? 'Even' : side === 'left' ? leftName : rightName;
     return `${fans} · most common card ${formatScore(top.card)} ${name} (${top.percent}%)`;
 }
 
@@ -34,9 +34,7 @@ export function buildFinalCard({
     userTotal,
     fighterNames,
 }: BuildFinalCardParams): FinalCardModel {
-    const you = userTotal
-        ? { card: userTotal, tag: `You ${formatScore(userTotal)}` }
-        : null;
+    const you = userTotal ? { card: userTotal, tag: `You ${formatScore(userTotal)}` } : null;
     const sides = tagSides(you, data.judges);
 
     return {

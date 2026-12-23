@@ -21,30 +21,20 @@ function childNames(dir: string, files: string[]): string[] {
 }
 
 function isGroupingFolder(dir: string, files: string[]): boolean {
-    const hasIndex =
-        files.includes(`${dir}/index.ts`) || files.includes(`${dir}/index.tsx`);
+    const hasIndex = files.includes(`${dir}/index.ts`) || files.includes(`${dir}/index.tsx`);
     const prefix = `${dir}/`;
     const direct = files.filter(
-        file =>
-            file.startsWith(prefix) && !file.slice(prefix.length).includes('/'),
+        file => file.startsWith(prefix) && !file.slice(prefix.length).includes('/'),
     );
     const names = childNames(dir, files);
-    return (
-        !hasIndex &&
-        direct.length === 0 &&
-        names.every(name => !SEGMENTS.includes(name))
-    );
+    return !hasIndex && direct.length === 0 && names.every(name => !SEGMENTS.includes(name));
 }
 
 function collectSlices(dir: string, files: string[]): string[] {
     return childNames(dir, files)
         .map(name => `${dir}/${name}`)
         .filter(child => files.some(file => file.startsWith(`${child}/`)))
-        .flatMap(child =>
-            isGroupingFolder(child, files)
-                ? collectSlices(child, files)
-                : [child],
-        );
+        .flatMap(child => (isGroupingFolder(child, files) ? collectSlices(child, files) : [child]));
 }
 
 export function findSliceRoots(files: string[]): string[] {

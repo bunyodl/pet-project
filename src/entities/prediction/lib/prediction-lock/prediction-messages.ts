@@ -3,8 +3,7 @@ import type { FightPredictionAvailability } from './get-fight-prediction-availab
 export const PREDICTION_LOCK_MESSAGE =
     'Predictions are locked — less than 1 hour before event start';
 
-export const PREDICTION_CLOSED_MESSAGE =
-    'Predictions are now closed for this event';
+export const PREDICTION_CLOSED_MESSAGE = 'Predictions are now closed for this event';
 
 export const PREDICTION_FINISHED_MESSAGE = 'The event has finished';
 

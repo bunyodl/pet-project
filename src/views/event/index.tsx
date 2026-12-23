@@ -11,18 +11,16 @@ import { EventUnavailable } from './ui/event-unavailable';
 export function EventPage({ slug }: { slug: string }) {
     const { data, error, fetchStatus, refetch } = useGetEventDetails(slug);
 
-    if (data) return <EventScreen event={data.event} />;
+    if (data) {
+        return <EventScreen event={data.event} />;
+    }
 
-    if (error && isNotFoundError(error)) return <NotFoundView />;
+    if (error && isNotFoundError(error)) {
+        return <NotFoundView />;
+    }
 
     if (error || fetchStatus === 'paused') {
-        return (
-            <EventUnavailable
-                offline={!error}
-                error={error}
-                onRetry={() => void refetch()}
-            />
-        );
+        return <EventUnavailable offline={!error} error={error} onRetry={() => void refetch()} />;
     }
 
     return <EventSkeleton />;

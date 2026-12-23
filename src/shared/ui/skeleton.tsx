@@ -7,11 +7,7 @@ import { cn } from '@/shared/lib/class-names/cn';
 
 const GLIMMER_LOW_OPACITY = 0.5;
 
-function Skeleton({
-    className,
-    style,
-    ...props
-}: ViewProps & { className?: string }) {
+function Skeleton({ className, style, ...props }: ViewProps & { className?: string }) {
     const opacity = useLoopAnimation({
         from: 1,
         to: GLIMMER_LOW_OPACITY,

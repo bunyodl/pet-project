@@ -1,43 +1,28 @@
 import { View } from 'react-native';
 
-import type {
-    FighterSide,
-    Margin,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+import type { FighterSide, Margin } from '@/shared/api/mock/round-scoring/round-scoring';
 import { Text } from '@/shared/ui/text';
 
 import type { RoundFighter } from '../types/round-score.type';
 import { FighterOptionCard } from './fighter-option-card';
 import { MarginPicker } from './margin-picker';
 
-type ScoringViewProps = {
+interface ScoringViewProps {
     fighters: readonly [RoundFighter, RoundFighter];
     winner: FighterSide | undefined;
     margin: Margin | undefined;
     onWinner: (winner: FighterSide) => void;
     onMargin: (margin: Margin) => void;
-};
+}
 
-export function ScoringView({
-    fighters,
-    winner,
-    margin,
-    onWinner,
-    onMargin,
-}: ScoringViewProps) {
+export function ScoringView({ fighters, winner, margin, onWinner, onMargin }: ScoringViewProps) {
     const [left, right] = fighters;
 
     return (
         <>
             <View className="gap-2">
-                <Text className="text-body-sm text-ink font-semibold">
-                    Who won the round?
-                </Text>
-                <View
-                    role="radiogroup"
-                    aria-label="Who won the round?"
-                    className="flex-row gap-2"
-                >
+                <Text className="text-body-sm text-ink font-semibold">Who won the round?</Text>
+                <View role="radiogroup" aria-label="Who won the round?" className="flex-row gap-2">
                     <FighterOptionCard
                         fighter={left}
                         selected={winner === 'left'}
@@ -51,9 +36,7 @@ export function ScoringView({
                 </View>
             </View>
             <View className="gap-2">
-                <Text className="text-body-sm text-ink font-semibold">
-                    By how much?
-                </Text>
+                <Text className="text-body-sm text-ink font-semibold">By how much?</Text>
                 <MarginPicker margin={margin} onChange={onMargin} />
             </View>
         </>

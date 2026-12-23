@@ -11,10 +11,7 @@ export async function readBackupCodes(userId: string): Promise<string[]> {
     return stored === null ? [] : (JSON.parse(stored) as string[]);
 }
 
-export async function writeBackupCodes(
-    userId: string,
-    codes: string[],
-): Promise<void> {
+export async function writeBackupCodes(userId: string, codes: string[]): Promise<void> {
     const key = KEY_PREFIX + userId;
     const value = JSON.stringify(codes);
     if (await SecureStore.isAvailableAsync()) {

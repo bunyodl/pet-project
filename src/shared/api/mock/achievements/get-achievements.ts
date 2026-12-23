@@ -1,7 +1,4 @@
-import type {
-    AchievementDef,
-    AchievementEntry,
-} from '@/shared/api/mock/achievements/achievements';
+import type { AchievementDef, AchievementEntry } from '@/shared/api/mock/achievements/achievements';
 import { progressData } from '@/shared/api/mock/achievements/achievements-data';
 import { catalog } from '@/shared/api/mock/achievements/catalog';
 import { withLatency } from '@/shared/api/mock/with-latency';

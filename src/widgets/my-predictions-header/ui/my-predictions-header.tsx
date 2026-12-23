@@ -9,12 +9,14 @@ import { TierBlock } from './tier-block';
 import { TrophyCase } from './trophy-case';
 import { YourPath } from './your-path';
 
-type MyPredictionsHeaderProps = {
+interface MyPredictionsHeaderProps {
     profile: PredictionProfile | undefined;
-};
+}
 
 export function MyPredictionsHeader({ profile }: MyPredictionsHeaderProps) {
-    if (!profile) return <HeaderSkeleton />;
+    if (!profile) {
+        return <HeaderSkeleton />;
+    }
 
     return (
         <View>

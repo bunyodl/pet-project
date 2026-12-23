@@ -10,12 +10,7 @@ type OrgMarkProps = ComponentProps<typeof View> & {
     className?: string;
 };
 
-function OrgMark({
-    initials,
-    textClassName,
-    className,
-    ...props
-}: OrgMarkProps) {
+function OrgMark({ initials, textClassName, className, ...props }: OrgMarkProps) {
     return (
         <View
             className={cn(
@@ -25,10 +20,7 @@ function OrgMark({
             {...props}
         >
             <Text
-                className={cn(
-                    'text-on-dark font-display text-[16px] leading-none',
-                    textClassName,
-                )}
+                className={cn('text-on-dark font-display text-[16px] leading-none', textClassName)}
             >
                 {initials}
             </Text>

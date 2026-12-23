@@ -8,12 +8,14 @@ import {
 
 import { routes } from '@/shared/config/routes';
 
-type BackupCodesGateProps = {
+interface BackupCodesGateProps {
     children: (shown: ShownBackupCodes) => ReactNode;
-};
+}
 
 export function BackupCodesGate({ children }: BackupCodesGateProps) {
     const [shown] = useState(getShownBackupCodes);
-    if (shown === null) return <Redirect href={routes.twoFactor.manage} />;
+    if (shown === null) {
+        return <Redirect href={routes.twoFactor.manage} />;
+    }
     return children(shown);
 }

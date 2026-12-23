@@ -21,15 +21,9 @@ const triggerClassNames = {
 const triggerTextClassNames = {
     underline:
         'text-body text-text-muted data-[state=active]:text-foreground font-medium data-[state=active]:font-semibold',
-    segment:
-        'text-caption text-foreground data-[state=active]:text-on-dark font-semibold',
+    segment: 'text-caption text-foreground data-[state=active]:text-on-dark font-semibold',
     track: 'text-body-sm text-text-muted data-[state=active]:text-foreground font-medium data-[state=active]:font-semibold',
 };
 
 export type { TabsVariant };
-export {
-    listClassNames,
-    TabsVariantContext,
-    triggerClassNames,
-    triggerTextClassNames,
-};
+export { listClassNames, TabsVariantContext, triggerClassNames, triggerTextClassNames };

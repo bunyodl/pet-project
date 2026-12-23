@@ -19,7 +19,7 @@ import { getLastName } from '../lib/get-last-name';
 
 const MEDAL_HEIGHT = 60;
 
-type PickDoneStepProps = {
+interface PickDoneStepProps {
     fight: FightDetailsResponse;
     stats: FightPredictionStats | undefined;
     winnerId: number;
@@ -27,7 +27,7 @@ type PickDoneStepProps = {
     hasNext: boolean;
     onNext: () => void;
     onDone: () => void;
-};
+}
 
 function sideLabel(name: string, mine: boolean): string {
     return mine ? `${getLastName(name)} · you` : getLastName(name);
@@ -44,10 +44,7 @@ export function PickDoneStep({
 }: PickDoneStepProps) {
     const { data } = useGetUserPredictionProfile();
     const profile = data?.profile;
-    const Medal =
-        PREDICTION_TIER_CONFIG[
-            profile?.tier ?? PREDICTION_PROFILE_DEFAULTS.tier
-        ].Icon;
+    const Medal = PREDICTION_TIER_CONFIG[profile?.tier ?? PREDICTION_PROFILE_DEFAULTS.tier].Icon;
     const levelLine = buildLevelLine({
         profile,
         achievementUnlocked: firstPick && isFeatureEnabled('achievements'),
@@ -61,14 +58,10 @@ export function PickDoneStep({
                 <Medal height={MEDAL_HEIGHT} />
                 <View className="min-w-0 flex-1 gap-0.5">
                     <Text role="heading" className="text-section font-bold">
-                        {firstPick
-                            ? 'First Pick Locked In!'
-                            : 'Pick Locked In!'}
+                        {firstPick ? 'First Pick Locked In!' : 'Pick Locked In!'}
                     </Text>
                     {levelLine === null ? null : (
-                        <Text className="text-body-sm text-text-secondary">
-                            {levelLine}
-                        </Text>
+                        <Text className="text-body-sm text-text-secondary">{levelLine}</Text>
                     )}
                 </View>
             </View>
@@ -95,11 +88,7 @@ export function PickDoneStep({
                     />
                 </View>
             ) : null}
-            <Button
-                variant="ink"
-                size="cta"
-                onPress={hasNext ? onNext : onDone}
-            >
+            <Button variant="ink" size="cta" onPress={hasNext ? onNext : onDone}>
                 {hasNext ? 'Pick the Next Bout' : 'Done'}
             </Button>
         </>

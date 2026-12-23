@@ -1,11 +1,6 @@
 import type { FightPredictionAvailability } from './get-fight-prediction-availability';
 
-export type PredictionCenterAction =
-    | 'predict'
-    | 'edit'
-    | 'pick-readonly'
-    | 'locked'
-    | 'vs';
+export type PredictionCenterAction = 'predict' | 'edit' | 'pick-readonly' | 'locked' | 'vs';
 
 interface GetPredictionCenterActionParams {
     isToggleOn: boolean;

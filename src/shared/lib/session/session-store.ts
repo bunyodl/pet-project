@@ -22,9 +22,13 @@ async function readStoredOrNull(): Promise<string | null> {
 }
 
 export function getSessionCookie(): Promise<string | null> {
-    if (current !== undefined) return Promise.resolve(current);
+    if (current !== undefined) {
+        return Promise.resolve(current);
+    }
     return enqueue(async () => {
-        if (current === undefined) current = await readStoredOrNull();
+        if (current === undefined) {
+            current = await readStoredOrNull();
+        }
         return current ?? null;
     });
 }
@@ -33,10 +37,7 @@ export function getSessionEpoch(): number {
     return epoch;
 }
 
-export function setSessionCookie(
-    cookie: string,
-    options?: { sinceEpoch?: number },
-): Promise<void> {
+export function setSessionCookie(cookie: string, options?: { sinceEpoch?: number }): Promise<void> {
     if (options?.sinceEpoch !== undefined && options.sinceEpoch !== epoch) {
         return Promise.resolve();
     }
@@ -50,14 +51,14 @@ export function endSession(): Promise<void> {
     epoch += 1;
     return enqueue(async () => {
         const hadCookie =
-            previous === undefined
-                ? (await readStoredOrNull()) !== null
-                : previous !== null;
+            previous === undefined ? (await readStoredOrNull()) !== null : previous !== null;
         try {
             await SecureStore.deleteItemAsync(STORE_KEY);
         } finally {
             if (hadCookie) {
-                for (const listener of listeners) listener();
+                for (const listener of listeners) {
+                    listener();
+                }
             }
         }
     });

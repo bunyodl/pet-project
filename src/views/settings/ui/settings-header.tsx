@@ -11,11 +11,7 @@ export function SettingsHeader() {
     return (
         <View className="gap-2">
             <ScreenHeader backLabel="Profile" onBack={leave} />
-            <Text
-                role="heading"
-                aria-level={1}
-                className="text-display font-semibold"
-            >
+            <Text role="heading" aria-level={1} className="text-display font-semibold">
                 Settings
             </Text>
         </View>

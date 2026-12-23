@@ -9,7 +9,7 @@ import { Text } from '@/shared/ui/text';
 import { STEP_TITLE_CLASS } from '../config/guest-pick-copy';
 import { LockInButton } from './lock-in-button';
 
-type WaitingPickStepProps = {
+interface WaitingPickStepProps {
     firstName: string;
     winner: FightFighterCardResponse;
     pickLine: string;
@@ -17,7 +17,7 @@ type WaitingPickStepProps = {
     sending: boolean;
     onChange: () => void;
     onConfirm: () => void;
-};
+}
 
 export function WaitingPickStep({
     firstName,
@@ -41,22 +41,13 @@ export function WaitingPickStep({
             <View className="border-primary bg-primary-wash flex-row items-center gap-3.5 rounded-xl border-2 p-4">
                 <Avatar size="md">
                     {winner.fightPicURI ? (
-                        <AvatarImage
-                            src={winner.fightPicURI}
-                            alt={winner.fullName}
-                        />
+                        <AvatarImage src={winner.fightPicURI} alt={winner.fullName} />
                     ) : null}
-                    <AvatarFallback>
-                        {initialsFormatter(winner.fullName)}
-                    </AvatarFallback>
+                    <AvatarFallback>{initialsFormatter(winner.fullName)}</AvatarFallback>
                 </Avatar>
                 <View className="min-w-0 flex-1 gap-0.5">
-                    <Text className="text-body-lg font-semibold">
-                        {pickLine}
-                    </Text>
-                    <Text className="text-caption text-text-muted">
-                        {detail}
-                    </Text>
+                    <Text className="text-body-lg font-semibold">{pickLine}</Text>
+                    <Text className="text-caption text-text-muted">{detail}</Text>
                 </View>
                 <Button
                     variant="link"
@@ -68,12 +59,7 @@ export function WaitingPickStep({
                     Change
                 </Button>
             </View>
-            <LockInButton
-                label="Confirm Pick"
-                ready
-                pending={sending}
-                onPress={onConfirm}
-            />
+            <LockInButton label="Confirm Pick" ready pending={sending} onPress={onConfirm} />
         </>
     );
 }

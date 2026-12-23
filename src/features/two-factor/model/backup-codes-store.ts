@@ -1,9 +1,9 @@
 import { watchEnrollmentLifetime } from './watch-enrollment-lifetime';
 
-export type ShownBackupCodes = {
+export interface ShownBackupCodes {
     codes: string[];
     setup: boolean;
-};
+}
 
 let current: ShownBackupCodes | null = null;
 let stopWatching: (() => void) | null = null;

@@ -10,10 +10,7 @@ import path from 'node:path';
 import { runCommand, withSlot } from './with-slot.mjs';
 
 const require = createRequire(import.meta.url);
-const jestBin = path.join(
-    path.dirname(require.resolve('jest/package.json')),
-    'bin/jest.js',
-);
+const jestBin = path.join(path.dirname(require.resolve('jest/package.json')), 'bin/jest.js');
 const reportFile = path.join(os.tmpdir(), `check-native-${process.pid}.json`);
 
 const code = await withSlot('checks', 3, () =>
@@ -36,9 +33,7 @@ console.log('');
 for (const file of report.testResults) {
     for (const test of file.assertionResults) {
         const route = test.title;
-        console.log(
-            `${test.status === 'passed' ? 'ok    ' : 'FAILED'} ${route}`,
-        );
+        console.log(`${test.status === 'passed' ? 'ok    ' : 'FAILED'} ${route}`);
     }
 }
 console.log(

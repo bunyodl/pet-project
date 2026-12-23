@@ -13,13 +13,7 @@ export function SelectCheck({ on }: { on: boolean }) {
                 on ? 'bg-primary' : 'border-control-off border-2',
             )}
         >
-            {on ? (
-                <Icon
-                    as={Check}
-                    strokeWidth={3}
-                    className="text-on-dark size-4"
-                />
-            ) : null}
+            {on ? <Icon as={Check} strokeWidth={3} className="text-on-dark size-4" /> : null}
         </View>
     );
 }

@@ -1,13 +1,7 @@
 import { z } from 'zod';
 
 import type { AppVariant } from './app-variant';
-import {
-    apiUrl,
-    appVariant,
-    devRoutes,
-    sentryDsn,
-    webOrigin,
-} from './env-fields';
+import { apiUrl, appVariant, devRoutes, sentryDsn, webOrigin } from './env-fields';
 import { hostOf } from './https-url';
 
 export interface Env {
@@ -20,9 +14,7 @@ export interface Env {
 
 const PRODUCTION_API_HOST = 'api.greyball.com';
 
-function variantIsValid(
-    issues: readonly { path?: readonly PropertyKey[] }[],
-): boolean {
+function variantIsValid(issues: readonly { path?: readonly PropertyKey[] }[]): boolean {
     return issues.every(issue => issue.path?.[0] !== 'EXPO_PUBLIC_APP_VARIANT');
 }
 
@@ -47,10 +39,7 @@ const envSchema = z
                     message: `must not point at production in the ${variant} variant`,
                 });
             }
-            if (
-                variant !== 'development' &&
-                env.EXPO_PUBLIC_DEV_ROUTES === true
-            ) {
+            if (variant !== 'development' && env.EXPO_PUBLIC_DEV_ROUTES === true) {
                 ctx.addIssue({
                     code: 'custom',
                     path: ['EXPO_PUBLIC_DEV_ROUTES'],
@@ -68,8 +57,6 @@ export function parseEnv(raw: Record<string, string | undefined>): Env {
     if (result.success) {
         return result.data;
     }
-    const problems = result.error.issues.map(
-        issue => `${issue.path.join('.')} ${issue.message}`,
-    );
+    const problems = result.error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`);
     throw new Error(`Invalid environment: ${problems.join('; ')}`);
 }

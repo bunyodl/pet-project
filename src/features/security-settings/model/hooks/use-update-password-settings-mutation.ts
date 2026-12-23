@@ -33,10 +33,7 @@ export function useUpdatePasswordSettingsMutation() {
             }
 
             if (result.error) {
-                const message = getAuthErrorMessage(
-                    result.error,
-                    PASSWORD_FAILED_MESSAGE,
-                );
+                const message = getAuthErrorMessage(result.error, PASSWORD_FAILED_MESSAGE);
                 throw result.error.code === WRONG_PASSWORD_CODE
                     ? new WrongPasswordError(message)
                     : new Error(message);

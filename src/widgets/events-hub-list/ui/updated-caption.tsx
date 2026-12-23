@@ -2,7 +2,10 @@ import { Text } from '@/shared/ui/text';
 
 import { formatUpdatedAgo } from '../lib/format-updated-ago';
 
-type UpdatedCaptionProps = { updatedAt: number; now: number };
+interface UpdatedCaptionProps {
+    updatedAt: number;
+    now: number;
+}
 
 export function UpdatedCaption({ updatedAt, now }: UpdatedCaptionProps) {
     return (

@@ -22,9 +22,7 @@ export function getNextFight(
         .flatMap(fight => {
             const start = getFightStart(fight)?.getTime();
 
-            return start !== undefined && start >= today
-                ? [{ fight, start }]
-                : [];
+            return start !== undefined && start >= today ? [{ fight, start }] : [];
         })
         .sort((a, b) => a.start - b.start)[0]?.fight;
 }

@@ -3,10 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-    expoNotificationsPort,
-    resolveNotificationPath,
-} from '@/features/push-notifications';
+import { expoNotificationsPort, resolveNotificationPath } from '@/features/push-notifications';
 
 import { routes } from '@/shared/config/routes';
 import { useFeature } from '@/shared/hooks/use-feature';
@@ -23,7 +20,10 @@ const SAMPLE_URLS = [
     'https://evil.example/events-hub',
 ];
 
-type Row = { label: string; value: string };
+interface Row {
+    label: string;
+    value: string;
+}
 
 export default function DevPush() {
     const router = useRouter();
@@ -39,9 +39,7 @@ export default function DevPush() {
             { label: 'Permission', value: permission },
             {
                 label: 'Token',
-                value: token.ok
-                    ? `${token.kind}: ${token.token}`
-                    : token.reason,
+                value: token.ok ? `${token.kind}: ${token.token}` : token.reason,
             },
         ]);
     };
@@ -97,9 +95,7 @@ export default function DevPush() {
                     {`${row.label}: ${row.value}`}
                 </Text>
             ))}
-            <Text className="text-foreground mt-2 text-base font-semibold">
-                data.url
-            </Text>
+            <Text className="text-foreground mt-2 text-base font-semibold">data.url</Text>
             {SAMPLE_URLS.map(sample => (
                 <Pressable
                     key={sample}

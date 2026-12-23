@@ -12,27 +12,20 @@ import type { OfferedReminder } from '../lib/get-reminder-options';
 import { pickInitialLead } from '../lib/pick-initial-lead';
 import type { ReminderChoice } from '../model/hooks/use-event-reminder';
 
-type RemindChoicesProps = {
+interface RemindChoicesProps {
     options: OfferedReminder[];
     reminder: EventReminder | null;
     onSubmit: (choice: ReminderChoice) => void;
     onTurnOff: () => void;
-};
+}
 
-export function RemindChoices({
-    options,
-    reminder,
-    onSubmit,
-    onTurnOff,
-}: RemindChoicesProps) {
-    const [lead, setLead] = useState(() =>
-        pickInitialLead(options, reminder?.lead),
-    );
-    const [sendResults, setSendResults] = useState(
-        reminder?.sendResults ?? DEFAULT_SEND_RESULTS,
-    );
+export function RemindChoices({ options, reminder, onSubmit, onTurnOff }: RemindChoicesProps) {
+    const [lead, setLead] = useState(() => pickInitialLead(options, reminder?.lead));
+    const [sendResults, setSendResults] = useState(reminder?.sendResults ?? DEFAULT_SEND_RESULTS);
 
-    if (lead === null) return null;
+    if (lead === null) {
+        return null;
+    }
 
     return (
         <View className="gap-3.5">

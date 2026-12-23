@@ -28,8 +28,7 @@ const AVATAR = {
     type: 'image/png' as const,
     size: 1024,
 };
-const UPLOADED_URL =
-    'https://greyball-uploaded-files.s3.amazonaws.com/profile/me.png';
+const UPLOADED_URL = 'https://greyball-uploaded-files.s3.amazonaws.com/profile/me.png';
 
 function mockUpload(uploadedFileURI: string) {
     // No recording of file-management/files yet.
@@ -41,13 +40,9 @@ function mockUpload(uploadedFileURI: string) {
 }
 
 async function run(
-    input: Parameters<
-        ReturnType<typeof useUpdateProfileSettingsMutation>['mutateAsync']
-    >[0],
+    input: Parameters<ReturnType<typeof useUpdateProfileSettingsMutation>['mutateAsync']>[0],
 ) {
-    const { result } = await renderHookWithProviders(() =>
-        useUpdateProfileSettingsMutation(),
-    );
+    const { result } = await renderHookWithProviders(() => useUpdateProfileSettingsMutation());
     await act(async () => {
         await result.current.mutateAsync(input).catch(() => undefined);
     });
@@ -79,17 +74,13 @@ describe('useUpdateProfileSettingsMutation', () => {
 
         const upload = api.callsTo('POST', '/file-management/files')[0];
         expect(upload?.body).toBeInstanceOf(FormData);
-        const filePart = append.mock.calls.find(
-            ([name]) => name === 'file',
-        )?.[1];
+        const filePart = append.mock.calls.find(([name]) => name === 'file')?.[1];
         expect(filePart).toEqual({
             name: 'me.png',
             type: 'image/png',
             bytes: expect.any(Function),
         });
-        expect(
-            await (filePart as { bytes(): Promise<Uint8Array> }).bytes(),
-        ).toEqual(FILE_BYTES);
+        expect(await (filePart as { bytes(): Promise<Uint8Array> }).bytes()).toEqual(FILE_BYTES);
         expect(append).toHaveBeenCalledWith('destination', 'profile');
         expect(api.callsTo('POST', '/auth/update-user')[0]?.body).toEqual({
             image: UPLOADED_URL,

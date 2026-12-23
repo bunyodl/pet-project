@@ -9,12 +9,12 @@ import { Button } from '@/shared/ui/button';
 import type { CountdownStage } from '../lib/get-countdown-stage';
 import { useFirstUnpickedBout } from '../model/hooks/use-first-unpicked-bout';
 
-type FeaturedCtaProps = {
+interface FeaturedCtaProps {
     slug: string;
     stage: CountdownStage;
     canPick: boolean;
     guardPredict: (action: () => void) => void;
-};
+}
 
 function getCta(stage: CountdownStage, canPick: boolean) {
     if (stage === 'live') {
@@ -26,12 +26,7 @@ function getCta(stage: CountdownStage, canPick: boolean) {
     return { label: 'View Event', variant: 'white' } as const;
 }
 
-export function FeaturedCta({
-    slug,
-    stage,
-    canPick,
-    guardPredict,
-}: FeaturedCtaProps) {
+export function FeaturedCta({ slug, stage, canPick, guardPredict }: FeaturedCtaProps) {
     const router = useRouter();
     const predictSheet = usePredictSheet();
     const { settings } = usePredictionSettings();

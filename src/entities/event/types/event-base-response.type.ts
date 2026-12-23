@@ -1,8 +1,4 @@
-import type {
-    DateString,
-    DateTimeString,
-    URIString,
-} from '@/shared/types/branded.type';
+import type { DateString, DateTimeString, URIString } from '@/shared/types/branded.type';
 
 export interface EventBaseResponse {
     id: number;

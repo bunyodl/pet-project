@@ -1,9 +1,4 @@
-import {
-    fixture,
-    isEnvelope,
-    isErrorFixture,
-    listFixtures,
-} from '@/tests/mocks/fixtures';
+import { fixture, isEnvelope, isErrorFixture, listFixtures } from '@/tests/mocks/fixtures';
 
 // The recordings in reference/api/fixtures (GM-008a, GM-018a; RULINGS R58,
 // R64), by entity.
@@ -40,9 +35,7 @@ const expected = [
     'user/auth-get-session/signed-out',
 ];
 
-const unknownIdErrors = expected.filter(id =>
-    id.split('/')[2]?.startsWith('error-unknown-'),
-);
+const unknownIdErrors = expected.filter(id => id.split('/')[2]?.startsWith('error-unknown-'));
 
 describe('fixtures', () => {
     it('lists every recorded fixture, and each one loads', () => {
@@ -55,9 +48,7 @@ describe('fixtures', () => {
     });
 
     it('wraps every success body outside user/ in an envelope', () => {
-        const successes = expected.filter(
-            id => !id.startsWith('user/') && !isErrorFixture(id),
-        );
+        const successes = expected.filter(id => !id.startsWith('user/') && !isErrorFixture(id));
         expect(successes.length).toBeGreaterThan(0);
         for (const id of successes) {
             expect({ id, envelope: isEnvelope(fixture(id)) }).toEqual({
@@ -80,11 +71,7 @@ describe('fixtures', () => {
     it('classes errors by file name or envelope code', () => {
         expect(isErrorFixture('event/get-events/no-pagination')).toBe(true);
         expect(isErrorFixture('event/get-events/scheduled')).toBe(false);
-        expect(
-            isErrorFixture(
-                'prediction/get-predictions-me-profile/error-signed-out',
-            ),
-        ).toBe(true);
+        expect(isErrorFixture('prediction/get-predictions-me-profile/error-signed-out')).toBe(true);
     });
 
     it('records the signed-out session as null', () => {

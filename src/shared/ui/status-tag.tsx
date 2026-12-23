@@ -5,21 +5,18 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { PulseDot } from '@/shared/ui/pulse-dot';
 import { Text } from '@/shared/ui/text';
 
-const statusTagVariants = cva(
-    'rounded-pill h-6.5 flex-row items-center self-start px-2.5',
-    {
-        variants: {
-            variant: {
-                upcoming: 'bg-primary-soft',
-                final: 'bg-win-bg',
-                cancelled: 'bg-loss-bg',
-                neutral: 'border-border border',
-                live: 'bg-loss-bg h-6 gap-1.5',
-            },
+const statusTagVariants = cva('rounded-pill h-6.5 flex-row items-center self-start px-2.5', {
+    variants: {
+        variant: {
+            upcoming: 'bg-primary-soft',
+            final: 'bg-win-bg',
+            cancelled: 'bg-loss-bg',
+            neutral: 'border-border border',
+            live: 'bg-loss-bg h-6 gap-1.5',
         },
-        defaultVariants: { variant: 'neutral' },
     },
-);
+    defaultVariants: { variant: 'neutral' },
+});
 
 const statusTagTextVariants = cva('text-micro leading-none', {
     variants: {

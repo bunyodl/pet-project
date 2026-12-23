@@ -14,7 +14,9 @@ const OPTIONS: { value: RankingsKind; label: string }[] = [
     { value: 'fighters', label: 'Fighters' },
 ];
 
-type RankingsHeaderProps = { active: RankingsKind };
+interface RankingsHeaderProps {
+    active: RankingsKind;
+}
 
 export function RankingsHeader({ active }: RankingsHeaderProps) {
     const router = useRouter();
@@ -27,11 +29,7 @@ export function RankingsHeader({ active }: RankingsHeaderProps) {
                 onBack={() => router.navigate(routes.explore.index)}
             />
             <View className="mt-3 gap-3 px-4">
-                <Text
-                    role="heading"
-                    aria-level={1}
-                    className="text-display font-semibold"
-                >
+                <Text role="heading" aria-level={1} className="text-display font-semibold">
                     Rankings
                 </Text>
                 <FeatureGate name="seasonLeaderboard">
@@ -39,12 +37,10 @@ export function RankingsHeader({ active }: RankingsHeaderProps) {
                         variant="track"
                         value={active}
                         onValueChange={kind => {
-                            if (kind === active) return;
-                            router.replace(
-                                kind === 'fans'
-                                    ? routes.leaderboard
-                                    : routes.rankings,
-                            );
+                            if (kind === active) {
+                                return;
+                            }
+                            router.replace(kind === 'fans' ? routes.leaderboard : routes.rankings);
                         }}
                     >
                         <TabsList aria-label="Rankings type">

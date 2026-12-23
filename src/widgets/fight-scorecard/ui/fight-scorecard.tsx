@@ -14,18 +14,18 @@ export function FightScorecard(props: FightScorecardProps) {
 
     if (result || forcePhase === 'after') {
         const rules = getAfterScoring(discipline, roundCount);
-        if (!afterFight.enabled || rules === null) return null;
-        return (
-            <ScorecardAfter
-                {...props}
-                rules={rules}
-                roundCount={roundCount ?? 0}
-            />
-        );
+        if (!afterFight.enabled || rules === null) {
+            return null;
+        }
+        return <ScorecardAfter {...props} rules={rules} roundCount={roundCount ?? 0} />;
     }
 
-    if (!enabled || roundCount === null) return null;
-    if (getScoringRules(discipline) !== 'rounds') return null;
+    if (!enabled || roundCount === null) {
+        return null;
+    }
+    if (getScoringRules(discipline) !== 'rounds') {
+        return null;
+    }
 
     return <ScorecardBody {...props} roundCount={roundCount} />;
 }

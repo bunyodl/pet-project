@@ -8,15 +8,12 @@ const MESSAGES: Record<DeleteAccountFailure, string> = {
         "Account deletion isn't available in the app yet. Email support@greyball.com and we'll remove your account.",
 };
 
-type DeleteFailureBannerProps = {
+interface DeleteFailureBannerProps {
     failure: DeleteAccountFailure;
-};
+}
 
 export function DeleteFailureBanner({ failure }: DeleteFailureBannerProps) {
     return (
-        <Banner
-            variant={failure === 'failed' ? 'error' : 'notice'}
-            message={MESSAGES[failure]}
-        />
+        <Banner variant={failure === 'failed' ? 'error' : 'notice'} message={MESSAGES[failure]} />
     );
 }

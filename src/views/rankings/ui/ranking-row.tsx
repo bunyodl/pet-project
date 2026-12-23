@@ -21,20 +21,13 @@ export function RankingRow({ fighter }: { fighter: RankedFighter }) {
                         {fighter.rank}
                     </Text>
                     <Avatar size="sm" className="size-11" aria-hidden>
-                        <AvatarFallback>
-                            {initialsFormatter(fighter.name)}
-                        </AvatarFallback>
+                        <AvatarFallback>{initialsFormatter(fighter.name)}</AvatarFallback>
                     </Avatar>
                     <View className="min-w-0 flex-1 gap-0.5">
-                        <Text
-                            numberOfLines={1}
-                            className="text-body font-semibold"
-                        >
+                        <Text numberOfLines={1} className="text-body font-semibold">
                             {fighter.name}
                         </Text>
-                        <Text className="text-caption text-text-muted">
-                            {fighter.record}
-                        </Text>
+                        <Text className="text-caption text-text-muted">{fighter.record}</Text>
                     </View>
                     <MovementPill movement={fighter.movement} />
                 </Pressable>

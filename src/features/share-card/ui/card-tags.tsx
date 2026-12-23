@@ -4,10 +4,10 @@ import { StatusTag } from '@/shared/ui/status-tag';
 
 import { scoredWhenLabel } from '../lib/scored-when-label';
 
-type CardTagsProps = {
+interface CardTagsProps {
     scoredLive: boolean;
     fansAgree: number | null;
-};
+}
 
 export function CardTags({ scoredLive, fansAgree }: CardTagsProps) {
     return (
@@ -17,10 +17,7 @@ export function CardTags({ scoredLive, fansAgree }: CardTagsProps) {
                 className="bg-surface border-transparent"
             />
             {fansAgree === null ? null : (
-                <StatusTag
-                    variant="upcoming"
-                    label={`Fans agree ${String(fansAgree)}%`}
-                />
+                <StatusTag variant="upcoming" label={`Fans agree ${String(fansAgree)}%`} />
             )}
         </View>
     );

@@ -43,19 +43,12 @@ function TitledErrorBanner({
     className,
 }: Omit<BannerProps, 'variant'> & { title: string }) {
     return (
-        <View
-            role="alert"
-            className={cn('bg-loss-bg gap-2 rounded-xl p-4', className)}
-        >
+        <View role="alert" className={cn('bg-loss-bg gap-2 rounded-xl p-4', className)}>
             <View className="flex-row items-center gap-2">
                 <Icon as={X} className="text-loss size-4.5" strokeWidth={2.4} />
-                <Text className="text-body-lg text-loss flex-1 font-bold">
-                    {title}
-                </Text>
+                <Text className="text-body-lg text-loss flex-1 font-bold">{title}</Text>
             </View>
-            <Text className="text-body-sm text-foreground leading-normal">
-                {message}
-            </Text>
+            <Text className="text-body-sm text-foreground leading-normal">{message}</Text>
             {action ? <View className="self-start">{action}</View> : null}
         </View>
     );
@@ -80,33 +73,18 @@ function Banner({ variant, message, title, action, className }: BannerProps) {
             role={kind === 'error' ? 'alert' : 'status'}
             className={cn(bannerVariants({ variant: kind }), className)}
         >
-            {kind === 'offline' ? (
-                <Icon as={WifiOff} className="text-on-dark size-4" />
-            ) : null}
+            {kind === 'offline' ? <Icon as={WifiOff} className="text-on-dark size-4" /> : null}
             {kind === 'error' ? (
-                <Icon
-                    as={CircleAlert}
-                    className="text-loss mt-px size-4.5"
-                    strokeWidth={2}
-                />
+                <Icon as={CircleAlert} className="text-loss mt-px size-4.5" strokeWidth={2} />
             ) : null}
             <View className={cn(kind !== 'offline' && 'flex-1 gap-0.5')}>
                 {title ? (
-                    <Text
-                        className={cn(
-                            bannerTextVariants({ variant: kind }),
-                            'font-bold',
-                        )}
-                    >
+                    <Text className={cn(bannerTextVariants({ variant: kind }), 'font-bold')}>
                         {title}
                     </Text>
                 ) : null}
-                <Text className={bannerTextVariants({ variant: kind })}>
-                    {message}
-                </Text>
-                {action ? (
-                    <View className="mt-2.5 self-start">{action}</View>
-                ) : null}
+                <Text className={bannerTextVariants({ variant: kind })}>{message}</Text>
+                {action ? <View className="mt-2.5 self-start">{action}</View> : null}
             </View>
         </View>
     );

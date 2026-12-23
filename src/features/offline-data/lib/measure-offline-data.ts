@@ -1,7 +1,4 @@
-import {
-    PART_BY_QUERY_ROOT,
-    SESSION_QUERY_HASH,
-} from '../config/offline-data-parts';
+import { PART_BY_QUERY_ROOT, SESSION_QUERY_HASH } from '../config/offline-data-parts';
 import type { OfflineDataSize } from '../types/offline-data-size.type';
 
 const ONE_BYTE_BELOW = 0x80;
@@ -15,12 +12,16 @@ function utf8ByteLength(text: string): number {
     let bytes = 0;
     for (let index = 0; index < text.length; index += 1) {
         const code = text.charCodeAt(index);
-        if (code < ONE_BYTE_BELOW) bytes += 1;
-        else if (code < TWO_BYTES_BELOW) bytes += 2;
-        else if (code >= HIGH_SURROGATE_FROM && code < HIGH_SURROGATE_BELOW) {
+        if (code < ONE_BYTE_BELOW) {
+            bytes += 1;
+        } else if (code < TWO_BYTES_BELOW) {
+            bytes += 2;
+        } else if (code >= HIGH_SURROGATE_FROM && code < HIGH_SURROGATE_BELOW) {
             bytes += 4;
             index += 1;
-        } else bytes += 3;
+        } else {
+            bytes += 3;
+        }
     }
     return bytes;
 }
@@ -50,9 +51,13 @@ export function measureOfflineData(raw: string | null): OfflineDataSize {
         totalBytes: 0,
         partBytes: { events: 0, fighters: 0, other: 0 },
     };
-    if (raw === null) return size;
+    if (raw === null) {
+        return size;
+    }
     for (const query of storedQueries(raw)) {
-        if (query.queryHash === SESSION_QUERY_HASH) continue;
+        if (query.queryHash === SESSION_QUERY_HASH) {
+            continue;
+        }
         const bytes = utf8ByteLength(JSON.stringify(query));
         size.partBytes[partOf(query)] += bytes;
         size.totalBytes += bytes;

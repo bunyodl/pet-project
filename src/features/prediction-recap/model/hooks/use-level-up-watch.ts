@@ -23,7 +23,6 @@ export function useLevelUpWatch({ enabled }: { enabled: boolean }) {
         current,
         previous: stored.data ?? null,
         firstRun: loaded && stored.data === null,
-        moment:
-            loaded && current ? detectLevelUp(stored.data, current) : 'none',
+        moment: loaded && current ? detectLevelUp(stored.data, current) : 'none',
     } as const;
 }

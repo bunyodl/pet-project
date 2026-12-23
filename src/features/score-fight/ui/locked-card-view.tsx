@@ -10,19 +10,14 @@ import type { ScoreDraft } from '../types/score-draft.type';
 import type { ScoreFightFighter } from '../types/score-fight.type';
 import { CardRows } from './card-rows';
 
-type LockedCardViewProps = {
+interface LockedCardViewProps {
     card: AfterFightCard;
     fighters: readonly [ScoreFightFighter, ScoreFightFighter];
     scoreDraft: ScoreDraft;
     onBack: () => void;
-};
+}
 
-export function LockedCardView({
-    card,
-    fighters,
-    scoreDraft,
-    onBack,
-}: LockedCardViewProps) {
+export function LockedCardView({ card, fighters, scoreDraft, onBack }: LockedCardViewProps) {
     return (
         <>
             <View className="flex-row items-center justify-between gap-3">
@@ -32,11 +27,7 @@ export function LockedCardView({
                 <Tag variant="blue" label={AFTER_TAG} />
             </View>
             <View className="gap-2.5">
-                <CardRows
-                    card={card}
-                    fighters={fighters}
-                    scoreDraft={scoreDraft}
-                />
+                <CardRows card={card} fighters={fighters} scoreDraft={scoreDraft} />
             </View>
             <Button variant="ink" className="h-13" onPress={onBack}>
                 Back to the Fight

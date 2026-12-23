@@ -1,8 +1,4 @@
-import {
-    type QueryClient,
-    useIsRestoring,
-    useQueryClient,
-} from '@tanstack/react-query';
+import { type QueryClient, useIsRestoring, useQueryClient } from '@tanstack/react-query';
 import { type Href, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
@@ -13,10 +9,8 @@ import { markPreviewSession } from '@/shared/lib/session/preview-session';
 import { getSafeRedirectPath } from '@/shared/lib/urls/get-safe-redirect-path';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
-type Accounts =
-    operations['listUserAccounts']['responses'][200]['content']['application/json'];
-type PredictionProfile =
-    components['schemas']['GetUserPredictionProfileResponseDTO'];
+type Accounts = operations['listUserAccounts']['responses'][200]['content']['application/json'];
+type PredictionProfile = components['schemas']['GetUserPredictionProfileResponseDTO'];
 type Param = string | string[] | undefined;
 
 const SELF = '/dev/preview-session';
@@ -108,7 +102,9 @@ export default function PreviewSession() {
     const { to, streak, google, avatar } = params;
 
     useEffect(() => {
-        if (isRestoring) return;
+        if (isRestoring) {
+            return;
+        }
         markPreviewSession();
         seed(queryClient, { streak, google, avatar });
         router.replace(targetPath(to) as Href);

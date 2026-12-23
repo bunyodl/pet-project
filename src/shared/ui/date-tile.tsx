@@ -23,18 +23,16 @@ const SIZE_CLASS = { xl: 'size-21', lg: 'size-16', sm: 'size-12' } as const;
 
 function readDate(month: string, day: string) {
     const prefix = month.slice(0, 3).toLowerCase();
-    const name = MONTH_NAMES.find(
-        candidate => candidate.slice(0, 3).toLowerCase() === prefix,
-    );
+    const name = MONTH_NAMES.find(candidate => candidate.slice(0, 3).toLowerCase() === prefix);
     return `${name ?? month} ${Number(day) || day}`;
 }
 
-type DateTileProps = {
+interface DateTileProps {
     month: string;
     day: string;
     size: 'xl' | 'lg' | 'sm';
     className?: string;
-};
+}
 
 function DateTile({ month, day, size, className }: DateTileProps) {
     return (

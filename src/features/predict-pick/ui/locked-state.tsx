@@ -8,14 +8,14 @@ import { Text } from '@/shared/ui/text';
 
 import { lockCheckPop } from '../config/lock-check-pop';
 
-type LockedStateProps = {
+interface LockedStateProps {
     pickLine: string;
     agreement: string | null;
     nextLabel: string | null;
     onEdit: () => void;
     onNext: () => void;
     onDone: () => void;
-};
+}
 
 export function LockedState({
     pickLine,
@@ -40,13 +40,9 @@ export function LockedState({
                     </Animated.View>
                 </View>
                 <View className="flex-1 gap-0.5">
-                    <Text className="text-body-lg font-semibold">
-                        {`Locked In: ${pickLine}`}
-                    </Text>
+                    <Text className="text-body-lg font-semibold">{`Locked In: ${pickLine}`}</Text>
                     {agreement === null ? null : (
-                        <Text className="text-body-sm text-text-secondary">
-                            {agreement}
-                        </Text>
+                        <Text className="text-body-sm text-text-secondary">{agreement}</Text>
                     )}
                 </View>
             </View>

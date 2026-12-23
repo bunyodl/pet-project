@@ -7,8 +7,8 @@ describe('error reporter', () => {
     });
 
     it('does nothing and prints nothing when no reporter is set', () => {
-        const consoleSpies = (['log', 'info', 'warn', 'error'] as const).map(
-            name => jest.spyOn(console, name).mockImplementation(() => {}),
+        const consoleSpies = (['log', 'info', 'warn', 'error'] as const).map(name =>
+            jest.spyOn(console, name).mockImplementation(() => {}),
         );
 
         expect(() => reportError(new Error('boom'), { a: 1 })).not.toThrow();

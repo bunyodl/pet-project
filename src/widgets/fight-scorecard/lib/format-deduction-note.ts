@@ -1,18 +1,8 @@
-import {
-    type CardRound,
-    formatScore,
-    type RoundFighter,
-} from '@/features/score-round';
+import { type CardRound, formatScore, type RoundFighter } from '@/features/score-round';
 
-import type {
-    FighterSide,
-    RefereeDeduction,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+import type { FighterSide, RefereeDeduction } from '@/shared/api/mock/round-scoring/round-scoring';
 
-function nameOf(
-    fighters: readonly [RoundFighter, RoundFighter],
-    side: FighterSide,
-): string {
+function nameOf(fighters: readonly [RoundFighter, RoundFighter], side: FighterSide): string {
     return fighters[side === 'left' ? 0 : 1].name;
 }
 

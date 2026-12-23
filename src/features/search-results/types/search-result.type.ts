@@ -1,12 +1,12 @@
 import type { Href } from 'expo-router';
 
-type SearchResultBase = {
+interface SearchResultBase {
     id: number;
     slug: string;
     title: string;
     subtitle: string | null;
     link: Href;
-};
+}
 
 export type FighterSearchResult = SearchResultBase & {
     kind: 'fighters';
@@ -25,7 +25,4 @@ export type OrganizationSearchResult = SearchResultBase & {
     initials: string;
 };
 
-export type SearchResult =
-    | FighterSearchResult
-    | EventSearchResult
-    | OrganizationSearchResult;
+export type SearchResult = FighterSearchResult | EventSearchResult | OrganizationSearchResult;

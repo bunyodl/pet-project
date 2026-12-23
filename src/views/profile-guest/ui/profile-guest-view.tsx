@@ -13,10 +13,7 @@ export function ProfileGuestView() {
 
     return (
         <ScreenEnter>
-            <ScrollView
-                className="bg-background"
-                contentContainerClassName="pb-10"
-            >
+            <ScrollView className="bg-background" contentContainerClassName="pb-10">
                 <SafeTop variant="large-title" />
                 <Text
                     role="heading"

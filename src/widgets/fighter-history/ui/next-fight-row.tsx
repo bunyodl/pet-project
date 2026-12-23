@@ -8,17 +8,14 @@ import { Text } from '@/shared/ui/text';
 import { formatShortDate } from '../lib/format-short-date';
 import type { NextFight } from '../lib/get-next-fight';
 
-type NextFightRowProps = {
+interface NextFightRowProps {
     next: NextFight;
     fighterId: number;
-};
+}
 
 export function NextFightRow({ next, fighterId }: NextFightRowProps) {
     const { fight, start } = next;
-    const opponent =
-        fight.fighter1Card.id === fighterId
-            ? fight.fighter2Card
-            : fight.fighter1Card;
+    const opponent = fight.fighter1Card.id === fighterId ? fight.fighter2Card : fight.fighter1Card;
     const eventLine = `${fight.eventName} · ${formatShortDate(start)}`;
 
     return (
@@ -29,26 +26,16 @@ export function NextFightRow({ next, fighterId }: NextFightRowProps) {
                 className="bg-primary-tint greyball-border mt-3.5 flex-row items-center gap-3.5 rounded-none p-3.5 active:opacity-90"
             >
                 <View className="bg-primary rounded-pill h-8 justify-center px-2.5">
-                    <Text className="text-micro text-on-dark font-bold">
-                        NEXT
-                    </Text>
+                    <Text className="text-micro text-on-dark font-bold">NEXT</Text>
                 </View>
                 <View className="min-w-0 flex-1 gap-0.5">
                     <View className="flex-row items-center gap-1.5">
-                        <Text
-                            numberOfLines={1}
-                            className="text-body text-ink shrink font-semibold"
-                        >
+                        <Text numberOfLines={1} className="text-body text-ink shrink font-semibold">
                             {`vs. ${opponent.fullName}`}
                         </Text>
-                        {fight.isForTitle ? (
-                            <Tag variant="gold" label="TITLE" />
-                        ) : null}
+                        {fight.isForTitle ? <Tag variant="gold" label="TITLE" /> : null}
                     </View>
-                    <Text
-                        numberOfLines={1}
-                        className="text-caption text-text-muted"
-                    >
+                    <Text numberOfLines={1} className="text-caption text-text-muted">
                         {eventLine}
                     </Text>
                 </View>

@@ -10,11 +10,7 @@ import { getFightEnds, getStatSections } from '../lib/get-stat-sections';
 import { FightEnds } from './fight-ends';
 import { StatSection } from './stat-section';
 
-export function FighterStats({
-    record,
-}: {
-    record: FightingRecordDetailsResponse | undefined;
-}) {
+export function FighterStats({ record }: { record: FightingRecordDetailsResponse | undefined }) {
     const sections = record ? getStatSections(record) : [];
     const ends = record ? getFightEnds(record) : [];
 

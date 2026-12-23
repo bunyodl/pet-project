@@ -18,9 +18,7 @@ function loadUsers(file: string): Record<string, string> {
     if (typeof list !== 'object' || list === null || Array.isArray(list)) {
         throw new Error(`${file} must be a JSON object of file: slice`);
     }
-    return Object.fromEntries(
-        Object.entries(list).map(([key, value]) => [key, String(value)]),
-    );
+    return Object.fromEntries(Object.entries(list).map(([key, value]) => [key, String(value)]));
 }
 
 const describeUsers = (slices: string[]) => slices.join(', ') || 'none';
@@ -30,9 +28,7 @@ describe('architecture shared', () => {
     const checked = walk('src/shared').filter(
         file =>
             !file.endsWith('.d.ts') &&
-            !skippedFolders.some(folder =>
-                file.startsWith(`src/shared/${folder}/`),
-            ) &&
+            !skippedFolders.some(folder => file.startsWith(`src/shared/${folder}/`)) &&
             !exemptPaths.some(path => file.startsWith(path)),
     );
     const usersOf = (file: string) => [...(importers[file] ?? [])].sort();
@@ -57,10 +53,7 @@ describe('architecture shared', () => {
                     usersOf(file).length > 1 ||
                     describeUsers(usersOf(file)) !== slice,
             )
-            .map(
-                ([file]) =>
-                    `${file}: remove its entry from shared-allowlist.json`,
-            );
+            .map(([file]) => `${file}: remove its entry from shared-allowlist.json`);
         expect(stale).toEqual([]);
     });
 });

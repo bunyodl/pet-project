@@ -5,15 +5,11 @@ import type { BoutGroup } from '../types/bout-row.type';
 import { buildBoutRow } from './build-bout-row';
 
 function cardOf(fight: UserPicksFight): string {
-    return fight.type === null || MAIN_CARD_TYPES.has(fight.type)
-        ? MAIN_CARD
-        : fight.type;
+    return fight.type === null || MAIN_CARD_TYPES.has(fight.type) ? MAIN_CARD : fight.type;
 }
 
 export function groupBouts(fights: UserPicksFight[]): BoutGroup[] {
-    const groups = new Map<string, BoutGroup>([
-        [MAIN_CARD, { title: MAIN_CARD, rows: [] }],
-    ]);
+    const groups = new Map<string, BoutGroup>([[MAIN_CARD, { title: MAIN_CARD, rows: [] }]]);
 
     for (const fight of fights) {
         const title = cardOf(fight);

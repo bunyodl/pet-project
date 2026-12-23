@@ -10,15 +10,8 @@ export function SavedHeader() {
 
     return (
         <View className="gap-2 px-4">
-            <ScreenHeader
-                backLabel="Profile"
-                onBack={() => router.navigate(routes.me)}
-            />
-            <Text
-                role="heading"
-                aria-level={1}
-                className="text-display font-semibold"
-            >
+            <ScreenHeader backLabel="Profile" onBack={() => router.navigate(routes.me)} />
+            <Text role="heading" aria-level={1} className="text-display font-semibold">
                 Saved
             </Text>
         </View>

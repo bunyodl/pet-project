@@ -31,10 +31,7 @@ export function ExploreOrganizationsList({ guard }: { guard: FollowGuard }) {
                     keyExtractor={item => item.slug}
                     renderItem={({ item }) => (
                         <View className="px-4 pt-2.5">
-                            <ExploreOrganizationRow
-                                organization={item}
-                                guard={guard}
-                            />
+                            <ExploreOrganizationRow organization={item} guard={guard} />
                         </View>
                     )}
                     ListEmptyComponent={
@@ -44,9 +41,7 @@ export function ExploreOrganizationsList({ guard }: { guard: FollowGuard }) {
                         />
                     }
                     ListFooterComponent={
-                        <ExploreOrganizationsFooter
-                            loading={organizations.isFetchingNextPage}
-                        />
+                        <ExploreOrganizationsFooter loading={organizations.isFetchingNextPage} />
                     }
                     {...endReached}
                     refreshControl={

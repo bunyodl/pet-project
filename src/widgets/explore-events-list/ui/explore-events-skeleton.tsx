@@ -9,10 +9,7 @@ export function ExploreEventsSkeleton() {
         <View aria-busy className="px-4 pt-5.5">
             <Skeleton className="mb-1.5 h-4 w-24" />
             {SKELETON_ROWS.map(row => (
-                <View
-                    key={row}
-                    className="border-divider flex-row gap-3.5 border-b py-3"
-                >
+                <View key={row} className="border-divider flex-row gap-3.5 border-b py-3">
                     <Skeleton className="h-21 w-16 rounded-md" />
                     <View className="flex-1 gap-2">
                         <Skeleton className="h-3 w-32" />

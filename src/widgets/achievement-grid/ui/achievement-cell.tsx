@@ -1,10 +1,7 @@
 import { Pressable } from 'react-native';
 
 import type { AchievementEntry } from '@/shared/api/mock/achievements/achievements';
-import {
-    badgeRarity,
-    isMasked,
-} from '@/shared/api/mock/achievements/badge-rarity';
+import { badgeRarity, isMasked } from '@/shared/api/mock/achievements/badge-rarity';
 import { cn } from '@/shared/lib/class-names/cn';
 import { AchievementBadge } from '@/shared/ui/achievement-badge';
 import { Text } from '@/shared/ui/text';
@@ -12,10 +9,10 @@ import { Text } from '@/shared/ui/text';
 import { BADGE_SIZE, MASKED_TITLE } from '../config/grid-config';
 import { cellSubLine } from '../lib/cell-sub-line';
 
-type AchievementCellProps = {
+interface AchievementCellProps {
     entry: AchievementEntry;
     onPress: (id: string) => void;
-};
+}
 
 export function AchievementCell({ entry, onPress }: AchievementCellProps) {
     const masked = isMasked(entry);
@@ -36,15 +33,11 @@ export function AchievementCell({ entry, onPress }: AchievementCellProps) {
                 label={title}
                 tier={masked ? undefined : entry.tierLabel}
             />
-            <Text className="text-caption text-center leading-tight font-semibold">
-                {title}
-            </Text>
+            <Text className="text-caption text-center leading-tight font-semibold">{title}</Text>
             <Text
                 className={cn(
                     'text-tab-label text-center',
-                    sub.accent
-                        ? 'text-primary-text font-semibold'
-                        : 'text-text-muted',
+                    sub.accent ? 'text-primary-text font-semibold' : 'text-text-muted',
                 )}
             >
                 {sub.text}

@@ -1,11 +1,7 @@
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 
-import {
-    OffscreenShareCard,
-    type RecapShareData,
-    useShareImage,
-} from '@/features/share-card';
+import { OffscreenShareCard, type RecapShareData, useShareImage } from '@/features/share-card';
 
 import { routes } from '@/shared/config/routes';
 import { useFeature } from '@/shared/hooks/use-feature';
@@ -17,7 +13,9 @@ export function RecapFooter({ card }: { card: RecapShareData }) {
     const { enabled: shareOn } = useFeature('shareCards');
     const { enabled: leaderboardOn } = useFeature('seasonLeaderboard');
 
-    if (!shareOn && !leaderboardOn) return null;
+    if (!shareOn && !leaderboardOn) {
+        return null;
+    }
 
     return (
         <View className="mt-auto flex-row gap-2.5 px-4 pt-6">

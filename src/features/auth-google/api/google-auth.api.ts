@@ -21,10 +21,7 @@ function googleIdTokenBody(idToken: string) {
 
 export async function signInWithGoogleIdToken(idToken: string) {
     return withoutToken(
-        await authPost<GoogleSignInData>(
-            '/sign-in/social',
-            googleIdTokenBody(idToken),
-        ),
+        await authPost<GoogleSignInData>('/sign-in/social', googleIdTokenBody(idToken)),
     );
 }
 

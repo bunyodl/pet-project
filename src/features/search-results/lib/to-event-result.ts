@@ -21,10 +21,7 @@ export function toEventResult(event: EventSummaryResponse): EventSearchResult {
             name: event.name.trim(),
             title: event.title,
         }),
-        subtitle: joinWithDot([
-            EVENT_STATUS_WORDS[event.status],
-            event.location,
-        ]),
+        subtitle: joinWithDot([EVENT_STATUS_WORDS[event.status], event.location]),
         month: date ? date.month.toUpperCase() : 'TBA',
         day: date ? String(date.day) : '',
         link: routes.event(event.slug),

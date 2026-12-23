@@ -4,9 +4,9 @@ import { easing, motion, pulseLowOpacity } from '@/shared/config/motion';
 import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
 import { cn } from '@/shared/lib/class-names/cn';
 
-type PulseDotProps = {
+interface PulseDotProps {
     className?: string;
-};
+}
 
 function PulseDot({ className }: PulseDotProps) {
     const opacity = useLoopAnimation({

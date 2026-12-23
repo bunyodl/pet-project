@@ -14,7 +14,9 @@ export function useCurrentPath(): string {
 
     const search = new URLSearchParams();
     for (const [key, value] of Object.entries(params)) {
-        if (keysInPathname.has(key) || value === undefined) continue;
+        if (keysInPathname.has(key) || value === undefined) {
+            continue;
+        }
         for (const item of Array.isArray(value) ? value : [value]) {
             search.append(key, item);
         }

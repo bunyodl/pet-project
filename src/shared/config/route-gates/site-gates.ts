@@ -8,12 +8,7 @@ export const SITE_GATES: ScreenGate[] = [
     { flag: 'organizations', screens: ['organizations/[organizationSlug]'] },
     {
         flag: 'explore',
-        screens: [
-            'explore/index',
-            'explore/events',
-            'explore/fighters',
-            'explore/organizations',
-        ],
+        screens: ['explore/index', 'explore/events', 'explore/fighters', 'explore/organizations'],
     },
     { flag: 'rankings', screens: ['rankings'] },
     { flag: 'seasonLeaderboard', screens: ['leaderboard'] },

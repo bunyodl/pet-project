@@ -1,14 +1,14 @@
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 import Svg, { Polygon } from 'react-native-svg';
 
-type BeamSide = {
+interface BeamSide {
     color: string;
     opacity: number;
     fromDeg: number;
     toDeg: number;
-};
+}
 
-export type SweepBeamsConfig = {
+export interface SweepBeamsConfig {
     width: number;
     height: number;
     top: number;
@@ -16,7 +16,7 @@ export type SweepBeamsConfig = {
     durationMs: number;
     left: BeamSide;
     right: BeamSide;
-};
+}
 
 const BEAM_ORIGIN = '50% 0%';
 const TIP_START = 0.46;
@@ -55,11 +55,7 @@ export function SweepBeams({ config }: { config: SweepBeamsConfig }) {
             ]}
         >
             <Svg width={width} height={height}>
-                <Polygon
-                    points={points}
-                    fill={side.color}
-                    fillOpacity={side.opacity}
-                />
+                <Polygon points={points} fill={side.color} fillOpacity={side.opacity} />
             </Svg>
         </Animated.View>
     ));

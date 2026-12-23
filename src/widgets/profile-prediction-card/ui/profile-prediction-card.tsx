@@ -2,10 +2,7 @@ import { Link } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
-import {
-    PREDICTION_TIER_CONFIG,
-    useGetUserPredictionProfile,
-} from '@/entities/prediction';
+import { PREDICTION_TIER_CONFIG, useGetUserPredictionProfile } from '@/entities/prediction';
 
 import { routes } from '@/shared/config/routes';
 import { Icon } from '@/shared/ui/icon';
@@ -32,14 +29,9 @@ export function ProfilePredictionCard() {
                     {profile ? <Medal {...CARD_MEDAL} /> : null}
                 </View>
                 <View className="min-w-0 flex-1 gap-0.5">
-                    <Text className="text-body-lg text-on-dark font-semibold">
-                        My Predictions
-                    </Text>
+                    <Text className="text-body-lg text-on-dark font-semibold">My Predictions</Text>
                     {profile ? (
-                        <Text
-                            numberOfLines={1}
-                            className="text-caption text-on-dark-muted"
-                        >
+                        <Text numberOfLines={1} className="text-caption text-on-dark-muted">
                             {buildPredictionLine(profile, seasonRank)}
                         </Text>
                     ) : isPending ? (

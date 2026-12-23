@@ -25,19 +25,16 @@ export const resultTextVariants = cva('text-caption shrink font-medium', {
     },
 });
 
-export const resultBadgeVariants = cva(
-    'rounded-pill h-6 shrink-0 justify-center px-2.5',
-    {
-        variants: {
-            tone: {
-                win: 'bg-fighter-won',
-                loss: 'bg-destructive',
-                neutral: 'bg-background',
-                floor: 'bg-background',
-            },
+export const resultBadgeVariants = cva('rounded-pill h-6 shrink-0 justify-center px-2.5', {
+    variants: {
+        tone: {
+            win: 'bg-fighter-won',
+            loss: 'bg-destructive',
+            neutral: 'bg-background',
+            floor: 'bg-background',
         },
     },
-);
+});
 
 export const resultBadgeTextVariants = cva('text-micro font-bold', {
     variants: {

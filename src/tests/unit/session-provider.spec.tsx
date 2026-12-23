@@ -1,10 +1,4 @@
-import {
-    act,
-    cleanup,
-    render,
-    screen,
-    waitFor,
-} from '@testing-library/react-native';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
 import { QueryProvider } from '@/app-shell/providers/query-provider';
@@ -13,29 +7,18 @@ import { SessionProvider } from '@/app-shell/providers/session-provider';
 import { authenticatedApiClient } from '@/shared/api/authenticated-api-client';
 import { getQueryClient } from '@/shared/api/query-client';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
-import {
-    QUERY_CACHE_STORAGE_KEY,
-    saveQueryCacheNow,
-} from '@/shared/lib/offline/query-persistence';
+import { QUERY_CACHE_STORAGE_KEY, saveQueryCacheNow } from '@/shared/lib/offline/query-persistence';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import { markPreviewSession } from '@/shared/lib/session/preview-session';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
-import {
-    endSession,
-    setSessionCookie,
-} from '@/shared/lib/session/session-store';
+import { endSession, setSessionCookie } from '@/shared/lib/session/session-store';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
-import {
-    createTestQueryClient,
-    renderWithProviders,
-} from '@/tests/mocks/render-with-providers';
+import { createTestQueryClient, renderWithProviders } from '@/tests/mocks/render-with-providers';
 
 const FAKE_COOKIE = `${SESSION_COOKIE_NAME}=fake-token.fake-signature`;
-const { user } = fixture<{ user: { username: string } }>(
-    'user/auth-get-session/signed-in',
-);
+const { user } = fixture<{ user: { username: string } }>('user/auth-get-session/signed-in');
 
 function CurrentUser() {
     const { data } = useGetCurrentUser();
@@ -61,8 +44,7 @@ async function renderSignedIn() {
     return { ...view, queryClient };
 }
 
-const rawSaved = async () =>
-    (await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY)) ?? '{}';
+const rawSaved = async () => (await queryCacheStorage.getItem(QUERY_CACHE_STORAGE_KEY)) ?? '{}';
 
 /** The saved copy as `{ '<query key>': data }`. */
 async function savedQueries() {
@@ -73,10 +55,7 @@ async function savedQueries() {
         };
     };
     return Object.fromEntries(
-        saved.clientState.queries.map(query => [
-            JSON.stringify(query.queryKey),
-            query.state.data,
-        ]),
+        saved.clientState.queries.map(query => [JSON.stringify(query.queryKey), query.state.data]),
     );
 }
 
@@ -96,14 +75,10 @@ describe('SessionProvider', () => {
 
         await act(() => endSession());
 
-        await waitFor(() =>
-            expect(screen.getByText('signed out')).toBeOnTheScreen(),
-        );
+        await waitFor(() => expect(screen.getByText('signed out')).toBeOnTheScreen());
         expect(await savedQueries()).toEqual(AFTER_SESSION_END);
         expect(queryClient.getQueryData(['user', 'accounts'])).toBeUndefined();
-        expect(
-            queryClient.getQueryData(['prediction', 'profile', 'me']),
-        ).toBeUndefined();
+        expect(queryClient.getQueryData(['prediction', 'profile', 'me'])).toBeUndefined();
 
         await unmount();
         queryClient.setQueryData(['user', 'me'], user);
@@ -127,13 +102,9 @@ describe('SessionProvider', () => {
             </QueryProvider>,
         );
 
-        await waitFor(() =>
-            expect(screen.getByText('signed out')).toBeOnTheScreen(),
-        );
+        await waitFor(() => expect(screen.getByText('signed out')).toBeOnTheScreen());
         expect(await savedQueries()).toEqual(AFTER_SESSION_END);
-        expect(
-            getQueryClient().getQueryData(['prediction', 'profile', 'me']),
-        ).toBeUndefined();
+        expect(getQueryClient().getQueryData(['prediction', 'profile', 'me'])).toBeUndefined();
     });
 
     it('clears a user left in memory when the saved copy is unreadable', async () => {
@@ -149,12 +120,8 @@ describe('SessionProvider', () => {
             </QueryProvider>,
         );
 
-        await waitFor(() =>
-            expect(screen.getByText('signed out')).toBeOnTheScreen(),
-        );
-        expect(
-            getQueryClient().getQueryData(['prediction', 'profile', 'me']),
-        ).toBeUndefined();
+        await waitFor(() => expect(screen.getByText('signed out')).toBeOnTheScreen());
+        expect(getQueryClient().getQueryData(['prediction', 'profile', 'me'])).toBeUndefined();
     });
 
     it('clears private data when an API call finds the session gone', async () => {
@@ -163,21 +130,13 @@ describe('SessionProvider', () => {
             .on(
                 'GET',
                 '/predictions/me/profile',
-                jsonFixture(
-                    'prediction/get-predictions-me-profile/error-signed-out',
-                ),
+                jsonFixture('prediction/get-predictions-me-profile/error-signed-out'),
             )
             .on('GET', '/auth/get-session', { json: null });
 
-        await act(() =>
-            authenticatedApiClient('/predictions/me/profile').catch(
-                () => undefined,
-            ),
-        );
+        await act(() => authenticatedApiClient('/predictions/me/profile').catch(() => undefined));
 
-        await waitFor(() =>
-            expect(screen.getByText('signed out')).toBeOnTheScreen(),
-        );
+        await waitFor(() => expect(screen.getByText('signed out')).toBeOnTheScreen());
         expect(await savedQueries()).toEqual(AFTER_SESSION_END);
     });
 

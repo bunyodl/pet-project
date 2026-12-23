@@ -8,7 +8,9 @@ export function pendingChanges(state: FollowState): FollowChange[] {
         const split = id.indexOf(':');
         const kind = id.slice(0, split);
         const slug = id.slice(split + 1);
-        if (kind !== 'fighter' && kind !== 'organization') return [];
+        if (kind !== 'fighter' && kind !== 'organization') {
+            return [];
+        }
         const following = isFollowingIn(state, kind, slug);
         return [{ id, kind, slug, following }];
     });
@@ -20,11 +22,7 @@ export function settle(
 ): { state: FollowState; count: number } {
     const settled = new Set(
         sent
-            .filter(
-                change =>
-                    isFollowingIn(state, change.kind, change.slug) ===
-                    change.following,
-            )
+            .filter(change => isFollowingIn(state, change.kind, change.slug) === change.following)
             .map(change => followId(change.kind, change.slug)),
     );
     return {

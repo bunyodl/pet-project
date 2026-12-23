@@ -22,22 +22,20 @@ export function SetPasswordPrompt() {
     }
 
     const sendLink = () => {
-        if (!user || setPasswordLink.isPending || !requireOnline()) return;
+        if (!user || setPasswordLink.isPending || !requireOnline()) {
+            return;
+        }
         setPasswordLink.mutate({ email: user.email });
     };
 
     return (
         <View className="gap-4">
             <Text className="text-body text-foreground">
-                You sign in with Google, so your account has no password yet. To
-                set one, we will email you a link. Setting it signs you out
-                everywhere, so sign in again after.
+                You sign in with Google, so your account has no password yet. To set one, we will
+                email you a link. Setting it signs you out everywhere, so sign in again after.
             </Text>
             {setPasswordLink.error ? (
-                <Banner
-                    variant="error"
-                    message={setPasswordLink.error.message}
-                />
+                <Banner variant="error" message={setPasswordLink.error.message} />
             ) : null}
             <Button
                 size="cta"

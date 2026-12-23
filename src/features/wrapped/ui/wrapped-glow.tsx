@@ -16,12 +16,7 @@ export function WrappedGlow({ size }: { size: number }) {
                     <Stop offset="1" stopColor={color} stopOpacity={0} />
                 </RadialGradient>
             </Defs>
-            <Circle
-                cx={radius}
-                cy={radius}
-                r={radius}
-                fill={`url(#${gradientId})`}
-            />
+            <Circle cx={radius} cy={radius} r={radius} fill={`url(#${gradientId})`} />
         </Svg>
     );
 }

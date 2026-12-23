@@ -5,11 +5,11 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
 
-type FighterTileProps = {
+interface FighterTileProps {
     fighter: PersonalizeOption;
     on: boolean;
     onToggle: () => void;
-};
+}
 
 export function FighterTile({ fighter, on, onToggle }: FighterTileProps) {
     return (
@@ -22,14 +22,10 @@ export function FighterTile({ fighter, on, onToggle }: FighterTileProps) {
         >
             <View className={cn('rounded-full', on && 'shadow-selected')}>
                 <Avatar className="size-17">
-                    <AvatarFallback textClassName="text-[18px]">
-                        {fighter.initials}
-                    </AvatarFallback>
+                    <AvatarFallback textClassName="text-[18px]">{fighter.initials}</AvatarFallback>
                 </Avatar>
             </View>
-            <Text className="text-micro text-center leading-[1.3] font-medium">
-                {fighter.name}
-            </Text>
+            <Text className="text-micro text-center leading-[1.3] font-medium">{fighter.name}</Text>
         </Pressable>
     );
 }

@@ -23,9 +23,7 @@ jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
 const STUB_ID_TOKEN = 'stub-google-id-token';
 const SUCCESS = jsonFixture('user/auth-sign-in-social/constructed-success');
 
-function stubProvider(
-    reply: string | 'cancelled' = STUB_ID_TOKEN,
-): GoogleIdTokenProvider {
+function stubProvider(reply: string | 'cancelled' = STUB_ID_TOKEN): GoogleIdTokenProvider {
     return { getIdToken: () => Promise.resolve(reply) };
 }
 
@@ -33,9 +31,7 @@ const clients: QueryClient[] = [];
 
 async function pressGoogle() {
     const api = mockApi().on('POST', '/auth/sign-in/social', SUCCESS);
-    const hook = await renderHookWithProviders(() =>
-        useGoogleSignIn('/events'),
-    );
+    const hook = await renderHookWithProviders(() => useGoogleSignIn('/events'));
     clients.push(hook.queryClient);
     await act(() => hook.result.current());
     return { api, queryClient: hook.queryClient };
@@ -46,7 +42,9 @@ describe('Google sign-in', () => {
         setGoogleIdTokenProvider(null);
         mockLeave.mockClear();
         jest.mocked(toast.error).mockClear();
-        for (const client of clients.splice(0)) client.clear();
+        for (const client of clients.splice(0)) {
+            client.clear();
+        }
     });
 
     it('posts the ID token once, seeds the session and leaves the flow', async () => {
@@ -80,9 +78,7 @@ describe('Google sign-in', () => {
         const { api } = await pressGoogle();
 
         expect(api.calls).toHaveLength(0);
-        expect(toast.error).toHaveBeenCalledWith(
-            "Sign in with Google isn't available yet.",
-        );
+        expect(toast.error).toHaveBeenCalledWith("Sign in with Google isn't available yet.");
         expect(mockLeave).not.toHaveBeenCalled();
     });
 });

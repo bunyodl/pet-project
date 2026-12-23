@@ -25,9 +25,7 @@ const SIGN_UP = '/auth/sign-up/email';
 const CHECK = '/auth/is-username-available';
 // No recording of a sign-up answer: no test may create an account.
 const SUCCESS = jsonFixture('user/auth-sign-up-email/constructed-success');
-const AVAILABLE = jsonFixture(
-    'user/auth-is-username-available/constructed-available',
-);
+const AVAILABLE = jsonFixture('user/auth-is-username-available/constructed-available');
 const TAKEN = jsonFixture('user/auth-is-username-available/constructed-taken');
 
 let client: QueryClient | undefined;
@@ -38,18 +36,13 @@ async function render(ui: ReactElement) {
 
 async function fill(password = 'Made-up-pass1!') {
     await fireEvent.changeText(screen.getByLabelText('Name'), 'Ace Fan');
-    await fireEvent.changeText(
-        screen.getByLabelText('Email'),
-        'ace@example.com',
-    );
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'ace@example.com');
     await fireEvent.changeText(screen.getByLabelText('Password'), password);
 }
 
 async function agreeAndSubmit() {
     await fireEvent.press(screen.getByRole('checkbox'));
-    await fireEvent.press(
-        screen.getByRole('button', { name: 'Create Account' }),
-    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Create Account' }));
 }
 
 describe('SignUpForm', () => {
@@ -66,34 +59,23 @@ describe('SignUpForm', () => {
         await render(<SignUpForm redirectTo="/" />);
 
         await fill();
-        await fireEvent.press(
-            screen.getByRole('button', { name: 'Create Account' }),
-        );
+        await fireEvent.press(screen.getByRole('button', { name: 'Create Account' }));
 
         expect(api.calls).toHaveLength(0);
     });
 
     it('blocks a 7-character password and allows 8 with a letter and number', async () => {
-        const api = mockApi()
-            .on('POST', CHECK, AVAILABLE)
-            .on('POST', SIGN_UP, SUCCESS);
+        const api = mockApi().on('POST', CHECK, AVAILABLE).on('POST', SIGN_UP, SUCCESS);
         await render(<SignUpForm redirectTo="/" />);
 
         await fill('abcde12');
         await agreeAndSubmit();
 
-        expect(
-            await screen.findByText('Password must be at least 8 characters'),
-        ).toBeTruthy();
+        expect(await screen.findByText('Password must be at least 8 characters')).toBeTruthy();
         expect(api.callsTo('POST', SIGN_UP)).toHaveLength(0);
 
-        await fireEvent.changeText(
-            screen.getByLabelText('Password'),
-            'abcdef12',
-        );
-        await fireEvent.press(
-            screen.getByRole('button', { name: 'Create Account' }),
-        );
+        await fireEvent.changeText(screen.getByLabelText('Password'), 'abcdef12');
+        await fireEvent.press(screen.getByRole('button', { name: 'Create Account' }));
 
         await waitFor(() =>
             expect(mockReplace).toHaveBeenCalledWith({
@@ -105,16 +87,12 @@ describe('SignUpForm', () => {
     });
 
     it('sends one request for a double tap', async () => {
-        const api = mockApi()
-            .on('POST', CHECK, AVAILABLE)
-            .on('POST', SIGN_UP, SUCCESS);
+        const api = mockApi().on('POST', CHECK, AVAILABLE).on('POST', SIGN_UP, SUCCESS);
         await render(<SignUpForm redirectTo="/" />);
 
         await fill();
         await agreeAndSubmit();
-        await fireEvent.press(
-            screen.getByRole('button', { name: 'Create Account' }),
-        );
+        await fireEvent.press(screen.getByRole('button', { name: 'Create Account' }));
 
         await waitFor(() => expect(mockReplace).toHaveBeenCalled());
         expect(api.callsTo('POST', SIGN_UP)).toHaveLength(1);
@@ -136,9 +114,7 @@ describe('SignUpForm', () => {
         await agreeAndSubmit();
 
         expect(
-            await screen.findByText(
-                'That email is already in use. Sign in instead.',
-            ),
+            await screen.findByText('That email is already in use. Sign in instead.'),
         ).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Sign In' })).toBeTruthy();
         expect(mockReplace).not.toHaveBeenCalled();
@@ -151,9 +127,7 @@ describe('SignUpForm', () => {
         await fill();
         await agreeAndSubmit();
 
-        expect(
-            await screen.findByText("Couldn't create your account. Try again."),
-        ).toBeTruthy();
+        expect(await screen.findByText("Couldn't create your account. Try again.")).toBeTruthy();
     });
 
     it('refuses offline with the offline toast, keeping the values', async () => {
@@ -164,9 +138,7 @@ describe('SignUpForm', () => {
         await fill();
         await agreeAndSubmit();
 
-        await waitFor(() =>
-            expect(toast.error).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE),
-        );
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE));
         expect(api.calls).toHaveLength(0);
         expect(screen.getByLabelText('Name').props.value).toBe('Ace Fan');
     });

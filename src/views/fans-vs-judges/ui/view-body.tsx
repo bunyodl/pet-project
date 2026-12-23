@@ -17,12 +17,12 @@ import { FighterLegend } from './fighter-legend';
 
 const FADE_IN = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
 
-type ViewBodyProps = {
+interface ViewBodyProps {
     view: FansVsJudgesView;
     data: FansVsJudges;
     summary: FightSummary;
     userCard: UserFightCard | null;
-};
+}
 
 export function ViewBody({ view, data, summary, userCard }: ViewBodyProps) {
     const { fighterNames, request } = summary;
@@ -52,9 +52,7 @@ export function ViewBody({ view, data, summary, userCard }: ViewBodyProps) {
                         winnerName={fighterNames[winner === 'left' ? 0 : 1]}
                     />
                 ) : null}
-                {view === 'cards' ? (
-                    <FansVsJudgesCards data={data} userTotal={userTotal} />
-                ) : null}
+                {view === 'cards' ? <FansVsJudgesCards data={data} userTotal={userTotal} /> : null}
             </View>
         </Animated.View>
     );

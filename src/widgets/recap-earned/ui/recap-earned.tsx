@@ -15,15 +15,13 @@ export function RecapEarned({ eventSlug }: { eventSlug: string }) {
     const earned = useEarnedTonight(eventSlug);
     const { settings } = usePredictionSettings();
 
-    if (earned.length === 0) return null;
+    if (earned.length === 0) {
+        return null;
+    }
 
     return (
         <View className="gap-3">
-            <Text
-                role="heading"
-                aria-level={2}
-                className="text-card-title text-ink font-semibold"
-            >
+            <Text role="heading" aria-level={2} className="text-card-title text-ink font-semibold">
                 Earned Tonight
             </Text>
             <View className="flex-row gap-3">

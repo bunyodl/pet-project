@@ -3,7 +3,10 @@ import Animated from 'react-native-reanimated';
 
 import { motion } from '@/shared/config/motion';
 
-type TabPanelProps = { active: boolean; children: ReactNode };
+interface TabPanelProps {
+    active: boolean;
+    children: ReactNode;
+}
 
 export function TabPanel({ active, children }: TabPanelProps) {
     return (

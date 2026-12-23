@@ -17,18 +17,13 @@ import {
     TierFloorMarker,
 } from '@/features/xp-penalties';
 
-import {
-    PENALTIES,
-    PENALTIES_AT_FLOOR,
-} from '@/shared/api/mock/penalties/penalties-data';
+import { PENALTIES, PENALTIES_AT_FLOOR } from '@/shared/api/mock/penalties/penalties-data';
 import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { Progress } from '@/shared/ui/progress';
 import { Text } from '@/shared/ui/text';
 
 const SCREENS = ['intro', 'pick', 'results', 'results-floor', 'recap'] as const;
-
-type Params = { screen?: string; event?: string; fight?: string };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
     return (
@@ -50,18 +45,8 @@ function Pieces() {
     return (
         <>
             <Section title="Predict sheet · risk row">
-                <PenaltyRiskRow
-                    tier="Contender"
-                    underdog={false}
-                    minXp={10}
-                    maxXp={15}
-                />
-                <PenaltyRiskRow
-                    tier="Contender"
-                    underdog
-                    minXp={10}
-                    maxXp={20}
-                />
+                <PenaltyRiskRow tier="Contender" underdog={false} minXp={10} maxXp={15} />
+                <PenaltyRiskRow tier="Contender" underdog minXp={10} maxXp={20} />
             </Section>
             <Section title="My Predictions · badge and floor marker">
                 {banners.map(banner => (
@@ -96,9 +81,7 @@ function Menu({ query }: { query: string }) {
         >
             <Text className="text-page-title font-semibold">XP penalties</Text>
             <Text className="text-caption text-text-muted">
-                {
-                    'The pick screen needs ?event=<slug>&fight=<id> of an open fight.'
-                }
+                {'The pick screen needs ?event=<slug>&fight=<id> of an open fight.'}
             </Text>
             <View className="gap-2">
                 {SCREENS.map(screen => (
@@ -106,11 +89,7 @@ function Menu({ query }: { query: string }) {
                         key={screen}
                         variant="outline"
                         onPress={() =>
-                            router.push(
-                                routes.fromPath(
-                                    `/dev/penalties?screen=${screen}${query}`,
-                                ),
-                            )
+                            router.push(routes.fromPath(`/dev/penalties?screen=${screen}${query}`))
                         }
                     >
                         {screen}
@@ -123,10 +102,16 @@ function Menu({ query }: { query: string }) {
 }
 
 export default function PenaltiesDev() {
-    const { screen, event, fight } = useLocalSearchParams<Params>();
+    const { screen, event, fight } = useLocalSearchParams<{
+        screen?: string;
+        event?: string;
+        fight?: string;
+    }>();
     const fightId = Number(fight);
 
-    if (screen === 'intro') return <PenaltyIntroView />;
+    if (screen === 'intro') {
+        return <PenaltyIntroView />;
+    }
     if (screen === 'pick') {
         return (
             <PenaltyPickView
@@ -136,12 +121,15 @@ export default function PenaltiesDev() {
             />
         );
     }
-    if (screen === 'results')
+    if (screen === 'results') {
         return <PenaltyResultsScreen penalties={PENALTIES} />;
+    }
     if (screen === 'results-floor') {
         return <PenaltyResultsScreen penalties={PENALTIES_AT_FLOOR} />;
     }
-    if (screen === 'recap') return <PenaltyRecapScreen penalties={PENALTIES} />;
+    if (screen === 'recap') {
+        return <PenaltyRecapScreen penalties={PENALTIES} />;
+    }
 
     const query = event && fight ? `&event=${event}&fight=${fight}` : '';
     return <Menu query={query} />;

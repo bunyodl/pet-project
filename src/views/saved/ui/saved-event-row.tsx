@@ -33,11 +33,7 @@ export function SavedEventRow({ event }: { event: SavedEvent }) {
                     role="link"
                     className="min-w-0 flex-1 flex-row items-center gap-3.5 active:opacity-70"
                 >
-                    <DateTile
-                        month={tile?.month ?? 'TBA'}
-                        day={tile?.day ?? '—'}
-                        size="lg"
-                    />
+                    <DateTile month={tile?.month ?? 'TBA'} day={tile?.day ?? '—'} size="lg" />
                     <View className="min-w-0 flex-1 gap-[3px]">
                         <Text
                             numberOfLines={1}
@@ -46,10 +42,7 @@ export function SavedEventRow({ event }: { event: SavedEvent }) {
                             {event.name}
                         </Text>
                         {event.place ? (
-                            <Text
-                                numberOfLines={1}
-                                className="text-caption text-text-muted"
-                            >
+                            <Text numberOfLines={1} className="text-caption text-text-muted">
                                 {event.place}
                             </Text>
                         ) : null}

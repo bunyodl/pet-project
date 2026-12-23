@@ -1,12 +1,6 @@
 import type { FilterChipOption } from '@/shared/ui/filter-chips';
 
-export type AchievementFilter =
-    | 'all'
-    | 'common'
-    | 'rare'
-    | 'epic'
-    | 'legendary'
-    | 'hidden';
+export type AchievementFilter = 'all' | 'common' | 'rare' | 'epic' | 'legendary' | 'hidden';
 
 export const FILTER_OPTIONS: FilterChipOption<AchievementFilter>[] = [
     { value: 'all', label: 'All' },

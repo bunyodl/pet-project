@@ -1,9 +1,6 @@
 import type { ShareCardKind } from '../types/share-card.type';
 
-export const CARD_SIZES: Record<
-    ShareCardKind,
-    { width: number; height: number }
-> = {
+export const CARD_SIZES: Record<ShareCardKind, { width: number; height: number }> = {
     'scorecard-story': { width: 360, height: 640 },
     'scorecard-post': { width: 480, height: 480 },
     recap: { width: 360, height: 640 },

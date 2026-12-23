@@ -6,10 +6,10 @@ import { useSendVerificationEmail } from '@/features/security-settings';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { SettingsGroup } from '@/shared/ui/settings-group';
 
-type AccountGroupProps = {
+interface AccountGroupProps {
     email: string;
     verified: boolean;
-};
+}
 
 export function AccountGroup({ email, verified }: AccountGroupProps) {
     const online = useIsOnline();

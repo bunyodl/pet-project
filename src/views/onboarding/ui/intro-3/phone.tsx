@@ -5,7 +5,11 @@ import { SCREEN_MOTION } from '@/views/onboarding/config/intro-3/crowd-motion';
 import { PHONE_SCREEN_COLOR } from '@/views/onboarding/config/intro-3/crowd-rows';
 import type { CrowdPhone } from '@/views/onboarding/model/intro-3/build-crowd';
 
-type PhoneProps = { phone: CrowdPhone; color: string; animated: boolean };
+interface PhoneProps {
+    phone: CrowdPhone;
+    color: string;
+    animated: boolean;
+}
 
 const ARM_TILT = '14deg';
 const DEVICE_TILT = '10deg';

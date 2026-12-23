@@ -6,19 +6,18 @@ import { useFeature } from '@/shared/hooks/use-feature';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 
-type ShareMyCardButtonProps = {
+interface ShareMyCardButtonProps {
     fightId: number;
     className?: string;
-};
+}
 
-export function ShareMyCardButton({
-    fightId,
-    className,
-}: ShareMyCardButtonProps) {
+export function ShareMyCardButton({ fightId, className }: ShareMyCardButtonProps) {
     const router = useRouter();
     const { enabled } = useFeature('shareCards');
 
-    if (!enabled) return null;
+    if (!enabled) {
+        return null;
+    }
 
     return (
         <Button

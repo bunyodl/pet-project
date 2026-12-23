@@ -56,9 +56,7 @@ export function ExploreFightersList({ guard }: { guard: FollowGuard }) {
                         />
                     }
                     ListFooterComponent={
-                        <ExploreFightersFooter
-                            loading={fighters.isFetchingNextPage}
-                        />
+                        <ExploreFightersFooter loading={fighters.isFetchingNextPage} />
                     }
                     {...endReached}
                     refreshControl={

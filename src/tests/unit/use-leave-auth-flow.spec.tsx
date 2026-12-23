@@ -47,20 +47,24 @@ function historyOf(result: RenderRouterResult) {
     const screens: { name: string; key: string }[] = [];
     const walk = (state: StateNode) => {
         for (const route of state.routes) {
-            if (route.state) walk(route.state);
-            else screens.push({ name: route.name, key: route.key });
+            if (route.state) {
+                walk(route.state);
+            } else {
+                screens.push({ name: route.name, key: route.key });
+            }
         }
     };
     walk(result.getRouterState() as unknown as StateNode);
     return screens;
 }
 
-const names = (result: RenderRouterResult) =>
-    historyOf(result).map(entry => entry.name);
+const names = (result: RenderRouterResult) => historyOf(result).map(entry => entry.name);
 
 async function openAt(initialUrl: string, signInUrl?: string) {
     const result = await renderRouter(ROUTES, { initialUrl });
-    if (signInUrl) await act(() => router.push(signInUrl));
+    if (signInUrl) {
+        await act(() => router.push(signInUrl));
+    }
     return result;
 }
 
@@ -70,18 +74,13 @@ async function leave() {
 
 describe('useLeaveAuthFlow', () => {
     it('returns to the screen the visitor came from, not a copy', async () => {
-        const result = await openAt(
-            '/events/ufc-300',
-            '/sign-in?redirect=%2Fevents%2Fufc-300',
-        );
+        const result = await openAt('/events/ufc-300', '/sign-in?redirect=%2Fevents%2Fufc-300');
         const eventKey = historyOf(result)[0]?.key;
 
         await leave();
 
         expect(result.getPathname()).toBe('/events/ufc-300');
-        expect(historyOf(result)).toEqual([
-            { name: 'events/[eventSlug]', key: eventKey },
-        ]);
+        expect(historyOf(result)).toEqual([{ name: 'events/[eventSlug]', key: eventKey }]);
     });
 
     it('opens a new target above the screen below sign-in', async () => {
@@ -113,17 +112,15 @@ describe('useLeaveAuthFlow', () => {
         await leave();
 
         expect(result.getPathname()).toBe('/events/ufc-300');
-        expect(
-            JSON.parse(screen.getByTestId('event-params').props.children),
-        ).toEqual({ eventSlug: 'ufc-300', prediction_mode: 'true' });
+        expect(JSON.parse(screen.getByTestId('event-params').props.children)).toEqual({
+            eventSlug: 'ufc-300',
+            prediction_mode: 'true',
+        });
         expect(names(result)).toEqual(['events/[eventSlug]']);
     });
 
     it('keeps the query of a new target', async () => {
-        const result = await openAt(
-            '/',
-            '/sign-in?redirect=%2Fme%2Fsettings%3Ftab%3Dpassword',
-        );
+        const result = await openAt('/', '/sign-in?redirect=%2Fme%2Fsettings%3Ftab%3Dpassword');
 
         await leave();
 

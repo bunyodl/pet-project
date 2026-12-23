@@ -18,7 +18,9 @@ export function useLockAfterCard(fightId: number) {
 
     return useMutation({
         mutationFn: async (card: AfterFightCard) => {
-            if (scope === '') throw new Error('Sign in to score a fight.');
+            if (scope === '') {
+                throw new Error('Sign in to score a fight.');
+            }
             const cards = await readAfterFightCards(scope);
             const next = lockAfterCard(cards, fightId, card);
             await writeAfterFightCards(scope, next);

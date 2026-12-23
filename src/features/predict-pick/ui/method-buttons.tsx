@@ -7,10 +7,10 @@ import { Text } from '@/shared/ui/text';
 
 import { PICK_METHODS } from '../config/pick-rules';
 
-type MethodButtonsProps = {
+interface MethodButtonsProps {
     selected: PredictedMethod | null;
     onSelect: (method: PredictedMethod) => void;
-};
+}
 
 export function MethodButtons({ selected, onSelect }: MethodButtonsProps) {
     return (

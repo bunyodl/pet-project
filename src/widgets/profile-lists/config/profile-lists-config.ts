@@ -28,7 +28,6 @@ export const FOLLOWING_EMPTY = {
 
 export const SAVED_EMPTY = {
     title: 'No Saved Events Yet',
-    message:
-        'Tap the bookmark on any event to keep it here and get a reminder before it starts.',
+    message: 'Tap the bookmark on any event to keep it here and get a reminder before it starts.',
     action: 'Browse Events',
 } as const;

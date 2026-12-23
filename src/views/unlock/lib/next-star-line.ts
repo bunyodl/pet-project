@@ -14,9 +14,13 @@ function ordinal(position: number): string {
 
 function levelsToNextStar(tier: PredictionTier, level: number): number | null {
     const now = getTierStars(tier, level);
-    if (tier !== 'Hall of Famer' && now.filled >= now.total) return null;
+    if (tier !== 'Hall of Famer' && now.filled >= now.total) {
+        return null;
+    }
     for (let step = 1; step <= STAR_LOOKAHEAD_LEVELS; step += 1) {
-        if (getTierStars(tier, level + step).filled > now.filled) return step;
+        if (getTierStars(tier, level + step).filled > now.filled) {
+            return step;
+        }
     }
     return null;
 }

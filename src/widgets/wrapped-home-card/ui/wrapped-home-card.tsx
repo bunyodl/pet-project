@@ -2,12 +2,7 @@ import { useRouter } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { View } from 'react-native';
 
-import {
-    useWrappedInvite,
-    WRAPPED_COPY,
-    WrappedGlow,
-    WrappedInviteBody,
-} from '@/features/wrapped';
+import { useWrappedInvite, WRAPPED_COPY, WrappedGlow, WrappedInviteBody } from '@/features/wrapped';
 
 import { routes } from '@/shared/config/routes';
 import { track } from '@/shared/lib/analytics/analytics';
@@ -20,7 +15,9 @@ export function WrappedHomeCard() {
     const router = useRouter();
     const { story, visible, dismiss } = useWrappedInvite();
 
-    if (!story || !visible) return null;
+    if (!story || !visible) {
+        return null;
+    }
 
     const open = () => {
         dismiss();
@@ -51,11 +48,7 @@ export function WrappedHomeCard() {
                         onPress={dismiss}
                     />
                 </View>
-                <WrappedInviteBody
-                    year={story.year.year}
-                    onOpen={open}
-                    onNotNow={dismiss}
-                />
+                <WrappedInviteBody year={story.year.year} onOpen={open} onNotNow={dismiss} />
             </View>
         </View>
     );

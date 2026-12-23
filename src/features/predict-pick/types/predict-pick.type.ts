@@ -9,21 +9,24 @@ export type PredictSettings = Pick<
     'blindPick' | 'confirmBeforeSubmitting' | 'vibration'
 >;
 
-export type PredictSheetProps = {
+export interface PredictSheetProps {
     fightId: number | null;
     onFightChange: (fightId: number) => void;
     onClose: () => void;
     settings: PredictSettings;
     returnTo?: string;
     socialSignIn?: ReactNode;
-};
+}
 
-export type PickChoice = {
+export interface PickChoice {
     winnerId: number | null;
     method: PredictedMethod | null;
-};
+}
 
-export type ReadyPick = { winnerId: number; method: PredictedMethod };
+export interface ReadyPick {
+    winnerId: number;
+    method: PredictedMethod;
+}
 
 export type PickPhase = 'auto' | 'editing' | 'locked';
 

@@ -1,7 +1,4 @@
-import type {
-    BadgeIconName,
-    Rarity,
-} from '@/shared/ui/achievement-badge-palette';
+import type { BadgeIconName, Rarity } from '@/shared/ui/achievement-badge-palette';
 import type { TierName } from '@/shared/ui/tier-medal';
 
 export const LEADERBOARD_BOARDS = ['season', 'all-time', 'accuracy'] as const;

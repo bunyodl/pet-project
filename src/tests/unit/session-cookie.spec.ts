@@ -1,7 +1,4 @@
-import {
-    readSessionCookieChange,
-    SESSION_COOKIE_NAME,
-} from '@/shared/lib/session/session-cookie';
+import { readSessionCookieChange, SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 
 // Fake values only; real cookies are never written into tests.
 const TOKEN_COOKIE = `${SESSION_COOKIE_NAME}=fake-token.fake-signature`;
@@ -10,10 +7,7 @@ const EXPIRES = 'Expires=Wed, 25 Nov 2026 10:00:00 GMT';
 describe('readSessionCookieChange', () => {
     it('finds the token cookie among several Set-Cookie headers', () => {
         const headers = new Headers();
-        headers.append(
-            'set-cookie',
-            '__Secure-greyball.session_data=fake-data; Max-Age=300',
-        );
+        headers.append('set-cookie', '__Secure-greyball.session_data=fake-data; Max-Age=300');
         headers.append('set-cookie', `${TOKEN_COOKIE}; Path=/; HttpOnly`);
 
         expect(readSessionCookieChange(headers)).toEqual({
@@ -28,9 +22,10 @@ describe('readSessionCookieChange', () => {
             `${TOKEN_COOKIE}; Path=/; ${EXPIRES}; Secure`,
         ].join(', ');
 
-        expect(
-            readSessionCookieChange(new Headers({ 'set-cookie': joined })),
-        ).toEqual({ kind: 'set', cookie: TOKEN_COOKIE });
+        expect(readSessionCookieChange(new Headers({ 'set-cookie': joined }))).toEqual({
+            kind: 'set',
+            cookie: TOKEN_COOKIE,
+        });
     });
 
     it('reports a cleared cookie for Max-Age=0 in any case', () => {

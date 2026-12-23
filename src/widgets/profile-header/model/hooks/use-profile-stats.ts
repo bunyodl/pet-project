@@ -26,8 +26,7 @@ export function useProfileStats(): ProfileStat[] {
         isFeatureEnabled('profileAttended') && {
             key: 'attended',
             label: 'Attended',
-            value:
-                attended === undefined ? PENDING_STAT_VALUE : String(attended),
+            value: attended === undefined ? PENDING_STAT_VALUE : String(attended),
         },
     ];
 

@@ -8,10 +8,7 @@ import type { Scorecard } from '../../types/score-fight.type';
 import { scoreFightKeys } from '../query-keys';
 
 async function readScorecards(scope: string): Promise<Scorecard[]> {
-    const [live, after] = await Promise.all([
-        readRoundCards(scope),
-        readAfterFightCards(scope),
-    ]);
+    const [live, after] = await Promise.all([readRoundCards(scope), readAfterFightCards(scope)]);
     const liveCards = Object.entries(live)
         .filter(([, rounds]) => rounds.length > 0)
         .map(([fightId, rounds]) => ({

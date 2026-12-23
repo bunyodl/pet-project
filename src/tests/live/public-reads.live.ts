@@ -30,9 +30,7 @@ describe('public reads on dev', () => {
     });
 
     it('answers an unknown event slug with 422 and code 1000', async () => {
-        const { status, body } = await get(
-            '/events/no-such-event-slug-000/details',
-        );
+        const { status, body } = await get('/events/no-such-event-slug-000/details');
         expect(status).toBe(422);
         expect(body.data.code).toBe(1000);
     });

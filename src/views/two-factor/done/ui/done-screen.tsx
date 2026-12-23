@@ -24,22 +24,14 @@ export function DoneScreen() {
                     aria-hidden
                     className="bg-win-bg greyball-tile-border size-16 items-center justify-center"
                 >
-                    <Icon
-                        as={Check}
-                        className="text-win size-[30px]"
-                        stroke="light"
-                    />
+                    <Icon as={Check} className="text-win size-[30px]" stroke="light" />
                 </View>
-                <Text
-                    role="heading"
-                    aria-level={1}
-                    className="text-title font-bold"
-                >
+                <Text role="heading" aria-level={1} className="text-title font-bold">
                     Two-Factor Is On
                 </Text>
                 <Text className="text-body-lg text-text-secondary text-center leading-normal">
-                    Next time you sign in on a new device, we’ll ask for a code
-                    from your authenticator.
+                    Next time you sign in on a new device, we’ll ask for a code from your
+                    authenticator.
                 </Text>
             </View>
         </StepScreen>

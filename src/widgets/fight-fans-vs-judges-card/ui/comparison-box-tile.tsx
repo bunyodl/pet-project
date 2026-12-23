@@ -5,12 +5,7 @@ import { Text } from '@/shared/ui/text';
 
 import type { ComparisonBox } from '../types/comparison-box.type';
 
-export function ComparisonBoxTile({
-    label,
-    value,
-    name,
-    highlighted,
-}: ComparisonBox) {
+export function ComparisonBoxTile({ label, value, name, highlighted }: ComparisonBox) {
     return (
         <View
             accessible
@@ -22,14 +17,10 @@ export function ComparisonBoxTile({
             )}
         >
             {value === null ? (
-                <Text className="text-micro text-text-muted text-center">
-                    {name}
-                </Text>
+                <Text className="text-micro text-text-muted text-center">{name}</Text>
             ) : (
                 <>
-                    <Text className="text-micro text-text-muted text-center">
-                        {label}
-                    </Text>
+                    <Text className="text-micro text-text-muted text-center">{label}</Text>
                     <Text
                         numberOfLines={1}
                         adjustsFontSizeToFit
@@ -38,10 +29,7 @@ export function ComparisonBoxTile({
                         {value}
                     </Text>
                     {name ? (
-                        <Text
-                            numberOfLines={1}
-                            className="text-micro text-ink font-semibold"
-                        >
+                        <Text numberOfLines={1} className="text-micro text-ink font-semibold">
                             {name}
                         </Text>
                     ) : null}

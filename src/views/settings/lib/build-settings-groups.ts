@@ -25,7 +25,7 @@ export interface SettingsGroupConfig {
 
 type RowDraft = SettingsRowConfig & { flags?: FeatureName[] };
 
-type BuildInput = {
+interface BuildInput {
     signedIn: boolean;
     online: boolean;
     userName: string | undefined;
@@ -33,7 +33,7 @@ type BuildInput = {
     unitsValue: string;
     offlineDataValue: string | undefined;
     onNeedsConnection: () => void;
-};
+}
 
 function visible(rows: RowDraft[]): SettingsRowConfig[] {
     return rows

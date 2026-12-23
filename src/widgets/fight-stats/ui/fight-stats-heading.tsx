@@ -8,9 +8,7 @@ export function FightStatsHeading() {
             <Text role="heading" className="text-card-title font-semibold">
                 Fight Stats
             </Text>
-            <Text className="text-micro text-text-muted">
-                Official stats · when available
-            </Text>
+            <Text className="text-micro text-text-muted">Official stats · when available</Text>
         </View>
     );
 }

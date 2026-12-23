@@ -27,11 +27,11 @@ const TIER_NAMES = Object.keys(MEDALS) as TierName[];
 
 const FIT_MAX_SIZE = 56;
 
-type TierMedalProps = {
+interface TierMedalProps {
     tier: TierName;
     size?: number;
     className?: string;
-};
+}
 
 function TierMedal({ tier, size, className }: TierMedalProps) {
     const [fitWidth, setFitWidth] = useState(0);
@@ -47,41 +47,31 @@ function TierMedal({ tier, size, className }: TierMedalProps) {
             )}
             onLayout={
                 size === undefined
-                    ? (event: LayoutChangeEvent) =>
-                          setFitWidth(event.nativeEvent.layout.width)
+                    ? (event: LayoutChangeEvent) => setFitWidth(event.nativeEvent.layout.width)
                     : undefined
             }
         >
-            <View
-                className="items-center justify-center"
-                style={{ width: box, height: box }}
-            >
+            <View className="items-center justify-center" style={{ width: box, height: box }}>
                 {box > 0 ? <Medal width={box} height={box} /> : null}
             </View>
-            <Text className="text-micro text-ink text-center font-semibold">
-                {tier}
-            </Text>
+            <Text className="text-micro text-ink text-center font-semibold">{tier}</Text>
         </View>
     );
 }
 
-type XpBarProps = {
+interface XpBarProps {
     value: number;
     label: string;
     remaining: string;
     className?: string;
-};
+}
 
 function XpBar({ value, label, remaining, className }: XpBarProps) {
     return (
         <View className={cn('gap-1.5', className)}>
             <View className="flex-row justify-between gap-3">
-                <Text className="text-body-sm text-text-muted shrink">
-                    {label}
-                </Text>
-                <Text className="text-body-sm text-ink shrink-0 font-bold">
-                    {remaining}
-                </Text>
+                <Text className="text-body-sm text-text-muted shrink">{label}</Text>
+                <Text className="text-body-sm text-ink shrink-0 font-bold">{remaining}</Text>
             </View>
             <Progress value={value} aria-label={label} />
         </View>

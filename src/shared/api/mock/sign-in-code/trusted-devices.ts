@@ -6,16 +6,12 @@ const KEY_PREFIX = 'greyball.sign-in-code.trusted.';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export async function isTrusted(identifier: string): Promise<boolean> {
-    const stored = await queryCacheStorage.getItem(
-        KEY_PREFIX + normalizeIdentifier(identifier),
-    );
+    const stored = await queryCacheStorage.getItem(KEY_PREFIX + normalizeIdentifier(identifier));
     return stored !== null && Number(stored) > Date.now();
 }
 
 export function forgetTrust(identifier: string): Promise<void> {
-    return queryCacheStorage.removeItem(
-        KEY_PREFIX + normalizeIdentifier(identifier),
-    );
+    return queryCacheStorage.removeItem(KEY_PREFIX + normalizeIdentifier(identifier));
 }
 
 export async function trust(identifier: string): Promise<void> {

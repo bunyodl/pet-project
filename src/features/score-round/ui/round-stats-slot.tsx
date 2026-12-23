@@ -10,13 +10,13 @@ import { buildStatRows } from '../lib/build-stat-rows';
 import { useRoundStats } from '../model/hooks/use-round-stats';
 import { RoundStatsHidden } from './round-stats-hidden';
 
-type RoundStatsSlotProps = {
+interface RoundStatsSlotProps {
     fightId: number;
     round: number;
     roundCount: number;
     phase: RoundScoringPhase;
     scoreBlind: boolean;
-};
+}
 
 export function RoundStatsSlot({
     fightId,
@@ -28,15 +28,16 @@ export function RoundStatsSlot({
     const [shown, setShown] = useState(false);
     const { data } = useRoundStats({ fightId, roundCount, phase });
 
-    if (!data || data.rounds.length === 0) return null;
+    if (!data || data.rounds.length === 0) {
+        return null;
+    }
     const stats = data.rounds.find(entry => entry.round === round);
 
     return (
         <View className="bg-surface-subtle border-divider gap-1 rounded-lg border px-3.5 py-2.5">
             {stats === undefined ? (
                 <Text className="text-caption text-text-muted py-1">
-                    Stats for this round aren’t in yet. You can still score it
-                    from what you saw.
+                    Stats for this round aren’t in yet. You can still score it from what you saw.
                 </Text>
             ) : scoreBlind && !shown ? (
                 <RoundStatsHidden round={round} onShow={() => setShown(true)} />

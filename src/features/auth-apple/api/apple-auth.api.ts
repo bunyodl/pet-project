@@ -1,9 +1,6 @@
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import { authPost } from '@/shared/lib/session/auth-request';
-import type {
-    AuthClientError,
-    SessionUser,
-} from '@/shared/lib/session/auth-types';
+import type { AuthClientError, SessionUser } from '@/shared/lib/session/auth-types';
 
 import {
     APPLE_FAILED_MESSAGE,
@@ -24,9 +21,7 @@ function toErrorMessage(error: AuthClientError): string {
         : getAuthErrorMessage(error, APPLE_FAILED_MESSAGE);
 }
 
-export async function signInWithApple(
-    credential: AppleCredential,
-): Promise<SessionUser> {
+export async function signInWithApple(credential: AppleCredential): Promise<SessionUser> {
     const token = credential.identityToken;
     if (!token) {
         throw new Error(APPLE_FAILED_MESSAGE);

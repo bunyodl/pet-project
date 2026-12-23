@@ -12,15 +12,19 @@ export function ShareCardScreen({ fightId }: { fightId: number }) {
     const { data, error, fetchStatus, refetch } = useGetEventFight(fightId);
     const onBack = useBackToFight(fightId);
 
-    if (!Number.isInteger(fightId)) return <NotFoundView />;
-    if (data) return <ShareCardFight fight={data.fight} onBack={onBack} />;
-    if (error && isNotFoundError(error)) return <NotFoundView />;
+    if (!Number.isInteger(fightId)) {
+        return <NotFoundView />;
+    }
+    if (data) {
+        return <ShareCardFight fight={data.fight} onBack={onBack} />;
+    }
+    if (error && isNotFoundError(error)) {
+        return <NotFoundView />;
+    }
 
     return (
         <ShareCardPending
-            failure={
-                error ? 'error' : fetchStatus === 'paused' ? 'offline' : null
-            }
+            failure={error ? 'error' : fetchStatus === 'paused' ? 'offline' : null}
             onBack={onBack}
             onRetry={() => void refetch()}
         />

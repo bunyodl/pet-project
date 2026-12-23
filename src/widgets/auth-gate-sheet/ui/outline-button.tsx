@@ -1,17 +1,13 @@
 import { cn } from '@/shared/lib/class-names/cn';
 import { Button } from '@/shared/ui/button';
 
-type OutlineButtonProps = {
+interface OutlineButtonProps {
     label: string;
     onPress: () => void;
     className?: string;
-};
+}
 
-export function OutlineButton({
-    label,
-    onPress,
-    className,
-}: OutlineButtonProps) {
+export function OutlineButton({ label, onPress, className }: OutlineButtonProps) {
     return (
         <Button
             variant="outline"

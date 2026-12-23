@@ -20,9 +20,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
     {
         slide: 2,
         Content: SlidePicks,
-        hasData: year =>
-            year.summary.picks > 0 &&
-            year.picksPerMonth.some(picks => picks > 0),
+        hasData: year => year.summary.picks > 0 && year.picksPerMonth.some(picks => picks > 0),
     },
     {
         slide: 3,

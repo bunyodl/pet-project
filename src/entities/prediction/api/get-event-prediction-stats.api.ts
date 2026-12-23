@@ -1,9 +1,6 @@
 import apiClient from '@/shared/api/api-client';
 import { encodePathSegment } from '@/shared/lib/urls/encode-path-segment';
-import type {
-    APIErrorResponse,
-    APIResponse,
-} from '@/shared/types/api-response';
+import type { APIErrorResponse, APIResponse } from '@/shared/types/api-response';
 
 import type { GetEventPredictionStatsResponse } from './contracts/get-event-prediction-stats.contract';
 

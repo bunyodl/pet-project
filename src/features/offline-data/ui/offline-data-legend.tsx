@@ -12,13 +12,7 @@ export function OfflineDataLegend({ size }: { size: OfflineDataSize }) {
         <View className="flex-row flex-wrap gap-3.5">
             {OFFLINE_DATA_PARTS.map(part => (
                 <View key={part.key} className="flex-row items-center gap-1.5">
-                    <View
-                        aria-hidden
-                        className={cn(
-                            'rounded-pill size-2',
-                            part.swatchClassName,
-                        )}
-                    />
+                    <View aria-hidden className={cn('rounded-pill size-2', part.swatchClassName)} />
                     <Text className="text-caption text-text-secondary">
                         {`${part.name} · ${formatMegabytes(size.partBytes[part.key])}`}
                     </Text>
