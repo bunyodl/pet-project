@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { IconButton } from '@/shared/ui/icon-button';
+import { PinnedBack } from '@/shared/ui/pinned-back';
 import { useSafeTopHeight } from '@/shared/ui/safe-top';
 import { Text } from '@/shared/ui/text';
 
@@ -43,10 +44,14 @@ function ScreenHeader({ onBack, backLabel, title, step, className }: ScreenHeade
             style={{ paddingTop: safeTop }}
         >
             {title === undefined ? (
-                <BackLink label={backLabel ?? 'Back'} onBack={onBack} />
+                <PinnedBack>
+                    <BackLink label={backLabel ?? 'Back'} onBack={onBack} />
+                </PinnedBack>
             ) : (
                 <>
-                    <BackIcon onBack={onBack} />
+                    <PinnedBack>
+                        <BackIcon onBack={onBack} />
+                    </PinnedBack>
                     <Text
                         role="heading"
                         aria-level={1}

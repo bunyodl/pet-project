@@ -2,6 +2,7 @@ import { ArrowLeft, Share } from 'lucide-react-native';
 import { View } from 'react-native';
 
 import { IconButton } from '@/shared/ui/icon-button';
+import { PinnedBack } from '@/shared/ui/pinned-back';
 
 interface FightHeaderToolbarProps {
     backLabel: string;
@@ -12,7 +13,9 @@ interface FightHeaderToolbarProps {
 export function FightHeaderToolbar({ backLabel, onBack, onShare }: FightHeaderToolbarProps) {
     return (
         <View className="flex-row items-center justify-between">
-            <IconButton variant="dark" icon={ArrowLeft} label={backLabel} onPress={onBack} />
+            <PinnedBack>
+                <IconButton variant="dark" icon={ArrowLeft} label={backLabel} onPress={onBack} />
+            </PinnedBack>
             {onShare ? (
                 <IconButton variant="dark" icon={Share} label="Share fight" onPress={onShare} />
             ) : null}

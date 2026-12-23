@@ -5,6 +5,7 @@ import type { FighterProfileResponse } from '@/entities/fighter';
 
 import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 import { IconButton } from '@/shared/ui/icon-button';
+import { PinnedBack } from '@/shared/ui/pinned-back';
 import { useSafeTopHeight } from '@/shared/ui/safe-top';
 import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
@@ -39,7 +40,9 @@ export function FighterHeroPoster({ profile, record }: FighterHeroPosterProps) {
                 className="absolute inset-x-4 flex-row items-center justify-between"
                 style={{ top: topOffset }}
             >
-                <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
+                <PinnedBack>
+                    <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
+                </PinnedBack>
                 <IconButton
                     icon={Share2}
                     label="Share"

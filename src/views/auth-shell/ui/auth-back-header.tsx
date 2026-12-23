@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { routes } from '@/shared/config/routes';
 import { IconButton } from '@/shared/ui/icon-button';
+import { PinnedBack } from '@/shared/ui/pinned-back';
 
 const MIN_TOP_PADDING = 56;
 
@@ -25,7 +26,9 @@ export function AuthBackHeader({ right, fallbackHref = routes.home }: AuthBackHe
             className="flex-row items-center justify-between px-4"
             style={{ paddingTop: Math.max(insets.top, MIN_TOP_PADDING) }}
         >
-            <IconButton icon={ArrowLeft} label="Back" onPress={goBack} />
+            <PinnedBack>
+                <IconButton icon={ArrowLeft} label="Back" onPress={goBack} />
+            </PinnedBack>
             {right}
         </View>
     );
