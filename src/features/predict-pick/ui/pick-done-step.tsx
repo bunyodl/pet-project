@@ -84,6 +84,8 @@ export function PickDoneStep({
                     <FanSplit
                         leftPercent={left}
                         rightPercent={right}
+                        rightTone="soft"
+                        grow
                         label={`Community · ${stats.totalPredictions} ${stats.totalPredictions === 1 ? 'pick' : 'picks'}`}
                     />
                 </View>

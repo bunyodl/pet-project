@@ -4,8 +4,7 @@ import { View } from 'react-native';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
-
-import { ExploreFightersOffline } from './explore-fighters-offline';
+import { OfflineEmptyState } from '@/shared/ui/offline-empty-state';
 
 interface ExploreFightersEmptyProps {
     errorMessage: string | null;
@@ -21,7 +20,7 @@ export function ExploreFightersEmpty({
     onRetry,
 }: ExploreFightersEmptyProps) {
     if (offline) {
-        return <ExploreFightersOffline onRetry={onRetry} />;
+        return <OfflineEmptyState onRetry={onRetry} />;
     }
     if (errorMessage) {
         return (

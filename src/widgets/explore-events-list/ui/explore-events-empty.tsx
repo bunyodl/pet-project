@@ -4,8 +4,7 @@ import { View } from 'react-native';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
-
-import { ExploreEventsOffline } from './explore-events-offline';
+import { OfflineEmptyState } from '@/shared/ui/offline-empty-state';
 
 interface ExploreEventsEmptyProps {
     errorMessage: string | null;
@@ -15,7 +14,7 @@ interface ExploreEventsEmptyProps {
 
 export function ExploreEventsEmpty({ errorMessage, offline, onRetry }: ExploreEventsEmptyProps) {
     if (offline) {
-        return <ExploreEventsOffline onRetry={onRetry} />;
+        return <OfflineEmptyState onRetry={onRetry} />;
     }
     if (errorMessage) {
         return (

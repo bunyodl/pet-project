@@ -4,8 +4,7 @@ import { View } from 'react-native';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
-
-import { ExploreOrganizationsOffline } from './explore-organizations-offline';
+import { OfflineEmptyState } from '@/shared/ui/offline-empty-state';
 
 interface ExploreOrganizationsEmptyProps {
     errorMessage: string | null;
@@ -19,7 +18,7 @@ export function ExploreOrganizationsEmpty({
     onRetry,
 }: ExploreOrganizationsEmptyProps) {
     if (offline) {
-        return <ExploreOrganizationsOffline onRetry={onRetry} />;
+        return <OfflineEmptyState onRetry={onRetry} />;
     }
     if (errorMessage) {
         return (

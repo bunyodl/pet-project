@@ -9,6 +9,7 @@ import { SettingsSkeleton } from '@/views/settings/ui/settings-skeleton';
 
 import { SignOutButton } from '@/features/auth-sign-out';
 import { DeleteAccountButton } from '@/features/delete-account';
+import { forgetFaceIdLock } from '@/features/face-id-lock';
 
 import { useGetCurrentUser } from '@/entities/user';
 
@@ -37,7 +38,7 @@ export function SettingsView() {
                                 <View className="gap-2.5">
                                     <SignOutButton />
                                     <FeatureGate name="accountDeletion">
-                                        <DeleteAccountButton />
+                                        <DeleteAccountButton onDeleted={forgetFaceIdLock} />
                                     </FeatureGate>
                                 </View>
                             ) : null}

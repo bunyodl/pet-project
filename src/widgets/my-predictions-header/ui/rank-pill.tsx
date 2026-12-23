@@ -17,7 +17,7 @@ export function RankPill({ profile }: { profile: PredictionProfile }) {
 
     return (
         <Link href={routes.leaderboard} asChild>
-            <Pill role="link" size="sm" className="bg-ink active:bg-ink/90">
+            <Pill role="link" size="sm" variant="ink">
                 {formatRankPill(standing)}
             </Pill>
         </Link>

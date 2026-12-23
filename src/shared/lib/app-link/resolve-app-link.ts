@@ -1,24 +1,12 @@
+import { isUnsafeInAppPath } from '@/shared/lib/urls/get-safe-redirect-path';
+
 import { APP_LINK_TABLE, APP_SCHEMES, type AppLinkRow } from './app-link-table';
 
 const HOME = '/';
 const NOT_FOUND = '/page-not-found';
-const DOT_SEGMENTS = ['.', '..'];
 const SCHEME_PREFIX = /^([a-z][a-z0-9+.-]*):(.*)$/is;
-const SPACE_OR_BACKSLASH = /[\s\\]/;
-const FIRST_PRINTABLE_CODE = 0x20;
-const DELETE_CODE = 0x7f;
 const SAFE_SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9._~-]*$/;
 const PARAM_SEGMENT = /^\[[A-Za-z]+\]$/;
-
-function hasUnsafeCharacter(path: string): boolean {
-    return (
-        SPACE_OR_BACKSLASH.test(path) ||
-        [...path].some(character => {
-            const code = character.charCodeAt(0);
-            return code < FIRST_PRINTABLE_CODE || code === DELETE_CODE;
-        })
-    );
-}
 
 function withoutAppScheme(link: string): string | null {
     const match = SCHEME_PREFIX.exec(link);
@@ -63,12 +51,7 @@ function keptQuery(query: string, keys: readonly string[]): string {
 
 export function resolveAppLink(link: string): string {
     const path = withoutAppScheme(link);
-    if (
-        path === null ||
-        hasUnsafeCharacter(path) ||
-        !path.startsWith('/') ||
-        path.startsWith('//')
-    ) {
+    if (path === null || isUnsafeInAppPath(path)) {
         return HOME;
     }
     const [beforeHash = ''] = path.split('#');
@@ -76,9 +59,6 @@ export function resolveAppLink(link: string): string {
     const pathname = queryStart === -1 ? beforeHash : beforeHash.slice(0, queryStart);
     const query = queryStart === -1 ? '' : beforeHash.slice(queryStart + 1);
     const segments = toSegments(pathname);
-    if (segments.some(segment => DOT_SEGMENTS.includes(segment))) {
-        return HOME;
-    }
     const row = APP_LINK_TABLE.find(candidate => matches(candidate, segments));
     if (!row) {
         return NOT_FOUND;

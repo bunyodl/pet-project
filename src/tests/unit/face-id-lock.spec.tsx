@@ -4,7 +4,12 @@ import { AccessibilityInfo, AppState, type AppStateStatus, Text } from 'react-na
 
 import { FaceIdLock } from '@/features/face-id-lock';
 import { toSwitchFailureCopy } from '@/features/face-id-lock/lib/to-switch-failure-copy';
-import { setFaceIdLockEnabled, unlockFaceIdLock } from '@/features/face-id-lock/model/lock-store';
+import { readFaceIdSetting } from '@/features/face-id-lock/model/face-id-setting-storage';
+import {
+    forgetFaceIdLock,
+    setFaceIdLockEnabled,
+    unlockFaceIdLock,
+} from '@/features/face-id-lock/model/lock-store';
 
 type LockStore = typeof import('@/features/face-id-lock/model/lock-store') &
     typeof import('@/features/face-id-lock/model/lock-snapshot');
@@ -186,6 +191,22 @@ describe('Face ID lock', () => {
         const [options] = jest.mocked(authenticateAsync).mock.lastCall ?? [];
         expect(Object.keys(options ?? {}).sort()).toEqual(IOS_OPTION_KEYS);
         expect(options).toMatchObject({ disableDeviceFallback: true, fallbackLabel: '' });
+    });
+
+    it('account deletion turns the lock off and opens the app without a prompt', async () => {
+        jest.mocked(authenticateAsync).mockResolvedValue({ success: false, error: 'user_cancel' });
+        await renderApp();
+        await spendInBackground(31_000);
+        expect(screen.getByText(LOCKED)).toBeOnTheScreen();
+        jest.mocked(authenticateAsync).mockClear();
+
+        await act(async () => forgetFaceIdLock());
+        await spendInBackground(31_000);
+
+        expect(screen.queryByText(LOCKED)).not.toBeOnTheScreen();
+        expect(screen.getByText(APP_TEXT)).toBeOnTheScreen();
+        expect(readFaceIdSetting()).toBe(false);
+        expect(authenticateAsync).not.toHaveBeenCalled();
     });
 
     it.each(SWITCH_MESSAGES)('shows its own message for %s', async (code, message) => {

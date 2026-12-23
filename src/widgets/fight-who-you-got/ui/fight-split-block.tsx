@@ -70,6 +70,7 @@ export function FightSplitBlock({
             <FanSplit
                 leftPercent={split.leftPercent}
                 rightPercent={split.rightPercent}
+                rightTone="soft"
                 label={picks}
             />
         </View>

@@ -30,6 +30,12 @@ describe('openLink', () => {
         expect(openBrowser).not.toHaveBeenCalled();
     });
 
+    it.each(['message://', 'mailto:'])('opens the mail app itself for %p', async uri => {
+        await expect(openLink(uri)).resolves.toBe(true);
+        expect(openUrl).toHaveBeenCalledWith(uri);
+        expect(openBrowser).not.toHaveBeenCalled();
+    });
+
     it('sends an otpauth://totp/ link to the authenticator app', async () => {
         const uri = 'otpauth://totp/Greyball:a%40b.com?secret=JBSWY3DPEHPK3PXP&issuer=Greyball';
         await expect(openLink(uri)).resolves.toBe(true);
@@ -46,6 +52,7 @@ describe('openLink', () => {
         'tel:+123',
         'javascript:alert(1)',
         'mailto:a@b.com?subject=x',
+        'message://inbox',
         '',
         null,
     ])('opens nothing for %p', async value => {
