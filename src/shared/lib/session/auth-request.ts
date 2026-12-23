@@ -58,6 +58,35 @@ export async function authRequest<T>(
     return { data: json as T, error: null };
 }
 
+interface AuthScreen {
+    left: boolean;
+}
+
+let authScreen: AuthScreen = { left: false };
+
+export function watchAuthScreen(): () => void {
+    const screen: AuthScreen = { left: false };
+    authScreen = screen;
+    return () => {
+        screen.left = true;
+        if (authScreen === screen) {
+            authScreen = { left: false };
+        }
+    };
+}
+
+export function currentAuthScreen(): Readonly<AuthScreen> {
+    return authScreen;
+}
+
+export async function endAbandonedSession(): Promise<void> {
+    try {
+        await authRequest('/sign-out', { method: 'POST' });
+    } finally {
+        await endSession();
+    }
+}
+
 export function authPost<T>(path: string, body: unknown, options?: CallOptions) {
     return authRequest<T>(path, {
         method: 'POST',
