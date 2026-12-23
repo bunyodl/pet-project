@@ -3,6 +3,7 @@ import { useIsFocused, useRouter } from 'expo-router';
 import { routes } from '@/shared/config/routes';
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 
+import { WRAPPED_INVITE_FROM_STORY } from '../../config/wrapped-invite';
 import { hardwareBackStep, nextStep, previousStep } from '../../lib/slide-steps';
 import type { SlideStep } from '../../types/wrapped-slide.type';
 
@@ -16,7 +17,10 @@ export function useSlideNavigation(slides: number[], current: number) {
                 router.replace(routes.wrapped.slide(step.slide));
                 return;
             case 'invite':
-                router.replace(routes.wrapped.invite);
+                router.replace({
+                    pathname: routes.wrapped.invite,
+                    params: { from: WRAPPED_INVITE_FROM_STORY },
+                });
                 return;
             case 'share':
                 router.push(routes.wrapped.share);
