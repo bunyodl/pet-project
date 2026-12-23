@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { type Favourites, writeFavourites } from '@/views/onboarding/lib/favourites-storage';
@@ -11,6 +11,7 @@ import { routes } from '@/shared/config/routes';
 
 export function useFinishPersonalize() {
     const router = useRouter();
+    const { from } = useLocalSearchParams<{ from?: string }>();
     const queryClient = useQueryClient();
     const [saving, setSaving] = useState(false);
 
@@ -18,6 +19,14 @@ export function useFinishPersonalize() {
         setSaving(true);
         await writeFavourites(favourites);
         queryClient.setQueryData(SAVED_FAVOURITES_KEY, favourites);
+        if (from === 'settings') {
+            if (router.canGoBack()) {
+                router.back();
+            } else {
+                router.replace(routes.settings.index);
+            }
+            return;
+        }
         const askForAlerts =
             isFeatureEnabled('pushNotifications') && !(await readNotifPrimeAsked());
         router.replace(askForAlerts ? routes.notifPrime : routes.home);
