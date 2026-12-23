@@ -25,8 +25,15 @@ export function getTierStars(tier: PredictionTier, level: number): TierStars {
         const prestige = Math.max(0, Math.floor((level - PRESTIGE_FROM_LEVEL) / PRESTIGE_EVERY));
         return { filled: prestige, total: prestige };
     }
-    const { first, last } = TIER_LEVELS[tier];
-    const middle = Math.floor((first + last) / 2);
-    const filled = level >= last ? 3 : level >= middle ? 2 : 1;
-    return { filled, total: STARS_PER_TIER };
+    return { filled: getFilledStars(TIER_LEVELS[tier], level), total: STARS_PER_TIER };
+}
+
+function getFilledStars({ first, last }: { first: number; last: number }, level: number): number {
+    if (level >= last) {
+        return 3;
+    }
+    if (level >= Math.floor((first + last) / 2)) {
+        return 2;
+    }
+    return 1;
 }
