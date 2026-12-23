@@ -1,17 +1,17 @@
 import { act, waitFor } from '@testing-library/react-native';
-import { toast } from 'sonner-native';
 
 import { useUpdatePasswordSettingsMutation } from '@/features/security-settings/model/hooks/use-update-password-settings-mutation';
 
 import { makeQueryClient } from '@/shared/api/query-client';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
 
-jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
+jest.mock('@/shared/ui/show-toast', () => ({ showToast: jest.fn() }));
 
 const PAYLOAD = { currentPassword: 'Old-pass-1!', newPassword: 'New-pass-2!' };
 const SIGNED_IN = fixture<{ user: SessionUser }>('user/auth-sign-in-email/success').user;
@@ -76,7 +76,7 @@ describe('useUpdatePasswordSettingsMutation', () => {
         await change(result);
 
         await waitFor(() => expect(result.current.error?.message).toBe('Invalid password'));
-        expect(toast.error).not.toHaveBeenCalled();
+        expect(showToast).not.toHaveBeenCalled();
     });
 
     it('fails with the fallback when nothing answers', async () => {

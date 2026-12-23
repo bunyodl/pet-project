@@ -1,7 +1,7 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner-native';
 
 import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
+import { showToast } from '@/shared/ui/show-toast';
 
 export const QUERY_STALE_TIME_MS = 60_000;
 export const QUERY_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
@@ -21,7 +21,7 @@ export function makeQueryClient(): QueryClient {
             onError: (error, query) => {
                 const fallback = query.meta?.errorToast;
                 if (fallback) {
-                    toast.error(extractApiErrorMessage(error, fallback));
+                    showToast({ message: extractApiErrorMessage(error, fallback), tone: 'loss' });
                 }
             },
         }),
@@ -31,7 +31,10 @@ export function makeQueryClient(): QueryClient {
                 if (mutation.options.onError || mutation.meta?.silentError) {
                     return;
                 }
-                toast.error(extractApiErrorMessage(error, ACTION_FAILED_MESSAGE));
+                showToast({
+                    message: extractApiErrorMessage(error, ACTION_FAILED_MESSAGE),
+                    tone: 'loss',
+                });
             },
         }),
         defaultOptions: {

@@ -18,9 +18,9 @@ export function DiscardDialog({ open, onOpenChange, onDiscard }: DiscardDialogPr
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent>
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Discard changes?</AlertDialogTitle>
+                    <AlertDialogTitle>Discard Your Changes?</AlertDialogTitle>
                     <AlertDialogDescription>
-                        Your edits to this profile will not be saved.
+                        Your edits aren’t saved. Your profile stays as it was.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>

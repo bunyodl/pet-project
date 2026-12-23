@@ -9,7 +9,7 @@ export function useDownloadCodes() {
     return async (codes: string[]) => {
         if (!(await Sharing.isAvailableAsync())) {
             showToast({
-                message: 'Saving a file isn’t available on this device',
+                message: 'This phone can’t save files. Copy the codes instead.',
                 tone: 'loss',
             });
             return;
@@ -20,7 +20,7 @@ export function useDownloadCodes() {
             await file.write(codes.join('\n'));
             await Sharing.shareAsync(file.uri, { mimeType: 'text/plain' });
         } catch {
-            showToast({ message: 'Couldn’t save the file', tone: 'loss' });
+            showToast({ message: 'Couldn’t save the file. Try again.', tone: 'loss' });
         } finally {
             if (file.exists) {
                 file.delete();

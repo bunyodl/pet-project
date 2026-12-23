@@ -1,8 +1,7 @@
-import { toast } from 'sonner-native';
-
 import type { AfterFightCard } from '@/shared/api/mock/round-scoring/round-scoring';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { requireOnline } from '@/shared/lib/offline/require-online';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { lockCardError } from '../lib/lock-card-error';
 import { useAfterFightCard } from '../model/hooks/use-after-fight-card';
@@ -44,7 +43,9 @@ export function ScoreFightContent(props: ScoreFightContentProps) {
         if (!card || !requireOnline()) {
             return;
         }
-        lockCard.mutate(card, { onError: error => toast.error(lockCardError(error)) });
+        lockCard.mutate(card, {
+            onError: error => showToast({ message: lockCardError(error), tone: 'loss' }),
+        });
     }
 
     return (

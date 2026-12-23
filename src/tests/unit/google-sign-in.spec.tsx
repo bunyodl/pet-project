@@ -1,6 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { act } from '@testing-library/react-native';
-import { toast } from 'sonner-native';
 
 import { useGoogleSignIn } from '@/features/auth-google';
 import {
@@ -9,6 +8,7 @@ import {
 } from '@/features/auth-google/lib/google-id-token';
 
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
@@ -18,7 +18,7 @@ const mockLeave = jest.fn();
 jest.mock('@/entities/user/model/hooks/use-leave-auth-flow', () => ({
     useLeaveAuthFlow: () => mockLeave,
 }));
-jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
+jest.mock('@/shared/ui/show-toast', () => ({ showToast: jest.fn() }));
 
 const STUB_ID_TOKEN = 'stub-google-id-token';
 const SUCCESS = jsonFixture('user/auth-sign-in-social/constructed-success');
@@ -41,7 +41,7 @@ describe('Google sign-in', () => {
     afterEach(() => {
         setGoogleIdTokenProvider(null);
         mockLeave.mockClear();
-        jest.mocked(toast.error).mockClear();
+        jest.mocked(showToast).mockClear();
         for (const client of clients.splice(0)) {
             client.clear();
         }
@@ -71,14 +71,17 @@ describe('Google sign-in', () => {
 
         expect(api.calls).toHaveLength(0);
         expect(mockLeave).not.toHaveBeenCalled();
-        expect(toast.error).not.toHaveBeenCalled();
+        expect(showToast).not.toHaveBeenCalled();
     });
 
     it('posts nothing and says so when no provider is set', async () => {
         const { api } = await pressGoogle();
 
         expect(api.calls).toHaveLength(0);
-        expect(toast.error).toHaveBeenCalledWith("Sign in with Google isn't available yet.");
+        expect(showToast).toHaveBeenCalledWith({
+            message: "Sign in with Google isn't available yet.",
+            tone: 'loss',
+        });
         expect(mockLeave).not.toHaveBeenCalled();
     });
 });

@@ -29,7 +29,7 @@ export function reminderActions({ target, loadCurrent, save }: ReminderActionsPa
             fireAt: target.startsAt - option.offsetMs,
         });
         if (notificationId === null) {
-            showToast({ message: "Couldn't set the reminder", tone: 'loss' });
+            showToast({ message: "Couldn't set the reminder. Try again.", tone: 'loss' });
             return;
         }
         await cancelLocalNotification(current[target.slug]?.notificationId ?? null);

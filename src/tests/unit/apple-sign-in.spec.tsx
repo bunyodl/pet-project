@@ -1,11 +1,11 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { act } from '@testing-library/react-native';
-import { toast } from 'sonner-native';
 
 import { useAppleSignIn } from '@/features/auth-apple';
 import { requestAppleCredential } from '@/features/auth-apple/api/apple-native';
 
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
@@ -15,7 +15,7 @@ const mockLeave = jest.fn();
 jest.mock('@/entities/user/model/hooks/use-leave-auth-flow', () => ({
     useLeaveAuthFlow: () => mockLeave,
 }));
-jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
+jest.mock('@/shared/ui/show-toast', () => ({ showToast: jest.fn() }));
 jest.mock('@/features/auth-apple/api/apple-native', () => ({
     isAppleAvailable: () => Promise.resolve(true),
     requestAppleCredential: jest.fn(),
@@ -38,7 +38,7 @@ describe('Apple sign-in', () => {
     afterEach(() => {
         jest.mocked(requestAppleCredential).mockReset();
         mockLeave.mockClear();
-        jest.mocked(toast.error).mockClear();
+        jest.mocked(showToast).mockClear();
         for (const client of clients.splice(0)) {
             client.clear();
         }
@@ -80,7 +80,10 @@ describe('Apple sign-in', () => {
         const { api } = await pressApple();
 
         expect(api.calls).toHaveLength(0);
-        expect(toast.error).toHaveBeenCalledWith("We couldn't sign you in with Apple. Try again.");
+        expect(showToast).toHaveBeenCalledWith({
+            message: "We couldn't sign you in with Apple. Try again.",
+            tone: 'loss',
+        });
         expect(mockLeave).not.toHaveBeenCalled();
     });
 
@@ -90,7 +93,7 @@ describe('Apple sign-in', () => {
         const { api } = await pressApple();
 
         expect(api.calls).toHaveLength(0);
-        expect(toast.error).not.toHaveBeenCalled();
+        expect(showToast).not.toHaveBeenCalled();
         expect(mockLeave).not.toHaveBeenCalled();
     });
 });
