@@ -1,4 +1,5 @@
 import { env } from '@/shared/config/env';
+import { NEUTRAL_USER_AGENT, USER_AGENT_HEADER } from '@/shared/config/user-agent';
 import { readAuthResponse } from '@/shared/lib/session/auth-response';
 import type { AuthResult, CallOptions } from '@/shared/lib/session/auth-types';
 import { readSessionCookieChange } from '@/shared/lib/session/session-cookie';
@@ -24,6 +25,7 @@ export async function authRequest<T>(
 ): Promise<AuthResult<T>> {
     const method = options.method ?? 'GET';
     const headers = new Headers(options.headers);
+    headers.set(USER_AGENT_HEADER, NEUTRAL_USER_AGENT);
     const epoch = getSessionEpoch();
 
     const cookie = await getSessionCookie();

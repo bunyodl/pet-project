@@ -1,3 +1,4 @@
+import { NEUTRAL_USER_AGENT } from '@/shared/config/user-agent';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 
 import { mockApi } from '@/tests/mocks/mock-api';
@@ -48,6 +49,7 @@ describe('authClient', () => {
         expect(call?.headers.get('origin')).toBe(WEB_ORIGIN);
         expect(call?.headers.get('content-type')).toBe('application/json');
         expect(call?.headers.has('cookie')).toBe(false);
+        expect(call?.headers.get('user-agent')).toBe(NEUTRAL_USER_AGENT);
         expect(call?.init?.credentials).toBe('omit');
         expect(call?.body).toEqual({
             email: FAKE_USER.email,
@@ -102,6 +104,7 @@ describe('authClient', () => {
         const [call] = api.calls;
         expect(call?.headers.get('cookie')).toBe(FAKE_COOKIE);
         expect(call?.headers.has('origin')).toBe(false);
+        expect(call?.headers.get('user-agent')).toBe(NEUTRAL_USER_AGENT);
         expect(result.data).toEqual({
             user: FAKE_USER,
             session: { expiresAt: '2026-12-01T00:00:00.000Z' },

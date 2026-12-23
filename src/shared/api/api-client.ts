@@ -1,4 +1,5 @@
 import { env } from '@/shared/config/env';
+import { NEUTRAL_USER_AGENT, USER_AGENT_HEADER } from '@/shared/config/user-agent';
 import { reportError } from '@/shared/lib/error-reporter';
 import type { ApiError, DefaultParams, RequestConfig } from '@/shared/types/api-request.type';
 import type { APIErrorResponse } from '@/shared/types/api-response';
@@ -84,6 +85,8 @@ function buildHeaders(init: RequestInit, method: string | undefined): Headers {
             headers.set(key, value);
         });
     }
+
+    headers.set(USER_AGENT_HEADER, NEUTRAL_USER_AGENT);
 
     return headers;
 }

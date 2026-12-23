@@ -63,7 +63,7 @@ describe('DeleteAccountButton', () => {
         await fireEvent.press(confirmButton() as never);
         await fireEvent.press(confirmButton() as never);
 
-        await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(routes.welcome));
+        await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(routes.intro1));
         expect(api.callsTo('POST', '/auth/delete-user')).toHaveLength(1);
     });
 
