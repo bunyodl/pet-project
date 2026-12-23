@@ -1,5 +1,6 @@
 export { WRAPPED_SLIDES } from './config/slide-registry';
 export { WRAPPED_COPY } from './config/wrapped-copy';
+export { WRAPPED_INVITE_FROM_STORY } from './config/wrapped-invite';
 export {
     WRAPPED_SHARE_BACKGROUNDS,
     WRAPPED_SHARE_STATS,
