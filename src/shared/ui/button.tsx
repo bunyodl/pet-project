@@ -102,14 +102,7 @@ const buttonTextVariants = cva('shrink font-medium', {
 });
 
 // Touch area 44pt on phones: the visible heights are 32 to 56.
-const HIT_SLOP = {
-    default: 0,
-    cta: 0,
-    sm: 6,
-    lg: 2,
-    xl: 0,
-    '2xl': 0,
-} as const;
+const HIT_SLOP = { default: 0, cta: 0, sm: 6, lg: 2, xl: 0, '2xl': 0 } as const;
 
 type ButtonProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> &
     Omit<VariantProps<typeof buttonVariants>, 'disabled'> & {
