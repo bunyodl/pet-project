@@ -1,8 +1,9 @@
 import * as SecureStore from 'expo-secure-store';
 
-import { THIS_DEVICE_ONLY } from './secure-store-options';
-
 const STORE_KEY = 'greyball.session-cookie';
+const THIS_DEVICE_ONLY: SecureStore.SecureStoreOptions = {
+    keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+};
 
 let current: string | null | undefined;
 let queue: Promise<unknown> = Promise.resolve();

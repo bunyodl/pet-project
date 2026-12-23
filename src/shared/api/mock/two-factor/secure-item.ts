@@ -1,7 +1,8 @@
 import * as SecureStore from 'expo-secure-store';
 
-import { THIS_DEVICE_ONLY } from '@/shared/lib/session/secure-store-options';
-
+const THIS_DEVICE_ONLY: SecureStore.SecureStoreOptions = {
+    keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+};
 const inMemory = new Map<string, string>();
 
 export async function readSecureItem(key: string): Promise<string | null> {
