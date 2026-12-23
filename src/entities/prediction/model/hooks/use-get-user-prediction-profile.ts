@@ -9,10 +9,12 @@ const LOAD_FAILED_MESSAGE = "We couldn't load your profile. Try again in a momen
 
 interface UseGetUserPredictionProfileOptions {
     enabled?: boolean;
+    silentError?: boolean;
 }
 
 export function useGetUserPredictionProfile({
     enabled = true,
+    silentError = false,
 }: UseGetUserPredictionProfileOptions = {}) {
     const { data: currentUser } = useGetCurrentUser();
 
@@ -20,6 +22,6 @@ export function useGetUserPredictionProfile({
         queryKey: predictionQueryKeys.profile(),
         queryFn: getUserPredictionProfile,
         enabled: enabled && Boolean(currentUser),
-        meta: { errorToast: LOAD_FAILED_MESSAGE },
+        meta: silentError ? undefined : { errorToast: LOAD_FAILED_MESSAGE },
     });
 }
