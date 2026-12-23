@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 
@@ -10,7 +11,9 @@ import { SavedEventsTab } from './saved-events-tab';
 import { SavedHeader } from './saved-header';
 
 export function SavedView() {
-    const [tab, setTab] = useState<SavedTab>('events');
+    const tabs = SAVED_TABS.filter(option => isFeatureEnabled(option.flag));
+    const [picked, setPicked] = useState<SavedTab | undefined>();
+    const tab = (tabs.find(option => option.value === picked) ?? tabs[0])?.value;
 
     return (
         <ScreenEnter>
@@ -20,15 +23,12 @@ export function SavedView() {
                     <Tabs
                         variant="track"
                         value={tab}
-                        onValueChange={next => {
-                            const picked = SAVED_TABS.find(option => option.value === next);
-                            if (picked) {
-                                setTab(picked.value);
-                            }
-                        }}
+                        onValueChange={next =>
+                            setPicked(tabs.find(option => option.value === next)?.value)
+                        }
                     >
                         <TabsList aria-label="Saved type">
-                            {SAVED_TABS.map(option => (
+                            {tabs.map(option => (
                                 <TabsTrigger
                                     key={option.value}
                                     value={option.value}
