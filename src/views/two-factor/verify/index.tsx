@@ -1,4 +1,4 @@
-import { Clipboard } from 'lucide-react-native';
+import { Copy } from 'lucide-react-native';
 import { useState } from 'react';
 
 import { usePasteCode } from '@/views/two-factor/verify/model/hooks/use-paste-code';
@@ -48,7 +48,7 @@ export function TwoFactorVerify() {
             />
             <PillAction
                 label="Paste Code"
-                icon={Clipboard}
+                icon={Copy}
                 className="self-start px-3.5"
                 onPress={paste}
             />

@@ -52,11 +52,15 @@ export function WrappedSummaryCard({ year, user }: WrappedStory) {
             </View>
             <View className="flex-row flex-wrap gap-y-3">
                 {stats.map(stat => (
-                    <View key={stat.label} className="w-1/3 gap-0.5 pr-3">
-                        <Text numberOfLines={1} className="font-display text-number-cell">
+                    <View key={stat.label} className="w-1/3 gap-0.5">
+                        <Text
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            className="font-display text-number-cell"
+                        >
                             {stat.value}
                         </Text>
-                        <Text className="text-micro text-on-dark/72">{stat.label}</Text>
+                        <Text className="text-micro text-on-dark/72 pr-3">{stat.label}</Text>
                     </View>
                 ))}
                 <WrappedTierMedal

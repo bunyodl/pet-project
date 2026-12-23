@@ -16,7 +16,7 @@ export function CodesPanel({ codes }: CodesPanelProps) {
                     key={code}
                     selectable
                     style={MONO_BOLD}
-                    className="text-body w-1/2 py-2.5 text-center font-mono tracking-[1px]"
+                    className="text-body w-1/2 py-2.5 text-center font-mono font-bold tracking-[1px]"
                 >
                     {code}
                 </Text>

@@ -4,6 +4,7 @@ import { buildHeaderStatus } from './build-header-status';
 interface ScorecardResult {
     decision: string;
     winner: 'left' | 'right' | null;
+    judged: boolean;
 }
 
 function winnerSide({ fight }: FightScreenData): ScorecardResult['winner'] {
@@ -18,5 +19,9 @@ export function toScorecardResult(data: FightScreenData): ScorecardResult | unde
         return undefined;
     }
     const status = buildHeaderStatus(data);
-    return { decision: status?.text ?? '', winner: winnerSide(data) };
+    return {
+        decision: status?.text ?? '',
+        winner: winnerSide(data),
+        judged: data.fight.result === 'Decision',
+    };
 }

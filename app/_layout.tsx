@@ -26,7 +26,7 @@ markStartup('jsStart');
 
 export default function RootLayout() {
     return (
-        <>
+        <FaceIdLock>
             <AppProviders>
                 <RootStack />
                 <StatusBar style="dark" />
@@ -34,7 +34,6 @@ export default function RootLayout() {
                 <ScreenViewTracker />
                 <PushHost />
             </AppProviders>
-            <FaceIdLock />
-        </>
+        </FaceIdLock>
     );
 }
