@@ -1,20 +1,25 @@
 import type { Control } from 'react-hook-form';
 import { View } from 'react-native';
 
-import { FormField } from '@/shared/ui/form';
+import { FormField, toTextInputProps } from '@/shared/ui/form';
 import { TextField } from '@/shared/ui/text-field';
 
 import type { SignUpFormData } from '../model/schemas/sign-up-form.schema';
 import { EmailTakenLink } from './email-taken-link';
-import { toFieldProps } from './to-field-props';
 
 interface SignUpEmailFieldProps {
     control: Control<SignUpFormData>;
     emailTaken: boolean;
     redirectTo: string;
+    onSubmitEditing: () => void;
 }
 
-export function SignUpEmailField({ control, emailTaken, redirectTo }: SignUpEmailFieldProps) {
+export function SignUpEmailField({
+    control,
+    emailTaken,
+    redirectTo,
+    onSubmitEditing,
+}: SignUpEmailFieldProps) {
     return (
         <FormField
             control={control}
@@ -28,8 +33,11 @@ export function SignUpEmailField({ control, emailTaken, redirectTo }: SignUpEmai
                         keyboardType="email-address"
                         autoCapitalize="none"
                         autoCorrect={false}
+                        returnKeyType="next"
+                        submitBehavior="submit"
+                        onSubmitEditing={onSubmitEditing}
                         error={fieldState.error?.message}
-                        {...toFieldProps(field)}
+                        {...toTextInputProps(field)}
                     />
                     {emailTaken ? <EmailTakenLink redirectTo={redirectTo} /> : null}
                 </View>

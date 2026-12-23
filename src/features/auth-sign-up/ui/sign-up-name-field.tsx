@@ -1,12 +1,16 @@
 import type { Control } from 'react-hook-form';
 
-import { FormField } from '@/shared/ui/form';
+import { FormField, toTextInputProps } from '@/shared/ui/form';
 import { TextField } from '@/shared/ui/text-field';
 
 import type { SignUpFormData } from '../model/schemas/sign-up-form.schema';
-import { toFieldProps } from './to-field-props';
 
-export function SignUpNameField({ control }: { control: Control<SignUpFormData> }) {
+interface SignUpNameFieldProps {
+    control: Control<SignUpFormData>;
+    onSubmitEditing: () => void;
+}
+
+export function SignUpNameField({ control, onSubmitEditing }: SignUpNameFieldProps) {
     return (
         <FormField
             control={control}
@@ -17,8 +21,11 @@ export function SignUpNameField({ control }: { control: Control<SignUpFormData> 
                     autoComplete="name"
                     textContentType="name"
                     autoCapitalize="words"
+                    returnKeyType="next"
+                    submitBehavior="submit"
+                    onSubmitEditing={onSubmitEditing}
                     error={fieldState.error?.message}
-                    {...toFieldProps(field)}
+                    {...toTextInputProps(field)}
                 />
             )}
         />

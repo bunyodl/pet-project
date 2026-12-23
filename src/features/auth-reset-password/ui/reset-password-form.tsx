@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { View } from 'react-native';
+import { type ComponentRef, useRef, useState } from 'react';
+import { type TextInput, View } from 'react-native';
 
 import { usePasswordValidation } from '@/shared/hooks/use-password-validation';
 import { requireOnline } from '@/shared/lib/offline/require-online';
@@ -24,6 +24,7 @@ export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
     const [password, setPassword] = useState('');
     const [confirm, setConfirm] = useState('');
     const [attempted, setAttempted] = useState(false);
+    const confirmRef = useRef<ComponentRef<typeof TextInput>>(null);
 
     const { results, allRulesValid } = usePasswordValidation(password);
     const missing = results
@@ -51,8 +52,10 @@ export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
                     attempted={attempted}
                     allRulesValid={allRulesValid}
                     missing={missing}
+                    onSubmitEditing={() => confirmRef.current?.focus()}
                 />
                 <TextField
+                    ref={confirmRef}
                     label="Confirm new password"
                     password
                     value={confirm}

@@ -1,13 +1,12 @@
 import { Send } from 'lucide-react-native';
 import { View } from 'react-native';
 
+import { TILE_CORNERS } from '@/shared/config/tile-corners';
 import { openMailApp } from '@/shared/lib/open-mail-app';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
-
-const TILE_CORNERS = 'rounded-tl-[24px] rounded-tr-[8px] rounded-br-[24px] rounded-bl-[8px]';
 
 interface LinkSentProps {
     email: string;
