@@ -20,7 +20,7 @@ export function StreakChip({ current, best }: StreakChipProps) {
                 <Icon as={Flame} className="text-chart-1 size-3.5" strokeWidth={2.2} />
             )}
             <Text className="text-caption text-ink font-semibold">
-                {`${String(current)} win streak · Best ${String(best)}`}
+                {`${current > 0 ? `${String(current)} win streak` : 'No streak'} · Best ${String(best)}`}
             </Text>
         </View>
     );
