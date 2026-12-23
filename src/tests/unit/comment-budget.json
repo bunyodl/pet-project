@@ -11,7 +11,6 @@
     "src/entities/user/model/hooks/use-session-guards.ts": 1,
     "src/features/auth-sign-out/ui/sign-out-button.tsx": 1,
     "src/features/profile-settings/api/upload-avatar.api.ts": 1,
-    "src/features/profile-settings/lib/exists.ts": 1,
     "src/features/profile-settings/lib/prepare-avatar.ts": 1,
     "src/shared/api/api-client.ts": 2,
     "src/shared/api/authenticated-api-client.ts": 1,

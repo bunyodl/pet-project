@@ -1,10 +1,11 @@
 import { type Href, Link } from 'expo-router';
+import { WifiOff } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { showNeedsConnection } from '@/views/settings-security/lib/show-needs-connection';
-
 import { cn } from '@/shared/lib/class-names/cn';
+import { showNeedsConnection } from '@/shared/lib/offline/show-needs-connection';
+import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
 interface SecurityRowProps {
@@ -46,7 +47,14 @@ export function SecurityRow({
                     </Text>
                 ) : null}
             </View>
-            {offline ? <Text className="text-body-sm text-text-disabled">Offline</Text> : trailing}
+            {offline ? (
+                <View className="flex-row items-center gap-1">
+                    <Icon as={WifiOff} className="text-text-muted size-3.5" />
+                    <Text className="text-caption text-text-muted">Offline</Text>
+                </View>
+            ) : (
+                trailing
+            )}
         </View>
     );
 

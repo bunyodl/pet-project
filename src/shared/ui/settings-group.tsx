@@ -43,7 +43,7 @@ interface SettingsRowProps {
 function SettingsRow({ label, value, trailing, href, onPress, offline = false }: SettingsRowProps) {
     const pressable = offline || href !== undefined || onPress !== undefined;
     const content = (
-        <View className="min-h-14 flex-row items-center gap-3 px-4 py-2.5">
+        <View className="min-h-13.75 flex-row items-center gap-3 px-4 py-2.5">
             <Text
                 className={cn('text-body-lg flex-1', offline ? 'text-text-disabled' : 'text-ink')}
             >

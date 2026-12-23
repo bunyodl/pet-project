@@ -44,7 +44,14 @@ export function NotificationCard({
                     </Text>
                     <Text className="text-on-dark/60 text-xs leading-[1.21]">now</Text>
                 </View>
-                <Text className="text-on-dark/78 text-[13px] leading-[1.21]">{detail}</Text>
+                <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.9}
+                    className="text-on-dark/78 text-[13px] leading-[1.21]"
+                >
+                    {detail}
+                </Text>
             </View>
         </Animated.View>
     );

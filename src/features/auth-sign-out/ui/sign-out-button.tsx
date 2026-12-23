@@ -29,22 +29,22 @@ export function SignOutButton() {
             .catch((error: Error) => showToast({ message: error.message, tone: 'loss' }));
     };
 
-    if (!online) {
-        return <OfflineDisabledButton label="Sign Out" />;
-    }
-
     return (
         <>
-            <Button
-                variant="outline"
-                shape="default"
-                loading={isPending}
-                className="w-full rounded-lg"
-                textClassName="font-medium"
-                onPress={() => setOpen(true)}
-            >
-                Sign Out
-            </Button>
+            {online ? (
+                <Button
+                    variant="outline"
+                    shape="default"
+                    loading={isPending}
+                    className="w-full rounded-lg"
+                    textClassName="font-medium"
+                    onPress={() => setOpen(true)}
+                >
+                    Sign Out
+                </Button>
+            ) : (
+                <OfflineDisabledButton label="Sign Out" />
+            )}
             <SignOutDialog open={open} onOpenChange={setOpen} onConfirm={signOut} />
         </>
     );

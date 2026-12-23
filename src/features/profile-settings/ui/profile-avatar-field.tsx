@@ -1,9 +1,9 @@
 import { useFormContext, useWatch } from 'react-hook-form';
 
+import { showNeedsConnection } from '@/shared/lib/offline/show-needs-connection';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
-import { showNeedsConnection } from '../lib/show-needs-connection';
 import { useAvatarCropSession } from '../model/hooks/use-avatar-crop-session';
 import type { ProfileSettingsFormData } from '../model/schemas/profile-settings.schema';
 import { AvatarPicker } from './avatar-picker';
