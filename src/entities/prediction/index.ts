@@ -3,6 +3,7 @@ export type { PredictedMethod } from './config/predicted-methods';
 export { PREDICTION_TIER_CONFIG } from './config/prediction-tier';
 export { formatAccuracy } from './lib/format-accuracy';
 export { getPredictionLockDate } from './lib/prediction-lock/get-prediction-lock-date';
+export { isPickingClosed } from './lib/prediction-lock/is-picking-closed';
 export { isPredictionsLocked } from './lib/prediction-lock/is-predictions-locked';
 export { PREDICTION_PROFILE_DEFAULTS } from './lib/prediction-profile-defaults';
 export {

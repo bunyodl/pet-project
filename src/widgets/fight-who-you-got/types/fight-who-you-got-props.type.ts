@@ -12,6 +12,7 @@ export interface FightWhoYouGotProps {
     splitStatus: FightSplitStatus;
     onRetrySplit: () => void;
     lockAt: number | null;
+    locked: boolean;
     now: number;
     canPredict: boolean;
     onPredict?: () => void;
