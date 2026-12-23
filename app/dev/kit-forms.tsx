@@ -29,7 +29,6 @@ function TextFields() {
     const [email, setEmail] = useState('alex@example.com');
     const [password, setPassword] = useState('hunter22');
     const [wrong, setWrong] = useState('alex@');
-    const [shown, setShown] = useState(false);
 
     return (
         <View className="gap-4">
@@ -61,18 +60,7 @@ function TextFields() {
                         Forgot password?
                     </Text>
                 }
-                trailing={
-                    <Button
-                        variant="ghost"
-                        shape="default"
-                        className="h-11 px-3"
-                        textClassName="text-body-sm text-primary-text font-medium"
-                        onPress={() => setShown(value => !value)}
-                    >
-                        {shown ? 'Hide' : 'Show'}
-                    </Button>
-                }
-                secureTextEntry={!shown}
+                password
                 value={password}
                 onChangeText={setPassword}
             />
@@ -166,7 +154,7 @@ function Checks() {
                     <Text>
                         I agree to the{' '}
                         <Text role="link" className="text-primary-text" onPress={() => {}}>
-                            Terms of Service
+                            Terms of Use
                         </Text>
                     </Text>
                 }

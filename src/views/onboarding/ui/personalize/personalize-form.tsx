@@ -6,7 +6,6 @@ import { useFinishPersonalize } from '@/views/onboarding/model/hooks/use-finish-
 import { ContinueBar } from '@/views/onboarding/ui/personalize/continue-bar';
 import { FightersSection } from '@/views/onboarding/ui/personalize/fighters-section';
 import { OrganizationsSection } from '@/views/onboarding/ui/personalize/organizations-section';
-import { PersonalizeHeader } from '@/views/onboarding/ui/personalize/personalize-header';
 import { PersonalizeIntro } from '@/views/onboarding/ui/personalize/personalize-intro';
 import { SportsSection } from '@/views/onboarding/ui/personalize/sports-section';
 
@@ -23,7 +22,6 @@ export function PersonalizeForm({ options, initial }: PersonalizeFormProps) {
 
     return (
         <View className="flex-1">
-            <PersonalizeHeader />
             <ScrollView contentContainerClassName="gap-7 px-4 pt-1 pb-6">
                 <PersonalizeIntro />
                 <SportsSection

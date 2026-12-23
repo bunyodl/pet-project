@@ -11,6 +11,7 @@ export interface SwitchRowConfig {
 export interface SwitchGroupConfig {
     title: string;
     rows: SwitchRowConfig[];
+    signedInOnly?: boolean;
 }
 
 export const GENERAL_GROUP: SwitchGroupConfig = {
@@ -62,6 +63,7 @@ export const OTHER_GROUPS: SwitchGroupConfig[] = [
     },
     {
         title: 'Email',
+        signedInOnly: true,
         rows: [
             {
                 key: 'weeklyDigestEmail',

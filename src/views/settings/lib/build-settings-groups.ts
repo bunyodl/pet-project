@@ -8,6 +8,7 @@ import { openLink } from '@/shared/lib/open-link';
 const SUPPORT_URL = 'mailto:support@greyball.com';
 const PRIVACY_URL = 'https://greyball.com/privacy-policy';
 const TERMS_URL = 'https://greyball.com/privacy-policy-and-terms';
+const ABOUT_URL = 'https://greyball.com/about-us';
 
 export interface SettingsRowConfig {
     key: string;
@@ -41,106 +42,101 @@ function visible(rows: RowDraft[]): SettingsRowConfig[] {
         .map(({ flags: _flags, ...row }) => row);
 }
 
-export function buildSettingsGroups(input: BuildInput): SettingsGroupConfig[] {
+function accountRows(input: BuildInput): RowDraft[] {
+    if (!input.signedIn) {
+        return [];
+    }
     const offline = !input.online;
     const onPress = offline ? input.onNeedsConnection : undefined;
+    return [
+        {
+            key: 'edit-profile',
+            label: 'Edit Profile',
+            value: input.userName,
+            href: routes.editProfile,
+            offline,
+            onPress,
+        },
+        {
+            key: 'security',
+            label: 'Security',
+            value: 'Email, password, two-factor',
+            href: routes.settings.security,
+            flags: ['securitySettings'],
+            offline,
+            onPress,
+        },
+    ];
+}
+
+function signedInPreferenceRows(signedIn: boolean): RowDraft[] {
+    if (!signedIn) {
+        return [];
+    }
+    return [
+        {
+            key: 'predictions',
+            label: 'Predictions',
+            href: routes.settings.predictions,
+            flags: ['predictionSettings'],
+        },
+    ];
+}
+
+function preferenceRows(input: BuildInput): RowDraft[] {
+    return [
+        {
+            key: 'notifications',
+            label: 'Notifications',
+            value: input.notificationsValue,
+            href: routes.settings.notifications,
+            flags: ['pushNotifications'],
+        },
+        ...signedInPreferenceRows(input.signedIn),
+        {
+            key: 'favorites',
+            label: 'Favorite Sports & Fighters',
+            href: { pathname: routes.personalize, params: { from: 'settings' } },
+            flags: ['personalize', 'onboarding'],
+        },
+        {
+            key: 'language',
+            label: 'Language',
+            value: 'English',
+            href: routes.settings.language,
+        },
+        {
+            key: 'units',
+            label: 'Units',
+            value: input.unitsValue,
+            href: routes.settings.units,
+        },
+        {
+            key: 'offline-data',
+            label: 'Offline Data',
+            value: input.offlineDataValue,
+            href: routes.settings.offlineData,
+        },
+    ];
+}
+
+const SUPPORT_LINKS = [
+    { key: 'help', label: 'Help & Support', url: SUPPORT_URL },
+    { key: 'privacy', label: 'Privacy Policy', url: PRIVACY_URL },
+    { key: 'terms', label: 'Terms of Use', url: TERMS_URL },
+    { key: 'about', label: 'About Greyball', url: ABOUT_URL },
+];
+
+const SUPPORT_ROWS: RowDraft[] = SUPPORT_LINKS.map(({ url, ...row }) => ({
+    ...row,
+    onPress: () => void openLink(url),
+}));
+
+export function buildSettingsGroups(input: BuildInput): SettingsGroupConfig[] {
     const groups: SettingsGroupConfig[] = [
-        {
-            title: 'Account',
-            rows: input.signedIn
-                ? visible([
-                      {
-                          key: 'edit-profile',
-                          label: 'Edit Profile',
-                          value: input.userName,
-                          href: routes.editProfile,
-                          offline,
-                          onPress,
-                      },
-                      {
-                          key: 'security',
-                          label: 'Security',
-                          value: 'Email, password, two-factor',
-                          href: routes.settings.security,
-                          flags: ['securitySettings'],
-                          offline,
-                          onPress,
-                      },
-                  ])
-                : [],
-        },
-        {
-            title: 'Preferences',
-            rows: visible([
-                {
-                    key: 'notifications',
-                    label: 'Notifications',
-                    value: input.notificationsValue,
-                    href: routes.settings.notifications,
-                    flags: ['pushNotifications'],
-                },
-                ...(input.signedIn
-                    ? [
-                          {
-                              key: 'predictions',
-                              label: 'Predictions',
-                              href: routes.settings.predictions,
-                              flags: ['predictionSettings'],
-                          } satisfies RowDraft,
-                      ]
-                    : []),
-                {
-                    key: 'favorites',
-                    label: 'Favorite Sports & Fighters',
-                    href: routes.personalize,
-                    flags: ['personalize', 'onboarding'],
-                },
-                {
-                    key: 'language',
-                    label: 'Language',
-                    value: 'English',
-                    href: routes.settings.language,
-                },
-                {
-                    key: 'units',
-                    label: 'Units',
-                    value: input.unitsValue,
-                    href: routes.settings.units,
-                },
-                {
-                    key: 'offline-data',
-                    label: 'Offline Data',
-                    value: input.offlineDataValue,
-                    href: routes.settings.offlineData,
-                },
-            ]),
-        },
-        {
-            title: 'Support & Legal',
-            rows: visible([
-                {
-                    key: 'help',
-                    label: 'Help & Support',
-                    onPress: () => void openLink(SUPPORT_URL),
-                },
-                {
-                    key: 'privacy',
-                    label: 'Privacy Policy',
-                    onPress: () => void openLink(PRIVACY_URL),
-                },
-                {
-                    key: 'terms',
-                    label: 'Terms of Use',
-                    onPress: () => void openLink(TERMS_URL),
-                },
-                {
-                    key: 'about',
-                    label: 'About Greyball',
-                    href: routes.intro1,
-                    flags: ['onboarding'],
-                },
-            ]),
-        },
+        { title: 'Account', rows: visible(accountRows(input)) },
+        { title: 'Preferences', rows: visible(preferenceRows(input)) },
+        { title: 'Support & Legal', rows: visible(SUPPORT_ROWS) },
     ];
     return groups.filter(group => group.rows.length > 0);
 }
