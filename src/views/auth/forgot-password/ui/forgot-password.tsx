@@ -1,26 +1,14 @@
-import { useRouter } from 'expo-router';
-import { ArrowLeft } from 'lucide-react-native';
-import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AuthBackHeader } from '@/widgets/auth-back-header';
 
 import { ForgotPasswordFlow } from '@/features/auth-forgot-password';
 
 import { routes } from '@/shared/config/routes';
-import { IconButton } from '@/shared/ui/icon-button';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
-const HEADER_TOP = 56;
-
 export function ForgotPasswordPage() {
-    const router = useRouter();
-    const insets = useSafeAreaInsets();
-    const back = () => (router.canGoBack() ? router.back() : router.replace(routes.signIn()));
-
     return (
         <ScreenEnter>
-            <View className="px-4" style={{ paddingTop: Math.max(insets.top, HEADER_TOP) }}>
-                <IconButton icon={ArrowLeft} label="Back to sign in" onPress={back} />
-            </View>
+            <AuthBackHeader label="Back to sign in" fallbackHref={routes.signIn()} />
             <ForgotPasswordFlow />
         </ScreenEnter>
     );

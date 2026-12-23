@@ -1,8 +1,7 @@
 import { View } from 'react-native';
 
+import { TILE_CORNERS } from '@/shared/config/tile-corners';
 import { Skeleton } from '@/shared/ui/skeleton';
-
-import { TILE_CORNERS } from '../config/tile-corners';
 
 export function VerifyingSkeleton() {
     return (
