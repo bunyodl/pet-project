@@ -11,6 +11,7 @@ import { PushDeniedBanner } from '@/features/notification-settings/ui/push-denie
 import { RemindLeadPicker } from '@/features/notification-settings/ui/remind-lead-picker';
 
 import type { NotificationSettings } from '@/shared/api/mock/notification-settings/notification-settings';
+import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 interface NotificationSettingsFormProps {
     settings: NotificationSettings;
@@ -19,6 +20,8 @@ interface NotificationSettingsFormProps {
 export function NotificationSettingsForm({ settings }: NotificationSettingsFormProps) {
     const { mutate } = useUpdateNotificationSettings();
     const { denied, change } = usePushSwitch(push => mutate({ push }));
+    const { data: user } = useGetCurrentUser();
+    const groups = OTHER_GROUPS.filter(group => !group.signedInOnly || Boolean(user));
 
     return (
         <View className="gap-6">
@@ -29,7 +32,7 @@ export function NotificationSettingsForm({ settings }: NotificationSettingsFormP
                 onChange={patch => change(patch.push === true)}
             />
             {denied ? <PushDeniedBanner /> : null}
-            {OTHER_GROUPS.map(group => (
+            {groups.map(group => (
                 <NotificationSwitchGroup
                     key={group.title}
                     group={group}

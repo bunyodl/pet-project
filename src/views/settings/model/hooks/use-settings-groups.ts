@@ -17,6 +17,13 @@ function showNeedsConnection() {
     showToast({ message: NEEDS_CONNECTION_MESSAGE, icon: WifiOff });
 }
 
+function pushValue(push: boolean | undefined): string | undefined {
+    if (push === undefined) {
+        return undefined;
+    }
+    return push ? 'On' : 'Off';
+}
+
 export function useSettingsGroups() {
     const { data: user } = useGetCurrentUser();
     const { data: notifications } = useNotificationSettings();
@@ -24,13 +31,11 @@ export function useSettingsGroups() {
     const unitPreference = useUnitPreference();
     const { data: offlineSize } = useOfflineDataSize();
 
-    const notificationsValue = notifications ? (notifications.push ? 'On' : 'Off') : undefined;
-
     return buildSettingsGroups({
         signedIn: Boolean(user),
         online,
         userName: user?.name,
-        notificationsValue,
+        notificationsValue: pushValue(notifications?.push),
         unitsValue: UNIT_PREFERENCE_NAMES[unitPreference],
         offlineDataValue: offlineSize ? formatMegabytes(offlineSize.totalBytes) : undefined,
         onNeedsConnection: showNeedsConnection,

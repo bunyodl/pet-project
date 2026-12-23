@@ -51,6 +51,9 @@ export function OpenAppStep({ otpauthUri }: OpenAppStepProps) {
                 <Icon as={ExternalLink} />
                 Open Authenticator App
             </Button>
+            <Text className="text-caption text-text-muted text-center">
+                Opens your phone’s default code app. Or copy the setup key.
+            </Text>
             {missing ? (
                 <Banner message="No authenticator found. Install one or use the QR code or setup key." />
             ) : null}
