@@ -1,9 +1,8 @@
 import { formatCountdown, getScoringRules } from '@/features/score-round';
 
-import { getRoundScoringPhase } from '@/shared/api/mock/round-scoring/round-scoring-phase';
-import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
 import { useFeature } from '@/shared/hooks/use-feature';
 import { useNow } from '@/shared/hooks/use-now';
+import { getRoundScoringPhase } from '@/shared/lib/fight/get-round-scoring-phase';
 
 import { CLOCK_STEP_MS } from '../config/live-banner';
 import { useLiveRound } from '../model/hooks/use-live-round';
@@ -23,10 +22,7 @@ export function FightLiveBanner({
     const scoring = useFeature('roundScoringLive');
     const now = useNow(CLOCK_STEP_MS);
     const request = { fightId, roundCount: roundCount ?? 0 };
-    const phase =
-        getFeatureSource('liveRounds') === 'mock'
-            ? getRoundScoringPhase({ ...request, startsAt, eventFinished, forcePhase, now })
-            : 'before';
+    const phase = getRoundScoringPhase({ startsAt, eventFinished, forcePhase, now });
     const { data } = useLiveRound({ ...request, phase });
 
     if (!scoring.enabled || getScoringRules(discipline) !== 'rounds') {
