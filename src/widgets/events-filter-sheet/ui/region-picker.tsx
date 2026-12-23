@@ -4,7 +4,7 @@ import { useGetRegions } from '@/entities/region';
 
 import { OptionCard, OptionCardGroup } from '@/shared/ui/option-card';
 
-import { ANY_CITY, REGION_LIST_MAX_HEIGHT } from '../config/filter-sheet-config';
+import { ANY_REGION, REGION_LIST_MAX_HEIGHT } from '../config/filter-sheet-config';
 
 interface RegionPickerProps {
     value: number | null;
@@ -18,7 +18,7 @@ export function RegionPicker({ value, onSelect }: RegionPickerProps) {
         <ScrollView style={{ maxHeight: REGION_LIST_MAX_HEIGHT }}>
             <OptionCardGroup aria-label="Location">
                 <OptionCard
-                    title={ANY_CITY}
+                    title={ANY_REGION}
                     selected={value === null}
                     onSelect={() => onSelect(null)}
                 />
