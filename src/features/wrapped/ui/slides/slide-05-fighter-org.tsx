@@ -24,7 +24,7 @@ export function SlideFighterOrg({ year }: WrappedSlideProps) {
             <WrappedEntrance kind="pop" delay={0.3} className="flex-row items-center gap-4">
                 <WrappedFace initials={pick.fighter.initials} />
                 <View className="min-w-0 flex-1 gap-0.5">
-                    <Text className="text-title text-on-dark leading-[1.1] font-bold tracking-normal">
+                    <Text className="text-title text-on-dark leading-[1.1] font-extrabold tracking-normal">
                         {pick.fighter.name}
                     </Text>
                     <Text className="text-body text-on-dark-muted">
