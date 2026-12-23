@@ -2,7 +2,7 @@ import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { useInfiniteEntityQuery } from '@/shared/hooks/use-infinite-entity-query';
 
 import { getUserPicks } from '../../api/get-user-picks.api';
-import type { UserPicksStatus } from '../../config/picks-tabs.config';
+import type { UserPicksStatus } from '../../config/picks-tabs';
 import type { UserPicksEvent } from '../../types/user-picks-event.type';
 import { predictionQueryKeys } from '../query-keys';
 

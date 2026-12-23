@@ -1,4 +1,4 @@
-import type { UserPicksStatus } from '../../config/picks-tabs.config';
+import type { UserPicksStatus } from '../../config/picks-tabs';
 import type { UserPicksEvent } from '../../types/user-picks-event.type';
 
 export interface GetUserPicksQuery {

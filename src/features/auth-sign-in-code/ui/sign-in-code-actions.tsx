@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
+import { SUPPORT_URL } from '@/shared/config/site-links';
 import { openLink } from '@/shared/lib/open-link';
 
-import { SUPPORT_URL } from '../config/sign-in-code-copy';
 import { FooterLink } from './footer-link';
 import { VerifyButton } from './verify-button';
 
