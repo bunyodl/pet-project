@@ -23,6 +23,11 @@ export function FansVsJudgesLoaded({ summary }: { summary: FightSummary }) {
     const { data, isError, refetch } = useFansVsJudges(request);
     const userCard = useUserFightCard(request);
     const onBack = useBackToFight(request.fightId);
+    const fallback = isError ? (
+        <LoadErrorBanner offline={false} onRetry={() => void refetch()} />
+    ) : (
+        <ViewSkeleton />
+    );
 
     return (
         <ScreenEnter>
@@ -35,10 +40,8 @@ export function FansVsJudgesLoaded({ summary }: { summary: FightSummary }) {
                 <ViewTabs value={view} onChange={setView} />
                 {data ? (
                     <ViewBody view={view} data={data} summary={summary} userCard={userCard} />
-                ) : isError ? (
-                    <LoadErrorBanner offline={false} onRetry={() => void refetch()} />
                 ) : (
-                    <ViewSkeleton />
+                    fallback
                 )}
                 <ShareMyCardButton fightId={request.fightId} className="mt-4.5" />
             </ScrollView>

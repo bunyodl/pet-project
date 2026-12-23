@@ -85,6 +85,17 @@ export const RING = {
 
 export const RING_TURN = [{ rotate: '-90deg' }];
 
+export const RING_DRAW = {
+    animationName: {
+        from: { strokeDashoffset: RING.circumference },
+        to: { strokeDashoffset: 0 },
+    },
+    animationDuration: RING.drawMs,
+    animationDelay: RING.delayMs,
+    animationTimingFunction: 'ease-out',
+    animationFillMode: 'both',
+} as const;
+
 export const COUNT_IN = {
     animationName: {
         '0%': { opacity: 0, transform: [{ translateY: 30 }] },

@@ -9,25 +9,26 @@ import { SettingsGroup } from '@/shared/ui/settings-group';
 
 export function ConnectedAccountsGroup() {
     const { data: accounts, isError, refetch } = useConnectedAccounts();
+    const placeholder = isError ? (
+        <SectionError message={ACCOUNTS_FAILED_MESSAGE} onRetry={() => void refetch()} />
+    ) : (
+        <SkeletonRow />
+    );
 
     return (
         <SettingsGroup title="Connected Accounts">
-            {accounts ? (
-                accounts.map(account => (
-                    <SecurityRow
-                        key={account.id}
-                        label={account.name}
-                        description={
-                            account.signedUpWith ? `Signed up with ${account.name}` : undefined
-                        }
-                        trailing={<RowValue label="Connected" />}
-                    />
-                ))
-            ) : isError ? (
-                <SectionError message={ACCOUNTS_FAILED_MESSAGE} onRetry={() => void refetch()} />
-            ) : (
-                <SkeletonRow />
-            )}
+            {accounts
+                ? accounts.map(account => (
+                      <SecurityRow
+                          key={account.id}
+                          label={account.name}
+                          description={
+                              account.signedUpWith ? `Signed up with ${account.name}` : undefined
+                          }
+                          trailing={<RowValue label="Connected" />}
+                      />
+                  ))
+                : placeholder}
         </SettingsGroup>
     );
 }

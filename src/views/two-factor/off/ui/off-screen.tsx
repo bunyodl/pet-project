@@ -23,6 +23,7 @@ export function OffScreen() {
     const [backup, setBackup] = useState(false);
     const { submit, pending, wrong } = useTurnOff(code);
     const toManage = () => router.dismissTo(routes.twoFactor.manage);
+    const wrongMessage = backup ? WRONG_BACKUP_CODE_MESSAGE : WRONG_CODE_MESSAGE;
 
     const toggleBackup = () => {
         setCode('');
@@ -56,9 +57,7 @@ export function OffScreen() {
                 onCodeChange={setCode}
                 backup={backup}
                 onToggleBackup={toggleBackup}
-                error={
-                    wrong ? (backup ? WRONG_BACKUP_CODE_MESSAGE : WRONG_CODE_MESSAGE) : undefined
-                }
+                error={wrong ? wrongMessage : undefined}
             />
         </StepScreen>
     );

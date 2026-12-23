@@ -1,5 +1,4 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView } from 'react-native';
 
 import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { EventTopActions, RemindMeSlot } from '@/widgets/event-actions';
@@ -10,36 +9,20 @@ import { EventResultsTab } from '@/widgets/event-results-tab';
 
 import { useRecordRecentView } from '@/features/recently-viewed';
 
-import { type EventDetailsResponse, eventQueryKeys } from '@/entities/event';
-import { predictionQueryKeys } from '@/entities/prediction';
+import type { EventDetailsResponse } from '@/entities/event';
 
-import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
-import { Banner } from '@/shared/ui/banner';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
+import { useEventRefresh } from '../model/hooks/use-event-refresh';
 import { useEventTab } from '../model/hooks/use-event-tab';
+import { CancelledBanner } from './cancelled-banner';
 import { EventTabs } from './event-tabs';
-import { RefundLink } from './refund-link';
 
 export function EventScreen({ event }: { event: EventDetailsResponse }) {
-    const queryClient = useQueryClient();
-    useRecordRecentView({
-        kind: 'event',
-        slug: event.slug,
-        name: event.name,
-    });
+    useRecordRecentView({ kind: 'event', slug: event.slug, name: event.name });
     const { guard, sheetProps } = useAuthGate();
     const { tab, setTab } = useEventTab(event.status === 'finished');
-    const { refreshing, onRefresh } = usePullToRefresh(
-        () =>
-            queryClient.refetchQueries({
-                queryKey: eventQueryKeys.detailsBySlug(event.slug),
-            }),
-        () =>
-            queryClient.refetchQueries({
-                queryKey: predictionQueryKeys.eventStats(event.slug),
-            }),
-    );
+    const { refreshing, onRefresh } = useEventRefresh(event.slug);
 
     return (
         <ScreenEnter>
@@ -59,16 +42,7 @@ export function EventScreen({ event }: { event: EventDetailsResponse }) {
                     actions={<EventTopActions event={event} guard={guard} />}
                     remindSlot={<RemindMeSlot event={event} guard={guard} />}
                 />
-                {event.status === 'cancelled' ? (
-                    <View className="px-4 pt-4.5">
-                        <Banner
-                            variant="error"
-                            title="This Event Was Cancelled"
-                            message={`${event.organization.name} announced the cancellation. Predictions are closed and reminders were turned off.`}
-                            action={<RefundLink ticketingURI={event.ticketingURI} />}
-                        />
-                    </View>
-                ) : null}
+                {event.status === 'cancelled' ? <CancelledBanner event={event} /> : null}
                 <EventTabs
                     tab={tab}
                     onTabChange={setTab}
