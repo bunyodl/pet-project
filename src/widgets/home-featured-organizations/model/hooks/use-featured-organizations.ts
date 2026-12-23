@@ -18,7 +18,7 @@ import type { FeaturedOrganization } from '../../types/featured-organization.typ
 
 const EVENT_PARAMS = { status: 'scheduled', dateAsc: true } as const;
 const DETAILS_STALE_TIME_MS = 1000 * 60 * 5;
-const FALLBACK_KEY = [...organizationQueryKeys.lists(), 'home', MAX_ORGANIZATIONS];
+const FALLBACK_PARAMS = { limit: MAX_ORGANIZATIONS };
 
 type FeaturedOrganizationsState =
     | { status: 'loading' }
@@ -42,12 +42,13 @@ function useOrganizationDetails(slugs: readonly string[]) {
 
 function useFallbackOrganizations(enabled: boolean) {
     return useQuery({
-        queryKey: FALLBACK_KEY,
+        queryKey: organizationQueryKeys.list(FALLBACK_PARAMS),
         queryFn: async () =>
             unwrap(
-                await getOrganizations({ limit: MAX_ORGANIZATIONS }),
+                await getOrganizations(FALLBACK_PARAMS),
                 "We couldn't load organizations. Try again.",
-            ).organizations,
+            ),
+        select: data => data.organizations,
         enabled,
     });
 }
