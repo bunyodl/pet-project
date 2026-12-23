@@ -11,6 +11,7 @@ export const TAPE_ROWS: ReadonlyArray<{
     format?: (text: string | null, units: UnitSystem) => string | null;
 }> = [
     { label: 'Record', field: 'record' },
+    { label: 'Age', field: 'age' },
     { label: 'Height', field: 'height', format: formatHeight },
     { label: 'Reach', field: 'reach', format: formatReach },
     { label: 'Stance', field: 'stance' },

@@ -7,6 +7,8 @@ import { Icon } from '@/shared/ui/icon';
 import { OrgMark } from '@/shared/ui/org-mark';
 import { Text } from '@/shared/ui/text';
 
+import { formatOrganizationMeta } from '../lib/format-organization-meta';
+import { useOrganizationEventsCount } from '../model/hooks/use-organization-events-count';
 import type { FeaturedOrganization } from '../types/featured-organization.type';
 
 interface OrganizationRowProps {
@@ -15,6 +17,7 @@ interface OrganizationRowProps {
 
 export function OrganizationRow({ organization }: OrganizationRowProps) {
     const { slug, name, initials, headquarters } = organization;
+    const meta = formatOrganizationMeta(useOrganizationEventsCount(slug), headquarters);
 
     return (
         <Link href={routes.organization(slug)} asChild>
@@ -24,9 +27,9 @@ export function OrganizationRow({ organization }: OrganizationRowProps) {
                     <Text numberOfLines={1} className="text-body-lg text-ink font-semibold">
                         {name}
                     </Text>
-                    {headquarters ? (
+                    {meta ? (
                         <Text numberOfLines={1} className="text-caption text-text-muted">
-                            {headquarters}
+                            {meta}
                         </Text>
                     ) : null}
                 </View>

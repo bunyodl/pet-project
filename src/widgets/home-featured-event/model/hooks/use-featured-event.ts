@@ -15,13 +15,13 @@ type FeaturedEventState =
     | { status: 'empty' }
     | { status: 'ready'; event: FeaturedEventData };
 
-export function useFeaturedEvent(): FeaturedEventState {
+export function useFeaturedEvent(now: number): FeaturedEventState {
     const queryClient = useQueryClient();
     const predictions = useFeature('predictions');
     const list = useGetEventsInfinite(FEATURED_LIST_PARAMS, {
         initialPageSize: FEATURED_LIST_PAGE_SIZE,
     });
-    const summary = pickFeaturedEvent(list.events);
+    const summary = pickFeaturedEvent(list.events, now);
     const details = useGetEventDetails(summary?.slug ?? '', Boolean(summary));
 
     const retry = () =>

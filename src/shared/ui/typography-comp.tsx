@@ -9,6 +9,7 @@ const kitStyles = {
     display: 'text-display font-bold',
     title: 'text-title font-bold',
     'page-title': 'text-page-title font-semibold',
+    heading: 'text-heading font-bold',
     section: 'text-section font-semibold',
     'card-title': 'text-card-title font-semibold',
     'label-caps': 'text-label-caps text-text-muted font-semibold uppercase',

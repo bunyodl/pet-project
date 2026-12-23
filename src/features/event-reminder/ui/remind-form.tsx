@@ -10,9 +10,10 @@ import { RemindChoices } from './remind-choices';
 interface RemindFormProps {
     target: ReminderTarget;
     onClose: () => void;
+    onTurnOnNotifications: () => void;
 }
 
-export function RemindForm({ target, onClose }: RemindFormProps) {
+export function RemindForm({ target, onClose, onTurnOnNotifications }: RemindFormProps) {
     const { granted, checking } = useNotificationPermission();
     const { reminder, setReminder, removeReminder } = useEventReminder(target);
     const [options] = useState(() => getReminderOptions(target.startsAt, Date.now()));
@@ -21,7 +22,7 @@ export function RemindForm({ target, onClose }: RemindFormProps) {
         return null;
     }
     if (!granted) {
-        return <NotificationsOffNotice onLeave={onClose} />;
+        return <NotificationsOffNotice onLeave={onTurnOnNotifications} />;
     }
 
     return (

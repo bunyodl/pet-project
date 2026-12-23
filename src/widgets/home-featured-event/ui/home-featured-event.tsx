@@ -16,7 +16,7 @@ interface HomeFeaturedEventProps {
 
 export function HomeFeaturedEvent({ guardPredict }: HomeFeaturedEventProps) {
     const now = useNow(NOW_STEP_MS);
-    const state = useFeaturedEvent();
+    const state = useFeaturedEvent(now);
 
     return (
         <View role="region" aria-label="Featured Event" className="px-4 pt-7">

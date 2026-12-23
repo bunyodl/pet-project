@@ -54,6 +54,11 @@ const COLORS = [
     'bg-result-draw',
     'bg-fighter-nickname',
     'bg-fighter-text',
+    'bg-fighter-portrait',
+    'bg-method-win-submission',
+    'bg-method-win-decision',
+    'bg-method-loss-submission',
+    'bg-method-loss-decision',
     'bg-avatar-fallback-bg',
     'bg-cancelled-text',
     'bg-cancelled-fight-text',
@@ -119,6 +124,7 @@ const KIT_TYPE = [
     'text-display font-bold',
     'text-title font-bold',
     'text-page-title font-semibold',
+    'text-heading font-bold',
     'text-section font-semibold',
     'text-card-title font-semibold',
     'text-label-caps font-semibold uppercase',
@@ -147,6 +153,7 @@ const KIT_RADII = [
     'rounded-pill',
     'greyball-hero-border',
     'greyball-tile-border',
+    'greyball-tile-lg-border',
 ];
 
 const KIT_SHADOWS = [

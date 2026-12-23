@@ -1,4 +1,4 @@
-import type { EventDetailsResponse } from '@/entities/event';
+import { type EventDetailsResponse, getEventStartTime, isWithinLiveWindow } from '@/entities/event';
 
 import type { FightPhase } from '../types/fight-phase.type';
 import type { FightRecord } from '../types/fight-record.type';
@@ -25,7 +25,7 @@ export function getFightPhase({ fight, event, now }: GetFightPhaseParams): Fight
         return 'after';
     }
 
-    const startsAt = event?.startsAt ? Date.parse(event.startsAt) : Number.NaN;
+    const startTime = event ? getEventStartTime(event) : null;
 
-    return startsAt <= now ? 'in-progress' : 'before';
+    return startTime !== null && isWithinLiveWindow(startTime, now) ? 'in-progress' : 'before';
 }
