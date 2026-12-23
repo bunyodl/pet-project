@@ -1,11 +1,7 @@
 # Code style
 
 The Biome rules, taken from platform's and Ultron's configs. `biome.json` holds generic rules and hard rules only, and
-stays under 200 lines (300 at most). Every rule is on for the whole repo at `error`, except the parked ones.
-
-Parked until their code is fixed (R133): the last override in `biome.json` turns off `noExcessiveLinesPerFunction`,
-`useMaxParams`, `noExcessiveCognitiveComplexity`, `noNestedTernary`, `useExplicitType`, `noDefaultExport` and
-`noProcessEnv`. Their real options stay in the main rule block; deleting that override switches them on.
+stays under 200 lines (300 at most). Every rule is on for the whole repo at `error`.
 
 ## How the config stays small
 - Overrides go by folder or file pattern, never by a list of files. A file that breaks a rule gets fixed, not listed.
