@@ -29,6 +29,14 @@ function Overlays({ children }: { children: ReactNode }) {
 
 const confirmButton = () => screen.getAllByRole('button', { name: 'Delete Account' }).at(-1);
 
+function scrimOf(title: string) {
+    let element = screen.getByText(title).parent;
+    while (element && element.props.role !== 'alertdialog') {
+        element = element.parent;
+    }
+    return element?.parent as never;
+}
+
 async function openDialog() {
     await renderWithProviders(<DeleteAccountButton />, { wrapper: Overlays });
     await fireEvent.press(screen.getByRole('button', { name: 'Delete Account' }));
@@ -57,6 +65,13 @@ describe('DeleteAccountButton', () => {
 
         await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(routes.welcome));
         expect(api.callsTo('POST', '/auth/delete-user')).toHaveLength(1);
+    });
+
+    it('a scrim tap leaves the dialog open', async () => {
+        await openDialog();
+        await fireEvent.press(scrimOf('Delete Your Account?'));
+
+        expect(screen.getByText('Delete Your Account?')).toBeOnTheScreen();
     });
 
     it('shows the unavailable notice when the API has no deletion yet', async () => {

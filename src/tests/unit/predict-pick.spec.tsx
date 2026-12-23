@@ -2,7 +2,7 @@ import { PortalHost } from '@rn-primitives/portal';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 
-import { PredictSheet } from '@/features/predict-pick';
+import { FighterCardCopyContext, PredictSheet } from '@/features/predict-pick';
 
 import { eventQueryKeys } from '@/entities/event';
 import { predictionQueryKeys } from '@/entities/prediction';
@@ -90,11 +90,15 @@ async function renderSheet({
     underdog = null,
     picks = [],
     cached = true,
+    copy = 'predict',
+    blindPick = false,
 }: {
     now?: number;
     underdog?: number | null;
     picks?: { predictionId: number; method: string; winnerId: number }[];
     cached?: boolean;
+    copy?: 'predict' | 'penalty';
+    blindPick?: boolean;
 } = {}) {
     jest.spyOn(Date, 'now').mockReturnValue(now);
     await setSessionCookie(`${SESSION_COOKIE_NAME}=fake-token.fake-signature`);
@@ -117,13 +121,15 @@ async function renderSheet({
         queryClient.setQueryData(eventQueryKeys.detailsBySlug(SLUG), eventDetails.data);
     }
     const view = await renderWithProviders(
-        <PredictSheet
-            fightId={FIGHT_ID}
-            eventSlug={SLUG}
-            onFightChange={jest.fn()}
-            onClose={jest.fn()}
-            settings={SETTINGS}
-        />,
+        <FighterCardCopyContext value={copy}>
+            <PredictSheet
+                fightId={FIGHT_ID}
+                eventSlug={SLUG}
+                onFightChange={jest.fn()}
+                onClose={jest.fn()}
+                settings={{ ...SETTINGS, blindPick }}
+            />
+        </FighterCardCopyContext>,
         { queryClient, wrapper: Overlays },
     );
     return { api, queryClient, unmount: view.unmount };
@@ -265,8 +271,27 @@ describe('predict sheet', () => {
         await renderSheet({ underdog: UNDERDOG_ID });
 
         expect(await screen.findByText('Underdog · +5 XP')).toBeOnTheScreen();
+        expect(screen.getByText('18-7-0')).toBeOnTheScreen();
+        expect(screen.queryByText(/of picks/)).toBeNull();
         expect(screen.queryByText('Underdog +5')).toBeNull();
         await fireEvent.press(screen.getByText('Khamzat Chimaev'));
         expect(screen.getByText('Underdog +5')).toBeOnTheScreen();
+    });
+
+    it('shows the Penalty Pick card copy: a plain Underdog tag and each pick share', async () => {
+        await renderSheet({ underdog: UNDERDOG_ID, copy: 'penalty' });
+
+        expect(await screen.findByText('Underdog')).toBeOnTheScreen();
+        expect(screen.queryByText('Underdog · +5 XP')).toBeNull();
+        expect(screen.getByText('18-7-0 · 72% of picks')).toBeOnTheScreen();
+        expect(screen.getByText('13-1-0 · 28% of picks')).toBeOnTheScreen();
+    });
+
+    it('keeps the pick share off the Penalty Pick cards while blind pick is on', async () => {
+        await renderSheet({ underdog: UNDERDOG_ID, copy: 'penalty', blindPick: true });
+
+        expect(await screen.findByText('Underdog')).toBeOnTheScreen();
+        expect(screen.getByText('18-7-0')).toBeOnTheScreen();
+        expect(screen.queryByText(/of picks/)).toBeNull();
     });
 });

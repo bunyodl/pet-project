@@ -20,7 +20,7 @@ interface UnfollowDialogProps {
 export function UnfollowDialog({ name, open, onOpenChange, onConfirm }: UnfollowDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent variant="designed">
+            <AlertDialogContent variant="designed" dismissable={false}>
                 <AlertDialogHeader>
                     <AlertDialogIcon as={UserMinus} />
                     <AlertDialogTitle>{`Unfollow ${name}?`}</AlertDialogTitle>

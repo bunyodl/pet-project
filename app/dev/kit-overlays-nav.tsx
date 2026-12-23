@@ -181,7 +181,7 @@ function DialogDemo() {
                         Open Designed Dialog
                     </Button>
                 </AlertDialogTrigger>
-                <AlertDialogContent variant="designed">
+                <AlertDialogContent variant="designed" dismissable={false}>
                     <AlertDialogHeader>
                         <AlertDialogIcon as={LogOut} />
                         <AlertDialogTitle>Sign Out?</AlertDialogTitle>

@@ -17,6 +17,7 @@ export function PickBody(props: PickBodyProps) {
         onPickReady: props.onPickReady,
     });
     const { locked } = pick.draft;
+    const blind = settings.blindPick && !locked;
 
     return (
         <>
@@ -27,11 +28,12 @@ export function PickBody(props: PickBodyProps) {
             />
             <FighterOptions
                 fight={fight}
-                underdogId={stats?.underdogFighterId ?? null}
+                stats={stats}
+                blind={blind}
                 selectedId={pick.choice.winnerId}
                 onSelect={pick.chooseWinner}
             />
-            <SplitBlock fight={fight} stats={stats} blind={settings.blindPick && !locked} />
+            <SplitBlock fight={fight} stats={stats} blind={blind} />
             <PickState {...props} pick={pick} />
         </>
     );
