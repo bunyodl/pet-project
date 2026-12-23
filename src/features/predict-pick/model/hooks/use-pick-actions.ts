@@ -5,6 +5,7 @@ import { track } from '@/shared/lib/analytics/analytics';
 import { announce } from '@/shared/lib/announce';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
+import { buildLockAnnouncement } from '../../lib/build-lock-announcement';
 import { buildPickLine } from '../../lib/build-pick-line';
 import { pickableMethod } from '../../lib/pickable-method';
 import type { ReadyPick } from '../../types/predict-pick.type';
@@ -46,7 +47,7 @@ export function usePickActions({
         vibration,
         onLocked: () => {
             draft.markLocked();
-            announce(`Locked in: ${pickLine}`);
+            announce(buildLockAnnouncement(fight, choice));
         },
     });
     const bout = { event_id: event.id, bout_id: fight.id };

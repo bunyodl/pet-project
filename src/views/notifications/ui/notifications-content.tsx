@@ -1,4 +1,5 @@
-import { BellRing, CircleAlert } from 'lucide-react-native';
+import BellRing from 'lucide-react-native/icons/bell-ring';
+import CircleAlert from 'lucide-react-native/icons/circle-alert';
 import { View } from 'react-native';
 
 import type { FeedGroup, FeedRowItem } from '@/features/notifications-feed';

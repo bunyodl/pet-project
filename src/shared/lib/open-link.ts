@@ -5,6 +5,7 @@ const MAILTO_PREFIX = /^mailto:/i;
 const AUTHENTICATOR_URI = /^otpauth:\/\/totp\/\S+$/;
 const SINGLE_ADDRESS = /^[^\s@?,]+@[^\s@?,]+\.[^\s@?,]+$/;
 const HAS_SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
+const MAIL_APP_URLS = new Set(['message://', 'mailto:']);
 
 function toAbsoluteUrl(trimmed: string): string {
     if (HAS_SCHEME.test(trimmed)) {
@@ -37,15 +38,20 @@ export function getOpenableUrl(value: string | null | undefined): string | null 
     }
 }
 
-/** Opens a web link in the in-app browser; mailto: and otpauth://totp/ in their own apps. */
+function toOpenUrl(value: string | null | undefined): string | null {
+    const trimmed = value?.trim() ?? '';
+    return MAIL_APP_URLS.has(trimmed) ? trimmed : getOpenableUrl(trimmed);
+}
+
+/** Opens a web link in the in-app browser; mailto:, message:// and otpauth://totp/ in their own apps. */
 export async function openLink(value: string | null | undefined): Promise<boolean> {
-    const url = getOpenableUrl(value);
+    const url = toOpenUrl(value);
     if (!url) {
         return false;
     }
 
     try {
-        if (url.startsWith('mailto:') || AUTHENTICATOR_URI.test(url)) {
+        if (url.startsWith('mailto:') || MAIL_APP_URLS.has(url) || AUTHENTICATOR_URI.test(url)) {
             await Linking.openURL(url);
         } else {
             await WebBrowser.openBrowserAsync(url);

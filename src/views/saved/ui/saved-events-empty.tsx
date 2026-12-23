@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Bookmark } from 'lucide-react-native';
+import Bookmark from 'lucide-react-native/icons/bookmark';
 import { View } from 'react-native';
 
 import { routes } from '@/shared/config/routes';

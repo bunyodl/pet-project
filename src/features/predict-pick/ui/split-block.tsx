@@ -3,13 +3,13 @@ import { View } from 'react-native';
 
 import type { FightPredictionStats } from '@/entities/prediction';
 
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { FanSplit } from '@/shared/ui/fan-split';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
 import { getFighterShare } from '../lib/get-fighter-share';
-import { getLastName } from '../lib/get-last-name';
 
 interface SplitBlockProps {
     fight: FightDetailsResponse;
@@ -49,6 +49,8 @@ export function SplitBlock({ fight, stats, blind }: SplitBlockProps) {
             <FanSplit
                 leftPercent={left}
                 rightPercent={right}
+                rightTone="soft"
+                grow
                 label={`Community · ${stats.totalPredictions} ${stats.totalPredictions === 1 ? 'pick' : 'picks'}`}
             />
         </View>

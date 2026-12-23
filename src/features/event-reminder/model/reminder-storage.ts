@@ -1,16 +1,13 @@
-import type { EventReminder } from '@/shared/api/mock/event-reminders/event-reminder';
+import {
+    type EventReminders,
+    readStoredReminders,
+    reminderStorageKey,
+} from '@/shared/lib/event-reminders/stored-reminders';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
 
-export type EventReminders = Record<string, EventReminder>;
+export type { EventReminders };
 
-export function reminderStorageKey(scope: string): string {
-    return `greyball.event-reminders.${scope}`;
-}
-
-export async function readReminders(scope: string): Promise<EventReminders> {
-    const raw = await queryCacheStorage.getItem(reminderStorageKey(scope));
-    return raw === null ? {} : (JSON.parse(raw) as EventReminders);
-}
+export const readReminders = readStoredReminders;
 
 export function writeReminders(scope: string, reminders: EventReminders): Promise<void> {
     return queryCacheStorage.setItem(reminderStorageKey(scope), JSON.stringify(reminders));

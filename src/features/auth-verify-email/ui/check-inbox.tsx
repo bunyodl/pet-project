@@ -1,12 +1,10 @@
-import { Mail } from 'lucide-react-native';
+import Mail from 'lucide-react-native/icons/mail';
 import { View } from 'react-native';
 
 import { Banner } from '@/shared/ui/banner';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
-
-import { TILE_CORNERS } from '../config/tile-corners';
 
 interface CheckInboxProps {
     email: string | null;
@@ -16,7 +14,7 @@ interface CheckInboxProps {
 export function CheckInbox({ email, notice }: CheckInboxProps) {
     return (
         <View className="flex-1 items-center px-6 pt-37.5">
-            <View className={`bg-primary-tint size-22 items-center justify-center ${TILE_CORNERS}`}>
+            <View className="bg-primary-tint greyball-icon-tile-border size-22 items-center justify-center">
                 <Icon as={Mail} stroke="light" className="text-primary size-10" />
             </View>
             <Typography variant="title" as="h1" className="mt-7 text-center">

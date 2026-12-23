@@ -6,17 +6,24 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 interface DiscardDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onDiscard: () => void;
+    returnFocusRef?: FocusTarget;
 }
 
-export function DiscardDialog({ open, onOpenChange, onDiscard }: DiscardDialogProps) {
+export function DiscardDialog({
+    open,
+    onOpenChange,
+    onDiscard,
+    returnFocusRef,
+}: DiscardDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent>
+            <AlertDialogContent returnFocusRef={returnFocusRef}>
                 <AlertDialogHeader>
                     <AlertDialogTitle>Discard Your Changes?</AlertDialogTitle>
                     <AlertDialogDescription>

@@ -39,7 +39,18 @@ function fieldMessage(error: string | undefined, help: string | undefined): Reac
     return null;
 }
 
+type TextInputNode = React.ComponentRef<typeof TextInput>;
+
+function assignRef(ref: React.Ref<TextInputNode> | undefined, node: TextInputNode | null) {
+    if (typeof ref === 'function') {
+        ref(node);
+    } else if (ref) {
+        ref.current = node;
+    }
+}
+
 function TextField({
+    ref,
     label,
     help,
     error,
@@ -52,7 +63,7 @@ function TextField({
     className,
     ...props
 }: TextFieldProps) {
-    const inputRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
+    const inputRef = React.useRef<TextInputNode>(null);
     const [shown, setShown] = React.useState(false);
     const hasValue = (props.value ?? '').length > 0;
     if (shown && !hasValue) {
@@ -72,7 +83,10 @@ function TextField({
             </View>
             <View className="relative">
                 <Input
-                    ref={inputRef}
+                    ref={node => {
+                        inputRef.current = node;
+                        assignRef(ref, node);
+                    }}
                     aria-label={label}
                     aria-invalid={invalid === true || error !== undefined}
                     {...(password ? PASSWORD_INPUT_DEFAULTS : undefined)}

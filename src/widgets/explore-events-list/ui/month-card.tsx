@@ -12,11 +12,13 @@ interface MonthCardProps {
 }
 
 export function MonthCard({ month, selected, onPress }: MonthCardProps) {
+    const count = `${month.count} ${month.count === 1 ? 'event' : 'events'}`;
+
     return (
         <Pressable
             role="tab"
             aria-selected={selected}
-            aria-label={`${month.label} ${month.year}`}
+            aria-label={`${month.label} ${month.year}, ${count}`}
             onPress={onPress}
             className={cn(
                 'h-18 w-18 items-center justify-center rounded-lg',
@@ -38,6 +40,14 @@ export function MonthCard({ month, selected, onPress }: MonthCardProps) {
                 )}
             >
                 {month.label}
+            </Text>
+            <Text
+                className={cn(
+                    'text-tab-label opacity-70',
+                    selected ? 'text-on-dark' : 'text-foreground',
+                )}
+            >
+                {count}
             </Text>
         </Pressable>
     );

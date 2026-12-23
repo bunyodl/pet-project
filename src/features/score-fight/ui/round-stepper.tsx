@@ -1,8 +1,11 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react-native';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { View } from 'react-native';
 
 import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
+
+import { runningTotal } from '../lib/running-total';
 
 interface RoundStepperProps {
     round: number;
@@ -10,14 +13,6 @@ interface RoundStepperProps {
     scoredRounds: number;
     totalLabel: string;
     onGoTo: (round: number) => void;
-}
-
-function runningTotal(scoredRounds: number, totalLabel: string): string {
-    if (scoredRounds === 0) {
-        return 'No rounds scored yet';
-    }
-    const rounds = scoredRounds === 1 ? 'round' : 'rounds';
-    return `Your card ${totalLabel} · after ${scoredRounds} ${rounds}`;
 }
 
 export function RoundStepper({

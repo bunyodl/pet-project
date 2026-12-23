@@ -5,6 +5,7 @@ import { routes } from '@/shared/config/routes';
 import { EventPoster } from '@/shared/ui/event-poster';
 import { Text } from '@/shared/ui/text';
 
+import { TITLE_CLASS } from '../config/featured-event-config';
 import { getCountdownStage } from '../lib/get-countdown-stage';
 import { isLockOpen } from '../lib/get-lock-line';
 import { useStageAnnouncement } from '../model/hooks/use-stage-announcement';
@@ -12,23 +13,14 @@ import type { FeaturedEventData, LiveBout } from '../types/featured-event-data.t
 import { FeaturedCta } from './featured-cta';
 import { FeaturedStage } from './featured-stage';
 
-const TITLE_CLASS = 'text-[22px] leading-[1.25] font-semibold text-on-dark';
-
 interface FeaturedEventCardProps {
     event: FeaturedEventData;
     now: number;
     picked: number | null;
     liveBout: LiveBout | null;
-    guardPredict: (action: () => void) => void;
 }
 
-export function FeaturedEventCard({
-    event,
-    now,
-    picked,
-    liveBout,
-    guardPredict,
-}: FeaturedEventCardProps) {
+export function FeaturedEventCard({ event, now, picked, liveBout }: FeaturedEventCardProps) {
     const { startsAt } = event;
     const stage = getCountdownStage(startsAt, now);
     useStageAnnouncement(stage, event.name);
@@ -61,12 +53,7 @@ export function FeaturedEventCard({
                             liveBout={liveBout}
                         />
                     ) : null}
-                    <FeaturedCta
-                        slug={event.slug}
-                        stage={stage}
-                        canPick={canPick}
-                        guardPredict={guardPredict}
-                    />
+                    <FeaturedCta slug={event.slug} stage={stage} canPick={canPick} />
                 </View>
             </Pressable>
         </Link>

@@ -6,14 +6,12 @@ import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
 
+import { NAME_LEADING, VERSUS_LEADING } from '../config/fighting-this-week-config';
 import type { WeekFighter } from '../types/week-fighter.type';
 
 interface WeekFighterCardProps {
     fighter: WeekFighter;
 }
-
-const NAME_LEADING = 'leading-[1.25]';
-const VERSUS_LEADING = 'leading-[1.4]';
 
 export function WeekFighterCard({ fighter }: WeekFighterCardProps) {
     return (

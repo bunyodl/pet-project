@@ -3,6 +3,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { easing } from '@/shared/config/motion';
 import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { Text } from '@/shared/ui/text';
 
 import { NUDGE_HALF_MS, NUDGE_OFFSET } from '../config/live-banner';
@@ -12,9 +13,10 @@ interface LiveBannerRowProps {
     countdown: string;
     className?: string;
     onPress: () => void;
+    ref?: FocusTarget;
 }
 
-export function LiveBannerRow({ round, countdown, className, onPress }: LiveBannerRowProps) {
+export function LiveBannerRow({ round, countdown, className, onPress, ref }: LiveBannerRowProps) {
     const offset = useLoopAnimation({
         from: 0,
         to: NUDGE_OFFSET,
@@ -29,6 +31,7 @@ export function LiveBannerRow({ round, countdown, className, onPress }: LiveBann
     return (
         <Animated.View style={nudge} className={className}>
             <Pressable
+                ref={ref}
                 role="link"
                 aria-label={`Round ${round} just ended. ${hint}. Score`}
                 onPress={onPress}

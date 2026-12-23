@@ -1,5 +1,7 @@
 import { View } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
+import { GROW } from '@/shared/config/kit/fan-split';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
@@ -8,8 +10,10 @@ interface FanSplitProps {
     rightPercent: number;
     drawPercent?: number;
     label: string;
-    note?: string;
+    note?: string | null;
     tone?: 'light' | 'dark';
+    rightTone?: 'ink' | 'soft';
+    grow?: boolean;
     className?: string;
 }
 
@@ -39,13 +43,18 @@ function FanSplit({
     label,
     note = `Grey: ${drawPercent}% of fans had it even after the deduction`,
     tone = 'light',
+    rightTone = 'ink',
+    grow = false,
     className,
 }: FanSplitProps) {
     const colors = TONES[tone];
+    const reducedMotion = useReducedMotion();
+    const rightBar =
+        tone === 'light' && rightTone === 'soft' ? 'bg-sidebar-accent' : colors.rightBar;
     const segments = [
-        { key: 'left', share: leftPercent, color: 'bg-primary' },
-        { key: 'draw', share: drawPercent, color: colors.draw },
-        { key: 'right', share: rightPercent, color: colors.rightBar },
+        { key: 'left', share: leftPercent, color: 'bg-primary' } as const,
+        { key: 'draw', share: drawPercent, color: colors.draw } as const,
+        { key: 'right', share: rightPercent, color: rightBar } as const,
     ].filter(segment => segment.share > 0);
 
     return (
@@ -77,14 +86,17 @@ function FanSplit({
             </View>
             <View className="h-2 flex-row gap-0.5 overflow-hidden rounded-xs">
                 {segments.map(segment => (
-                    <View
+                    <Animated.View
                         key={segment.key}
                         className={segment.color}
-                        style={{ flex: segment.share }}
+                        style={[
+                            { flex: segment.share },
+                            grow && !reducedMotion ? GROW[segment.key] : undefined,
+                        ]}
                     />
                 ))}
             </View>
-            {drawPercent > 0 ? (
+            {drawPercent > 0 && note !== null ? (
                 <Text className={cn('text-micro text-center', colors.muted)}>{note}</Text>
             ) : null}
         </View>

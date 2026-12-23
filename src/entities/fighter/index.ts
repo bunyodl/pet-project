@@ -1,6 +1,8 @@
 export type { FighterSummaryResponse } from './api/contracts/get-fighters.contract';
 export { getFighters } from './api/get-fighters.api';
 export { getFightRowResult } from './lib/get-fight-result';
+export { getFightStart } from './lib/get-fight-start';
+export { getNextFight, type NextFight } from './lib/get-next-fight';
 export { sortFightsByDateDesc } from './lib/sort-fights-by-date-desc';
 export { useGetFighterDetails } from './model/hooks/use-get-fighter-details';
 export { fighterQueryKeys } from './model/query-keys';

@@ -1,29 +1,22 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { RecentSearches, useSearchHistory } from '@/features/search-history';
 import { MIN_QUERY_LENGTH, SearchResults } from '@/features/search-results';
 
-import { routes } from '@/shared/config/routes';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 import { SEARCH_DEBOUNCE_MS } from './config/search-debounce';
 import { useDebounce } from './model/hooks/use-debounce';
+import { useLeaveSearch } from './model/hooks/use-leave-search';
 import { SearchTopBar } from './ui/search-top-bar';
-
-function leaveSearch() {
-    if (router.canGoBack()) {
-        router.back();
-    } else {
-        router.replace(routes.explore.index);
-    }
-}
 
 export function SearchView() {
     const { q } = useLocalSearchParams<{ q?: string }>();
     const [text, setText] = useState(q ?? '');
     const history = useSearchHistory();
+    const leaveSearch = useLeaveSearch();
     const query = text.trim();
     const debouncedQuery = useDebounce(query, SEARCH_DEBOUNCE_MS);
 

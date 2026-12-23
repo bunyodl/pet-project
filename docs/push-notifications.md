@@ -38,7 +38,12 @@ mounts and when the user changes:
 The endpoints it is meant for are B7 in `redesign/backend-requests-account.md`:
 `POST /devices` (upsert by `deviceId`) and `DELETE /devices/{deviceId}`.
 
-Permission is asked only by the Push Notifications switch in Settings, never by this slice.
+This slice never asks for permission. Two places do:
+
+- the Push Notifications switch in Settings (`features/notification-settings`);
+- Turn On in NotifPrime (`/notif-prime`, `views/onboarding`). It opens after Personalize when it has not
+  been asked yet, from the Remind Me sheet's "Notifications are off" notice (`from: 'reminder'`), and after
+  Follow turns on announcements while permission was never asked (`from: 'follow'`).
 
 ## Proof
 

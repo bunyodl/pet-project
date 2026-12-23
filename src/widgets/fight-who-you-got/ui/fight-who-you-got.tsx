@@ -1,3 +1,4 @@
+import { type ComponentRef, useRef } from 'react';
 import { View } from 'react-native';
 
 import { Button } from '@/shared/ui/button';
@@ -11,6 +12,7 @@ import { FightSplitBlock } from './fight-split-block';
 export function FightWhoYouGot({
     fighterNames,
     split,
+    blind,
     splitStatus,
     onRetrySplit,
     lockAt,
@@ -20,6 +22,7 @@ export function FightWhoYouGot({
     onPredict,
 }: FightWhoYouGotProps) {
     const lockLabel = formatLockLabel({ lockAt, now, locked });
+    const predictRef = useRef<ComponentRef<typeof View>>(null);
 
     return (
         <Card
@@ -38,11 +41,16 @@ export function FightWhoYouGot({
             <FightSplitBlock
                 fighterNames={fighterNames}
                 split={split}
+                blind={blind}
                 status={splitStatus}
                 onRetry={onRetrySplit}
                 locked={locked}
             />
-            {canPredict ? <Button onPress={onPredict}>Predict Now</Button> : null}
+            {canPredict ? (
+                <Button ref={predictRef} onPress={() => onPredict?.(predictRef)}>
+                    Predict Now
+                </Button>
+            ) : null}
         </Card>
     );
 }

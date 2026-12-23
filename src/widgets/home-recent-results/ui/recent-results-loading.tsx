@@ -2,12 +2,12 @@ import { View } from 'react-native';
 
 import { Skeleton } from '@/shared/ui/skeleton';
 
-const ROWS = Array.from({ length: 2 }, (_, index) => index);
+import { SKELETON_ROWS } from '../config/recent-results-config';
 
 export function RecentResultsLoading() {
     return (
         <View aria-busy aria-label="Loading recent results">
-            {ROWS.map(item => (
+            {SKELETON_ROWS.map(item => (
                 <View
                     key={item}
                     className="border-divider flex-row items-center gap-3.5 border-b py-3.5"

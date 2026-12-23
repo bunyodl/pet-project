@@ -37,7 +37,8 @@ export function ExploreOrganizationsList({ guard }: { guard: FollowGuard }) {
                     ListEmptyComponent={
                         <ExploreOrganizationsEmpty
                             errorMessage={organizations.errorMessage}
-                            onRetry={organizations.refetch}
+                            offline={organizations.offline}
+                            onRetry={organizations.retry}
                         />
                     }
                     ListFooterComponent={

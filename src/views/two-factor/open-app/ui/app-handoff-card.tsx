@@ -1,4 +1,4 @@
-import { Shield } from 'lucide-react-native';
+import Shield from 'lucide-react-native/icons/shield';
 import { View } from 'react-native';
 
 import { DashedConnector } from '@/views/two-factor/open-app/ui/dashed-connector';

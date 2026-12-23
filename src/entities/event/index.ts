@@ -10,6 +10,7 @@ export { getEventStart, getEventStartTime } from './lib/get-event-start';
 export { groupFightCards } from './lib/group-fight-cards';
 export { isWithinFightweek } from './lib/is-within-fightweek';
 export { hasLiveWindowPassed, isLiveEvent, isWithinLiveWindow } from './lib/live-window';
+export { pickFeaturedEvent } from './lib/pick-featured-event';
 export { useGetEventDetails } from './model/hooks/use-get-event-details';
 export { useGetEventFight } from './model/hooks/use-get-event-fight';
 export { useGetEventsInfinite } from './model/hooks/use-get-events-infinite';

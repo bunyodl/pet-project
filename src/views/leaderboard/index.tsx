@@ -54,7 +54,11 @@ export function LeaderboardView() {
                 )}
             </View>
             {meBar.content ? (
-                <LeaderboardMeBar content={meBar.content} onPress={meBar.onPress} />
+                <LeaderboardMeBar
+                    ref={meBar.openerRef}
+                    content={meBar.content}
+                    onPress={meBar.onPress}
+                />
             ) : null}
             <AuthGateSheet {...meBar.sheetProps} />
         </ScreenEnter>

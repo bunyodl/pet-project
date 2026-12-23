@@ -37,8 +37,8 @@ function scrimOf(title: string) {
     return element?.parent as never;
 }
 
-async function openDialog() {
-    await renderWithProviders(<DeleteAccountButton />, { wrapper: Overlays });
+async function openDialog(onDeleted?: () => void) {
+    await renderWithProviders(<DeleteAccountButton onDeleted={onDeleted} />, { wrapper: Overlays });
     await fireEvent.press(screen.getByRole('button', { name: 'Delete Account' }));
     await screen.findByText('Delete Your Account?');
 }
@@ -50,7 +50,8 @@ describe('DeleteAccountButton', () => {
         const api = mockApi().on('POST', '/auth/delete-user', {
             json: { success: true, message: 'User deleted' },
         });
-        await openDialog();
+        const onDeleted = jest.fn();
+        await openDialog(onDeleted);
         const field = screen.getByLabelText('Type DELETE to confirm');
 
         await fireEvent.changeText(field, 'delete');
@@ -65,6 +66,7 @@ describe('DeleteAccountButton', () => {
 
         await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(routes.intro1));
         expect(api.callsTo('POST', '/auth/delete-user')).toHaveLength(1);
+        expect(onDeleted).toHaveBeenCalledTimes(1);
     });
 
     it('a scrim tap leaves the dialog open', async () => {

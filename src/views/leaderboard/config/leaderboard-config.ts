@@ -1,4 +1,5 @@
 import type { LeaderboardBoard } from '@/shared/api/mock/season-leaderboard/leaderboard';
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import type { FeatureName } from '@/shared/config/feature-flags/registry';
 
 export const BOARD_LABELS: Record<LeaderboardBoard, string> = {
@@ -12,6 +13,10 @@ export const BOARD_FLAGS: Record<LeaderboardBoard, FeatureName> = {
     'all-time': 'seasonLeaderboard',
     accuracy: 'accuracyLeaderboard',
 };
+
+export const BOARDS = (Object.keys(BOARD_LABELS) as LeaderboardBoard[]).filter(board =>
+    isFeatureEnabled(BOARD_FLAGS[board]),
+);
 
 export const TAB_HEIGHT_CLASS = 'h-11';
 export const CLOCK_STEP_MS = 60_000;

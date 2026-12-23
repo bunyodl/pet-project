@@ -1,10 +1,10 @@
-import { CalendarX } from 'lucide-react-native';
+import CalendarX from 'lucide-react-native/icons/calendar-x';
 
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
+import { OfflineEmptyState } from '@/shared/ui/offline-empty-state';
 
-import { HubOfflineState } from './hub-offline-state';
 import { HubSkeleton } from './hub-skeleton';
 
 interface HubListEmptyProps {
@@ -19,7 +19,7 @@ export function HubListEmpty({ isLoading, failed, online, onRetry }: HubListEmpt
         return <HubSkeleton />;
     }
     if (!online) {
-        return <HubOfflineState onRetry={onRetry} />;
+        return <OfflineEmptyState onRetry={onRetry} />;
     }
     if (failed) {
         return (

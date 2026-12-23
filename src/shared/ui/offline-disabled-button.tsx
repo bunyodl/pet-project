@@ -1,4 +1,4 @@
-import { WifiOff } from 'lucide-react-native';
+import WifiOff from 'lucide-react-native/icons/wifi-off';
 import { Pressable } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';

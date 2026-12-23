@@ -6,12 +6,14 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 interface ConfirmLockDialogProps {
     open: boolean;
     pickLine: string;
     onOpenChange: (open: boolean) => void;
     onConfirm: () => void;
+    returnFocusRef?: FocusTarget;
 }
 
 export function ConfirmLockDialog({
@@ -19,10 +21,11 @@ export function ConfirmLockDialog({
     pickLine,
     onOpenChange,
     onConfirm,
+    returnFocusRef,
 }: ConfirmLockDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent variant="designed">
+            <AlertDialogContent variant="designed" returnFocusRef={returnFocusRef}>
                 <AlertDialogHeader>
                     <AlertDialogTitle>Lock In This Pick?</AlertDialogTitle>
                     <AlertDialogDescription>

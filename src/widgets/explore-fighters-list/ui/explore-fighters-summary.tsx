@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react-native';
+import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { Pressable, View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';

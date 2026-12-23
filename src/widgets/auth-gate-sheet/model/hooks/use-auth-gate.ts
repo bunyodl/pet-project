@@ -2,12 +2,14 @@ import { useState } from 'react';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 import type { AuthGateIntent } from '../../config/auth-gate-copy';
 
 interface GateState {
     intent: AuthGateIntent | null;
     open: boolean;
+    opener?: FocusTarget;
 }
 
 export function useAuthGate() {
@@ -17,7 +19,7 @@ export function useAuthGate() {
         open: false,
     });
 
-    function guard(intent: AuthGateIntent, action: () => unknown) {
+    function guard(intent: AuthGateIntent, action: () => unknown, opener?: FocusTarget) {
         if (user) {
             action();
             return;
@@ -28,7 +30,7 @@ export function useAuthGate() {
         if (!isFeatureEnabled('signIn') && !isFeatureEnabled('signUp')) {
             return;
         }
-        setState({ intent, open: true });
+        setState({ intent, open: true, opener });
     }
 
     return {
@@ -36,6 +38,7 @@ export function useAuthGate() {
         sheetProps: {
             intent: state.intent,
             open: state.open,
+            returnFocusRef: state.opener,
             onClose: () => setState(current => ({ ...current, open: false })),
         },
     };

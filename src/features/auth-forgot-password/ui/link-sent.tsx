@@ -1,4 +1,4 @@
-import { Send } from 'lucide-react-native';
+import Send from 'lucide-react-native/icons/send';
 import { View } from 'react-native';
 
 import { openMailApp } from '@/shared/lib/open-mail-app';
@@ -6,8 +6,6 @@ import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
-
-const TILE_CORNERS = 'rounded-tl-[24px] rounded-tr-[8px] rounded-br-[24px] rounded-bl-[8px]';
 
 interface LinkSentProps {
     email: string;
@@ -18,9 +16,7 @@ export function LinkSent({ email, onResend }: LinkSentProps) {
     return (
         <View className="flex-1">
             <View className="flex-1 items-center px-6 pt-22.5">
-                <View
-                    className={`bg-primary-tint size-22 items-center justify-center ${TILE_CORNERS}`}
-                >
+                <View className="bg-primary-tint greyball-icon-tile-border size-22 items-center justify-center">
                     <Icon as={Send} stroke="light" className="text-primary size-10" />
                 </View>
                 <Typography variant="title" as="h1" className="mt-7 text-center">

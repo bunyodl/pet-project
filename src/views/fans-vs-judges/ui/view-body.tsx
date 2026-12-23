@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { FansVsJudgesCards } from '@/widgets/fans-vs-judges-cards';
 import { FansVsJudgesLive } from '@/widgets/fans-vs-judges-live';
@@ -7,15 +7,13 @@ import { FansVsJudgesOverview } from '@/widgets/fans-vs-judges-overview';
 import type { UserFightCard } from '@/widgets/fight-fans-vs-judges-card';
 
 import type { FansVsJudges } from '@/shared/api/mock/fans-vs-judges/fans-vs-judges';
-import { motion } from '@/shared/config/motion';
 import type { FansVsJudgesView } from '@/shared/config/routes';
 import { Text } from '@/shared/ui/text';
 
+import { FADE_IN } from '../config/view-motion';
 import { buildIntro } from '../lib/build-intro';
 import type { FightSummary } from '../types/fight-summary.type';
 import { FighterLegend } from './fighter-legend';
-
-const FADE_IN = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
 
 interface ViewBodyProps {
     view: FansVsJudgesView;

@@ -11,3 +11,7 @@ export const GUEST_GATE_COPY = {
 } as const;
 
 export const STEP_TITLE_CLASS = 'text-[22px] leading-[1.21] font-bold';
+
+export const OUTLINE_CLASS = 'h-12 flex-1 rounded-lg';
+
+export const OUTLINE_TEXT_CLASS = 'text-body font-medium';

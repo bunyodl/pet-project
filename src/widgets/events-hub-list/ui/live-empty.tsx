@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { CalendarClock } from 'lucide-react-native';
+import CalendarClock from 'lucide-react-native/icons/calendar-clock';
 
 import type { EventSummaryResponse } from '@/entities/event';
 

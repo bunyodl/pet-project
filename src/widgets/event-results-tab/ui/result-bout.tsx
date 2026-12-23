@@ -7,9 +7,8 @@ import { getEventFightOutcome } from '@/shared/lib/fight/get-event-fight-outcome
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { ResultRow } from '@/shared/ui/result-row';
 
+import { FAN_SCORECARDS } from '../config/result-sections';
 import { shortenFighterName } from '../lib/shorten-fighter-name';
-
-const FAN_SCORECARDS = 'Fan scorecards →';
 
 interface ResultBoutProps {
     fight: FightDetailsResponse;

@@ -1,5 +1,6 @@
 import type { MutateOptions } from '@tanstack/react-query';
 import { router } from 'expo-router';
+import { useRef } from 'react';
 
 import { isTrustedDevice, wantsSignInCode } from '@/shared/api/mock/sign-in-code/get-sign-in-code';
 import { getPendingSignIn, setPendingSignIn } from '@/shared/api/mock/sign-in-code/pending-sign-in';
@@ -14,9 +15,31 @@ interface Variables {
     data: SignInFormData;
 }
 type Options = MutateOptions<SessionUser, Error, Variables>;
+type Send = (variables: Variables, options?: Options) => void;
+
+function askForCode(send: Send, variables: Variables, options?: Options): void {
+    setPendingSignIn({
+        identifier: variables.data.identifier,
+        resume: () =>
+            new Promise(resolve =>
+                send(variables, {
+                    onSuccess: (...args) => {
+                        options?.onSuccess?.(...args);
+                        resolve(true);
+                    },
+                    onError: (...args) => {
+                        options?.onError?.(...args);
+                        resolve(false);
+                    },
+                }),
+            ),
+    });
+    router.push(routes.signInCode);
+}
 
 export function useSignInMutation() {
     const request = useSignInRequest();
+    const checkingTrust = useRef(false);
 
     const mutate = (variables: Variables, options?: Options) => {
         const { identifier } = variables.data;
@@ -24,32 +47,19 @@ export function useSignInMutation() {
             request.mutate(variables, options);
             return;
         }
-        if (getPendingSignIn() !== null) {
+        if (checkingTrust.current || getPendingSignIn() !== null) {
             return;
         }
-        void isTrustedDevice(identifier).then(trusted => {
-            if (trusted) {
-                request.mutate(variables, options);
-                return;
-            }
-            setPendingSignIn({
-                identifier,
-                resume: () =>
-                    new Promise(resolve =>
-                        request.mutate(variables, {
-                            onSuccess: (...args) => {
-                                options?.onSuccess?.(...args);
-                                resolve(true);
-                            },
-                            onError: (...args) => {
-                                options?.onError?.(...args);
-                                resolve(false);
-                            },
-                        }),
-                    ),
-            });
-            router.push(routes.signInCode);
-        });
+        checkingTrust.current = true;
+        void isTrustedDevice(identifier)
+            .finally(() => {
+                checkingTrust.current = false;
+            })
+            .then(trusted =>
+                trusted
+                    ? request.mutate(variables, options)
+                    : askForCode(request.mutate, variables, options),
+            );
     };
 
     return { ...request, mutate };

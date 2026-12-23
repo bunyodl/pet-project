@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import type { Href } from 'expo-router';
 
 import { reportError } from '@/shared/lib/error-reporter';
 
@@ -6,15 +7,17 @@ interface LocalNotification {
     title: string;
     body: string;
     fireAt: number;
+    url: Href;
 }
 
 export async function scheduleLocalNotification({
     title,
     body,
     fireAt,
+    url,
 }: LocalNotification): Promise<string> {
     return Notifications.scheduleNotificationAsync({
-        content: { title, body },
+        content: { title, body, data: { url } },
         trigger: {
             type: Notifications.SchedulableTriggerInputTypes.DATE,
             date: new Date(fireAt),

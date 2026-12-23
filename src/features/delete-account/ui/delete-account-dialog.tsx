@@ -14,6 +14,7 @@ import {
     AlertDialogIcon,
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { TextField } from '@/shared/ui/text-field';
 
 interface DeleteAccountDialogProps {
@@ -22,6 +23,7 @@ interface DeleteAccountDialogProps {
     error: Error | null;
     onClose: () => void;
     onConfirm: () => void;
+    returnFocusRef?: FocusTarget;
 }
 
 export function DeleteAccountDialog({
@@ -30,6 +32,7 @@ export function DeleteAccountDialog({
     error,
     onClose,
     onConfirm,
+    returnFocusRef,
 }: DeleteAccountDialogProps) {
     const [typed, setTyped] = useState('');
     const failure = error instanceof DeleteAccountError ? error.failure : 'failed';
@@ -41,13 +44,13 @@ export function DeleteAccountDialog({
 
     return (
         <AlertDialog open={open} onOpenChange={next => !next && close()}>
-            <AlertDialogContent variant="designed" destructive>
+            <AlertDialogContent variant="designed" destructive returnFocusRef={returnFocusRef}>
                 <AlertDialogHeader>
                     <AlertDialogIcon as={Trash2} />
                     <AlertDialogTitle>Delete Your Account?</AlertDialogTitle>
                     <AlertDialogDescription>
                         This permanently removes your profile, follows, saved events and reminders.
-                        It can't be undone.
+                        It can’t be undone.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <TextField

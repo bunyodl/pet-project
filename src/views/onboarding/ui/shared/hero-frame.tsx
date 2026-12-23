@@ -2,17 +2,10 @@ import type { Href } from 'expo-router';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { HEIGHTS, TONES } from '@/views/onboarding/config/shared/hero-frame';
 import { SkipPill } from '@/views/onboarding/ui/shared/skip-pill';
 
 import { Logo } from '@/shared/ui/logo';
-
-const TONES = {
-    navy: { ground: 'bg-navy', logo: 'white-g', skip: 'dark' },
-    ink: { ground: 'bg-ink', logo: 'white-g', skip: 'dark' },
-    light: { ground: 'bg-surface-7', logo: 'g', skip: 'light' },
-} as const;
-
-const HEIGHTS = { 430: 'h-[430px]', 470: 'h-[470px]' } as const;
 
 interface HeroFrameProps {
     tone: keyof typeof TONES;

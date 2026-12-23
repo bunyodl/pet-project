@@ -1,4 +1,4 @@
-import { UserRound } from 'lucide-react-native';
+import UserRound from 'lucide-react-native/icons/user-round';
 import { View } from 'react-native';
 
 import { Icon } from '@/shared/ui/icon';

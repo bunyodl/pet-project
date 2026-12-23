@@ -5,6 +5,7 @@ import { AchievementGrid } from '@/widgets/achievement-grid';
 
 import type { AchievementEntry } from '@/shared/api/mock/achievements/achievements';
 import { FilterChips } from '@/shared/ui/filter-chips';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 import { type AchievementFilter, FILTER_OPTIONS } from '../config/achievements-config';
 import { filterEntries } from '../lib/filter-entries';
@@ -17,7 +18,7 @@ interface AchievementsBodyProps {
     entries: AchievementEntry[] | undefined;
     isError: boolean;
     onRetry: () => void;
-    onSelect: (id: string) => void;
+    onSelect: (id: string, opener: FocusTarget) => void;
 }
 
 export function AchievementsBody({ entries, isError, onRetry, onSelect }: AchievementsBodyProps) {

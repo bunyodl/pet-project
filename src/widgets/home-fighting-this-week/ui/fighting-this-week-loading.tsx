@@ -2,7 +2,7 @@ import { ScrollView } from 'react-native';
 
 import { Skeleton } from '@/shared/ui/skeleton';
 
-const CARDS = Array.from({ length: 3 }, (_, index) => index);
+import { SKELETON_CARDS } from '../config/fighting-this-week-config';
 
 export function FightingThisWeekLoading() {
     return (
@@ -14,7 +14,7 @@ export function FightingThisWeekLoading() {
             showsHorizontalScrollIndicator={false}
             contentContainerClassName="gap-3 px-4"
         >
-            {CARDS.map(item => (
+            {SKELETON_CARDS.map(item => (
                 <Skeleton key={item} className="h-52.5 w-37.5 rounded-xl" />
             ))}
         </ScrollView>

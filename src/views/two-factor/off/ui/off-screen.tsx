@@ -1,6 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
+import {
+    INCOMPLETE_BACKUP_CODE_MESSAGE,
+    INCOMPLETE_CODE_MESSAGE,
+} from '@/views/two-factor/off/config/off-copy';
 import { isCodeComplete } from '@/views/two-factor/off/lib/is-code-complete';
 import { AlertTile } from '@/views/two-factor/off/ui/alert-tile';
 import { CodeEntry } from '@/views/two-factor/off/ui/code-entry';
@@ -16,9 +20,6 @@ import {
 
 import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
-
-const INCOMPLETE_CODE_MESSAGE = 'Enter the 6-digit code from your app.';
-const INCOMPLETE_BACKUP_CODE_MESSAGE = 'Enter the 8-character backup code.';
 
 export function OffScreen() {
     const router = useRouter();

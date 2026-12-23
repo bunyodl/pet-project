@@ -1,17 +1,10 @@
 import { useFocusEffect, useRouter, useSegments } from 'expo-router';
 import type { ReactNode } from 'react';
 
-import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { isGatedOff } from '@/app-shell/lib/is-gated-off';
+
 import type { ScreenGate } from '@/shared/config/route-gates/screen-gate';
 import { routes } from '@/shared/config/routes';
-
-function isGatedOff(gates: ScreenGate[], screen: string): boolean {
-    return gates.some(
-        ({ flag, screens }) =>
-            !isFeatureEnabled(flag) &&
-            (screens.includes(screen) || screens.includes(`${screen}/index`)),
-    );
-}
 
 interface GatedOffExitProps {
     gates: ScreenGate[];

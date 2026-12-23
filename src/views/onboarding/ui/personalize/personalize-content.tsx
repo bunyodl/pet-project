@@ -1,4 +1,4 @@
-import { CircleAlert } from 'lucide-react-native';
+import CircleAlert from 'lucide-react-native/icons/circle-alert';
 import { View } from 'react-native';
 
 import { usePersonalizeOptions } from '@/views/onboarding/model/hooks/use-personalize-options';

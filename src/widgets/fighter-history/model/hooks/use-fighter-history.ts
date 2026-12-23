@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import type { FighterDetailsResponse } from '@/entities/fighter';
+import { type FighterDetailsResponse, getNextFight } from '@/entities/fighter';
 
 import { useNow } from '@/shared/hooks/use-now';
 import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
@@ -9,7 +9,6 @@ import { HISTORY_LEVELS, INITIAL_ROW_COUNT } from '../../config/history-filters'
 import { NEXT_FIGHT_STEP_MS } from '../../config/history-style';
 import { buildHistory } from '../../lib/build-history';
 import { filterRows, getFilterOptions } from '../../lib/get-filter-options';
-import { getNextFight } from '../../lib/get-next-fight';
 import type { HistoryFilter, HistoryLevel } from '../../types/history.type';
 
 export function useFighterHistory(

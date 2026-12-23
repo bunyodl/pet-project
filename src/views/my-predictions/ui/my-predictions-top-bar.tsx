@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { SlidersHorizontal } from 'lucide-react-native';
+import SlidersHorizontal from 'lucide-react-native/icons/sliders-horizontal';
 import { View } from 'react-native';
 
 import { routes } from '@/shared/config/routes';

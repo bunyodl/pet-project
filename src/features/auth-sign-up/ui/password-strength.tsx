@@ -1,4 +1,5 @@
-import { Check, Circle } from 'lucide-react-native';
+import Check from 'lucide-react-native/icons/check';
+import Circle from 'lucide-react-native/icons/circle';
 import { View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
@@ -8,10 +9,8 @@ import { Text } from '@/shared/ui/text';
 import {
     getPasswordStrength,
     PASSWORD_CHECKLIST,
-    PASSWORD_STRENGTH_SEGMENTS,
+    PASSWORD_STRENGTH_SEGMENT_KEYS,
 } from '../lib/password-strength';
-
-const SEGMENTS = Array.from({ length: PASSWORD_STRENGTH_SEGMENTS }, (_, i) => i);
 
 export function PasswordStrength({ password }: { password: string }) {
     const strength = getPasswordStrength(password);
@@ -19,7 +18,7 @@ export function PasswordStrength({ password }: { password: string }) {
     return (
         <View className="gap-2">
             <View aria-hidden className="mt-0.5 flex-row gap-1">
-                {SEGMENTS.map(segment => (
+                {PASSWORD_STRENGTH_SEGMENT_KEYS.map(segment => (
                     <View
                         key={segment}
                         className={cn(

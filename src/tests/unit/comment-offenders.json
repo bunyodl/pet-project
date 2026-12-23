@@ -1,8 +1,6 @@
 {
     "src/app-shell/error/install-global-error-handler.ts::commented-out-code": 1,
     "src/app-shell/providers/focus-manager.ts::web-prod": 1,
-    "src/features/profile-settings/lib/exists.ts::block-length": 1,
-    "src/features/profile-settings/lib/exists.ts::jsdoc-tag": 1,
     "src/shared/lib/open-link.ts::web-prod": 1,
     "src/shared/ui/dialog.tsx::web-prod": 2,
     "src/shared/ui/dropdown-menu.tsx::web-prod": 1,

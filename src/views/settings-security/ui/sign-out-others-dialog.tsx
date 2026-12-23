@@ -11,17 +11,28 @@ import {
     AlertDialogIcon,
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 interface SignOutOthersDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onConfirm: () => void;
+    returnFocusRef?: FocusTarget;
 }
 
-export function SignOutOthersDialog({ open, onOpenChange, onConfirm }: SignOutOthersDialogProps) {
+export function SignOutOthersDialog({
+    open,
+    onOpenChange,
+    onConfirm,
+    returnFocusRef,
+}: SignOutOthersDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent variant="designed" dismissable={false}>
+            <AlertDialogContent
+                variant="designed"
+                dismissable={false}
+                returnFocusRef={returnFocusRef}
+            >
                 <AlertDialogHeader>
                     <AlertDialogIcon as={LogOut} />
                     <AlertDialogTitle>Sign Out Other Devices?</AlertDialogTitle>

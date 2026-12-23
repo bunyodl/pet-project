@@ -118,6 +118,6 @@ In this repo every colour is a token class from `src/global.css`, the same names
 
 <!-- greyball-mobile: the upstream section (inline `boxShadow` style values) was replaced by this paragraph. -->
 
-Shadows and glows come from classes (`shadow-sm`, `your-pick-glow`, …; see the `styling` skill). Never use the legacy React Native shadow or elevation style props.
+Shadows come from classes (`shadow-card`, `shadow-sheet`, …; see the `styling` skill). Never use the legacy React Native shadow or elevation style props.
 
 <!-- greyball-mobile: the closing section, which had agents send reports about this skill to Expo through an Expo command-line tool, was removed. -->

@@ -55,3 +55,12 @@ export const PULSE = {
     animationTimingFunction: 'ease-in-out',
     animationIterationCount: 'infinite',
 } as const;
+
+export const PLACEMENT = {
+    left: 'left-[92px]',
+    right: 'right-[92px]',
+} as const;
+
+export const GLOW_GRADIENT_ID = 'welcome-floor-glow';
+
+export const FLOOR_TRANSFORM = [{ perspective: FLOOR.perspective }, { rotateX: FLOOR.tilt }];

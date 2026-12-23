@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react-native';
+import ExternalLink from 'lucide-react-native/icons/external-link';
 import { Pressable } from 'react-native';
 
 import { getOpenableUrl, openLink } from '@/shared/lib/open-link';

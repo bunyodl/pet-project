@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { Text } from '@/shared/ui/text';
 
 import type { BoutFighter } from './bout-fighter';
@@ -12,6 +13,7 @@ interface BoutCompactBodyProps {
     fighterB: BoutFighter;
     predictLabel?: string;
     onPredict?: () => void;
+    predictRef?: FocusTarget;
     cancelled?: boolean;
 }
 
@@ -21,6 +23,7 @@ function BoutCompactBody({
     fighterB,
     predictLabel,
     onPredict,
+    predictRef,
     cancelled,
 }: BoutCompactBodyProps) {
     const nameClass = cn(
@@ -43,7 +46,12 @@ function BoutCompactBody({
                 </View>
             </View>
             {predictLabel ? (
-                <BoutPredictButton outline label={predictLabel} onPress={onPredict} />
+                <BoutPredictButton
+                    ref={predictRef}
+                    outline
+                    label={predictLabel}
+                    onPress={onPredict}
+                />
             ) : null}
         </>
     );

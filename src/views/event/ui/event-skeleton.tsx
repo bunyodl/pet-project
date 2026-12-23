@@ -2,7 +2,7 @@ import { ScrollView, View } from 'react-native';
 
 import { Skeleton } from '@/shared/ui/skeleton';
 
-const BOUT_ROWS = [0, 1, 2];
+import { SKELETON_BOUT_ROWS } from '../config/event-skeleton';
 
 export function EventSkeleton() {
     return (
@@ -28,7 +28,7 @@ export function EventSkeleton() {
                 <Skeleton className="mt-4 h-4 w-14 rounded-lg" />
             </View>
             <View className="gap-2.5 px-4 pt-5.5">
-                {BOUT_ROWS.map(row => (
+                {SKELETON_BOUT_ROWS.map(row => (
                     <Skeleton key={row} className="h-32 rounded-xl" />
                 ))}
             </View>

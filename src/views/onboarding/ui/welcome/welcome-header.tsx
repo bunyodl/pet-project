@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { X } from 'lucide-react-native';
+import X from 'lucide-react-native/icons/x';
 import { Pressable, View } from 'react-native';
 
 import { routes } from '@/shared/config/routes';

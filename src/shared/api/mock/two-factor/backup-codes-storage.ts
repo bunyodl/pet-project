@@ -6,9 +6,14 @@ import {
 
 const KEY_PREFIX = 'greyball.two-factor.backup-codes.';
 
+function isCodeList(value: unknown): value is string[] {
+    return Array.isArray(value) && value.every(code => typeof code === 'string');
+}
+
 export async function readBackupCodes(userId: string): Promise<string[]> {
     const stored = await readSecureItem(KEY_PREFIX + userId);
-    return stored === null ? [] : (JSON.parse(stored) as string[]);
+    const parsed: unknown = stored === null ? [] : JSON.parse(stored);
+    return isCodeList(parsed) ? parsed : [];
 }
 
 export async function writeBackupCodes(userId: string, codes: string[]): Promise<void> {

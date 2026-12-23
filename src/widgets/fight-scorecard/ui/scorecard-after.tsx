@@ -1,3 +1,4 @@
+import { type ComponentRef, useRef } from 'react';
 import { View } from 'react-native';
 
 import {
@@ -8,15 +9,13 @@ import {
 } from '@/features/score-fight';
 import { useSavedRounds, useScoreRound } from '@/features/score-round';
 
-import type { RefereeDeduction } from '@/shared/api/mock/round-scoring/round-scoring';
 import { Button } from '@/shared/ui/button';
 
+import { NO_DEDUCTIONS } from '../config/scorecard-config';
 import { makeScoreDraft } from '../lib/make-score-draft';
 import { pickAfterCard } from '../lib/pick-after-card';
 import type { FightScorecardProps } from '../types/fight-scorecard-props.type';
 import { AfterCardSection } from './after-card-section';
-
-const NO_DEDUCTIONS: RefereeDeduction[] = [];
 
 type ScorecardAfterProps = FightScorecardProps & {
     rules: FightRules;
@@ -40,6 +39,7 @@ export function ScorecardAfter({
         winner: result?.winner ?? null,
     });
     const { target, close } = useScoreRound();
+    const scoreRef = useRef<ComponentRef<typeof View>>(null);
     const deductions = judging.data?.deductions ?? NO_DEDUCTIONS;
     const forThisFight = target !== null && target.fightId === fightId;
     const after = pickAfterCard(live, locked, roundCount);
@@ -57,7 +57,9 @@ export function ScorecardAfter({
                     judged={result?.judged ?? true}
                 />
             ) : (
-                <Button onPress={() => onScoreRound(1)}>Score This Fight</Button>
+                <Button ref={scoreRef} onPress={() => onScoreRound(1, scoreRef)}>
+                    Score This Fight
+                </Button>
             )}
             <ScoreFightSheet
                 open={forThisFight && target.isOpen}
@@ -68,6 +70,7 @@ export function ScorecardAfter({
                 fighters={fighters}
                 scoreDraft={makeScoreDraft(deductions, fighters)}
                 onClose={close}
+                returnFocusRef={scoreRef}
             />
         </View>
     );

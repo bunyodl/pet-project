@@ -5,14 +5,8 @@ import type { PredictionTier } from '@/entities/prediction';
 import { Text } from '@/shared/ui/text';
 
 import { TIER_ORDER } from '../config/my-predictions-header-config';
+import { getPathPlace } from '../lib/get-path-place';
 import { PathMedal } from './path-medal';
-
-function placeOf(index: number, currentIndex: number) {
-    if (index === currentIndex) {
-        return 'current';
-    }
-    return index < currentIndex ? 'past' : 'future';
-}
 
 export function YourPath({ tier }: { tier: PredictionTier }) {
     const currentIndex = TIER_ORDER.indexOf(tier);
@@ -24,7 +18,7 @@ export function YourPath({ tier }: { tier: PredictionTier }) {
             </Text>
             <View className="flex-row items-end gap-1">
                 {TIER_ORDER.map((name, index) => (
-                    <PathMedal key={name} tier={name} place={placeOf(index, currentIndex)} />
+                    <PathMedal key={name} tier={name} place={getPathPlace(index, currentIndex)} />
                 ))}
             </View>
         </View>

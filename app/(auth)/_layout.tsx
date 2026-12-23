@@ -2,6 +2,7 @@ import { Stack, useSegments } from 'expo-router';
 import { useState } from 'react';
 import { useResolveClassNames } from 'uniwind';
 
+import { VERIFY_EMAIL_SEGMENT } from '@/app-shell/config/route-segments';
 import { GatedOffExit } from '@/app-shell/navigation/gated-off-exit';
 
 import { AuthShell } from '@/views/auth-shell';
@@ -10,8 +11,6 @@ import { SignedOutOnly } from '@/entities/user';
 
 import { AUTH_GATES } from '@/shared/config/route-gates/auth-gates';
 import { renderGatedScreens } from '@/shared/config/route-gates/render-gated-screens';
-
-const VERIFY_EMAIL_SEGMENT = 'verify-email';
 
 export default function AuthLayout() {
     const { backgroundColor } = useResolveClassNames('bg-background');

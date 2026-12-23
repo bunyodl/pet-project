@@ -39,7 +39,7 @@ export function PenaltyRecapScreen({ penalties }: { penalties: Penalties }) {
             >
                 <RecapLevelSection level={recap.level} />
             </MotionIn>
-            <RecapActions />
+            <RecapActions card={recap.share} />
         </ScrollView>
     );
 }

@@ -1,3 +1,4 @@
+import type { WrappedStat } from './wrapped-stat.type';
 import type { WrappedUser } from './wrapped-story.type';
 
 export type WrappedShareBackground = 'navy' | 'ink' | 'blue';
@@ -9,15 +10,9 @@ export interface WrappedShareOptions {
     hidden: readonly WrappedShareStat[];
 }
 
-export interface WrappedShareCardStat {
-    id: string;
-    value: string;
-    label: string;
-}
-
 export interface WrappedShareContent {
     title: string;
     name: string;
     user: WrappedUser | null;
-    stats: WrappedShareCardStat[];
+    stats: WrappedStat[];
 }

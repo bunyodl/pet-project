@@ -15,6 +15,7 @@ let mockParams: Record<string, string | undefined> = {};
 jest.mock('expo-router', () => ({
     useRouter: () => ({ replace: mockReplace, setParams: mockSetParams }),
     useLocalSearchParams: () => mockParams,
+    useFocusEffect: jest.fn(),
 }));
 
 async function fillAndSave() {

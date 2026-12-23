@@ -2,9 +2,7 @@ import { View } from 'react-native';
 import Svg, { Line } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
-const DASH = '6 6';
-const STROKE_WIDTH = 2;
-const STROKE_OPACITY = 0.5;
+import { DASH, STROKE_OPACITY, STROKE_WIDTH } from '@/views/two-factor/open-app/config/open-app';
 
 export function DashedConnector() {
     const stroke = String(useCSSVariable('--color-on-dark'));

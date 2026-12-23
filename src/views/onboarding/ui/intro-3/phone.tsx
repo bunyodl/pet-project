@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { SCREEN_MOTION } from '@/views/onboarding/config/intro-3/crowd-motion';
-import { PHONE_SCREEN_COLOR } from '@/views/onboarding/config/intro-3/crowd-rows';
+import { PHONE_SCREEN_COLOR, PHONE_SHAPE } from '@/views/onboarding/config/intro-3/crowd-rows';
 import type { CrowdPhone } from '@/views/onboarding/model/intro-3/build-crowd';
 
 interface PhoneProps {
@@ -11,12 +11,6 @@ interface PhoneProps {
     animated: boolean;
 }
 
-const ARM_TILT = '14deg';
-const DEVICE_TILT = '10deg';
-const RAISED = 0.3;
-const PHONE_RADIUS = 4;
-const SCREEN_RADIUS = 2;
-
 export function Phone({ phone, color, animated }: PhoneProps) {
     return (
         <>
@@ -24,9 +18,9 @@ export function Phone({ phone, color, animated }: PhoneProps) {
                 className="absolute"
                 style={{
                     ...phone.arm,
-                    borderRadius: PHONE_RADIUS,
+                    borderRadius: PHONE_SHAPE.radius,
                     backgroundColor: color,
-                    transform: [{ rotate: ARM_TILT }],
+                    transform: [{ rotate: PHONE_SHAPE.armTilt }],
                     transformOrigin: '50% 100%',
                 }}
             />
@@ -34,9 +28,9 @@ export function Phone({ phone, color, animated }: PhoneProps) {
                 className="absolute p-0.5"
                 style={{
                     ...phone.device,
-                    borderRadius: PHONE_RADIUS,
+                    borderRadius: PHONE_SHAPE.radius,
                     backgroundColor: color,
-                    transform: [{ rotate: DEVICE_TILT }],
+                    transform: [{ rotate: PHONE_SHAPE.deviceTilt }],
                 }}
             >
                 <Animated.View
@@ -44,8 +38,8 @@ export function Phone({ phone, color, animated }: PhoneProps) {
                     style={[
                         {
                             backgroundColor: PHONE_SCREEN_COLOR,
-                            borderRadius: SCREEN_RADIUS,
-                            opacity: RAISED,
+                            borderRadius: PHONE_SHAPE.screenRadius,
+                            opacity: PHONE_SHAPE.screenOpacity,
                         },
                         animated ? SCREEN_MOTION[phone.variant] : undefined,
                     ]}

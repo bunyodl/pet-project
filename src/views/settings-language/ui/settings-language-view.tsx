@@ -1,12 +1,11 @@
 import { ScrollView, View } from 'react-native';
 
+import { keepEnglish } from '@/views/settings-language/lib/keep-english';
 import { LanguageHeader } from '@/views/settings-language/ui/language-header';
 
 import { OptionCard, OptionCardGroup } from '@/shared/ui/option-card';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { Text } from '@/shared/ui/text';
-
-const keepEnglish = () => undefined;
 
 export function SettingsLanguageView() {
     return (

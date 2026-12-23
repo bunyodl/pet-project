@@ -4,8 +4,6 @@ import { useCSSVariable } from 'uniwind';
 
 import { RAY_GEOMETRY, RAYS, SPIN } from '../config/unlock-motion';
 
-const { center: CENTER, points: RAY_POINTS, angles: RAY_ANGLES } = RAY_GEOMETRY;
-
 export function RayWheel() {
     const reduced = useReducedMotion();
     const color = useCSSVariable('--color-on-dark');
@@ -19,8 +17,8 @@ export function RayWheel() {
             style={{
                 width: RAYS.box,
                 height: RAYS.box,
-                top: RAYS.centerTop - CENTER,
-                marginLeft: -CENTER,
+                top: RAYS.centerTop - RAY_GEOMETRY.center,
+                marginLeft: -RAY_GEOMETRY.center,
                 ...(reduced
                     ? {}
                     : {
@@ -32,13 +30,13 @@ export function RayWheel() {
             }}
         >
             <Svg width={RAYS.box} height={RAYS.box}>
-                {RAY_ANGLES.map((angle, index) => (
+                {RAY_GEOMETRY.angles.map((angle, index) => (
                     <Polygon
                         key={angle}
-                        points={RAY_POINTS}
+                        points={RAY_GEOMETRY.points}
                         fill={fill}
                         fillOpacity={index % 2 ? RAYS.opacity.odd : RAYS.opacity.even}
-                        transform={`rotate(${String(angle)} ${String(CENTER)} ${String(CENTER)})`}
+                        transform={`rotate(${String(angle)} ${String(RAY_GEOMETRY.center)} ${String(RAY_GEOMETRY.center)})`}
                     />
                 ))}
             </Svg>

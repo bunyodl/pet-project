@@ -1,12 +1,11 @@
 import { useFeature } from '@/shared/hooks/use-feature';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
+import { NO_EXTRAS } from '../config/no-extras';
 import { useProfileExtras } from '../model/hooks/use-profile-extras';
 import { EditProfileForm } from './edit-profile-form';
 import { ProfileFormSkeleton } from './profile-form-skeleton';
 import { ProfileLoadError } from './profile-load-error';
-
-const NO_EXTRAS = { city: '', bio: '' };
 
 export function ProfileSettingsForm() {
     const userQuery = useGetCurrentUser();

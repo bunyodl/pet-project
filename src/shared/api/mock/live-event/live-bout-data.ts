@@ -7,5 +7,5 @@ export const liveBoutData: LiveBout = {
     round: 2,
     fighterA: 'K. Mori',
     fighterB: 'L. Ferreira',
-    fightId: 'mock-live-bout',
+    fightId: '516643',
 };

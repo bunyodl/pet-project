@@ -1,6 +1,8 @@
 import { type Href, Link } from 'expo-router';
 import { Pressable } from 'react-native';
 
+import { TONES } from '@/views/onboarding/config/shared/skip-pill';
+
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
@@ -8,11 +10,6 @@ interface SkipPillProps {
     href: Href;
     tone?: 'dark' | 'light';
 }
-
-const TONES = {
-    dark: { pill: 'bg-on-dark/14', label: 'text-on-dark' },
-    light: { pill: 'bg-on-dark', label: 'text-ink' },
-} as const;
 
 export function SkipPill({ href, tone = 'dark' }: SkipPillProps) {
     return (

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Bell } from 'lucide-react-native';
+import Bell from 'lucide-react-native/icons/bell';
 import { AppState } from 'react-native';
 
 import { isAllowedBySettings } from '@/features/push-notifications/lib/notification-category';

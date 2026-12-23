@@ -2,11 +2,7 @@ import type { DeleteAccountFailure } from '@/features/delete-account/lib/delete-
 
 import { Banner } from '@/shared/ui/banner';
 
-const MESSAGES: Record<DeleteAccountFailure, string> = {
-    failed: "Couldn't delete your account. Try again or contact support.",
-    unavailable:
-        "Account deletion isn't available in the app yet. Email support@greyball.com and we'll remove your account.",
-};
+import { DELETE_FAILURE_COPY } from '../config/delete-failure-copy';
 
 interface DeleteFailureBannerProps {
     failure: DeleteAccountFailure;
@@ -14,6 +10,9 @@ interface DeleteFailureBannerProps {
 
 export function DeleteFailureBanner({ failure }: DeleteFailureBannerProps) {
     return (
-        <Banner variant={failure === 'failed' ? 'error' : 'notice'} message={MESSAGES[failure]} />
+        <Banner
+            variant={failure === 'failed' ? 'error' : 'notice'}
+            message={DELETE_FAILURE_COPY[failure]}
+        />
     );
 }

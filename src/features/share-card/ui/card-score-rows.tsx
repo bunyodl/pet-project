@@ -27,6 +27,7 @@ export function CardScoreRows({ rounds, total, totalLabel }: CardScoreRowsProps)
                 rightScore={total.right}
                 max={rounds.length * ROUND_POINTS}
                 label={totalLabel}
+                variant="total"
                 className="bg-primary-tint greyball-border min-h-0 border-0 p-3.5"
             />
         </>

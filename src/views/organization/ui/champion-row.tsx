@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { Trophy } from 'lucide-react-native';
+import Trophy from 'lucide-react-native/icons/trophy';
 import { Pressable, View } from 'react-native';
 
 import type { OrganizationChampion } from '@/shared/api/mock/organization-roster/organization-roster';

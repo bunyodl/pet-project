@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { InfoRow } from '@/views/two-factor/manage/ui/info-row';
@@ -17,6 +17,7 @@ interface BackupCodesGroupProps {
 export function BackupCodesGroup({ codesLeft, total }: BackupCodesGroupProps) {
     const online = useIsOnline();
     const [confirming, setConfirming] = useState(false);
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
     const showSaved = useOpenBackupCodes('saved');
     const getNew = useOpenBackupCodes('new');
 
@@ -30,6 +31,7 @@ export function BackupCodesGroup({ codesLeft, total }: BackupCodesGroupProps) {
                 />
                 <InfoRow label="Show Codes" chevron offline={!online} onPress={showSaved.open} />
                 <InfoRow
+                    ref={openerRef}
                     label="Get New Codes"
                     description="Your old codes stop working"
                     chevron
@@ -41,6 +43,7 @@ export function BackupCodesGroup({ codesLeft, total }: BackupCodesGroupProps) {
                 open={confirming}
                 onOpenChange={setConfirming}
                 onConfirm={getNew.open}
+                returnFocusRef={openerRef}
             />
         </View>
     );

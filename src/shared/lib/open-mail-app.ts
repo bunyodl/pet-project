@@ -1,21 +1,19 @@
-import * as Linking from 'expo-linking';
 import { Platform } from 'react-native';
+
+import { openLink } from '@/shared/lib/open-link';
+import { showToast } from '@/shared/ui/show-toast';
 
 const IOS_MAIL_URL = 'message://';
 const BLANK_MAILTO_URL = 'mailto:';
-
-async function tryOpen(url: string): Promise<boolean> {
-    try {
-        await Linking.openURL(url);
-        return true;
-    } catch {
-        return false;
-    }
-}
+const NO_MAIL_APP_MESSAGE =
+    'Couldn’t open a mail app. Check your inbox in the app you use for email.';
 
 export async function openMailApp(): Promise<boolean> {
-    if (Platform.OS === 'ios' && (await tryOpen(IOS_MAIL_URL))) {
-        return true;
+    const opened =
+        (Platform.OS === 'ios' && (await openLink(IOS_MAIL_URL))) ||
+        (await openLink(BLANK_MAILTO_URL));
+    if (!opened) {
+        showToast({ message: NO_MAIL_APP_MESSAGE, tone: 'loss' });
     }
-    return tryOpen(BLANK_MAILTO_URL);
+    return opened;
 }

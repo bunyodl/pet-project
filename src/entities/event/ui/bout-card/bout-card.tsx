@@ -1,7 +1,9 @@
 import { Pressable } from 'react-native';
 
 import { Card } from '@/shared/ui/card';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
+import { BIG_CARD_VARIANT } from '../../config/bout-card-variant';
 import { BoutBigBody } from './bout-big-body';
 import { BoutCancelledBody } from './bout-cancelled-body';
 import { BoutCompactBody } from './bout-compact-body';
@@ -15,15 +17,10 @@ interface BoutCardProps {
     predictLabel?: string;
     reason?: string;
     onPredict?: () => void;
+    predictRef?: FocusTarget;
     onOpenFight?: () => void;
     className?: string;
 }
-
-const BIG_CARD_VARIANT = {
-    main: 'main',
-    dark: 'dark',
-    'co-main': 'default',
-} as const;
 
 function BoutCard({
     variant,
@@ -33,6 +30,7 @@ function BoutCard({
     predictLabel,
     reason,
     onPredict,
+    predictRef,
     onOpenFight,
     className,
 }: BoutCardProps) {
@@ -64,6 +62,7 @@ function BoutCard({
                         fighterB={fighterB}
                         predictLabel={predictLabel}
                         onPredict={onPredict}
+                        predictRef={predictRef}
                     />
                 </Card>
             </Pressable>
@@ -80,6 +79,7 @@ function BoutCard({
                 fighterB={fighterB}
                 predictLabel={predictLabel}
                 onPredict={onPredict}
+                predictRef={predictRef}
                 onOpenFight={onOpenFight}
             />
         </Card>

@@ -11,6 +11,7 @@ import {
     withTiming,
 } from 'react-native-reanimated';
 
+import { SCROLLED_AFTER, SWITCH_MS } from '@/shared/config/kit/pinned-back';
 import { cn } from '@/shared/lib/class-names/cn';
 import { PinnedCopy } from '@/shared/ui/pinned-copy';
 
@@ -31,8 +32,6 @@ interface PinnedBackProps {
     scrolled?: React.ReactNode;
 }
 
-const SCROLLED_AFTER = 0.5;
-const SWITCH_MS = 150;
 const ZERO_SIZE_AT_TOP_LEFT_READS_FIRST = 'absolute top-0 left-0';
 
 const PinnedLayerContext = React.createContext<PinnedLayerValue | null>(null);

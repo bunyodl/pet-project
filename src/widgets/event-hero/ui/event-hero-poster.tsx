@@ -1,4 +1,4 @@
-import { ChevronLeft } from 'lucide-react-native';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
@@ -9,10 +9,9 @@ import { IconButton } from '@/shared/ui/icon-button';
 import { PinnedBack } from '@/shared/ui/pinned-back';
 import { useSafeTopHeight } from '@/shared/ui/safe-top';
 
+import { POSTER_PADDING } from '../config/event-hero-config';
 import { SQUARE_CORNERS } from '../config/square-corners';
 import { useBackOrHome } from '../model/hooks/use-back-or-home';
-
-const POSTER_PADDING = 16;
 
 interface EventHeroPosterProps {
     event: EventDetailsResponse;

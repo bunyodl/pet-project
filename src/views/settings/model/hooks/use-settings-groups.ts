@@ -1,5 +1,3 @@
-import { WifiOff } from 'lucide-react-native';
-
 import { buildSettingsGroups } from '@/views/settings/lib/build-settings-groups';
 
 import { useNotificationSettings } from '@/features/notification-settings';
@@ -9,13 +7,8 @@ import { useGetCurrentUser } from '@/entities/user';
 
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { useUnitPreference } from '@/shared/hooks/use-unit-preference';
+import { showNeedsConnection } from '@/shared/lib/offline/show-needs-connection';
 import { UNIT_PREFERENCE_NAMES } from '@/shared/lib/units/unit-system';
-import { NEEDS_CONNECTION_MESSAGE } from '@/shared/ui/offline-disabled-button';
-import { showToast } from '@/shared/ui/show-toast';
-
-function showNeedsConnection() {
-    showToast({ message: NEEDS_CONNECTION_MESSAGE, icon: WifiOff });
-}
 
 function pushValue(push: boolean | undefined): string | undefined {
     if (push === undefined) {

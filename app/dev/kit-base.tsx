@@ -1,4 +1,7 @@
-import { Bell, Calendar, ChevronRight, Search } from 'lucide-react-native';
+import Bell from 'lucide-react-native/icons/bell';
+import Calendar from 'lucide-react-native/icons/calendar';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
+import Search from 'lucide-react-native/icons/search';
 import { type ReactNode, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

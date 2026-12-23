@@ -3,7 +3,7 @@
 Layers, top to bottom. A layer imports only from layers below it (Biome `noRestrictedImports` and the `architecture-*.spec.ts` files enforce it).
 
 ```
-app/                   routes only: thin files rendering one view; (site)/ (auth)/ (onboarding)/ dev/
+app/                   routes only: thin files rendering one view; (site)/ (account)/ (settings)/ (full)/ (auth)/ (onboarding)/ dev/
 src/app-shell/         providers/ (one file per provider), error/
 src/views/<screen>/    index.tsx wires; ui/ (screen parts, skeleton); model/ if state
 src/widgets/<name>/    index.ts public API; ui/ model/ lib/; a grouping folder holds slices, each with its own index.ts
@@ -16,6 +16,7 @@ src/tests/             unit/ (specs, architecture-*.spec.ts) helpers/ fixtures/ 
 ## Import and layout rules
 
 - **Never create `src/app/`**: expo-router takes it as the route root and the real `app/` routes vanish. Providers live in `src/app-shell/` (`@/app-shell/...`). `@/` means `./src/`.
+- Route groups pick the frame: `(site)` has the tab bar; `(account)` is signed-in only (`AccountSessionGate`); `(settings)` holds the settings screens a guest can open; `(full)` is full screen (search, share, Wrapped, recap, unlock); `(auth)` and `(onboarding)` are their flows. Each group's flag gates are in `src/shared/config/route-gates/` (onboarding keeps its own in its layout).
 - Imports go downward only. No same-layer cross-slice import: a view never imports a view, an entity never imports an entity. A relative import never leaves its slice.
 - Other slices are reached only through the root `index.ts` (`@/entities/event`), and `index.ts` exports only what another slice imports.
 - `shared` has no `index` files (`@/shared/lib/class-names/cn`) and imports nothing above it. It holds only what two or more slices use; code used by one slice lives in it.

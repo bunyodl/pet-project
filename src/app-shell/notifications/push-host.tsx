@@ -1,7 +1,11 @@
-import { usePredictionSettings } from '@/features/prediction-settings';
-import { PushNotificationsHost } from '@/features/push-notifications';
+import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
+
+import { PushSettingsHost } from './push-settings-host';
 
 export function PushHost() {
-    const { settings } = usePredictionSettings();
-    return <PushNotificationsHost predictionSettings={settings} />;
+    return (
+        <FeatureGate name="pushNotifications">
+            <PushSettingsHost />
+        </FeatureGate>
+    );
 }

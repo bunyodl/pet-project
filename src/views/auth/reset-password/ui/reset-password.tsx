@@ -1,19 +1,13 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { X } from 'lucide-react-native';
-import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useLocalSearchParams } from 'expo-router';
+
+import { AuthBackHeader } from '@/widgets/auth-back-header';
 
 import { ExpiredLink, ResetPasswordForm } from '@/features/auth-reset-password';
 
 import { routes } from '@/shared/config/routes';
-import { IconButton } from '@/shared/ui/icon-button';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
-const HEADER_TOP = 56;
-
 export function ResetPasswordPage() {
-    const router = useRouter();
-    const insets = useSafeAreaInsets();
     const { token, error, email } = useLocalSearchParams<{
         token?: string;
         error?: string;
@@ -23,13 +17,7 @@ export function ResetPasswordPage() {
 
     return (
         <ScreenEnter>
-            <View className="px-4" style={{ paddingTop: Math.max(insets.top, HEADER_TOP) }}>
-                <IconButton
-                    icon={X}
-                    label="Cancel"
-                    onPress={() => router.replace(routes.signIn())}
-                />
-            </View>
+            <AuthBackHeader cancel fallbackHref={routes.signIn()} />
             {linkUsable && token ? (
                 <ResetPasswordForm token={token} email={email} />
             ) : (

@@ -1,6 +1,7 @@
 import type { AchievementEntry } from '@/shared/api/mock/achievements/achievements';
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
 import { Button } from '@/shared/ui/button';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 import { PinActions } from './pin-actions';
 import { SheetHeader } from './sheet-header';
@@ -9,9 +10,15 @@ interface AchievementDetailSheetProps {
     entry: AchievementEntry | null;
     entries: AchievementEntry[];
     onClose: () => void;
+    returnFocusRef?: FocusTarget;
 }
 
-export function AchievementDetailSheet({ entry, entries, onClose }: AchievementDetailSheetProps) {
+export function AchievementDetailSheet({
+    entry,
+    entries,
+    onClose,
+    returnFocusRef,
+}: AchievementDetailSheetProps) {
     return (
         <BottomSheet
             open={entry !== null}
@@ -21,6 +28,7 @@ export function AchievementDetailSheet({ entry, entries, onClose }: AchievementD
                 }
             }}
             className="items-center gap-3"
+            returnFocusRef={returnFocusRef}
         >
             {entry === null ? null : (
                 <>

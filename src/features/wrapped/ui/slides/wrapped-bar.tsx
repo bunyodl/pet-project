@@ -1,8 +1,9 @@
-import { View } from 'react-native';
-
 import { cn } from '@/shared/lib/class-names/cn';
+import { Progress } from '@/shared/ui/progress';
 
-import { WrappedEntrance } from '../wrapped-entrance';
+import { useEntranceStyle } from '../../model/hooks/use-entrance-style';
+
+const GROW_FROM_LEFT = { transformOrigin: 'left' };
 
 interface WrappedBarProps {
     percent: number;
@@ -12,16 +13,14 @@ interface WrappedBarProps {
 }
 
 export function WrappedBar({ percent, delay, className, fillClassName }: WrappedBarProps) {
-    const width = Math.min(100, Math.max(0, percent));
+    const grow = useEntranceStyle('grow', delay);
 
     return (
-        <View className={cn('bg-on-dark/15 h-2 overflow-hidden rounded-xs', className)}>
-            <WrappedEntrance kind="grow" delay={delay} className="h-full">
-                <View
-                    className={cn('bg-on-dark h-full', fillClassName)}
-                    style={{ width: `${width}%` }}
-                />
-            </WrappedEntrance>
-        </View>
+        <Progress
+            value={percent}
+            className={cn('bg-on-dark/15 h-2 rounded-xs', className)}
+            indicatorClassName={cn('bg-on-dark rounded-none', fillClassName)}
+            indicatorStyle={[GROW_FROM_LEFT, grow]}
+        />
     );
 }

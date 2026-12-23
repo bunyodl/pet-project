@@ -1,4 +1,5 @@
-import { Clock, X } from 'lucide-react-native';
+import Clock from 'lucide-react-native/icons/clock';
+import X from 'lucide-react-native/icons/x';
 import { Pressable, View } from 'react-native';
 
 import { Button } from '@/shared/ui/button';

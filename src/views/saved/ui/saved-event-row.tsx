@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { Link } from 'expo-router';
-import { Bookmark } from 'lucide-react-native';
+import Bookmark from 'lucide-react-native/icons/bookmark';
 import { Pressable, View } from 'react-native';
 
 import type { SavedEvent } from '@/shared/api/mock/saved/saved-event';

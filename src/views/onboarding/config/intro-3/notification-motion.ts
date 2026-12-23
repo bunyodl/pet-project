@@ -73,3 +73,5 @@ export const WIN_MOTION = {
     animationFillMode: 'both',
     animationIterationCount: 'infinite',
 } as const;
+
+export const NOTIFICATION_SHADOW = '0 10px 30px rgba(0, 0, 0, 0.25)';

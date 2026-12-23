@@ -16,16 +16,12 @@ import {
     BOB_RIGHT,
     FIGHTERS,
     MIRROR,
+    PLACEMENT,
 } from '@/views/onboarding/config/welcome/welcome-scene';
 
 interface FighterProps {
     side: keyof typeof FIGHTERS;
 }
-
-const PLACEMENT = {
-    left: 'left-[92px]',
-    right: 'right-[92px]',
-} as const;
 
 export function Fighter({ side }: FighterProps) {
     const reduced = useReducedMotion();

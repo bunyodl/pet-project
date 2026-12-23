@@ -1,19 +1,25 @@
-import { Building2 } from 'lucide-react-native';
+import Building2 from 'lucide-react-native/icons/building-complex';
 import { View } from 'react-native';
 
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
+import { OfflineEmptyState } from '@/shared/ui/offline-empty-state';
 
 interface ExploreOrganizationsEmptyProps {
     errorMessage: string | null;
+    offline: boolean;
     onRetry: () => void;
 }
 
 export function ExploreOrganizationsEmpty({
     errorMessage,
+    offline,
     onRetry,
 }: ExploreOrganizationsEmptyProps) {
+    if (offline) {
+        return <OfflineEmptyState onRetry={onRetry} />;
+    }
     if (errorMessage) {
         return (
             <View className="px-4 pt-5.5">

@@ -1,5 +1,5 @@
 import { Link, useRouter } from 'expo-router';
-import { Settings2 } from 'lucide-react-native';
+import Settings2 from 'lucide-react-native/icons/settings-2';
 import { Pressable, View } from 'react-native';
 
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';

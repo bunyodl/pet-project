@@ -2,7 +2,9 @@ import { type Scorecard, useAfterFightJudging } from '@/features/score-fight';
 
 import { useGetEventFight } from '@/entities/event';
 
-import { boutTitle, initialsOf, lastName } from '../../lib/pick-names';
+import { getLastName } from '@/shared/lib/strings/get-last-name';
+
+import { boutTitle, initialsOf } from '../../lib/pick-names';
 import { scorecardBanner, scorecardMeta } from '../../lib/scorecard-banner';
 import type { PickRowData } from '../../types/pick-row.type';
 
@@ -40,7 +42,7 @@ export function useScorecardRow(card: Scorecard, eventName: string | null): Pick
         banner: scorecardBanner({
             card,
             finished,
-            pickedName: lastName(picked.fullName),
+            pickedName: getLastName(picked.fullName),
             fanMatchPercent: finished ? judging.data?.fanMatchPercent : undefined,
         }),
     };

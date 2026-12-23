@@ -20,6 +20,8 @@ export function FansOnRound({ fans, fighters }: FansOnRoundProps) {
                 leftPercent={fans.leftPercent}
                 rightPercent={fans.rightPercent}
                 drawPercent={fans.drawPercent}
+                rightTone="soft"
+                grow
                 label={`Fans on Round ${fans.round} · ${fans.cards} live cards`}
             />
             <View className="flex-row justify-between">

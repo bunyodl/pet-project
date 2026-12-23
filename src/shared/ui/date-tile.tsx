@@ -2,30 +2,10 @@ import { View } from 'react-native';
 
 import { FIXED_BOX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
 import { cn } from '@/shared/lib/class-names/cn';
+import { readDate } from '@/shared/ui/date-tile-label';
 import { Text } from '@/shared/ui/text';
 
-const MONTH_NAMES = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-];
-
 const SIZE_CLASS = { xl: 'size-21', lg: 'size-16', sm: 'size-12' } as const;
-
-function readDate(month: string, day: string) {
-    const prefix = month.slice(0, 3).toLowerCase();
-    const name = MONTH_NAMES.find(candidate => candidate.slice(0, 3).toLowerCase() === prefix);
-    return `${name ?? month} ${Number(day) || day}`;
-}
 
 interface DateTileProps {
     month: string;

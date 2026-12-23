@@ -1,4 +1,4 @@
-import { Trophy } from 'lucide-react-native';
+import Trophy from 'lucide-react-native/icons/trophy';
 import type { ReactElement } from 'react';
 import { type RefreshControlProps, ScrollView, View } from 'react-native';
 

@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { SafeTop } from '@/shared/ui/safe-top';
 import { Skeleton } from '@/shared/ui/skeleton';
 
-const QUICK_LINK_TILES = [0, 1, 2, 3];
+import { QUICK_LINK_TILES } from '../config/home-config';
 
 export function HomeSkeleton() {
     return (

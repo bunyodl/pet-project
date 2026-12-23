@@ -1,4 +1,4 @@
-import { Star } from 'lucide-react-native';
+import Star from 'lucide-react-native/icons/star';
 import { View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
@@ -7,10 +7,7 @@ import type { TierStars } from '@/entities/prediction';
 import { Icon } from '@/shared/ui/icon';
 
 import { STAR_SIZE } from '../config/my-predictions-header-config';
-
-function colorOf(value: string | number | undefined): string | undefined {
-    return typeof value === 'string' ? value : undefined;
-}
+import { colorOf } from '../lib/color-of';
 
 export function TierStarsRow({ stars }: { stars: TierStars }) {
     const gold = colorOf(useCSSVariable('--color-gold-border'));

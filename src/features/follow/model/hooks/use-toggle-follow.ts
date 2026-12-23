@@ -1,6 +1,5 @@
 import { onlineManager, useQueryClient } from '@tanstack/react-query';
 
-import { sendFollowChanges } from '@/shared/api/mock/follow/get-follow';
 import { useFeature } from '@/shared/hooks/use-feature';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { track } from '@/shared/lib/analytics/analytics';
@@ -11,6 +10,7 @@ import { toggleFollow } from '../../lib/toggle-follow';
 import type { FollowResult, FollowTarget } from '../../types/follow-state';
 import { followQuery } from '../follow-query';
 import { saveFollowState } from '../save-follow-state';
+import { sendFollowChange } from '../send-follow-change';
 
 export function useToggleFollow() {
     const queryClient = useQueryClient();
@@ -31,14 +31,12 @@ export function useToggleFollow() {
         await saveFollowState(queryClient, user.id, state);
         track(result.following ? 'follow' : 'unfollow', { kind: target.kind });
         if (online) {
-            sendFollowChanges([
-                {
-                    id: followId(target.kind, target.slug),
-                    kind: target.kind,
-                    slug: target.slug,
-                    following: result.following,
-                },
-            ]).catch(reportError);
+            sendFollowChange(queryClient, user.id, {
+                id: followId(target.kind, target.slug),
+                kind: target.kind,
+                slug: target.slug,
+                following: result.following,
+            }).catch(reportError);
         }
         return result;
     };

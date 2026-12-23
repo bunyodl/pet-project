@@ -1,4 +1,4 @@
-import { Lock } from 'lucide-react-native';
+import Lock from 'lucide-react-native/icons/lock';
 import { View } from 'react-native';
 
 import { Icon } from '@/shared/ui/icon';

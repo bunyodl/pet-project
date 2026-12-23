@@ -18,6 +18,7 @@ export function PredictSheet({
     settings,
     returnTo,
     socialSignIn,
+    returnFocusRef,
 }: PredictSheetProps) {
     const content = useSheetContext(fightId, eventSlug);
     const copyAcrossPortal = use(FighterCardCopyContext);
@@ -37,6 +38,7 @@ export function PredictSheet({
                 }
             }}
             className={SHEET_CLASS}
+            returnFocusRef={returnFocusRef}
         >
             <FighterCardCopyContext value={copyAcrossPortal}>
                 <RiskRowContext value={riskRowAcrossPortal}>

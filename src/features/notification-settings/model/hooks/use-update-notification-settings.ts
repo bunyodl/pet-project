@@ -5,6 +5,9 @@ import { notificationSettingsQueryKeys } from '@/features/notification-settings/
 
 import type { NotificationSettings } from '@/shared/api/mock/notification-settings/notification-settings';
 import { updateNotificationSettings } from '@/shared/api/mock/notification-settings/update-notification-settings';
+import { showToast } from '@/shared/ui/show-toast';
+
+const SAVE_FAILED_MESSAGE = 'We couldn’t save your notification settings. Try again.';
 
 type Patch = Partial<NotificationSettings>;
 
@@ -26,7 +29,7 @@ export function useUpdateNotificationSettings() {
             if (context?.previous) {
                 queryClient.setQueryData(queryKey, context.previous);
             }
+            showToast({ message: SAVE_FAILED_MESSAGE, tone: 'loss' });
         },
-        meta: { silentError: true },
     });
 }

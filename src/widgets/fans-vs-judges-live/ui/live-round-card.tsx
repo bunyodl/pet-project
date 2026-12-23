@@ -34,12 +34,14 @@ export function LiveRoundCard({ round, swing }: LiveRoundCardProps) {
                 rightPercent={live.rightPercent}
                 drawPercent={live.drawPercent}
                 label="Live"
+                note={null}
             />
             <FanSplit
                 leftPercent={after.leftPercent}
                 rightPercent={after.rightPercent}
                 drawPercent={after.drawPercent}
                 label="After"
+                note={null}
             />
         </View>
     );

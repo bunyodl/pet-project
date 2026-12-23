@@ -14,13 +14,7 @@ interface WrappedStatCardProps {
 export function WrappedStatCard({ delay, className, children }: WrappedStatCardProps) {
     return (
         <WrappedEntrance kind="rise" delay={delay}>
-            <Card
-                variant="dark"
-                className={cn(
-                    'bg-on-dark/10 border-on-dark/14 greyball-tile-border border',
-                    className,
-                )}
-            >
+            <Card variant="on-navy" className={cn('greyball-tile-border', className)}>
                 {children}
             </Card>
         </WrappedEntrance>

@@ -1,5 +1,4 @@
 import * as DialogPrimitive from '@rn-primitives/dialog';
-import { X } from 'lucide-react-native';
 import type * as React from 'react';
 import { StyleSheet, View } from 'react-native';
 import {
@@ -9,11 +8,7 @@ import {
 } from 'react-native-gesture-handler';
 import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import Animated, {
-    FadeIn,
-    FadeOut,
     ReduceMotion,
-    SlideInDown,
-    SlideOutDown,
     useAnimatedStyle,
     useSharedValue,
     withTiming,
@@ -21,25 +16,20 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { easing, motion } from '@/shared/config/motion';
+import {
+    BOTTOM_PADDING,
+    CLOSE_DISTANCE,
+    CLOSE_VELOCITY,
+    panelIn,
+    panelOut,
+    scrimIn,
+    scrimOut,
+} from '@/shared/config/kit/bottom-sheet';
+import { motion } from '@/shared/config/motion';
 import { cn } from '@/shared/lib/class-names/cn';
+import { BottomSheetHeader } from '@/shared/ui/bottom-sheet-header';
 import { FullWindowOverlay, OverlayBackdrop } from '@/shared/ui/dialog';
-import { IconButton } from '@/shared/ui/icon-button';
-import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
-import { Text } from '@/shared/ui/text';
-
-const BOTTOM_PADDING = 28;
-const CLOSE_DISTANCE = 100;
-const CLOSE_VELOCITY = 800;
-
-const scrimIn = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
-const scrimOut = FadeOut.duration(motion.fast).reduceMotion(ReduceMotion.System);
-const panelIn = SlideInDown.duration(motion.fast)
-    .easing(easing.rise)
-    .reduceMotion(ReduceMotion.System);
-const panelOut = SlideOutDown.duration(motion.fast)
-    .easing(easing.rise)
-    .reduceMotion(ReduceMotion.System);
+import { type FocusTarget, OverlayPanel } from '@/shared/ui/overlay-layer';
 
 interface BottomSheetProps {
     open: boolean;
@@ -50,6 +40,7 @@ interface BottomSheetProps {
     showClose?: boolean;
     children?: React.ReactNode;
     className?: string;
+    returnFocusRef?: FocusTarget;
 }
 
 function SheetPanel({
@@ -60,7 +51,7 @@ function SheetPanel({
     showClose,
     children,
     className,
-}: Omit<BottomSheetProps, 'open'>) {
+}: Omit<BottomSheetProps, 'open' | 'returnFocusRef'>) {
     const insets = useSafeAreaInsets();
     const dragY = useSharedValue(0);
     const close = () => onOpenChange(false);
@@ -101,25 +92,7 @@ function SheetPanel({
                     )}
                 >
                     <View className="bg-control-off rounded-pill h-[5px] w-9 self-center" />
-                    {title === undefined && !showClose ? null : (
-                        <View className="flex-row items-start gap-3">
-                            <View className="flex-1 gap-0.5">
-                                {title === undefined ? null : (
-                                    <Text role="heading" className="text-section font-semibold">
-                                        {title}
-                                    </Text>
-                                )}
-                                {subtitle === undefined ? null : (
-                                    <Text className="text-body-sm text-text-muted">{subtitle}</Text>
-                                )}
-                            </View>
-                            {showClose ? (
-                                <DialogPrimitive.Close asChild>
-                                    <IconButton icon={X} label="Close" />
-                                </DialogPrimitive.Close>
-                            ) : null}
-                        </View>
-                    )}
+                    <BottomSheetHeader title={title} subtitle={subtitle} showClose={showClose} />
                     {children}
                     {cta}
                 </Animated.View>
@@ -128,7 +101,7 @@ function SheetPanel({
     );
 }
 
-function BottomSheet({ open, onOpenChange, ...panel }: BottomSheetProps) {
+function BottomSheet({ open, onOpenChange, returnFocusRef, ...panel }: BottomSheetProps) {
     return (
         <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
             <DialogPrimitive.Portal>
@@ -138,13 +111,14 @@ function BottomSheet({ open, onOpenChange, ...panel }: BottomSheetProps) {
                             <OverlayBackdrop entering={scrimIn} exiting={scrimOut} />
                         </DialogPrimitive.Overlay>
                         <DialogPrimitive.Content asChild>
-                            <NativeOnlyAnimatedView
+                            <OverlayPanel
                                 entering={panelIn}
                                 exiting={panelOut}
+                                returnFocusRef={returnFocusRef}
                                 className="absolute inset-x-0 bottom-0 z-50"
                             >
                                 <SheetPanel onOpenChange={onOpenChange} {...panel} />
-                            </NativeOnlyAnimatedView>
+                            </OverlayPanel>
                         </DialogPrimitive.Content>
                     </GestureHandlerRootView>
                 </FullWindowOverlay>

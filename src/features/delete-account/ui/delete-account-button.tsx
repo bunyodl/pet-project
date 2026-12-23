@@ -1,6 +1,8 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
+import type { View } from 'react-native';
 
+import { CONFIRMATION_EMAILED } from '@/features/delete-account/config/delete-failure-copy';
 import { useDeleteAccountMutation } from '@/features/delete-account/model/hooks/use-delete-account-mutation';
 import { DeleteAccountDialog } from '@/features/delete-account/ui/delete-account-dialog';
 
@@ -11,30 +13,26 @@ import { Button } from '@/shared/ui/button';
 import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
 import { showToast } from '@/shared/ui/show-toast';
 
-const CONFIRMATION_EMAILED = 'Check your email to confirm the deletion.';
-
-export function DeleteAccountButton() {
+export function DeleteAccountButton({ onDeleted }: { onDeleted?: () => void }) {
     const router = useRouter();
     const online = useIsOnline();
     const [open, setOpen] = useState(false);
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
     const { mutateAsync, isPending, error, reset } = useDeleteAccountMutation();
 
     const close = () => {
-        if (isPending) {
-            return;
+        if (!isPending) {
+            reset();
+            setOpen(false);
         }
-        reset();
-        setOpen(false);
     };
     useHardwareBack(open, close);
 
     const confirm = async () => {
-        if (isPending) {
-            return;
-        }
-        const outcome = await mutateAsync().catch(() => null);
+        const outcome = isPending ? null : await mutateAsync().catch(() => null);
         if (outcome === 'deleted') {
             setOpen(false);
+            onDeleted?.();
             router.replace(routes.intro1);
         } else if (outcome === 'confirmation-emailed') {
             setOpen(false);
@@ -42,27 +40,29 @@ export function DeleteAccountButton() {
         }
     };
 
-    if (!online) {
-        return <OfflineDisabledButton label="Delete Account" />;
-    }
-
     return (
         <>
-            <Button
-                variant="ghost"
-                size="xl"
-                className="active:bg-loss-bg w-full"
-                textClassName="text-body text-loss font-medium"
-                onPress={() => setOpen(true)}
-            >
-                Delete Account
-            </Button>
+            {online ? (
+                <Button
+                    ref={openerRef}
+                    variant="ghost"
+                    size="xl"
+                    className="active:bg-loss-bg w-full"
+                    textClassName="text-body text-loss font-medium"
+                    onPress={() => setOpen(true)}
+                >
+                    Delete Account
+                </Button>
+            ) : (
+                <OfflineDisabledButton label="Delete Account" />
+            )}
             <DeleteAccountDialog
                 open={open}
                 pending={isPending}
                 error={error}
                 onClose={close}
                 onConfirm={confirm}
+                returnFocusRef={openerRef}
             />
         </>
     );

@@ -2,10 +2,8 @@ import { View } from 'react-native';
 
 import { Text } from '@/shared/ui/text';
 
+import { HEADER_CAPTION_CLASS, HEADER_TITLE_CLASS } from '../config/score-fight';
 import type { ScoreFightFighter } from '../types/score-fight.type';
-
-const CAPTION = 'text-micro text-text-muted font-semibold tracking-[0.6px] uppercase';
-const TITLE = 'text-[22px] font-bold leading-[1.2]';
 
 interface ScoreFightHeaderProps {
     fighters: readonly [ScoreFightFighter, ScoreFightFighter];
@@ -15,8 +13,8 @@ interface ScoreFightHeaderProps {
 export function ScoreFightHeader({ fighters: [left, right], title }: ScoreFightHeaderProps) {
     return (
         <View className="gap-0.5">
-            <Text className={CAPTION}>{`${left.name} vs. ${right.name}`}</Text>
-            <Text role="heading" className={TITLE}>
+            <Text className={HEADER_CAPTION_CLASS}>{`${left.name} vs. ${right.name}`}</Text>
+            <Text role="heading" className={HEADER_TITLE_CLASS}>
                 {title}
             </Text>
         </View>

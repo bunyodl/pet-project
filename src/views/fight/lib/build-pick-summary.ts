@@ -1,7 +1,8 @@
 import type { UserEventPrediction } from '@/entities/prediction';
 
+import { getLastName } from '@/shared/lib/strings/get-last-name';
+
 import type { FightRecord } from '../types/fight-record.type';
-import { getLastName } from './get-last-name';
 
 interface PickSummary {
     label: string;

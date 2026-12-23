@@ -9,6 +9,7 @@ import {
     useUpdatePrediction,
 } from '@/entities/prediction';
 
+import { reportError } from '@/shared/lib/error-reporter';
 import { requireOnline } from '@/shared/lib/offline/require-online';
 
 import { isFirstPick } from '../../lib/is-first-pick';
@@ -23,7 +24,7 @@ interface UseConfirmPendingPickParams {
     saved: UserEventPrediction | undefined;
     vibration: boolean;
     onStart: (pick: PendingPick) => void;
-    onConfirmed: (firstPick: boolean, winnerId: number) => void;
+    onConfirmed: (firstPick: boolean, pick: ReadyPick) => void;
     onExpired: () => void;
 }
 
@@ -55,7 +56,8 @@ export function useConfirmPendingPick({
         if (pick === null || sending || !requireOnline()) {
             return;
         }
-        onStart({ ...pick, ...choice });
+        const chosen = { ...pick, ...choice };
+        onStart(chosen);
         const firstPick = isFirstPick({
             profile: profile?.profile,
             activeEventsCount: activePicks?.eventsCount,
@@ -63,7 +65,7 @@ export function useConfirmPendingPick({
         setSending(true);
         try {
             if (choice) {
-                await savePendingPick({ ...pick, ...choice });
+                await savePendingPick(chosen);
             }
             const result = await applyPendingPick(send);
             if (result === 'expired') {
@@ -75,9 +77,9 @@ export function useConfirmPendingPick({
             if (vibration) {
                 void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
             }
-            onConfirmed(firstPick, choice?.winnerId ?? pick.winnerId);
-        } catch {
-            return;
+            onConfirmed(firstPick, chosen);
+        } catch (error) {
+            reportError(error, { source: 'confirm-pending-pick' });
         } finally {
             setSending(false);
         }

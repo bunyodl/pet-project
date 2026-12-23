@@ -1,17 +1,20 @@
-import { ChevronLeft, Share } from 'lucide-react-native';
+import ArrowLeft from 'lucide-react-native/icons/arrow-left';
+import Share from 'lucide-react-native/icons/share';
 import { Share as NativeShare, View } from 'react-native';
 
 import type { FighterProfileResponse } from '@/entities/fighter';
 
+import { reportError } from '@/shared/lib/error-reporter';
+import { buildWebUrl } from '@/shared/lib/urls/build-web-url';
 import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 import { IconButton } from '@/shared/ui/icon-button';
 import { PinnedBack } from '@/shared/ui/pinned-back';
 import { useSafeTopHeight } from '@/shared/ui/safe-top';
+import { showToast } from '@/shared/ui/show-toast';
 import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
 
 import { GHOST_SURNAME, HERO_FILL, HERO_NAME, HERO_NAME_MIN_SCALE } from '../config/hero-style';
-import { buildShareUrl } from '../lib/build-share-url';
 import { getGhostSurname } from '../lib/get-ghost-surname';
 import { joinParts } from '../lib/join-parts';
 import { useBackOrHome } from '../model/hooks/use-back-or-home';
@@ -20,6 +23,15 @@ import { HeroPortrait } from './hero-portrait';
 interface FighterHeroPosterProps {
     profile: FighterProfileResponse;
     record: FightingRecordDetailsResponse | undefined;
+}
+
+async function shareFighter(fighterSlug: string) {
+    try {
+        await NativeShare.share({ message: buildWebUrl('fighters', fighterSlug) });
+    } catch (error) {
+        reportError(error);
+        showToast({ message: "Couldn't open sharing. Try again.", tone: 'loss' });
+    }
 }
 
 export function FighterHeroPoster({ profile, record }: FighterHeroPosterProps) {
@@ -41,16 +53,12 @@ export function FighterHeroPoster({ profile, record }: FighterHeroPosterProps) {
                 style={{ top: topOffset }}
             >
                 <PinnedBack>
-                    <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
+                    <IconButton icon={ArrowLeft} label="Back" onPress={goBack} />
                 </PinnedBack>
                 <IconButton
                     icon={Share}
                     label="Share"
-                    onPress={() => {
-                        void NativeShare.share({
-                            message: buildShareUrl(profile.slug),
-                        });
-                    }}
+                    onPress={() => void shareFighter(profile.slug)}
                 />
             </View>
             <View className="absolute right-0 bottom-6 left-4 items-start gap-1.5">

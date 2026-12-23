@@ -2,6 +2,7 @@ import * as React from 'react';
 import type { SvgProps } from 'react-native-svg';
 import { withUniwind } from 'uniwind';
 
+import { ICON_STROKES } from '@/shared/config/kit/icon';
 import { cn } from '@/shared/lib/class-names/cn';
 import { IconClassContext, TextClassContext, TextStateContext } from '@/shared/ui/text';
 
@@ -11,13 +12,11 @@ type IconRenderProps = Omit<SvgProps, 'color'> & {
     strokeWidth?: number | string;
 };
 
-// The kit's two stroke widths; without one the icon keeps its own (2).
-const STROKE = { light: 1.8, regular: 2 };
-
 type IconProps = IconRenderProps & {
     as: React.ComponentType<IconRenderProps>;
     className?: string;
-    stroke?: keyof typeof STROKE;
+    // The kit's two stroke widths; without one the icon keeps its own (2).
+    stroke?: keyof typeof ICON_STROKES;
 };
 
 function IconImpl({ as: Component, className: _className, ...props }: IconProps) {
@@ -39,7 +38,7 @@ function Icon({ className, stroke, ...props }: IconProps) {
         <StyledIcon
             data-state={state}
             aria-hidden={props['aria-label'] === undefined}
-            strokeWidth={stroke ? STROKE[stroke] : undefined}
+            strokeWidth={stroke ? ICON_STROKES[stroke] : undefined}
             className={cn('text-foreground size-5', iconClass, textClass, className)}
             {...props}
         />

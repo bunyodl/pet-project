@@ -4,12 +4,8 @@ import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabl
 import { FilterChips } from '@/shared/ui/filter-chips';
 import { Text } from '@/shared/ui/text';
 
+import { SORT_OPTIONS } from '../config/filter-sheet-config';
 import type { FilterSort } from '../types/filter-sheet.type';
-
-const SORT_OPTIONS = [
-    { value: 'soonest', label: 'Soonest' },
-    { value: 'followed', label: 'Most Followed' },
-] as const;
 
 interface SortSectionProps {
     value: FilterSort;

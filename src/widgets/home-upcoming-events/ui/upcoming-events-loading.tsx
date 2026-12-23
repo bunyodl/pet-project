@@ -2,7 +2,7 @@ import { ScrollView, View } from 'react-native';
 
 import { Skeleton } from '@/shared/ui/skeleton';
 
-const CARDS = Array.from({ length: 3 }, (_, index) => index);
+import { SKELETON_CARDS } from '../config/upcoming-events-config';
 
 export function UpcomingEventsLoading() {
     return (
@@ -14,7 +14,7 @@ export function UpcomingEventsLoading() {
             showsHorizontalScrollIndicator={false}
             contentContainerClassName="gap-3 px-4"
         >
-            {CARDS.map(item => (
+            {SKELETON_CARDS.map(item => (
                 <View key={item} className="w-62 gap-3">
                     <Skeleton className="greyball-border h-35 rounded-none" />
                     <View className="gap-1">

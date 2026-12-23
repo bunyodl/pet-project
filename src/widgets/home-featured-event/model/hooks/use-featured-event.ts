@@ -1,11 +1,15 @@
 import { useQueryClient } from '@tanstack/react-query';
 
-import { eventQueryKeys, useGetEventDetails, useGetEventsInfinite } from '@/entities/event';
+import {
+    eventQueryKeys,
+    pickFeaturedEvent,
+    useGetEventDetails,
+    useGetEventsInfinite,
+} from '@/entities/event';
 
 import { useFeature } from '@/shared/hooks/use-feature';
 
 import { FEATURED_LIST_PAGE_SIZE, FEATURED_LIST_PARAMS } from '../../config/featured-list';
-import { pickFeaturedEvent } from '../../lib/pick-featured-event';
 import { toFeaturedEventData } from '../../lib/to-featured-event-data';
 import type { FeaturedEventData } from '../../types/featured-event-data.type';
 

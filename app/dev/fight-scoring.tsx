@@ -2,7 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
+import { FightLiveBanner } from '@/widgets/fight-live-banner';
 import { FightScorecard } from '@/widgets/fight-scorecard';
+import { FightStats } from '@/widgets/fight-stats';
 
 import { usePredictionSettings } from '@/features/prediction-settings';
 import { useScoreRound } from '@/features/score-round';
@@ -74,10 +76,42 @@ function ScoringControls({
     );
 }
 
-export default function FightScoringScreen() {
-    const [phase, setPhase] = useState<RoundScoringPhase>('live');
+function ScoringPreview({ phase }: { phase: RoundScoringPhase }) {
     const now = useNow(1000);
     const { open } = useScoreRound();
+    const fight = {
+        fightId: FIGHT_ID,
+        roundCount: 3,
+        startsAt: null,
+        eventFinished: false,
+        forcePhase: phase,
+    };
+
+    return (
+        <>
+            {phase === 'live' ? (
+                <FightLiveBanner
+                    {...fight}
+                    className="mx-4"
+                    discipline="MMA"
+                    onScore={round => open(FIGHT_ID, round)}
+                />
+            ) : null}
+            <FightScorecard
+                {...fight}
+                className="mx-4"
+                discipline="MMA"
+                fighters={FIGHTERS}
+                now={now}
+                onScoreRound={round => open(FIGHT_ID, round)}
+            />
+            {phase === 'before' ? null : <FightStats {...fight} now={now} />}
+        </>
+    );
+}
+
+export default function FightScoringScreen() {
+    const [phase, setPhase] = useState<RoundScoringPhase>('live');
     const { userId, seeded } = useSeededUser();
 
     return (
@@ -92,20 +126,7 @@ export default function FightScoringScreen() {
                     a card.
                 </Text>
             )}
-            {seeded ? (
-                <FightScorecard
-                    className="mx-4"
-                    fightId={FIGHT_ID}
-                    discipline="MMA"
-                    roundCount={3}
-                    startsAt={null}
-                    eventFinished={false}
-                    forcePhase={phase}
-                    fighters={FIGHTERS}
-                    now={now}
-                    onScoreRound={round => open(FIGHT_ID, round)}
-                />
-            ) : null}
+            {seeded ? <ScoringPreview phase={phase} /> : null}
         </ScrollView>
     );
 }

@@ -1,5 +1,7 @@
 import { useRouter } from 'expo-router';
-import { ClipboardList, History, Scale } from 'lucide-react-native';
+import ClipboardList from 'lucide-react-native/icons/clipboard-list';
+import History from 'lucide-react-native/icons/rotate-ccw-clock';
+import Scale from 'lucide-react-native/icons/scale';
 import { View } from 'react-native';
 
 import { routes } from '@/shared/config/routes';

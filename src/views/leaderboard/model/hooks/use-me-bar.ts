@@ -1,4 +1,6 @@
 import { useRouter } from 'expo-router';
+import { type ComponentRef, useRef } from 'react';
+import type { View } from 'react-native';
 
 import { useAuthGate } from '@/widgets/auth-gate-sheet';
 import type { MeBarContent } from '@/widgets/leaderboard-me-bar';
@@ -29,6 +31,7 @@ export function useMeBar(
     const { data: user } = useGetCurrentUser();
     const { settings } = usePredictionSettings();
     const { guard, sheetProps } = useAuthGate();
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
 
     const openMyPredictions = () => router.push(routes.predictions);
     let bar: MeBar = { content: null };
@@ -36,7 +39,7 @@ export function useMeBar(
     if (user === null) {
         bar = {
             content: { title: 'Sign in to see your rank' },
-            onPress: () => guard({ kind: 'predict' }, openMyPredictions),
+            onPress: () => guard({ kind: 'predict' }, openMyPredictions, openerRef),
         };
     } else if (user && !settings.showOnLeaderboards) {
         bar = { content: { title: "You're hidden from leaderboards" } };
@@ -56,5 +59,5 @@ export function useMeBar(
         };
     }
 
-    return { ...bar, sheetProps };
+    return { ...bar, sheetProps, openerRef };
 }

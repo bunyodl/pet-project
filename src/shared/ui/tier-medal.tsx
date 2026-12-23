@@ -8,6 +8,7 @@ import { TierContender } from '@/shared/assets/svg/tier-contender';
 import { TierHallOfFamer } from '@/shared/assets/svg/tier-hall-of-famer';
 import { TierProspect } from '@/shared/assets/svg/tier-prospect';
 import type { SvgAsset } from '@/shared/assets/svg/types';
+import { FIT_MAX_SIZE } from '@/shared/config/kit/tier-medal';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Progress } from '@/shared/ui/progress';
 import { Text } from '@/shared/ui/text';
@@ -24,8 +25,6 @@ const MEDALS = {
 type TierName = keyof typeof MEDALS;
 
 const TIER_NAMES = Object.keys(MEDALS) as TierName[];
-
-const FIT_MAX_SIZE = 56;
 
 interface TierMedalProps {
     tier: TierName;

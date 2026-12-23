@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react-native';
+import Search from 'lucide-react-native/icons/search';
 import { Pressable } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';

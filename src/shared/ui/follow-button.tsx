@@ -1,12 +1,12 @@
-import { Check, Clock, Plus } from 'lucide-react-native';
+import Check from 'lucide-react-native/icons/check';
+import Clock from 'lucide-react-native/icons/clock';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
+import { SYNC_NOTE } from '@/shared/config/kit/follow-button';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Pill } from '@/shared/ui/pill';
-
-const SYNC_NOTE = ', will sync when you are back online';
 
 interface FollowButtonProps {
     following: boolean;
@@ -62,7 +62,7 @@ function FollowButton({
             onPress={onPress}
             className={cn(following && 'bg-surface active:opacity-70', className)}
         >
-            <Icon as={following ? Check : Plus} strokeWidth={following ? 2.4 : 2.2} />
+            {following ? <Icon as={Check} strokeWidth={2.4} /> : null}
             {text}
             {clock}
         </Button>
