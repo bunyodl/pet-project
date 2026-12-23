@@ -35,7 +35,11 @@ export function ExploreEventsFeed({ listRef, events }: ExploreEventsFeedProps) {
                 </View>
             )}
             ListEmptyComponent={
-                <ExploreEventsEmpty errorMessage={events.errorMessage} onRetry={events.refetch} />
+                <ExploreEventsEmpty
+                    errorMessage={events.errorMessage}
+                    offline={events.offline}
+                    onRetry={events.retry}
+                />
             }
             ListFooterComponent={<ExploreEventsFooter loading={events.isFetchingNextPage} />}
             {...endReached}

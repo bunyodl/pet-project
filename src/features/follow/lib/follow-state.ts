@@ -21,6 +21,10 @@ export function withList(state: FollowState, kind: FollowKind, items: FollowedIt
     return kind === 'fighter' ? { ...state, fighters: items } : { ...state, organizations: items };
 }
 
+export function withPending(state: FollowState, id: string): FollowState {
+    return state.pending.includes(id) ? state : { ...state, pending: [...state.pending, id] };
+}
+
 export function isFollowingIn(state: FollowState, kind: FollowKind, slug: string): boolean {
     return listOf(state, kind).some(item => item.slug === slug);
 }

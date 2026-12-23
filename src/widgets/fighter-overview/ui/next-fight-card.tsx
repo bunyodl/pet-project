@@ -1,6 +1,8 @@
 import { Link } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
+import { getFightStart } from '@/entities/fighter';
+
 import { routes } from '@/shared/config/routes';
 import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
@@ -10,7 +12,6 @@ import { Text } from '@/shared/ui/text';
 
 import { formatNextFightLine } from '../lib/format-next-fight-line';
 import { getDaysLabel } from '../lib/get-days-label';
-import { getFightStart } from '../lib/get-fight-start';
 
 interface NextFightCardProps {
     fight: ScheduledFighterFightResponse;
