@@ -9,7 +9,5 @@ export function getEventStart({
 }: Pick<OrganizationEventResponse, 'startsAt' | 'time' | 'date'>): Date | null {
     const instant = time && startsAt ? new Date(startsAt) : null;
 
-    return instant && !Number.isNaN(instant.getTime())
-        ? instant
-        : parseDateOnly(date);
+    return instant && !Number.isNaN(instant.getTime()) ? instant : parseDateOnly(date);
 }

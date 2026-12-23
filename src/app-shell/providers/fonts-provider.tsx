@@ -27,7 +27,9 @@ SplashScreen.preventAutoHideAsync();
 export function FontsProvider({ children }: { children: ReactNode }) {
     const [loaded, error] = useFonts(FONTS);
     const ready = loaded || error !== null;
-    if (ready) markStartup('fontsReady');
+    if (ready) {
+        markStartup('fontsReady');
+    }
 
     useEffect(() => {
         if (error) {

@@ -20,10 +20,7 @@ export function LiveDot() {
     return (
         <View className="bg-live size-[7px] rounded-full">
             {reduced ? null : (
-                <Animated.View
-                    className="bg-live absolute inset-0 rounded-full"
-                    style={RING}
-                />
+                <Animated.View className="bg-live absolute inset-0 rounded-full" style={RING} />
             )}
         </View>
     );

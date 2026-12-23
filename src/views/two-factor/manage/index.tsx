@@ -29,30 +29,20 @@ export function TwoFactorManage() {
                         <View className="gap-2 px-4">
                             <ScreenHeader
                                 backLabel="Security"
-                                onBack={() =>
-                                    router.dismissTo(routes.settings.security)
-                                }
+                                onBack={() => router.dismissTo(routes.settings.security)}
                             />
-                            <Text
-                                role="heading"
-                                aria-level={1}
-                                className="text-title font-bold"
-                            >
+                            <Text role="heading" aria-level={1} className="text-title font-bold">
                                 Two-Factor Authentication
                             </Text>
                         </View>
                         <View className="gap-5.5 px-4 pt-5">
                             <StatusCard enrolledAt={status.enrolledAt ?? ''} />
-                            <MethodGroup
-                                deviceName={status.deviceName ?? 'this device'}
-                            />
+                            <MethodGroup deviceName={status.deviceName ?? 'this device'} />
                             <BackupCodesGroup
                                 codesLeft={status.codesLeft}
                                 total={BACKUP_CODE_COUNT}
                             />
-                            <TrustedDevicesGroup
-                                devices={status.trustedDevices}
-                            />
+                            <TrustedDevicesGroup devices={status.trustedDevices} />
                             <TurnOffLink />
                         </View>
                     </ScrollView>

@@ -35,9 +35,7 @@ function useFloatingFit(
 ) {
     const window = useWindowDimensions();
     const safeArea = useSafeAreaInsets();
-    const keyboard = useKeyboardState(state =>
-        state.isVisible ? state.height : 0,
-    );
+    const keyboard = useKeyboardState(state => (state.isVisible ? state.height : 0));
     const insets = {
         top: safeArea.top,
         bottom: safeArea.bottom + keyboard,
@@ -58,16 +56,13 @@ function useFloatingFit(
         top: triggerPosition.pageY - sideOffset - insets.top,
     };
     const other = preferred === 'bottom' ? 'top' : 'bottom';
-    const cutShort =
-        contentLayout != null && contentLayout.height >= room[preferred] - 1;
-    const chosen =
-        cutShort && room[other] > room[preferred] ? other : preferred;
+    const cutShort = contentLayout != null && contentLayout.height >= room[preferred] - 1;
+    const chosen = cutShort && room[other] > room[preferred] ? other : preferred;
     return { side: chosen, insets, maxHeight: Math.max(0, room[chosen]) };
 }
 
 type TriggerRef = PopoverPrimitive.TriggerRef;
-const TriggerRefContext =
-    React.createContext<React.RefObject<TriggerRef | null> | null>(null);
+const TriggerRefContext = React.createContext<React.RefObject<TriggerRef | null> | null>(null);
 
 // The primitive's root holds `open` itself; only its trigger can open or
 // close it, so a controlled `open` is passed on through the trigger's ref.
@@ -75,7 +70,9 @@ function SyncOpen({ open }: { open: boolean }) {
     const triggerRef = React.useContext(TriggerRefContext);
     const { open: current } = PopoverPrimitive.useRootContext();
     React.useEffect(() => {
-        if (open === current) return;
+        if (open === current) {
+            return;
+        }
         if (open) {
             triggerRef?.current?.open();
         } else {
@@ -85,11 +82,11 @@ function SyncOpen({ open }: { open: boolean }) {
     return null;
 }
 
-type PopoverProps = {
+interface PopoverProps {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     children?: React.ReactNode;
-};
+}
 
 function Popover({ open, onOpenChange, children }: PopoverProps) {
     const triggerRef = React.useRef<TriggerRef>(null);
@@ -104,10 +101,7 @@ function Popover({ open, onOpenChange, children }: PopoverProps) {
     );
 }
 
-function PopoverTrigger({
-    ref,
-    ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
+function PopoverTrigger({ ref, ...props }: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
     const triggerRef = React.useContext(TriggerRefContext);
     const composedRef = useComposedRefs(ref, triggerRef ?? undefined);
     return <PopoverPrimitive.Trigger ref={composedRef} {...props} />;
@@ -132,16 +126,10 @@ function PopoverContent({
     children,
     ...props
 }: PopoverContentProps) {
-    const { triggerPosition, contentLayout } =
-        PopoverPrimitive.useRootContext() as Partial<
-            ReturnType<typeof PopoverPrimitive.useRootContext>
-        >;
-    const fit = useFloatingFit(
-        triggerPosition,
-        contentLayout,
-        side,
-        sideOffset,
-    );
+    const { triggerPosition, contentLayout } = PopoverPrimitive.useRootContext() as Partial<
+        ReturnType<typeof PopoverPrimitive.useRootContext>
+    >;
+    const fit = useFloatingFit(triggerPosition, contentLayout, side, sideOffset);
 
     return (
         <PopoverPrimitive.Portal hostName={portalHost}>
@@ -149,9 +137,7 @@ function PopoverContent({
                 <PopoverPrimitive.Overlay asChild>
                     <NativeOnlyAnimatedView
                         as="Pressable"
-                        entering={FadeIn.duration(200).reduceMotion(
-                            ReduceMotion.System,
-                        )}
+                        entering={FadeIn.duration(200).reduceMotion(ReduceMotion.System)}
                         exiting={FadeOut.reduceMotion(ReduceMotion.System)}
                         style={Platform.select({
                             native: StyleSheet.absoluteFill,
@@ -166,9 +152,7 @@ function PopoverContent({
                                 insets={fit.insets}
                                 style={{
                                     maxHeight: fit.maxHeight,
-                                    width: withTriggerWidth
-                                        ? triggerPosition?.width
-                                        : undefined,
+                                    width: withTriggerWidth ? triggerPosition?.width : undefined,
                                 }}
                                 {...props}
                             >

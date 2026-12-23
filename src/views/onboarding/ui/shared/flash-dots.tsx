@@ -1,24 +1,23 @@
-import Animated, {
-    type CSSAnimationProperties,
-    useReducedMotion,
-} from 'react-native-reanimated';
+import Animated, { type CSSAnimationProperties, useReducedMotion } from 'react-native-reanimated';
 
-export type FlashDot = {
+export interface FlashDot {
     x: number;
     y: number;
     size: number;
     delayMs: number;
-};
+}
 
-type FlashDotsProps = {
+interface FlashDotsProps {
     dots: readonly FlashDot[];
     glow: string;
     motion: CSSAnimationProperties;
-};
+}
 
 export function FlashDots({ dots, glow, motion }: FlashDotsProps) {
     const reduced = useReducedMotion();
-    if (reduced) return null;
+    if (reduced) {
+        return null;
+    }
 
     return dots.map(({ x, y, size, delayMs }) => (
         <Animated.View

@@ -12,8 +12,7 @@ const StyledImage = withUniwind(ExpoImage);
 type EventPosterSize = 'hero' | 'card' | 'next' | 'thumb' | 'tile';
 
 const POSTER_FILL = 'bg-[oklch(0.26_0.11_268)]';
-const THUMB_CORNER =
-    'rounded-tl-[10px] rounded-tr-[4px] rounded-br-[10px] rounded-bl-[4px]';
+const THUMB_CORNER = 'rounded-tl-[10px] rounded-tr-[4px] rounded-br-[10px] rounded-bl-[4px]';
 const GREYBALL_CORNER = 'rounded-none greyball-border';
 
 const SIZES: Record<
@@ -52,14 +51,14 @@ const SIZES: Record<
     },
 };
 
-type EventPosterProps = {
+interface EventPosterProps {
     imageUri?: string | null;
     title: string;
     size: EventPosterSize;
     labelled?: boolean;
     className?: string;
     children?: ReactNode;
-};
+}
 
 function EventPoster({
     imageUri,
@@ -78,13 +77,7 @@ function EventPoster({
         <View
             role={labelled ? 'img' : undefined}
             aria-label={labelled ? title : undefined}
-            className={cn(
-                'relative shrink-0 overflow-hidden',
-                POSTER_FILL,
-                box,
-                corner,
-                className,
-            )}
+            className={cn('relative shrink-0 overflow-hidden', POSTER_FILL, box, corner, className)}
         >
             <View aria-hidden={!labelled} className="absolute inset-0">
                 {showImage ? (
@@ -96,10 +89,7 @@ function EventPoster({
                     />
                 ) : (
                     <View className={cn('size-full justify-end', padding)}>
-                        <Text
-                            numberOfLines={2}
-                            className={cn('font-display uppercase', mark)}
-                        >
+                        <Text numberOfLines={2} className={cn('font-display uppercase', mark)}>
                             {title}
                         </Text>
                     </View>
@@ -113,10 +103,7 @@ function EventPoster({
                             className="from-navy absolute inset-x-0 top-0 h-1/2 bg-linear-to-b to-transparent opacity-80"
                         />
                     ) : null}
-                    <View
-                        pointerEvents="box-none"
-                        className="absolute inset-0 items-start p-4"
-                    >
+                    <View pointerEvents="box-none" className="absolute inset-0 items-start p-4">
                         {children}
                     </View>
                 </>

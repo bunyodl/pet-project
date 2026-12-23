@@ -4,10 +4,10 @@ import { Text } from '@/shared/ui/text';
 
 import { PRIVACY_URL, TERMS_URL } from '../config/legal-links';
 
-type ConsentRowProps = {
+interface ConsentRowProps {
     agreed: boolean;
     onAgreedChange: (agreed: boolean) => void;
-};
+}
 
 export function ConsentRow({ agreed, onAgreedChange }: ConsentRowProps) {
     return (

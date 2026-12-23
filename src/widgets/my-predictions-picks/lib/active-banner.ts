@@ -6,7 +6,9 @@ import { lastName, pickedFighter } from './pick-names';
 
 function pickMessage(fight: UserPicksFight): string {
     const { predictedMethod, predictedWinnerId } = fight.prediction;
-    if (predictedWinnerId === null) return predictedMethod;
+    if (predictedWinnerId === null) {
+        return predictedMethod;
+    }
     return `${lastName(pickedFighter(fight).fullName)} by ${predictedMethod}`;
 }
 

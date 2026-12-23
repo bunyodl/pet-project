@@ -3,10 +3,10 @@ import { View } from 'react-native';
 
 import { ScreenHeader } from '@/shared/ui/screen-header';
 
-type ShareCardLayoutProps = {
+interface ShareCardLayoutProps {
     onBack: () => void;
     children: ReactNode;
-};
+}
 
 export function ShareCardLayout({ onBack, children }: ShareCardLayoutProps) {
     return (

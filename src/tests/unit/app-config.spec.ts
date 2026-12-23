@@ -46,12 +46,7 @@ afterEach(() => {
 describe('app.config.ts', () => {
     it.each([
         ['development', 'Greyball Dev', 'greyball-dev', 'com.greyball.app.dev'],
-        [
-            'preview',
-            'Greyball Stage',
-            'greyball-stage',
-            'com.greyball.app.stage',
-        ],
+        ['preview', 'Greyball Stage', 'greyball-stage', 'com.greyball.app.stage'],
         ['production', 'Greyball', 'greyball', 'com.greyball.app'],
     ])('resolves the %s variant', (variant, name, scheme, identifier) => {
         const config = resolve(variant);
@@ -65,16 +60,13 @@ describe('app.config.ts', () => {
     it.each([
         ['unset', undefined],
         ['empty', ''],
-    ])(
-        'uses the development variant when APP_VARIANT is %s',
-        (_label, value) => {
-            const config = resolve(value);
-            expect(config.name).toBe('Greyball Dev');
-            expect(config.scheme).toBe('greyball-dev');
-            expect(config.ios?.bundleIdentifier).toBe('com.greyball.app.dev');
-            expect(config.android?.package).toBe('com.greyball.app.dev');
-        },
-    );
+    ])('uses the development variant when APP_VARIANT is %s', (_label, value) => {
+        const config = resolve(value);
+        expect(config.name).toBe('Greyball Dev');
+        expect(config.scheme).toBe('greyball-dev');
+        expect(config.ios?.bundleIdentifier).toBe('com.greyball.app.dev');
+        expect(config.android?.package).toBe('com.greyball.app.dev');
+    });
 
     it('throws on an unknown variant', () => {
         expect(() => resolve('staging')).toThrow(
@@ -111,9 +103,7 @@ describe('app.config.ts', () => {
         const config = resolve('production');
         expect(config.slug).toBe(staticConfig.slug);
         expect(config.ios?.supportsTablet).toBe(false);
-        expect(config.android?.adaptiveIcon).toEqual(
-            staticConfig.android?.adaptiveIcon,
-        );
+        expect(config.android?.adaptiveIcon).toEqual(staticConfig.android?.adaptiveIcon);
         expect(config.plugins).toEqual(staticConfig.plugins);
     });
 
@@ -124,8 +114,7 @@ describe('app.config.ts', () => {
     ])('uses the %s icon files', (variant, name, suffix) => {
         const config = resolve(variant);
         const splash = config.plugins?.find(
-            plugin =>
-                Array.isArray(plugin) && plugin[0] === 'expo-splash-screen',
+            plugin => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen',
         );
         const images = [
             config.icon,
@@ -138,9 +127,7 @@ describe('app.config.ts', () => {
             `./assets/images/splash-icon${suffix}.png`,
         ]);
         for (const image of images) {
-            expect(fs.existsSync(path.join(repoRoot, String(image)))).toBe(
-                true,
-            );
+            expect(fs.existsSync(path.join(repoRoot, String(image)))).toBe(true);
         }
         expect(config.name).toBe(name);
         expect(config.android?.adaptiveIcon?.monochromeImage).toBe(

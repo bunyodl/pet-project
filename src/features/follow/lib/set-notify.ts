@@ -1,9 +1,6 @@
 import type { FollowState } from '../types/follow-state';
 
-export function setNotifyOnAnnounce(
-    state: FollowState,
-    slug: string,
-): FollowState {
+export function setNotifyOnAnnounce(state: FollowState, slug: string): FollowState {
     return {
         ...state,
         organizations: state.organizations.map(item =>

@@ -18,10 +18,7 @@ import { eventNamesByFight, toPickItems } from '../../lib/to-pick-items';
 import type { PicksListItem, PicksTab } from '../../types/pick-row.type';
 
 function scorecardsOn(): boolean {
-    return (
-        isFeatureEnabled('roundScoringLive') ||
-        isFeatureEnabled('roundScoringAfterFight')
-    );
+    return isFeatureEnabled('roundScoringLive') || isFeatureEnabled('roundScoringAfterFight');
 }
 
 export function useMyPicks(refetchHeader: () => Promise<unknown>) {
@@ -34,14 +31,9 @@ export function useMyPicks(refetchHeader: () => Promise<unknown>) {
     const scorecards = useScorecards();
     const refetchPicks = () =>
         queryClient.refetchQueries({ queryKey: predictionQueryKeys.picks() });
-    const refresh = usePullToRefresh(
-        refetchPicks,
-        refetchHeader,
-        scorecards.refetch,
-    );
+    const refresh = usePullToRefresh(refetchPicks, refetchHeader, scorecards.refetch);
     const loaded = (status: UserPicksStatus) =>
-        queryClient.getQueryData(predictionQueryKeys.picksInfinite(status)) !==
-        undefined;
+        queryClient.getQueryData(predictionQueryKeys.picksInfinite(status)) !== undefined;
 
     const tab: PicksTab = picked === 'cards' && !cardsOn ? 'active' : picked;
     const names = eventNamesByFight([...active.data, ...past.data]);

@@ -7,30 +7,20 @@ import { useBackToFight } from '../model/hooks/use-back-to-fight';
 import { LoadErrorBanner } from './load-error-banner';
 import { ViewSkeleton } from './view-skeleton';
 
-type FansVsJudgesPendingProps = {
+interface FansVsJudgesPendingProps {
     fightId: number;
     failure: 'offline' | 'error' | null;
     onRetry: () => void;
-};
+}
 
-export function FansVsJudgesPending({
-    fightId,
-    failure,
-    onRetry,
-}: FansVsJudgesPendingProps) {
+export function FansVsJudgesPending({ fightId, failure, onRetry }: FansVsJudgesPendingProps) {
     const onBack = useBackToFight(fightId);
 
     return (
-        <ScrollView
-            className="bg-background"
-            contentContainerClassName="px-4 pb-10"
-        >
+        <ScrollView className="bg-background" contentContainerClassName="px-4 pb-10">
             <ScreenHeader backLabel="Fight" onBack={onBack} />
             {failure ? (
-                <LoadErrorBanner
-                    offline={failure === 'offline'}
-                    onRetry={onRetry}
-                />
+                <LoadErrorBanner offline={failure === 'offline'} onRetry={onRetry} />
             ) : (
                 <View aria-busy aria-label="Loading Fans vs Judges">
                     <Skeleton className="mt-1.5 h-8 w-56 rounded-sm" />

@@ -14,10 +14,7 @@ export function PenaltyResultsScreen({ penalties }: { penalties: Penalties }) {
     const { standing, night } = penalties;
 
     return (
-        <ScrollView
-            className="bg-background flex-1"
-            contentContainerClassName="pb-safe-offset-8"
-        >
+        <ScrollView className="bg-background flex-1" contentContainerClassName="pb-safe-offset-8">
             <ScreenHeader
                 backLabel="Profile"
                 title="My Predictions"

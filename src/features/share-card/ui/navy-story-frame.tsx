@@ -6,10 +6,10 @@ import { Text } from '@/shared/ui/text';
 
 import { CARD_SIZES } from '../config/share-card';
 
-type NavyStoryFrameProps = {
+interface NavyStoryFrameProps {
     caption: string;
     children: ReactNode;
-};
+}
 
 export function NavyStoryFrame({ caption, children }: NavyStoryFrameProps) {
     return (

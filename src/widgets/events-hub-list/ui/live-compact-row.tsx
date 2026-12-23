@@ -21,21 +21,13 @@ export function LiveCompactRow({ event }: { event: EventSummaryResponse }) {
                 <View className="min-w-0 flex-1 gap-0.5">
                     <View className="flex-row items-center gap-1.5">
                         <PulseDot />
-                        <Text className="text-micro text-live font-bold">
-                            LIVE
-                        </Text>
+                        <Text className="text-micro text-live font-bold">LIVE</Text>
                     </View>
-                    <Text
-                        numberOfLines={1}
-                        className="text-body-lg font-semibold"
-                    >
+                    <Text numberOfLines={1} className="text-body-lg font-semibold">
                         {event.name}
                     </Text>
                     {event.location ? (
-                        <Text
-                            numberOfLines={1}
-                            className="text-caption text-text-muted"
-                        >
+                        <Text numberOfLines={1} className="text-caption text-text-muted">
                             {event.location}
                         </Text>
                     ) : null}

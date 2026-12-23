@@ -3,19 +3,14 @@ import { Pressable } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type BackgroundSwatchProps = {
+interface BackgroundSwatchProps {
     name: string;
     className: string;
     selected: boolean;
     onPress: () => void;
-};
+}
 
-export function BackgroundSwatch({
-    name,
-    className,
-    selected,
-    onPress,
-}: BackgroundSwatchProps) {
+export function BackgroundSwatch({ name, className, selected, onPress }: BackgroundSwatchProps) {
     return (
         <Pressable
             role="radio"
@@ -28,9 +23,7 @@ export function BackgroundSwatch({
                 selected && 'shadow-selected',
             )}
         >
-            <Text className="text-micro text-on-dark font-semibold">
-                {name}
-            </Text>
+            <Text className="text-micro text-on-dark font-semibold">{name}</Text>
         </Pressable>
     );
 }

@@ -1,37 +1,30 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import type {
-    EventReminder,
-    ReminderLead,
-} from '@/shared/api/mock/event-reminders/event-reminder';
+import type { EventReminder, ReminderLead } from '@/shared/api/mock/event-reminders/event-reminder';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { track } from '@/shared/lib/analytics/analytics';
 import { reportError } from '@/shared/lib/error-reporter';
 import { showToast } from '@/shared/ui/show-toast';
 
 import { getLeadOption } from '../../config/reminder-leads';
-import {
-    cancelLocalNotification,
-    scheduleLocalNotification,
-} from '../local-notification';
+import { cancelLocalNotification, scheduleLocalNotification } from '../local-notification';
 import { eventReminderKeys } from '../query-keys';
-import {
-    type EventReminders,
-    readReminders,
-    writeReminders,
-} from '../reminder-storage';
+import { type EventReminders, readReminders, writeReminders } from '../reminder-storage';
 
 const GUEST_SCOPE = 'guest';
 const MINUTE_MS = 60_000;
 const NO_REMINDERS: EventReminders = {};
 
-export type ReminderTarget = {
+export interface ReminderTarget {
     slug: string;
     name: string;
     startsAt: number;
-};
+}
 
-export type ReminderChoice = { lead: ReminderLead; sendResults: boolean };
+export interface ReminderChoice {
+    lead: ReminderLead;
+    sendResults: boolean;
+}
 
 export function useEventReminder(target: ReminderTarget) {
     const queryClient = useQueryClient();
@@ -62,7 +55,9 @@ export function useEventReminder(target: ReminderTarget) {
         const fireAt = target.startsAt - option.offsetMs;
         let notificationId: string;
         try {
-            if (fireAt <= Date.now()) throw new Error('Reminder time passed');
+            if (fireAt <= Date.now()) {
+                throw new Error('Reminder time passed');
+            }
             notificationId = await scheduleLocalNotification({
                 title: target.name,
                 body: option.notificationBody,
@@ -73,9 +68,7 @@ export function useEventReminder(target: ReminderTarget) {
             showToast({ message: "Couldn't set the reminder", tone: 'loss' });
             return;
         }
-        await cancelLocalNotification(
-            current[target.slug]?.notificationId ?? null,
-        );
+        await cancelLocalNotification(current[target.slug]?.notificationId ?? null);
         const created: EventReminder = {
             eventSlug: target.slug,
             lead,
@@ -94,9 +87,7 @@ export function useEventReminder(target: ReminderTarget) {
             queryKey,
             queryFn: () => readReminders(scope),
         });
-        await cancelLocalNotification(
-            current[target.slug]?.notificationId ?? null,
-        );
+        await cancelLocalNotification(current[target.slug]?.notificationId ?? null);
         const { [target.slug]: _removed, ...rest } = current;
         await save(rest);
         showToast({ message: 'Reminder turned off' });

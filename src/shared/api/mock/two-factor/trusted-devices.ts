@@ -7,8 +7,12 @@ const THIS_DEVICE_DAYS = 30;
 const SAMPLE_DEVICE_DAYS = 12;
 
 export function thisDeviceName(): string {
-    if (Platform.OS === 'ios') return 'iPhone';
-    if (Platform.OS === 'android') return 'Android phone';
+    if (Platform.OS === 'ios') {
+        return 'iPhone';
+    }
+    if (Platform.OS === 'android') {
+        return 'Android phone';
+    }
     return 'Web browser';
 }
 

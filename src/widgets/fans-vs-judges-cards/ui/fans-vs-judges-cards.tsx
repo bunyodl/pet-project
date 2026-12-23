@@ -9,10 +9,10 @@ import { buildCardRows, buildJudgeTiles } from '../lib/build-card-rows';
 import { CardShareRow } from './card-share-row';
 import { JudgeTile } from './judge-tile';
 
-type FansVsJudgesCardsProps = {
+interface FansVsJudgesCardsProps {
     data: FansVsJudges;
     userTotal: RoundScore | null;
-};
+}
 
 export function FansVsJudgesCards({ data, userTotal }: FansVsJudgesCardsProps) {
     return (

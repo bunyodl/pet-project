@@ -17,11 +17,7 @@ export function NotifPrimeView() {
             <ScreenEnter>
                 <View className="flex-1 items-center px-6 pt-30">
                     <View aria-hidden className={BELL_TILE_CLASS}>
-                        <Icon
-                            as={Bell}
-                            stroke="light"
-                            className="text-primary size-10"
-                        />
+                        <Icon as={Bell} stroke="light" className="text-primary size-10" />
                     </View>
                     <Text
                         role="heading"
@@ -31,8 +27,8 @@ export function NotifPrimeView() {
                         Get Fight Alerts?
                     </Text>
                     <Text className="text-body-lg text-text-secondary mt-3 text-center">
-                        We only send what you ask for. No spam, and you can
-                        fine-tune it in Settings.
+                        We only send what you ask for. No spam, and you can fine-tune it in
+                        Settings.
                     </Text>
                     <PerkList />
                 </View>

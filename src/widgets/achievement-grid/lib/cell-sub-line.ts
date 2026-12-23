@@ -2,7 +2,10 @@ import type { AchievementEntry } from '@/shared/api/mock/achievements/achievemen
 import { entryProgress } from '@/shared/api/mock/achievements/entry-progress';
 import { formatHolderShare } from '@/shared/api/mock/achievements/holder-share';
 
-export type CellSubLine = { text: string; accent: boolean };
+export interface CellSubLine {
+    text: string;
+    accent: boolean;
+}
 
 export function cellSubLine(entry: AchievementEntry): CellSubLine {
     if (entry.earnedAt !== null) {

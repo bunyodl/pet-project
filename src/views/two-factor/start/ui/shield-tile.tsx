@@ -9,11 +9,7 @@ export function ShieldTile() {
             aria-hidden
             className="bg-primary-tint greyball-tile-border size-16 items-center justify-center"
         >
-            <Icon
-                as={Shield}
-                className="text-primary size-[30px]"
-                stroke="light"
-            />
+            <Icon as={Shield} className="text-primary size-[30px]" stroke="light" />
         </View>
     );
 }

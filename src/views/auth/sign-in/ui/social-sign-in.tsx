@@ -1,7 +1,4 @@
-import {
-    SocialSignInGroup,
-    useSocialProviders,
-} from '@/widgets/social-sign-in';
+import { SocialSignInGroup, useSocialProviders } from '@/widgets/social-sign-in';
 
 import { useAppleSignIn } from '@/features/auth-apple';
 import { useGoogleSignIn } from '@/features/auth-google';
@@ -13,7 +10,9 @@ export function SocialSignIn({ returnTo }: { returnTo: string }) {
     const signInWithApple = useAppleSignIn(returnTo);
     const signInWithGoogle = useGoogleSignIn(returnTo);
 
-    if (providers.length === 0) return null;
+    if (providers.length === 0) {
+        return null;
+    }
 
     return (
         <>

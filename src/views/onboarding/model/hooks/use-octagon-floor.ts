@@ -22,9 +22,7 @@ import {
 
 function useRippleProps(progress: SharedValue<number>, strokeWidth: number) {
     return useAnimatedProps(() => {
-        const scale =
-            RIPPLE.scaleFrom +
-            (RIPPLE.scaleTo - RIPPLE.scaleFrom) * progress.get();
+        const scale = RIPPLE.scaleFrom + (RIPPLE.scaleTo - RIPPLE.scaleFrom) * progress.get();
         return {
             r: RING_RADIUS * scale,
             strokeWidth: strokeWidth * scale,
@@ -49,7 +47,9 @@ export function useOctagonFloor() {
     const fade = useSharedValue(start);
 
     useEffect(() => {
-        if (reduced) return;
+        if (reduced) {
+            return;
+        }
         const ripple = (delay: number) =>
             withDelay(
                 delay,
@@ -62,28 +62,16 @@ export function useOctagonFloor() {
                 ),
             );
         const draw = (delay: number) =>
-            withDelay(
-                delay,
-                withTiming(1, { duration: DRAW.durationMs, easing: drawEase }),
-            );
+            withDelay(delay, withTiming(1, { duration: DRAW.durationMs, easing: drawEase }));
         blueRipple.set(ripple(RIPPLE.blueDelayMs));
         whiteRipple.set(ripple(RIPPLE.whiteDelayMs));
         outerDraw.set(draw(0));
         innerDraw.set(draw(DRAW.innerDelayMs));
         fade.set(
-            withDelay(
-                FADE.delayMs,
-                withTiming(1, { duration: FADE.durationMs, easing: easeOut }),
-            ),
+            withDelay(FADE.delayMs, withTiming(1, { duration: FADE.durationMs, easing: easeOut })),
         );
         return () => {
-            for (const value of [
-                blueRipple,
-                whiteRipple,
-                outerDraw,
-                innerDraw,
-                fade,
-            ]) {
+            for (const value of [blueRipple, whiteRipple, outerDraw, innerDraw, fade]) {
                 cancelAnimation(value);
             }
         };

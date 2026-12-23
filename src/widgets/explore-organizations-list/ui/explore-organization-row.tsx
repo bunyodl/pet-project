@@ -6,15 +6,12 @@ import { ListRow } from '@/shared/ui/list-row';
 import type { ExploreOrganizationItem } from '../types/explore-organizations.type';
 import { OrganizationLogo } from './organization-logo';
 
-type ExploreOrganizationRowProps = {
+interface ExploreOrganizationRowProps {
     organization: ExploreOrganizationItem;
     guard: FollowGuard;
-};
+}
 
-export function ExploreOrganizationRow({
-    organization,
-    guard,
-}: ExploreOrganizationRowProps) {
+export function ExploreOrganizationRow({ organization, guard }: ExploreOrganizationRowProps) {
     return (
         <ListRow
             href={routes.organization(organization.slug)}

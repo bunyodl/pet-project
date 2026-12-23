@@ -27,10 +27,7 @@ const badgeVariants = cva('', {
     },
 });
 
-export function FeedRowIcon({
-    kind,
-    badge,
-}: Pick<FeedRowItem, 'kind' | 'badge'>) {
+export function FeedRowIcon({ kind, badge }: Pick<FeedRowItem, 'kind' | 'badge'>) {
     return (
         <View aria-hidden className={tileVariants({ kind })}>
             <Text className={badgeVariants({ kind })}>{badge}</Text>

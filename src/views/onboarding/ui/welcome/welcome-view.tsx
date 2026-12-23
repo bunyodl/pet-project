@@ -14,16 +14,11 @@ export function WelcomeView() {
             <WelcomeHeader />
             <View className="relative flex-1 justify-end gap-3 px-6 pb-[26px]">
                 <WelcomeScene />
-                <Text
-                    role="heading"
-                    aria-level={1}
-                    className="text-display text-on-dark font-bold"
-                >
+                <Text role="heading" aria-level={1} className="text-display text-on-dark font-bold">
                     Join the Greyball Community
                 </Text>
                 <Text className="text-body-lg text-on-dark/80">
-                    Predict fights, collect medals and follow your fighters on
-                    every device.
+                    Predict fights, collect medals and follow your fighters on every device.
                 </Text>
             </View>
             <WelcomeSheet />

@@ -1,7 +1,4 @@
-import type {
-    FighterRoundStats,
-    RoundStats,
-} from '@/shared/api/mock/round-stats/round-stats';
+import type { FighterRoundStats, RoundStats } from '@/shared/api/mock/round-stats/round-stats';
 
 const EMPTY: FighterRoundStats = {
     knockdowns: 0,
@@ -27,9 +24,7 @@ function add(a: FighterRoundStats, b: FighterRoundStats): FighterRoundStats {
     };
 }
 
-export function sumRoundStats(
-    rounds: readonly RoundStats[],
-): Pick<RoundStats, 'left' | 'right'> {
+export function sumRoundStats(rounds: readonly RoundStats[]): Pick<RoundStats, 'left' | 'right'> {
     return rounds.reduce(
         (total, round) => ({
             left: add(total.left, round.left),

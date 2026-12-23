@@ -6,9 +6,5 @@ import {
 } from '@/features/face-id-lock/model/lock-store';
 
 export function useFaceIdLock() {
-    return useSyncExternalStore(
-        subscribeFaceIdLock,
-        getFaceIdLockSnapshot,
-        getFaceIdLockSnapshot,
-    );
+    return useSyncExternalStore(subscribeFaceIdLock, getFaceIdLockSnapshot, getFaceIdLockSnapshot);
 }

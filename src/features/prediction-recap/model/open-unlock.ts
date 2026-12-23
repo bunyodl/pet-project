@@ -10,14 +10,9 @@ export interface OpenUnlockOptions {
     vibration: boolean;
 }
 
-export function openUnlock(
-    kind: UnlockKind,
-    { eventSlug, vibration }: OpenUnlockOptions,
-): void {
+export function openUnlock(kind: UnlockKind, { eventSlug, vibration }: OpenUnlockOptions): void {
     if (vibration) {
-        void Haptics.notificationAsync(
-            Haptics.NotificationFeedbackType.Success,
-        );
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
     router.push({
         pathname: routes.unlock,

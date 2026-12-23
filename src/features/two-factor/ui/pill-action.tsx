@@ -4,14 +4,14 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 
-type PillActionProps = {
+interface PillActionProps {
     label: string;
     icon: LucideIcon;
     onPress: () => void;
     'aria-label'?: string;
     className?: string;
     textClassName?: string;
-};
+}
 
 export function PillAction({
     label,

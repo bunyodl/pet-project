@@ -41,10 +41,7 @@ export function SlideTierJourney({ year }: WrappedSlideProps) {
                     />
                 </WrappedEntrance>
                 <WrappedEntrance kind="rise" delay={0.6}>
-                    <Icon
-                        as={ChevronRight}
-                        className="text-on-dark/70 size-8.5"
-                    />
+                    <Icon as={ChevronRight} className="text-on-dark/70 size-8.5" />
                 </WrappedEntrance>
                 <WrappedEntrance kind="pop" delay={0.9}>
                     <WrappedTierMedal tier={journey.to} size={NEW_MEDAL_SIZE} />
@@ -61,9 +58,7 @@ export function SlideTierJourney({ year }: WrappedSlideProps) {
                         <Text className="text-body-sm text-on-dark-muted">
                             {COPY.earned(year.year)}
                         </Text>
-                        <Text className="text-body-sm font-bold">
-                            {COPY.xp(journey.xpEarned)}
-                        </Text>
+                        <Text className="text-body-sm font-bold">{COPY.xp(journey.xpEarned)}</Text>
                     </View>
                     <WrappedBar
                         percent={percent}

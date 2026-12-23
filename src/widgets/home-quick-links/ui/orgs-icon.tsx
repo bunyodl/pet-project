@@ -2,12 +2,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import type { IconProps } from '@/shared/ui/icons/types';
 
-export function OrgsIcon({
-    size = 24,
-    color,
-    strokeWidth,
-    ...props
-}: IconProps) {
+export function OrgsIcon({ size = 24, color, strokeWidth, ...props }: IconProps) {
     return (
         <Svg
             width={size}

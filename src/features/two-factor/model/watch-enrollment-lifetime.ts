@@ -11,7 +11,9 @@ export function watchEnrollmentLifetime(onExpire: () => void): () => void {
             leftAt ??= Date.now();
             return;
         }
-        if (leftAt !== null && Date.now() - leftAt > AWAY_LIMIT_MS) onExpire();
+        if (leftAt !== null && Date.now() - leftAt > AWAY_LIMIT_MS) {
+            onExpire();
+        }
         leftAt = null;
     });
     const sessionEnd = onSessionEnded(onExpire);

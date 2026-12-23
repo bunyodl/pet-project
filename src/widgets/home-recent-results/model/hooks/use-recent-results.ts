@@ -1,10 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 
-import {
-    eventQueryKeys,
-    useGetEventDetails,
-    useGetEventsInfinite,
-} from '@/entities/event';
+import { eventQueryKeys, useGetEventDetails, useGetEventsInfinite } from '@/entities/event';
 
 import { toResultRows } from '../../lib/to-result-rows';
 import type { ResultRowData } from '../../types/result-row-data.type';
@@ -31,7 +27,9 @@ export function useRecentResults(): RecentResultsState {
         void queryClient.refetchQueries({
             queryKey: eventQueryKeys.infiniteList(LIST_PARAMS),
         });
-        if (latest) void details.refetch();
+        if (latest) {
+            void details.refetch();
+        }
     };
 
     if ((list.error && !latest) || (details.error && !details.data)) {

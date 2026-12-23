@@ -21,9 +21,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Chip() {
     return (
         <View className="bg-on-dark-fill h-7 justify-center rounded-full px-3">
-            <Text className="text-on-dark text-micro font-semibold">
-                Featured · Main Event
-            </Text>
+            <Text className="text-on-dark text-micro font-semibold">Featured · Main Event</Text>
         </View>
     );
 }
@@ -43,9 +41,7 @@ export default function KitPoster() {
             <Section title="Fallback (no image)">
                 {SIZES.map(size => (
                     <View key={size} className="gap-1">
-                        <Text className="text-micro text-text-muted">
-                            {size}
-                        </Text>
+                        <Text className="text-micro text-text-muted">{size}</Text>
                         <EventPoster title="Gut Check 42" size={size} />
                     </View>
                 ))}
@@ -53,14 +49,8 @@ export default function KitPoster() {
             <Section title="With image">
                 {SIZES.map(size => (
                     <View key={size} className="gap-1">
-                        <Text className="text-micro text-text-muted">
-                            {size}
-                        </Text>
-                        <EventPoster
-                            title="Gut Check 42"
-                            size={size}
-                            imageUri={IMAGE_URI}
-                        />
+                        <Text className="text-micro text-text-muted">{size}</Text>
+                        <EventPoster title="Gut Check 42" size={size} imageUri={IMAGE_URI} />
                     </View>
                 ))}
             </Section>
@@ -68,11 +58,7 @@ export default function KitPoster() {
                 <EventPoster title="Gut Check 42" size="card">
                     <Chip />
                 </EventPoster>
-                <EventPoster
-                    title="Gut Check 42"
-                    size="card"
-                    imageUri={IMAGE_URI}
-                >
+                <EventPoster title="Gut Check 42" size="card" imageUri={IMAGE_URI}>
                     <Chip />
                 </EventPoster>
             </Section>

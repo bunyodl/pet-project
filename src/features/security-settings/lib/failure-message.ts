@@ -5,6 +5,8 @@ export function failureMessage(
     result: AuthResult<unknown> | null,
     fallback: string,
 ): string | null {
-    if (result === null) return fallback;
+    if (result === null) {
+        return fallback;
+    }
     return result.error ? getAuthErrorMessage(result.error, fallback) : null;
 }

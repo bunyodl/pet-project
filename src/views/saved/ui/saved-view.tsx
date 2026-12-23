@@ -14,20 +14,17 @@ export function SavedView() {
 
     return (
         <ScreenEnter>
-            <ScrollView
-                className="bg-background"
-                contentContainerClassName="pb-10"
-            >
+            <ScrollView className="bg-background" contentContainerClassName="pb-10">
                 <SavedHeader />
                 <View className="px-4 pt-4">
                     <Tabs
                         variant="track"
                         value={tab}
                         onValueChange={next => {
-                            const picked = SAVED_TABS.find(
-                                option => option.value === next,
-                            );
-                            if (picked) setTab(picked.value);
+                            const picked = SAVED_TABS.find(option => option.value === next);
+                            if (picked) {
+                                setTab(picked.value);
+                            }
                         }}
                     >
                         <TabsList aria-label="Saved type">
@@ -44,9 +41,7 @@ export function SavedView() {
                     </Tabs>
                     {tab === 'events' ? <SavedEventsTab /> : null}
                     {tab === 'fighters' ? <FollowedTab kind="fighter" /> : null}
-                    {tab === 'orgs' ? (
-                        <FollowedTab kind="organization" />
-                    ) : null}
+                    {tab === 'orgs' ? <FollowedTab kind="organization" /> : null}
                 </View>
             </ScrollView>
         </ScreenEnter>

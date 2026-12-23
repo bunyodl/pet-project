@@ -6,18 +6,18 @@ import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
 
-type BoutFighter = {
+interface BoutFighter {
     name: string;
     record: string;
     imageUrl?: string | null;
     href?: Href;
-};
+}
 
-type BoutFighterProps = {
+interface BoutFighterProps {
     fighter: BoutFighter;
     dark?: boolean;
     main?: boolean;
-};
+}
 
 function BoutFighterColumn({ fighter, dark, main }: BoutFighterProps) {
     const content = (
@@ -38,23 +38,14 @@ function BoutFighterColumn({ fighter, dark, main }: BoutFighterProps) {
             >
                 {fighter.name}
             </Text>
-            <Text
-                className={cn(
-                    'text-caption',
-                    dark ? 'text-on-dark-muted' : 'text-text-muted',
-                )}
-            >
+            <Text className={cn('text-caption', dark ? 'text-on-dark-muted' : 'text-text-muted')}>
                 {fighter.record}
             </Text>
         </>
     );
 
     if (!fighter.href) {
-        return (
-            <View className="min-w-0 flex-1 items-center gap-1.5">
-                {content}
-            </View>
-        );
+        return <View className="min-w-0 flex-1 items-center gap-1.5">{content}</View>;
     }
 
     return (

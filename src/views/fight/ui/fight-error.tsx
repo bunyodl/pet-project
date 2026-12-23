@@ -3,10 +3,10 @@ import { CircleAlert, WifiOff } from 'lucide-react-native';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 
-type FightErrorProps = {
+interface FightErrorProps {
     offline: boolean;
     onRetry: () => void;
-};
+}
 
 export function FightError({ offline, onRetry }: FightErrorProps) {
     return (

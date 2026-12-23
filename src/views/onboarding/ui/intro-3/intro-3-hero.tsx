@@ -15,11 +15,7 @@ export function Intro3Hero() {
     return (
         <HeroFrame tone="ink" height={430}>
             <SweepBeams config={SWEEP_BEAMS} />
-            <FlashDots
-                dots={FLASH_DOTS}
-                glow={FLASH_GLOW}
-                motion={FLASH_MOTION}
-            />
+            <FlashDots dots={FLASH_DOTS} glow={FLASH_GLOW} motion={FLASH_MOTION} />
             <Crowd />
             <PicksNotification />
             <ResultNotification />

@@ -2,10 +2,7 @@ import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 
 import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
-import {
-    ExploreFightersList,
-    useFightersTotal,
-} from '@/widgets/explore-fighters-list';
+import { ExploreFightersList, useFightersTotal } from '@/widgets/explore-fighters-list';
 
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { routes } from '@/shared/config/routes';

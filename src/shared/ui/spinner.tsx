@@ -7,11 +7,11 @@ import { Icon } from '@/shared/ui/icon';
 
 const SPINNER_MS = 1000;
 
-type SpinnerProps = {
+interface SpinnerProps {
     className?: string;
     size?: number;
     color?: string;
-};
+}
 
 function Spinner({ className, size, color }: SpinnerProps) {
     const angle = useLoopAnimation({
@@ -34,18 +34,10 @@ function Spinner({ className, size, color }: SpinnerProps) {
         <Animated.View
             role="status"
             aria-label="Loading"
-            style={[
-                style,
-                size === undefined ? null : { width: size, height: size },
-            ]}
+            style={[style, size === undefined ? null : { width: size, height: size }]}
             className={iconClass}
         >
-            <Icon
-                as={LoaderCircle}
-                size={size}
-                color={color}
-                className={iconClass}
-            />
+            <Icon as={LoaderCircle} size={size} color={color} className={iconClass} />
         </Animated.View>
     );
 }

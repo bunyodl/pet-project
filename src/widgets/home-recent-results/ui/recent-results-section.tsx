@@ -14,16 +14,10 @@ export function RecentResultsSection() {
     }
 
     return (
-        <View
-            role="region"
-            aria-label="Recent Results"
-            className="gap-3.5 px-4 pt-9"
-        >
+        <View role="region" aria-label="Recent Results" className="gap-3.5 px-4 pt-9">
             <RecentResultsHeader />
             {state.status === 'loading' ? <RecentResultsLoading /> : null}
-            {state.status === 'error' ? (
-                <RecentResultsError onRetry={state.retry} />
-            ) : null}
+            {state.status === 'error' ? <RecentResultsError onRetry={state.retry} /> : null}
             {state.status === 'ready' ? (
                 <View>
                     {state.rows.map(row => (

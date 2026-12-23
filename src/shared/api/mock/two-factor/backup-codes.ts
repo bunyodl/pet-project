@@ -28,10 +28,7 @@ export function createSeedBackupCodes(): string[] {
 }
 
 export function createRandomBackupCodes(): string[] {
-    return Array.from(
-        { length: BACKUP_CODE_COUNT },
-        () => `${randomHalf()}-${randomHalf()}`,
-    );
+    return Array.from({ length: BACKUP_CODE_COUNT }, () => `${randomHalf()}-${randomHalf()}`);
 }
 
 export function normalizeBackupCode(code: string): string {

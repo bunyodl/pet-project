@@ -1,8 +1,4 @@
-import {
-    AppleAuthenticationScope,
-    isAvailableAsync,
-    signInAsync,
-} from 'expo-apple-authentication';
+import { AppleAuthenticationScope, isAvailableAsync, signInAsync } from 'expo-apple-authentication';
 
 import type { AppleCredential } from '../types/apple-credential.type';
 
@@ -21,15 +17,10 @@ export function isAppleAvailable(): Promise<boolean> {
     return isAvailableAsync();
 }
 
-export async function requestAppleCredential(): Promise<
-    AppleCredential | 'cancelled'
-> {
+export async function requestAppleCredential(): Promise<AppleCredential | 'cancelled'> {
     try {
         const { identityToken, fullName, email } = await signInAsync({
-            requestedScopes: [
-                AppleAuthenticationScope.FULL_NAME,
-                AppleAuthenticationScope.EMAIL,
-            ],
+            requestedScopes: [AppleAuthenticationScope.FULL_NAME, AppleAuthenticationScope.EMAIL],
         });
         return {
             identityToken,

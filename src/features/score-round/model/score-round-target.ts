@@ -10,7 +10,9 @@ const listeners = new Set<() => void>();
 
 function publish(next: ScoreRoundTarget | null) {
     target = next;
-    for (const listener of listeners) listener();
+    for (const listener of listeners) {
+        listener();
+    }
 }
 
 export function getScoreRoundTarget(): ScoreRoundTarget | null {
@@ -34,5 +36,7 @@ export function openScoreRound(fightId: number, round: number) {
 }
 
 export function closeScoreRound() {
-    if (target) publish({ ...target, isOpen: false });
+    if (target) {
+        publish({ ...target, isOpen: false });
+    }
 }

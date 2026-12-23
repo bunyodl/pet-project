@@ -13,10 +13,7 @@ const RARITY_ORDER: Record<AchievementRarity, number> = {
 };
 
 function byRarest(a: AchievementEntry, b: AchievementEntry): number {
-    return (
-        RARITY_ORDER[b.rarity] - RARITY_ORDER[a.rarity] ||
-        a.holderShare - b.holderShare
-    );
+    return RARITY_ORDER[b.rarity] - RARITY_ORDER[a.rarity] || a.holderShare - b.holderShare;
 }
 
 export function selectTrophyCase(

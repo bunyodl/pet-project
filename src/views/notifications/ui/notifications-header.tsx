@@ -7,13 +7,11 @@ import { IconButton } from '@/shared/ui/icon-button';
 import { ScreenHeader } from '@/shared/ui/screen-header';
 import { Text } from '@/shared/ui/text';
 
-type NotificationsHeaderProps = {
+interface NotificationsHeaderProps {
     onMarkAllRead: () => void;
-};
+}
 
-export function NotificationsHeader({
-    onMarkAllRead,
-}: NotificationsHeaderProps) {
+export function NotificationsHeader({ onMarkAllRead }: NotificationsHeaderProps) {
     const router = useRouter();
 
     return (
@@ -33,11 +31,7 @@ export function NotificationsHeader({
                 </Link>
             </View>
             <View className="flex-row items-center justify-between gap-3">
-                <Text
-                    role="heading"
-                    aria-level={1}
-                    className="text-display font-semibold"
-                >
+                <Text role="heading" aria-level={1} className="text-display font-semibold">
                     Notifications
                 </Text>
                 <Pressable
@@ -45,9 +39,7 @@ export function NotificationsHeader({
                     onPress={onMarkAllRead}
                     className="min-h-11 justify-center active:opacity-70"
                 >
-                    <Text className="text-body-sm text-primary font-medium">
-                        Mark All Read
-                    </Text>
+                    <Text className="text-body-sm text-primary font-medium">Mark All Read</Text>
                 </Pressable>
             </View>
         </View>

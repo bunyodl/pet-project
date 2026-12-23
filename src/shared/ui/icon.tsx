@@ -3,11 +3,7 @@ import type { SvgProps } from 'react-native-svg';
 import { withUniwind } from 'uniwind';
 
 import { cn } from '@/shared/lib/class-names/cn';
-import {
-    IconClassContext,
-    TextClassContext,
-    TextStateContext,
-} from '@/shared/ui/text';
+import { IconClassContext, TextClassContext, TextStateContext } from '@/shared/ui/text';
 
 type IconRenderProps = Omit<SvgProps, 'color'> & {
     size?: number;
@@ -24,11 +20,7 @@ type IconProps = IconRenderProps & {
     stroke?: keyof typeof STROKE;
 };
 
-function IconImpl({
-    as: Component,
-    className: _className,
-    ...props
-}: IconProps) {
+function IconImpl({ as: Component, className: _className, ...props }: IconProps) {
     return <Component {...props} />;
 }
 
@@ -48,12 +40,7 @@ function Icon({ className, stroke, ...props }: IconProps) {
             data-state={state}
             aria-hidden={props['aria-label'] === undefined}
             strokeWidth={stroke ? STROKE[stroke] : undefined}
-            className={cn(
-                'text-foreground size-5',
-                iconClass,
-                textClass,
-                className,
-            )}
+            className={cn('text-foreground size-5', iconClass, textClass, className)}
             {...props}
         />
     );

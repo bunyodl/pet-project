@@ -6,7 +6,10 @@ import { PastPanel } from './past-panel';
 import { TabPanel } from './tab-panel';
 import { UpcomingPanel } from './upcoming-panel';
 
-type EventsHubListProps = { tab: HubTab; filters: HubFilters };
+interface EventsHubListProps {
+    tab: HubTab;
+    filters: HubFilters;
+}
 
 export function EventsHubList({ tab, filters }: EventsHubListProps) {
     return (

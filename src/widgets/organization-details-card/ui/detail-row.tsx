@@ -17,9 +17,7 @@ export function DetailRow({ row }: { row: DetailRowData }) {
             className="border-divider min-h-11 flex-row justify-between gap-4 border-b py-3.25 active:opacity-70"
         >
             <Text className="text-body text-text-muted">{label}</Text>
-            <Text className="text-body text-ink shrink text-right font-medium">
-                {value}
-            </Text>
+            <Text className="text-body text-ink shrink text-right font-medium">{value}</Text>
         </Pressable>
     );
 }

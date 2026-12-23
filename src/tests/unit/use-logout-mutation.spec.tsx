@@ -37,17 +37,11 @@ describe('useLogoutMutation', () => {
         await act(() => result.current.mutateAsync());
 
         expect(api.callsTo('POST', '/auth/sign-out')).toHaveLength(1);
-        expect(queryClient.getQueryData(['event', 'list'])).toEqual([
-            'UFC 300',
-        ]);
+        expect(queryClient.getQueryData(['event', 'list'])).toEqual(['UFC 300']);
         expect(queryClient.getQueryData(['user', 'me'])).toBeNull();
         expect(queryClient.getQueryData(['user', 'accounts'])).toBeUndefined();
-        expect(
-            queryClient.getQueryData(['prediction', 'profile', 'me']),
-        ).toBeUndefined();
-        expect(
-            queryClient.getQueryData(['prediction', 'event-stats', 'x']),
-        ).toBeUndefined();
+        expect(queryClient.getQueryData(['prediction', 'profile', 'me'])).toBeUndefined();
+        expect(queryClient.getQueryData(['prediction', 'event-stats', 'x'])).toBeUndefined();
     });
 
     it('rejects with the API message and keeps the user signed in', async () => {
@@ -57,33 +51,21 @@ describe('useLogoutMutation', () => {
         });
         const { result, queryClient } = await renderSignedIn();
 
-        await act(() =>
-            expect(result.current.mutateAsync()).rejects.toThrow(
-                'Server exploded',
-            ),
-        );
+        await act(() => expect(result.current.mutateAsync()).rejects.toThrow('Server exploded'));
 
         await waitFor(() => expect(result.current.isError).toBe(true));
         expect(queryClient.getQueryData(['user', 'me'])).toEqual(ME);
         expect(queryClient.getQueryData(['user', 'accounts'])).toBeDefined();
-        expect(
-            queryClient.getQueryData(['prediction', 'profile', 'me']),
-        ).toBeDefined();
+        expect(queryClient.getQueryData(['prediction', 'profile', 'me'])).toBeDefined();
     });
 
     it('rejects with a plain message when the network fails', async () => {
         mockApi().on('POST', '/auth/sign-out', 'network-error');
         const { result, queryClient } = await renderSignedIn();
 
-        await act(() =>
-            expect(result.current.mutateAsync()).rejects.toThrow(
-                'Failed to sign out',
-            ),
-        );
+        await act(() => expect(result.current.mutateAsync()).rejects.toThrow('Failed to sign out'));
 
         expect(queryClient.getQueryData(['user', 'me'])).toEqual(ME);
-        expect(
-            queryClient.getQueryData(['prediction', 'profile', 'me']),
-        ).toBeDefined();
+        expect(queryClient.getQueryData(['prediction', 'profile', 'me'])).toBeDefined();
     });
 });

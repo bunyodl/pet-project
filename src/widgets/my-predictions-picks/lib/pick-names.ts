@@ -15,9 +15,7 @@ export function boutTitle(left: string | null, right: string | null): string {
 
 export function pickedFighter(fight: UserPicksFight) {
     const { predictedWinnerId } = fight.prediction;
-    return predictedWinnerId === fight.fighter2Card.id
-        ? fight.fighter2Card
-        : fight.fighter1Card;
+    return predictedWinnerId === fight.fighter2Card.id ? fight.fighter2Card : fight.fighter1Card;
 }
 
 export function initialsOf(fullName: string | null): string {

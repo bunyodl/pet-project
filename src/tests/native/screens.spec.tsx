@@ -43,21 +43,14 @@ const PRIVATE_PREFIX = '/me';
 
 async function openSignedIn() {
     await setSessionCookie(`${SESSION_COOKIE_NAME}=fake-token.fake-signature`);
-    mockApi().on(
-        'GET',
-        '/auth/get-session',
-        jsonFixture('user/auth-get-session/signed-in'),
-    );
+    mockApi().on('GET', '/auth/get-session', jsonFixture('user/auth-get-session/signed-in'));
 }
 
 function isAllowed(url: string, message: string) {
-    return ALLOWED_NOISE.some(
-        ({ route, pattern }) => route === url && pattern.test(message),
-    );
+    return ALLOWED_NOISE.some(({ route, pattern }) => route === url && pattern.test(message));
 }
 
-const reanimatedErrors = () =>
-    (globalThis as { nativeCssErrors?: string[] }).nativeCssErrors ?? [];
+const reanimatedErrors = () => (globalThis as { nativeCssErrors?: string[] }).nativeCssErrors ?? [];
 
 const COLD_START_MS = 600_000;
 
@@ -68,34 +61,31 @@ describe('native render of every route', () => {
         loadAllRoutes();
     }, COLD_START_MS);
 
-    it.each(routeUrls().filter(url => !SKIPPED_ROUTES.includes(url)))(
-        '%s',
-        async url => {
-            const messages: string[] = [];
-            const record =
-                (level: string) =>
-                (...args: unknown[]) => {
-                    messages.push(
-                        `console.${level}: ${args.map(String).join(' ')}`,
-                    );
-                };
-            jest.spyOn(console, 'error').mockImplementation(record('error'));
-            jest.spyOn(console, 'warn').mockImplementation(record('warn'));
-            reanimatedErrors().length = 0;
+    it.each(routeUrls().filter(url => !SKIPPED_ROUTES.includes(url)))('%s', async url => {
+        const messages: string[] = [];
+        const record =
+            (level: string) =>
+            (...args: unknown[]) => {
+                messages.push(`console.${level}: ${args.map(String).join(' ')}`);
+            };
+        jest.spyOn(console, 'error').mockImplementation(record('error'));
+        jest.spyOn(console, 'warn').mockImplementation(record('warn'));
+        reanimatedErrors().length = 0;
 
-            if (url.startsWith(PRIVATE_PREFIX)) await openSignedIn();
-            await renderRouter('app', { initialUrl: url });
-            await act(() => jest.advanceTimersByTimeAsync(2000));
+        if (url.startsWith(PRIVATE_PREFIX)) {
+            await openSignedIn();
+        }
+        await renderRouter('app', { initialUrl: url });
+        await act(() => jest.advanceTimersByTimeAsync(2000));
 
-            expect({
-                reanimated: reanimatedErrors(),
-                errorScreen: screen.queryByText(ERROR_SCREEN_TEXT, {
-                    exact: false,
-                })
-                    ? 'the error screen is showing'
-                    : null,
-                console: messages.filter(message => !isAllowed(url, message)),
-            }).toEqual({ reanimated: [], errorScreen: null, console: [] });
-        },
-    );
+        expect({
+            reanimated: reanimatedErrors(),
+            errorScreen: screen.queryByText(ERROR_SCREEN_TEXT, {
+                exact: false,
+            })
+                ? 'the error screen is showing'
+                : null,
+            console: messages.filter(message => !isAllowed(url, message)),
+        }).toEqual({ reanimated: [], errorScreen: null, console: [] });
+    });
 });

@@ -1,9 +1,6 @@
 import { useMemo } from 'react';
 
-import {
-    type PasswordRule,
-    passwordRules,
-} from '@/shared/schemas/password.schema';
+import { type PasswordRule, passwordRules } from '@/shared/schemas/password.schema';
 
 export interface PasswordValidationResult {
     rule: PasswordRule;
@@ -15,9 +12,7 @@ export interface UsePasswordValidationResult {
     allRulesValid: boolean;
 }
 
-export function usePasswordValidation(
-    password: string,
-): UsePasswordValidationResult {
+export function usePasswordValidation(password: string): UsePasswordValidationResult {
     const results = useMemo(() => {
         return passwordRules.map(rule => ({
             rule,

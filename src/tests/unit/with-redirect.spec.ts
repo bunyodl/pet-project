@@ -6,15 +6,11 @@ describe('withRedirect', () => {
     });
 
     it('adds the current path as the redirect parameter', () => {
-        expect(withRedirect('/sign-in', '/events-hub')).toBe(
-            '/sign-in?redirect=%2Fevents-hub',
-        );
+        expect(withRedirect('/sign-in', '/events-hub')).toBe('/sign-in?redirect=%2Fevents-hub');
     });
 
     it('adds a leading slash to a path without one', () => {
-        expect(withRedirect('/sign-in', 'events-hub')).toBe(
-            '/sign-in?redirect=%2Fevents-hub',
-        );
+        expect(withRedirect('/sign-in', 'events-hub')).toBe('/sign-in?redirect=%2Fevents-hub');
     });
 
     it('joins with & when the target already has a query', () => {

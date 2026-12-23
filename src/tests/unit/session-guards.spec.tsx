@@ -6,10 +6,7 @@ import { SignedOutOnly } from '@/entities/user/ui/signed-out-only';
 
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
-import {
-    endSession,
-    setSessionCookie,
-} from '@/shared/lib/session/session-store';
+import { endSession, setSessionCookie } from '@/shared/lib/session/session-store';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
@@ -29,7 +26,9 @@ jest.mock('@/shared/hooks/use-current-path', () => ({
 
 function SessionProbe() {
     const { data } = useGetCurrentUser();
-    if (data === undefined) return null;
+    if (data === undefined) {
+        return null;
+    }
     return <Text>{data === null ? 'signed out' : 'signed in'}</Text>;
 }
 

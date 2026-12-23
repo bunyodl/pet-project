@@ -2,8 +2,12 @@ export function formatFightTime(
     finishedAtRound: number | null | undefined,
     finishedAtTime: string | null | undefined,
 ): string | null {
-    if (finishedAtRound == null) return null;
-    if (!finishedAtTime) return `R${finishedAtRound}`;
+    if (finishedAtRound == null) {
+        return null;
+    }
+    if (!finishedAtTime) {
+        return `R${finishedAtRound}`;
+    }
 
     const match = /^(\d{1,2}):([0-5]\d)$/.exec(finishedAtTime);
     const minutes = match?.[1];

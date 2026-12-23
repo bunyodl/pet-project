@@ -8,17 +8,11 @@ import { eventQueryKeys } from '@/entities/event';
 import { predictionQueryKeys } from '@/entities/prediction';
 
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
-import {
-    endSession,
-    setSessionCookie,
-} from '@/shared/lib/session/session-store';
+import { endSession, setSessionCookie } from '@/shared/lib/session/session-store';
 
 import { fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
-import {
-    createTestQueryClient,
-    renderWithProviders,
-} from '@/tests/mocks/render-with-providers';
+import { createTestQueryClient, renderWithProviders } from '@/tests/mocks/render-with-providers';
 
 const FIGHT_ID = 517959;
 const FAVOURITE_ID = 97289;
@@ -31,23 +25,19 @@ const SETTINGS = {
     vibration: false,
 };
 
-type EventFixture = {
+interface EventFixture {
     data: { event: { startsAt: string } };
-};
-type StatsFixture = {
+}
+interface StatsFixture {
     data: { fightPredictionStats: Record<string, unknown> };
-};
+}
 
-const eventDetails = fixture<EventFixture>(
-    'event/get-event-details/scheduled-predictions',
-);
+const eventDetails = fixture<EventFixture>('event/get-event-details/scheduled-predictions');
 const startsAt = Date.parse(eventDetails.data.event.startsAt);
 const lockAt = startsAt - ONE_HOUR_MS;
 
 function fightStats(underdogFighterId: number | null) {
-    const recorded = fixture<StatsFixture>(
-        'prediction/get-fight-prediction-stats/with-votes',
-    );
+    const recorded = fixture<StatsFixture>('prediction/get-fight-prediction-stats/with-votes');
     return {
         ...recorded,
         data: {
@@ -69,9 +59,7 @@ function fightStats(underdogFighterId: number | null) {
     };
 }
 
-function userPicks(
-    picks: { predictionId: number; method: string; winnerId: number }[],
-) {
+function userPicks(picks: { predictionId: number; method: string; winnerId: number }[]) {
     return {
         code: 200,
         message: 'Success.',
@@ -109,29 +97,20 @@ async function renderSheet({
     jest.spyOn(Date, 'now').mockReturnValue(now);
     await setSessionCookie(`${SESSION_COOKIE_NAME}=fake-token.fake-signature`);
     const api = mockApi()
-        .on(
-            'GET',
-            '/auth/get-session',
-            jsonFixture('user/auth-get-session/signed-in'),
-        )
+        .on('GET', '/auth/get-session', jsonFixture('user/auth-get-session/signed-in'))
         .on('GET', `/predictions/fights/${FIGHT_ID}/stats`, {
             json: fightStats(underdog),
         })
         .on('GET', `/predictions/event/${SLUG}/me`, { json: userPicks(picks) })
         .on('POST', '/predictions', {
-            json: jsonFixture('prediction/post-predictions/constructed-created')
-                .json,
+            json: jsonFixture('prediction/post-predictions/constructed-created').json,
             status: 201,
         })
         .on('PUT', /^\/predictions\/\d+$/, {
-            json: jsonFixture('prediction/put-prediction/constructed-updated')
-                .json,
+            json: jsonFixture('prediction/put-prediction/constructed-updated').json,
         });
     const queryClient = createTestQueryClient();
-    queryClient.setQueryData(
-        eventQueryKeys.detailsBySlug(SLUG),
-        eventDetails.data,
-    );
+    queryClient.setQueryData(eventQueryKeys.detailsBySlug(SLUG), eventDetails.data);
     const view = await renderWithProviders(
         <PredictSheet
             fightId={FIGHT_ID}
@@ -159,34 +138,24 @@ describe('predict sheet', () => {
                 name: /^(KO\/TKO|Submission|Decision)$/,
             }),
         ).toHaveLength(3);
+        expect(screen.queryByText(/Disqualification|Draw|No Contest/)).toBeNull();
         expect(
-            screen.queryByText(/Disqualification|Draw|No Contest/),
-        ).toBeNull();
-        expect(
-            screen.getByText(
-                'Picks lock in 2h 14m · you can change it until then',
-            ),
+            screen.getByText('Picks lock in 2h 14m · you can change it until then'),
         ).toBeOnTheScreen();
 
-        expect(
-            await screen.findByText('Community · 412 picks'),
-        ).toBeOnTheScreen();
+        expect(await screen.findByText('Community · 412 picks')).toBeOnTheScreen();
         await fireEvent.press(screen.getByText('Robert Whittaker'));
         await fireEvent.press(screen.getByText('Decision'));
         expect(screen.queryByText(/Underdog/)).toBeNull();
         await fireEvent.press(lockInButton('Lock In Whittaker by Decision'));
 
-        await waitFor(() =>
-            expect(api.callsTo('POST', '/predictions')).toHaveLength(1),
-        );
+        await waitFor(() => expect(api.callsTo('POST', '/predictions')).toHaveLength(1));
         expect(api.callsTo('POST', '/predictions')[0]?.body).toEqual({
             fightId: FIGHT_ID,
             predictedWinnerId: FAVOURITE_ID,
             predictedMethod: 'Decision',
         });
-        expect(
-            await screen.findByText('Locked In: Whittaker by Decision'),
-        ).toBeOnTheScreen();
+        expect(await screen.findByText('Locked In: Whittaker by Decision')).toBeOnTheScreen();
     });
 
     it('updates the saved pick instead of creating another', async () => {
@@ -200,20 +169,14 @@ describe('predict sheet', () => {
             ],
         });
 
-        expect(
-            await screen.findByText('Locked In: Whittaker by KO/TKO'),
-        ).toBeOnTheScreen();
+        expect(await screen.findByText('Locked In: Whittaker by KO/TKO')).toBeOnTheScreen();
         expect(screen.getByText("You're with 72% of fans.")).toBeOnTheScreen();
 
-        await fireEvent.press(
-            screen.getByRole('button', { name: 'Edit Pick' }),
-        );
+        await fireEvent.press(screen.getByRole('button', { name: 'Edit Pick' }));
         await fireEvent.press(screen.getByText('Submission'));
         await fireEvent.press(lockInButton('Lock In Whittaker by Submission'));
 
-        await waitFor(() =>
-            expect(api.callsTo('PUT', '/predictions/5001')).toHaveLength(1),
-        );
+        await waitFor(() => expect(api.callsTo('PUT', '/predictions/5001')).toHaveLength(1));
         expect(api.callsTo('PUT', '/predictions/5001')[0]?.body).toEqual({
             predictedWinnerId: FAVOURITE_ID,
             predictedMethod: 'Submission',
@@ -234,9 +197,7 @@ describe('predict sheet', () => {
         });
 
         expect(await screen.findByText('Picks are locked')).toBeOnTheScreen();
-        expect(
-            await screen.findByText('Chimaev by Decision'),
-        ).toBeOnTheScreen();
+        expect(await screen.findByText('Chimaev by Decision')).toBeOnTheScreen();
         expect(screen.queryByRole('button', { name: /Lock In/ })).toBeNull();
         expect(screen.queryByText('Decision')).toBeNull();
         expect(api.calls.filter(call => call.method !== 'GET')).toHaveLength(0);
@@ -251,9 +212,7 @@ describe('predict sheet', () => {
         await fireEvent.press(lockInButton('Lock In Whittaker by Decision'));
         await unmount();
 
-        await waitFor(() =>
-            expect(api.callsTo('POST', '/predictions')).toHaveLength(1),
-        );
+        await waitFor(() => expect(api.callsTo('POST', '/predictions')).toHaveLength(1));
         await waitFor(() =>
             expect(invalidate).toHaveBeenCalledWith({
                 queryKey: predictionQueryKeys.all,

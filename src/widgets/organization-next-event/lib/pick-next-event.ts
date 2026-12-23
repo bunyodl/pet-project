@@ -3,11 +3,11 @@ import type { OrganizationEventResponse } from '@/entities/organization';
 import { countDaysUntil } from './count-days-until';
 import { getEventStart } from './get-event-start';
 
-export type NextEvent = {
+export interface NextEvent {
     event: OrganizationEventResponse;
     start: Date | null;
     daysAway: number | null;
-};
+}
 
 export function pickNextEvent(
     scheduled: OrganizationEventResponse[],
@@ -30,7 +30,5 @@ export function pickNextEvent(
     }
 
     const first = scheduled[0];
-    return first
-        ? { event: first, start: getEventStart(first), daysAway: null }
-        : null;
+    return first ? { event: first, start: getEventStart(first), daysAway: null } : null;
 }

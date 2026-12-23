@@ -1,7 +1,10 @@
 import * as React from 'react';
 
 type AlertDialogVariant = 'default' | 'designed';
-type AlertDialogLook = { variant: AlertDialogVariant; destructive: boolean };
+interface AlertDialogLook {
+    variant: AlertDialogVariant;
+    destructive: boolean;
+}
 
 const AlertDialogLookContext = React.createContext<AlertDialogLook>({
     variant: 'default',

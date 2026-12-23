@@ -6,9 +6,7 @@ import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import type { FighterSearchResult } from '../types/search-result.type';
 import { joinWithDot } from './join-with-dot';
 
-export function toFighterResult(
-    fighter: FighterSummaryResponse,
-): FighterSearchResult {
+export function toFighterResult(fighter: FighterSummaryResponse): FighterSearchResult {
     return {
         kind: 'fighters',
         id: fighter.id,

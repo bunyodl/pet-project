@@ -21,10 +21,13 @@ const EMAIL_LINKS: Record<string, string> = {
 };
 
 const sampleOf = (path: string) =>
-    EMAIL_LINKS[path] ??
-    path.replace(/\[[A-Za-z]+\]/g, name => SAMPLE_PARAMS[name] ?? name);
+    EMAIL_LINKS[path] ?? path.replace(/\[[A-Za-z]+\]/g, name => SAMPLE_PARAMS[name] ?? name);
 
-type Case = { link: string; target: string; note?: string };
+interface Case {
+    link: string;
+    target: string;
+    note?: string;
+}
 
 const toCase = (link: string): Case => ({
     link,
@@ -58,9 +61,7 @@ export default function DevLinks() {
                 paddingHorizontal: 16,
             }}
         >
-            <Text className="text-foreground mb-4 text-2xl font-bold">
-                App links
-            </Text>
+            <Text className="text-foreground mb-4 text-2xl font-bold">App links</Text>
             {CASES.map(({ link, target, note }) => (
                 <Pressable
                     key={link}
@@ -68,17 +69,9 @@ export default function DevLinks() {
                     className="border-border bg-card mb-2 rounded-lg border px-4 py-3 active:opacity-70"
                     onPress={() => router.push(routes.fromPath(target))}
                 >
-                    <Text className="text-foreground text-base font-semibold">
-                        {link}
-                    </Text>
-                    <Text className="text-muted-foreground text-sm">
-                        {`→ ${target}`}
-                    </Text>
-                    {note ? (
-                        <Text className="text-muted-foreground text-sm">
-                            {note}
-                        </Text>
-                    ) : null}
+                    <Text className="text-foreground text-base font-semibold">{link}</Text>
+                    <Text className="text-muted-foreground text-sm">{`→ ${target}`}</Text>
+                    {note ? <Text className="text-muted-foreground text-sm">{note}</Text> : null}
                 </Pressable>
             ))}
         </ScrollView>

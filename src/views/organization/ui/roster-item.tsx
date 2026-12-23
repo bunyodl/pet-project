@@ -7,11 +7,7 @@ import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Text } from '@/shared/ui/text';
 
-export function RosterItem({
-    fighter,
-}: {
-    fighter: OrganizationRosterFighter;
-}) {
+export function RosterItem({ fighter }: { fighter: OrganizationRosterFighter }) {
     return (
         <Link href={routes.fighter(fighter.slug)} asChild>
             <Pressable

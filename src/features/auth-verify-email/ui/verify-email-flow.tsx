@@ -1,8 +1,4 @@
-import Animated, {
-    FadeIn,
-    FadeOut,
-    ReduceMotion,
-} from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
 import { useGetCurrentUser } from '@/entities/user';
 
@@ -15,15 +11,13 @@ import { VerifiedState } from './verified-state';
 import { VerifyingSkeleton } from './verifying-skeleton';
 
 const FADE_IN = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
-const FADE_OUT = FadeOut.duration(motion.fast).reduceMotion(
-    ReduceMotion.System,
-);
+const FADE_OUT = FadeOut.duration(motion.fast).reduceMotion(ReduceMotion.System);
 
-type VerifyEmailFlowProps = {
+interface VerifyEmailFlowProps {
     token?: string;
     error?: string;
     email?: string;
-};
+}
 
 export function VerifyEmailFlow({ token, error, email }: VerifyEmailFlowProps) {
     const verify = useVerifyEmailQuery(token);
@@ -47,15 +41,10 @@ export function VerifyEmailFlow({ token, error, email }: VerifyEmailFlowProps) {
         >
             {view === 'verifying' ? <VerifyingSkeleton /> : null}
             {view === 'verified' ? (
-                <VerifiedState
-                    firstName={firstName(user?.name ?? verify.data?.name)}
-                />
+                <VerifiedState firstName={firstName(user?.name ?? verify.data?.name)} />
             ) : null}
             {view === 'inbox' ? (
-                <InboxState
-                    email={user?.email ?? email ?? null}
-                    rejected={rejected}
-                />
+                <InboxState email={user?.email ?? email ?? null} rejected={rejected} />
             ) : null}
         </Animated.View>
     );

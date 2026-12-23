@@ -3,10 +3,7 @@ import { useRouter } from 'expo-router';
 
 import { setShownBackupCodes } from '@/features/two-factor/model/backup-codes-store';
 
-import {
-    getBackupCodes,
-    regenerateBackupCodes,
-} from '@/shared/api/mock/two-factor/get-two-factor';
+import { getBackupCodes, regenerateBackupCodes } from '@/shared/api/mock/two-factor/get-two-factor';
 import { routes } from '@/shared/config/routes';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { requireOnline } from '@/shared/lib/offline/require-online';
@@ -29,7 +26,9 @@ export function useOpenBackupCodes(source: CodesSource) {
 
     return {
         open: () => {
-            if (user && requireOnline()) mutate(user.id);
+            if (user && requireOnline()) {
+                mutate(user.id);
+            }
         },
         pending: isPending,
     };

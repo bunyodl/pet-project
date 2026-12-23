@@ -15,9 +15,7 @@ export function useScoreFightDraft(roundCount: number) {
 
     function pick(next: RoundPick) {
         setPicks(current =>
-            current.map((entry, index) =>
-                index === round - 1 ? { ...entry, ...next } : entry,
-            ),
+            current.map((entry, index) => (index === round - 1 ? { ...entry, ...next } : entry)),
         );
     }
 

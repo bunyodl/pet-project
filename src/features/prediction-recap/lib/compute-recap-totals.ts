@@ -8,13 +8,8 @@ export function countedPicks(fights: UserPicksFight[]): UserPicksFight[] {
 
 export function computeRecapTotals(fights: UserPicksFight[]): RecapTotals {
     const counted = countedPicks(fights);
-    const right = counted.filter(
-        fight => fight.prediction.isWinnerCorrect === true,
-    ).length;
-    const xp = counted.reduce(
-        (sum, fight) => sum + fight.prediction.xpEarned,
-        0,
-    );
+    const right = counted.filter(fight => fight.prediction.isWinnerCorrect === true).length;
+    const xp = counted.reduce((sum, fight) => sum + fight.prediction.xpEarned, 0);
     const total = counted.length;
 
     return {

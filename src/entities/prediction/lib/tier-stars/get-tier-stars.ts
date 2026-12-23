@@ -22,10 +22,7 @@ const TIER_LEVELS: Record<
 
 export function getTierStars(tier: PredictionTier, level: number): TierStars {
     if (tier === 'Hall of Famer') {
-        const prestige = Math.max(
-            0,
-            Math.floor((level - PRESTIGE_FROM_LEVEL) / PRESTIGE_EVERY),
-        );
+        const prestige = Math.max(0, Math.floor((level - PRESTIGE_FROM_LEVEL) / PRESTIGE_EVERY));
         return { filled: prestige, total: prestige };
     }
     const { first, last } = TIER_LEVELS[tier];

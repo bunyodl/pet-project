@@ -10,7 +10,9 @@ export function ScreenViewTracker() {
     const trackedPath = useRef<string | null>(null);
 
     useEffect(() => {
-        if (trackedPath.current === pathname) return;
+        if (trackedPath.current === pathname) {
+            return;
+        }
         trackedPath.current = pathname;
         track('screen_view', { name });
     }, [pathname, name]);

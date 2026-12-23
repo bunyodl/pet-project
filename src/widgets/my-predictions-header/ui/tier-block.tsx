@@ -19,10 +19,7 @@ export function TierBlock({ profile }: { profile: PredictionProfile }) {
 
     return (
         <View aria-label="Your tier" className="items-center gap-2 px-4 pt-2">
-            <Medal
-                height={HERO_MEDAL_HEIGHT}
-                aria-label={`${tier} tier medal`}
-            />
+            <Medal height={HERO_MEDAL_HEIGHT} aria-label={`${tier} tier medal`} />
             <TierStarsRow stars={getTierStars(tier, level)} />
             <Text
                 role="heading"
@@ -32,10 +29,7 @@ export function TierBlock({ profile }: { profile: PredictionProfile }) {
                 {`${tier} · Lv ${String(level)}`}
             </Text>
             <View className="flex-row flex-wrap justify-center gap-2">
-                <StreakChip
-                    current={profile.currentWinStreak}
-                    best={profile.bestWinStreak}
-                />
+                <StreakChip current={profile.currentWinStreak} best={profile.bestWinStreak} />
                 <RankPill profile={profile} />
             </View>
         </View>

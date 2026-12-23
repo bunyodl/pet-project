@@ -9,9 +9,7 @@ import { useHubEvents } from './use-hub-events';
 export function useScheduledEvents(filters: HubFilters) {
     const now = useNow(CLOCK_STEP_MS);
     const scheduled = useHubEvents('scheduled', filters);
-    const liveEvents = scheduled.events.filter(event =>
-        isLiveEvent(event, now),
-    );
+    const liveEvents = scheduled.events.filter(event => isLiveEvent(event, now));
     const upcomingEvents = sortEvents(
         scheduled.events.filter(event => !isLiveEvent(event, now)),
         filters.sort,

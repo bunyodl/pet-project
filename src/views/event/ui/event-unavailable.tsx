@@ -7,17 +7,13 @@ import { ServerErrorEmptyState } from '@/shared/ui/server-error-empty-state';
 
 import { getErrorCode } from '../lib/get-error-code';
 
-type EventUnavailableProps = {
+interface EventUnavailableProps {
     offline: boolean;
     error: unknown;
     onRetry: () => void;
-};
+}
 
-export function EventUnavailable({
-    offline,
-    error,
-    onRetry,
-}: EventUnavailableProps) {
+export function EventUnavailable({ offline, error, onRetry }: EventUnavailableProps) {
     const router = useRouter();
 
     return (
@@ -28,10 +24,7 @@ export function EventUnavailable({
                     onOpenSaved={() => router.push(routes.saved)}
                 />
             ) : (
-                <ServerErrorEmptyState
-                    errorCode={getErrorCode(error)}
-                    onRetry={onRetry}
-                />
+                <ServerErrorEmptyState errorCode={getErrorCode(error)} onRetry={onRetry} />
             )}
         </View>
     );

@@ -17,10 +17,7 @@ async function render(ui: ReactElement) {
 }
 
 async function fillAndSubmit() {
-    await fireEvent.changeText(
-        screen.getByLabelText('Email'),
-        'ace@example.com',
-    );
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'ace@example.com');
     await fireEvent.press(screen.getByText('Send Reset Link'));
 }
 
@@ -35,9 +32,7 @@ describe('ForgotPasswordFlow', () => {
         await fireEvent.press(screen.getByText('Send Reset Link'));
 
         expect(
-            await screen.findByText(
-                'Enter a valid email address, like name@example.com.',
-            ),
+            await screen.findByText('Enter a valid email address, like name@example.com.'),
         ).toBeTruthy();
         expect(api.calls).toHaveLength(0);
     });
@@ -77,9 +72,7 @@ describe('ForgotPasswordFlow', () => {
         await fillAndSubmit();
 
         expect(
-            await screen.findByText(
-                "We couldn't send the link right now. Try again in a moment.",
-            ),
+            await screen.findByText("We couldn't send the link right now. Try again in a moment."),
         ).toBeTruthy();
         expect(screen.queryByText('Link Sent')).toBeNull();
     });

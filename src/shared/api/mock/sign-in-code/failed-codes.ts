@@ -1,11 +1,11 @@
 import { normalizeIdentifier } from '@/shared/api/mock/sign-in-code/normalize';
 import type { SignInCodeCheck } from '@/shared/api/mock/sign-in-code/sign-in-code';
-import {
-    LOCK_MS,
-    MAX_WRONG_CODES,
-} from '@/shared/api/mock/sign-in-code/sign-in-code-data';
+import { LOCK_MS, MAX_WRONG_CODES } from '@/shared/api/mock/sign-in-code/sign-in-code-data';
 
-type Failures = { wrong: number; lockedUntil: number };
+interface Failures {
+    wrong: number;
+    lockedUntil: number;
+}
 
 const failures = new Map<string, Failures>();
 

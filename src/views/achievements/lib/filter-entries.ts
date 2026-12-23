@@ -7,7 +7,9 @@ export function filterEntries(
     entries: AchievementEntry[],
     filter: AchievementFilter,
 ): AchievementEntry[] {
-    if (filter === 'all') return entries;
+    if (filter === 'all') {
+        return entries;
+    }
     if (filter === 'hidden') {
         return entries.filter(entry => entry.category === 'Hidden');
     }

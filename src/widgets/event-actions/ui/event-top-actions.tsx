@@ -6,10 +6,10 @@ import type { EventActionsGuard } from '../types/event-actions-guard';
 import { SaveButton } from './save-button';
 import { ShareButton } from './share-button';
 
-type EventTopActionsProps = {
+interface EventTopActionsProps {
     event: EventDetailsResponse;
     guard: EventActionsGuard;
-};
+}
 
 export function EventTopActions({ event, guard }: EventTopActionsProps) {
     const canSave = isFeatureEnabled('saved') && event.status !== 'cancelled';

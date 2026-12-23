@@ -8,25 +8,25 @@ const HAS_SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 
 function toAbsoluteUrl(trimmed: string): string {
     if (HAS_SCHEME.test(trimmed)) {
-        return trimmed.startsWith('http://')
-            ? trimmed.replace('http://', 'https://')
-            : trimmed;
+        return trimmed.startsWith('http://') ? trimmed.replace('http://', 'https://') : trimmed;
     }
     return trimmed.startsWith('//') ? `https:${trimmed}` : `https://${trimmed}`;
 }
 
-export function getOpenableUrl(
-    value: string | null | undefined,
-): string | null {
+export function getOpenableUrl(value: string | null | undefined): string | null {
     const trimmed = value?.trim();
-    if (!trimmed) return null;
+    if (!trimmed) {
+        return null;
+    }
 
     if (MAILTO_PREFIX.test(trimmed)) {
         const address = trimmed.replace(MAILTO_PREFIX, '');
         return SINGLE_ADDRESS.test(address) ? `mailto:${address}` : null;
     }
 
-    if (AUTHENTICATOR_URI.test(trimmed)) return trimmed;
+    if (AUTHENTICATOR_URI.test(trimmed)) {
+        return trimmed;
+    }
 
     try {
         const url = new URL(toAbsoluteUrl(trimmed));
@@ -38,11 +38,11 @@ export function getOpenableUrl(
 }
 
 /** Opens a web link in the in-app browser; mailto: and otpauth://totp/ in their own apps. */
-export async function openLink(
-    value: string | null | undefined,
-): Promise<boolean> {
+export async function openLink(value: string | null | undefined): Promise<boolean> {
     const url = getOpenableUrl(value);
-    if (!url) return false;
+    if (!url) {
+        return false;
+    }
 
     try {
         if (url.startsWith('mailto:') || AUTHENTICATOR_URI.test(url)) {

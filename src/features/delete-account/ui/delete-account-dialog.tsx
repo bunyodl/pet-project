@@ -2,17 +2,11 @@ import { Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 
 import { DeleteAccountError } from '@/features/delete-account/lib/delete-account-error';
-import {
-    DELETE_WORD,
-    isDeleteConfirmed,
-} from '@/features/delete-account/lib/is-delete-confirmed';
+import { DELETE_WORD, isDeleteConfirmed } from '@/features/delete-account/lib/is-delete-confirmed';
 import { DeleteFailureBanner } from '@/features/delete-account/ui/delete-failure-banner';
 
 import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
-import {
-    AlertDialogAction,
-    AlertDialogCancel,
-} from '@/shared/ui/alert-dialog-buttons';
+import { AlertDialogAction, AlertDialogCancel } from '@/shared/ui/alert-dialog-buttons';
 import {
     AlertDialogDescription,
     AlertDialogFooter,
@@ -22,13 +16,13 @@ import {
 } from '@/shared/ui/alert-dialog-sections';
 import { TextField } from '@/shared/ui/text-field';
 
-type DeleteAccountDialogProps = {
+interface DeleteAccountDialogProps {
     open: boolean;
     pending: boolean;
     error: Error | null;
     onClose: () => void;
     onConfirm: () => void;
-};
+}
 
 export function DeleteAccountDialog({
     open,
@@ -38,8 +32,7 @@ export function DeleteAccountDialog({
     onConfirm,
 }: DeleteAccountDialogProps) {
     const [typed, setTyped] = useState('');
-    const failure =
-        error instanceof DeleteAccountError ? error.failure : 'failed';
+    const failure = error instanceof DeleteAccountError ? error.failure : 'failed';
 
     const close = () => {
         setTyped('');
@@ -53,8 +46,8 @@ export function DeleteAccountDialog({
                     <AlertDialogIcon as={Trash2} />
                     <AlertDialogTitle>Delete Your Account?</AlertDialogTitle>
                     <AlertDialogDescription>
-                        This permanently removes your profile, follows, saved
-                        events and reminders. It can't be undone.
+                        This permanently removes your profile, follows, saved events and reminders.
+                        It can't be undone.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <TextField

@@ -68,10 +68,7 @@ function Typography({ className, variant, as, ...props }: TypographyProps) {
         <Text
             role={level ? 'heading' : undefined}
             aria-level={level}
-            className={cn(
-                typographyVariants({ variant: variant ?? as ?? 'h1' }),
-                className,
-            )}
+            className={cn(typographyVariants({ variant: variant ?? as ?? 'h1' }), className)}
             {...props}
         />
     );

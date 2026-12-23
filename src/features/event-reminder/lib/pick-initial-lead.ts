@@ -10,7 +10,11 @@ export function pickInitialLead(
     const offered = (lead: ReminderLead | undefined) =>
         options.some(option => option.lead === lead);
 
-    if (stored && offered(stored)) return stored;
-    if (offered(DEFAULT_REMINDER_LEAD)) return DEFAULT_REMINDER_LEAD;
+    if (stored && offered(stored)) {
+        return stored;
+    }
+    if (offered(DEFAULT_REMINDER_LEAD)) {
+        return DEFAULT_REMINDER_LEAD;
+    }
     return options[0]?.lead ?? null;
 }

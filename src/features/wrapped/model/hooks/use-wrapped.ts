@@ -12,10 +12,16 @@ export function useWrapped(): WrappedStory | null {
     const { enabled, source } = useFeature('wrapped');
     const { data: user } = useGetCurrentUser({ enabled });
 
-    if (!enabled || !user) return null;
-    if (source !== 'mock' && !isInWindow(Date.now())) return null;
+    if (!enabled || !user) {
+        return null;
+    }
+    if (source !== 'mock' && !isInWindow(Date.now())) {
+        return null;
+    }
     const year = getWrapped();
-    if (!isEligible(year.summary)) return null;
+    if (!isEligible(year.summary)) {
+        return null;
+    }
 
     return { year, user: toWrappedUser(user) };
 }

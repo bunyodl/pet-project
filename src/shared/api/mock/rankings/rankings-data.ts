@@ -1,10 +1,4 @@
-import {
-    down,
-    NEW,
-    ranking,
-    SAME,
-    up,
-} from '@/shared/api/mock/rankings/build-ranking';
+import { down, NEW, ranking, SAME, up } from '@/shared/api/mock/rankings/build-ranking';
 import type { WeightClassRanking } from '@/shared/api/mock/rankings/rankings';
 
 export const rankingsData: WeightClassRanking[] = [

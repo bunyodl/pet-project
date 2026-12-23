@@ -12,10 +12,7 @@ export interface PredictionTierConfig {
     Icon: SvgAsset;
 }
 
-export const PREDICTION_TIER_CONFIG: Record<
-    PredictionTier,
-    PredictionTierConfig
-> = {
+export const PREDICTION_TIER_CONFIG: Record<PredictionTier, PredictionTierConfig> = {
     Beginner: { Icon: TierBeginner },
     Prospect: { Icon: TierProspect },
     Contender: { Icon: TierContender },

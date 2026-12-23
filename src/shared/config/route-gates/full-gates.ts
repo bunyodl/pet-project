@@ -8,12 +8,7 @@ export const FULL_GATES: ScreenGate[] = [
     { flag: 'shareCards', screens: ['share/[fightId]'] },
     {
         flag: 'penalties',
-        screens: [
-            'penalty/intro',
-            'penalty/pick',
-            'penalty/results',
-            'penalty/recap',
-        ],
+        screens: ['penalty/intro', 'penalty/pick', 'penalty/results', 'penalty/recap'],
     },
     {
         flag: 'wrapped',

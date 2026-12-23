@@ -6,10 +6,10 @@ import { Text } from '@/shared/ui/text';
 
 import type { ScoreFightFighter } from '../types/score-fight.type';
 
-type VerdictRowProps = {
+interface VerdictRowProps {
     fighters: readonly [ScoreFightFighter, ScoreFightFighter];
     winner: FighterSide;
-};
+}
 
 export function VerdictRow({ fighters, winner }: VerdictRowProps) {
     const name = fighters[winner === 'left' ? 0 : 1].name;
@@ -20,9 +20,7 @@ export function VerdictRow({ fighters, winner }: VerdictRowProps) {
             aria-label={`Your verdict: ${name}`}
             className="border-border min-h-16 flex-row items-center justify-between gap-3 rounded-lg border px-3.5 py-2"
         >
-            <Text className="text-micro text-text-muted font-semibold">
-                Your verdict
-            </Text>
+            <Text className="text-micro text-text-muted font-semibold">Your verdict</Text>
             <Text
                 className={cn(
                     'font-display text-number-sm',

@@ -2,10 +2,10 @@ import { Pressable } from 'react-native';
 
 import { Text } from '@/shared/ui/text';
 
-type TextLinkProps = {
+interface TextLinkProps {
     label: string;
     onPress: () => void;
-};
+}
 
 export function TextLink({ label, onPress }: TextLinkProps) {
     return (
@@ -14,9 +14,7 @@ export function TextLink({ label, onPress }: TextLinkProps) {
             onPress={onPress}
             className="min-h-11 items-center justify-center active:opacity-70"
         >
-            <Text className="text-body text-primary font-semibold">
-                {label}
-            </Text>
+            <Text className="text-body text-primary font-semibold">{label}</Text>
         </Pressable>
     );
 }

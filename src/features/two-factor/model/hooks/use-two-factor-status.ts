@@ -13,8 +13,7 @@ export function useTwoFactorStatus() {
 
     return useQuery({
         queryKey: twoFactorQueryKeys.status(userId ?? ''),
-        queryFn:
-            userId === undefined ? skipToken : () => getTwoFactorStatus(userId),
+        queryFn: userId === undefined ? skipToken : () => getTwoFactorStatus(userId),
         enabled,
         meta: { persist: false },
     });

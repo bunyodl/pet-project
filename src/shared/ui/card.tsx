@@ -10,8 +10,7 @@ const cardVariants = cva('flex-col gap-3 border p-4', {
         variant: {
             default: 'border-border bg-background rounded-xl',
             main: 'border-primary-tint-border bg-primary-tint greyball-border rounded-none',
-            cancelled:
-                'border-border bg-surface-subtle rounded-xl border-dashed',
+            cancelled: 'border-border bg-surface-subtle rounded-xl border-dashed',
             dark: 'bg-navy greyball-border rounded-none border-0',
         },
     },
@@ -22,19 +21,10 @@ type CardProps = React.ComponentProps<typeof View> & {
     className?: string;
 };
 
-function Card({
-    className,
-    variant,
-    ...props
-}: CardProps & VariantProps<typeof cardVariants>) {
+function Card({ className, variant, ...props }: CardProps & VariantProps<typeof cardVariants>) {
     return (
-        <TextClassContext.Provider
-            value={variant === 'dark' ? 'text-on-dark' : 'text-foreground'}
-        >
-            <View
-                className={cn(cardVariants({ variant }), className)}
-                {...props}
-            />
+        <TextClassContext.Provider value={variant === 'dark' ? 'text-on-dark' : 'text-foreground'}>
+            <View className={cn(cardVariants({ variant }), className)} {...props} />
         </TextClassContext.Provider>
     );
 }

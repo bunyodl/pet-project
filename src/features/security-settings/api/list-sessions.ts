@@ -13,11 +13,10 @@ function failure(error: AuthClientError) {
     return new Error(getAuthErrorMessage(error, SESSIONS_FAILED_MESSAGE));
 }
 
-function withoutCurrentToken(
-    session: ApiSession,
-    currentId: string,
-): ListedSession {
-    if (session.id !== currentId) return session;
+function withoutCurrentToken(session: ApiSession, currentId: string): ListedSession {
+    if (session.id !== currentId) {
+        return session;
+    }
     const { token: _token, ...rest } = session;
     return rest;
 }
@@ -27,14 +26,18 @@ export async function listSessions(): Promise<SessionList> {
         authRequest<ApiSession[]>('/list-sessions'),
         authRequest<{ session: { id: string } } | null>('/get-session'),
     ]);
-    if (list.error) throw failure(list.error);
-    if (current.error) throw failure(current.error);
+    if (list.error) {
+        throw failure(list.error);
+    }
+    if (current.error) {
+        throw failure(current.error);
+    }
     const currentId = current.data?.session.id;
-    if (currentId === undefined) throw new Error(SESSIONS_FAILED_MESSAGE);
+    if (currentId === undefined) {
+        throw new Error(SESSIONS_FAILED_MESSAGE);
+    }
     return {
-        sessions: list.data.map(session =>
-            withoutCurrentToken(session, currentId),
-        ),
+        sessions: list.data.map(session => withoutCurrentToken(session, currentId)),
         currentId,
     };
 }

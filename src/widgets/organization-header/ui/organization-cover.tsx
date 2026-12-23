@@ -9,10 +9,10 @@ import { GHOST_ALIAS } from '../config/header-style';
 import { buildShareUrl } from '../lib/build-share-url';
 import { useBackOrHome } from '../model/hooks/use-back-or-home';
 
-type OrganizationCoverProps = {
+interface OrganizationCoverProps {
     slug: string;
     alias: string;
-};
+}
 
 export function OrganizationCover({ slug, alias }: OrganizationCoverProps) {
     const goBack = useBackOrHome();
@@ -31,12 +31,7 @@ export function OrganizationCover({ slug, alias }: OrganizationCoverProps) {
                 className="absolute inset-x-4 flex-row items-center justify-between"
                 style={{ top: topOffset }}
             >
-                <IconButton
-                    icon={ArrowLeft}
-                    label="Back"
-                    variant="dark"
-                    onPress={goBack}
-                />
+                <IconButton icon={ArrowLeft} label="Back" variant="dark" onPress={goBack} />
                 <IconButton
                     icon={Share}
                     label="Share organization"

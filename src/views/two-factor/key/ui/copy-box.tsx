@@ -9,11 +9,11 @@ import { PillAction } from '@/features/two-factor';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type CopyBoxProps = {
+interface CopyBoxProps {
     label: string;
     value: string;
     monospace?: boolean;
-};
+}
 
 export function CopyBox({ label, value, monospace }: CopyBoxProps) {
     const copy = useCopyText();
@@ -21,9 +21,7 @@ export function CopyBox({ label, value, monospace }: CopyBoxProps) {
     return (
         <View className="bg-surface flex-row items-center gap-3 rounded-lg px-3.5 py-3">
             <View className="min-w-0 flex-1 gap-[3px]">
-                <Text className="text-micro text-text-muted font-semibold">
-                    {label}
-                </Text>
+                <Text className="text-micro text-text-muted font-semibold">{label}</Text>
                 <Text
                     selectable
                     style={monospace ? MONO_BOLD : undefined}

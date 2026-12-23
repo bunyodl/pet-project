@@ -1,8 +1,4 @@
-import {
-    type QueryClient,
-    timeoutManager,
-    useMutation,
-} from '@tanstack/react-query';
+import { type QueryClient, timeoutManager, useMutation } from '@tanstack/react-query';
 import { waitFor } from '@testing-library/react-native';
 import { toast } from 'sonner-native';
 
@@ -30,11 +26,7 @@ let queryClient: QueryClient;
 beforeEach(() => {
     toastError.mockClear();
     queryClient = makeQueryClient();
-    mockApi().on(
-        'GET',
-        '/fights/missing',
-        jsonFixture('event/get-fight/error-unknown-id'),
-    );
+    mockApi().on('GET', '/fights/missing', jsonFixture('event/get-fight/error-unknown-id'));
 });
 
 const failingCall = () => apiClient('/fights/missing');

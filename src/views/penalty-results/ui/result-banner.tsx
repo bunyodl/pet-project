@@ -19,9 +19,7 @@ export function ResultBanner({ banner }: { banner: Banner }) {
                 {message}
             </Text>
             <View className={resultBadgeVariants({ tone })}>
-                <Text className={resultBadgeTextVariants({ tone })}>
-                    {badge}
-                </Text>
+                <Text className={resultBadgeTextVariants({ tone })}>{badge}</Text>
             </View>
         </View>
     );

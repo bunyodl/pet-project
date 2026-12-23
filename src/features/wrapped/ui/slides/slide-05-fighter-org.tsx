@@ -11,28 +11,24 @@ import { WrappedStatCard } from '../wrapped-stat-card';
 
 const COPY = {
     label: 'Your fighter of the year',
-    picked: (picked: number, right: number) =>
-        `Picked ${picked} times · right ${right} times`,
+    picked: (picked: number, right: number) => `Picked ${picked} times · right ${right} times`,
     record: (wins: number, losses: number) =>
         `You never picked against her. She went ${wins}-${losses} this year.`,
     organization: 'Most-followed organization',
-    organizationMeta: (name: string, events: number) =>
-        `${name} · ${events} events`,
+    organizationMeta: (name: string, events: number) => `${name} · ${events} events`,
 };
 
 export function SlideFighterOrg({ year }: WrappedSlideProps) {
     const pick = year.fighterOfTheYear;
     const organization = year.organizationOfTheYear;
-    if (!pick) return null;
+    if (!pick) {
+        return null;
+    }
 
     return (
         <>
             <WrappedSlideLabel>{COPY.label}</WrappedSlideLabel>
-            <WrappedEntrance
-                kind="pop"
-                delay={0.3}
-                className="flex-row items-center gap-4"
-            >
+            <WrappedEntrance kind="pop" delay={0.3} className="flex-row items-center gap-4">
                 <WrappedFace initials={pick.fighter.initials} />
                 <View className="min-w-0 flex-1 gap-0.5">
                     <Text className="text-title text-on-dark leading-[1.1] font-bold tracking-normal">
@@ -62,10 +58,7 @@ export function SlideFighterOrg({ year }: WrappedSlideProps) {
                                 {COPY.organization}
                             </Text>
                             <Text className="text-section font-bold">
-                                {COPY.organizationMeta(
-                                    organization.name,
-                                    organization.events,
-                                )}
+                                {COPY.organizationMeta(organization.name, organization.events)}
                             </Text>
                         </View>
                     </View>

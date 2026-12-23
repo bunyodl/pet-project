@@ -1,10 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
-import {
-    HomeFeaturedEvent,
-    useFeaturedListLoading,
-} from '@/widgets/home-featured-event';
+import { HomeFeaturedEvent, useFeaturedListLoading } from '@/widgets/home-featured-event';
 import { HomeFeaturedOrganizations } from '@/widgets/home-featured-organizations';
 import { HomeFightingThisWeek } from '@/widgets/home-fighting-this-week';
 import { HomeGuestPrompt } from '@/widgets/home-guest-prompt';
@@ -39,7 +36,9 @@ export function HomePage() {
     );
     const firstLoad = useFeaturedListLoading();
 
-    if (firstLoad) return <HomeSkeleton />;
+    if (firstLoad) {
+        return <HomeSkeleton />;
+    }
 
     return (
         <ScreenEnter>

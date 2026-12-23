@@ -15,19 +15,14 @@ import { WrappedShareCard } from './wrapped-share-card';
 
 const SCALE = WRAPPED_SHARE_PREVIEW_WIDTH / WRAPPED_SHARE_CARD_SIZE.width;
 
-type WrappedSharePreviewProps = {
+interface WrappedSharePreviewProps {
     story: WrappedStory;
     options: WrappedShareOptions;
-};
+}
 
-export function WrappedSharePreview({
-    story,
-    options,
-}: WrappedSharePreviewProps) {
+export function WrappedSharePreview({ story, options }: WrappedSharePreviewProps) {
     const { title, name } = shareCardContent(story, options);
-    const background = WRAPPED_SHARE_BACKGROUNDS.find(
-        entry => entry.id === options.background,
-    );
+    const background = WRAPPED_SHARE_BACKGROUNDS.find(entry => entry.id === options.background);
 
     return (
         <View
@@ -38,10 +33,7 @@ export function WrappedSharePreview({
             <View
                 aria-hidden
                 importantForAccessibility="no-hide-descendants"
-                className={cn(
-                    'size-full overflow-hidden rounded-lg',
-                    background?.className,
-                )}
+                className={cn('size-full overflow-hidden rounded-lg', background?.className)}
             >
                 <View
                     style={{

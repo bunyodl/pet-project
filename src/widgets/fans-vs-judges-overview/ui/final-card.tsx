@@ -7,13 +7,7 @@ import { Text } from '@/shared/ui/text';
 import type { FinalCardModel } from '../types/round-card.type';
 import { SideTags } from './side-tags';
 
-export function FinalCard({
-    fans,
-    leftTags,
-    rightTags,
-    drawLines,
-    note,
-}: FinalCardModel) {
+export function FinalCard({ fans, leftTags, rightTags, drawLines, note }: FinalCardModel) {
     return (
         <Card variant="dark" aria-label="Final" className="mt-1 gap-2.5">
             <FanSplit

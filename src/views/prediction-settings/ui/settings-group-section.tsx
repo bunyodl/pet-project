@@ -4,17 +4,13 @@ import { SettingsGroup } from '@/shared/ui/settings-group';
 import type { SettingsGroupConfig } from '../config/settings-groups';
 import { SettingsSwitchRow } from './settings-switch-row';
 
-type SettingsGroupSectionProps = {
+interface SettingsGroupSectionProps {
     group: SettingsGroupConfig;
     settings: PredictionSettings;
     onChange: (key: keyof PredictionSettings, checked: boolean) => void;
-};
+}
 
-export function SettingsGroupSection({
-    group,
-    settings,
-    onChange,
-}: SettingsGroupSectionProps) {
+export function SettingsGroupSection({ group, settings, onChange }: SettingsGroupSectionProps) {
     return (
         <SettingsGroup title={group.title}>
             {group.rows.map(row => (

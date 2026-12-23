@@ -35,22 +35,13 @@ export function OfflineBanner() {
                 style={{
                     paddingTop: top,
                     opacity: online ? 0 : 1,
-                    transform: [
-                        { translateY: online ? -(top + stripHeight) : 0 },
-                    ],
+                    transform: [{ translateY: online ? -(top + stripHeight) : 0 }],
                     transitionProperty: ['opacity', 'transform'],
                     ...transition,
                 }}
             >
-                <View
-                    onLayout={event =>
-                        setStripHeight(event.nativeEvent.layout.height)
-                    }
-                >
-                    <Banner
-                        variant="offline"
-                        message={OFFLINE_BANNER_MESSAGE}
-                    />
+                <View onLayout={event => setStripHeight(event.nativeEvent.layout.height)}>
+                    <Banner variant="offline" message={OFFLINE_BANNER_MESSAGE} />
                 </View>
             </Animated.View>
         </Animated.View>

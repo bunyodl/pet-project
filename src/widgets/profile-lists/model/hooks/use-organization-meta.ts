@@ -2,10 +2,7 @@ import { useGetOrganizationEvents } from '@/entities/organization';
 
 import { useNow } from '@/shared/hooks/use-now';
 
-import {
-    NEXT_EVENTS_LIMIT,
-    NOW_STEP_MS,
-} from '../../config/profile-lists-config';
+import { NEXT_EVENTS_LIMIT, NOW_STEP_MS } from '../../config/profile-lists-config';
 import { getNextEventMeta } from '../../lib/get-next-event-meta';
 
 export function useOrganizationMeta(slug: string, storedMeta: string): string {

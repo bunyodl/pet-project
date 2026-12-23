@@ -12,9 +12,6 @@ export async function getFirstUpcomingEventSlug(): Promise<string | null> {
 }
 
 export async function getFirstFighterSlug(): Promise<string | null> {
-    const page = unwrap(
-        await getFighters({ limit: 1 }),
-        'Failed to fetch fighters',
-    );
+    const page = unwrap(await getFighters({ limit: 1 }), 'Failed to fetch fighters');
     return page.fighters[0]?.slug ?? null;
 }

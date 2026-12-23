@@ -3,17 +3,13 @@ import { ScoreRow } from '@/shared/ui/score-row';
 import { ROUND_POINTS } from '../config/share-card';
 import type { CardScore, ShareRound } from '../types/share-card.type';
 
-type CardScoreRowsProps = {
+interface CardScoreRowsProps {
     rounds: ShareRound[];
     total: CardScore;
     totalLabel: string;
-};
+}
 
-export function CardScoreRows({
-    rounds,
-    total,
-    totalLabel,
-}: CardScoreRowsProps) {
+export function CardScoreRows({ rounds, total, totalLabel }: CardScoreRowsProps) {
     return (
         <>
             {rounds.map(({ round, score }) => (

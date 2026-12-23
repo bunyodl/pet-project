@@ -9,9 +9,7 @@ export function BarContent({ content }: { content: MeBarContent }) {
     return (
         <>
             {content.rank ? (
-                <Text className="font-display text-body-lg text-on-dark">
-                    {content.rank}
-                </Text>
+                <Text className="font-display text-body-lg text-on-dark">{content.rank}</Text>
             ) : null}
             {content.initials ? (
                 <Avatar className="size-9" aria-hidden>
@@ -24,22 +22,15 @@ export function BarContent({ content }: { content: MeBarContent }) {
                 </Avatar>
             ) : null}
             <View className="min-w-0 flex-1 gap-px">
-                <Text
-                    numberOfLines={1}
-                    className="text-body-sm text-on-dark font-semibold"
-                >
+                <Text numberOfLines={1} className="text-body-sm text-on-dark font-semibold">
                     {content.title}
                 </Text>
                 {content.detail ? (
-                    <Text className="text-micro text-on-dark-muted">
-                        {content.detail}
-                    </Text>
+                    <Text className="text-micro text-on-dark-muted">{content.detail}</Text>
                 ) : null}
             </View>
             {content.value ? (
-                <Text className="text-body-sm text-on-dark font-bold">
-                    {content.value}
-                </Text>
+                <Text className="text-body-sm text-on-dark font-bold">{content.value}</Text>
             ) : null}
         </>
     );

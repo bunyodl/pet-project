@@ -3,11 +3,7 @@ import type * as React from 'react';
 import { Pressable } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
-import {
-    IconClassContext,
-    TextClassContext,
-    wrapTextChildren,
-} from '@/shared/ui/text';
+import { IconClassContext, TextClassContext, wrapTextChildren } from '@/shared/ui/text';
 
 const pillVariants = cva(
     'shrink-0 flex-row items-center justify-center gap-1.5 rounded-full px-3.5',
@@ -16,8 +12,7 @@ const pillVariants = cva(
             variant: {
                 primary: 'bg-primary active:bg-primary/90',
                 off: 'border-border bg-surface border active:opacity-70',
-                outline:
-                    'border-primary active:bg-primary-soft border bg-transparent',
+                outline: 'border-primary active:bg-primary-soft border bg-transparent',
             },
             size: {
                 default: 'h-9',
@@ -79,10 +74,7 @@ function Pill({
 
     return (
         <TextClassContext.Provider
-            value={cn(
-                pillTextVariants({ variant, disabled: looksDisabled }),
-                textClassName,
-            )}
+            value={cn(pillTextVariants({ variant, disabled: looksDisabled }), textClassName)}
         >
             <IconClassContext.Provider value="size-4">
                 <Pressable

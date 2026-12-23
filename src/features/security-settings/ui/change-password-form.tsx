@@ -11,9 +11,9 @@ import { TextField } from '@/shared/ui/text-field';
 
 const SUBMIT_LABEL = 'Update Password';
 
-type ChangePasswordFormProps = {
+interface ChangePasswordFormProps {
     onDone: () => void;
-};
+}
 
 export function ChangePasswordForm({ onDone }: ChangePasswordFormProps) {
     const online = useIsOnline();
@@ -21,9 +21,7 @@ export function ChangePasswordForm({ onDone }: ChangePasswordFormProps) {
 
     return (
         <View className="gap-4">
-            {form.serverError ? (
-                <Banner variant="error" message={form.serverError} />
-            ) : null}
+            {form.serverError ? <Banner variant="error" message={form.serverError} /> : null}
             <TextField
                 label="Current password"
                 password
@@ -56,11 +54,7 @@ export function ChangePasswordForm({ onDone }: ChangePasswordFormProps) {
                 {...form.confirm}
             />
             {online ? (
-                <Button
-                    size="cta"
-                    loading={form.isPending}
-                    onPress={form.submit}
-                >
+                <Button size="cta" loading={form.isPending} onPress={form.submit}>
                     {SUBMIT_LABEL}
                 </Button>
             ) : (

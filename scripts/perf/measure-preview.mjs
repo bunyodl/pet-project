@@ -61,8 +61,7 @@ const MAIN_SCROLLER = `(() => {
     const box = scroller.getBoundingClientRect();
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 })()`;
-const SCROLLED =
-    "document.querySelector('[data-perf-scroller]')?.scrollTop ?? 0";
+const SCROLLED = "document.querySelector('[data-perf-scroller]')?.scrollTop ?? 0";
 const TAB_POINTS = `[...document.querySelectorAll('[role="tab"]')].slice(0, 2).map(tab => {
     const box = tab.getBoundingClientRect();
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
@@ -98,9 +97,7 @@ async function phase(cdp, act, fresh = false) {
     await evaluate(cdp, IDLE);
     const until = await evaluate(cdp, 'performance.now()');
     const { longTasks, frames } = await evaluate(cdp, 'window.__perf');
-    const tasks = longTasks.filter(
-        task => task.start >= since && task.duration > LONG_TASK_MS,
-    );
+    const tasks = longTasks.filter(task => task.start >= since && task.duration > LONG_TASK_MS);
     const gaps = frames
         .filter(frame => frame.at >= since && frame.at <= until)
         .map(frame => frame.gap);
@@ -119,10 +116,7 @@ async function open(cdp, url) {
     let lifecycle;
     do {
         lifecycle = await cdp.waitFor('Page.lifecycleEvent');
-    } while (
-        lifecycle.name !== 'networkIdle' ||
-        lifecycle.loaderId !== loaderId
-    );
+    } while (lifecycle.name !== 'networkIdle' || lifecycle.loaderId !== loaderId);
     await evaluate(cdp, 'document.fonts.ready.then(() => true)');
 }
 
@@ -154,7 +148,9 @@ async function measureRoute(cdp, origin, path) {
 }
 
 function row(name, step, result) {
-    if (!result) return `| ${name} | ${step} | no tabs | | | | |`;
+    if (!result) {
+        return `| ${name} | ${step} | no tabs | | | | |`;
+    }
     return `| ${name} | ${step} | ${result.ms.toFixed(0)} | ${result.longTasks} | ${result.longTaskMs.toFixed(0)} | ${result.maxTaskMs.toFixed(0)} | ${result.frames} / ${result.jank} |`;
 }
 
@@ -192,19 +188,12 @@ async function main(cdp, origin) {
         }
         const name = route.path ? route.name : `${route.name} (${target})`;
         lines.push(row(name, 'load', result.load));
-        lines.push(
-            row(name, `scroll (${result.scroll.scrolled} px)`, result.scroll),
-        );
+        lines.push(row(name, `scroll (${result.scroll.scrolled} px)`, result.scroll));
         lines.push(row(name, 'tab switch', result.switchTabs));
     }
     await open(cdp, `${origin}/dev/perf`);
     await evaluate(cdp, IDLE);
-    lines.push(
-        '',
-        '/dev/perf, opened cold:',
-        '',
-        await evaluate(cdp, 'document.body.innerText'),
-    );
+    lines.push('', '/dev/perf, opened cold:', '', await evaluate(cdp, 'document.body.innerText'));
     console.log(lines.join('\n'));
 }
 

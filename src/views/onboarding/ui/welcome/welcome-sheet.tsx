@@ -6,10 +6,7 @@ import { GuestLink } from '@/views/onboarding/ui/welcome/guest-link';
 import { MemberSignInLink } from '@/views/onboarding/ui/welcome/member-sign-in-link';
 import { OrDivider } from '@/views/onboarding/ui/welcome/or-divider';
 
-import {
-    SocialSignInGroup,
-    useSocialProviders,
-} from '@/widgets/social-sign-in';
+import { SocialSignInGroup, useSocialProviders } from '@/widgets/social-sign-in';
 
 import { useAppleSignIn } from '@/features/auth-apple';
 import { useGoogleSignIn } from '@/features/auth-google';

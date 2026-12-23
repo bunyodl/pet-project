@@ -27,10 +27,7 @@ function resolveRef(doc, ref) {
     return ref
         .slice(2)
         .split('/')
-        .reduce(
-            (node, key) => node?.[key.replace(/~1/g, '/').replace(/~0/g, '~')],
-            doc,
-        );
+        .reduce((node, key) => node?.[key.replace(/~1/g, '/').replace(/~0/g, '~')], doc);
 }
 
 // Sibling keys next to a $ref (allowed by some generators) are merged in.
@@ -75,12 +72,8 @@ export function diffSpecs(docA, docB, operations) {
                     b: refB,
                 });
             }
-            const resolvedA = refA
-                ? mergeSiblings(resolveRef(docA, refA), a)
-                : a;
-            const resolvedB = refB
-                ? mergeSiblings(resolveRef(docB, refB), b)
-                : b;
+            const resolvedA = refA ? mergeSiblings(resolveRef(docA, refA), a) : a;
+            const resolvedB = refB ? mergeSiblings(resolveRef(docB, refB), b) : b;
             walk(resolvedA, resolvedB, at, nextSeen);
             return;
         }
@@ -133,10 +126,7 @@ export function diffSpecs(docA, docB, operations) {
  * @param {{ a: string, b: string }} [names] the two documents' names
  * @returns {{ severity: 'warning' | 'failed', label: string }}
  */
-export function classifyDifference(
-    { path, kind },
-    names = { a: 'prod', b: 'dev' },
-) {
+export function classifyDifference({ path, kind }, names = { a: 'prod', b: 'dev' }) {
     if (DOC_KEYS.has(path.split('/').pop() ?? '')) {
         return { severity: 'warning', label: 'documentation-only' };
     }

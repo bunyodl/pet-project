@@ -4,9 +4,7 @@ import { envelope, jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 
 const WEB_ORIGIN = 'https://www.dev.greyball.com';
 const FAKE_COOKIE = `${SESSION_COOKIE_NAME}=fake-token.fake-signature`;
-const SIGNED_OUT = jsonFixture(
-    'prediction/get-predictions-me-profile/error-signed-out',
-);
+const SIGNED_OUT = jsonFixture('prediction/get-predictions-me-profile/error-signed-out');
 const LIVE_SESSION = {
     json: {
         user: { id: '42', name: 'Ace Fan', email: 'ace@example.com' },
@@ -60,9 +58,7 @@ describe('authenticatedApiClient', () => {
             .on('GET', '/predictions', SIGNED_OUT)
             .on('GET', '/auth/get-session', { json: null });
 
-        await expect(
-            authenticatedApiClient('/predictions'),
-        ).rejects.toMatchObject({
+        await expect(authenticatedApiClient('/predictions')).rejects.toMatchObject({
             status: 401,
             message: 'Your session has ended. Please sign in again.',
         });
@@ -84,9 +80,7 @@ describe('authenticatedApiClient', () => {
             (error: Error & { status?: number }) => error,
         );
 
-        expect(failure?.message).toBe(
-            'Something went wrong. Please try again.',
-        );
+        expect(failure?.message).toBe('Something went wrong. Please try again.');
         expect(failure?.status).toBeUndefined();
         expect(reporter).toHaveBeenCalledTimes(1);
         expect(reporter.mock.calls[0]?.[1]).toMatchObject({
@@ -104,9 +98,7 @@ describe('authenticatedApiClient', () => {
             .on('GET', '/predictions', 'network-error')
             .on('GET', '/auth/get-session', { json: null });
 
-        await expect(
-            authenticatedApiClient('/predictions'),
-        ).rejects.toMatchObject({ status: 401 });
+        await expect(authenticatedApiClient('/predictions')).rejects.toMatchObject({ status: 401 });
 
         expect(ended).toHaveBeenCalled();
     });
@@ -118,9 +110,7 @@ describe('authenticatedApiClient', () => {
             .on('GET', '/predictions', 'network-error')
             .on('GET', '/auth/get-session', LIVE_SESSION);
 
-        await expect(
-            authenticatedApiClient('/predictions'),
-        ).rejects.toBeInstanceOf(TypeError);
+        await expect(authenticatedApiClient('/predictions')).rejects.toBeInstanceOf(TypeError);
 
         expect(ended).not.toHaveBeenCalled();
     });

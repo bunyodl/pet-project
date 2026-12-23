@@ -1,8 +1,6 @@
 import type * as LocalAuthentication from 'expo-local-authentication';
 
-const actual: typeof LocalAuthentication = jest.requireActual(
-    'expo-local-authentication',
-);
+const actual: typeof LocalAuthentication = jest.requireActual('expo-local-authentication');
 
 export const { AuthenticationType, SecurityLevel } = actual;
 

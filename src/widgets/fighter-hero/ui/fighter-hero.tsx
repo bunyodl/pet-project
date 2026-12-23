@@ -9,11 +9,11 @@ import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fightin
 import { joinParts } from '../lib/join-parts';
 import { FighterHeroPoster } from './fighter-hero-poster';
 
-type FighterHeroProps = {
+interface FighterHeroProps {
     profile: FighterProfileResponse;
     record: FightingRecordDetailsResponse | undefined;
     guard: FollowGuard;
-};
+}
 
 export function FighterHero({ profile, record, guard }: FighterHeroProps) {
     return (
@@ -23,10 +23,7 @@ export function FighterHero({ profile, record, guard }: FighterHeroProps) {
                 kind="fighter"
                 slug={profile.slug}
                 name={profile.fullName}
-                meta={joinParts([
-                    record?.weightClass,
-                    record?.organizationName,
-                ])}
+                meta={joinParts([record?.weightClass, record?.organizationName])}
                 avatarUri={profile.profilePicURI ?? profile.fightPicURI}
                 size="profile"
                 guard={guard}

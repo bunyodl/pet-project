@@ -14,9 +14,7 @@ describe('session store', () => {
         await store.setSessionCookie('name=fake-cookie');
 
         expect(await store.getSessionCookie()).toBe('name=fake-cookie');
-        expect(await secureStore.getItemAsync('greyball.session-cookie')).toBe(
-            'name=fake-cookie',
-        );
+        expect(await secureStore.getItemAsync('greyball.session-cookie')).toBe('name=fake-cookie');
     });
 
     it('endSession deletes the cookie and tells listeners once', async () => {

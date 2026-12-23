@@ -11,7 +11,7 @@ import type { ReadyPick } from '../types/predict-pick.type';
 import { GuestSavedStep } from './guest-saved-step';
 import { WaitingPickStep } from './waiting-pick-step';
 
-type GuestPickStepsProps = {
+interface GuestPickStepsProps {
     event: EventDetailsResponse;
     fight: FightDetailsResponse;
     savedPick: ReadyPick | null;
@@ -23,7 +23,7 @@ type GuestPickStepsProps = {
     onChange: () => void;
     onConfirm: () => void;
     onClose: () => void;
-};
+}
 
 export function GuestPickSteps({
     event,
@@ -40,11 +40,11 @@ export function GuestPickSteps({
 }: GuestPickStepsProps) {
     const pick = savedPick ?? waiting;
     const pickLine = pick ? buildPickLine(fight, pick) : null;
-    const winner = [fight.fighter1Card, fight.fighter2Card].find(
-        ({ id }) => id === pick?.winnerId,
-    );
+    const winner = [fight.fighter1Card, fight.fighter2Card].find(({ id }) => id === pick?.winnerId);
 
-    if (!pickLine || !winner) return null;
+    if (!pickLine || !winner) {
+        return null;
+    }
 
     if (savedPick) {
         return (

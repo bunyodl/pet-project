@@ -12,10 +12,7 @@ export function AchievementsSkeleton() {
                     <Skeleton className="h-3.5 w-28" />
                     <View className="flex-row gap-2.5">
                         {SKELETON_CELLS.map(cell => (
-                            <View
-                                key={cell}
-                                className="flex-1 items-center gap-2"
-                            >
+                            <View key={cell} className="flex-1 items-center gap-2">
                                 <Skeleton className="size-18 rounded-xl" />
                                 <Skeleton className="h-3.5 w-4/5" />
                                 <Skeleton className="h-3 w-3/5" />

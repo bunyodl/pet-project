@@ -18,14 +18,8 @@ jest.mock('expo-router', () => ({
 }));
 
 async function fillAndSave() {
-    await fireEvent.changeText(
-        screen.getByLabelText('New password'),
-        STRONG_PASSWORD,
-    );
-    await fireEvent.changeText(
-        screen.getByLabelText('Confirm new password'),
-        STRONG_PASSWORD,
-    );
+    await fireEvent.changeText(screen.getByLabelText('New password'), STRONG_PASSWORD);
+    await fireEvent.changeText(screen.getByLabelText('Confirm new password'), STRONG_PASSWORD);
     await fireEvent.press(screen.getByText('Save New Password'));
 }
 
@@ -61,9 +55,7 @@ describe('ResetPasswordPage', () => {
 
         await fillAndSave();
 
-        await waitFor(() =>
-            expect(mockSetParams).toHaveBeenCalledWith({ token: undefined }),
-        );
+        await waitFor(() => expect(mockSetParams).toHaveBeenCalledWith({ token: undefined }));
         expect(mockReplace).not.toHaveBeenCalled();
     });
 

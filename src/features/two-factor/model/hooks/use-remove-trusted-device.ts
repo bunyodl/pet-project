@@ -10,8 +10,7 @@ export function useRemoveTrustedDevice() {
     const queryClient = useQueryClient();
     const { data: user } = useGetCurrentUser();
     const { mutate } = useMutation({
-        mutationFn: (deviceId: string) =>
-            removeTrustedDevice(user?.id ?? '', deviceId),
+        mutationFn: (deviceId: string) => removeTrustedDevice(user?.id ?? '', deviceId),
         onSuccess: () =>
             queryClient.invalidateQueries({
                 queryKey: twoFactorQueryKeys.status(user?.id ?? ''),
@@ -19,6 +18,8 @@ export function useRemoveTrustedDevice() {
     });
 
     return (deviceId: string) => {
-        if (user && requireOnline()) mutate(deviceId);
+        if (user && requireOnline()) {
+            mutate(deviceId);
+        }
     };
 }

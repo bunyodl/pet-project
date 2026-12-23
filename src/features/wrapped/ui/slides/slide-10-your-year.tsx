@@ -18,9 +18,7 @@ export function SlideYourYear({ year, user }: WrappedSlideProps) {
                 <WrappedSummaryCard year={year} user={user} />
             </WrappedEntrance>
             <WrappedEntrance kind="rise" delay={0.9}>
-                <Text className="text-body-lg text-on-dark/78 leading-[1.5]">
-                    {COPY.signOff}
-                </Text>
+                <Text className="text-body-lg text-on-dark/78 leading-[1.5]">{COPY.signOff}</Text>
             </WrappedEntrance>
         </>
     );

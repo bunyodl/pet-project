@@ -13,11 +13,7 @@ export function ExploreHeader() {
     return (
         <View>
             <SafeTop variant="large-title" />
-            <Text
-                role="heading"
-                aria-level={1}
-                className="text-display px-4 font-semibold"
-            >
+            <Text role="heading" aria-level={1} className="text-display px-4 font-semibold">
                 Explore
             </Text>
             <FeatureGate name="search">

@@ -1,21 +1,17 @@
 import type { MutateOptions } from '@tanstack/react-query';
 import { router } from 'expo-router';
 
-import {
-    isTrustedDevice,
-    wantsSignInCode,
-} from '@/shared/api/mock/sign-in-code/get-sign-in-code';
-import {
-    getPendingSignIn,
-    setPendingSignIn,
-} from '@/shared/api/mock/sign-in-code/pending-sign-in';
+import { isTrustedDevice, wantsSignInCode } from '@/shared/api/mock/sign-in-code/get-sign-in-code';
+import { getPendingSignIn, setPendingSignIn } from '@/shared/api/mock/sign-in-code/pending-sign-in';
 import { routes } from '@/shared/config/routes';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 
 import type { SignInFormData } from '../schemas/sign-in-form.schema';
 import { useSignInRequest } from './use-sign-in-request';
 
-type Variables = { data: SignInFormData };
+interface Variables {
+    data: SignInFormData;
+}
 type Options = MutateOptions<SessionUser, Error, Variables>;
 
 export function useSignInMutation() {
@@ -27,7 +23,9 @@ export function useSignInMutation() {
             request.mutate(variables, options);
             return;
         }
-        if (getPendingSignIn() !== null) return;
+        if (getPendingSignIn() !== null) {
+            return;
+        }
         void isTrustedDevice(identifier).then(trusted => {
             if (trusted) {
                 request.mutate(variables, options);

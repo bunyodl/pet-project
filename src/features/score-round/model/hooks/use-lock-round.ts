@@ -15,11 +15,11 @@ import { track } from '@/shared/lib/analytics/analytics';
 import { setRoundScore } from '../../lib/set-round-score';
 import { roundScoringKeys } from '../query-keys';
 
-type LockRoundInput = {
+interface LockRoundInput {
     round: number;
     winner: FighterSide;
     margin: Margin;
-};
+}
 
 export function useLockRound(fightId: number, state: RoundScoringState) {
     const queryClient = useQueryClient();
@@ -28,7 +28,9 @@ export function useLockRound(fightId: number, state: RoundScoringState) {
 
     return useMutation({
         mutationFn: async ({ round, winner, margin }: LockRoundInput) => {
-            if (scope === '') throw new Error('Sign in to score a round.');
+            if (scope === '') {
+                throw new Error('Sign in to score a round.');
+            }
             const cards = await readRoundCards(scope);
             const saved = cards[String(fightId)] ?? [];
             const next = {

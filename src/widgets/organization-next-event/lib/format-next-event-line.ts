@@ -8,9 +8,7 @@ export function formatNextEventLine(
     start: Date | null,
     location: string | null | undefined,
 ): string {
-    const day = start
-        ? new Intl.DateTimeFormat('en-US', DAY_FORMAT).format(start)
-        : null;
+    const day = start ? new Intl.DateTimeFormat('en-US', DAY_FORMAT).format(start) : null;
 
     return [day, location].filter(Boolean).join(' · ');
 }

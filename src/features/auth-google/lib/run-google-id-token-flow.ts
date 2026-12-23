@@ -1,14 +1,9 @@
 import type { AuthResult } from '@/shared/lib/session/auth-types';
 
-import {
-    type GoogleFlow,
-    getGoogleFallbackMessage,
-    runGoogleAuthCall,
-} from './google-auth-errors';
+import { type GoogleFlow, getGoogleFallbackMessage, runGoogleAuthCall } from './google-auth-errors';
 import { getGoogleIdTokenProvider } from './google-id-token';
 
-export const GOOGLE_UNAVAILABLE_MESSAGE =
-    "Sign in with Google isn't available yet.";
+export const GOOGLE_UNAVAILABLE_MESSAGE = "Sign in with Google isn't available yet.";
 
 export async function runGoogleIdTokenFlow<T>(
     flow: Exclude<GoogleFlow, 'disconnect'>,

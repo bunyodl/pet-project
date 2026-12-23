@@ -3,9 +3,9 @@ import { View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type FightCenterPillProps = {
+interface FightCenterPillProps {
     hasWinner: boolean;
-};
+}
 
 export function FightCenterPill({ hasWinner }: FightCenterPillProps) {
     return (

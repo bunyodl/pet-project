@@ -4,10 +4,7 @@ import { getFighters } from '@/entities/fighter';
 
 import { unwrap } from '@/shared/api/unwrap';
 
-import {
-    FIGHTERS_QUERY_KEY,
-    PAGE_SIZE,
-} from '../../config/explore-fighters-config';
+import { FIGHTERS_QUERY_KEY, PAGE_SIZE } from '../../config/explore-fighters-config';
 
 export function useFightersQuery() {
     const query = useInfiniteQuery({
@@ -21,11 +18,10 @@ export function useFightersQuery() {
             return { fighters: page.fighters, total: page.fightersCount };
         },
         getNextPageParam: (lastPage, allPages) => {
-            const loaded = allPages.reduce(
-                (sum, page) => sum + page.fighters.length,
-                0,
-            );
-            if (lastPage.fighters.length === 0) return undefined;
+            const loaded = allPages.reduce((sum, page) => sum + page.fighters.length, 0);
+            if (lastPage.fighters.length === 0) {
+                return undefined;
+            }
             return loaded >= lastPage.total ? undefined : loaded;
         },
     });

@@ -32,9 +32,7 @@ function buildState(request: RoundScoringRequest): RoundScoringState {
     };
 }
 
-export function getRoundScoring(
-    request: RoundScoringRequest,
-): Promise<RoundScoringState> {
+export function getRoundScoring(request: RoundScoringRequest): Promise<RoundScoringState> {
     if (getFeatureSource('roundScoringLive') === 'mock') {
         return withLatency(buildState(request));
     }

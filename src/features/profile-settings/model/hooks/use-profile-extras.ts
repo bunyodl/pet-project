@@ -1,10 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { ProfileExtras } from '../../types/profile-extras.type';
-import {
-    readProfileExtras,
-    writeProfileExtras,
-} from '../profile-extras-storage';
+import { readProfileExtras, writeProfileExtras } from '../profile-extras-storage';
 import { profileExtrasKeys } from '../query-keys';
 
 export function useProfileExtras(userId: string | undefined, enabled: boolean) {
@@ -21,7 +18,9 @@ export function useProfileExtras(userId: string | undefined, enabled: boolean) {
     });
 
     async function save(extras: ProfileExtras) {
-        if (userId === undefined) return;
+        if (userId === undefined) {
+            return;
+        }
         await writeProfileExtras(userId, extras);
         queryClient.setQueryData(profileExtrasKeys.user(userId), extras);
     }

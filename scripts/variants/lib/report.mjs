@@ -7,18 +7,9 @@ const COLUMNS = [
     ['Web origin', row => row.resolved.webOrigin],
     ['Icon', row => row.resolved.icon?.replace('./assets/images/', '')],
     ['Channel', row => row.resolved.updatesChannel],
-    [
-        'Flags on (mock)',
-        row => `${row.flags.enabled.length} (${row.flags.mock.length})`,
-    ],
+    ['Flags on (mock)', row => `${row.flags.enabled.length} (${row.flags.mock.length})`],
     ['Sentry plugin', row => (row.sentryPlugin ? 'yes' : 'no (no DSN)')],
-    [
-        'Result',
-        row =>
-            row.problems.length === 0
-                ? 'match'
-                : `${row.problems.length} differ`,
-    ],
+    ['Result', row => (row.problems.length === 0 ? 'match' : `${row.problems.length} differ`)],
 ];
 
 export function configTable(rows) {
@@ -26,9 +17,7 @@ export function configTable(rows) {
     return [
         line(COLUMNS.map(([title]) => title)),
         line(COLUMNS.map(() => '---')),
-        ...rows.map(row =>
-            line(COLUMNS.map(([, cell]) => String(cell(row) ?? '-'))),
-        ),
+        ...rows.map(row => line(COLUMNS.map(([, cell]) => String(cell(row) ?? '-')))),
     ].join('\n');
 }
 

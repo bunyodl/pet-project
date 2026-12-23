@@ -11,10 +11,7 @@ export interface EventDateTime {
     isLocalTime: boolean;
 }
 
-export function getEventDateTime(
-    event: EventDateTimeSource,
-    timeZone?: string,
-): EventDateTime {
+export function getEventDateTime(event: EventDateTimeSource, timeZone?: string): EventDateTime {
     if (event.time && event.startsAt) {
         const instant = new Date(event.startsAt);
 
@@ -35,16 +32,10 @@ export function getEventDateTime(
     return { text: formatDateOnly(event.date), isLocalTime: false };
 }
 
-export function withLocalTimeSuffix({
-    text,
-    isLocalTime,
-}: EventDateTime): string | null {
+export function withLocalTimeSuffix({ text, isLocalTime }: EventDateTime): string | null {
     return text && isLocalTime ? `${text} (your time)` : text;
 }
 
-export function formatEventDateTime(
-    event: EventDateTimeSource,
-    timeZone?: string,
-): string | null {
+export function formatEventDateTime(event: EventDateTimeSource, timeZone?: string): string | null {
     return withLocalTimeSuffix(getEventDateTime(event, timeZone));
 }

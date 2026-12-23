@@ -12,9 +12,7 @@ export function OfflineDataSummary({ size }: { size?: OfflineDataSize }) {
     return (
         <View className="gap-3 p-4">
             <View className="flex-row items-baseline justify-between gap-3">
-                <Text className="text-body-lg font-semibold">
-                    Saved on this phone
-                </Text>
+                <Text className="text-body-lg font-semibold">Saved on this phone</Text>
                 {size ? (
                     <Text className="text-number-cell font-display">
                         {formatMegabytes(size.totalBytes)}

@@ -30,9 +30,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
                                 <OverlayProvider>
                                     {children}
                                     <LevelUpWatch />
-                                    {isCrashReportingOn() ? (
-                                        <CrashUserSync />
-                                    ) : null}
+                                    {isCrashReportingOn() ? <CrashUserSync /> : null}
                                 </OverlayProvider>
                             </SessionProvider>
                         </QueryProvider>

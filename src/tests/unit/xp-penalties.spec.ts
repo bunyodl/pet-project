@@ -17,18 +17,12 @@ describe('xp penalties', () => {
     });
 
     it('costs nothing for a missed underdog pick', () => {
-        expect(
-            applyWrongPick({ xp: 9000, tier: 'Challenger', underdog: true }),
-        ).toBe(9000);
+        expect(applyWrongPick({ xp: 9000, tier: 'Challenger', underdog: true })).toBe(9000);
     });
 
     it('stops a wrong pick at the tier floor', () => {
-        expect(
-            applyWrongPick({ xp: 2001, tier: 'Contender', underdog: false }),
-        ).toBe(2000);
-        expect(
-            applyWrongPick({ xp: 2000, tier: 'Contender', underdog: false }),
-        ).toBe(2000);
+        expect(applyWrongPick({ xp: 2001, tier: 'Contender', underdog: false })).toBe(2000);
+        expect(applyWrongPick({ xp: 2000, tier: 'Contender', underdog: false })).toBe(2000);
     });
 
     it('lets a correction after a result change go below the floor', () => {

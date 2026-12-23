@@ -4,12 +4,12 @@ import { NotificationSwitchRow } from '@/features/notification-settings/ui/notif
 import type { NotificationSettings } from '@/shared/api/mock/notification-settings/notification-settings';
 import { SettingsGroup } from '@/shared/ui/settings-group';
 
-type NotificationSwitchGroupProps = {
+interface NotificationSwitchGroupProps {
     group: SwitchGroupConfig;
     settings: NotificationSettings;
     disabled: boolean;
     onChange: (patch: Partial<NotificationSettings>) => void;
-};
+}
 
 export function NotificationSwitchGroup({
     group,

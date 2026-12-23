@@ -50,10 +50,7 @@ function TextField({
         <View className={cn('gap-1.5', containerClassName)}>
             <View className="flex-row items-center justify-between">
                 <Label
-                    textClassName={cn(
-                        'text-body-sm text-foreground font-medium',
-                        labelClassName,
-                    )}
+                    textClassName={cn('text-body-sm text-foreground font-medium', labelClassName)}
                     onPress={() => inputRef.current?.focus()}
                 >
                     {label}
@@ -75,14 +72,9 @@ function TextField({
                     {...props}
                 />
                 {password && hasValue ? (
-                    <PasswordToggle
-                        shown={shown}
-                        onToggle={() => setShown(value => !value)}
-                    />
+                    <PasswordToggle shown={shown} onToggle={() => setShown(value => !value)} />
                 ) : null}
-                {trailing ? (
-                    <View className="absolute top-1 right-1">{trailing}</View>
-                ) : null}
+                {trailing ? <View className="absolute top-1 right-1">{trailing}</View> : null}
             </View>
             {error !== undefined ? (
                 <Text role="alert" className="text-caption text-loss">

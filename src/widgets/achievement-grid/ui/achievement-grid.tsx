@@ -4,12 +4,12 @@ import { groupEntries } from '../lib/group-entries';
 import { groupTitle } from '../lib/group-title';
 import { AchievementGroup } from './achievement-group';
 
-type AchievementGridProps = {
+interface AchievementGridProps {
     entries: AchievementEntry[];
     hiddenLeft: number;
     hiddenTotal: number;
     onSelect: (id: string) => void;
-};
+}
 
 export function AchievementGrid({
     entries,

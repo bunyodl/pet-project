@@ -1,10 +1,7 @@
 import { UserMinus } from 'lucide-react-native';
 
 import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
-import {
-    AlertDialogAction,
-    AlertDialogCancel,
-} from '@/shared/ui/alert-dialog-buttons';
+import { AlertDialogAction, AlertDialogCancel } from '@/shared/ui/alert-dialog-buttons';
 import {
     AlertDialogDescription,
     AlertDialogFooter,
@@ -13,19 +10,14 @@ import {
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
 
-type UnfollowDialogProps = {
+interface UnfollowDialogProps {
     name: string;
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onConfirm: () => void;
-};
+}
 
-export function UnfollowDialog({
-    name,
-    open,
-    onOpenChange,
-    onConfirm,
-}: UnfollowDialogProps) {
+export function UnfollowDialog({ name, open, onOpenChange, onConfirm }: UnfollowDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent variant="designed">
@@ -37,9 +29,7 @@ export function UnfollowDialog({
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogAction onPress={onConfirm}>
-                        Unfollow
-                    </AlertDialogAction>
+                    <AlertDialogAction onPress={onConfirm}>Unfollow</AlertDialogAction>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
                 </AlertDialogFooter>
             </AlertDialogContent>

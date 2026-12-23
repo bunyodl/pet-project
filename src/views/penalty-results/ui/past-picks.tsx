@@ -2,18 +2,15 @@ import { View } from 'react-native';
 
 import { settleNight } from '@/features/xp-penalties';
 
-import type {
-    PenaltyNight,
-    PenaltyStanding,
-} from '@/shared/api/mock/penalties/penalties';
+import type { PenaltyNight, PenaltyStanding } from '@/shared/api/mock/penalties/penalties';
 import { Text } from '@/shared/ui/text';
 
 import { PickResultRow } from './pick-result-row';
 
-type PastPicksProps = {
+interface PastPicksProps {
     night: PenaltyNight;
     tier: PenaltyStanding['tier'];
-};
+}
 
 export function PastPicks({ night, tier }: PastPicksProps) {
     const picks = settleNight({ ...night, tier });

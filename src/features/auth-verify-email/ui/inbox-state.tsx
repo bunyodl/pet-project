@@ -15,18 +15,22 @@ import { ResendButton } from './resend-button';
 
 const REJECTED_MESSAGE = 'That link didn’t work. Send a new one.';
 
-type InboxStateProps = {
+interface InboxStateProps {
     email: string | null;
     rejected: boolean;
-};
+}
 
 export function InboxState({ email, rejected }: InboxStateProps) {
     const resend = useResendMutation();
     const cooldown = useResendCooldown(!rejected);
 
     const send = () => {
-        if (!email || cooldown.seconds > 0 || resend.isPending) return;
-        if (!requireOnline()) return;
+        if (!email || cooldown.seconds > 0 || resend.isPending) {
+            return;
+        }
+        if (!requireOnline()) {
+            return;
+        }
         resend.mutate(email, {
             onSuccess: () => {
                 cooldown.restart();
@@ -56,10 +60,7 @@ export function InboxState({ email, rejected }: InboxStateProps) {
                     />
                 ) : null}
                 <Link href={routes.signUp()} replace asChild>
-                    <Pressable
-                        role="link"
-                        className="min-h-11 items-center justify-center"
-                    >
+                    <Pressable role="link" className="min-h-11 items-center justify-center">
                         <Text className="text-body text-primary-text font-medium">
                             Use a Different Email
                         </Text>

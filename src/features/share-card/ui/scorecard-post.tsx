@@ -37,10 +37,7 @@ export function ScorecardPost({ data }: { data: ScorecardShareData }) {
                             {`Fans agree ${String(data.fansAgree)}%`}
                         </Text>
                     )}
-                    <Text
-                        numberOfLines={1}
-                        className="text-micro text-text-muted shrink"
-                    >
+                    <Text numberOfLines={1} className="text-micro text-text-muted shrink">
                         {data.eventName ?? ''}
                     </Text>
                 </View>

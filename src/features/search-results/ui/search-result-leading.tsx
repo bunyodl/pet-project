@@ -17,12 +17,8 @@ export function SearchResultLeading({ result }: { result: SearchResult }) {
 
     return (
         <Avatar className="size-12">
-            {imageSrc ? (
-                <AvatarImage src={imageSrc} alt={result.title} />
-            ) : null}
-            <AvatarFallback textClassName="text-body">
-                {result.initials}
-            </AvatarFallback>
+            {imageSrc ? <AvatarImage src={imageSrc} alt={result.title} /> : null}
+            <AvatarFallback textClassName="text-body">{result.initials}</AvatarFallback>
         </Avatar>
     );
 }

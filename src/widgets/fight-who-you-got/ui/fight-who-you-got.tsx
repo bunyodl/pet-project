@@ -40,9 +40,7 @@ export function FightWhoYouGot({
                 status={splitStatus}
                 onRetry={onRetrySplit}
             />
-            {canPredict ? (
-                <Button onPress={onPredict}>Predict Now</Button>
-            ) : null}
+            {canPredict ? <Button onPress={onPredict}>Predict Now</Button> : null}
         </Card>
     );
 }

@@ -2,23 +2,24 @@
  * @jest-environment node
  */
 /// <reference types="node" />
-import {
-    countsForBudget,
-    listComments,
-} from '../../../scripts/lib/comment-blocks.mjs';
-import {
-    FIX,
-    findOffences,
-    HINTS,
-} from '../../../scripts/lib/comment-offences.mjs';
+import { countsForBudget, listComments } from '../../../scripts/lib/comment-blocks.mjs';
+import { FIX, findOffences, HINTS } from '../../../scripts/lib/comment-offences.mjs';
 import { scopedFiles } from '../../../scripts/lib/comment-scope.mjs';
 import { read, repoRoot } from '../helpers/architecture';
 import budgetJson from './comment-budget.json';
 import offendersJson from './comment-offenders.json';
 
 type Counts = Record<string, number>;
-type Offence = { file: string; rule: string; line: number; text: string };
-type Block = { startLine: number; lines: { text: string }[] };
+interface Offence {
+    file: string;
+    rule: string;
+    line: number;
+    text: string;
+}
+interface Block {
+    startLine: number;
+    lines: { text: string }[];
+}
 
 const scoped: string[] = scopedFiles(repoRoot);
 
@@ -43,9 +44,7 @@ function failIfAny(messages: string[]) {
 
 function checkedCounts(name: string, counts: unknown): Counts {
     const entries = Object.entries(counts as Counts);
-    const bad = entries.filter(
-        ([, count]) => !Number.isInteger(count) || count < 1,
-    );
+    const bad = entries.filter(([, count]) => !Number.isInteger(count) || count < 1);
     if (bad.length > 0) {
         throw new Error(
             `${name}: every count is a whole number of 1 or more; delete an entry at 0. ${bad.map(([key]) => key).join(', ')}`,
@@ -67,10 +66,7 @@ describe('architecture-comments', () => {
     it('has no comment that breaks the Never list (fix it, never add to the list)', () => {
         failIfAny(
             [...offencesByKey.entries()]
-                .filter(
-                    ([key, found]) =>
-                        found.length > (allowedOffences[key] ?? 0),
-                )
+                .filter(([key, found]) => found.length > (allowedOffences[key] ?? 0))
                 .flatMap(([key, found]) => [
                     ...found.map(o => `${o.file}:${o.line} ${o.text}`),
                     `-> ${found.length} found, ${allowedOffences[key] ?? 0} allowed. ${HINTS[key.split('::')[1] as keyof typeof HINTS]}. ${FIX}`,
@@ -81,10 +77,7 @@ describe('architecture-comments', () => {
     it('lists no offence that is already fixed (lower the number in comment-offenders.json)', () => {
         failIfAny(
             Object.entries(allowedOffences)
-                .filter(
-                    ([key, count]) =>
-                        (offencesByKey.get(key)?.length ?? 0) < count,
-                )
+                .filter(([key, count]) => (offencesByKey.get(key)?.length ?? 0) < count)
                 .map(
                     ([key, count]) =>
                         `${key} lists ${count}, the code has ${offencesByKey.get(key)?.length ?? 0}: lower the number, delete the entry at 0. ${FIX}`,
@@ -97,7 +90,9 @@ describe('architecture-comments', () => {
             scoped.flatMap(file => {
                 const blocks = budgetBlocksByFile.get(file) ?? [];
                 const allowed = budget[file] ?? 0;
-                if (blocks.length <= allowed) return [];
+                if (blocks.length <= allowed) {
+                    return [];
+                }
                 return [
                     ...blocks.map(block => where(file, block)),
                     `-> ${file} has ${blocks.length} comment blocks, budget ${allowed}. ${FIX}`,
@@ -109,10 +104,7 @@ describe('architecture-comments', () => {
     it('lists no budget above the real count (lower the number in comment-budget.json)', () => {
         failIfAny(
             Object.entries(budget)
-                .filter(
-                    ([file, count]) =>
-                        (budgetBlocksByFile.get(file)?.length ?? 0) < count,
-                )
+                .filter(([file, count]) => (budgetBlocksByFile.get(file)?.length ?? 0) < count)
                 .map(
                     ([file, count]) =>
                         `${file} budget ${count}, the file has ${budgetBlocksByFile.get(file)?.length ?? 0} comment blocks (or is gone): lower the number, delete the entry at 0. ${FIX}`,
@@ -143,24 +135,16 @@ describe('comment parser and rules', () => {
             'ruling-id',
             'web-prod',
         ]);
-        expect(
-            rulesOf('a.ts', 'const x = 1;\n// API\n\n// -----\n\n// a();\n'),
-        ).toEqual(['banner', 'banner', 'commented-out-code']);
-        expect(rulesOf('a.ts', '/**\n * @param x\n */\nconst x = 1;')).toEqual([
-            'jsdoc-tag',
+        expect(rulesOf('a.ts', 'const x = 1;\n// API\n\n// -----\n\n// a();\n')).toEqual([
+            'banner',
+            'banner',
+            'commented-out-code',
         ]);
-        expect(rulesOf('index.ts', '// why\nexport {};')).toEqual([
-            'barrel-comment',
-        ]);
-        expect(rulesOf('a.type.ts', '// why\nexport {};')).toEqual([
-            'type-file-comment',
-        ]);
-        expect(rulesOf('a.ts', '// a\n// b\n// c\n// d\nconst x = 1;')).toEqual(
-            ['block-length'],
-        );
-        expect(rulesOf('a.ts', '// a\n// b\n// c\n\nconst x = 1;')).toEqual([
-            'header-length',
-        ]);
+        expect(rulesOf('a.ts', '/**\n * @param x\n */\nconst x = 1;')).toEqual(['jsdoc-tag']);
+        expect(rulesOf('index.ts', '// why\nexport {};')).toEqual(['barrel-comment']);
+        expect(rulesOf('a.type.ts', '// why\nexport {};')).toEqual(['type-file-comment']);
+        expect(rulesOf('a.ts', '// a\n// b\n// c\n// d\nconst x = 1;')).toEqual(['block-length']);
+        expect(rulesOf('a.ts', '// a\n// b\n// c\n\nconst x = 1;')).toEqual(['header-length']);
     });
 
     it('lets directives and links through but counts nothing else for free', () => {
@@ -168,8 +152,10 @@ describe('comment parser and rules', () => {
             'a.ts',
             '// biome-ignore lint/x: reason\n\n// https://x.y/1\n\n// plain\nconst x = 1;',
         );
-        expect(
-            [directive, link, plain].map(block => countsForBudget(block)),
-        ).toEqual([false, false, true]);
+        expect([directive, link, plain].map(block => countsForBudget(block))).toEqual([
+            false,
+            false,
+            true,
+        ]);
     });
 });

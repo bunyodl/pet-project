@@ -24,7 +24,7 @@ import { RoundSheetHeader } from './round-sheet-header';
 import { RoundStatsSlot } from './round-stats-slot';
 import { ScoringView } from './scoring-view';
 
-type ScoreRoundContentProps = {
+interface ScoreRoundContentProps {
     fightId: number;
     round: number;
     roundCount: number;
@@ -32,7 +32,7 @@ type ScoreRoundContentProps = {
     state: RoundScoringState;
     scoreBlind: boolean;
     onClose: () => void;
-};
+}
 
 export function ScoreRoundContent({
     fightId,
@@ -47,9 +47,7 @@ export function ScoreRoundContent({
     const online = useIsOnline();
     const saved = useSavedRounds(fightId);
     const previous = saved.find(entry => entry.round === round);
-    const [winner, setWinner] = useState<FighterSide | undefined>(
-        previous?.winner,
-    );
+    const [winner, setWinner] = useState<FighterSide | undefined>(previous?.winner);
     const [margin, setMargin] = useState<Margin | undefined>(previous?.margin);
     const [locked, setLocked] = useState(false);
     const lockRound = useLockRound(fightId, state);
@@ -68,7 +66,9 @@ export function ScoreRoundContent({
         : `Lock Round ${round}`;
 
     function lock() {
-        if (!ready || !requireOnline()) return;
+        if (!ready || !requireOnline()) {
+            return;
+        }
         lockRound.mutate(
             { round, winner, margin },
             {

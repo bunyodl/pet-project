@@ -12,15 +12,12 @@ import { Icon } from '@/shared/ui/icon';
 
 const COUNTDOWN_STEP_MS = 60_000;
 
-type EventUpcomingBlockProps = {
+interface EventUpcomingBlockProps {
     event: EventDetailsResponse;
     remindSlot?: ReactNode;
-};
+}
 
-export function EventUpcomingBlock({
-    event,
-    remindSlot,
-}: EventUpcomingBlockProps) {
+export function EventUpcomingBlock({ event, remindSlot }: EventUpcomingBlockProps) {
     const now = useNow(COUNTDOWN_STEP_MS);
     const startsAt = event.startsAt ? new Date(event.startsAt).getTime() : NaN;
     const hasTickets = getOpenableUrl(event.ticketingURI) !== null;
@@ -31,10 +28,7 @@ export function EventUpcomingBlock({
                 <Countdown variant="row" startsAt={startsAt} now={now} />
             )}
             {hasTickets ? (
-                <Button
-                    size="cta"
-                    onPress={() => void openLink(event.ticketingURI)}
-                >
+                <Button size="cta" onPress={() => void openLink(event.ticketingURI)}>
                     <Icon as={Ticket} />
                     Get Tickets
                     <Icon as={ExternalLink} className="size-4 opacity-80" />

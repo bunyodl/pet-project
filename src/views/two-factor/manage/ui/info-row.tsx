@@ -5,14 +5,14 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
-type InfoRowProps = {
+interface InfoRowProps {
     label: string;
     description?: string;
     value?: string;
     chevron?: boolean;
     offline?: boolean;
     onPress?: () => void;
-};
+}
 
 export function InfoRow({
     label,
@@ -26,12 +26,7 @@ export function InfoRow({
     const content = (
         <View className="min-h-16 flex-row items-center gap-3 px-4 py-2.5">
             <View className="flex-1 gap-0.5">
-                <Text
-                    className={cn(
-                        'text-body-lg leading-5',
-                        offline && 'text-text-disabled',
-                    )}
-                >
+                <Text className={cn('text-body-lg leading-5', offline && 'text-text-disabled')}>
                     {label}
                 </Text>
                 {description ? (
@@ -47,24 +42,20 @@ export function InfoRow({
             </View>
             <View className="flex-row items-center gap-1">
                 <Text
-                    className={cn(
-                        'text-body-sm text-text-muted',
-                        offline && 'text-text-disabled',
-                    )}
+                    className={cn('text-body-sm text-text-muted', offline && 'text-text-disabled')}
                 >
                     {offline ? 'Offline' : value}
                 </Text>
                 {chevron && !offline ? (
-                    <Icon
-                        as={ChevronRight}
-                        className="text-text-muted size-4"
-                    />
+                    <Icon as={ChevronRight} className="text-text-muted size-4" />
                 ) : null}
             </View>
         </View>
     );
 
-    if (!pressable) return content;
+    if (!pressable) {
+        return content;
+    }
     return (
         <Pressable
             role="button"

@@ -5,23 +5,20 @@ import { routes } from '@/shared/config/routes';
 
 export type TileTone = 'navy' | 'ink' | 'soft' | 'surface';
 
-export type ExploreTile = {
+export interface ExploreTile {
     key: string;
     label: string;
     sub: string;
     href: Href;
     tone: TileTone;
-};
+}
 
-type TileCounts = {
+interface TileCounts {
     fighterCount: number | undefined;
     organizationCount: number | undefined;
-};
+}
 
-export function buildTiles({
-    fighterCount,
-    organizationCount,
-}: TileCounts): ExploreTile[] {
+export function buildTiles({ fighterCount, organizationCount }: TileCounts): ExploreTile[] {
     const tiles: (ExploreTile & { enabled: boolean })[] = [
         {
             key: 'fighters',

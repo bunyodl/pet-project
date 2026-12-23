@@ -1,12 +1,4 @@
-import Svg, {
-    Defs,
-    G,
-    LinearGradient,
-    Mask,
-    Path,
-    RadialGradient,
-    Stop,
-} from 'react-native-svg';
+import Svg, { Defs, G, LinearGradient, Mask, Path, RadialGradient, Stop } from 'react-native-svg';
 
 import { type SvgAssetProps, svgAssetProps } from './types';
 
@@ -70,10 +62,7 @@ export function TierChampion(props: SvgAssetProps) {
                 fill="url(#paint4_linear_7248_669)"
             />
             <G opacity="0.91" style={{ mixBlendMode: 'screen' }}>
-                <Path
-                    d="M69.5156 0V22.86L111.396 45.4L132.636 33.97L69.5156 0Z"
-                    fill="#FEDF12"
-                />
+                <Path d="M69.5156 0V22.86L111.396 45.4L132.636 33.97L69.5156 0Z" fill="#FEDF12" />
             </G>
             <Path
                 d="M27.6356 45.4V90.47L69.5156 113.01L111.396 90.47V45.4L69.5156 22.86L27.6356 45.4Z"
@@ -104,38 +93,23 @@ export function TierChampion(props: SvgAssetProps) {
                 />
             </G>
             <Defs>
-                <LinearGradient
-                    id="paint0_linear_7248_669"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint0_linear_7248_669" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#FDD911" />
                     <Stop offset="1" stopColor="#FBC80C" />
                 </LinearGradient>
-                <LinearGradient
-                    id="paint1_linear_7248_669"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint1_linear_7248_669" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#F9A826" />
                     <Stop offset="1" stopColor="#F9A826" />
                 </LinearGradient>
-                <LinearGradient
-                    id="paint2_linear_7248_669"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint2_linear_7248_669" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#FCC90D" />
                     <Stop offset="1" stopColor="#FDD811" />
                 </LinearGradient>
-                <LinearGradient
-                    id="paint3_linear_7248_669"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint3_linear_7248_669" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#F9A826" />
                     <Stop offset="1" stopColor="#F9A826" />
                 </LinearGradient>
-                <LinearGradient
-                    id="paint4_linear_7248_669"
-                    gradientUnits="userSpaceOnUse"
-                >
+                <LinearGradient id="paint4_linear_7248_669" gradientUnits="userSpaceOnUse">
                     <Stop stopColor="#F6A000" />
                     <Stop offset="1" stopColor="#FFE815" />
                 </LinearGradient>

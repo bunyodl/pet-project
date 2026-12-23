@@ -45,8 +45,7 @@ const ALLOWED = ALLOWED_LOCATIONS.map(globToRegExp);
 export const isAllowedLocation = file => ALLOWED.some(re => re.test(file));
 
 const isScanned = file =>
-    SCANNED_FILES.includes(file) ||
-    SCANNED_FOLDERS.some(folder => file.startsWith(`${folder}/`));
+    SCANNED_FILES.includes(file) || SCANNED_FOLDERS.some(folder => file.startsWith(`${folder}/`));
 
 // Tracked files plus new ones git does not ignore, so a file is caught
 // before its first commit.
@@ -98,9 +97,7 @@ function isGitRepoRoot(rootDir) {
  * @returns {Array<{ file: string, line: number }>}
  */
 export function findProductionHostUses(rootDir) {
-    const files = isGitRepoRoot(rootDir)
-        ? listGitFiles(rootDir)
-        : walkFiles(rootDir);
+    const files = isGitRepoRoot(rootDir) ? listGitFiles(rootDir) : walkFiles(rootDir);
     const uses = [];
     for (const file of files.sort()) {
         if (!isScanned(file) || isAllowedLocation(file) || BINARY.test(file)) {

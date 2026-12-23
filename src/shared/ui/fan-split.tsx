@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type FanSplitProps = {
+interface FanSplitProps {
     leftPercent: number;
     rightPercent: number;
     drawPercent?: number;
@@ -11,7 +11,7 @@ type FanSplitProps = {
     note?: string;
     tone?: 'light' | 'dark';
     className?: string;
-};
+}
 
 const TONES = {
     light: {
@@ -64,11 +64,7 @@ function FanSplit({
                 >
                     {`${leftPercent}%`}
                 </Text>
-                <Text
-                    className={cn('text-caption font-semibold', colors.muted)}
-                >
-                    {label}
-                </Text>
+                <Text className={cn('text-caption font-semibold', colors.muted)}>{label}</Text>
                 <Text
                     className={cn(
                         'font-display text-number-split',
@@ -89,9 +85,7 @@ function FanSplit({
                 ))}
             </View>
             {drawPercent > 0 ? (
-                <Text className={cn('text-micro text-center', colors.muted)}>
-                    {note}
-                </Text>
+                <Text className={cn('text-micro text-center', colors.muted)}>{note}</Text>
             ) : null}
         </View>
     );

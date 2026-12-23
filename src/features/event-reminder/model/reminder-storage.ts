@@ -12,12 +12,6 @@ export async function readReminders(scope: string): Promise<EventReminders> {
     return raw === null ? {} : (JSON.parse(raw) as EventReminders);
 }
 
-export function writeReminders(
-    scope: string,
-    reminders: EventReminders,
-): Promise<void> {
-    return queryCacheStorage.setItem(
-        reminderStorageKey(scope),
-        JSON.stringify(reminders),
-    );
+export function writeReminders(scope: string, reminders: EventReminders): Promise<void> {
+    return queryCacheStorage.setItem(reminderStorageKey(scope), JSON.stringify(reminders));
 }

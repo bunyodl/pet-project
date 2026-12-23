@@ -3,10 +3,10 @@ import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { SHARE_FORMATS } from '../config/share-card-copy';
 import type { ShareFormat } from '../types/share-format.type';
 
-type FormatTabsProps = {
+interface FormatTabsProps {
     value: ShareFormat;
     onChange: (format: ShareFormat) => void;
-};
+}
 
 export function FormatTabs({ value, onChange }: FormatTabsProps) {
     return (
@@ -15,7 +15,9 @@ export function FormatTabs({ value, onChange }: FormatTabsProps) {
             value={value}
             onValueChange={next => {
                 const format = SHARE_FORMATS.find(item => item.value === next);
-                if (format) onChange(format.value);
+                if (format) {
+                    onChange(format.value);
+                }
             }}
         >
             <TabsList aria-label="Image format">

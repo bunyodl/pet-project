@@ -43,34 +43,26 @@ function Avatar({
         <AvatarContext.Provider value={setStatus}>
             <AvatarStatusContext.Provider value={status}>
                 <AvatarSizeContext.Provider value={size ?? 'md'}>
-                    <View
-                        className={cn(avatarVariants({ size }), className)}
-                        {...props}
-                    />
+                    <View className={cn(avatarVariants({ size }), className)} {...props} />
                 </AvatarSizeContext.Provider>
             </AvatarStatusContext.Provider>
         </AvatarContext.Provider>
     );
 }
 
-type AvatarImageProps = {
+interface AvatarImageProps {
     src: string;
     alt: string;
     className?: string;
     contentFit?: React.ComponentProps<typeof ExpoImage>['contentFit'];
-};
+}
 
 // Keyed by src, so a new src starts over, also after an earlier error.
 function AvatarImage(props: AvatarImageProps) {
     return <LoadingImage key={props.src} {...props} />;
 }
 
-function LoadingImage({
-    src,
-    alt,
-    className,
-    contentFit = 'cover',
-}: AvatarImageProps) {
+function LoadingImage({ src, alt, className, contentFit = 'cover' }: AvatarImageProps) {
     const setStatus = React.useContext(AvatarContext);
     const status = React.useContext(AvatarStatusContext);
 
@@ -116,11 +108,7 @@ function AvatarFallback({
             {...props}
         >
             {wrapTextChildren(children, {
-                className: cn(
-                    'text-primary font-semibold',
-                    FALLBACK_TEXT[size],
-                    textClassName,
-                ),
+                className: cn('text-primary font-semibold', FALLBACK_TEXT[size], textClassName),
             })}
         </View>
     );

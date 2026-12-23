@@ -10,7 +10,9 @@ const CODE_SIZE = 200;
 const QUIET_ZONE = 2;
 const LOGO_HEIGHT = 29;
 
-type QrCodeProps = { value: string };
+interface QrCodeProps {
+    value: string;
+}
 
 export function QrCode({ value }: QrCodeProps) {
     const ink = String(useCSSVariable('--color-ink'));
@@ -29,19 +31,10 @@ export function QrCode({ value }: QrCodeProps) {
                 height={CODE_SIZE}
                 viewBox={`${-QUIET_ZONE} ${-QUIET_ZONE} ${extent} ${extent}`}
             >
-                <Rect
-                    x={-QUIET_ZONE}
-                    y={-QUIET_ZONE}
-                    width={extent}
-                    height={extent}
-                    fill={paper}
-                />
+                <Rect x={-QUIET_ZONE} y={-QUIET_ZONE} width={extent} height={extent} fill={paper} />
                 <Path d={path} fill={ink} />
             </Svg>
-            <View
-                pointerEvents="none"
-                className="absolute inset-0 items-center justify-center"
-            >
+            <View pointerEvents="none" className="absolute inset-0 items-center justify-center">
                 <View className="bg-background w-11 items-center rounded-[8px] p-1">
                     <Logo variant="g" height={LOGO_HEIGHT} />
                 </View>

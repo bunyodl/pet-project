@@ -16,9 +16,7 @@ export interface InfiniteQueryPage<TItem> {
 
 export interface UseInfiniteEntityQueryOptions<TItem, TParams> {
     queryKey: QueryKey;
-    queryFn: (
-        params: TParams & PaginationParams,
-    ) => Promise<InfiniteQueryPage<TItem>>;
+    queryFn: (params: TParams & PaginationParams) => Promise<InfiniteQueryPage<TItem>>;
     params?: TParams;
     enabled?: boolean;
     initialPageSize?: number;
@@ -40,10 +38,7 @@ function getNextOffset<TItem>(
     lastPage: InfiniteQueryPage<TItem>,
     allPages: InfiniteQueryPage<TItem>[],
 ): number | undefined {
-    const totalFetched = allPages.reduce(
-        (acc, page) => acc + page.data.length,
-        0,
-    );
+    const totalFetched = allPages.reduce((acc, page) => acc + page.data.length, 0);
 
     return totalFetched >= lastPage.totalCount ? undefined : totalFetched;
 }
@@ -56,10 +51,7 @@ export function useInfiniteEntityQuery<TItem, TParams = object>({
     initialPageSize = DEFAULT_INITIAL_PAGE_SIZE,
     pageSize = DEFAULT_PAGE_SIZE,
     meta,
-}: UseInfiniteEntityQueryOptions<
-    TItem,
-    TParams
->): UseInfiniteEntityQueryResult<TItem> {
+}: UseInfiniteEntityQueryOptions<TItem, TParams>): UseInfiniteEntityQueryResult<TItem> {
     const query = useInfiniteQuery({
         queryKey,
         queryFn: ({ pageParam }) =>

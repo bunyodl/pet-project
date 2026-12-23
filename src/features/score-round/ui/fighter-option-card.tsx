@@ -7,17 +7,13 @@ import { Text } from '@/shared/ui/text';
 
 import type { RoundFighter } from '../types/round-score.type';
 
-type FighterOptionCardProps = {
+interface FighterOptionCardProps {
     fighter: RoundFighter;
     selected: boolean;
     onSelect: () => void;
-};
+}
 
-export function FighterOptionCard({
-    fighter,
-    selected,
-    onSelect,
-}: FighterOptionCardProps) {
+export function FighterOptionCard({ fighter, selected, onSelect }: FighterOptionCardProps) {
     return (
         <Pressable
             role="radio"
@@ -30,12 +26,8 @@ export function FighterOptionCard({
             )}
         >
             <Avatar className="size-12">
-                {fighter.imageUri ? (
-                    <AvatarImage src={fighter.imageUri} alt="" />
-                ) : null}
-                <AvatarFallback>
-                    {initialsFormatter(fighter.name)}
-                </AvatarFallback>
+                {fighter.imageUri ? <AvatarImage src={fighter.imageUri} alt="" /> : null}
+                <AvatarFallback>{initialsFormatter(fighter.name)}</AvatarFallback>
             </Avatar>
             <Text className="text-body font-semibold" numberOfLines={1}>
                 {fighter.name}

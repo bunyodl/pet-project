@@ -5,9 +5,9 @@ import { View } from 'react-native';
 import { routes } from '@/shared/config/routes';
 import { IconButton } from '@/shared/ui/icon-button';
 
-type BellButtonProps = {
+interface BellButtonProps {
     hasUnread: boolean;
-};
+}
 
 export function BellButton({ hasUnread }: BellButtonProps) {
     return (

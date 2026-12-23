@@ -14,9 +14,7 @@ export function useGuestPrompt() {
     const dismissed = useQuery({
         queryKey: DISMISSED_KEY,
         queryFn: async () =>
-            (await queryCacheStorage.getItem(
-                GUEST_PROMPT_DISMISSED_STORAGE_KEY,
-            )) === '1',
+            (await queryCacheStorage.getItem(GUEST_PROMPT_DISMISSED_STORAGE_KEY)) === '1',
         staleTime: Number.POSITIVE_INFINITY,
         gcTime: Number.POSITIVE_INFINITY,
         networkMode: 'always',
@@ -27,9 +25,7 @@ export function useGuestPrompt() {
         visible: user === null && dismissed.data === false,
         dismiss: () => {
             queryClient.setQueryData(DISMISSED_KEY, true);
-            queryCacheStorage
-                .setItem(GUEST_PROMPT_DISMISSED_STORAGE_KEY, '1')
-                .catch(reportError);
+            queryCacheStorage.setItem(GUEST_PROMPT_DISMISSED_STORAGE_KEY, '1').catch(reportError);
         },
     };
 }

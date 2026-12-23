@@ -14,10 +14,10 @@ import { SafeTop } from '@/shared/ui/safe-top';
 
 import { useProfileRefresh } from '../model/hooks/use-profile-refresh';
 
-type ProfileSection = {
+interface ProfileSection {
     key: string;
     render: (user: UserDetails) => ReactNode;
-};
+}
 
 const PROFILE_SECTIONS: ProfileSection[] = [
     { key: 'header', render: user => <ProfileHeader user={user} /> },

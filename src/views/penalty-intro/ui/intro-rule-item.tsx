@@ -19,31 +19,16 @@ export function IntroRuleItem({ rule }: { rule: IntroRule }) {
                 )}
             >
                 {rule.badge ? (
-                    <Text
-                        className={cn(
-                            'text-caption font-bold',
-                            RULE_BADGE_TEXT[rule.tone],
-                        )}
-                    >
+                    <Text className={cn('text-caption font-bold', RULE_BADGE_TEXT[rule.tone])}>
                         {rule.badge}
                     </Text>
                 ) : (
-                    <Icon
-                        as={Shield}
-                        className={cn(
-                            'size-[18px]',
-                            RULE_BADGE_TEXT[rule.tone],
-                        )}
-                    />
+                    <Icon as={Shield} className={cn('size-[18px]', RULE_BADGE_TEXT[rule.tone])} />
                 )}
             </View>
             <View className="flex-1 gap-0.5">
-                <Text className="text-body-lg text-ink font-semibold">
-                    {rule.title}
-                </Text>
-                <Text className="text-body-sm text-text-muted">
-                    {rule.body}
-                </Text>
+                <Text className="text-body-lg text-ink font-semibold">{rule.title}</Text>
+                <Text className="text-body-sm text-text-muted">{rule.body}</Text>
             </View>
         </View>
     );

@@ -8,15 +8,12 @@ import { Text } from '@/shared/ui/text';
 
 import { LOGO_INITIALS } from '../config/header-style';
 
-type OrganizationLogoTileProps = {
+interface OrganizationLogoTileProps {
     name: string;
     logoUri: string | null;
-};
+}
 
-export function OrganizationLogoTile({
-    name,
-    logoUri,
-}: OrganizationLogoTileProps) {
+export function OrganizationLogoTile({ name, logoUri }: OrganizationLogoTileProps) {
     const [failedSrc, setFailedSrc] = useState<string | null>(null);
     const src = getValidImageSrc(logoUri);
     const showImage = src !== null && src !== failedSrc;

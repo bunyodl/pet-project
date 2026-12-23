@@ -15,11 +15,11 @@ import { SearchOffline } from './search-offline';
 import { SearchResultList } from './search-result-list';
 import { SearchSkeleton } from './search-skeleton';
 
-type SearchResultsProps = {
+interface SearchResultsProps {
     query: string;
     pending: boolean;
     onOpen: () => void;
-};
+}
 
 export function SearchResults({ query, pending, onOpen }: SearchResultsProps) {
     const [scope, setScope] = useState<SearchScope>('all');
@@ -27,18 +27,12 @@ export function SearchResults({ query, pending, onOpen }: SearchResultsProps) {
     const results = useSearchResults({ query, scope });
     const loading = pending || results.isLoading;
     const hasRows = results.rows.length > 0;
-    const resultCount = results.rows.filter(
-        row => row.type === 'result',
-    ).length;
+    const resultCount = results.rows.filter(row => row.type === 'result').length;
 
     return (
         <View className="flex-1">
             <View className="mt-4">
-                <FilterChips
-                    options={SEARCH_SCOPES}
-                    value={scope}
-                    onValueChange={setScope}
-                />
+                <FilterChips options={SEARCH_SCOPES} value={scope} onValueChange={setScope} />
             </View>
             {results.hasError && online ? (
                 <Banner
@@ -47,11 +41,7 @@ export function SearchResults({ query, pending, onOpen }: SearchResultsProps) {
                     title="Search Failed"
                     message="We could not load every result. Try again in a moment."
                     action={
-                        <Button
-                            size="sm"
-                            variant="outline"
-                            onPress={results.retry}
-                        >
+                        <Button size="sm" variant="outline" onPress={results.retry}>
                             Retry
                         </Button>
                     }

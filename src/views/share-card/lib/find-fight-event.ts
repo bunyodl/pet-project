@@ -2,7 +2,10 @@ import type { EventDetailsResponse } from '@/entities/event';
 
 import { POSITION_LABELS } from '../config/share-card-copy';
 
-type FightEvent = { eventName: string | null; position: string | null };
+interface FightEvent {
+    eventName: string | null;
+    position: string | null;
+}
 
 export function findFightEvent(
     events: ReadonlyArray<EventDetailsResponse | undefined>,
@@ -16,8 +19,7 @@ export function findFightEvent(
         if (event && fight) {
             return {
                 eventName: event.name,
-                position:
-                    POSITION_LABELS[fight.cardType ?? fightType ?? ''] ?? null,
+                position: POSITION_LABELS[fight.cardType ?? fightType ?? ''] ?? null,
             };
         }
     }

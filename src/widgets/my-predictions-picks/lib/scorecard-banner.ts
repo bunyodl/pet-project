@@ -3,21 +3,19 @@ import { buildCard, formatScore } from '@/features/score-round';
 
 import type { PickBannerData } from '../types/pick-row.type';
 
-type ScorecardBannerParams = {
+interface ScorecardBannerParams {
     card: Scorecard;
     finished: boolean;
     pickedName: string;
     fanMatchPercent: number | undefined;
-};
+}
 
 export function isLiveCard(card: Scorecard, finished: boolean): boolean {
     return card.scoredLive && !finished;
 }
 
 function scoredRounds(card: Scorecard): number {
-    return 'rounds' in card
-        ? Math.max(0, ...card.rounds.map(({ round }) => round))
-        : 0;
+    return 'rounds' in card ? Math.max(0, ...card.rounds.map(({ round }) => round)) : 0;
 }
 
 export function scorecardBanner({
@@ -38,10 +36,7 @@ export function scorecardBanner({
         'rounds' in card
             ? `You ${formatScore(buildCard(card.rounds, []).total)}`
             : `You picked ${pickedName}`;
-    const fans =
-        fanMatchPercent === undefined
-            ? ''
-            : ` · fans agree ${String(fanMatchPercent)}%`;
+    const fans = fanMatchPercent === undefined ? '' : ` · fans agree ${String(fanMatchPercent)}%`;
     return { message: `${yours}${fans}`, badge: 'Final', tone: 'win' };
 }
 
@@ -55,7 +50,5 @@ export function scorecardMeta(
         : card.scoredLive
           ? 'Scored live'
           : 'After the decision';
-    return eventName
-        ? `${eventName} · ${when}`
-        : `${when.charAt(0).toUpperCase()}${when.slice(1)}`;
+    return eventName ? `${eventName} · ${when}` : `${when.charAt(0).toUpperCase()}${when.slice(1)}`;
 }

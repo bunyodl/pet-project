@@ -7,9 +7,9 @@ import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { requireOnline } from '@/shared/lib/offline/require-online';
 import { SettingsGroup } from '@/shared/ui/settings-group';
 
-type MethodGroupProps = {
+interface MethodGroupProps {
     deviceName: string;
-};
+}
 
 export function MethodGroup({ deviceName }: MethodGroupProps) {
     const router = useRouter();
@@ -24,7 +24,9 @@ export function MethodGroup({ deviceName }: MethodGroupProps) {
                 chevron
                 offline={!online}
                 onPress={() => {
-                    if (requireOnline()) router.push(routes.twoFactor.start);
+                    if (requireOnline()) {
+                        router.push(routes.twoFactor.start);
+                    }
                 }}
             />
         </SettingsGroup>

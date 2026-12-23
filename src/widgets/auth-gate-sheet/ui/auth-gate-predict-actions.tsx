@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { DismissButton } from './dismiss-button';
 import { OutlineButton } from './outline-button';
 
-type AuthGatePredictActionsProps = {
+interface AuthGatePredictActionsProps {
     signUpLabel: string;
     signInLabel: string;
     dismissLabel: string;
@@ -12,7 +12,7 @@ type AuthGatePredictActionsProps = {
     onSignIn?: () => void;
     onDismiss: () => void;
     socialSignIn?: ReactNode;
-};
+}
 
 export function AuthGatePredictActions({
     signUpLabel,
@@ -28,18 +28,10 @@ export function AuthGatePredictActions({
             {socialSignIn}
             <View className="flex-row gap-2.5">
                 {onSignIn ? (
-                    <OutlineButton
-                        label={signInLabel}
-                        className="flex-1"
-                        onPress={onSignIn}
-                    />
+                    <OutlineButton label={signInLabel} className="flex-1" onPress={onSignIn} />
                 ) : null}
                 {onSignUp ? (
-                    <OutlineButton
-                        label={signUpLabel}
-                        className="flex-1"
-                        onPress={onSignUp}
-                    />
+                    <OutlineButton label={signUpLabel} className="flex-1" onPress={onSignUp} />
                 ) : null}
             </View>
             <DismissButton label={dismissLabel} onPress={onDismiss} />

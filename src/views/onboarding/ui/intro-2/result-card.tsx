@@ -1,11 +1,7 @@
 import { View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
-import {
-    BADGE,
-    CARD_SHADOW,
-    RESULT_CARD,
-} from '@/views/onboarding/config/intro-2/intro-2-motion';
+import { BADGE, CARD_SHADOW, RESULT_CARD } from '@/views/onboarding/config/intro-2/intro-2-motion';
 import { FloatingCard } from '@/views/onboarding/ui/intro-2/floating-card';
 
 import { Text } from '@/shared/ui/text';
@@ -37,9 +33,7 @@ export function ResultCard() {
                     <Text className="text-win text-micro font-bold">W</Text>
                 </View>
             </Animated.View>
-            <Text className="text-ink text-[13px] font-medium">
-                Lindqvist · Submission · R2
-            </Text>
+            <Text className="text-ink text-[13px] font-medium">Lindqvist · Submission · R2</Text>
         </FloatingCard>
     );
 }

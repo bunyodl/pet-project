@@ -14,16 +14,10 @@ export function FightingThisWeekSection() {
     }
 
     return (
-        <View
-            role="region"
-            aria-label="Fighting This Week"
-            className="gap-3.5 pt-9"
-        >
+        <View role="region" aria-label="Fighting This Week" className="gap-3.5 pt-9">
             <FightingThisWeekHeader />
             {state.status === 'loading' ? <FightingThisWeekLoading /> : null}
-            {state.status === 'error' ? (
-                <FightingThisWeekError onRetry={state.retry} />
-            ) : null}
+            {state.status === 'error' ? <FightingThisWeekError onRetry={state.retry} /> : null}
             {state.status === 'ready' ? (
                 <ScrollView
                     horizontal

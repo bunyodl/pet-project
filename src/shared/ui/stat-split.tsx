@@ -3,14 +3,14 @@ import { View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type StatSplitProps = {
+interface StatSplitProps {
     label: string;
     left: number;
     right: number;
     leftText?: string;
     rightText?: string;
     className?: string;
-};
+}
 
 function StatSplit({
     label,
@@ -29,9 +29,7 @@ function StatSplit({
             className={cn('gap-1.25', className)}
         >
             <View className="flex-row items-center">
-                <Text className="text-body-sm text-primary-text flex-1 font-bold">
-                    {leftText}
-                </Text>
+                <Text className="text-body-sm text-primary-text flex-1 font-bold">{leftText}</Text>
                 <Text className="text-body-sm text-text-muted">{label}</Text>
                 <Text className="text-body-sm text-ink flex-1 text-right font-bold">
                     {rightText}
@@ -46,16 +44,10 @@ function StatSplit({
                 ) : (
                     <>
                         {left > 0 ? (
-                            <View
-                                className="bg-primary rounded-[3px]"
-                                style={{ flex: left }}
-                            />
+                            <View className="bg-primary rounded-[3px]" style={{ flex: left }} />
                         ) : null}
                         {right > 0 ? (
-                            <View
-                                className="bg-ink rounded-[3px]"
-                                style={{ flex: right }}
-                            />
+                            <View className="bg-ink rounded-[3px]" style={{ flex: right }} />
                         ) : null}
                     </>
                 )}

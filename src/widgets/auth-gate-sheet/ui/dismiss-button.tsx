@@ -1,6 +1,9 @@
 import { Button } from '@/shared/ui/button';
 
-type DismissButtonProps = { label: string; onPress: () => void };
+interface DismissButtonProps {
+    label: string;
+    onPress: () => void;
+}
 
 export function DismissButton({ label, onPress }: DismissButtonProps) {
     return (

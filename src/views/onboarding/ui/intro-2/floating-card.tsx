@@ -12,13 +12,13 @@ import {
 
 import { cn } from '@/shared/lib/class-names/cn';
 
-type FloatingCardProps = {
+interface FloatingCardProps {
     motion: Intro2CardMotion;
     placement: string;
     className: string;
     shadow: string;
     children: ReactNode;
-};
+}
 
 const float = (durationMs: number, delayMs: number) =>
     ({
@@ -46,11 +46,7 @@ const pop = (rotation: string, delayMs: number) =>
             },
             to: {
                 opacity: 1,
-                transform: [
-                    { translateY: 0 },
-                    { rotate: rotation },
-                    { scale: 1 },
-                ],
+                transform: [{ translateY: 0 }, { rotate: rotation }, { scale: 1 }],
             },
         },
         animationDuration: POP_MS,
@@ -72,18 +68,14 @@ export function FloatingCard({
         <Animated.View
             aria-hidden
             className={cn('absolute', placement)}
-            style={
-                reduced ? undefined : float(motion.floatMs, motion.floatDelayMs)
-            }
+            style={reduced ? undefined : float(motion.floatMs, motion.floatDelayMs)}
         >
             <Animated.View
                 className={className}
                 style={[
                     { transform: [{ rotate: motion.rotation }] },
                     { boxShadow: shadow },
-                    reduced
-                        ? undefined
-                        : pop(motion.rotation, motion.popDelayMs),
+                    reduced ? undefined : pop(motion.rotation, motion.popDelayMs),
                 ]}
             >
                 {children}

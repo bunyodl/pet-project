@@ -1,7 +1,7 @@
-type MetaSource = {
+interface MetaSource {
     organizationName: string;
     location: string | null;
-};
+}
 
 const JOINER = ' · ';
 

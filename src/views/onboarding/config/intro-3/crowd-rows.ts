@@ -1,4 +1,4 @@
-export type CrowdRow = {
+export interface CrowdRow {
     base: number;
     head: number;
     gap: number;
@@ -6,7 +6,7 @@ export type CrowdRow = {
     color: string;
     phones: readonly number[];
     bobMs: number;
-};
+}
 
 export const HERO_HEIGHT = 430;
 export const CROWD_EDGE = 400;

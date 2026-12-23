@@ -1,7 +1,4 @@
-import {
-    BRAND_BLUE,
-    WHITE,
-} from '@/views/onboarding/config/shared/onboarding-style';
+import { BRAND_BLUE, WHITE } from '@/views/onboarding/config/shared/onboarding-style';
 import type { FlashDot } from '@/views/onboarding/ui/shared/flash-dots';
 import type { SweepBeamsConfig } from '@/views/onboarding/ui/shared/sweep-beams';
 
@@ -18,9 +15,12 @@ const FLASH_POINTS = [
 
 const FLASH_SIZE = 5;
 
-export const FLASH_DOTS: readonly FlashDot[] = FLASH_POINTS.map(
-    ([x, y, delayMs]) => ({ x, y, delayMs, size: FLASH_SIZE }),
-);
+export const FLASH_DOTS: readonly FlashDot[] = FLASH_POINTS.map(([x, y, delayMs]) => ({
+    x,
+    y,
+    delayMs,
+    size: FLASH_SIZE,
+}));
 
 export const FLASH_GLOW = '0 0 10px 3px rgba(255, 255, 255, 0.6)';
 

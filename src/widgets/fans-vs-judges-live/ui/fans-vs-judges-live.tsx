@@ -9,17 +9,13 @@ import { Text } from '@/shared/ui/text';
 import { buildGapNote } from '../lib/build-gap-note';
 import { LiveRoundCard } from './live-round-card';
 
-type FansVsJudgesLiveProps = {
+interface FansVsJudgesLiveProps {
     data: FansVsJudges;
     winner: FighterSide;
     winnerName: string;
-};
+}
 
-export function FansVsJudgesLive({
-    data,
-    winner,
-    winnerName,
-}: FansVsJudgesLiveProps) {
+export function FansVsJudgesLive({ data, winner, winnerName }: FansVsJudgesLiveProps) {
     const note = buildGapNote(data, winner, winnerName);
 
     return (
@@ -32,9 +28,7 @@ export function FansVsJudgesLive({
                 />
             ))}
             <Card variant="dark" className="gap-2.5">
-                <Text className="text-body-sm text-on-dark font-bold">
-                    Winner · draw in grey
-                </Text>
+                <Text className="text-body-sm text-on-dark font-bold">Winner · draw in grey</Text>
                 <FanSplit
                     tone="dark"
                     leftPercent={data.liveTotal.leftPercent}

@@ -3,10 +3,10 @@ import { View } from 'react-native';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 
-type RecapErrorProps = {
+interface RecapErrorProps {
     offline: boolean;
     onRetry: () => void;
-};
+}
 
 export function RecapError({ offline, onRetry }: RecapErrorProps) {
     return (
@@ -20,12 +20,7 @@ export function RecapError({ offline, onRetry }: RecapErrorProps) {
                         : 'Something went wrong on our side. Please try again in a moment.'
                 }
                 action={
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        shape="pill"
-                        onPress={onRetry}
-                    >
+                    <Button variant="outline" size="sm" shape="pill" onPress={onRetry}>
                         Retry
                     </Button>
                 }

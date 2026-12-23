@@ -26,8 +26,7 @@ export const SETTINGS_GROUPS: SettingsGroupConfig[] = [
             {
                 key: 'picksLockSoon',
                 label: 'Picks Lock Soon',
-                description:
-                    'Before an event you haven’t finished picking closes',
+                description: 'Before an event you haven’t finished picking closes',
             },
             {
                 key: 'myResults',
@@ -69,8 +68,7 @@ export const SETTINGS_GROUPS: SettingsGroupConfig[] = [
             {
                 key: 'scoreBlind',
                 label: 'Score Blind',
-                description:
-                    'Hide round stats while you score. You can still tap Show.',
+                description: 'Hide round stats while you score. You can still tap Show.',
             },
         ],
     },
@@ -102,8 +100,7 @@ export const SETTINGS_GROUPS: SettingsGroupConfig[] = [
             {
                 key: 'sounds',
                 label: 'Sounds',
-                description:
-                    'A sound when results come in and achievements unlock',
+                description: 'A sound when results come in and achievements unlock',
             },
             {
                 key: 'vibration',

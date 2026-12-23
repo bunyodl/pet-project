@@ -24,14 +24,14 @@ import { OrganizationChampions } from './organization-champions';
 import { OrganizationRoster } from './organization-roster';
 import { OrganizationStats } from './organization-stats';
 
-type OrganizationScreenProps = {
+interface OrganizationScreenProps {
     slug: string;
     details: OrganizationDetailsResponse;
     scheduled: OrganizationEventResponse[];
     upcomingCount: number | undefined;
     pastCount: number | undefined;
     refetchers: Array<() => Promise<unknown>>;
-};
+}
 
 export function OrganizationScreen({
     slug,

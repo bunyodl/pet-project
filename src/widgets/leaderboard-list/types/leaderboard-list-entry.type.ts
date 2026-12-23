@@ -1,10 +1,7 @@
-import type {
-    BadgeIconName,
-    Rarity,
-} from '@/shared/ui/achievement-badge-palette';
+import type { BadgeIconName, Rarity } from '@/shared/ui/achievement-badge-palette';
 import type { TierName } from '@/shared/ui/tier-medal';
 
-export type LeaderboardListEntry = {
+export interface LeaderboardListEntry {
     userId: string;
     rank: number;
     name: string;
@@ -12,4 +9,4 @@ export type LeaderboardListEntry = {
     detail: string;
     valueLabel: string;
     achievement: { name: string; icon: BadgeIconName; rarity: Rarity } | null;
-};
+}

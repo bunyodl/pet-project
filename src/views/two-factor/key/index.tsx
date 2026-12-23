@@ -31,18 +31,12 @@ export function TwoFactorKey() {
                     step={1}
                     footer={
                         <>
-                            <Button
-                                onPress={() =>
-                                    router.push(routes.twoFactor.verify)
-                                }
-                            >
+                            <Button onPress={() => router.push(routes.twoFactor.verify)}>
                                 Continue
                             </Button>
                             <TextLink
                                 label="Show QR code instead"
-                                onPress={() =>
-                                    router.replace(routes.twoFactor.qr)
-                                }
+                                onPress={() => router.replace(routes.twoFactor.qr)}
                             />
                         </>
                     }
@@ -51,10 +45,7 @@ export function TwoFactorKey() {
                         title="Enter the Setup Key"
                         body="In your authenticator, choose “Enter a setup key” and copy these two values in."
                     />
-                    <CopyBox
-                        label="Account name"
-                        value={`Greyball (${user?.email ?? ''})`}
-                    />
+                    <CopyBox label="Account name" value={`Greyball (${user?.email ?? ''})`} />
                     <CopyBox label="Setup key" value={setupKey} monospace />
                     <KeyChips />
                     <Text className="text-caption text-text-muted leading-normal">

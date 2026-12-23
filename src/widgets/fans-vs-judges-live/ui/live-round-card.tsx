@@ -5,10 +5,10 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { FanSplit } from '@/shared/ui/fan-split';
 import { Text } from '@/shared/ui/text';
 
-type LiveRoundCardProps = {
+interface LiveRoundCardProps {
     round: FansVsJudgesRound;
     swing: boolean;
-};
+}
 
 export function LiveRoundCard({ round, swing }: LiveRoundCardProps) {
     const { live, after } = round;

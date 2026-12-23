@@ -1,7 +1,4 @@
-import type {
-    WrappedShareBackground,
-    WrappedShareStat,
-} from '../types/wrapped-share.type';
+import type { WrappedShareBackground, WrappedShareStat } from '../types/wrapped-share.type';
 
 export const WRAPPED_SHARE_CARD_SIZE = { width: 360, height: 640 };
 
@@ -38,6 +35,5 @@ export const WRAPPED_SHARE_COPY = {
     rounds: 'rounds scored',
     percent: (value: number) => `${value}%`,
     top: (percent: number) => `Top ${percent}%`,
-    preview: (title: string, name: string) =>
-        `Image preview: ${title}, ${name}`,
+    preview: (title: string, name: string) => `Image preview: ${title}, ${name}`,
 };

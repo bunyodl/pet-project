@@ -5,7 +5,7 @@ import type { ScoreDraft } from '../types/score-draft.type';
 import type { FightRules, ScoreFightFighter } from '../types/score-fight.type';
 import { ScoreFightContent } from './score-fight-content';
 
-type ScoreFightSheetProps = {
+interface ScoreFightSheetProps {
     open: boolean;
     sessionKey: number;
     fightId: number;
@@ -14,28 +14,21 @@ type ScoreFightSheetProps = {
     fighters: readonly [ScoreFightFighter, ScoreFightFighter];
     scoreDraft: ScoreDraft;
     onClose: () => void;
-};
+}
 
-export function ScoreFightSheet({
-    open,
-    sessionKey,
-    onClose,
-    ...content
-}: ScoreFightSheetProps) {
+export function ScoreFightSheet({ open, sessionKey, onClose, ...content }: ScoreFightSheetProps) {
     useHardwareBack(open, onClose);
 
     return (
         <BottomSheet
             open={open}
             onOpenChange={next => {
-                if (!next) onClose();
+                if (!next) {
+                    onClose();
+                }
             }}
         >
-            <ScoreFightContent
-                key={sessionKey}
-                onClose={onClose}
-                {...content}
-            />
+            <ScoreFightContent key={sessionKey} onClose={onClose} {...content} />
         </BottomSheet>
     );
 }

@@ -1,9 +1,6 @@
 import { withSequence, withTiming } from 'react-native-reanimated';
 
-import {
-    type Keyframe,
-    LAUNCH_CYCLE_MS,
-} from '@/views/launch/config/launch-motion';
+import { type Keyframe, LAUNCH_CYCLE_MS } from '@/views/launch/config/launch-motion';
 
 export function startValue(track: readonly Keyframe[]): number {
     return track[0]?.value ?? 0;

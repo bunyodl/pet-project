@@ -71,10 +71,8 @@ export const routes = {
         slide: (slide: number): Href => `/wrapped/${slide}`,
         share: '/wrapped/share',
     },
-    signIn: (returnTo?: string): Href =>
-        pathHref(withRedirect('/sign-in', returnTo ?? '/')),
-    signUp: (returnTo?: string): Href =>
-        pathHref(withRedirect('/sign-up', returnTo ?? '/')),
+    signIn: (returnTo?: string): Href => pathHref(withRedirect('/sign-in', returnTo ?? '/')),
+    signUp: (returnTo?: string): Href => pathHref(withRedirect('/sign-up', returnTo ?? '/')),
     forgotPassword: '/forgot-password',
     resetPassword: (token: string): Href =>
         pathHref(`/reset-password?token=${encodeURIComponent(token)}`),

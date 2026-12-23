@@ -11,11 +11,11 @@ import { shortenFighterName } from '../lib/shorten-fighter-name';
 
 const FAN_SCORECARDS = 'Fan scorecards →';
 
-type ResultBoutProps = {
+interface ResultBoutProps {
     fight: FightDetailsResponse;
     label: string;
     pick?: 'right' | 'wrong';
-};
+}
 
 export function ResultBout({ fight, label, pick }: ResultBoutProps) {
     const router = useRouter();
@@ -23,10 +23,7 @@ export function ResultBout({ fight, label, pick }: ResultBoutProps) {
     const method = formatResultMethod(fight);
     const fightId = String(fight.id);
     const draw = outcome.resultOutcome !== 'win';
-    const scorecards =
-        !draw &&
-        fight.result === 'Decision' &&
-        isFeatureEnabled('fansVsJudges');
+    const scorecards = !draw && fight.result === 'Decision' && isFeatureEnabled('fansVsJudges');
     const openFight = isFeatureEnabled('fightScreen')
         ? () => router.push(routes.fight(fightId))
         : undefined;
@@ -43,11 +40,7 @@ export function ResultBout({ fight, label, pick }: ResultBoutProps) {
             method={scorecards ? `${method} · ${FAN_SCORECARDS}` : method}
             draw={draw}
             pick={draw ? undefined : pick}
-            onPress={
-                scorecards
-                    ? () => router.push(routes.fansVsJudges(fightId))
-                    : openFight
-            }
+            onPress={scorecards ? () => router.push(routes.fansVsJudges(fightId)) : openFight}
         />
     );
 }

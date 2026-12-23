@@ -12,7 +12,9 @@ const NO_API = 'Achievement unlocks have no API yet.';
 
 function toEarned(id: string): EarnedAchievement | null {
     const def = catalog.find(item => item.id === id);
-    if (!def) return null;
+    if (!def) {
+        return null;
+    }
     return {
         id: def.id,
         name: def.name,
@@ -31,9 +33,7 @@ export function seededAchievementUnlock(): AchievementUnlock | null {
 export function getEarnedTonight(): Promise<EarnedAchievement[]> {
     if (getFeatureSource('achievements') === 'mock') {
         return withLatency(
-            achievementUnlockSeed.earnedTonightIds
-                .map(toEarned)
-                .filter(item => item !== null),
+            achievementUnlockSeed.earnedTonightIds.map(toEarned).filter(item => item !== null),
         );
     }
     return Promise.reject(new Error(NO_API));

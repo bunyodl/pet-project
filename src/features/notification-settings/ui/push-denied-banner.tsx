@@ -9,11 +9,7 @@ export function PushDeniedBanner() {
             variant="notice"
             message="Notifications are off for Greyball"
             action={
-                <Pill
-                    variant="outline"
-                    size="sm"
-                    onPress={() => openSettings()}
-                >
+                <Pill variant="outline" size="sm" onPress={() => openSettings()}>
                     Open Settings
                 </Pill>
             }

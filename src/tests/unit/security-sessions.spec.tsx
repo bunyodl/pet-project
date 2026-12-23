@@ -17,11 +17,7 @@ function mockSessions() {
             '/auth/list-sessions',
             jsonFixture('user/auth-list-sessions/constructed-two-devices'),
         )
-        .on(
-            'GET',
-            '/auth/get-session',
-            jsonFixture('user/auth-get-session/signed-in'),
-        );
+        .on('GET', '/auth/get-session', jsonFixture('user/auth-get-session/signed-in'));
 }
 
 function useSessionsScreen() {
@@ -43,9 +39,7 @@ describe('security sessions', () => {
             result.current.revoke('43');
         });
 
-        await waitFor(() =>
-            expect(api.callsTo('GET', '/auth/list-sessions')).toHaveLength(2),
-        );
+        await waitFor(() => expect(api.callsTo('GET', '/auth/list-sessions')).toHaveLength(2));
         expect(api.callsTo('POST', '/auth/revoke-session')).toHaveLength(1);
         expect(api.callsTo('POST', '/auth/revoke-session')[0]?.body).toEqual({
             token: 'fake-token-other-device',
@@ -54,8 +48,7 @@ describe('security sessions', () => {
 
     it('keeps the list out of the offline cache and shows no token', async () => {
         mockSessions();
-        const { result, queryClient } =
-            await renderHookWithProviders(useSessions);
+        const { result, queryClient } = await renderHookWithProviders(useSessions);
         await waitFor(() => expect(result.current.data).toHaveLength(2));
 
         expect(result.current.data?.[0]).toEqual({
@@ -66,8 +59,7 @@ describe('security sessions', () => {
         });
         expect(JSON.stringify(result.current.data)).not.toContain('token');
         expect(
-            queryClient.getQueryData<SessionList>(securityQueryKeys.sessions())
-                ?.sessions[0],
+            queryClient.getQueryData<SessionList>(securityQueryKeys.sessions())?.sessions[0],
         ).not.toHaveProperty('token');
         const persisted = dehydrate(queryClient, {
             shouldDehydrateQuery: shouldPersistQuery,

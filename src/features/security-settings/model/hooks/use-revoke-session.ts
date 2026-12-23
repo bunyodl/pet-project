@@ -18,12 +18,16 @@ export function useRevokeSession() {
             const token = queryClient
                 .getQueryData<SessionList>(securityQueryKeys.sessions())
                 ?.sessions.find(session => session.id === sessionId)?.token;
-            if (token === undefined) throw new Error(SESSION_GONE_MESSAGE);
+            if (token === undefined) {
+                throw new Error(SESSION_GONE_MESSAGE);
+            }
             const message = failureMessage(
                 await revokeSession(token).catch(() => null),
                 REVOKE_FAILED_MESSAGE,
             );
-            if (message) throw new Error(message);
+            if (message) {
+                throw new Error(message);
+            }
         },
         onSettled: async () => {
             sending.current = false;
@@ -34,7 +38,9 @@ export function useRevokeSession() {
     });
 
     const revoke = (sessionId: string) => {
-        if (sending.current) return;
+        if (sending.current) {
+            return;
+        }
         sending.current = true;
         mutation.mutate(sessionId);
     };

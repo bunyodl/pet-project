@@ -15,9 +15,5 @@ export const FIGHT_STAT_KEYS: readonly StatKey[] = [
     'controlTime',
 ];
 
-export const STATS_FADE_IN = FadeIn.duration(motion.fast).reduceMotion(
-    ReduceMotion.System,
-);
-export const STATS_FADE_OUT = FadeOut.duration(motion.fast).reduceMotion(
-    ReduceMotion.System,
-);
+export const STATS_FADE_IN = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
+export const STATS_FADE_OUT = FadeOut.duration(motion.fast).reduceMotion(ReduceMotion.System);

@@ -32,10 +32,7 @@ export function useFightingThisWeek(): FightingThisWeekState {
         queries: weekEvents.map(event => ({
             queryKey: eventQueryKeys.detailsBySlug(event.slug),
             queryFn: async () =>
-                unwrap(
-                    await fetchEventDetails(event.slug),
-                    'Failed to fetch event details',
-                ),
+                unwrap(await fetchEventDetails(event.slug), 'Failed to fetch event details'),
             staleTime: DETAILS_STALE_MS,
         })),
     });
@@ -44,14 +41,13 @@ export function useFightingThisWeek(): FightingThisWeekState {
         void queryClient.refetchQueries({
             queryKey: eventQueryKeys.infiniteList(LIST_PARAMS),
         });
-        for (const query of details) void query.refetch();
+        for (const query of details) {
+            void query.refetch();
+        }
     };
 
     const loaded = details.flatMap(query => (query.data ? [query.data] : []));
-    const allFailed =
-        details.length > 0 &&
-        loaded.length === 0 &&
-        details.every(q => q.error);
+    const allFailed = details.length > 0 && loaded.length === 0 && details.every(q => q.error);
 
     if ((list.error && list.events.length === 0) || allFailed) {
         return { status: 'error', retry };

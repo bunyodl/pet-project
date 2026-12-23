@@ -4,10 +4,7 @@ import { formatShortName } from '@/shared/lib/strings/format-short-name';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import type { FightFighterCardResponse } from '@/shared/types/fight/fight-fighter-card-response.type';
 
-import type {
-    ResultFighter,
-    ResultRowData,
-} from '../types/result-row-data.type';
+import type { ResultFighter, ResultRowData } from '../types/result-row-data.type';
 import { formatMethod } from './format-method';
 
 const ROW_COUNT = 2;
@@ -20,14 +17,15 @@ function toFighter(card: FightFighterCardResponse): ResultFighter {
     };
 }
 
-function toRow(
-    fight: FightDetailsResponse,
-    eventName: string,
-): ResultRowData | null {
+function toRow(fight: FightDetailsResponse, eventName: string): ResultRowData | null {
     const { fighter1Card, fighter2Card, winnerId } = fight;
-    if (winnerId === null) return null;
+    if (winnerId === null) {
+        return null;
+    }
     const first = winnerId === fighter1Card.id;
-    if (!first && winnerId !== fighter2Card.id) return null;
+    if (!first && winnerId !== fighter2Card.id) {
+        return null;
+    }
 
     return {
         id: fight.id,
@@ -38,8 +36,7 @@ function toRow(
 }
 
 export function toResultRows(event: EventDetailsResponse): ResultRowData[] {
-    const fights =
-        groupFightCards({ fightCards: event.fightCards })[0]?.fights ?? [];
+    const fights = groupFightCards({ fightCards: event.fightCards })[0]?.fights ?? [];
 
     return fights
         .slice(0, ROW_COUNT)

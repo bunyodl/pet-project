@@ -6,9 +6,9 @@ import { Text } from '@/shared/ui/text';
 
 import type { FightHeaderStatus } from '../types/fight-header-props.type';
 
-type FightStatusPillProps = {
+interface FightStatusPillProps {
     status: FightHeaderStatus;
-};
+}
 
 export function FightStatusPill({ status }: FightStatusPillProps) {
     const live = status.tone === 'live';

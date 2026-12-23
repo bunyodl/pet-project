@@ -4,8 +4,7 @@ import {
 } from '../config/upload-destinations';
 import { includes } from './includes';
 
-export const MAX_AVATAR_SIZE_BYTES =
-    UPLOAD_DESTINATION_MAX_SIZE_BYTES[UPLOAD_DESTINATIONS.profile];
+export const MAX_AVATAR_SIZE_BYTES = UPLOAD_DESTINATION_MAX_SIZE_BYTES[UPLOAD_DESTINATIONS.profile];
 
 export const ALLOWED_AVATAR_MIME_TYPES = [
     'image/png',
@@ -94,10 +93,7 @@ const SCRIPTABLE_AVATAR_EXTENSIONS = [
     'mjs',
 ] as const;
 
-const UNDETERMINED_MIME_TYPES = [
-    'application/octet-stream',
-    'binary/octet-stream',
-] as const;
+const UNDETERMINED_MIME_TYPES = ['application/octet-stream', 'binary/octet-stream'] as const;
 
 function getFileExtension(fileName: string) {
     const parts = fileName.trim().toLowerCase().split('.');
@@ -121,8 +117,7 @@ export function isAllowedAvatarFile(file: { name: string; type: string }) {
     }
 
     const contradictsExtension =
-        normalizedMimeType !== '' &&
-        !includes(UNDETERMINED_MIME_TYPES, normalizedMimeType);
+        normalizedMimeType !== '' && !includes(UNDETERMINED_MIME_TYPES, normalizedMimeType);
     if (contradictsExtension) {
         return false;
     }

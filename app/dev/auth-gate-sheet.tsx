@@ -1,10 +1,6 @@
 import { View } from 'react-native';
 
-import {
-    type AuthGateIntent,
-    AuthGateSheet,
-    useAuthGate,
-} from '@/widgets/auth-gate-sheet';
+import { type AuthGateIntent, AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { SocialSignInGroup } from '@/widgets/social-sign-in';
 
 import { Button } from '@/shared/ui/button';

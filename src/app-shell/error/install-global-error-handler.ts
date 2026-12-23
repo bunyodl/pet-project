@@ -1,9 +1,6 @@
 import { Platform } from 'react-native';
 
-import {
-    afterCrashReportsSaved,
-    captureError,
-} from '@/shared/lib/crash-reporting/crash-reporting';
+import { afterCrashReportsSaved, captureError } from '@/shared/lib/crash-reporting/crash-reporting';
 import { setErrorReporter } from '@/shared/lib/error-reporter';
 
 interface HermesGlobal {
@@ -17,7 +14,9 @@ interface HermesGlobal {
 
 export function installGlobalErrorHandler(): void {
     setErrorReporter(captureError);
-    if (Platform.OS === 'web') return;
+    if (Platform.OS === 'web') {
+        return;
+    }
 
     const previousHandler = ErrorUtils.getGlobalHandler();
     ErrorUtils.setGlobalHandler((error: unknown, isFatal?: boolean) => {

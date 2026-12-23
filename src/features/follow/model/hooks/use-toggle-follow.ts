@@ -17,10 +17,10 @@ export function useToggleFollow() {
     const { enabled } = useFeature('follow');
     const { data: user } = useGetCurrentUser();
 
-    return async function toggle(
-        target: FollowTarget,
-    ): Promise<FollowResult | null> {
-        if (!enabled || !user) return null;
+    return async function toggle(target: FollowTarget): Promise<FollowResult | null> {
+        if (!enabled || !user) {
+            return null;
+        }
 
         const current = await queryClient.ensureQueryData(followQuery(user.id));
         const online = onlineManager.isOnline();

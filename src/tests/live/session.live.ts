@@ -9,13 +9,7 @@ import { authClient } from '@/shared/lib/session/auth-client';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
 import { getSessionCookie } from '@/shared/lib/session/session-store';
 
-import {
-    assertLive,
-    describeSignedIn,
-    LIVE_API_URL,
-    liveCredentials,
-    pause,
-} from './live-env';
+import { assertLive, describeSignedIn, LIVE_API_URL, liveCredentials, pause } from './live-env';
 
 assertLive();
 
@@ -64,9 +58,7 @@ describeSignedIn('session on dev', () => {
         expect(data?.user.username).toEqual(expect.any(String));
         user = data?.user as UserDetails;
         oldCookie = (await getSessionCookie()) ?? '';
-        expect(oldCookie.startsWith('__Secure-greyball.session_token=')).toBe(
-            true,
-        );
+        expect(oldCookie.startsWith('__Secure-greyball.session_token=')).toBe(true);
     });
 
     it('reads the same user back with get-session', async () => {
@@ -89,11 +81,7 @@ describeSignedIn('session on dev', () => {
     });
 
     it('refuses a cookie write without Origin, accepts it with Origin', async () => {
-        const bare = await handBuilt(
-            '/predictions',
-            { method: 'POST', body: '{}' },
-            oldCookie,
-        );
+        const bare = await handBuilt('/predictions', { method: 'POST', body: '{}' }, oldCookie);
         expect(bare.status).toBe(403);
 
         const failure = await rejection(

@@ -21,13 +21,17 @@ export function SignOutButton() {
     // Not `mutate(..., { onError })`: that stays silent once this button has
     // unmounted, such as when the signed-out page was replaced.
     const signOut = () => {
-        if (isPending) return;
+        if (isPending) {
+            return;
+        }
         mutateAsync()
             .then(() => router.replace(routes.me))
             .catch((error: Error) => toast.error(error.message));
     };
 
-    if (!online) return <OfflineDisabledButton label="Sign Out" />;
+    if (!online) {
+        return <OfflineDisabledButton label="Sign Out" />;
+    }
 
     return (
         <>
@@ -41,11 +45,7 @@ export function SignOutButton() {
             >
                 Sign Out
             </Button>
-            <SignOutDialog
-                open={open}
-                onOpenChange={setOpen}
-                onConfirm={signOut}
-            />
+            <SignOutDialog open={open} onOpenChange={setOpen} onConfirm={signOut} />
         </>
     );
 }

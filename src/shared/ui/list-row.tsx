@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-type ListRowProps = {
+interface ListRowProps {
     href: Href;
     leading: ReactNode;
     title: string;
@@ -15,7 +15,7 @@ type ListRowProps = {
     trailing?: ReactNode;
     variant?: 'person' | 'event';
     className?: string;
-};
+}
 
 function ListRow({
     href,
@@ -29,12 +29,7 @@ function ListRow({
     className,
 }: ListRowProps) {
     return (
-        <View
-            className={cn(
-                'border-divider flex-row items-center gap-3 border-b py-3',
-                className,
-            )}
-        >
+        <View className={cn('border-divider flex-row items-center gap-3 border-b py-3', className)}>
             <Link href={href} asChild>
                 <Pressable
                     role="link"
@@ -52,19 +47,14 @@ function ListRow({
                                 numberOfLines={1}
                                 className={cn(
                                     'text-ink shrink font-semibold',
-                                    variant === 'event'
-                                        ? 'text-body-lg font-bold'
-                                        : 'text-body',
+                                    variant === 'event' ? 'text-body-lg font-bold' : 'text-body',
                                 )}
                             >
                                 {title}
                             </Text>
                             {titleBadge}
                         </View>
-                        <Text
-                            numberOfLines={1}
-                            className="text-caption text-text-muted"
-                        >
+                        <Text numberOfLines={1} className="text-caption text-text-muted">
                             {meta}
                         </Text>
                     </View>

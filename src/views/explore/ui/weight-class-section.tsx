@@ -13,10 +13,7 @@ export function WeightClassSection() {
                 <SectionTitle title="Browse by Weight Class" />
                 <View className="flex-row flex-wrap gap-2">
                     {WEIGHT_CLASSES.map(weightClass => (
-                        <WeightClassChip
-                            key={weightClass}
-                            weightClass={weightClass}
-                        />
+                        <WeightClassChip key={weightClass} weightClass={weightClass} />
                     ))}
                 </View>
             </View>

@@ -1,16 +1,12 @@
 import { Pill } from '@/shared/ui/pill';
 
-type BoutPredictButtonProps = {
+interface BoutPredictButtonProps {
     label: string;
     onPress?: () => void;
     outline?: boolean;
-};
+}
 
-function BoutPredictButton({
-    label,
-    onPress,
-    outline,
-}: BoutPredictButtonProps) {
+function BoutPredictButton({ label, onPress, outline }: BoutPredictButtonProps) {
     return (
         <Pill
             variant={outline ? 'outline' : 'primary'}

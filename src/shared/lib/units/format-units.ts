@@ -15,11 +15,16 @@ const INCHES = new RegExp(`${NUMBER}\\s*${INCH_MARK}`, 'i');
 const CENTIMETRES = new RegExp(`${NUMBER}\\s*cm\\b`, 'i');
 const POUNDS = new RegExp(`^\\s*${NUMBER}\\s*(?:lbs?|pounds?)?\\s*$`, 'i');
 
-type Length = { inches: number; cm: number };
+interface Length {
+    inches: number;
+    cm: number;
+}
 
 function parseInches(text: string): number | undefined {
     const feet = FEET_AND_INCHES.exec(text);
-    if (feet) return Number(feet[1]) * INCHES_PER_FOOT + Number(feet[2] ?? 0);
+    if (feet) {
+        return Number(feet[1]) * INCHES_PER_FOOT + Number(feet[2] ?? 0);
+    }
     const inches = INCHES.exec(text);
     return inches ? Number(inches[1]) : undefined;
 }
@@ -28,7 +33,9 @@ function parseLength(text: string): Length | null {
     const inches = parseInches(text);
     const cmMatch = CENTIMETRES.exec(text);
     const cm = cmMatch ? Number(cmMatch[1]) : undefined;
-    if (inches === undefined && cm === undefined) return null;
+    if (inches === undefined && cm === undefined) {
+        return null;
+    }
     return {
         inches: inches ?? (cm ?? 0) / CM_PER_INCH,
         cm: cm ?? (inches ?? 0) * CM_PER_INCH,
@@ -51,29 +58,31 @@ function hasText(text: string | null | undefined): text is string {
     return text !== null && text !== undefined && text.trim() !== '';
 }
 
-export function formatHeight(
-    text: string | null | undefined,
-    system: UnitSystem,
-): string | null {
-    if (!hasText(text)) return null;
+export function formatHeight(text: string | null | undefined, system: UnitSystem): string | null {
+    if (!hasText(text)) {
+        return null;
+    }
     const length = parseLength(text);
-    if (!length) return text;
-    if (system === 'metric') return `${Math.round(length.cm)} cm`;
+    if (!length) {
+        return text;
+    }
+    if (system === 'metric') {
+        return `${Math.round(length.cm)} cm`;
+    }
     const inches = Math.round(length.inches);
     const feet = Math.floor(inches / INCHES_PER_FOOT);
     return `${feet}′${inches % INCHES_PER_FOOT}″`;
 }
 
-export function formatReach(
-    text: string | null | undefined,
-    system: UnitSystem,
-): string | null {
-    if (!hasText(text)) return null;
+export function formatReach(text: string | null | undefined, system: UnitSystem): string | null {
+    if (!hasText(text)) {
+        return null;
+    }
     const length = parseLength(text);
-    if (!length) return text;
-    return system === 'metric'
-        ? `${Math.round(length.cm)} cm`
-        : `${oneDecimal(length.inches)}″`;
+    if (!length) {
+        return text;
+    }
+    return system === 'metric' ? `${Math.round(length.cm)} cm` : `${oneDecimal(length.inches)}″`;
 }
 
 export function formatWeightClass(

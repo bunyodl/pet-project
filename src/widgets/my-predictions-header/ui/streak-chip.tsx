@@ -6,10 +6,10 @@ import { Text } from '@/shared/ui/text';
 
 import { StreakFlame } from './streak-flame';
 
-type StreakChipProps = {
+interface StreakChipProps {
     current: number;
     best: number;
-};
+}
 
 export function StreakChip({ current, best }: StreakChipProps) {
     return (
@@ -17,11 +17,7 @@ export function StreakChip({ current, best }: StreakChipProps) {
             {current > 0 ? (
                 <StreakFlame />
             ) : (
-                <Icon
-                    as={Flame}
-                    className="text-chart-1 size-3.5"
-                    strokeWidth={2.2}
-                />
+                <Icon as={Flame} className="text-chart-1 size-3.5" strokeWidth={2.2} />
             )}
             <Text className="text-caption text-ink font-semibold">
                 {`${String(current)} win streak · Best ${String(best)}`}

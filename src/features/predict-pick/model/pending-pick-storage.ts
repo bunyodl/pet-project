@@ -14,17 +14,12 @@ export async function readStoredPendingPick(): Promise<PendingPick | null> {
     }
 }
 
-export async function writeStoredPendingPick(
-    pick: PendingPick | null,
-): Promise<void> {
+export async function writeStoredPendingPick(pick: PendingPick | null): Promise<void> {
     try {
         if (pick === null) {
             await queryCacheStorage.removeItem(PENDING_PICK_STORAGE_KEY);
         } else {
-            await queryCacheStorage.setItem(
-                PENDING_PICK_STORAGE_KEY,
-                JSON.stringify(pick),
-            );
+            await queryCacheStorage.setItem(PENDING_PICK_STORAGE_KEY, JSON.stringify(pick));
         }
     } catch (error) {
         reportError(error);

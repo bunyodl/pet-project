@@ -11,24 +11,11 @@ import { bundleProblems, devRouteMarkers } from './lib/bundle-checks.mjs';
 import { compareConfig, summarizeResolved } from './lib/compare-config.mjs';
 import { flagProblems, flagsFor } from './lib/flags-for.mjs';
 import { readEnvExample, sharedProblems } from './lib/project-files.mjs';
-import {
-    bundleLine,
-    configTable,
-    describeDifference,
-    flagsLine,
-} from './lib/report.mjs';
+import { bundleLine, configTable, describeDifference, flagsLine } from './lib/report.mjs';
 import { expoConfig, exportAndroid, variantEnv } from './lib/run-expo.mjs';
-import {
-    expectedVariant,
-    hostOf,
-    labelOf,
-    VARIANT_NAMES,
-} from './lib/variant-table.mjs';
+import { expectedVariant, hostOf, labelOf, VARIANT_NAMES } from './lib/variant-table.mjs';
 
-const root = path.resolve(
-    path.dirname(fileURLToPath(import.meta.url)),
-    '../..',
-);
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const { values: args } = parseArgs({
     options: {
         bundles: { type: 'boolean', default: false },
@@ -40,13 +27,10 @@ const { values: args } = parseArgs({
     },
 });
 const variants = args.variant ?? VARIANT_NAMES;
-const readJson = file =>
-    JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+const readJson = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const easBuild = readJson('eas.json').build;
 const productionApiUrl = easBuild.production?.env?.EXPO_PUBLIC_API_URL ?? null;
-const registryUrl = pathToFileURL(
-    path.join(root, 'src/shared/config/feature-flags/registry.ts'),
-);
+const registryUrl = pathToFileURL(path.join(root, 'src/shared/config/feature-flags/registry.ts'));
 const { featureFlags } = await import(registryUrl.href);
 
 const problems = sharedProblems({
@@ -70,10 +54,7 @@ async function resolveVariant(variant) {
         fileExists: file => fs.existsSync(path.join(root, file)),
     });
     const flags = flagsFor(variant, featureFlags);
-    const differences = compareConfig(
-        expectedVariant(variant, { productionApiUrl }),
-        resolved,
-    );
+    const differences = compareConfig(expectedVariant(variant, { productionApiUrl }), resolved);
     return {
         variant,
         label: labelOf(variant),
@@ -81,10 +62,7 @@ async function resolveVariant(variant) {
         resolved,
         flags,
         sentryPlugin: resolved.plugins.includes('@sentry/react-native/expo'),
-        problems: [
-            ...differences.map(describeDifference),
-            ...flagProblems(variant, flags),
-        ],
+        problems: [...differences.map(describeDifference), ...flagProblems(variant, flags)],
     };
 }
 
@@ -109,24 +87,13 @@ let failed = problems.length > 0 || rows.some(row => row.problems.length > 0);
 
 if (args.bundles) {
     const apiHosts = Object.fromEntries(
-        VARIANT_NAMES.map(name => [
-            name,
-            hostOf(easBuild[name]?.env?.EXPO_PUBLIC_API_URL),
-        ]),
+        VARIANT_NAMES.map(name => [name, hostOf(easBuild[name]?.env?.EXPO_PUBLIC_API_URL)]),
     );
-    const devRoutes = devRouteMarkers(
-        fs.readdirSync(path.join(root, 'app/dev')),
-    );
+    const devRoutes = devRouteMarkers(fs.readdirSync(path.join(root, 'app/dev')));
     for (const row of rows) {
-        const result = await exportAndroid(
-            root,
-            row.env,
-            path.join(args.out, row.variant),
-        );
+        const result = await exportAndroid(root, row.env, path.join(args.out, row.variant));
         if (result.ok) {
-            const text = result.files
-                .map(file => fs.readFileSync(file, 'utf8'))
-                .join('\n');
+            const text = result.files.map(file => fs.readFileSync(file, 'utf8')).join('\n');
             result.problems = bundleProblems({
                 variant: row.variant,
                 text,

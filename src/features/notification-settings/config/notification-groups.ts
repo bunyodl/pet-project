@@ -1,9 +1,6 @@
 import type { NotificationSettings } from '@/shared/api/mock/notification-settings/notification-settings';
 
-export type SwitchKey = Exclude<
-    keyof NotificationSettings,
-    'defaultReminderLeadMinutes'
->;
+export type SwitchKey = Exclude<keyof NotificationSettings, 'defaultReminderLeadMinutes'>;
 
 export interface SwitchRowConfig {
     key: SwitchKey;

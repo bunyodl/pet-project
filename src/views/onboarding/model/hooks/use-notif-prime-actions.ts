@@ -13,7 +13,9 @@ export function useNotifPrimeActions() {
     const leave = async (askSystem: boolean) => {
         setBusy(true);
         await markNotifPrimeAsked();
-        if (askSystem) await requestAlertPermission();
+        if (askSystem) {
+            await requestAlertPermission();
+        }
         router.replace(routes.home);
     };
 

@@ -11,17 +11,16 @@ import { formatBoardValue } from '../lib/format-board-value';
 import { toListEntries } from '../lib/to-list-entries';
 import { LeaderboardEmpty } from './leaderboard-empty';
 
-type LeaderboardContentProps = {
+interface LeaderboardContentProps {
     leaderboard: Leaderboard;
     refreshControl: ReactElement<RefreshControlProps>;
-};
+}
 
-export function LeaderboardContent({
-    leaderboard,
-    refreshControl,
-}: LeaderboardContentProps) {
+export function LeaderboardContent({ leaderboard, refreshControl }: LeaderboardContentProps) {
     const { board, entries } = leaderboard;
-    if (entries.length === 0) return <LeaderboardEmpty />;
+    if (entries.length === 0) {
+        return <LeaderboardEmpty />;
+    }
 
     const podium = entries.slice(0, PODIUM_SIZE).map(entry => ({
         userId: entry.userId,

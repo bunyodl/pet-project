@@ -5,14 +5,14 @@ import { PulseDot } from '@/shared/ui/pulse-dot';
 import { Tag } from '@/shared/ui/tag';
 import { Text } from '@/shared/ui/text';
 
-type CountdownProps = {
+interface CountdownProps {
     startsAt: number;
     now: number;
     title?: string;
     subline?: string;
     variant?: 'panel' | 'row';
     className?: string;
-};
+}
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -66,18 +66,14 @@ function Countdown({
         <View
             role="timer"
             aria-label={
-                started
-                    ? 'Started'
-                    : `Starts in ${days} days ${hours} hours ${minutes} minutes`
+                started ? 'Started' : `Starts in ${days} days ${hours} hours ${minutes} minutes`
             }
             className={cn('bg-navy greyball-border gap-3 p-4.5', className)}
         >
             {started ? (
                 <>
                     <Tag variant="live" label="LIVE" />
-                    <Text className="text-body-lg text-on-dark font-semibold">
-                        {subline}
-                    </Text>
+                    <Text className="text-body-lg text-on-dark font-semibold">{subline}</Text>
                 </>
             ) : soon ? (
                 <View className="bg-primary/22 flex-row items-center gap-3 rounded-lg px-4 py-3.5">
@@ -91,18 +87,14 @@ function Countdown({
                             {`Starts in ${Math.max(1, minutes)} min`}
                         </Text>
                         {subline ? (
-                            <Text className="text-caption text-on-dark-muted">
-                                {subline}
-                            </Text>
+                            <Text className="text-caption text-on-dark-muted">{subline}</Text>
                         ) : null}
                     </View>
                 </View>
             ) : (
                 <>
                     {title ? (
-                        <Text className="text-card-title text-on-dark font-bold">
-                            {title}
-                        </Text>
+                        <Text className="text-card-title text-on-dark font-bold">{title}</Text>
                     ) : null}
                     <View className="flex-row gap-2">
                         {cells.map(cell => (

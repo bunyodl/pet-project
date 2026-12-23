@@ -3,10 +3,7 @@ import { authenticateAsync } from 'expo-local-authentication';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import { FaceIdLock } from '@/features/face-id-lock';
-import {
-    setFaceIdLockEnabled,
-    unlockFaceIdLock,
-} from '@/features/face-id-lock/model/lock-store';
+import { setFaceIdLockEnabled, unlockFaceIdLock } from '@/features/face-id-lock/model/lock-store';
 
 const LOCKED = 'Greyball is locked';
 let now = 0;
@@ -20,12 +17,10 @@ async function spendInBackground(ms: number) {
 
 beforeEach(async () => {
     jest.spyOn(Date, 'now').mockImplementation(() => now);
-    jest.spyOn(AppState, 'addEventListener').mockImplementation(
-        (_type, handler) => {
-            changeApp = handler;
-            return { remove: () => {} };
-        },
-    );
+    jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, handler) => {
+        changeApp = handler;
+        return { remove: () => {} };
+    });
     await setFaceIdLockEnabled(true);
     jest.mocked(authenticateAsync).mockClear();
 });
@@ -65,9 +60,7 @@ describe('Face ID lock', () => {
         await render(<FaceIdLock />);
         await spendInBackground(31_000);
 
-        await fireEvent.press(
-            screen.getByRole('button', { name: 'Unlock Greyball' }),
-        );
+        await fireEvent.press(screen.getByRole('button', { name: 'Unlock Greyball' }));
 
         expect(authenticateAsync).toHaveBeenCalledTimes(2);
         expect(screen.getByText(LOCKED)).toBeOnTheScreen();

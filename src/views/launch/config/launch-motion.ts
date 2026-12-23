@@ -7,8 +7,7 @@ export const REDUCED_MOTION_HOLD_MS = 800;
 
 export const OCTAGON_BOX = 240;
 export const OCTAGON_VIEWBOX = 300;
-export const OCTAGON_POINTS =
-    '90,8 210,8 292,90 292,210 210,292 90,292 8,210 8,90';
+export const OCTAGON_POINTS = '90,8 210,8 292,90 292,210 210,292 90,292 8,210 8,90';
 export const OCTAGON_FILL = '#3277FF';
 export const OCTAGON_STROKE = '#ffffff';
 export const OCTAGON_STROKE_WIDTH = 5;
@@ -18,7 +17,11 @@ export const LOGO_WIDTH = 130;
 export const LOGO_HEIGHT = 104;
 export const LOGO_COLOR = '#ffffff';
 
-export type Keyframe = { at: number; value: number; easing?: EasingFunction };
+export interface Keyframe {
+    at: number;
+    value: number;
+    easing?: EasingFunction;
+}
 
 const linear = Easing.linear;
 const easeOut = Easing.bezierFn(0, 0, 0.58, 1);

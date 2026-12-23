@@ -16,24 +16,21 @@ import { BookmarkBadge } from './bookmark-badge';
 const SHEET = 'gap-4.5';
 const PREDICT_SHEET = 'gap-4 rounded-t-[24px]';
 
-type AuthGateSheetProps = {
+interface AuthGateSheetProps {
     intent: AuthGateIntent | null;
     open: boolean;
     onClose: () => void;
     socialSignIn?: ReactNode;
-};
+}
 
-export function AuthGateSheet({
-    intent,
-    open,
-    onClose,
-    socialSignIn,
-}: AuthGateSheetProps) {
+export function AuthGateSheet({ intent, open, onClose, socialSignIn }: AuthGateSheetProps) {
     const router = useRouter();
     const returnTo = useCurrentPath();
     useHardwareBack(open, onClose);
 
-    if (!intent) return null;
+    if (!intent) {
+        return null;
+    }
     const copy = getAuthGateCopy(intent);
     const isPredict = intent.kind === 'predict';
 
@@ -53,21 +50,16 @@ export function AuthGateSheet({
         <BottomSheet
             open={open}
             onOpenChange={next => {
-                if (!next) onClose();
+                if (!next) {
+                    onClose();
+                }
             }}
             className={isPredict ? PREDICT_SHEET : SHEET}
         >
             {intent.kind === 'save-event' ? <BookmarkBadge /> : null}
-            <AuthGateHeading
-                title={copy.title}
-                body={copy.body}
-                large={isPredict}
-            />
+            <AuthGateHeading title={copy.title} body={copy.body} large={isPredict} />
             {isPredict ? (
-                <AuthGatePredictActions
-                    {...actionProps}
-                    socialSignIn={socialSignIn}
-                />
+                <AuthGatePredictActions {...actionProps} socialSignIn={socialSignIn} />
             ) : (
                 <AuthGateActions {...actionProps} />
             )}

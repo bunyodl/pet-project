@@ -6,9 +6,9 @@ import { ConfettiPiece } from './confetti-piece';
 export function Confetti() {
     const reduced = useReducedMotion();
 
-    if (reduced) return null;
+    if (reduced) {
+        return null;
+    }
 
-    return CONFETTI.map(({ id, ...piece }) => (
-        <ConfettiPiece key={id} {...piece} />
-    ));
+    return CONFETTI.map(({ id, ...piece }) => <ConfettiPiece key={id} {...piece} />);
 }

@@ -13,28 +13,17 @@ import {
     RING_CENTER,
     RING_RADIUS,
 } from '@/views/onboarding/config/intro-1/intro-1-motion';
-import {
-    BRAND_BLUE,
-    WHITE,
-} from '@/views/onboarding/config/shared/onboarding-style';
+import { BRAND_BLUE, WHITE } from '@/views/onboarding/config/shared/onboarding-style';
 import { useOctagonFloor } from '@/views/onboarding/model/hooks/use-octagon-floor';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 const AnimatedPolygon = Animated.createAnimatedComponent(Polygon);
 
-const FLOOR_TRANSFORM = [
-    { perspective: FLOOR_PERSPECTIVE },
-    { rotateX: FLOOR_TILT },
-];
+const FLOOR_TRANSFORM = [{ perspective: FLOOR_PERSPECTIVE }, { rotateX: FLOOR_TILT }];
 
 export function OctagonFloor() {
-    const {
-        blueRippleProps,
-        whiteRippleProps,
-        outerProps,
-        innerProps,
-        fadeProps,
-    } = useOctagonFloor();
+    const { blueRippleProps, whiteRippleProps, outerProps, innerProps, fadeProps } =
+        useOctagonFloor();
 
     return (
         <Animated.View
@@ -46,12 +35,7 @@ export function OctagonFloor() {
                 transform: FLOOR_TRANSFORM,
             }}
         >
-            <Svg
-                width={FLOOR_BOX}
-                height={FLOOR_BOX}
-                viewBox={FLOOR_VIEWBOX}
-                fill="none"
-            >
+            <Svg width={FLOOR_BOX} height={FLOOR_BOX} viewBox={FLOOR_VIEWBOX} fill="none">
                 <AnimatedCircle
                     cx={RING_CENTER.x}
                     cy={RING_CENTER.y}

@@ -28,7 +28,5 @@ export function previewExportEnv(env) {
             );
         }
     }
-    return Object.fromEntries(
-        Object.entries(DEFAULTS).filter(([name]) => !env[name]),
-    );
+    return Object.fromEntries(Object.entries(DEFAULTS).filter(([name]) => !env[name]));
 }

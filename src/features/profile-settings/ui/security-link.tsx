@@ -7,15 +7,10 @@ import { Text } from '@/shared/ui/text';
 export function SecurityLink() {
     return (
         <Link href={routes.settings.security} asChild>
-            <Pressable
-                role="link"
-                className="min-h-11 justify-center active:opacity-70"
-            >
+            <Pressable role="link" className="min-h-11 justify-center active:opacity-70">
                 <Text className="text-body-sm text-text-muted">
                     {'Email, password and two-factor are in '}
-                    <Text className="text-body-sm text-primary-text font-semibold">
-                        Security
-                    </Text>
+                    <Text className="text-body-sm text-primary-text font-semibold">Security</Text>
                 </Text>
             </Pressable>
         </Link>

@@ -1,8 +1,5 @@
 import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
-import {
-    AlertDialogAction,
-    AlertDialogCancel,
-} from '@/shared/ui/alert-dialog-buttons';
+import { AlertDialogAction, AlertDialogCancel } from '@/shared/ui/alert-dialog-buttons';
 import {
     AlertDialogDescription,
     AlertDialogFooter,
@@ -10,17 +7,13 @@ import {
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
 
-type LockCardDialogProps = {
+interface LockCardDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onConfirm: () => void;
-};
+}
 
-export function LockCardDialog({
-    open,
-    onOpenChange,
-    onConfirm,
-}: LockCardDialogProps) {
+export function LockCardDialog({ open, onOpenChange, onConfirm }: LockCardDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent variant="designed">
@@ -31,9 +24,7 @@ export function LockCardDialog({
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogAction onPress={onConfirm}>
-                        Lock Card
-                    </AlertDialogAction>
+                    <AlertDialogAction onPress={onConfirm}>Lock Card</AlertDialogAction>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
                 </AlertDialogFooter>
             </AlertDialogContent>

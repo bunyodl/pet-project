@@ -4,10 +4,6 @@ import { WrappedPlayer } from './wrapped-player';
 
 export function WrappedPlayerView({ slide }: { slide?: string }) {
     return (
-        <WrappedGate
-            render={story => (
-                <WrappedPlayer story={story} slide={parseSlide(slide)} />
-            )}
-        />
+        <WrappedGate render={story => <WrappedPlayer story={story} slide={parseSlide(slide)} />} />
     );
 }

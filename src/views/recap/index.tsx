@@ -40,17 +40,10 @@ export function RecapView({ eventSlug }: { eventSlug: string }) {
                     <RecapTopBar onClose={close} />
                     {recap.status === 'loading' ? <RecapSkeleton /> : null}
                     {recap.status === 'error' || recap.status === 'offline' ? (
-                        <RecapError
-                            offline={recap.status === 'offline'}
-                            onRetry={recap.retry}
-                        />
+                        <RecapError offline={recap.status === 'offline'} onRetry={recap.retry} />
                     ) : null}
                     {recap.status === 'empty' ? (
-                        <RecapEmpty
-                            onOpenEvent={() =>
-                                router.push(routes.event(eventSlug))
-                            }
-                        />
+                        <RecapEmpty onOpenEvent={() => router.push(routes.event(eventSlug))} />
                     ) : null}
                 </View>
             )}

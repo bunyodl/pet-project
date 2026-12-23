@@ -27,14 +27,11 @@ function Overlays({ children }: { children: ReactNode }) {
     );
 }
 
-const confirmButton = () =>
-    screen.getAllByRole('button', { name: 'Delete Account' }).at(-1);
+const confirmButton = () => screen.getAllByRole('button', { name: 'Delete Account' }).at(-1);
 
 async function openDialog() {
     await renderWithProviders(<DeleteAccountButton />, { wrapper: Overlays });
-    await fireEvent.press(
-        screen.getByRole('button', { name: 'Delete Account' }),
-    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Delete Account' }));
     await screen.findByText('Delete Your Account?');
 }
 
@@ -58,9 +55,7 @@ describe('DeleteAccountButton', () => {
         await fireEvent.press(confirmButton() as never);
         await fireEvent.press(confirmButton() as never);
 
-        await waitFor(() =>
-            expect(mockReplace).toHaveBeenCalledWith(routes.welcome),
-        );
+        await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(routes.welcome));
         expect(api.callsTo('POST', '/auth/delete-user')).toHaveLength(1);
     });
 
@@ -71,15 +66,10 @@ describe('DeleteAccountButton', () => {
         });
         await openDialog();
 
-        await fireEvent.changeText(
-            screen.getByLabelText('Type DELETE to confirm'),
-            'DELETE',
-        );
+        await fireEvent.changeText(screen.getByLabelText('Type DELETE to confirm'), 'DELETE');
         await fireEvent.press(confirmButton() as never);
 
-        expect(
-            await screen.findByText(/isn't available in the app yet/),
-        ).toBeOnTheScreen();
+        expect(await screen.findByText(/isn't available in the app yet/)).toBeOnTheScreen();
         expect(mockReplace).not.toHaveBeenCalled();
     });
 });

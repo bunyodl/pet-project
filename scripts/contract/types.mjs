@@ -7,19 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import {
-    EXIT_FAILED,
-    EXIT_USAGE,
-    parseContractArgs,
-    UsageError,
-} from './lib/cli.mjs';
+import { EXIT_FAILED, EXIT_USAGE, parseContractArgs, UsageError } from './lib/cli.mjs';
 import { countSpec, generateTypes } from './lib/generate-types.mjs';
 import { loadSpecs } from './lib/specs.mjs';
 
-const repoRoot = path.resolve(
-    path.dirname(fileURLToPath(import.meta.url)),
-    '../..',
-);
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const output = path.join(repoRoot, 'src/shared/api/generated/api.prod.d.ts');
 
 try {

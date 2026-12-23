@@ -4,15 +4,16 @@ import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-re
 const JOINER = ' · ';
 
 function formatFinish({ result, lead }: FightDetailsResponse): string | null {
-    if (!result) return lead;
-    if (!lead) return result;
+    if (!result) {
+        return lead;
+    }
+    if (!lead) {
+        return result;
+    }
     return lead.startsWith(result) ? lead : `${result} (${lead})`;
 }
 
-export function formatMethod(
-    fight: FightDetailsResponse,
-    eventName: string,
-): string {
+export function formatMethod(fight: FightDetailsResponse, eventName: string): string {
     return [
         formatFinish(fight),
         formatFightTime(fight.finishedAtRound, fight.finishedAtTime),

@@ -4,10 +4,7 @@ import type { APIResponse } from '@/shared/types/api-response';
 import type { GetEventFightResponse } from './contracts/get-event-fight.contract';
 
 export async function getEventFight(fightId: number) {
-    return await apiClient<APIResponse<GetEventFightResponse>>(
-        `/fights/${String(fightId)}`,
-        {
-            method: 'GET',
-        },
-    );
+    return await apiClient<APIResponse<GetEventFightResponse>>(`/fights/${String(fightId)}`, {
+        method: 'GET',
+    });
 }

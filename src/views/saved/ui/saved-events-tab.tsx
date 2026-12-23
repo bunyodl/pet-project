@@ -9,7 +9,9 @@ import { SavedEventsEmpty } from './saved-events-empty';
 export function SavedEventsTab() {
     const { events } = useSavedEvents();
 
-    if (events.length === 0) return <SavedEventsEmpty />;
+    if (events.length === 0) {
+        return <SavedEventsEmpty />;
+    }
 
     return (
         <View className="pt-3">

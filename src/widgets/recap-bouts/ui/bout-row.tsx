@@ -17,25 +17,17 @@ export function BoutRow({ row }: { row: BoutRowData }) {
             >
                 <Text
                     aria-hidden
-                    className={cn(
-                        'text-caption font-bold',
-                        row.right ? 'text-win' : 'text-loss',
-                    )}
+                    className={cn('text-caption font-bold', row.right ? 'text-win' : 'text-loss')}
                 >
                     {row.right ? '✓' : '✕'}
                 </Text>
             </View>
             <View className="flex-1 gap-px">
-                <Text className="text-body-sm text-ink font-semibold">
-                    {row.pick}
-                </Text>
+                <Text className="text-body-sm text-ink font-semibold">{row.pick}</Text>
                 <Text className="text-micro text-text-muted">{row.result}</Text>
             </View>
             <Text
-                className={cn(
-                    'text-body-sm font-bold',
-                    row.right ? 'text-win' : 'text-text-muted',
-                )}
+                className={cn('text-body-sm font-bold', row.right ? 'text-win' : 'text-text-muted')}
             >
                 {row.xp}
             </Text>

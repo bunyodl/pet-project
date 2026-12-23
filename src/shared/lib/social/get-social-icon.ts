@@ -38,9 +38,7 @@ export function getSocialIcon(platform: string): SocialIconName {
     const lower = platform.toLowerCase().trim();
     const words = lower.split(/[^a-z0-9]+/);
     const entry = PLATFORM_ICONS.find(({ keywords, wholeWord }) =>
-        keywords.some(kw =>
-            wholeWord ? words.includes(kw) : lower.includes(kw),
-        ),
+        keywords.some(kw => (wholeWord ? words.includes(kw) : lower.includes(kw))),
     );
     return entry?.icon ?? DEFAULT_ICON;
 }

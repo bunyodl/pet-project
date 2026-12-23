@@ -8,24 +8,17 @@ import { Text } from '@/shared/ui/text';
 const LENGTH = 6;
 const BOXES = ['a', 'b', 'c', 'd', 'e', 'f'];
 
-type OTPInputProps = {
+interface OTPInputProps {
     value: string;
     onChangeText: (value: string) => void;
     onComplete?: (code: string) => void;
     error?: string;
     autoFocus?: boolean;
     className?: string;
-};
+}
 
 // One invisible field on top of the boxes takes typing, paste and autofill.
-function OTPInput({
-    value,
-    onChangeText,
-    onComplete,
-    error,
-    autoFocus,
-    className,
-}: OTPInputProps) {
+function OTPInput({ value, onChangeText, onComplete, error, autoFocus, className }: OTPInputProps) {
     const [focused, setFocused] = React.useState(false);
     const invalid = error !== undefined;
 
@@ -41,13 +34,10 @@ function OTPInput({
         <View className={cn('gap-1.5', className)}>
             <View className="relative flex-row items-center gap-2">
                 {BOXES.map((id, index) => {
-                    const active =
-                        focused && !invalid && index === value.length;
+                    const active = focused && !invalid && index === value.length;
                     return (
                         <React.Fragment key={id}>
-                            {index === 3 ? (
-                                <View className="bg-border h-0.5 w-2.5" />
-                            ) : null}
+                            {index === 3 ? <View className="bg-border h-0.5 w-2.5" /> : null}
                             <View
                                 aria-hidden
                                 className={cn(

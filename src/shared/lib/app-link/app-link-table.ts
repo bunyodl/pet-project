@@ -1,9 +1,9 @@
 import { routes } from '@/shared/config/routes';
 
-export type AppLinkRow = {
+export interface AppLinkRow {
     path: string;
     queryKeys: readonly string[];
-};
+}
 
 function pathOf(href: string | { pathname: string }): string {
     const value = typeof href === 'string' ? href : href.pathname;

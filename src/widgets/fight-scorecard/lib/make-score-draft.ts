@@ -1,14 +1,7 @@
 import type { ScoredDraft } from '@/features/score-fight';
-import {
-    buildCard,
-    formatScore,
-    type RoundFighter,
-} from '@/features/score-round';
+import { buildCard, formatScore, type RoundFighter } from '@/features/score-round';
 
-import type {
-    RefereeDeduction,
-    SavedRound,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+import type { RefereeDeduction, SavedRound } from '@/shared/api/mock/round-scoring/round-scoring';
 
 import { formatDeductionNote } from './format-deduction-note';
 
@@ -20,15 +13,11 @@ export function makeScoreDraft(
         const card = buildCard(rounds, deductions);
         return {
             rounds: card.rounds.map(entry => {
-                const deduction = deductions.find(
-                    item => item.round === entry.round,
-                );
+                const deduction = deductions.find(item => item.round === entry.round);
                 return {
                     round: entry.round,
                     score: entry.score,
-                    note: deduction
-                        ? formatDeductionNote(entry, deduction, fighters)
-                        : null,
+                    note: deduction ? formatDeductionNote(entry, deduction, fighters) : null,
                 };
             }),
             total: card.total,

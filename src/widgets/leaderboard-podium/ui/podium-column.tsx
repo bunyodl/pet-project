@@ -9,16 +9,18 @@ import { Text } from '@/shared/ui/text';
 import { PODIUM_SLOTS, riseMotion } from '../config/podium-config';
 import type { PodiumEntry } from '../types/podium-entry.type';
 
-type PodiumColumnProps = {
+interface PodiumColumnProps {
     entry: PodiumEntry;
     place: number;
     order: number;
-};
+}
 
 export function PodiumColumn({ entry, place, order }: PodiumColumnProps) {
     const reduced = useReducedMotion();
     const slot = PODIUM_SLOTS[place];
-    if (!slot) return null;
+    if (!slot) {
+        return null;
+    }
 
     return (
         <View role="listitem" className="min-w-0 flex-1 basis-0">
@@ -26,10 +28,7 @@ export function PodiumColumn({ entry, place, order }: PodiumColumnProps) {
                 style={reduced ? undefined : riseMotion(order)}
                 className="w-full items-center"
             >
-                <View
-                    aria-hidden
-                    className={cn('rounded-full border-2', slot.ringClassName)}
-                >
+                <View aria-hidden className={cn('rounded-full border-2', slot.ringClassName)}>
                     <View className="border-on-dark rounded-full border-[3px]">
                         <Avatar className={slot.avatarClassName}>
                             <AvatarFallback textClassName="text-body-lg">

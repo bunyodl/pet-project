@@ -27,18 +27,12 @@ export function TwoFactorQr() {
                     step={1}
                     footer={
                         <>
-                            <Button
-                                onPress={() =>
-                                    router.push(routes.twoFactor.verify)
-                                }
-                            >
+                            <Button onPress={() => router.push(routes.twoFactor.verify)}>
                                 Continue
                             </Button>
                             <TextLink
                                 label="Can’t scan? Enter setup key"
-                                onPress={() =>
-                                    router.replace(routes.twoFactor.key)
-                                }
+                                onPress={() => router.replace(routes.twoFactor.key)}
                             />
                         </>
                     }
@@ -49,8 +43,7 @@ export function TwoFactorQr() {
                     />
                     <QrCode value={otpauthUri} />
                     <Text className="text-caption text-text-muted text-center">
-                        Keep this screen private. Anyone who scans it can make
-                        your codes.
+                        Keep this screen private. Anyone who scans it can make your codes.
                     </Text>
                 </StepScreen>
             )}

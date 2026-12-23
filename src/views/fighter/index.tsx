@@ -14,21 +14,15 @@ export function FighterPage({ slug }: { slug: string }) {
     });
 
     if (data) {
-        return (
-            <FighterScreen details={data.fighterDetails} refetch={refetch} />
-        );
+        return <FighterScreen details={data.fighterDetails} refetch={refetch} />;
     }
 
-    if (error && isNotFoundError(error)) return <NotFoundView />;
+    if (error && isNotFoundError(error)) {
+        return <NotFoundView />;
+    }
 
     if (error || fetchStatus === 'paused') {
-        return (
-            <FighterUnavailable
-                offline={!error}
-                error={error}
-                onRetry={() => void refetch()}
-            />
-        );
+        return <FighterUnavailable offline={!error} error={error} onRetry={() => void refetch()} />;
     }
 
     return <FighterSkeleton />;

@@ -9,7 +9,9 @@ import { Text } from '@/shared/ui/text';
 import { pickResultBanner } from '../lib/pick-result-banner';
 import { ResultBanner } from './result-banner';
 
-type PickResultRowProps = { pick: PenaltyNightPick & SettledPick };
+interface PickResultRowProps {
+    pick: PenaltyNightPick & SettledPick;
+}
 
 export function PickResultRow({ pick }: PickResultRowProps) {
     const banner = pickResultBanner(pick);
@@ -25,9 +27,7 @@ export function PickResultRow({ pick }: PickResultRowProps) {
                     <AvatarFallback>{pick.initials}</AvatarFallback>
                 </Avatar>
                 <View className="flex-1 gap-0.5">
-                    <Text className="text-body text-ink font-semibold">
-                        {pick.bout}
-                    </Text>
+                    <Text className="text-body text-ink font-semibold">{pick.bout}</Text>
                     <Text className="text-caption text-text-muted">
                         {`Your pick: ${pick.pick}`}
                     </Text>

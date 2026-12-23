@@ -16,14 +16,12 @@ const MARK_HEIGHT = 22;
 export function WrappedProfileRow() {
     const story = useWrapped();
 
-    if (!story) return null;
+    if (!story) {
+        return null;
+    }
 
     return (
-        <Link
-            href={routes.wrapped.slide(1)}
-            asChild
-            onPress={() => track('wrapped_opened', {})}
-        >
+        <Link href={routes.wrapped.slide(1)} asChild onPress={() => track('wrapped_opened', {})}>
             <Pressable
                 role="link"
                 className="border-border bg-card mx-4 mt-3.5 flex-row items-center gap-3 rounded-xl border p-3.5 active:opacity-70"

@@ -9,12 +9,12 @@ import { buildRoundCards } from '../lib/build-round-cards';
 import { FinalCard } from './final-card';
 import { RoundCard } from './round-card';
 
-type FansVsJudgesOverviewProps = {
+interface FansVsJudgesOverviewProps {
     data: FansVsJudges;
     userRounds: readonly CardRound[];
     userTotal: RoundScore | null;
     fighterNames: readonly [string, string];
-};
+}
 
 export function FansVsJudgesOverview({
     data,
@@ -24,11 +24,9 @@ export function FansVsJudgesOverview({
 }: FansVsJudgesOverviewProps) {
     return (
         <View aria-label="Who gave each round to whom" className="gap-2.5">
-            {buildRoundCards(data.rounds, data.swingRound, userRounds).map(
-                card => (
-                    <RoundCard key={card.round} {...card} />
-                ),
-            )}
+            {buildRoundCards(data.rounds, data.swingRound, userRounds).map(card => (
+                <RoundCard key={card.round} {...card} />
+            ))}
             <FinalCard {...buildFinalCard({ data, userTotal, fighterNames })} />
         </View>
     );

@@ -24,11 +24,7 @@ export function entranceStyle(kind: EntranceKind, t: number, delay: number) {
                 opacity: progress,
                 transform: [
                     {
-                        translateY: interpolate(
-                            progress,
-                            [0, 1],
-                            [RISE_FROM_Y, 0],
-                        ),
+                        translateY: interpolate(progress, [0, 1], [RISE_FROM_Y, 0]),
                     },
                 ],
             };
@@ -37,11 +33,7 @@ export function entranceStyle(kind: EntranceKind, t: number, delay: number) {
                 opacity: progress,
                 transform: [
                     {
-                        scale: interpolate(
-                            progress,
-                            [0, 1],
-                            [POP_FROM_SCALE, 1],
-                        ),
+                        scale: interpolate(progress, [0, 1], [POP_FROM_SCALE, 1]),
                     },
                 ],
             };

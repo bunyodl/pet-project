@@ -8,10 +8,7 @@ import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
-import {
-    isEmailIdentifier,
-    type SignInFormData,
-} from '../schemas/sign-in-form.schema';
+import { isEmailIdentifier, type SignInFormData } from '../schemas/sign-in-form.schema';
 
 const SIGN_IN_FAILED_MESSAGE = 'Failed to sign in. Please try again.';
 const WRONG_CREDENTIALS_MESSAGE =

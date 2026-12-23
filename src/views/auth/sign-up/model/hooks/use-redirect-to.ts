@@ -9,7 +9,5 @@ export function useRedirectTo(): string {
     }>();
     const value = params[AUTH_REDIRECT_QUERY_PARAM];
 
-    return getSafeRedirectPath(
-        (Array.isArray(value) ? value[0] : value) ?? null,
-    );
+    return getSafeRedirectPath((Array.isArray(value) ? value[0] : value) ?? null);
 }

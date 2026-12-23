@@ -1,7 +1,4 @@
-import {
-    useGetFightPredictionStats,
-    useGetUserEventPredictions,
-} from '@/entities/prediction';
+import { useGetFightPredictionStats, useGetUserEventPredictions } from '@/entities/prediction';
 
 import { routes } from '@/shared/config/routes';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
@@ -35,10 +32,7 @@ export function PredictSheetContent({
     const { data: stats } = useGetFightPredictionStats(fight.id, true);
     const userPicksQuery = useGetUserEventPredictions(event.slug);
     const picks = userPicksQuery.data?.predictions ?? [];
-    const picksSettled =
-        user !== undefined &&
-        !userPicksQuery.isLoading &&
-        !userPicksQuery.isError;
+    const picksSettled = user !== undefined && !userPicksQuery.isLoading && !userPicksQuery.isError;
     const saved = picks.find(({ fightId }) => fightId === fight.id);
     const flow = useSheetStep({
         event,
@@ -56,10 +50,7 @@ export function PredictSheetContent({
         const next = findNextBout({
             bouts,
             currentFightId: fight.id,
-            pickedFightIds: new Set([
-                fight.id,
-                ...picks.map(({ fightId }) => fightId),
-            ]),
+            pickedFightIds: new Set([fight.id, ...picks.map(({ fightId }) => fightId)]),
         });
         return (
             <PickDoneStep
@@ -107,9 +98,7 @@ export function PredictSheetContent({
             now={now}
             settings={settings}
             initialChoice={
-                pending
-                    ? { winnerId: pending.winnerId, method: pending.method }
-                    : undefined
+                pending ? { winnerId: pending.winnerId, method: pending.method } : undefined
             }
             sendingPick={flow.sending}
             onPickReady={flow.onPickReady}

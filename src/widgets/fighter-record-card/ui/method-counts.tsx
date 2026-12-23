@@ -9,12 +9,8 @@ export function MethodCounts({ methods }: { methods: MethodCount[] }) {
         <View className="flex-row gap-2">
             {methods.map(method => (
                 <View key={method.key} className="flex-1 gap-0.5">
-                    <Text className="text-section text-ink font-bold">
-                        {method.count}
-                    </Text>
-                    <Text className="text-caption text-text-muted">
-                        {method.label}
-                    </Text>
+                    <Text className="text-section text-ink font-bold">{method.count}</Text>
+                    <Text className="text-caption text-text-muted">{method.label}</Text>
                 </View>
             ))}
         </View>

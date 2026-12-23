@@ -8,16 +8,20 @@ import { FightError } from './fight-error';
 import { FightLoaded } from './fight-loaded';
 import { FightSkeleton } from './fight-skeleton';
 
-type FightScreenProps = {
+interface FightScreenProps {
     fightId: number;
-};
+}
 
 export function FightScreen({ fightId }: FightScreenProps) {
     const { data, error, fetchStatus, refetch } = useGetEventFight(fightId);
 
-    if (!Number.isInteger(fightId)) return <NotFoundView />;
+    if (!Number.isInteger(fightId)) {
+        return <NotFoundView />;
+    }
 
-    if (data) return <FightLoaded fight={data.fight} refetchFight={refetch} />;
+    if (data) {
+        return <FightLoaded fight={data.fight} refetchFight={refetch} />;
+    }
 
     if (error) {
         return isNotFoundError(error) ? (

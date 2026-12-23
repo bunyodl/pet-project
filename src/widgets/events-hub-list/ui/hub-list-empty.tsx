@@ -7,21 +7,20 @@ import { EmptyState } from '@/shared/ui/empty-state';
 import { HubOfflineState } from './hub-offline-state';
 import { HubSkeleton } from './hub-skeleton';
 
-type HubListEmptyProps = {
+interface HubListEmptyProps {
     isLoading: boolean;
     failed: boolean;
     online: boolean;
     onRetry: () => void;
-};
+}
 
-export function HubListEmpty({
-    isLoading,
-    failed,
-    online,
-    onRetry,
-}: HubListEmptyProps) {
-    if (isLoading) return <HubSkeleton />;
-    if (!online) return <HubOfflineState onRetry={onRetry} />;
+export function HubListEmpty({ isLoading, failed, online, onRetry }: HubListEmptyProps) {
+    if (isLoading) {
+        return <HubSkeleton />;
+    }
+    if (!online) {
+        return <HubOfflineState onRetry={onRetry} />;
+    }
     if (failed) {
         return (
             <Banner
@@ -30,12 +29,7 @@ export function HubListEmpty({
                 title="Couldn't load events"
                 message="Check your connection and try again."
                 action={
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        shape="pill"
-                        onPress={onRetry}
-                    >
+                    <Button variant="outline" size="sm" shape="pill" onPress={onRetry}>
                         Retry
                     </Button>
                 }

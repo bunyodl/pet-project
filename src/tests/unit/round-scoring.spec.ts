@@ -39,11 +39,7 @@ describe('round scoring', () => {
 
         expect(total).toEqual({ left: 29, right: 27 });
         expect(winnerOf(total)).toBe('left');
-        expect(
-            winnerOf(
-                cardTotal([roundScore('left', 1), roundScore('right', 1)]),
-            ),
-        ).toBe('even');
+        expect(winnerOf(cardTotal([roundScore('left', 1), roundScore('right', 1)]))).toBe('even');
     });
 
     it('maps grappling to one verdict and an unknown discipline to none', () => {
@@ -60,15 +56,10 @@ describe('round scoring', () => {
         };
         const entry = savedRound(2);
 
-        expect(setRoundScore([savedRound(1)], entry, inBreak)).toEqual([
-            savedRound(1),
-            entry,
-        ]);
-        expect(() =>
-            setRoundScore([entry], entry, { ...inBreak, now: BREAK_END }),
-        ).toThrow('Round 2 is locked.');
-        expect(() => setRoundScore([], savedRound(1), inBreak)).toThrow(
-            'Round 1 is locked.',
+        expect(setRoundScore([savedRound(1)], entry, inBreak)).toEqual([savedRound(1), entry]);
+        expect(() => setRoundScore([entry], entry, { ...inBreak, now: BREAK_END })).toThrow(
+            'Round 2 is locked.',
         );
+        expect(() => setRoundScore([], savedRound(1), inBreak)).toThrow('Round 1 is locked.');
     });
 });

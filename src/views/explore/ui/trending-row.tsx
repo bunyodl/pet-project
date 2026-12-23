@@ -14,11 +14,7 @@ export function TrendingRow({ text }: { text: string }) {
                 role="link"
                 className="border-divider min-h-13 flex-row items-center gap-3.5 border-b active:opacity-70"
             >
-                <Icon
-                    as={TrendingUp}
-                    aria-hidden
-                    className="text-text-muted size-4.5"
-                />
+                <Icon as={TrendingUp} aria-hidden className="text-text-muted size-4.5" />
                 <Text className="text-body flex-1">{text}</Text>
             </Pressable>
         </Link>

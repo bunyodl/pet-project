@@ -5,18 +5,20 @@ import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { EVENT_TABS, type EventTab } from '../config/event-tabs';
 import { isEventTab } from '../lib/is-event-tab';
 
-type EventTabsProps = {
+interface EventTabsProps {
     tab: EventTab;
     onTabChange: (tab: EventTab) => void;
     panels: Record<EventTab, ReactNode>;
-};
+}
 
 export function EventTabs({ tab, onTabChange, panels }: EventTabsProps) {
     return (
         <Tabs
             value={tab}
             onValueChange={value => {
-                if (isEventTab(value)) onTabChange(value);
+                if (isEventTab(value)) {
+                    onTabChange(value);
+                }
             }}
             className="mt-6 gap-0"
         >

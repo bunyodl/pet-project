@@ -11,10 +11,7 @@ import { renderHookWithProviders } from '@/tests/mocks/render-with-providers';
 const PASSWORD = 'made-up-password';
 const FALLBACK = 'Failed to sign in. Please try again.';
 const SUCCESS = jsonFixture('user/auth-sign-in-email/success');
-const INVALID = jsonFixture(
-    'user/auth-sign-in-email/error-invalid-credentials',
-    401,
-);
+const INVALID = jsonFixture('user/auth-sign-in-email/error-invalid-credentials', 401);
 
 const clients: QueryClient[] = [];
 
@@ -31,7 +28,9 @@ async function signIn(identifier: string, api = mockApi()) {
 describe('useSignInMutation', () => {
     // Open mutation timers keep Jest from exiting.
     afterEach(() => {
-        for (const client of clients.splice(0)) client.clear();
+        for (const client of clients.splice(0)) {
+            client.clear();
+        }
     });
 
     it('posts an e-mail identifier to the e-mail route', async () => {
@@ -79,9 +78,7 @@ describe('useSignInMutation', () => {
 
         expect(queryClient.getQueryData(userQueryKeys.me())).toBe(user);
         expect(user).not.toHaveProperty('token');
-        expect(
-            queryClient.getQueryData(['prediction', 'profile', 'me']),
-        ).toBeUndefined();
+        expect(queryClient.getQueryData(['prediction', 'profile', 'me'])).toBeUndefined();
         expect(queryClient.getQueryData(['event', 'x'])).toEqual({
             keep: true,
         });
@@ -126,11 +123,7 @@ describe('useSignInMutation', () => {
     });
 
     it('shows the fallback when the request gets no answer', async () => {
-        const api = mockApi().on(
-            'POST',
-            '/auth/sign-in/email',
-            'network-error',
-        );
+        const api = mockApi().on('POST', '/auth/sign-in/email', 'network-error');
         const { run } = await signIn('ace@example.com', api);
 
         await act(async () => {

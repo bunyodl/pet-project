@@ -16,16 +16,7 @@ export const normaliseLineEndings = text => text.replace(/\r\n?/g, '\n');
 
 /** @param {any} spec */
 export function countSpec(spec) {
-    const methods = [
-        'get',
-        'put',
-        'post',
-        'delete',
-        'options',
-        'head',
-        'patch',
-        'trace',
-    ];
+    const methods = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
     const operations = Object.values(spec.paths ?? {}).reduce(
         (sum, item) => sum + methods.filter(method => item?.[method]).length,
         0,

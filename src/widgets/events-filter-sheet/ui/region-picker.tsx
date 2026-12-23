@@ -4,15 +4,12 @@ import { useGetRegions } from '@/entities/region';
 
 import { OptionCard, OptionCardGroup } from '@/shared/ui/option-card';
 
-import {
-    ANY_REGION,
-    REGION_LIST_MAX_HEIGHT,
-} from '../config/filter-sheet-config';
+import { ANY_REGION, REGION_LIST_MAX_HEIGHT } from '../config/filter-sheet-config';
 
-type RegionPickerProps = {
+interface RegionPickerProps {
     value: number | null;
     onSelect: (regionId: number | null) => void;
-};
+}
 
 export function RegionPicker({ value, onSelect }: RegionPickerProps) {
     const { data } = useGetRegions();

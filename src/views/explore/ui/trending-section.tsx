@@ -13,8 +13,12 @@ export function TrendingSection() {
     const trending = useFeature('trending');
     const { data, isPending } = useTrendingSearches();
 
-    if (!search.enabled || !trending.enabled) return null;
-    if (!isPending && !data?.length) return null;
+    if (!search.enabled || !trending.enabled) {
+        return null;
+    }
+    if (!isPending && !data?.length) {
+        return null;
+    }
 
     return (
         <View className="px-4 pt-8">

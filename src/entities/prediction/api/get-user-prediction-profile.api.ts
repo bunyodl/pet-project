@@ -5,9 +5,10 @@ import type { APIResponse } from '@/shared/types/api-response';
 import type { GetUserPredictionProfileResponse } from './contracts/get-user-prediction-profile.contract';
 
 export async function getUserPredictionProfile() {
-    const response = await authenticatedApiClient<
-        APIResponse<GetUserPredictionProfileResponse>
-    >('/predictions/me/profile', { method: 'GET' });
+    const response = await authenticatedApiClient<APIResponse<GetUserPredictionProfileResponse>>(
+        '/predictions/me/profile',
+        { method: 'GET' },
+    );
 
     return unwrap(response, 'Failed to load prediction profile');
 }

@@ -1,9 +1,6 @@
 import { View } from 'react-native';
 
-import {
-    PREDICTION_TIER_CONFIG,
-    type PredictionTier,
-} from '@/entities/prediction';
+import { PREDICTION_TIER_CONFIG, type PredictionTier } from '@/entities/prediction';
 
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
@@ -14,10 +11,10 @@ import {
     PATH_MEDAL_HEIGHT,
 } from '../config/my-predictions-header-config';
 
-type PathMedalProps = {
+interface PathMedalProps {
     tier: PredictionTier;
     place: 'past' | 'current' | 'future';
-};
+}
 
 export function PathMedal({ tier, place }: PathMedalProps) {
     const Medal = PREDICTION_TIER_CONFIG[tier].Icon;
@@ -36,21 +33,13 @@ export function PathMedal({ tier, place }: PathMedalProps) {
                         : undefined
                 }
             >
-                <Medal
-                    height={
-                        current
-                            ? PATH_MEDAL_HEIGHT.current
-                            : PATH_MEDAL_HEIGHT.other
-                    }
-                />
+                <Medal height={current ? PATH_MEDAL_HEIGHT.current : PATH_MEDAL_HEIGHT.other} />
             </View>
             <Text
                 numberOfLines={2}
                 className={cn(
                     'text-center text-[10px] leading-[1.2]',
-                    current
-                        ? 'text-ink font-bold'
-                        : 'text-text-muted font-medium',
+                    current ? 'text-ink font-bold' : 'text-text-muted font-medium',
                 )}
             >
                 {tier}

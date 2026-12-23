@@ -10,8 +10,7 @@ export const signInFormSchema = z.object({
         .trim()
         .min(1, 'E-mail or username is required')
         .refine(
-            value =>
-                !isEmailIdentifier(value) || z.email().safeParse(value).success,
+            value => !isEmailIdentifier(value) || z.email().safeParse(value).success,
             'Please enter your email address using the format name@example.com',
         ),
     password: z.string().min(1, 'Password is required'),

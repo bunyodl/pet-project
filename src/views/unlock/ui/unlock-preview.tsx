@@ -17,11 +17,5 @@ export function UnlockPreview({ kind }: { kind: string | undefined }) {
         PREVIEW_TOP_PERCENT,
     );
 
-    return (
-        <UnlockScreen
-            content={content}
-            showShare
-            onContinue={() => router.back()}
-        />
-    );
+    return <UnlockScreen content={content} showShare onContinue={() => router.back()} />;
 }

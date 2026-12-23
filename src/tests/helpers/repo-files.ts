@@ -16,16 +16,16 @@ const skippedFolders = [
 ];
 
 function walkRepo(dir: string, extensions: string[]): string[] {
-    return fs
-        .readdirSync(path.join(repoRoot, dir), { withFileTypes: true })
-        .flatMap(entry => {
-            const rel = dir ? `${dir}/${entry.name}` : entry.name;
-            if (skippedFolders.includes(rel)) return [];
-            if (entry.isDirectory()) return walkRepo(rel, extensions);
-            return extensions.some(extension => rel.endsWith(extension))
-                ? [rel]
-                : [];
-        });
+    return fs.readdirSync(path.join(repoRoot, dir), { withFileTypes: true }).flatMap(entry => {
+        const rel = dir ? `${dir}/${entry.name}` : entry.name;
+        if (skippedFolders.includes(rel)) {
+            return [];
+        }
+        if (entry.isDirectory()) {
+            return walkRepo(rel, extensions);
+        }
+        return extensions.some(extension => rel.endsWith(extension)) ? [rel] : [];
+    });
 }
 
 function installedSkillFolders(): string[] {
@@ -44,9 +44,7 @@ function installedSkillFolders(): string[] {
 
 export function ownMarkdownFiles(): string[] {
     const installed = installedSkillFolders();
-    return walkRepo('', ['.md']).filter(
-        file => !installed.some(folder => file.startsWith(folder)),
-    );
+    return walkRepo('', ['.md']).filter(file => !installed.some(folder => file.startsWith(folder)));
 }
 
 export function workflowFiles(): string[] {

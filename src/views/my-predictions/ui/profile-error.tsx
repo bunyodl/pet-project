@@ -4,10 +4,10 @@ import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 
-type ProfileErrorProps = {
+interface ProfileErrorProps {
     offline: boolean;
     onRetry: () => void;
-};
+}
 
 export function ProfileError({ offline, onRetry }: ProfileErrorProps) {
     return (
@@ -21,12 +21,7 @@ export function ProfileError({ offline, onRetry }: ProfileErrorProps) {
                         : 'Something went wrong on our side. Please try again in a moment.'
                 }
                 action={
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        shape="pill"
-                        onPress={onRetry}
-                    >
+                    <Button variant="outline" size="sm" shape="pill" onPress={onRetry}>
                         Retry
                     </Button>
                 }

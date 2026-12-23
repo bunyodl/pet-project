@@ -11,12 +11,12 @@ import { RankingsError } from './rankings-error';
 import { RankingsSkeleton } from './rankings-skeleton';
 import { SourceLink } from './source-link';
 
-type RankingsContentProps = {
+interface RankingsContentProps {
     ranking: WeightClassRanking | undefined;
     isError: boolean;
     onRetry: () => void;
     refreshControl: ReactElement<RefreshControlProps>;
-};
+}
 
 export function RankingsContent({
     ranking,
@@ -24,8 +24,12 @@ export function RankingsContent({
     onRetry,
     refreshControl,
 }: RankingsContentProps) {
-    if (isError) return <RankingsError onRetry={onRetry} />;
-    if (!ranking) return <RankingsSkeleton />;
+    if (isError) {
+        return <RankingsError onRetry={onRetry} />;
+    }
+    if (!ranking) {
+        return <RankingsSkeleton />;
+    }
 
     if (ranking.fighters.length === 0) {
         return (
@@ -39,25 +43,16 @@ export function RankingsContent({
     }
 
     return (
-        <ScrollView
-            contentContainerClassName="pb-6"
-            refreshControl={refreshControl}
-        >
+        <ScrollView contentContainerClassName="pb-6" refreshControl={refreshControl}>
             {ranking.champion ? (
-                <ChampionCard
-                    champion={ranking.champion}
-                    weightClass={ranking.weightClass}
-                />
+                <ChampionCard champion={ranking.champion} weightClass={ranking.weightClass} />
             ) : null}
             <View role="list" className="mx-4 mt-4">
                 {ranking.fighters.map(fighter => (
                     <RankingRow key={fighter.slug} fighter={fighter} />
                 ))}
             </View>
-            <SourceLink
-                organization={ranking.organization}
-                url={ranking.sourceUrl}
-            />
+            <SourceLink organization={ranking.organization} url={ranking.sourceUrl} />
         </ScrollView>
     );
 }

@@ -61,9 +61,7 @@ export function ScorecardAfter({
                     decision={result?.decision ?? null}
                 />
             ) : (
-                <Button onPress={() => onScoreRound(1)}>
-                    Score This Fight
-                </Button>
+                <Button onPress={() => onScoreRound(1)}>Score This Fight</Button>
             )}
             <ScoreFightSheet
                 open={forThisFight && target.isOpen}
