@@ -1,7 +1,8 @@
 import type { LocalAuthenticationOptions } from 'expo-local-authentication';
 
+import { NATIVE_MODULE_MISSING } from '@/features/face-id-lock/config/face-id-lock';
 import { toLockFailure } from '@/features/face-id-lock/lib/to-lock-failure';
-import type { LockFailure } from '@/features/face-id-lock/types/lock-failure.type';
+import type { AuthFailure } from '@/features/face-id-lock/types/lock-failure.type';
 
 import { reportError } from '@/shared/lib/error-reporter';
 
@@ -15,9 +16,9 @@ export function isSystemPromptOpen(): boolean {
 
 export async function authenticate(
     options: LocalAuthenticationOptions,
-): Promise<LockFailure | null> {
+): Promise<AuthFailure | null> {
     if (!localAuthentication) {
-        return 'unavailable';
+        return toLockFailure(NATIVE_MODULE_MISSING);
     }
     systemPromptOpen = true;
     try {
@@ -25,7 +26,7 @@ export async function authenticate(
         return result.success ? null : toLockFailure(result.error);
     } catch (error) {
         reportError(error);
-        return 'error';
+        return { failure: 'error', code: error instanceof Error ? error.message : String(error) };
     } finally {
         systemPromptOpen = false;
     }

@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { authenticateAsync } from 'expo-local-authentication';
+import { authenticateAsync, type LocalAuthenticationError } from 'expo-local-authentication';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import { FaceIdLock } from '@/features/face-id-lock';
+import { toSwitchFailureCopy } from '@/features/face-id-lock/lib/to-switch-failure-copy';
 import { setFaceIdLockEnabled, unlockFaceIdLock } from '@/features/face-id-lock/model/lock-store';
 
 type LockStore = typeof import('@/features/face-id-lock/model/lock-store') &
@@ -16,6 +17,14 @@ interface ColdStart {
 }
 
 const LOCKED = 'Greyball is locked';
+const OLD_BUILD = "This build of Greyball can't use Face ID yet. Install the latest build.";
+const IOS_OPTION_KEYS = ['disableDeviceFallback', 'fallbackLabel', 'promptMessage'];
+const SWITCH_MESSAGES: Array<[LocalAuthenticationError, string]> = [
+    ['not_enrolled', 'Set up Face ID in iPhone Settings first'],
+    ['passcode_not_set', 'Turn on a passcode in iPhone Settings first'],
+    ['missing_usage_description' as LocalAuthenticationError, OLD_BUILD],
+    ['not_available', 'Not available to Greyball on this phone. Check your phone Settings.'],
+];
 let now = 0;
 let changeApp: (status: AppStateStatus) => void = () => {};
 
@@ -125,7 +134,27 @@ describe('Face ID lock', () => {
         expect(authenticateAsync).toHaveBeenLastCalledWith(
             expect.objectContaining({ disableDeviceFallback: true }),
         );
-        expect(failure).toBe('unavailable');
+        expect(failure).toEqual({ failure: 'unavailable', code: 'not_available' });
+    });
+
+    it('turns on with only the options iOS reads', async () => {
+        await setFaceIdLockEnabled(false);
+
+        await setFaceIdLockEnabled(true);
+
+        const [options] = jest.mocked(authenticateAsync).mock.lastCall ?? [];
+        expect(Object.keys(options ?? {}).sort()).toEqual(IOS_OPTION_KEYS);
+        expect(options).toMatchObject({ disableDeviceFallback: true, fallbackLabel: '' });
+    });
+
+    it.each(SWITCH_MESSAGES)('shows its own message for %s', async (code, message) => {
+        await setFaceIdLockEnabled(false);
+        jest.mocked(authenticateAsync).mockResolvedValueOnce({ success: false, error: code });
+
+        const result = await setFaceIdLockEnabled(true);
+
+        expect(result?.code).toBe(code);
+        expect(result && toSwitchFailureCopy(result.failure, 'faceId')).toBe(message);
     });
 });
 
@@ -167,7 +196,10 @@ describe('Face ID lock on a cold start', () => {
             locked: false,
             covered: false,
         });
-        expect(await cold.store.setFaceIdLockEnabled(true)).toBe('unavailable');
+        expect(await cold.store.setFaceIdLockEnabled(true)).toEqual({
+            failure: 'old-build',
+            code: 'native_module_missing',
+        });
         expect(cold.authenticate).not.toHaveBeenCalled();
     });
 });
