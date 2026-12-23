@@ -7,6 +7,8 @@ import {
     type UserAgentPattern,
 } from '@/features/security-settings/config/user-agent-patterns';
 
+import { NEUTRAL_USER_AGENT } from '@/shared/config/user-agent';
+
 function match(userAgent: string, patterns: UserAgentPattern[]): string | undefined {
     return patterns.find(([pattern]) => pattern.test(userAgent))?.[1];
 }
@@ -14,6 +16,9 @@ function match(userAgent: string, patterns: UserAgentPattern[]): string | undefi
 export function describeUserAgent(userAgent: string | null): string {
     if (!userAgent) {
         return UNKNOWN_DEVICE;
+    }
+    if (userAgent === NEUTRAL_USER_AGENT) {
+        return APP_NAME;
     }
     const appSystem = match(userAgent, APP_PATTERNS);
     if (appSystem) {

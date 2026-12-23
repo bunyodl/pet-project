@@ -3,8 +3,10 @@ import { act, waitFor } from '@testing-library/react-native';
 
 import { useRevokeSession, useSessions } from '@/features/security-settings';
 import type { SessionList } from '@/features/security-settings/api/contracts/security.contract';
+import { describeUserAgent } from '@/features/security-settings/lib/describe-user-agent';
 import { securityQueryKeys } from '@/features/security-settings/model/query-keys';
 
+import { NEUTRAL_USER_AGENT } from '@/shared/config/user-agent';
 import { shouldPersistQuery } from '@/shared/lib/offline/query-persistence';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
@@ -76,5 +78,9 @@ describe('security sessions', () => {
 
         await waitFor(() => expect(result.current.isError).toBe(true));
         expect(result.current.data).toBeUndefined();
+    });
+
+    it("names a session from the app's neutral User-Agent as the Greyball app", () => {
+        expect(describeUserAgent(NEUTRAL_USER_AGENT)).toBe('Greyball app');
     });
 });
