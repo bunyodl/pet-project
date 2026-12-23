@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { View } from 'react-native';
 
 import type { RoundScoringPhase } from '@/shared/api/mock/round-scoring/round-scoring';
@@ -33,27 +33,32 @@ export function RoundStatsSlot({
     }
     const stats = data.rounds.find(entry => entry.round === round);
 
+    let body: ReactNode;
+    if (stats === undefined) {
+        body = (
+            <Text className="text-caption text-text-muted py-1">
+                Stats for this round aren’t in yet. You can still score it from what you saw.
+            </Text>
+        );
+    } else if (scoreBlind && !shown) {
+        body = <RoundStatsHidden round={round} onShow={() => setShown(true)} />;
+    } else {
+        body = buildStatRows(stats, SHEET_STAT_KEYS).map(row => (
+            <StatSplit
+                key={row.key}
+                label={row.label}
+                left={row.left}
+                right={row.right}
+                leftText={row.leftText}
+                rightText={row.rightText}
+                className="py-1"
+            />
+        ));
+    }
+
     return (
         <View className="bg-surface-subtle border-divider gap-1 rounded-lg border px-3.5 py-2.5">
-            {stats === undefined ? (
-                <Text className="text-caption text-text-muted py-1">
-                    Stats for this round aren’t in yet. You can still score it from what you saw.
-                </Text>
-            ) : scoreBlind && !shown ? (
-                <RoundStatsHidden round={round} onShow={() => setShown(true)} />
-            ) : (
-                buildStatRows(stats, SHEET_STAT_KEYS).map(row => (
-                    <StatSplit
-                        key={row.key}
-                        label={row.label}
-                        left={row.left}
-                        right={row.right}
-                        leftText={row.leftText}
-                        rightText={row.rightText}
-                        className="py-1"
-                    />
-                ))
-            )}
+            {body}
         </View>
     );
 }

@@ -10,6 +10,13 @@ import { useFeedItems } from './use-feed-items';
 
 const TIME_LABEL_STEP_MS = 60_000;
 
+function feedStatus(hasData: boolean, isError: boolean): 'ready' | 'error' | 'loading' {
+    if (hasData) {
+        return 'ready';
+    }
+    return isError ? 'error' : 'loading';
+}
+
 export function useNotificationsFeed() {
     const router = useRouter();
     const queryClient = useQueryClient();
@@ -24,7 +31,7 @@ export function useNotificationsFeed() {
 
     return {
         groups: groupNotifications(items, now),
-        status: hasData ? 'ready' : query.isError ? 'error' : 'loading',
+        status: feedStatus(hasData, query.isError),
         hasUnread: items.some(item => item.unread),
         open,
         markAllRead: () => markRead(items.map(item => item.id)),

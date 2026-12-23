@@ -1,5 +1,5 @@
 import { authPost } from '@/shared/lib/session/auth-request';
-import type { SessionUser } from '@/shared/lib/session/auth-types';
+import type { AuthResult, SessionUser } from '@/shared/lib/session/auth-types';
 import { withoutToken } from '@/shared/lib/session/without-token';
 
 interface GoogleSignInData {
@@ -15,16 +15,23 @@ interface GoogleLinkData {
     url?: string;
 }
 
-function googleIdTokenBody(idToken: string) {
+interface GoogleIdTokenBody {
+    provider: 'google';
+    idToken: { token: string };
+}
+
+function googleIdTokenBody(idToken: string): GoogleIdTokenBody {
     return { provider: 'google', idToken: { token: idToken } };
 }
 
-export async function signInWithGoogleIdToken(idToken: string) {
+export async function signInWithGoogleIdToken(
+    idToken: string,
+): Promise<AuthResult<Omit<GoogleSignInData, 'token'>>> {
     return withoutToken(
         await authPost<GoogleSignInData>('/sign-in/social', googleIdTokenBody(idToken)),
     );
 }
 
-export function linkGoogleIdToken(idToken: string) {
+export function linkGoogleIdToken(idToken: string): Promise<AuthResult<GoogleLinkData>> {
     return authPost<GoogleLinkData>('/link-social', googleIdTokenBody(idToken));
 }

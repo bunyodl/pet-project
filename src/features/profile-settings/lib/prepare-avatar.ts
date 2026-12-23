@@ -21,9 +21,15 @@ interface PickedAsset {
     width: number;
 }
 
+function base64Padding(base64: string): number {
+    if (base64.endsWith('==')) {
+        return 2;
+    }
+    return base64.endsWith('=') ? 1 : 0;
+}
+
 export function getBase64ByteLength(base64: string): number {
-    const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
-    return (base64.length * 3) / 4 - padding;
+    return (base64.length * 3) / 4 - base64Padding(base64);
 }
 
 async function exportPng(asset: PickedAsset) {

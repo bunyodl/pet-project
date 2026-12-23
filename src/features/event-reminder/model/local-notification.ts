@@ -22,6 +22,20 @@ export async function scheduleLocalNotification({
     });
 }
 
+export async function tryScheduleLocalNotification(
+    notification: LocalNotification,
+): Promise<string | null> {
+    try {
+        if (notification.fireAt <= Date.now()) {
+            throw new Error('Reminder time passed');
+        }
+        return await scheduleLocalNotification(notification);
+    } catch (error) {
+        reportError(error);
+        return null;
+    }
+}
+
 export async function cancelLocalNotification(id: string | null): Promise<void> {
     if (id === null) {
         return;
