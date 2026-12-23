@@ -1,8 +1,8 @@
 import { CARD_SIZES, EXPORT_WIDTH } from '../config/share-card';
-import type { ShareCardKind } from '../types/share-card.type';
+import type { CaptureKind } from '../types/share-card.type';
 
 export function captureSize(
-    kind: ShareCardKind,
+    kind: CaptureKind,
     platform: string,
     pixelRatio: number,
 ): { width: number; height: number } {

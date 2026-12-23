@@ -39,11 +39,7 @@ export function MyPredictionsPicks({ header, refetchHeader }: MyPredictionsPicks
                     </View>
                 }
                 renderItem={({ item }) => (
-                    <PicksListRow
-                        item={item}
-                        tab={picks.tab}
-                        onPredict={fightId => predictSheet.open({ fightId })}
-                    />
+                    <PicksListRow item={item} tab={picks.tab} onPredict={predictSheet.open} />
                 )}
                 ListEmptyComponent={
                     <PicksEmpty tab={picks.tab} status={picks.status} onRetry={picks.retry} />

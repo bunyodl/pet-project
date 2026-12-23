@@ -5,7 +5,7 @@ import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { getUserPredictionProfile } from '../../api/get-user-prediction-profile.api';
 import { predictionQueryKeys } from '../query-keys';
 
-const LOAD_FAILED_MESSAGE = "We couldn't load your profile. Please try again.";
+const LOAD_FAILED_MESSAGE = "We couldn't load your profile. Try again in a moment.";
 
 interface UseGetUserPredictionProfileOptions {
     enabled?: boolean;

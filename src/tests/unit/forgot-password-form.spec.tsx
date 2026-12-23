@@ -31,9 +31,7 @@ describe('ForgotPasswordFlow', () => {
         await fireEvent.changeText(screen.getByLabelText('Email'), 'ace@');
         await fireEvent.press(screen.getByText('Send Reset Link'));
 
-        expect(
-            await screen.findByText('Enter a valid email address, like name@example.com.'),
-        ).toBeTruthy();
+        expect(await screen.findByText('That email doesn’t look right')).toBeTruthy();
         expect(api.calls).toHaveLength(0);
     });
 

@@ -60,7 +60,7 @@ describe('authenticatedApiClient', () => {
 
         await expect(authenticatedApiClient('/predictions')).rejects.toMatchObject({
             status: 401,
-            message: 'Your session has ended. Please sign in again.',
+            message: 'Your session ended. Sign in again to keep going.',
         });
 
         expect(ended).toHaveBeenCalled();
@@ -80,7 +80,7 @@ describe('authenticatedApiClient', () => {
             (error: Error & { status?: number }) => error,
         );
 
-        expect(failure?.message).toBe('Something went wrong. Please try again.');
+        expect(failure?.message).toBe("That didn't go through. Try again in a moment.");
         expect(failure?.status).toBeUndefined();
         expect(reporter).toHaveBeenCalledTimes(1);
         expect(reporter.mock.calls[0]?.[1]).toMatchObject({

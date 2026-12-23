@@ -89,10 +89,12 @@ async function renderSheet({
     now = lockAt - 134 * 60_000,
     underdog = null,
     picks = [],
+    cached = true,
 }: {
     now?: number;
     underdog?: number | null;
     picks?: { predictionId: number; method: string; winnerId: number }[];
+    cached?: boolean;
 } = {}) {
     jest.spyOn(Date, 'now').mockReturnValue(now);
     await setSessionCookie(`${SESSION_COOKIE_NAME}=fake-token.fake-signature`);
@@ -101,6 +103,7 @@ async function renderSheet({
         .on('GET', `/predictions/fights/${FIGHT_ID}/stats`, {
             json: fightStats(underdog),
         })
+        .on('GET', `/events/${SLUG}/details`, { json: eventDetails })
         .on('GET', `/predictions/event/${SLUG}/me`, { json: userPicks(picks) })
         .on('POST', '/predictions', {
             json: jsonFixture('prediction/post-predictions/constructed-created').json,
@@ -110,10 +113,13 @@ async function renderSheet({
             json: jsonFixture('prediction/put-prediction/constructed-updated').json,
         });
     const queryClient = createTestQueryClient();
-    queryClient.setQueryData(eventQueryKeys.detailsBySlug(SLUG), eventDetails.data);
+    if (cached) {
+        queryClient.setQueryData(eventQueryKeys.detailsBySlug(SLUG), eventDetails.data);
+    }
     const view = await renderWithProviders(
         <PredictSheet
             fightId={FIGHT_ID}
+            eventSlug={SLUG}
             onFightChange={jest.fn()}
             onClose={jest.fn()}
             settings={SETTINGS}
@@ -182,6 +188,41 @@ describe('predict sheet', () => {
             predictedMethod: 'Submission',
         });
         expect(api.callsTo('POST', '/predictions')).toHaveLength(0);
+    });
+
+    it('makes the user choose again when the saved method is not one of the three', async () => {
+        const { api } = await renderSheet({
+            picks: [
+                {
+                    predictionId: 5001,
+                    method: 'Disqualification',
+                    winnerId: FAVOURITE_ID,
+                },
+            ],
+        });
+
+        expect(
+            await screen.findByText('Locked In: Whittaker by Disqualification'),
+        ).toBeOnTheScreen();
+        await fireEvent.press(screen.getByRole('button', { name: 'Edit Pick' }));
+        expect(screen.queryByRole('button', { name: /Disqualification/ })).toBeNull();
+        await fireEvent.press(lockInButton('Lock In Whittaker'));
+        expect(api.calls.filter(call => call.method !== 'GET')).toHaveLength(0);
+
+        await fireEvent.press(screen.getByText('Decision'));
+        await fireEvent.press(lockInButton('Lock In Whittaker by Decision'));
+        await waitFor(() => expect(api.callsTo('PUT', '/predictions/5001')).toHaveLength(1));
+        expect(api.callsTo('PUT', '/predictions/5001')[0]?.body).toEqual({
+            predictedWinnerId: FAVOURITE_ID,
+            predictedMethod: 'Decision',
+        });
+    });
+
+    it('loads the event when it is not cached yet', async () => {
+        const { api } = await renderSheet({ cached: false });
+
+        expect(await screen.findByText('Who You Got?')).toBeOnTheScreen();
+        expect(api.callsTo('GET', `/events/${SLUG}/details`)).toHaveLength(1);
     });
 
     it('is read-only from one hour before the start', async () => {

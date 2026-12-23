@@ -12,7 +12,7 @@ interface FighterOptionsProps {
 
 export function FighterOptions({ fight, underdogId, selectedId, onSelect }: FighterOptionsProps) {
     return (
-        <OptionCardGroup aria-label="Who you got" className="gap-2.5">
+        <OptionCardGroup aria-label="Who you got" className="flex-row gap-2.5">
             {[fight.fighter1Card, fight.fighter2Card].map(card => (
                 <FighterOption
                     key={card.id}

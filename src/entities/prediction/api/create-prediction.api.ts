@@ -15,5 +15,5 @@ export async function createPrediction(
         { method: 'POST', body: JSON.stringify(body) },
     );
 
-    return unwrap(response, 'Failed to create prediction');
+    return unwrap(response, "We couldn't save your pick. Try again.");
 }

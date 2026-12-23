@@ -19,5 +19,5 @@ export async function updatePrediction(
         },
     );
 
-    return unwrap(response, 'Failed to update prediction');
+    return unwrap(response, "We couldn't update your pick. Try again.");
 }

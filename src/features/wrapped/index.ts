@@ -18,6 +18,7 @@ export type {
 export type { WrappedSlide } from './types/wrapped-slide.type';
 export type { WrappedStory } from './types/wrapped-story.type';
 export { WrappedGlow } from './ui/wrapped-glow';
+export { WrappedHomeCard } from './ui/wrapped-home-card';
 export { WrappedInviteBody } from './ui/wrapped-invite-body';
 export { WrappedProfileRow } from './ui/wrapped-profile-row';
 export { WrappedShareCard } from './ui/wrapped-share-card';
