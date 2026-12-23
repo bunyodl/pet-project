@@ -13,9 +13,16 @@ interface FightSplitBlockProps {
     split: FightSplit | null;
     status: FightSplitStatus;
     onRetry: () => void;
+    locked: boolean;
 }
 
-export function FightSplitBlock({ fighterNames, split, status, onRetry }: FightSplitBlockProps) {
+export function FightSplitBlock({
+    fighterNames,
+    split,
+    status,
+    onRetry,
+    locked,
+}: FightSplitBlockProps) {
     if (status === 'error') {
         return (
             <Banner
@@ -35,7 +42,7 @@ export function FightSplitBlock({ fighterNames, split, status, onRetry }: FightS
     }
 
     if (!split) {
-        return (
+        return locked ? null : (
             <Text className="text-body-sm text-text-secondary">
                 Be the first to pick this bout.
             </Text>
