@@ -32,7 +32,10 @@ export function useFightingThisWeek(): FightingThisWeekState {
         queries: weekEvents.map(event => ({
             queryKey: eventQueryKeys.detailsBySlug(event.slug),
             queryFn: async () =>
-                unwrap(await fetchEventDetails(event.slug), 'Failed to fetch event details'),
+                unwrap(
+                    await fetchEventDetails(event.slug),
+                    "We couldn't load this event. Try again.",
+                ),
             staleTime: DETAILS_STALE_MS,
         })),
     });

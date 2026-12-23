@@ -19,7 +19,7 @@ async function fetchEventPredictionStats(eventSlug: string, bypassEdgeCache = fa
         bypassEdgeCache,
     });
 
-    return unwrap(response, 'Failed to fetch event prediction stats');
+    return unwrap(response, "We couldn't load the fan picks for this event. Try again.");
 }
 
 export function useGetEventPredictionStats({
