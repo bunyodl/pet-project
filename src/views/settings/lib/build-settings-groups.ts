@@ -3,12 +3,8 @@ import type { Href } from 'expo-router';
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import type { FeatureName } from '@/shared/config/feature-flags/registry';
 import { routes } from '@/shared/config/routes';
+import { ABOUT_URL, PRIVACY_URL, SUPPORT_URL, TERMS_URL } from '@/shared/config/site-links';
 import { openLink } from '@/shared/lib/open-link';
-
-const SUPPORT_URL = 'mailto:support@greyball.com';
-const PRIVACY_URL = 'https://greyball.com/privacy-policy';
-const TERMS_URL = 'https://greyball.com/privacy-policy-and-terms';
-const ABOUT_URL = 'https://greyball.com/about-us';
 
 export interface SettingsRowConfig {
     key: string;
