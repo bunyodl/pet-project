@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -6,19 +5,17 @@ import { ReplacePinList, useAchievementPins } from '@/features/achievement-pins'
 
 import type { AchievementEntry } from '@/shared/api/mock/achievements/achievements';
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
-import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 
 import { pinLabel } from '../lib/pin-label';
+import { AchievementShareAction } from './achievement-share-action';
 
 interface PinActionsProps {
     entry: AchievementEntry;
     entries: AchievementEntry[];
-    onClose: () => void;
 }
 
-export function PinActions({ entry, entries, onClose }: PinActionsProps) {
-    const router = useRouter();
+export function PinActions({ entry, entries }: PinActionsProps) {
     const { pins, isFull, pin, unpin, replace } = useAchievementPins();
     const [replacing, setReplacing] = useState(false);
     const pinned = pins.includes(entry.id);
@@ -57,17 +54,7 @@ export function PinActions({ entry, entries, onClose }: PinActionsProps) {
                 {pinned ? 'Unpin' : 'Pin to Trophy Case'}
             </Button>
             <FeatureGate name="shareCards">
-                <Button
-                    variant="outline"
-                    shape="default"
-                    className="rounded-lg px-4.5"
-                    onPress={() => {
-                        onClose();
-                        router.push(routes.unlock);
-                    }}
-                >
-                    Share
-                </Button>
+                <AchievementShareAction entry={entry} />
             </FeatureGate>
         </View>
     );

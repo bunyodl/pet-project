@@ -14,7 +14,7 @@ export function useGetRegions(): UseQueryResult<GetRegionsResponse> {
         queryFn: async () => {
             const response = await getRegions();
 
-            return unwrap(response, 'Failed to fetch regions');
+            return unwrap(response, "We couldn't load the regions. Try again.");
         },
         staleTime: STALE_TIME_MS,
     });

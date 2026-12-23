@@ -1,7 +1,8 @@
+import { isLiveEvent } from '@/entities/event';
+
 import { useNow } from '@/shared/hooks/use-now';
 
 import { CLOCK_STEP_MS } from '../../config/hub-list-config';
-import { isLiveEvent } from '../../lib/is-live-event';
 import { sortEvents } from '../../lib/sort-events';
 import type { HubFilters } from '../../types/hub-list.type';
 import { useHubEvents } from './use-hub-events';

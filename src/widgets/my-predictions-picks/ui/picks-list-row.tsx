@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { routes } from '@/shared/config/routes';
 
 import type { PicksListItem, PicksTab } from '../types/pick-row.type';
@@ -10,7 +11,7 @@ import { ScorecardRow } from './scorecard-row';
 interface PicksListRowProps {
     item: PicksListItem;
     tab: PicksTab;
-    onPredict: (fightId: number) => void;
+    onPredict: (pick: { fightId: number; eventSlug: string }) => void;
 }
 
 export function PicksListRow({ item, tab, onPredict }: PicksListRowProps) {
@@ -24,8 +25,8 @@ export function PicksListRow({ item, tab, onPredict }: PicksListRowProps) {
                 <PickRow
                     row={item.row}
                     onPress={() =>
-                        tab === 'active'
-                            ? onPredict(item.row.fightId)
+                        tab === 'active' && isFeatureEnabled('predictions')
+                            ? onPredict({ fightId: item.row.fightId, eventSlug: item.eventSlug })
                             : router.push(routes.fight(String(item.row.fightId)))
                     }
                 />

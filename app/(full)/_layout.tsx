@@ -9,11 +9,12 @@ export default function FullLayout() {
 
     return (
         <Stack
-            screenOptions={{
+            screenOptions={({ route }) => ({
                 animation: 'none',
                 headerShown: false,
                 contentStyle: { backgroundColor },
-            }}
+                gestureEnabled: route.name !== 'unlock',
+            })}
         >
             {renderGatedScreens(FULL_GATES)}
         </Stack>

@@ -44,7 +44,7 @@ export function useGetOrganizationEventsInfinite(
                         limit,
                         offset,
                     }),
-                    'Failed to fetch organization events',
+                    "We couldn't load this organization's events. Try again.",
                 );
 
                 return { data: page.events, totalCount: page.eventsCount };

@@ -18,7 +18,7 @@ interface PersonalizeFormProps {
 
 export function PersonalizeForm({ options, initial }: PersonalizeFormProps) {
     const { favourites, toggle } = useFavouritesSelection(initial);
-    const { finish, saving } = useFinishPersonalize();
+    const { finish, saving, fromSettings } = useFinishPersonalize();
 
     return (
         <View className="flex-1">
@@ -43,6 +43,7 @@ export function PersonalizeForm({ options, initial }: PersonalizeFormProps) {
             <ContinueBar
                 favourites={favourites}
                 saving={saving}
+                fromSettings={fromSettings}
                 onContinue={() => finish(favourites)}
             />
         </View>

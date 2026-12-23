@@ -10,5 +10,5 @@ export async function getUserPredictionProfile(): Promise<GetUserPredictionProfi
         { method: 'GET' },
     );
 
-    return unwrap(response, 'Failed to load prediction profile');
+    return unwrap(response, "We couldn't load your prediction profile. Try again.");
 }

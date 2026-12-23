@@ -2,8 +2,11 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import { type EventSummaryResponse, eventQueryKeys, useGetEventsInfinite } from '@/entities/event';
 
+import { useNow } from '@/shared/hooks/use-now';
+
 import { pickUpcomingEvents } from '../../lib/pick-upcoming-events';
 
+const NOW_STEP_MS = 60_000;
 const LIST_PARAMS = { status: 'scheduled', dateAsc: true } as const;
 
 type UpcomingEventsState =
@@ -14,8 +17,9 @@ type UpcomingEventsState =
 
 export function useUpcomingEvents(): UpcomingEventsState {
     const queryClient = useQueryClient();
+    const now = useNow(NOW_STEP_MS);
     const list = useGetEventsInfinite(LIST_PARAMS, { initialPageSize: 10 });
-    const events = pickUpcomingEvents(list.events);
+    const events = pickUpcomingEvents(list.events, now);
 
     const retry = () =>
         queryClient.refetchQueries({

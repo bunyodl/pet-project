@@ -1,4 +1,8 @@
-import type { EventDetailsResponse, EventSummaryResponse } from '@/entities/event';
+import {
+    type EventDetailsResponse,
+    type EventSummaryResponse,
+    getEventStartTime,
+} from '@/entities/event';
 import { getPredictionLockDate } from '@/entities/prediction';
 
 import type { FeaturedEventData } from '../types/featured-event-data.type';
@@ -11,7 +15,7 @@ export function toFeaturedEventData(
     predictionsFeatureOn: boolean,
 ): FeaturedEventData {
     const fightCards = details?.fightCards ?? [];
-    const startsAt = event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
+    const startsAt = getEventStartTime(event);
     const lockAt = getPredictionLockDate(event.startsAt, event.time);
 
     return {
@@ -20,7 +24,7 @@ export function toFeaturedEventData(
         title: getMainEventTitle(fightCards) ?? event.name,
         imageUri: event.posterURI ?? event.bannerURI,
         featured: event.featured,
-        startsAt: Number.isNaN(startsAt) ? null : startsAt,
+        startsAt,
         lockAt: lockAt ? lockAt.getTime() : null,
         ...formatEventWhen(event),
         boutCount: countBouts(fightCards),

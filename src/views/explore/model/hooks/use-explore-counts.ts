@@ -16,7 +16,8 @@ export function useExploreCounts() {
     const queryClient = useQueryClient();
     const fighters = useQuery({
         queryKey: FIGHTER_COUNT_KEY,
-        queryFn: async () => unwrap(await getFighters(COUNT_QUERY), 'Failed to count fighters'),
+        queryFn: async () =>
+            unwrap(await getFighters(COUNT_QUERY), "We couldn't count the fighters. Try again."),
         select: data => data.fightersCount,
         enabled: isFeatureEnabled('fighters'),
         staleTime: COUNT_STALE_TIME_MS,
@@ -24,7 +25,10 @@ export function useExploreCounts() {
     const organizations = useQuery({
         queryKey: ORGANIZATION_COUNT_KEY,
         queryFn: async () =>
-            unwrap(await getOrganizations(COUNT_QUERY), 'Failed to count organizations'),
+            unwrap(
+                await getOrganizations(COUNT_QUERY),
+                "We couldn't count the organizations. Try again.",
+            ),
         select: data => data.organizationsCount,
         enabled: isFeatureEnabled('organizations'),
         staleTime: COUNT_STALE_TIME_MS,

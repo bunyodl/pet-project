@@ -1,6 +1,7 @@
 import type { FilterChipOption } from '@/shared/ui/filter-chips';
 
 export const WEIGHT_CLASSES = [
+    'Strawweight',
     'Flyweight',
     'Bantamweight',
     'Featherweight',

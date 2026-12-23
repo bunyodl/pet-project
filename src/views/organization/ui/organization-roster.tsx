@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import type { OrganizationRosterFighter } from '@/shared/api/mock/organization-roster/organization-roster';
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { routes } from '@/shared/config/routes';
 import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
@@ -14,7 +15,7 @@ interface OrganizationRosterProps {
 }
 
 export function OrganizationRoster({ roster, fightersCount }: OrganizationRosterProps) {
-    if (roster.length === 0) {
+    if (roster.length === 0 || !isFeatureEnabled('fighters')) {
         return null;
     }
 

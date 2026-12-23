@@ -1,7 +1,6 @@
-import type { EventSummaryResponse } from '@/entities/event';
+import { type EventSummaryResponse, getEventStart } from '@/entities/event';
 
 import { TBA_LABEL } from '../config/hub-list-config';
-import { getEventStart } from './event-start';
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;

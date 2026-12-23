@@ -3,20 +3,13 @@ import { View } from 'react-native';
 import { OrgMark } from '@/shared/ui/org-mark';
 import { Text } from '@/shared/ui/text';
 
+import { FIGHTER_OF_THE_YEAR_COPY as COPY } from '../../config/fighter-of-the-year';
+import { fighterRecordLine } from '../../lib/fighter-record-line';
 import type { WrappedSlideProps } from '../../types/wrapped-slide.type';
 import { WrappedEntrance } from '../wrapped-entrance';
 import { WrappedFace } from '../wrapped-face';
 import { WrappedSlideLabel } from '../wrapped-slide-label';
 import { WrappedStatCard } from '../wrapped-stat-card';
-
-const COPY = {
-    label: 'Your fighter of the year',
-    picked: (picked: number, right: number) => `Picked ${picked} times · right ${right} times`,
-    record: (wins: number, losses: number) =>
-        `You never picked against her. She went ${wins}-${losses} this year.`,
-    organization: 'Most-followed organization',
-    organizationMeta: (name: string, events: number) => `${name} · ${events} events`,
-};
 
 export function SlideFighterOrg({ year }: WrappedSlideProps) {
     const pick = year.fighterOfTheYear;
@@ -41,7 +34,7 @@ export function SlideFighterOrg({ year }: WrappedSlideProps) {
             </WrappedEntrance>
             <WrappedEntrance kind="rise" delay={0.7}>
                 <Text className="text-body-lg text-on-dark/78 leading-[1.5]">
-                    {COPY.record(pick.record.wins, pick.record.losses)}
+                    {fighterRecordLine(pick)}
                 </Text>
             </WrappedEntrance>
             {organization ? (

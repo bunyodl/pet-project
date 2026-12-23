@@ -8,7 +8,6 @@ import { Label } from '@/shared/ui/label';
 import { PasswordToggle } from '@/shared/ui/password-toggle';
 import { Text } from '@/shared/ui/text';
 
-const CLIP_AUTOFILL_FILL_TO_RADIUS = 'overflow-hidden';
 const PASSWORD_INPUT_DEFAULTS = {
     autoCapitalize: 'none',
     autoCorrect: false,
@@ -78,11 +77,7 @@ function TextField({
                     aria-invalid={invalid === true || error !== undefined}
                     {...(password ? PASSWORD_INPUT_DEFAULTS : undefined)}
                     secureTextEntry={password && !shown}
-                    className={cn(
-                        (password || trailing) && 'pr-13',
-                        password && CLIP_AUTOFILL_FILL_TO_RADIUS,
-                        className,
-                    )}
+                    className={cn((password || trailing) && 'pr-13', className)}
                     {...props}
                 />
                 {password && hasValue ? (

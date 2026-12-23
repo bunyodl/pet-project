@@ -11,6 +11,7 @@ import { DeleteAccountButton } from '@/features/delete-account';
 
 import { useGetCurrentUser } from '@/entities/user';
 
+import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
 export function SettingsView() {
@@ -30,7 +31,9 @@ export function SettingsView() {
                             {user ? (
                                 <View className="gap-2.5">
                                     <SignOutButton />
-                                    <DeleteAccountButton />
+                                    <FeatureGate name="accountDeletion">
+                                        <DeleteAccountButton />
+                                    </FeatureGate>
                                 </View>
                             ) : null}
                             <SettingsFooter />

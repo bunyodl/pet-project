@@ -7,7 +7,6 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { FilterChips } from '@/shared/ui/filter-chips';
 
-import { SEARCH_SCOPES } from '../config/search-scopes';
 import { useSearchResults } from '../model/hooks/use-search-results';
 import type { SearchScope } from '../types/search-scope.type';
 import { SearchNoMatches } from './search-no-matches';
@@ -54,14 +53,14 @@ export function SearchResults({ query, pending, onOpen }: SearchResultsProps) {
     return (
         <View className="flex-1">
             <View className="mt-4">
-                <FilterChips options={SEARCH_SCOPES} value={scope} onValueChange={setScope} />
+                <FilterChips options={results.scopes} value={scope} onValueChange={setScope} />
             </View>
             {results.hasError && online ? (
                 <Banner
                     variant="error"
                     className="mx-4 mt-4"
-                    title="Search Failed"
-                    message="We could not load every result. Try again in a moment."
+                    title="Some results didn't load"
+                    message="Tap Retry to load the rest."
                     action={
                         <Button size="sm" variant="outline" onPress={results.retry}>
                             Retry

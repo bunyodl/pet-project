@@ -12,8 +12,8 @@ Every core feature shows its UI (tab, button, section, route) only when its flag
 ## Adding a feature
 
 1. Add the feature to the registry first, with a source for each variant.
-2. Gate its UI with `isFeatureEnabled`, `useFeature` or `<FeatureGate>`: the tab, button, section or route that shows it.
-3. Gate its route with `Stack.Protected` in the layout that declares it (`app/(site)/_layout.tsx`), with `guard={isFeatureEnabled('<name>')}` and `redirectTo="/"`. A disabled feature's route redirects Home.
+2. Gate its UI with `isFeatureEnabled`, `useFeature` or `<FeatureGate>`: the tab, button, section or route that shows it. Every entry point follows the flag of the route it opens: a link, tile, tab, search scope or list row into a feature's route sits behind that feature's flag, wherever it appears. An entry point that has a fallback opens the fallback instead of hiding: a My Predictions Active row opens the Predict sheet only when `predictions` is on, otherwise it opens the Fight screen.
+3. Gate its route in the group's gate list in `src/shared/config/route-gates/` (`site-gates.ts`, `full-gates.ts`, `account-gates.ts`, `settings-gates.ts`, `auth-gates.ts`): one `{ flag, screens }` entry per feature. The group layout renders the list with `renderGatedScreens`, which wraps each entry in `Stack.Protected` with `guard={isFeatureEnabled(flag)}` and `redirectTo` Home. A route follows its own feature's flag, not its parent screen's: `explore/fighters` follows `fighters`, `explore/organizations` follows `organizations`, `explore/events` follows `events`.
 4. Every screen task gates its UI this way. A feature with no API yet takes its data from the mock layer below.
 5. The matrix test (`src/tests/unit/feature-flags.spec.tsx`) runs over every registry entry and variant: `api` and `mock` become true, `off` becomes false, and no mock source reaches Stage or Production. A new feature is covered without a new test.
 

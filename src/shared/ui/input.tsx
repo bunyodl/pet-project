@@ -4,6 +4,8 @@ import { TextInput } from 'react-native';
 import { MAX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
 import { cn } from '@/shared/lib/class-names/cn';
 
+const CLIP_AUTOFILL_FILL_TO_RADIUS = 'overflow-hidden';
+
 type InputProps = React.ComponentProps<typeof TextInput> & {
     className?: string;
     'aria-invalid'?: boolean;
@@ -41,6 +43,7 @@ function Input({
             }}
             className={cn(
                 'web:outline-none bg-background text-foreground border-border text-body-lg h-13 w-full min-w-0 rounded-lg border px-4 leading-[1.2] font-normal',
+                CLIP_AUTOFILL_FILL_TO_RADIUS,
                 thick && 'border-2 px-[15px]',
                 focused && 'border-primary',
                 invalid && 'border-loss',

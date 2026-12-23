@@ -1,4 +1,5 @@
 import { Portal, PortalHost } from '@rn-primitives/portal';
+import { useFocusEffect } from 'expo-router';
 import * as React from 'react';
 import { View } from 'react-native';
 import {
@@ -64,26 +65,32 @@ function useScrolledProgress(
     const restingTop = useSharedValue<number | null>(null);
     const isScrolled = useSharedValue(false);
     const progress = useSharedValue(0);
+    const enabled = active && root !== undefined;
 
-    useFrameCallback(
-        () => {
-            const top = restingTop.get();
-            if (root === undefined || top === null) {
-                return;
-            }
-            const slotBox = measure(slot);
-            const rootBox = measure(root);
-            if (slotBox === null || rootBox === null) {
-                return;
-            }
-            const next = top - (slotBox.pageY - rootBox.pageY) > SCROLLED_AFTER;
-            if (next !== isScrolled.get()) {
-                isScrolled.set(next);
-                progress.set(withTiming(next ? 1 : 0, { duration: SWITCH_MS }));
-            }
-        },
-        active && root !== undefined,
-    );
+    const frameCallback = useFrameCallback(() => {
+        const top = restingTop.get();
+        if (root === undefined || top === null) {
+            return;
+        }
+        const slotBox = measure(slot);
+        const rootBox = measure(root);
+        if (slotBox === null || rootBox === null) {
+            return;
+        }
+        const next = top - (slotBox.pageY - rootBox.pageY) > SCROLLED_AFTER;
+        if (next !== isScrolled.get()) {
+            isScrolled.set(next);
+            progress.set(withTiming(next ? 1 : 0, { duration: SWITCH_MS }));
+        }
+    }, false);
+
+    useFocusEffect(() => {
+        if (!enabled) {
+            return;
+        }
+        frameCallback.setActive(true);
+        return () => frameCallback.setActive(false);
+    });
 
     return { restingTop, progress };
 }

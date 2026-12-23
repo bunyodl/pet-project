@@ -14,12 +14,13 @@ export function useFinishPersonalize() {
     const { from } = useLocalSearchParams<{ from?: string }>();
     const queryClient = useQueryClient();
     const [saving, setSaving] = useState(false);
+    const fromSettings = from === 'settings';
 
     const finish = async (favourites: Favourites) => {
         setSaving(true);
         await writeFavourites(favourites);
         queryClient.setQueryData(SAVED_FAVOURITES_KEY, favourites);
-        if (from === 'settings') {
+        if (fromSettings) {
             if (router.canGoBack()) {
                 router.back();
             } else {
@@ -32,5 +33,5 @@ export function useFinishPersonalize() {
         router.replace(askForAlerts ? routes.notifPrime : routes.home);
     };
 
-    return { finish, saving };
+    return { finish, saving, fromSettings };
 }

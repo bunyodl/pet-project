@@ -20,7 +20,10 @@ export function NotificationsOffNotice({ onLeave }: { onLeave: () => void }) {
                     textClassName="text-body-sm font-semibold"
                     onPress={() => {
                         onLeave();
-                        router.push(routes.notifPrime);
+                        router.push({
+                            pathname: routes.notifPrime,
+                            params: { from: 'reminder' },
+                        });
                     }}
                 >
                     Turn On Notifications
