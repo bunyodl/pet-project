@@ -1,5 +1,6 @@
 export { buildCard } from './lib/build-card';
 export { buildStatRows } from './lib/build-stat-rows';
+export { completedRoundCount, withinRounds } from './lib/completed-rounds';
 export { formatCountdown } from './lib/format-countdown';
 export { formatScore } from './lib/format-score';
 export { getScoringRules } from './lib/get-scoring-rules';
