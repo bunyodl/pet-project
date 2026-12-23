@@ -2,11 +2,11 @@ import { useRouter } from 'expo-router';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { routes } from '@/shared/config/routes';
+import { formatFightMethod } from '@/shared/lib/fight/format-fight-method';
 import { getEventFightOutcome } from '@/shared/lib/fight/get-event-fight-outcome';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { ResultRow } from '@/shared/ui/result-row';
 
-import { formatResultMethod } from '../lib/format-result-method';
 import { shortenFighterName } from '../lib/shorten-fighter-name';
 
 const FAN_SCORECARDS = 'Fan scorecards →';
@@ -20,7 +20,7 @@ interface ResultBoutProps {
 export function ResultBout({ fight, label, pick }: ResultBoutProps) {
     const router = useRouter();
     const outcome = getEventFightOutcome(fight);
-    const method = formatResultMethod(fight);
+    const method = formatFightMethod(fight) ?? '';
     const fightId = String(fight.id);
     const draw = outcome.resultOutcome !== 'win';
     const scorecards = !draw && fight.result === 'Decision' && isFeatureEnabled('fansVsJudges');

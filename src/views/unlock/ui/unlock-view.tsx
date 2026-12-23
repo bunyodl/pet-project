@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 
 import { routes } from '@/shared/config/routes';
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
@@ -14,7 +14,7 @@ interface UnlockViewProps {
 
 export function UnlockView({ kind, eventSlug }: UnlockViewProps) {
     const router = useRouter();
-    const { content, shareOn, markSeen } = useUnlock(parseUnlockKind(kind), eventSlug);
+    const { content, empty, shareOn, markSeen } = useUnlock(parseUnlockKind(kind), eventSlug);
 
     function onContinue() {
         markSeen();
@@ -28,6 +28,15 @@ export function UnlockView({ kind, eventSlug }: UnlockViewProps) {
     }
 
     useHardwareBack(true, onContinue);
+    useFocusEffect(() => {
+        if (empty) {
+            onContinue();
+        }
+    });
+
+    if (empty) {
+        return null;
+    }
 
     return <UnlockScreen content={content} showShare={shareOn} onContinue={onContinue} />;
 }

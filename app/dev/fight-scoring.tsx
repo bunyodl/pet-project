@@ -17,8 +17,8 @@ import { Text } from '@/shared/ui/text';
 const FIGHT_ID = 7;
 const PHASES: readonly RoundScoringPhase[] = ['before', 'live', 'after'];
 const FIGHTERS = [
-    { name: 'Nurlanova', imageUri: null },
-    { name: 'Castillo', imageUri: null },
+    { name: 'Nurlanova', fullName: 'Aliya Nurlanova', imageUri: null },
+    { name: 'Castillo', fullName: 'Rosa Castillo', imageUri: null },
 ] as const;
 const FIRST_ROUND: SavedRound = {
     round: 1,

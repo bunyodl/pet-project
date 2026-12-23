@@ -1,9 +1,16 @@
 import { renderHook } from '@testing-library/react-native';
+import { requireOptionalNativeModule } from 'expo';
 
 import { useUnits } from '@/shared/hooks/use-units';
 import type { PhoneLocale } from '@/shared/lib/units/unit-system';
 
 const mockUseLocales = jest.fn<[PhoneLocale], []>();
+
+jest.mock('expo', () => ({
+    requireOptionalNativeModule: jest.fn((name: string) =>
+        name === 'ExpoLocalization' ? {} : null,
+    ),
+}));
 
 jest.mock('expo-localization', () => ({
     useLocales: () => mockUseLocales(),
@@ -56,6 +63,24 @@ describe('Units "Automatic"', () => {
 
         phoneWith({ measurementSystem: null, regionCode: null }, 'en-GB');
         expect(await automaticUnits()).toBe('metric');
+    });
+
+    it('falls back to the Intl locale on a build without the localization module', async () => {
+        phoneWith({ measurementSystem: 'metric', regionCode: 'DE' }, 'en-US');
+        mockUseLocales.mockClear();
+        jest.mocked(requireOptionalNativeModule).mockReturnValueOnce(null);
+        const react = jest.requireActual<object>('react');
+        let useUnitsWithoutModule = useUnits;
+        jest.isolateModules(() => {
+            jest.doMock('react', () => react);
+            useUnitsWithoutModule = jest.requireActual<typeof import('@/shared/hooks/use-units')>(
+                '@/shared/hooks/use-units',
+            ).useUnits;
+        });
+
+        const { result } = await renderHook(() => useUnitsWithoutModule());
+        expect(result.current).toBe('imperial');
+        expect(mockUseLocales).not.toHaveBeenCalled();
     });
 
     it('re-renders when the phone setting changes while the app runs', async () => {
