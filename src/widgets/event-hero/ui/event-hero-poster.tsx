@@ -6,6 +6,7 @@ import type { EventDetailsResponse } from '@/entities/event';
 
 import { EventPoster } from '@/shared/ui/event-poster';
 import { IconButton } from '@/shared/ui/icon-button';
+import { PinnedBack } from '@/shared/ui/pinned-back';
 import { useSafeTopHeight } from '@/shared/ui/safe-top';
 
 import { SQUARE_CORNERS } from '../config/square-corners';
@@ -33,7 +34,9 @@ export function EventHeroPoster({ event, actions }: EventHeroPosterProps) {
                 className="w-full flex-row items-center justify-between"
                 style={{ marginTop: topOffset }}
             >
-                <IconButton variant="dark" icon={ChevronLeft} label="Back" onPress={goBack} />
+                <PinnedBack>
+                    <IconButton variant="dark" icon={ChevronLeft} label="Back" onPress={goBack} />
+                </PinnedBack>
                 <View className="flex-row gap-2">{actions}</View>
             </View>
         </EventPoster>

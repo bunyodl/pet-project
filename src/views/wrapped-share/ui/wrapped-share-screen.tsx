@@ -6,6 +6,7 @@ import { useWrappedShareOptions, WrappedSharePreview, type WrappedStory } from '
 
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
+import { PinnedLayer } from '@/shared/ui/pinned-back';
 import { ScreenHeader } from '@/shared/ui/screen-header';
 import { Text } from '@/shared/ui/text';
 
@@ -22,7 +23,7 @@ export function WrappedShareScreen({ story }: { story: WrappedStory }) {
     const image = useShareImage('recap', toCaptureData(story));
 
     return (
-        <View className="bg-background flex-1">
+        <PinnedLayer className="bg-background">
             <ScrollView contentContainerClassName="pb-safe-offset-8.5">
                 <ScreenHeader step={COPY.step} onBack={back} className="px-4" />
                 <View className="gap-4.5 px-5 pt-3">
@@ -62,6 +63,6 @@ export function WrappedShareScreen({ story }: { story: WrappedStory }) {
                 </View>
             </ScrollView>
             <WrappedShareCapture captureRef={image.ref} story={story} options={options} />
-        </View>
+        </PinnedLayer>
     );
 }
