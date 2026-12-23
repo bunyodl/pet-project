@@ -1,9 +1,9 @@
 import { decodeSetupKey } from '@/shared/api/mock/two-factor/setup-key';
 import {
-    deletePendingSetupKey,
     readPendingSetupKey,
     readSetupKey,
-    writeSetupKey,
+    readSetupKeyFor,
+    savePendingSetupKey,
 } from '@/shared/api/mock/two-factor/setup-key-storage';
 import { isValidTotp } from '@/shared/api/mock/two-factor/totp';
 
@@ -22,12 +22,15 @@ export async function acceptSetupCode(userId: string, code: string): Promise<boo
         return false;
     }
     if (pendingKey !== null) {
-        await writeSetupKey(userId, pendingKey);
-        await deletePendingSetupKey();
+        await savePendingSetupKey(userId, pendingKey);
     }
     return true;
 }
 
 export async function acceptSavedCode(userId: string, code: string): Promise<boolean> {
     return matchesKey(code, await readSetupKey(userId));
+}
+
+export async function acceptSignInCode(identifier: string, code: string): Promise<boolean> {
+    return matchesKey(code, await readSetupKeyFor(identifier));
 }
