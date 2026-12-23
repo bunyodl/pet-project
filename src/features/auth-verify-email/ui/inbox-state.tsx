@@ -34,7 +34,7 @@ export function InboxState({ email, rejected }: InboxStateProps) {
         resend.mutate(email, {
             onSuccess: () => {
                 cooldown.restart();
-                showToast({ message: 'Link sent' });
+                showToast({ message: 'Link sent. Check your inbox.' });
             },
         });
     };

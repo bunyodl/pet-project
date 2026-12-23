@@ -1,8 +1,12 @@
+import { use } from 'react';
+
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
 
 import { SHEET_CLASS } from '../config/pick-rules';
+import { FighterCardCopyContext } from '../model/fighter-card-copy-context';
 import { useSheetContext } from '../model/hooks/use-sheet-context';
+import { RiskRowContext } from '../model/risk-row-context';
 import type { PredictSheetProps } from '../types/predict-pick.type';
 import { PredictSheetContent } from './predict-sheet-content';
 
@@ -16,6 +20,8 @@ export function PredictSheet({
     socialSignIn,
 }: PredictSheetProps) {
     const content = useSheetContext(fightId, eventSlug);
+    const copyAcrossPortal = use(FighterCardCopyContext);
+    const riskRowAcrossPortal = use(RiskRowContext);
     useHardwareBack(content !== null, onClose);
 
     if (!content) {
@@ -32,15 +38,19 @@ export function PredictSheet({
             }}
             className={SHEET_CLASS}
         >
-            <PredictSheetContent
-                key={content.fight.id}
-                {...content}
-                settings={settings}
-                returnTo={returnTo}
-                socialSignIn={socialSignIn}
-                onFightChange={onFightChange}
-                onClose={onClose}
-            />
+            <FighterCardCopyContext value={copyAcrossPortal}>
+                <RiskRowContext value={riskRowAcrossPortal}>
+                    <PredictSheetContent
+                        key={content.fight.id}
+                        {...content}
+                        settings={settings}
+                        returnTo={returnTo}
+                        socialSignIn={socialSignIn}
+                        onFightChange={onFightChange}
+                        onClose={onClose}
+                    />
+                </RiskRowContext>
+            </FighterCardCopyContext>
         </BottomSheet>
     );
 }

@@ -1,8 +1,7 @@
+import { PRIVACY_URL, TERMS_URL } from '@/shared/config/site-links';
 import { openLink } from '@/shared/lib/open-link';
 import { Checkbox } from '@/shared/ui/checkbox';
 import { Text } from '@/shared/ui/text';
-
-import { PRIVACY_URL, TERMS_URL } from '../config/legal-links';
 
 interface ConsentRowProps {
     agreed: boolean;

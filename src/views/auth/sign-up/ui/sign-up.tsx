@@ -11,9 +11,9 @@ import { watchAuthScreen } from '@/shared/lib/session/auth-request';
 import { KeyboardAwareScrollView } from '@/shared/ui/keyboard-aware-scroll-view';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
-import { useRedirectTo } from './model/hooks/use-redirect-to';
-import { LabeledDivider } from './ui/labeled-divider';
-import { SignUpIntro } from './ui/sign-up-intro';
+import { useRedirectTo } from '../model/hooks/use-redirect-to';
+import { LabeledDivider } from './labeled-divider';
+import { SignUpIntro } from './sign-up-intro';
 
 export function SignUpPage({ header }: { header: ReactNode }) {
     const redirectTo = useRedirectTo();

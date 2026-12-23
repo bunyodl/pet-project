@@ -1,9 +1,9 @@
-import { useLocales } from 'expo-localization';
 import { View } from 'react-native';
 
 import { UNIT_OPTIONS, WEIGHT_CLASS_FOOTNOTE } from '@/views/settings-units/config/unit-options';
 
 import { useUnitPreference } from '@/shared/hooks/use-unit-preference';
+import { usePhoneLocale } from '@/shared/lib/units/phone-locale';
 import { setUnitPreference } from '@/shared/lib/units/unit-preference-store';
 import { resolveUnitSystem } from '@/shared/lib/units/unit-system';
 import { OptionCard, OptionCardGroup } from '@/shared/ui/option-card';
@@ -11,8 +11,7 @@ import { Text } from '@/shared/ui/text';
 
 export function UnitOptions() {
     const preference = useUnitPreference();
-    const [locale] = useLocales();
-    const automatic = resolveUnitSystem('automatic', locale);
+    const automatic = resolveUnitSystem('automatic', usePhoneLocale());
 
     return (
         <View className="gap-2.5">

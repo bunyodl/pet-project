@@ -2,8 +2,7 @@ import { View } from 'react-native';
 
 import { useRoundStats } from '@/features/score-round';
 
-import { getRoundScoringPhase } from '@/shared/api/mock/round-scoring/round-scoring-phase';
-import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
+import { getRoundScoringPhase } from '@/shared/lib/fight/get-round-scoring-phase';
 
 import type { FightStatsProps } from '../types/fight-stats-props.type';
 import { FightStatsContent } from './fight-stats-content';
@@ -19,10 +18,7 @@ export function FightStats({
     className,
 }: FightStatsProps) {
     const request = { fightId, roundCount: roundCount ?? 0 };
-    const phase =
-        getFeatureSource('roundStats') === 'mock'
-            ? getRoundScoringPhase({ ...request, startsAt, eventFinished, forcePhase, now })
-            : 'before';
+    const phase = getRoundScoringPhase({ startsAt, eventFinished, forcePhase, now });
     const { data, isLoading } = useRoundStats({ ...request, phase });
 
     if (isLoading) {

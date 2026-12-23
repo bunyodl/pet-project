@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner-native';
 
 import { predictionQueryKeys } from '@/entities/prediction';
 
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { signInWithGoogleIdToken } from '../../api/google-auth.api';
 import { getGoogleFallbackMessage } from '../../lib/google-auth-errors';
@@ -33,6 +33,6 @@ export function useGoogleSignInMutation() {
             queryClient.removeQueries({ queryKey: predictionQueryKeys.all });
             queryClient.setQueryData(userQueryKeys.me(), user);
         },
-        onError: error => toast.error(error.message),
+        onError: error => showToast({ message: error.message, tone: 'loss' }),
     });
 }

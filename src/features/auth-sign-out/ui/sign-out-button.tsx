@@ -1,6 +1,5 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { toast } from 'sonner-native';
 
 import { useLogoutMutation } from '@/features/auth-sign-out/model/hooks/use-logout-mutation';
 import { SignOutDialog } from '@/features/auth-sign-out/ui/sign-out-dialog';
@@ -10,6 +9,7 @@ import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { Button } from '@/shared/ui/button';
 import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
+import { showToast } from '@/shared/ui/show-toast';
 
 export function SignOutButton() {
     const router = useRouter();
@@ -26,7 +26,7 @@ export function SignOutButton() {
         }
         mutateAsync()
             .then(() => router.replace(routes.me))
-            .catch((error: Error) => toast.error(error.message));
+            .catch((error: Error) => showToast({ message: error.message, tone: 'loss' }));
     };
 
     if (!online) {

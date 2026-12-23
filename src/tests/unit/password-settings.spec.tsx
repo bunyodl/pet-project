@@ -135,7 +135,7 @@ describe('ChangePasswordSheet', () => {
             await submit();
 
             expect(await screen.findByText('That password isn’t right.')).toBeTruthy();
-            expect(toast.error).not.toHaveBeenCalled();
+            expect(toastMessages()).toEqual([]);
             expect(onOpenChange).not.toHaveBeenCalled();
         });
 

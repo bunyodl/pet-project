@@ -29,11 +29,7 @@ export function RecapHero({ recap, onClose }: RecapHeroProps) {
                 </Text>
                 <IconButton icon={X} label="Close" variant="dark" onPress={onClose} />
             </View>
-            <Text
-                role="heading"
-                aria-level={1}
-                className="text-on-dark text-[24px] leading-[1.2] font-bold"
-            >
+            <Text role="heading" aria-level={1} className="text-heading text-on-dark font-bold">
                 {recap.eventName}
             </Text>
             <View className="flex-row items-end justify-between">

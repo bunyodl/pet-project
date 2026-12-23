@@ -1,8 +1,10 @@
+import type { RoundScoringPhase } from '@/shared/types/fight/round-scoring-phase.type';
+
+export type { RoundScoringPhase } from '@/shared/types/fight/round-scoring-phase.type';
+
 export type FighterSide = 'left' | 'right';
 
 export type Margin = 1 | 2 | 3;
-
-export type RoundScoringPhase = 'before' | 'live' | 'after';
 
 export interface SavedRound {
     round: number;

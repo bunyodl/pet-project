@@ -2,11 +2,11 @@ import { PortalHost } from '@rn-primitives/portal';
 import { onlineManager } from '@tanstack/react-query';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
-import { toast } from 'sonner-native';
 
 import { SignOutButton } from '@/features/auth-sign-out';
 
 import { routes } from '@/shared/config/routes';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { mockApi } from '@/tests/mocks/mock-api';
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
@@ -16,16 +16,13 @@ const mockReplace = jest.fn();
 jest.mock('expo-router', () => ({
     useRouter: () => ({ replace: mockReplace }),
 }));
-jest.mock('sonner-native', () => ({
-    toast: { error: jest.fn(), custom: jest.fn(), dismiss: jest.fn() },
-}));
+jest.mock('@/shared/ui/show-toast', () => ({ showToast: jest.fn() }));
 
-const toastError = jest.mocked(toast.error);
-const toastCustom = jest.mocked(toast.custom);
+const toastShown = jest.mocked(showToast);
 const TITLE = 'Sign Out?';
 
-// The app's OverlayProvider also mounts the Toaster, which the toast mock
-// above leaves without parts.
+// The app's OverlayProvider also mounts the Toaster; the dialog needs only the
+// portal host.
 function Overlays({ children }: { children: ReactNode }) {
     return (
         <>
@@ -42,13 +39,20 @@ async function openDialog() {
     expect(await screen.findByText(TITLE)).toBeOnTheScreen();
 }
 
+function scrimOf(title: string) {
+    let element = screen.getByText(title).parent;
+    while (element && element.props.role !== 'alertdialog') {
+        element = element.parent;
+    }
+    return element?.parent as never;
+}
+
 // The dialog's own button comes after the page button in the tree.
 const confirmButton = () => screen.getAllByRole('button', { name: 'Sign Out' }).at(-1);
 
 describe('SignOutButton', () => {
     beforeEach(() => {
-        toastError.mockClear();
-        toastCustom.mockClear();
+        toastShown.mockClear();
         mockReplace.mockClear();
     });
 
@@ -70,6 +74,15 @@ describe('SignOutButton', () => {
         expect(api.calls).toHaveLength(0);
     });
 
+    it('a scrim tap leaves the dialog open', async () => {
+        await renderButton();
+
+        await openDialog();
+        await fireEvent.press(scrimOf(TITLE));
+
+        expect(screen.getByText(TITLE)).toBeOnTheScreen();
+    });
+
     it('signs out once when confirmed and lands on the profile', async () => {
         const api = mockApi().on('POST', '/auth/sign-out', {
             json: { success: true },
@@ -85,7 +98,7 @@ describe('SignOutButton', () => {
 
         await waitFor(() => expect(api.callsTo('POST', '/auth/sign-out')).toHaveLength(1));
         await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(routes.me));
-        expect(toastError).not.toHaveBeenCalled();
+        expect(toastShown).not.toHaveBeenCalled();
     });
 
     it('offline: no dialog, no request, the needs-connection toast', async () => {
@@ -95,7 +108,7 @@ describe('SignOutButton', () => {
 
         await fireEvent.press(screen.getByRole('button', { name: 'Sign Out' }));
 
-        expect(toastCustom).toHaveBeenCalledTimes(1);
+        expect(toastShown).toHaveBeenCalledTimes(1);
         expect(screen.queryByText(TITLE)).not.toBeOnTheScreen();
         expect(api.calls).toHaveLength(0);
     });
@@ -113,7 +126,9 @@ describe('SignOutButton', () => {
             await fireEvent.press(confirm);
         }
 
-        await waitFor(() => expect(toastError).toHaveBeenCalledWith('Server exploded'));
+        await waitFor(() =>
+            expect(toastShown).toHaveBeenCalledWith({ message: 'Server exploded', tone: 'loss' }),
+        );
         expect(mockReplace).not.toHaveBeenCalled();
     });
 });

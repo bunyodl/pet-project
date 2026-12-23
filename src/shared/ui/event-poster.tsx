@@ -11,7 +11,7 @@ const StyledImage = withUniwind(ExpoImage);
 
 type EventPosterSize = 'hero' | 'card' | 'next' | 'thumb' | 'tile';
 
-const POSTER_FILL = 'bg-[oklch(0.26_0.11_268)]';
+const POSTER_FILL = 'bg-poster';
 const THUMB_CORNER = 'rounded-tl-[10px] rounded-tr-[4px] rounded-br-[10px] rounded-bl-[4px]';
 const GREYBALL_CORNER = 'rounded-none greyball-border';
 

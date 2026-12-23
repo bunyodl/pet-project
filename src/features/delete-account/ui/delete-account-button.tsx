@@ -35,7 +35,7 @@ export function DeleteAccountButton() {
         const outcome = await mutateAsync().catch(() => null);
         if (outcome === 'deleted') {
             setOpen(false);
-            router.replace(routes.welcome);
+            router.replace(routes.intro1);
         } else if (outcome === 'confirmation-emailed') {
             setOpen(false);
             showToast({ message: CONFIRMATION_EMAILED });

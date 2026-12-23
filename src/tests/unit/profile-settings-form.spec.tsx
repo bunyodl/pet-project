@@ -104,11 +104,11 @@ describe('ProfileSettingsForm', () => {
 
         await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
         expect(mockBack).toHaveBeenCalledTimes(1);
-        expect(screen.queryByText('Discard changes?')).toBeNull();
+        expect(screen.queryByText('Discard Your Changes?')).toBeNull();
 
         await fireEvent.changeText(screen.getByLabelText('Display name'), 'X');
         await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
-        expect(await screen.findByText('Discard changes?')).toBeTruthy();
+        expect(await screen.findByText('Discard Your Changes?')).toBeTruthy();
         expect(mockBack).toHaveBeenCalledTimes(1);
 
         await fireEvent.press(screen.getByRole('button', { name: 'Discard' }));

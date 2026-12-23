@@ -30,6 +30,12 @@ export function useSlideNavigation(slides: number[], current: number) {
 
     return {
         next: () => go(nextStep(slides, current)),
+        autoNext: () => {
+            const step = nextStep(slides, current);
+            if (step.to === 'slide') {
+                go(step);
+            }
+        },
         back: () => go(previousStep(slides, current)),
         close: () => go({ to: 'close' }),
         restart: () => go({ to: 'slide', slide: slides[0] ?? current }),

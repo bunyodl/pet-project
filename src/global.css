@@ -235,6 +235,17 @@
     --color-on-dark-muted: rgb(255 255 255 / 0.75);
     --color-on-dark-fill: rgb(255 255 255 / 0.12);
     --color-on-dark-track: rgb(255 255 255 / 0.3);
+    --color-on-dark-soft: rgb(255 255 255 / 0.7);
+    --color-navy-border: oklch(0.35 0.08 268);
+    --color-poster: oklch(0.26 0.11 268);
+    --color-win-on-dark: oklch(0.86 0.13 150);
+    --color-epic: oklch(0.56 0.2 300);
+    --color-epic-bg: oklch(0.955 0.035 300);
+    --color-epic-text: oklch(0.45 0.19 300);
+    --color-legendary-bg: oklch(0.965 0.05 88);
+    --color-legendary-text: oklch(0.47 0.11 70);
+    --color-podium-silver: oklch(0.78 0.01 264);
+    --color-podium-bronze: oklch(0.62 0.1 50);
 
     /* Surface scale */
     --color-surface-7: oklch(0.9532 0.0186 262.18);
@@ -263,6 +274,7 @@
     --shadow-knob: 0 2px 4px rgb(0 0 0 / 0.2);
     --shadow-focus: 0 0 0 4px rgb(50 119 255 / 0.3);
     --shadow-selected: 0 0 0 3px #ffffff, 0 0 0 5px #3277ff;
+    --shadow-legendary: 0 0 0 3px oklch(0.965 0.05 88), 0 6px 18px oklch(0.74 0.15 80 / 0.35);
 }
 
 /*

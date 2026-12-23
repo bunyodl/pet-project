@@ -2,6 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { SignInForm } from '@/features/auth-sign-in';
+import { useSignInRequest } from '@/features/auth-sign-in/model/hooks/use-sign-in-request';
 import { useSignUpMutation } from '@/features/auth-sign-up/model/hooks/use-sign-up-mutation';
 
 import { watchAuthScreen } from '@/shared/lib/session/auth-request';
@@ -9,6 +10,7 @@ import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
 import { endSession, getSessionCookie } from '@/shared/lib/session/session-store';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
+import { fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, type MockResponse, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders, renderWithProviders } from '@/tests/mocks/render-with-providers';
 
@@ -79,6 +81,60 @@ describe('an auth response that arrives after leaving the screen', () => {
         await waitFor(() => expect(api.callsTo('POST', '/auth/sign-out')).toHaveLength(1));
         await waitFor(async () => expect(await getSessionCookie()).toBeNull());
         expect(queryClient.getQueryData(userQueryKeys.me())).toBeUndefined();
+    });
+
+    it('a slow abandoned sign-in never replaces the session of a newer one', async () => {
+        const abandonedCookie = `${SESSION_COOKIE_NAME}=fake-abandoned.fake-signature`;
+        const liveCookie = `${SESSION_COOKIE_NAME}=fake-live.fake-signature`;
+        const withCookie = (cookie: string): MockResponse => ({
+            ...SIGN_IN,
+            headers: { 'set-cookie': `${cookie}; Path=/; Max-Age=604800` },
+        });
+        let release = () => {};
+        const held = new Promise<void>(resolve => {
+            release = resolve;
+        });
+        const api = mockApi()
+            .on('POST', '/auth/sign-in/email', async ({ body }) => {
+                if ((body as { password: string }).password === 'slow-password') {
+                    await held;
+                    return withCookie(abandonedCookie);
+                }
+                return withCookie(liveCookie);
+            })
+            .on('POST', '/auth/sign-out', { json: { success: true } });
+        const hook = await renderHookWithProviders(() => useSignInRequest());
+        clients.push(hook.queryClient);
+        const signIn = (password: string) =>
+            hook.result.current.mutateAsync({
+                data: { identifier: 'ace@example.com', password },
+            });
+
+        const leaveFirst = watchAuthScreen();
+        let slow: Promise<unknown> = Promise.resolve();
+        await act(async () => {
+            slow = signIn('slow-password');
+        });
+        await waitFor(() => expect(api.callsTo('POST', '/auth/sign-in/email')).toHaveLength(1));
+        leaveFirst();
+        watchAuthScreen();
+        await act(async () => {
+            await signIn('fast-password');
+        });
+        expect(await getSessionCookie()).toBe(liveCookie);
+
+        release();
+        await act(async () => {
+            await slow;
+        });
+
+        const signOuts = api.callsTo('POST', '/auth/sign-out');
+        expect(signOuts).toHaveLength(1);
+        expect(signOuts[0]?.headers.get('Cookie')).toBe(abandonedCookie);
+        expect(await getSessionCookie()).toBe(liveCookie);
+        expect(hook.queryClient.getQueryData(userQueryKeys.me())).toEqual(
+            fixture<{ user: unknown }>('user/auth-sign-in-email/success').user,
+        );
     });
 
     it('does not keep the new account signed in after the Sign Up screen is gone', async () => {

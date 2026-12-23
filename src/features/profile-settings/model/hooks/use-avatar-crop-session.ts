@@ -1,6 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useRef, useState } from 'react';
-import { toast } from 'sonner-native';
+
+import { showToast } from '@/shared/ui/show-toast';
 
 import { prepareAvatar } from '../../lib/prepare-avatar';
 import type { PickedAvatar } from '../../types/picked-avatar.type';
@@ -37,7 +38,7 @@ export function useAvatarCropSession({
             try {
                 result = await openPicker();
             } catch {
-                toast.error(PICKER_ERROR_MESSAGE);
+                showToast({ message: PICKER_ERROR_MESSAGE, tone: 'loss' });
                 return;
             }
             const asset = result.canceled ? undefined : result.assets[0];
@@ -51,7 +52,10 @@ export function useAvatarCropSession({
                 onChange(avatar);
                 onBlur?.();
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : PICKER_ERROR_MESSAGE);
+                showToast({
+                    message: error instanceof Error ? error.message : PICKER_ERROR_MESSAGE,
+                    tone: 'loss',
+                });
             }
         } finally {
             isBusyRef.current = false;

@@ -118,6 +118,17 @@ const KIT_COLORS = [
     'bg-on-dark-muted',
     'bg-on-dark-fill',
     'bg-on-dark-track',
+    'bg-on-dark-soft',
+    'bg-navy-border',
+    'bg-poster',
+    'bg-win-on-dark',
+    'bg-epic',
+    'bg-epic-bg',
+    'bg-epic-text',
+    'bg-legendary-bg',
+    'bg-legendary-text',
+    'bg-podium-silver',
+    'bg-podium-bronze',
 ];
 
 const KIT_TYPE = [
@@ -164,6 +175,7 @@ const KIT_SHADOWS = [
     'shadow-knob',
     'shadow-focus',
     'shadow-selected',
+    'shadow-legendary',
 ];
 
 const RADII = [

@@ -81,12 +81,25 @@ function buildProfile(params: Record<string, Param>): PredictionProfile {
     };
 }
 
-function seed(queryClient: QueryClient, params: Record<string, Param>): void {
+async function cancelGuestFetchesOfHomeBelow(
+    queryClient: QueryClient,
+    queryKeys: Array<readonly unknown[]>,
+): Promise<void> {
+    await Promise.all(
+        queryKeys.map(queryKey => queryClient.cancelQueries({ queryKey, exact: true })),
+    );
+}
+
+async function seed(queryClient: QueryClient, params: Record<string, Param>): Promise<void> {
     const entries: Array<[readonly unknown[], unknown]> = [
         [userQueryKeys.me(), buildUser(params)],
         [userQueryKeys.accounts(), buildAccounts(params)],
         [PREDICTION_PROFILE_KEY, buildProfile(params)],
     ];
+    await cancelGuestFetchesOfHomeBelow(
+        queryClient,
+        entries.map(([queryKey]) => queryKey),
+    );
     const updatedAt = Date.now() + ONE_DAY_AHEAD_MS;
     for (const [queryKey, data] of entries) {
         queryClient.setQueryDefaults(queryKey, { meta: { persist: false } });
@@ -106,8 +119,9 @@ export default function PreviewSession() {
             return;
         }
         markPreviewSession();
-        seed(queryClient, { streak, google, avatar });
-        router.replace(targetPath(to) as Href);
+        void seed(queryClient, { streak, google, avatar }).then(() =>
+            router.replace(targetPath(to) as Href),
+        );
     }, [isRestoring, queryClient, router, to, streak, google, avatar]);
 
     return <View className="bg-background flex-1" />;

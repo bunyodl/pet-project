@@ -1,7 +1,7 @@
 import { AuthGateSheet, useAuthGate } from '@/widgets/auth-gate-sheet';
 import { FightScorecard } from '@/widgets/fight-scorecard';
 
-import { useScoreRound } from '@/features/score-round';
+import { completedRoundCount, useScoreRound } from '@/features/score-round';
 
 import { getEventStartTime } from '@/entities/event';
 
@@ -21,7 +21,10 @@ export function ScorecardSection({ data }: { data: FightScreenData }) {
                 className="mx-4 mt-6"
                 fightId={fight.id}
                 discipline={fight.discipline}
-                roundCount={parseRoundCount(fight.rounds)}
+                roundCount={completedRoundCount(
+                    parseRoundCount(fight.rounds),
+                    fight.finishedAtRound,
+                )}
                 startsAt={event ? getEventStartTime(event) : null}
                 eventFinished={event?.status === 'finished'}
                 fighters={[toRoundFighter(fight.fighter1), toRoundFighter(fight.fighter2)]}

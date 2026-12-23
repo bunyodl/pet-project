@@ -19,7 +19,7 @@ interface SignOutDialogProps {
 export function SignOutDialog({ open, onOpenChange, onConfirm }: SignOutDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent variant="designed">
+            <AlertDialogContent variant="designed" dismissable={false}>
                 <AlertDialogHeader>
                     <AlertDialogIcon as={LogOut} />
                     <AlertDialogTitle>Sign Out?</AlertDialogTitle>

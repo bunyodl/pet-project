@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner-native';
 
 import { predictionQueryKeys } from '@/entities/prediction';
 
 import { track } from '@/shared/lib/analytics/analytics';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { signInWithApple } from '../../api/apple-auth.api';
 import { isAppleAvailable, requestAppleCredential } from '../../api/apple-native';
@@ -37,6 +37,6 @@ export function useAppleSignInMutation() {
             queryClient.setQueryData(userQueryKeys.me(), user);
             track('sign_in', { method: 'apple' });
         },
-        onError: error => toast.error(error.message),
+        onError: error => showToast({ message: error.message, tone: 'loss' }),
     });
 }

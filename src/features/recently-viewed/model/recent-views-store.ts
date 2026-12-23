@@ -1,3 +1,5 @@
+import { onDeviceHistoryCleared } from '@/shared/lib/session/device-history';
+
 import { MAX_RECENT_VIEWS } from '../config/recent-views-config';
 import { addRecentView, isSameView } from '../lib/add-recent-view';
 import type { RecentView } from '../types/recent-view.type';
@@ -51,3 +53,7 @@ export function recordRecentView(view: RecentView): Promise<void> {
 export function clearRecentViews(): Promise<void> {
     return update(() => NONE);
 }
+
+onDeviceHistoryCleared(() => {
+    void clearRecentViews();
+});

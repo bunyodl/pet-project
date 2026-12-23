@@ -18,9 +18,10 @@ export function NewCodesDialog({ open, onOpenChange, onConfirm }: NewCodesDialog
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent>
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Get new backup codes?</AlertDialogTitle>
+                    <AlertDialogTitle>Get New Backup Codes?</AlertDialogTitle>
                     <AlertDialogDescription>
-                        Your old codes stop working as soon as you get new ones.
+                        Your old codes stop working as soon as you get new ones. Two-factor stays
+                        on.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>

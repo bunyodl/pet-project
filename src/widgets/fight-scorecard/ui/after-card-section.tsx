@@ -22,6 +22,7 @@ interface AfterCardSectionProps {
     deductions: RefereeDeduction[];
     judging: AfterFightJudging | undefined;
     decision: string | null;
+    judged: boolean;
 }
 
 export function AfterCardSection({
@@ -31,6 +32,7 @@ export function AfterCardSection({
     deductions,
     judging,
     decision,
+    judged,
 }: AfterCardSectionProps) {
     const rounds = card.kind === 'rounds' ? card.rounds : [];
     const { total } = buildCard(rounds, deductions);
@@ -56,7 +58,7 @@ export function AfterCardSection({
             )}
             {judging ? (
                 <Text className="text-body-sm text-text-secondary">
-                    {buildComparisonLine({ card, total, judging })}
+                    {buildComparisonLine({ card, total, judging, judged })}
                 </Text>
             ) : null}
             {decision ? <Text className="text-caption text-text-muted">{decision}</Text> : null}

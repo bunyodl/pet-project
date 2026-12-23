@@ -1,18 +1,21 @@
-import { Swords } from 'lucide-react-native';
 import { View } from 'react-native';
 
 import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
 import { usePredictionSettings } from '@/features/prediction-settings';
 
 import { type EventDetailsResponse, groupFightCards } from '@/entities/event';
-import { useGetEventPredictionStats } from '@/entities/prediction';
+import { isPickingClosed, useGetEventPredictionStats } from '@/entities/prediction';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { EmptyState } from '@/shared/ui/empty-state';
+import { useNow } from '@/shared/hooks/use-now';
+import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import { getLeaderLabel } from '../lib/get-leader-label';
 import { EventCancelledSection } from './event-cancelled-section';
 import { EventCardSection } from './event-card-section';
+import { EventNoBouts } from './event-no-bouts';
+
+const CLOCK_STEP_MS = 60_000;
 
 interface EventFightCardProps {
     event: EventDetailsResponse;
@@ -20,29 +23,21 @@ interface EventFightCardProps {
 }
 
 export function EventFightCard({ event, guardPredict }: EventFightCardProps) {
+    const now = useNow(CLOCK_STEP_MS);
     const upcoming = event.status !== 'finished' && event.status !== 'cancelled';
-    const canPredict = isFeatureEnabled('predictions') && event.predictionsEnabled && upcoming;
+    const predictionsOn = isFeatureEnabled('predictions');
     const { data: stats } = useGetEventPredictionStats({
         eventSlug: event.slug,
-        enabled: canPredict,
+        enabled: predictionsOn && event.predictionsEnabled && upcoming,
     });
     const predictSheet = usePredictSheet();
     const { settings } = usePredictionSettings();
     const groups = groupFightCards({ fightCards: event.fightCards });
+    const canPredictFight = (fight: FightDetailsResponse) =>
+        predictionsOn && !isPickingClosed({ event, fight, now });
 
     if (groups.length === 0 && event.cancelledFights.length === 0) {
-        return (
-            <EmptyState
-                icon={Swords}
-                title="No Bouts Yet"
-                message={
-                    event.status === 'cancelled'
-                        ? 'This event was cancelled before any bouts were listed.'
-                        : 'The fight card appears here once the bouts are announced.'
-                }
-                className="pt-14"
-            />
-        );
+        return <EventNoBouts cancelled={event.status === 'cancelled'} />;
     }
 
     return (
@@ -52,7 +47,7 @@ export function EventFightCard({ event, guardPredict }: EventFightCardProps) {
                     key={group.cardType}
                     cardType={group.cardType}
                     fights={group.fights}
-                    canPredict={canPredict}
+                    canPredictFight={canPredictFight}
                     onPredict={fightId => guardPredict(() => predictSheet.open({ fightId }))}
                     leaderOf={fight =>
                         getLeaderLabel(
