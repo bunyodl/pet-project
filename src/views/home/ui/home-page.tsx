@@ -27,7 +27,7 @@ const BOTTOM_SPACE = 'h-8';
 export function HomePage() {
     const queryClient = useQueryClient();
     const { refreshing, onRefresh } = usePullToRefresh(
-        () => queryClient.refetchQueries({ queryKey: eventQueryKeys.all }),
+        () => queryClient.refetchQueries({ queryKey: eventQueryKeys.all, type: 'active' }),
         () =>
             queryClient.refetchQueries({
                 queryKey: organizationQueryKeys.all,

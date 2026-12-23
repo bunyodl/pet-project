@@ -1,3 +1,5 @@
+import { isWithinLiveWindow } from '@/entities/event';
+
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -10,7 +12,7 @@ export function getCountdownStage(startsAt: number | null, now: number): Countdo
     }
     const remaining = startsAt - now;
     if (remaining <= 0) {
-        return 'live';
+        return isWithinLiveWindow(startsAt, now) ? 'live' : 'none';
     }
     if (remaining < HOUR) {
         return 'soon';

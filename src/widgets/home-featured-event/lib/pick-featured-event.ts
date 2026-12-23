@@ -1,7 +1,10 @@
-import type { EventSummaryResponse } from '@/entities/event';
+import { type EventSummaryResponse, hasLiveWindowPassed } from '@/entities/event';
 
 export function pickFeaturedEvent(
     events: EventSummaryResponse[],
+    now: number,
 ): EventSummaryResponse | undefined {
-    return events.find(event => event.featured) ?? events[0];
+    const current = events.filter(event => !hasLiveWindowPassed(event, now));
+
+    return current.find(event => event.featured) ?? current[0];
 }
