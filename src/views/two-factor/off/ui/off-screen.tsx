@@ -17,16 +17,38 @@ import {
 import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 
+const INCOMPLETE_CODE_MESSAGE = 'Enter the 6-digit code from your app.';
+const INCOMPLETE_BACKUP_CODE_MESSAGE = 'Enter the 8-character backup code.';
+
 export function OffScreen() {
     const router = useRouter();
     const [code, setCode] = useState('');
     const [backup, setBackup] = useState(false);
+    const [incompleteCode, setIncompleteCode] = useState<string | null>(null);
     const { submit, pending, wrong } = useTurnOff(code);
     const toManage = () => router.dismissTo(routes.twoFactor.manage);
-    const wrongMessage = backup ? WRONG_BACKUP_CODE_MESSAGE : WRONG_CODE_MESSAGE;
+
+    const errorMessage = () => {
+        if (incompleteCode === code) {
+            return backup ? INCOMPLETE_BACKUP_CODE_MESSAGE : INCOMPLETE_CODE_MESSAGE;
+        }
+        if (wrong) {
+            return backup ? WRONG_BACKUP_CODE_MESSAGE : WRONG_CODE_MESSAGE;
+        }
+        return undefined;
+    };
+
+    const turnOff = () => {
+        if (isCodeComplete(code, backup)) {
+            submit();
+        } else {
+            setIncompleteCode(code);
+        }
+    };
 
     const toggleBackup = () => {
         setCode('');
+        setIncompleteCode(null);
         setBackup(value => !value);
     };
 
@@ -36,11 +58,7 @@ export function OffScreen() {
             onBack={toManage}
             footer={
                 <>
-                    <TurnOffButton
-                        ready={isCodeComplete(code, backup)}
-                        pending={pending}
-                        onPress={submit}
-                    />
+                    <TurnOffButton pending={pending} onPress={turnOff} />
                     <Button variant="ghost" onPress={toManage}>
                         Keep It On
                     </Button>
@@ -57,7 +75,7 @@ export function OffScreen() {
                 onCodeChange={setCode}
                 backup={backup}
                 onToggleBackup={toggleBackup}
-                error={wrong ? wrongMessage : undefined}
+                error={errorMessage()}
             />
         </StepScreen>
     );
