@@ -1,17 +1,15 @@
-import { Building2, UserRound } from 'lucide-react-native';
+import Building2 from 'lucide-react-native/icons/building-2';
+import UserRound from 'lucide-react-native/icons/user-round';
 import { View } from 'react-native';
 
-import { type FollowGuard, useFollowing } from '@/features/follow';
+import { useFollowing } from '@/features/follow';
 
 import type { FollowKind } from '@/shared/api/mock/follow/follow';
 import { EmptyState } from '@/shared/ui/empty-state';
 
 import { FOLLOWED_EMPTY } from '../config/saved-config';
+import { signedInGuard } from '../lib/signed-in-guard';
 import { FollowedRow } from './followed-row';
-
-const signedInGuard: FollowGuard = (_intent, action) => {
-    action();
-};
 
 export function FollowedTab({ kind }: { kind: FollowKind }) {
     const items = useFollowing(kind);

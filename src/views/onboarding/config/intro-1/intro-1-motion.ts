@@ -62,8 +62,9 @@ export const STAT_STEP_MS = 3000;
 
 export const FLOOR_BOX = 300;
 export const FLOOR_VIEWBOX = '45 85 300 300';
-export const FLOOR_PERSPECTIVE = 700;
-export const FLOOR_TILT = '62deg';
+const FLOOR_PERSPECTIVE = 700;
+const FLOOR_TILT = '62deg';
+export const FLOOR_TRANSFORM = [{ perspective: FLOOR_PERSPECTIVE }, { rotateX: FLOOR_TILT }];
 export const RING_CENTER = { x: 195, y: 235 };
 export const RING_RADIUS = 110;
 export const FADE_RADIUS = 34;
@@ -87,3 +88,16 @@ export const FADE = { durationMs: 600, delayMs: 1400 };
 
 export const easeOut = Easing.bezier(0, 0, 0.58, 1);
 export const drawEase = Easing.bezier(0.65, 0, 0.35, 1);
+
+export const STAT_CYCLE = {
+    animationName: {
+        '0%': { opacity: 0, transform: [{ translateY: 14 }] },
+        '5%': { opacity: 1, transform: [{ translateY: 0 }] },
+        '29%': { opacity: 1, transform: [{ translateY: 0 }] },
+        '33%': { opacity: 0, transform: [{ translateY: -14 }] },
+        '100%': { opacity: 0, transform: [{ translateY: -14 }] },
+    },
+    animationDuration: 9000,
+    animationTimingFunction: 'ease-in-out',
+    animationIterationCount: 'infinite',
+} as const;

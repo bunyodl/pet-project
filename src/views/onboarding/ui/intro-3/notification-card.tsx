@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
+import { NOTIFICATION_SHADOW } from '@/views/onboarding/config/intro-3/notification-motion';
+
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
@@ -12,8 +14,6 @@ interface NotificationCardProps {
     title: string;
     detail: string;
 }
-
-const SHADOW = '0 10px 30px rgba(0, 0, 0, 0.25)';
 
 export function NotificationCard({
     motion,
@@ -34,7 +34,7 @@ export function NotificationCard({
                 'bg-on-dark-fill absolute inset-x-6 flex-row gap-3 rounded-[18px] p-4',
                 className,
             )}
-            style={[{ boxShadow: SHADOW }, motion]}
+            style={[{ boxShadow: NOTIFICATION_SHADOW }, motion]}
         >
             {leading}
             <View className="flex-1 gap-[3px]">

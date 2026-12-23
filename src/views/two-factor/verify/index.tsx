@@ -1,6 +1,7 @@
-import { Copy } from 'lucide-react-native';
+import Copy from 'lucide-react-native/icons/copy';
 import { useState } from 'react';
 
+import { CODE_LENGTH } from '@/views/two-factor/verify/config/verify-code';
 import { usePasteCode } from '@/views/two-factor/verify/model/hooks/use-paste-code';
 import { TurnOnButton } from '@/views/two-factor/verify/ui/turn-on-button';
 
@@ -14,8 +15,6 @@ import {
 } from '@/features/two-factor';
 
 import { OTPInput } from '@/shared/ui/otp-input';
-
-const CODE_LENGTH = 6;
 
 export function TwoFactorVerify() {
     const backToStart = useBackToStart();

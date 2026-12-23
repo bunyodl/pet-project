@@ -6,10 +6,9 @@ import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { useNow } from '@/shared/hooks/use-now';
 import { Text } from '@/shared/ui/text';
 
+import { DATE_STEP_MS } from '../config/home-config';
 import { formatHeaderDate } from '../lib/format-header-date';
 import { BellButton } from './bell-button';
-
-const DATE_STEP_MS = 60_000;
 
 export function HomeHeader() {
     const unreadCount = useUnreadCount();

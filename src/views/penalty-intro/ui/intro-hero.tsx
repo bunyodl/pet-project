@@ -7,9 +7,8 @@ import { PREDICTION_TIER_CONFIG } from '@/entities/prediction';
 
 import { Text } from '@/shared/ui/text';
 
+import { TIER } from '../config/intro-hero';
 import { HALO_PULSE, HALO_SIZE, HERO, MEDAL_IN, MEDAL_SIZE } from '../config/intro-motion';
-
-const TIER = 'Contender';
 
 export function IntroHero() {
     const reduced = useReducedMotion();

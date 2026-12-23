@@ -4,8 +4,7 @@ import Svg, { Circle } from 'react-native-svg';
 import {
     FADE_RADIUS,
     FLOOR_BOX,
-    FLOOR_PERSPECTIVE,
-    FLOOR_TILT,
+    FLOOR_TRANSFORM,
     FLOOR_VIEWBOX,
     RING_CENTER,
 } from '@/views/onboarding/config/intro-1/intro-1-motion';
@@ -15,8 +14,6 @@ import { FloorOctagons } from '@/views/onboarding/ui/intro-1/floor-octagons';
 import { FloorRipples } from '@/views/onboarding/ui/intro-1/floor-ripples';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-
-const FLOOR_TRANSFORM = [{ perspective: FLOOR_PERSPECTIVE }, { rotateX: FLOOR_TILT }];
 
 export function OctagonFloor() {
     const { blueRippleProps, whiteRippleProps, outerProps, innerProps, fadeProps } =

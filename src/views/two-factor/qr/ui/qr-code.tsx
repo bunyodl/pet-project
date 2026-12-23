@@ -2,13 +2,10 @@ import { View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
+import { CODE_SIZE, LOGO_HEIGHT, QUIET_ZONE } from '@/views/two-factor/qr/config/qr-code';
 import { buildQrPath } from '@/views/two-factor/qr/lib/build-qr-path';
 
 import { Logo } from '@/shared/ui/logo';
-
-const CODE_SIZE = 200;
-const QUIET_ZONE = 2;
-const LOGO_HEIGHT = 29;
 
 interface QrCodeProps {
     value: string;

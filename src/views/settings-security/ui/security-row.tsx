@@ -1,5 +1,5 @@
 import { type Href, Link } from 'expo-router';
-import { WifiOff } from 'lucide-react-native';
+import WifiOff from 'lucide-react-native/icons/wifi-off';
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 

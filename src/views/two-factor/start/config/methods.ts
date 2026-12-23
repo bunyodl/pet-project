@@ -1,5 +1,8 @@
 import type { Href } from 'expo-router';
-import { KeyRound, type LucideIcon, QrCode, Smartphone } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
+import KeyRound from 'lucide-react-native/icons/key-round';
+import QrCode from 'lucide-react-native/icons/qr-code';
+import Smartphone from 'lucide-react-native/icons/smartphone';
 
 import { routes } from '@/shared/config/routes';
 

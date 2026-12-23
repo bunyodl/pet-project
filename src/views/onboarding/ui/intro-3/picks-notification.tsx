@@ -1,4 +1,4 @@
-import { Bell } from 'lucide-react-native';
+import Bell from 'lucide-react-native/icons/bell';
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 

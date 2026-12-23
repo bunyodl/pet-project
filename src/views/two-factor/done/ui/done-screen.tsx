@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Check } from 'lucide-react-native';
+import Check from 'lucide-react-native/icons/check';
 import { View } from 'react-native';
 
 import { StepScreen } from '@/features/two-factor';

@@ -1,4 +1,4 @@
-import { ListChecks } from 'lucide-react-native';
+import ListChecks from 'lucide-react-native/icons/list-checks';
 
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';

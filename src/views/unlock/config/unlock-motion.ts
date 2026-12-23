@@ -83,6 +83,8 @@ export const RING = {
     delayMs: 200,
 } as const;
 
+export const RING_CENTER = RING.size / 2;
+
 export const RING_TURN = [{ rotate: '-90deg' }];
 
 export const RING_DRAW = {
