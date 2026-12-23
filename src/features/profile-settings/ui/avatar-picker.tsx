@@ -1,4 +1,4 @@
-import { Camera } from 'lucide-react-native';
+import Camera from 'lucide-react-native/icons/camera';
 import { Pressable, View } from 'react-native';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';

@@ -7,7 +7,12 @@ import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
-import { GUEST_GATE_COPY, STEP_TITLE_CLASS } from '../config/guest-pick-copy';
+import {
+    GUEST_GATE_COPY,
+    OUTLINE_CLASS,
+    OUTLINE_TEXT_CLASS,
+    STEP_TITLE_CLASS,
+} from '../config/guest-pick-copy';
 import { SavedPickBanner } from './saved-pick-banner';
 
 interface GuestSavedStepProps {
@@ -16,9 +21,6 @@ interface GuestSavedStepProps {
     socialSignIn?: ReactNode;
     onClose: () => void;
 }
-
-const OUTLINE_CLASS = 'h-12 flex-1 rounded-lg';
-const OUTLINE_TEXT_CLASS = 'text-body font-medium';
 
 export function GuestSavedStep({ pickLine, returnTo, socialSignIn, onClose }: GuestSavedStepProps) {
     const router = useRouter();

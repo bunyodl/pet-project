@@ -1,4 +1,4 @@
-import { Shield } from 'lucide-react-native';
+import Shield from 'lucide-react-native/icons/shield';
 import { View } from 'react-native';
 
 import type { PredictionTier } from '@/entities/prediction';

@@ -10,3 +10,9 @@ export const WRONG_PASSWORD_MESSAGE = 'That password isn’t right.';
 export const PASSWORD_FAILED_MESSAGE = 'We couldn’t update your password. Try again.';
 export const PASSWORDS_DIFFER_MESSAGE = 'Passwords don’t match yet.';
 export const CURRENT_REQUIRED_MESSAGE = 'Add your current password';
+export const UPDATE_PASSWORD_LABEL = 'Update Password';
+export const GOOGLE_NO_PASSWORD_MESSAGE =
+    'You sign in with Google, so your account has no password yet.';
+export const NO_PASSWORD_MESSAGE = 'Your account has no password yet.';
+export const HOW_TO_SET_PASSWORD_MESSAGE =
+    'To set one, we will email you a link. Setting it signs you out everywhere, so sign in again after.';

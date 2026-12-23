@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react-native';
+import Mail from 'lucide-react-native/icons/mail';
 import { View } from 'react-native';
 
 import { Banner } from '@/shared/ui/banner';

@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { UPDATE_PASSWORD_LABEL } from '@/features/security-settings/config/security-messages';
 import { useChangePasswordForm } from '@/features/security-settings/model/hooks/use-change-password-form';
 import { StrongPasswordNote } from '@/features/security-settings/ui/strong-password-note';
 
@@ -8,8 +9,6 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
 import { TextField } from '@/shared/ui/text-field';
-
-const SUBMIT_LABEL = 'Update Password';
 
 interface ChangePasswordFormProps {
     onDone: () => void;
@@ -55,10 +54,10 @@ export function ChangePasswordForm({ onDone }: ChangePasswordFormProps) {
             />
             {online ? (
                 <Button size="cta" loading={form.isPending} onPress={form.submit}>
-                    {SUBMIT_LABEL}
+                    {UPDATE_PASSWORD_LABEL}
                 </Button>
             ) : (
-                <OfflineDisabledButton label={SUBMIT_LABEL} />
+                <OfflineDisabledButton label={UPDATE_PASSWORD_LABEL} />
             )}
         </View>
     );
