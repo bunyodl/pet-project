@@ -8,9 +8,9 @@ import {
     seedEndedRounds,
     seedFans,
 } from '@/shared/api/mock/round-scoring/round-scoring-data';
-import { getRoundScoringPhase } from '@/shared/api/mock/round-scoring/round-scoring-phase';
 import { withLatency } from '@/shared/api/mock/with-latency';
 import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
+import { getRoundScoringPhase } from '@/shared/lib/fight/get-round-scoring-phase';
 
 function buildState(request: RoundScoringRequest): RoundScoringState {
     const { fightId, roundCount, now } = request;

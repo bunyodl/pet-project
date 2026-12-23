@@ -1,7 +1,7 @@
 import type {
     RoundScoringPhase,
-    RoundScoringRequest,
-} from '@/shared/api/mock/round-scoring/round-scoring';
+    RoundScoringPhaseInput,
+} from '@/shared/types/fight/round-scoring-phase.type';
 
 const LIVE_WINDOW_MS = 12 * 60 * 60 * 1000;
 
@@ -10,7 +10,7 @@ export function getRoundScoringPhase({
     eventFinished,
     forcePhase,
     now,
-}: RoundScoringRequest): RoundScoringPhase {
+}: RoundScoringPhaseInput): RoundScoringPhase {
     if (forcePhase) {
         return forcePhase;
     }
