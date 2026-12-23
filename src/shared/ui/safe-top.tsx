@@ -1,9 +1,11 @@
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const DESIGN_STATUS_BAR = 44;
-const GAP_BELOW_STATUS_BAR = 12;
-const LARGE_TITLE_EXTRA = 4;
+import {
+    DESIGN_STATUS_BAR,
+    GAP_BELOW_STATUS_BAR,
+    LARGE_TITLE_EXTRA,
+} from '@/shared/config/kit/safe-top';
 
 type SafeTopVariant = 'default' | 'large-title';
 

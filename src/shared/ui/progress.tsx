@@ -2,7 +2,6 @@ import * as ProgressPrimitive from '@rn-primitives/progress';
 import type * as React from 'react';
 import { View } from 'react-native';
 import Animated, {
-    Easing,
     type EasingFunction,
     type EasingFunctionFactory,
     ReduceMotion,
@@ -13,10 +12,10 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 
+import { PROGRESS_EASING } from '@/shared/config/kit/progress';
 import { motion } from '@/shared/config/motion';
 import { cn } from '@/shared/lib/class-names/cn';
-
-const DEFAULT_EASING = Easing.inOut(Easing.quad);
+import { clampPercent } from '@/shared/ui/clamp-percent';
 
 type ProgressProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
     value?: number | null;
@@ -29,16 +28,12 @@ type ProgressProps = Omit<React.ComponentProps<typeof View>, 'children'> & {
     indicatorStyle?: React.ComponentProps<typeof Animated.View>['style'];
 };
 
-function clampPercent(value: number | null | undefined) {
-    return Math.min(100, Math.max(0, value ?? 0));
-}
-
 function Progress({
     value,
     from,
     duration = motion.fast,
     delay = 0,
-    easing = DEFAULT_EASING,
+    easing = PROGRESS_EASING,
     className,
     indicatorClassName,
     indicatorStyle,

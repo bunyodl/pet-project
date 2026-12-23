@@ -1,5 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
-import { CircleAlert } from 'lucide-react-native';
+import CircleAlert from 'lucide-react-native/icons/circle-alert';
 import { Pressable } from 'react-native';
 
 import { Button } from '@/shared/ui/button';

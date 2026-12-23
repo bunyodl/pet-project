@@ -2,6 +2,7 @@ import * as SwitchPrimitive from '@rn-primitives/switch';
 import { Pressable, View } from 'react-native';
 import Animated, { ReduceMotion, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
+import { HIT_SLOP_TO_44PT, KNOB_TRAVEL } from '@/shared/config/kit/switch';
 import { easing, motion } from '@/shared/config/motion';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
@@ -16,11 +17,6 @@ interface SwitchProps {
     'aria-label'?: string;
     nativeID?: string;
 }
-
-// The track is 31 high: 7 above and below reach the 44 touch height.
-const HIT_SLOP = { top: 7, bottom: 7, left: 4, right: 4 };
-// Knob travel: track 51 minus knob 27 minus two 2 px gaps.
-const KNOB_TRAVEL = 20;
 
 function Switch({
     checked,
@@ -53,7 +49,7 @@ function Switch({
             disabled={disabled}
         >
             <Pressable
-                hitSlop={HIT_SLOP}
+                hitSlop={HIT_SLOP_TO_44PT}
                 data-state={state}
                 aria-label={ariaLabel ?? label}
                 className={cn(

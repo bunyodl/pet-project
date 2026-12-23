@@ -1,10 +1,9 @@
 import { View } from 'react-native';
 
+import { RING_OPACITY } from '@/shared/config/kit/achievement-badge';
 import { cn } from '@/shared/lib/class-names/cn';
 import { badgeCorners } from '@/shared/ui/achievement-badge-corners';
 import { RARITY_CLASSES, type Rarity, SOLID_RING } from '@/shared/ui/achievement-badge-palette';
-
-const RING_OPACITY = 0.45;
 
 interface AchievementBadgeRingProps {
     rarity: Rarity;

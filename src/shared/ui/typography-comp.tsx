@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
+import { HEADING_LEVEL } from '@/shared/config/kit/typography';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text, type TextProps } from '@/shared/ui/text';
 
@@ -52,8 +53,6 @@ type TypographyProps = TextProps &
     VariantProps<typeof typographyVariants> & {
         as?: LegacyElement;
     };
-
-const HEADING_LEVEL = { h1: 1, h2: 2, h3: 3, h4: 4, h5: 5, h6: 6 } as const;
 
 function Typography({ className, variant, as, ...props }: TypographyProps) {
     const kitVariant = variant != null && !(variant in legacyStyles);

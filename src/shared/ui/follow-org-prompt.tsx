@@ -2,20 +2,10 @@ import { View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { motion, riseOffset } from '@/shared/config/motion';
+import { RISE_IN } from '@/shared/config/kit/follow-org-prompt';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Pill } from '@/shared/ui/pill';
 import { Text } from '@/shared/ui/text';
-
-const RISE_IN = {
-    animationName: {
-        from: { opacity: 0, transform: [{ translateY: riseOffset }] },
-        to: { opacity: 1, transform: [{ translateY: 0 }] },
-    },
-    animationDuration: motion.fast,
-    animationTimingFunction: 'ease',
-    animationFillMode: 'both',
-} as const;
 
 interface FollowOrgPromptProps {
     name: string;

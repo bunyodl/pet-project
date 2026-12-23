@@ -1,13 +1,9 @@
 import { Pressable, View } from 'react-native';
 
+import { PICK_SPOKEN } from '@/shared/config/kit/result-row';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Card } from '@/shared/ui/card';
 import { Text } from '@/shared/ui/text';
-
-const PICK_SPOKEN = {
-    right: ', your pick was right',
-    wrong: ', your pick was wrong',
-} as const;
 
 interface ResultRowProps {
     label: string;

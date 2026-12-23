@@ -1,6 +1,8 @@
-import Animated, { Easing, Keyframe, ReduceMotion } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
+import { BADGE_ICON_STROKE } from '@/shared/config/kit/achievement-badge';
 import { cn } from '@/shared/lib/class-names/cn';
+import { burstIn } from '@/shared/ui/achievement-badge-burst';
 import { badgeCorners } from '@/shared/ui/achievement-badge-corners';
 import {
     BADGE_ICONS,
@@ -12,25 +14,6 @@ import {
 import { AchievementBadgeRing } from '@/shared/ui/achievement-badge-ring';
 import { AchievementBadgeTier } from '@/shared/ui/achievement-badge-tier';
 import { Icon } from '@/shared/ui/icon';
-
-const BURST_MS = 800;
-const BURST_EASING = Easing.bezier(0.2, 0.9, 0.3, 1.25);
-const ICON_STROKE = 1.9;
-
-function burstIn(delay: number) {
-    return new Keyframe({
-        0: { opacity: 0, transform: [{ scale: 0.2 }] },
-        55: {
-            opacity: 1,
-            transform: [{ scale: 1.15 }],
-            easing: BURST_EASING,
-        },
-        100: { transform: [{ scale: 1 }], easing: BURST_EASING },
-    })
-        .duration(BURST_MS)
-        .delay(delay)
-        .reduceMotion(ReduceMotion.System);
-}
 
 interface AchievementBadgeProps {
     icon: BadgeIconName;
@@ -77,7 +60,7 @@ function AchievementBadge({
             <Icon
                 as={Glyph}
                 size={Math.round(size * 0.44)}
-                strokeWidth={ICON_STROKE}
+                strokeWidth={BADGE_ICON_STROKE}
                 className={classes.icon}
             />
             {tier ? <AchievementBadgeTier tier={tier} rarity={rarity} size={size} /> : null}

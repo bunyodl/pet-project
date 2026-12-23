@@ -1,4 +1,4 @@
-import { Clock } from 'lucide-react-native';
+import Clock from 'lucide-react-native/icons/clock';
 import { View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';

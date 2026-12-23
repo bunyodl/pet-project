@@ -1,10 +1,5 @@
 import { type ReactNode, useState } from 'react';
-import {
-    type AccessibilityActionEvent,
-    type LayoutChangeEvent,
-    View,
-    type ViewProps,
-} from 'react-native';
+import { type LayoutChangeEvent, View } from 'react-native';
 import {
     GestureDetector,
     useExclusiveGestures,
@@ -12,13 +7,8 @@ import {
     useTapGesture,
 } from 'react-native-gesture-handler';
 
-const BACK_ZONE = 0.3;
-const HOLD_MS = 250;
-
-interface StoryPosition {
-    index: number;
-    count: number;
-}
+import { BACK_ZONE, HOLD_MS } from '@/shared/config/kit/story-tap-zones';
+import { type StoryPosition, storyZoneA11y } from '@/shared/ui/story-zone-a11y';
 
 interface StoryTapZonesProps {
     onNext: () => void;
@@ -28,32 +18,6 @@ interface StoryTapZonesProps {
     children: ReactNode;
     position?: StoryPosition;
     className?: string;
-}
-
-function storyZoneA11y(
-    position: StoryPosition | undefined,
-    onNext: () => void,
-    onBack: () => void,
-): ViewProps {
-    if (!position) {
-        return {};
-    }
-    return {
-        accessible: true,
-        role: 'slider',
-        'aria-label': `Slide ${position.index + 1} of ${position.count}`,
-        accessibilityActions: [
-            { name: 'increment', label: 'Next slide' },
-            { name: 'decrement', label: 'Previous slide' },
-        ],
-        onAccessibilityAction: (event: AccessibilityActionEvent) => {
-            if (event.nativeEvent.actionName === 'increment') {
-                onNext();
-            } else if (event.nativeEvent.actionName === 'decrement') {
-                onBack();
-            }
-        },
-    };
 }
 
 function StoryTapZones({

@@ -1,5 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { CircleAlert, WifiOff, X } from 'lucide-react-native';
+import CircleAlert from 'lucide-react-native/icons/circle-alert';
+import WifiOff from 'lucide-react-native/icons/wifi-off';
+import X from 'lucide-react-native/icons/x';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 

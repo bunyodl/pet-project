@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 import { Pressable } from 'react-native';
 
+import { HIT_SLOP_TO_44PT } from '@/shared/config/kit/pill';
 import { cn } from '@/shared/lib/class-names/cn';
 import { IconClassContext, TextClassContext, wrapTextChildren } from '@/shared/ui/text';
 
@@ -49,9 +50,6 @@ const pillTextVariants = cva('text-caption font-semibold', {
     defaultVariants: { variant: 'primary', disabled: false },
 });
 
-// Touch area 44pt: the visible heights are 30 to 44.
-const HIT_SLOP = { default: 4, sm: 7, lg: 0 } as const;
-
 type PillProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> &
     Omit<VariantProps<typeof pillVariants>, 'disabled'> & {
         children?: React.ReactNode;
@@ -71,7 +69,7 @@ function Pill({
     children,
     ...props
 }: PillProps) {
-    const slop = HIT_SLOP[size ?? 'default'];
+    const slop = HIT_SLOP_TO_44PT[size ?? 'default'];
     const looksDisabled = disabled === true || props['aria-disabled'] === true;
 
     return (

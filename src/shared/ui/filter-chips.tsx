@@ -1,10 +1,9 @@
 import { type ComponentRef, useRef } from 'react';
 import { ScrollView } from 'react-native';
 
+import { SCROLL_GUTTER } from '@/shared/config/kit/filter-chips';
 import { cn } from '@/shared/lib/class-names/cn';
 import { FilterChip } from '@/shared/ui/filter-chip';
-
-const GUTTER = 16;
 
 interface FilterChipOption<T extends string> {
     value: T;
@@ -32,7 +31,7 @@ function FilterChips<T extends string>({
             return;
         }
         shownSelected.current = true;
-        scrollRef.current?.scrollTo({ x: Math.max(0, x - GUTTER), animated: false });
+        scrollRef.current?.scrollTo({ x: Math.max(0, x - SCROLL_GUTTER), animated: false });
     };
 
     return (
