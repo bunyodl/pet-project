@@ -9,10 +9,11 @@ export function useNewPasswordFields(attempted: boolean) {
     const [confirm, setConfirm] = useState('');
 
     const { results, allRulesValid } = usePasswordValidation(password);
-    const needs = `Needs: ${results
+    const needs = `Use ${results
         .filter(result => !result.isValid)
         .map(result => result.rule.label)
-        .join(', ')}`;
+        .join(', ')
+        .toLowerCase()}`;
     const matches = confirm === password;
 
     return {

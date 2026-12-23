@@ -24,7 +24,7 @@ export function NotificationSettingsBody() {
             tone="error"
             icon={CircleAlert}
             title="Something Went Wrong"
-            message="We could not load this right now. Try again in a moment."
+            message="This didn't load. Give it a moment, then try again."
         >
             <Button onPress={() => refetch()}>Try Again</Button>
         </EmptyState>

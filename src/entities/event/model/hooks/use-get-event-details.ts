@@ -12,7 +12,7 @@ export function useGetEventDetails(eventSlug: string, enabled = true) {
         queryFn: async () => {
             const response = await fetchEventDetails(eventSlug);
 
-            return unwrap(response, 'Failed to fetch event details');
+            return unwrap(response, "We couldn't load this event. Try again.");
         },
         staleTime: 1000 * 60 * 5,
         enabled: enabled && Boolean(eventSlug),

@@ -44,7 +44,7 @@ export function ScorecardBody({
             {scoring.isError ? (
                 <Banner
                     variant="error"
-                    message="Your scorecard could not be loaded."
+                    message="We couldn't load your scorecard. Try again."
                     action={
                         <Pill size="sm" variant="outline" onPress={() => void scoring.refetch()}>
                             Try Again

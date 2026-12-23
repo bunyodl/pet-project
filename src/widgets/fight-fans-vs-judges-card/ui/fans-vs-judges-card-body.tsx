@@ -26,7 +26,7 @@ export function FansVsJudgesCardBody({ request, fighterNames }: FansVsJudgesCard
         return (
             <Banner
                 variant="error"
-                message="Fan and judge cards could not be loaded."
+                message="The fan and judge cards didn't load. Tap Retry."
                 action={
                     <Button variant="outline" size="sm" shape="pill" onPress={() => void refetch()}>
                         Retry

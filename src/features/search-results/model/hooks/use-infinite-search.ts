@@ -57,7 +57,10 @@ const eventsSearch: SearchConfig<{ fullName: string }, EventSearchResult> = {
     queryKey: eventQueryKeys.search,
     toParams: fullName => ({ fullName }),
     fetchPage: async ({ fullName, limit, offset }) => {
-        const page = unwrap(await getEvents({ fullName, limit, offset }), 'Failed to fetch events');
+        const page = unwrap(
+            await getEvents({ fullName, limit, offset }),
+            "We couldn't load events. Try again.",
+        );
 
         return {
             data: page.events.map(toEventResult),
@@ -72,7 +75,7 @@ const fightersSearch: SearchConfig<{ name: string; nickname: string }, FighterSe
     fetchPage: async ({ name, nickname, limit, offset }) => {
         const page = unwrap(
             await getFighters({ name, nickname, limit, offset }),
-            'Failed to fetch fighters',
+            "We couldn't load fighters. Try again.",
         );
 
         return {
@@ -89,7 +92,7 @@ const organizationsSearch: SearchConfig<{ name: string; alias: string }, Organiz
         fetchPage: async ({ name, alias, limit, offset }) => {
             const page = unwrap(
                 await getOrganizations({ name, alias, limit, offset }),
-                'Failed to fetch organizations',
+                "We couldn't load organizations. Try again.",
             );
 
             return {
