@@ -19,6 +19,7 @@ const buttonVariants = cva('shrink-0 flex-row items-center justify-center gap-2'
             ghost: 'active:bg-primary-soft',
             danger: 'bg-loss active:bg-loss/90',
             white: 'bg-on-dark active:bg-on-dark/90',
+            'on-dark': 'border-on-dark-track active:bg-on-dark-fill border bg-transparent',
             text: 'active:opacity-70',
             link: 'active:opacity-70',
             muted: 'bg-muted active:bg-accent',
@@ -54,14 +55,14 @@ const buttonVariants = cva('shrink-0 flex-row items-center justify-center gap-2'
             className: 'bg-surface border-surface',
         },
         {
-            variant: ['text', 'link', 'muted'],
+            variant: ['text', 'link', 'muted', 'on-dark'],
             disabled: true,
             className: 'opacity-50',
         },
         { variant: 'white', size: 'sm', shape: 'pill', className: 'h-9 px-3.5' },
         { size: 'sm', hasIcon: true, className: 'px-2.5' },
-        { size: 'lg', hasIcon: true, className: 'px-4' },
-        { size: 'xl', hasIcon: true, className: 'px-4' },
+        { size: ['lg', 'xl'], hasIcon: true, className: 'px-4' },
+        { variant: 'on-dark', shape: 'default', className: 'rounded-lg' },
     ],
 });
 
@@ -76,6 +77,7 @@ const buttonTextVariants = cva('shrink font-medium', {
             ghost: 'text-primary-text',
             danger: 'text-on-dark',
             white: 'text-navy',
+            'on-dark': 'text-on-dark',
             text: 'text-secondary',
             link: 'text-primary',
             muted: 'text-muted-foreground',
@@ -92,6 +94,7 @@ const buttonTextVariants = cva('shrink font-medium', {
     },
     compoundVariants: [
         { variant: 'white', size: 'sm', className: 'text-body-sm text-ink font-semibold' },
+        { variant: 'on-dark', className: 'text-body font-medium' },
         {
             variant: [...KIT_VARIANTS],
             disabled: true,
@@ -139,11 +142,7 @@ function Button({
     return (
         <TextClassContext.Provider
             value={cn(
-                buttonTextVariants({
-                    variant,
-                    size,
-                    disabled: looksDisabled,
-                }),
+                buttonTextVariants({ variant, size, disabled: looksDisabled }),
                 textClassName,
             )}
         >

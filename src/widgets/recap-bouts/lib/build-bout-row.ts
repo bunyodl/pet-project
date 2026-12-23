@@ -1,17 +1,9 @@
 import type { UserPicksFight } from '@/entities/prediction';
 
-import {
-    NO_POINTS,
-    NO_WINNER_METHODS,
-    UNDERDOG_NOTE,
-    UNKNOWN_NAME,
-} from '../config/recap-bouts-config';
-import type { BoutRowData } from '../types/bout-row.type';
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 
-function lastName(fullName: string | null): string {
-    const name = fullName?.trim();
-    return name ? (name.split(/\s+/).pop() ?? name) : UNKNOWN_NAME;
-}
+import { NO_POINTS, NO_WINNER_METHODS, UNDERDOG_NOTE } from '../config/recap-bouts-config';
+import type { BoutRowData } from '../types/bout-row.type';
 
 function fighterById(fight: UserPicksFight, id: number | null) {
     if (id === fight.fighter1Card.id) {
@@ -27,7 +19,7 @@ function resultLine(fight: UserPicksFight, right: boolean): string {
     const underdog = right && fight.prediction.isUnderdogPick;
 
     return [
-        winner ? `${lastName(winner.fullName)} won` : null,
+        winner ? `${getLastName(winner.fullName)} won` : null,
         method || null,
         underdog ? UNDERDOG_NOTE : null,
     ]
@@ -46,7 +38,7 @@ export function buildBoutRow(fight: UserPicksFight): BoutRowData {
         right,
         pick: NO_WINNER_METHODS.has(method)
             ? method
-            : `${lastName(picked?.fullName ?? null)} by ${method}`,
+            : `${getLastName(picked?.fullName)} by ${method}`,
         result: resultLine(fight, right),
         xp: right ? `+${String(prediction.xpEarned)}` : NO_POINTS,
     };

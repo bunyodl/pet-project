@@ -47,7 +47,7 @@ export function DeleteAccountDialog({
                     <AlertDialogTitle>Delete Your Account?</AlertDialogTitle>
                     <AlertDialogDescription>
                         This permanently removes your profile, follows, saved events and reminders.
-                        It can't be undone.
+                        It can’t be undone.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <TextField

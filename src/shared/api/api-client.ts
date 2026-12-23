@@ -124,7 +124,7 @@ async function throwResponseError({
     );
 
     if (!isExpectedError) {
-        reportError(error, { endpoint, status: response.status, errorData, method });
+        reportError(error, { endpoint, status: response.status, method });
     }
 
     throw error;

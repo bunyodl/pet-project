@@ -11,6 +11,7 @@ const pillVariants = cva(
         variants: {
             variant: {
                 primary: 'bg-primary active:bg-primary/90',
+                ink: 'bg-ink active:bg-ink/90',
                 off: 'border-border bg-surface border active:opacity-70',
                 outline: 'border-primary active:bg-primary-soft border bg-transparent',
             },
@@ -39,6 +40,7 @@ const pillTextVariants = cva('text-caption font-semibold', {
     variants: {
         variant: {
             primary: 'text-on-dark',
+            ink: 'text-on-dark',
             off: 'text-ink',
             outline: 'text-primary-text',
         },

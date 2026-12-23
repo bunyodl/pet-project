@@ -1,3 +1,4 @@
+import type { RecapShareData } from '@/features/share-card';
 import { buildNightBreakdown, formatXp, settleNight, tierFloorXp } from '@/features/xp-penalties';
 
 import type { Penalties } from '@/shared/api/mock/penalties/penalties';
@@ -13,6 +14,14 @@ export function buildRecap({ standing, night }: Penalties) {
     const breakdown = buildNightBreakdown(picks);
     const percent =
         breakdown.total === 0 ? 0 : Math.round((breakdown.correct / breakdown.total) * 100);
+    const share: RecapShareData = {
+        eventName: night.eventName,
+        right: breakdown.correct,
+        total: breakdown.total,
+        percent,
+        xp: breakdown.earned,
+        dots: picks.map(({ outcome }, index) => ({ id: index, hit: outcome !== 'wrong' })),
+    };
 
     return {
         eventName: night.eventName,
@@ -27,6 +36,7 @@ export function buildRecap({ standing, night }: Penalties) {
             toPercent: barPercent(totalXp, levelStartXp, nextLevelXp),
             floorNote: `${tier} floor protects you at ${formatXp(tierFloorXp(tier))} XP`,
         },
+        share,
     };
 }
 

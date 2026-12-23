@@ -4,8 +4,18 @@ import { Share } from 'react-native';
 import type { EventDetailsResponse } from '@/entities/event';
 
 import { routes } from '@/shared/config/routes';
+import { reportError } from '@/shared/lib/error-reporter';
+import { buildWebUrl } from '@/shared/lib/urls/build-web-url';
+import { showToast } from '@/shared/ui/show-toast';
 
-import { buildShareUrl } from '../../lib/build-share-url';
+async function shareEvent(eventSlug: string) {
+    try {
+        await Share.share({ message: buildWebUrl('events', eventSlug) });
+    } catch (error) {
+        reportError(error);
+        showToast({ message: "Couldn't open sharing. Try again.", tone: 'loss' });
+    }
+}
 
 export function useFightHeaderActions(event: EventDetailsResponse | undefined) {
     const router = useRouter();
@@ -20,11 +30,7 @@ export function useFightHeaderActions(event: EventDetailsResponse | undefined) {
         }
     }
 
-    const onShare = event
-        ? () => {
-              void Share.share({ message: buildShareUrl(event.slug) });
-          }
-        : null;
+    const onShare = event ? () => void shareEvent(event.slug) : null;
 
     return { onBack, onShare };
 }

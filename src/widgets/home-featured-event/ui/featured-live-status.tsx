@@ -15,7 +15,7 @@ export function FeaturedLiveStatus({ detail }: FeaturedLiveStatusProps) {
         >
             <Tag variant="live" label="LIVE" className="self-center" />
             <View className="flex-1 gap-0.5">
-                <Text className="text-body-lg text-on-dark font-bold">Prelims underway</Text>
+                <Text className="text-body-lg text-on-dark font-bold">Event underway</Text>
                 {detail ? <Text className="text-caption text-on-dark/80">{detail}</Text> : null}
             </View>
         </View>

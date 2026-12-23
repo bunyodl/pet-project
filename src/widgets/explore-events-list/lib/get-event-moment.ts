@@ -1,4 +1,4 @@
-import { parseDateOnly } from '@/shared/lib/dates/parse-date-only';
+import { getEventStart, getEventStartTime } from '@/entities/event';
 
 interface EventMomentSource {
     date: string | null;
@@ -12,13 +12,6 @@ export interface EventMoment {
 }
 
 export function getEventMoment(event: EventMomentSource): EventMoment | null {
-    if (event.time && event.startsAt) {
-        const instant = new Date(event.startsAt);
-        if (!Number.isNaN(instant.getTime())) {
-            return { date: instant, hasTime: true };
-        }
-    }
-
-    const day = parseDateOnly(event.date);
-    return day ? { date: day, hasTime: false } : null;
+    const date = getEventStart(event);
+    return date ? { date, hasTime: getEventStartTime(event) !== null } : null;
 }

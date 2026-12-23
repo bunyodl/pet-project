@@ -1,15 +1,15 @@
 import * as DialogPrimitive from '@rn-primitives/dialog';
-import { X } from 'lucide-react-native';
 import * as React from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import type Animated from 'react-native-reanimated';
 import { FadeIn, FadeOut, Keyframe, ReduceMotion } from 'react-native-reanimated';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
 
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { cn } from '@/shared/lib/class-names/cn';
-import { Icon } from '@/shared/ui/icon';
+import { DialogCloseButton } from '@/shared/ui/dialog-close-button';
 import { NativeOnlyAnimatedView } from '@/shared/ui/native-only-animated-view';
+import { type FocusTarget, OverlayPanel } from '@/shared/ui/overlay-layer';
 import { Text, TextClassContext, type TextProps } from '@/shared/ui/text';
 
 // Parts render the primitive with `asChild` around the kit's own element:
@@ -88,26 +88,13 @@ function DialogOverlay({ className, children, dismissable = true, ...props }: Di
     );
 }
 
-function DialogCloseButton() {
-    return (
-        <DialogPrimitive.Close asChild>
-            <Pressable
-                aria-label="Close"
-                hitSlop={14}
-                className="absolute top-4 right-4 opacity-70 active:opacity-100"
-            >
-                <Icon as={X} className="size-4 shrink-0" />
-            </Pressable>
-        </DialogPrimitive.Close>
-    );
-}
-
 type DialogContentProps = Omit<React.ComponentProps<typeof DialogPrimitive.Content>, 'asChild'> & {
     className?: string;
     overlayClassName?: string;
     showCloseButton?: boolean;
     dismissable?: boolean;
     portalHost?: string;
+    returnFocusRef?: FocusTarget;
 };
 
 function DialogContent({
@@ -116,6 +103,7 @@ function DialogContent({
     showCloseButton = true,
     dismissable = true,
     portalHost,
+    returnFocusRef,
     children,
     ...props
 }: DialogContentProps) {
@@ -130,13 +118,14 @@ function DialogContent({
         <DialogPortal hostName={portalHost}>
             <DialogOverlay className={overlayClassName} dismissable={dismissable}>
                 <DialogPrimitive.Content asChild {...blockClose} {...props}>
-                    <NativeOnlyAnimatedView
+                    <OverlayPanel
                         entering={dialogContentEntering}
+                        returnFocusRef={returnFocusRef}
                         className={cn(dialogContentClassName, className)}
                     >
                         {children}
                         {showCloseButton ? <DialogCloseButton /> : null}
-                    </NativeOnlyAnimatedView>
+                    </OverlayPanel>
                 </DialogPrimitive.Content>
                 {dismissable ? null : <BlockBackButton />}
             </DialogOverlay>

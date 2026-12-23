@@ -1,9 +1,10 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View } from 'react-native';
 
 import {
     useWrappedInvite,
     WRAPPED_COPY,
+    WRAPPED_INVITE_FROM_STORY,
     WrappedInviteBody,
     type WrappedStory,
 } from '@/features/wrapped';
@@ -17,6 +18,7 @@ import { WrappedBackground } from './wrapped-background';
 export function WrappedInviteScreen({ story }: { story: WrappedStory }) {
     const router = useRouter();
     const { dismiss } = useWrappedInvite();
+    const { from } = useLocalSearchParams<{ from?: string }>();
 
     return (
         <View className="bg-navy flex-1 overflow-hidden">
@@ -29,7 +31,9 @@ export function WrappedInviteScreen({ story }: { story: WrappedStory }) {
                     year={story.year.year}
                     onOpen={() => {
                         dismiss();
-                        track('wrapped_opened', {});
+                        if (from !== WRAPPED_INVITE_FROM_STORY) {
+                            track('wrapped_opened', {});
+                        }
                         router.replace(routes.wrapped.slide(1));
                     }}
                     onNotNow={() => {

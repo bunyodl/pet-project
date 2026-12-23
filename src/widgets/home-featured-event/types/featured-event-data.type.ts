@@ -12,7 +12,6 @@ export interface FeaturedEventData {
     startsAt: number | null;
     lockAt: number | null;
     whenLine: string;
-    timeText: string | null;
     boutCount: number;
     predictionsOpen: boolean;
 }

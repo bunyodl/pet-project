@@ -11,6 +11,7 @@ import { FightSplitBlock } from './fight-split-block';
 export function FightWhoYouGot({
     fighterNames,
     split,
+    blind,
     splitStatus,
     onRetrySplit,
     lockAt,
@@ -38,6 +39,7 @@ export function FightWhoYouGot({
             <FightSplitBlock
                 fighterNames={fighterNames}
                 split={split}
+                blind={blind}
                 status={splitStatus}
                 onRetry={onRetrySplit}
                 locked={locked}

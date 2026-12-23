@@ -17,13 +17,7 @@ export function GuestAuthActions() {
             </FeatureGate>
             <FeatureGate name="signIn">
                 <Link href={routes.signIn(routes.me)} asChild>
-                    <Button
-                        variant="text"
-                        size="xl"
-                        shape="default"
-                        className="border-on-dark-track rounded-lg border"
-                        textClassName="text-body text-on-dark font-medium"
-                    >
+                    <Button variant="on-dark" size="xl" shape="default">
                         Sign In
                     </Button>
                 </Link>

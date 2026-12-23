@@ -9,22 +9,13 @@ import { FeaturedEventCard } from './featured-event-card';
 interface FeaturedEventReadyProps {
     event: FeaturedEventData;
     now: number;
-    guardPredict: (action: () => void) => void;
 }
 
-export function FeaturedEventReady({ event, now, guardPredict }: FeaturedEventReadyProps) {
+export function FeaturedEventReady({ event, now }: FeaturedEventReadyProps) {
     const liveRounds = useFeature('liveRounds');
     const stage = getCountdownStage(event.startsAt, now);
     const picked = usePickedCount(event.slug, stage === 'soon' && event.predictionsOpen);
     const liveBout = liveRounds.source === 'mock' ? getLiveBoutMock(event.boutCount) : null;
 
-    return (
-        <FeaturedEventCard
-            event={event}
-            now={now}
-            picked={picked}
-            liveBout={liveBout}
-            guardPredict={guardPredict}
-        />
-    );
+    return <FeaturedEventCard event={event} now={now} picked={picked} liveBout={liveBout} />;
 }

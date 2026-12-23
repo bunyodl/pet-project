@@ -19,16 +19,9 @@ interface FeaturedEventCardProps {
     now: number;
     picked: number | null;
     liveBout: LiveBout | null;
-    guardPredict: (action: () => void) => void;
 }
 
-export function FeaturedEventCard({
-    event,
-    now,
-    picked,
-    liveBout,
-    guardPredict,
-}: FeaturedEventCardProps) {
+export function FeaturedEventCard({ event, now, picked, liveBout }: FeaturedEventCardProps) {
     const { startsAt } = event;
     const stage = getCountdownStage(startsAt, now);
     useStageAnnouncement(stage, event.name);
@@ -61,12 +54,7 @@ export function FeaturedEventCard({
                             liveBout={liveBout}
                         />
                     ) : null}
-                    <FeaturedCta
-                        slug={event.slug}
-                        stage={stage}
-                        canPick={canPick}
-                        guardPredict={guardPredict}
-                    />
+                    <FeaturedCta slug={event.slug} stage={stage} canPick={canPick} />
                 </View>
             </Pressable>
         </Link>

@@ -24,7 +24,7 @@ export function useFightScreenData(fight: FightRecord) {
         eventSlug,
         enabled: predictionsOn && eventSlug !== '',
     });
-    const picks = useGetUserEventPredictions(eventSlug, phase === 'after');
+    const picks = useGetUserEventPredictions(eventSlug, predictionsOn || phase === 'after');
 
     const statsStatus = toStatsStatus({
         isError: stats.isError,

@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { predictionQueryKeys } from '@/entities/prediction';
+import { sendVerificationEmail } from '@/entities/user';
 
 import { track } from '@/shared/lib/analytics/analytics';
 import { reportError } from '@/shared/lib/error-reporter';
@@ -9,7 +10,6 @@ import { currentAuthScreen } from '@/shared/lib/session/auth-request';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
-import { sendVerificationEmail } from '../../api/send-verification-email';
 import { findFreeUsername } from '../../lib/find-free-username';
 import { SIGN_UP_FAILED_MESSAGE, SignUpError, toSignUpError } from '../../lib/sign-up-error';
 import type { SignUpFormData } from '../schemas/sign-up-form.schema';

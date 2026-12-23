@@ -7,8 +7,14 @@ import { getBackupCodes, regenerateBackupCodes } from '@/shared/api/mock/two-fac
 import { routes } from '@/shared/config/routes';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { requireOnline } from '@/shared/lib/offline/require-online';
+import { showToast } from '@/shared/ui/show-toast';
 
 type CodesSource = 'saved' | 'new';
+
+const FAILED_MESSAGES: Record<CodesSource, string> = {
+    saved: "We couldn't load your backup codes. Try again in a moment.",
+    new: "We couldn't make new backup codes. Try again in a moment.",
+};
 
 export function useOpenBackupCodes(source: CodesSource) {
     const router = useRouter();
@@ -21,13 +27,13 @@ export function useOpenBackupCodes(source: CodesSource) {
                     : await getBackupCodes(userId);
             setShownBackupCodes({ codes, setup: false });
         },
-        onSuccess: () => router.push(routes.twoFactor.backup),
+        onError: () => showToast({ message: FAILED_MESSAGES[source], tone: 'loss' }),
     });
 
     return {
         open: () => {
             if (user && requireOnline()) {
-                mutate(user.id);
+                mutate(user.id, { onSuccess: () => router.push(routes.twoFactor.backup) });
             }
         },
         pending: isPending,

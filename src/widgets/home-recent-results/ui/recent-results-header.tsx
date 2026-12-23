@@ -10,7 +10,7 @@ export function RecentResultsHeader() {
             <Text role="heading" aria-level={2} className="text-section font-semibold">
                 Recent Results
             </Text>
-            <Link href={routes.eventsHub} asChild>
+            <Link href={{ pathname: routes.eventsHub, params: { tab: 'past' } }} asChild>
                 <Pressable role="link" className="min-h-11 justify-center">
                     <Text className="text-body-sm text-primary-text font-medium">All Results</Text>
                 </Pressable>

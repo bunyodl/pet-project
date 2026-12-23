@@ -84,6 +84,7 @@ function EventPoster({
                     <StyledImage
                         source={{ uri: src }}
                         contentFit="cover"
+                        recyclingKey={src}
                         onError={() => setFailedSrc(src)}
                         className="size-full"
                     />

@@ -8,6 +8,7 @@ export const OFFLINE_DATA_PARTS: ReadonlyArray<{
     key: OfflineDataPartKey;
     name: string;
     swatchClassName: string;
+    hiddenWhenEmpty?: boolean;
 }> = [
     { key: 'events', name: 'Events', swatchClassName: 'bg-primary' },
     {
@@ -15,7 +16,8 @@ export const OFFLINE_DATA_PARTS: ReadonlyArray<{
         name: 'Fighters',
         swatchClassName: 'bg-primary-on-dark',
     },
-    { key: 'other', name: 'Other', swatchClassName: 'bg-primary-tint-border' },
+    { key: 'images', name: 'Images', swatchClassName: 'bg-primary-tint-border' },
+    { key: 'other', name: 'Other', swatchClassName: 'bg-control-off', hiddenWhenEmpty: true },
 ];
 
 export const PART_BY_QUERY_ROOT: Readonly<Record<string, OfflineDataPartKey>> = {

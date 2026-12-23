@@ -5,15 +5,22 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 
+import { ExploreOrganizationsOffline } from './explore-organizations-offline';
+
 interface ExploreOrganizationsEmptyProps {
     errorMessage: string | null;
+    offline: boolean;
     onRetry: () => void;
 }
 
 export function ExploreOrganizationsEmpty({
     errorMessage,
+    offline,
     onRetry,
 }: ExploreOrganizationsEmptyProps) {
+    if (offline) {
+        return <ExploreOrganizationsOffline onRetry={onRetry} />;
+    }
     if (errorMessage) {
         return (
             <View className="px-4 pt-5.5">

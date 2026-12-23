@@ -1,5 +1,5 @@
 import { type Href, useRouter } from 'expo-router';
-import { ArrowLeft } from 'lucide-react-native';
+import { ArrowLeft, X } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -13,13 +13,26 @@ const MIN_TOP_PADDING = 56;
 interface AuthBackHeaderProps {
     right?: ReactNode;
     fallbackHref?: Href;
+    label?: string;
+    cancel?: boolean;
 }
 
-export function AuthBackHeader({ right, fallbackHref = routes.home }: AuthBackHeaderProps) {
+export function AuthBackHeader({
+    right,
+    fallbackHref = routes.home,
+    label,
+    cancel = false,
+}: AuthBackHeaderProps) {
     const router = useRouter();
     const insets = useSafeAreaInsets();
 
-    const goBack = () => (router.canGoBack() ? router.back() : router.replace(fallbackHref));
+    const leave = () => {
+        if (!cancel && router.canGoBack()) {
+            router.back();
+            return;
+        }
+        router.replace(fallbackHref);
+    };
 
     return (
         <View
@@ -27,7 +40,11 @@ export function AuthBackHeader({ right, fallbackHref = routes.home }: AuthBackHe
             style={{ paddingTop: Math.max(insets.top, MIN_TOP_PADDING) }}
         >
             <PinnedBack>
-                <IconButton icon={ArrowLeft} label="Back" onPress={goBack} />
+                <IconButton
+                    icon={cancel ? X : ArrowLeft}
+                    label={label ?? (cancel ? 'Cancel' : 'Back')}
+                    onPress={leave}
+                />
             </PinnedBack>
             {right}
         </View>

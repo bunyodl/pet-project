@@ -49,7 +49,7 @@ function partOf(query: StoredQuery) {
 export function measureOfflineData(raw: string | null): OfflineDataSize {
     const size: OfflineDataSize = {
         totalBytes: 0,
-        partBytes: { events: 0, fighters: 0, other: 0 },
+        partBytes: { events: 0, fighters: 0, images: 0, other: 0 },
     };
     if (raw === null) {
         return size;

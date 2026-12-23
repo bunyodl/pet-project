@@ -5,6 +5,11 @@ import type {
 
 import { getFightStart } from './get-fight-start';
 
+export interface NextFight {
+    fight: ScheduledFighterFightResponse;
+    start: Date;
+}
+
 function startOfDay(time: number): number {
     const day = new Date(time);
 
@@ -14,15 +19,15 @@ function startOfDay(time: number): number {
 export function getNextFight(
     records: FightingRecordDetailsResponse[],
     now: number,
-): ScheduledFighterFightResponse | undefined {
+): NextFight | undefined {
     const today = startOfDay(now);
 
     return records
         .flatMap(record => record.fights?.scheduledFights ?? [])
         .flatMap(fight => {
-            const start = getFightStart(fight)?.getTime();
+            const start = getFightStart(fight);
 
-            return start !== undefined && start >= today ? [{ fight, start }] : [];
+            return start && start.getTime() >= today ? [{ fight, start }] : [];
         })
-        .sort((a, b) => a.start - b.start)[0]?.fight;
+        .sort((a, b) => a.start.getTime() - b.start.getTime())[0];
 }

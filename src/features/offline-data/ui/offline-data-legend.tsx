@@ -10,7 +10,9 @@ import type { OfflineDataSize } from '../types/offline-data-size.type';
 export function OfflineDataLegend({ size }: { size: OfflineDataSize }) {
     return (
         <View className="flex-row flex-wrap gap-3.5">
-            {OFFLINE_DATA_PARTS.map(part => (
+            {OFFLINE_DATA_PARTS.filter(
+                part => !part.hiddenWhenEmpty || size.partBytes[part.key] > 0,
+            ).map(part => (
                 <View key={part.key} className="flex-row items-center gap-1.5">
                     <View aria-hidden className={cn('rounded-pill size-2', part.swatchClassName)} />
                     <Text className="text-caption text-text-secondary">

@@ -1,5 +1,5 @@
 import { authPost } from '@/shared/lib/session/auth-request';
-import type { AuthResult, SessionUser } from '@/shared/lib/session/auth-types';
+import type { AuthResult, CallOptions, SessionUser } from '@/shared/lib/session/auth-types';
 import { withoutToken } from '@/shared/lib/session/without-token';
 
 interface GoogleSignInData {
@@ -26,9 +26,10 @@ function googleIdTokenBody(idToken: string): GoogleIdTokenBody {
 
 export async function signInWithGoogleIdToken(
     idToken: string,
+    options?: CallOptions,
 ): Promise<AuthResult<Omit<GoogleSignInData, 'token'>>> {
     return withoutToken(
-        await authPost<GoogleSignInData>('/sign-in/social', googleIdTokenBody(idToken)),
+        await authPost<GoogleSignInData>('/sign-in/social', googleIdTokenBody(idToken), options),
     );
 }
 

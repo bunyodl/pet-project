@@ -16,7 +16,7 @@ export function PerkRow({ title, description }: PerkRowProps) {
                 <Icon as={Check} strokeWidth={3} className="text-win size-3.5" />
             </View>
             <View className="flex-1 gap-0.5">
-                <Text className="text-body-lg font-semibold">{title}</Text>
+                <Text className="text-body-lg leading-[1.2] font-semibold">{title}</Text>
                 <Text className="text-body-sm text-text-muted leading-[1.5]">{description}</Text>
             </View>
         </View>

@@ -1,9 +1,7 @@
 import type { EventDetailsResponse } from '@/entities/event';
 import { groupFightCards } from '@/entities/event';
 
-function lastName(fullName: string): string {
-    return fullName.trim().split(/\s+/).at(-1) ?? fullName;
-}
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 
 export function getMainEventTitle(fightCards: EventDetailsResponse['fightCards']): string | null {
     const mainEvent = groupFightCards({ fightCards })[0]?.fights[0];
@@ -11,7 +9,7 @@ export function getMainEventTitle(fightCards: EventDetailsResponse['fightCards']
         return null;
     }
     const { fighter1Card, fighter2Card } = mainEvent;
-    return `${lastName(fighter1Card.fullName)} vs. ${lastName(fighter2Card.fullName)}`;
+    return `${getLastName(fighter1Card.fullName)} vs. ${getLastName(fighter2Card.fullName)}`;
 }
 
 export function countBouts(fightCards: EventDetailsResponse['fightCards']): number {

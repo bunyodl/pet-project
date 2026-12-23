@@ -9,6 +9,7 @@ export type FightSplitStatus = 'pending' | 'error' | 'ready';
 export interface FightWhoYouGotProps {
     fighterNames: readonly [string, string];
     split: FightSplit | null;
+    blind: boolean;
     splitStatus: FightSplitStatus;
     onRetrySplit: () => void;
     lockAt: number | null;

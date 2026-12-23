@@ -9,7 +9,6 @@ interface WhenSource {
 
 interface EventWhen {
     whenLine: string;
-    timeText: string | null;
 }
 
 const JOINER = ' · ';
@@ -48,18 +47,13 @@ export function formatEventWhen(event: WhenSource): EventWhen {
 
     if (event.time && instant && !Number.isNaN(instant.getTime())) {
         const timeZone = event.timezone ?? undefined;
-        const timeText = formatTime(instant, timeZone);
-        const parts = [formatDay(instant, timeZone), timeText, place];
-        return {
-            whenLine: parts.filter(Boolean).join(JOINER),
-            timeText,
-        };
+        const parts = [formatDay(instant, timeZone), formatTime(instant, timeZone), place];
+        return { whenLine: parts.filter(Boolean).join(JOINER) };
     }
 
     const day = event.date ? new Date(`${event.date}T00:00:00Z`) : null;
     const dayText = day && !Number.isNaN(day.getTime()) ? formatDay(day, 'UTC') : '';
     return {
         whenLine: [dayText, place].filter(Boolean).join(JOINER),
-        timeText: null,
     };
 }

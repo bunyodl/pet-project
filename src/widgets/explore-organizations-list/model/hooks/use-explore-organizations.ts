@@ -9,22 +9,16 @@ export function useExploreOrganizations() {
     const query = useOrganizationsQuery();
     const { refreshing, onRefresh } = usePullToRefresh(query.refetch);
 
-    let errorMessage: string | null = null;
-    if (query.organizations.length === 0) {
-        if (query.error || query.waitsOffline) {
-            errorMessage = LOAD_ERROR_MESSAGE;
-        }
-    }
-
     return {
         items: query.organizations.map(toOrganizationItem),
         summary: query.total === null ? null : buildSummary(query.total),
         isLoading: query.isLoading && query.organizations.length === 0,
-        errorMessage,
+        errorMessage: query.failed ? LOAD_ERROR_MESSAGE : null,
+        offline: query.offline,
         hasNextPage: query.hasNextPage,
         isFetchingNextPage: query.isFetchingNextPage,
         fetchNextPage: query.fetchNextPage,
-        refetch: query.refetch,
+        retry: query.retry,
         refreshing,
         onRefresh,
     };
