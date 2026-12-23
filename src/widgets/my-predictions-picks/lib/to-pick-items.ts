@@ -21,6 +21,7 @@ export function toPickItems(
             return {
                 kind: 'pick',
                 key: `${status}-${String(fight.id)}`,
+                eventSlug: event.slug,
                 row: {
                     key: String(fight.id),
                     fightId: fight.id,

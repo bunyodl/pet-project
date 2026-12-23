@@ -8,13 +8,14 @@ import { PredictSheetContent } from './predict-sheet-content';
 
 export function PredictSheet({
     fightId,
+    eventSlug = null,
     onFightChange,
     onClose,
     settings,
     returnTo,
     socialSignIn,
 }: PredictSheetProps) {
-    const content = useSheetContext(fightId);
+    const content = useSheetContext(fightId, eventSlug);
     useHardwareBack(content !== null, onClose);
 
     if (!content) {

@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import type { PredictedMethod, UserEventPrediction } from '@/entities/prediction';
 
+import { pickableMethod } from '../../lib/pickable-method';
 import type { PickChoice, PickPhase } from '../../types/predict-pick.type';
 
 export function usePickDraft(saved: UserEventPrediction | undefined, initial?: PickChoice) {
@@ -25,7 +26,10 @@ export function usePickDraft(saved: UserEventPrediction | undefined, initial?: P
             setPhase('editing');
         },
         chooseMethod: (method: PredictedMethod) => setDraft({ winnerId: choice.winnerId, method }),
-        edit: () => setPhase('editing'),
+        edit: () => {
+            setDraft({ winnerId: choice.winnerId, method: pickableMethod(choice.method) });
+            setPhase('editing');
+        },
         markLocked: () => setPhase('locked'),
     };
 }
