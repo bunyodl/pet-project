@@ -4,21 +4,20 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { OptionCard } from '@/shared/ui/option-card';
 import { Tag } from '@/shared/ui/tag';
 
-import { UNDERDOG_XP } from '../config/pick-rules';
-
 interface FighterOptionProps {
     card: FightFighterCardResponse;
+    subtitle: string | undefined;
+    tag: string | null;
     selected: boolean;
-    underdog: boolean;
     onSelect: () => void;
 }
 
-export function FighterOption({ card, selected, underdog, onSelect }: FighterOptionProps) {
+export function FighterOption({ card, subtitle, tag, selected, onSelect }: FighterOptionProps) {
     return (
         <OptionCard
             layout="stacked"
             title={card.fullName}
-            subtitle={card.recordBeforeFight || undefined}
+            subtitle={subtitle}
             selected={selected}
             onSelect={onSelect}
             className="min-w-0 flex-1"
@@ -31,14 +30,7 @@ export function FighterOption({ card, selected, underdog, onSelect }: FighterOpt
                 </Avatar>
             }
         >
-            {underdog ? (
-                <Tag
-                    variant="gold"
-                    shape="pill"
-                    label={`Underdog · +${UNDERDOG_XP} XP`}
-                    className="self-center"
-                />
-            ) : null}
+            {tag ? <Tag variant="gold" shape="pill" label={tag} className="self-center" /> : null}
         </OptionCard>
     );
 }
