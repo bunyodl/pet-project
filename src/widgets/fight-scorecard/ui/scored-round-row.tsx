@@ -5,7 +5,7 @@ import type { RoundScore } from '@/features/score-round';
 import { ScoreRow } from '@/shared/ui/score-row';
 import { Text } from '@/shared/ui/text';
 
-const ROUND_MAX = 10;
+import { ROUND_MAX } from '../config/scorecard-config';
 
 interface ScoredRoundRowProps {
     round: number;

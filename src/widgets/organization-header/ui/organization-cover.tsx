@@ -1,4 +1,5 @@
-import { ArrowLeft, Share } from 'lucide-react-native';
+import ArrowLeft from 'lucide-react-native/icons/arrow-left';
+import Share from 'lucide-react-native/icons/share';
 import { Share as NativeShare, View } from 'react-native';
 
 import { IconButton } from '@/shared/ui/icon-button';

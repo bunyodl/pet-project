@@ -8,13 +8,11 @@ import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
 
 import { type AuthGateIntent, getAuthGateCopy } from '../config/auth-gate-copy';
+import { PREDICT_SHEET, SHEET } from '../config/auth-gate-style';
 import { AuthGateActions } from './auth-gate-actions';
 import { AuthGateHeading } from './auth-gate-heading';
 import { AuthGatePredictActions } from './auth-gate-predict-actions';
 import { BookmarkBadge } from './bookmark-badge';
-
-const SHEET = 'gap-4.5';
-const PREDICT_SHEET = 'gap-4 rounded-t-[24px]';
 
 interface AuthGateSheetProps {
     intent: AuthGateIntent | null;

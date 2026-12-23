@@ -8,15 +8,13 @@ import {
 } from '@/features/score-fight';
 import { useSavedRounds, useScoreRound } from '@/features/score-round';
 
-import type { RefereeDeduction } from '@/shared/api/mock/round-scoring/round-scoring';
 import { Button } from '@/shared/ui/button';
 
+import { NO_DEDUCTIONS } from '../config/scorecard-config';
 import { makeScoreDraft } from '../lib/make-score-draft';
 import { pickAfterCard } from '../lib/pick-after-card';
 import type { FightScorecardProps } from '../types/fight-scorecard-props.type';
 import { AfterCardSection } from './after-card-section';
-
-const NO_DEDUCTIONS: RefereeDeduction[] = [];
 
 type ScorecardAfterProps = FightScorecardProps & {
     rules: FightRules;

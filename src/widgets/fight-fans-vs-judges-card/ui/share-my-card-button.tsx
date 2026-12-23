@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Share } from 'lucide-react-native';
+import Share from 'lucide-react-native/icons/share';
 
 import { routes } from '@/shared/config/routes';
 import { useFeature } from '@/shared/hooks/use-feature';

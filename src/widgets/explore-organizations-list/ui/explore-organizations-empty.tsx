@@ -1,4 +1,4 @@
-import { Building2 } from 'lucide-react-native';
+import Building2 from 'lucide-react-native/icons/building-complex';
 import { View } from 'react-native';
 
 import { Banner } from '@/shared/ui/banner';

@@ -1,4 +1,7 @@
-import { Calendar, Compass, House, User } from 'lucide-react-native';
+import Calendar from 'lucide-react-native/icons/calendar';
+import Compass from 'lucide-react-native/icons/compass';
+import House from 'lucide-react-native/icons/house';
+import User from 'lucide-react-native/icons/user';
 
 import type { FeatureName } from '@/shared/config/feature-flags/registry';
 import { routes } from '@/shared/config/routes';

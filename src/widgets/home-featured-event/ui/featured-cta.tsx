@@ -7,6 +7,7 @@ import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 
 import type { CountdownStage } from '../lib/get-countdown-stage';
+import { getFeaturedCta } from '../lib/get-featured-cta';
 import { useFirstUnpickedBout } from '../model/hooks/use-first-unpicked-bout';
 
 interface FeaturedCtaProps {
@@ -15,21 +16,11 @@ interface FeaturedCtaProps {
     canPick: boolean;
 }
 
-function getCta(stage: CountdownStage, canPick: boolean) {
-    if (stage === 'live') {
-        return { label: 'Follow It Live', variant: 'white' } as const;
-    }
-    if (stage === 'soon' && canPick) {
-        return { label: 'Make Your Picks', variant: 'white' } as const;
-    }
-    return { label: 'View Event', variant: 'white' } as const;
-}
-
 export function FeaturedCta({ slug, stage, canPick }: FeaturedCtaProps) {
     const router = useRouter();
     const predictSheet = usePredictSheet();
     const { settings } = usePredictionSettings();
-    const { label, variant } = getCta(stage, canPick);
+    const { label, variant } = getFeaturedCta(stage, canPick);
     const fightId = useFirstUnpickedBout(slug, stage === 'soon' && canPick);
 
     return (

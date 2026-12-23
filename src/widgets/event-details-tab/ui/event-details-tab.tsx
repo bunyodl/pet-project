@@ -1,4 +1,4 @@
-import { Info } from 'lucide-react-native';
+import Info from 'lucide-react-native/icons/info';
 import { View } from 'react-native';
 
 import type { EventDetailsResponse } from '@/entities/event';

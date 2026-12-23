@@ -11,4 +11,11 @@ export const METHOD_SEGMENTS = [
 
 export const LOSS_SEGMENT = { label: 'Losses', fill: LOSS_FILL } as const;
 
+export const LAST_FIVE_STYLE = {
+    W: { circle: 'bg-win-bg', text: 'text-win' },
+    L: { circle: 'bg-loss-bg', text: 'text-loss' },
+    D: { circle: 'bg-surface', text: 'text-text-secondary' },
+    NC: { circle: 'bg-surface', text: 'text-text-secondary' },
+} as const;
+
 export type MethodKey = (typeof METHOD_SEGMENTS)[number]['key'];

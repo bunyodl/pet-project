@@ -1,4 +1,4 @@
-import { Bookmark } from 'lucide-react-native';
+import Bookmark from 'lucide-react-native/icons/bookmark';
 
 import { useSaveEvent } from '@/features/save-event';
 

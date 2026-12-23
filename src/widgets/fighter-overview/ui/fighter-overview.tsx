@@ -6,12 +6,11 @@ import { useNow } from '@/shared/hooks/use-now';
 import { useUnits } from '@/shared/hooks/use-units';
 import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';
 
+import { COUNTDOWN_STEP_MS } from '../config/fighter-overview-config';
 import { getFactRows } from '../lib/get-fact-rows';
 import { FactList } from './fact-list';
 import { FightsForRow } from './fights-for-row';
 import { NextFightCard } from './next-fight-card';
-
-const COUNTDOWN_STEP_MS = 60_000;
 
 interface FighterOverviewProps {
     details: FighterDetailsResponse;

@@ -2,13 +2,12 @@ import { View } from 'react-native';
 
 import { useNow } from '@/shared/hooks/use-now';
 
+import { NOW_STEP_MS } from '../config/featured-event-config';
 import { useFeaturedEvent } from '../model/hooks/use-featured-event';
 import { FeaturedEventEmpty } from './featured-event-empty';
 import { FeaturedEventError } from './featured-event-error';
 import { FeaturedEventLoading } from './featured-event-loading';
 import { FeaturedEventReady } from './featured-event-ready';
-
-const NOW_STEP_MS = 60_000;
 
 export function HomeFeaturedEvent() {
     const now = useNow(NOW_STEP_MS);

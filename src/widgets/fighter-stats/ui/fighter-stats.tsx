@@ -1,4 +1,4 @@
-import { ChartColumn } from 'lucide-react-native';
+import ChartColumn from 'lucide-react-native/icons/chart-column';
 import { View } from 'react-native';
 
 import type { FightingRecordDetailsResponse } from '@/shared/types/fight/fighting-record-details-response.type';

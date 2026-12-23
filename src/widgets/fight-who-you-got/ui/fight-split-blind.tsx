@@ -1,4 +1,4 @@
-import { EyeOff } from 'lucide-react-native';
+import EyeOff from 'lucide-react-native/icons/eye-off';
 import { View } from 'react-native';
 
 import { Icon } from '@/shared/ui/icon';

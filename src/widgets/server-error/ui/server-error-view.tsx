@@ -1,4 +1,5 @@
-import { CircleAlert, RefreshCw } from 'lucide-react-native';
+import CircleAlert from 'lucide-react-native/icons/circle-exclamation-point';
+import RefreshCw from 'lucide-react-native/icons/refresh-cw';
 import { View } from 'react-native';
 
 import { openLink } from '@/shared/lib/open-link';

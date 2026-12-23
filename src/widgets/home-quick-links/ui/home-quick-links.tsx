@@ -1,4 +1,6 @@
-import { Calendar, Trophy, User } from 'lucide-react-native';
+import Calendar from 'lucide-react-native/icons/calendar';
+import Trophy from 'lucide-react-native/icons/trophy';
+import User from 'lucide-react-native/icons/user';
 import { View } from 'react-native';
 
 import { routes } from '@/shared/config/routes';

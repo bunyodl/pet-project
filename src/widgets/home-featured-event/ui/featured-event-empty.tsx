@@ -1,4 +1,4 @@
-import { CalendarDays } from 'lucide-react-native';
+import CalendarDays from 'lucide-react-native/icons/calendar-days';
 
 import { EmptyState } from '@/shared/ui/empty-state';
 

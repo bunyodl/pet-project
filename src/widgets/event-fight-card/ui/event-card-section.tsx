@@ -5,13 +5,12 @@ import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-re
 import { Button } from '@/shared/ui/button';
 
 import {
-    BIG_BOUT_COUNT,
-    MAIN_CARD,
     PRELIM_VISIBLE_COUNT,
     PRELIMINARY_CARD,
     SECTION_NOTES,
     SECTION_TITLES,
 } from '../config/card-sections';
+import { getBoutVariant } from '../lib/get-bout-variant';
 import { EventBout } from './event-bout';
 import { EventSectionHeading } from './event-section-heading';
 
@@ -22,14 +21,6 @@ interface EventCardSectionProps {
     onPredict: (fightId: number) => void;
     leaderOf: (fight: FightDetailsResponse) => string | null;
     faded: boolean;
-}
-
-function getVariant(cardType: string, index: number) {
-    if (cardType !== MAIN_CARD || index >= BIG_BOUT_COUNT) {
-        return 'compact';
-    }
-
-    return index === 0 ? 'main' : 'co-main';
 }
 
 export function EventCardSection({
@@ -55,7 +46,7 @@ export function EventCardSection({
                 <EventBout
                     key={fight.id}
                     fight={fight}
-                    variant={getVariant(cardType, index)}
+                    variant={getBoutVariant(cardType, index)}
                     canPredict={canPredictFight(fight)}
                     onPredict={onPredict}
                     leader={leaderOf(fight)}

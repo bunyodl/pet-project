@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react-native';
+import Users from 'lucide-react-native/icons/users';
 import { View } from 'react-native';
 
 import { Banner } from '@/shared/ui/banner';

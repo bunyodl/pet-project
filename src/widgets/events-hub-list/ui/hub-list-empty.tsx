@@ -1,4 +1,4 @@
-import { CalendarX } from 'lucide-react-native';
+import CalendarX from 'lucide-react-native/icons/calendar-x';
 
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';

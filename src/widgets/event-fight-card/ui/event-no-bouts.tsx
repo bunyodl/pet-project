@@ -1,4 +1,4 @@
-import { Swords } from 'lucide-react-native';
+import Swords from 'lucide-react-native/icons/swords';
 
 import { EmptyState } from '@/shared/ui/empty-state';
 

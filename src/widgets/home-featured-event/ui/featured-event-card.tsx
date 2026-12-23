@@ -5,14 +5,13 @@ import { routes } from '@/shared/config/routes';
 import { EventPoster } from '@/shared/ui/event-poster';
 import { Text } from '@/shared/ui/text';
 
+import { TITLE_CLASS } from '../config/featured-event-config';
 import { getCountdownStage } from '../lib/get-countdown-stage';
 import { isLockOpen } from '../lib/get-lock-line';
 import { useStageAnnouncement } from '../model/hooks/use-stage-announcement';
 import type { FeaturedEventData, LiveBout } from '../types/featured-event-data.type';
 import { FeaturedCta } from './featured-cta';
 import { FeaturedStage } from './featured-stage';
-
-const TITLE_CLASS = 'text-[22px] leading-[1.25] font-semibold text-on-dark';
 
 interface FeaturedEventCardProps {
     event: FeaturedEventData;

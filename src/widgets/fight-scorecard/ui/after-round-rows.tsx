@@ -3,12 +3,11 @@ import type { RoundFighter } from '@/features/score-round';
 import type { RefereeDeduction, SavedRound } from '@/shared/api/mock/round-scoring/round-scoring';
 import { ScoreRow } from '@/shared/ui/score-row';
 
+import { ROUND_MAX } from '../config/scorecard-config';
 import { buildScorecardRows } from '../lib/build-scorecard-rows';
 import { toAfterState } from '../lib/to-after-state';
 import { LockedRoundRow } from './locked-round-row';
 import { ScoredRoundRow } from './scored-round-row';
-
-const ROUND_MAX = 10;
 
 interface AfterRoundRowsProps {
     fighters: readonly [RoundFighter, RoundFighter];

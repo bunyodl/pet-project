@@ -1,15 +1,13 @@
 import { Pressable } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { PRESS_MS, PRESSED_OPACITY } from '@/widgets/tab-bar/config/tab-bar-config';
 import type { Tab } from '@/widgets/tab-bar/config/tabs';
 
 import { FIXED_BOX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-
-const PRESSED_OPACITY = 0.7;
-const PRESS_MS = 100;
 
 interface TabBarItemProps {
     tab: Tab;

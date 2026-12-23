@@ -3,10 +3,9 @@ import { type EventDetailsResponse, getEventStartTime } from '@/entities/event';
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { useNow } from '@/shared/hooks/use-now';
 
+import { CLOCK_STEP_MS } from '../config/event-actions-config';
 import type { EventActionsGuard } from '../types/event-actions-guard';
 import { RemindMeButton } from './remind-me-button';
-
-const CLOCK_STEP_MS = 60_000;
 
 interface RemindMeSlotProps {
     event: EventDetailsResponse;

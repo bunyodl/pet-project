@@ -1,4 +1,5 @@
-import { ExternalLink, Tv } from 'lucide-react-native';
+import ExternalLink from 'lucide-react-native/icons/external-link';
+import Tv from 'lucide-react-native/icons/tv';
 import { Pressable, View } from 'react-native';
 
 import { getOpenableUrl, openLink } from '@/shared/lib/open-link';

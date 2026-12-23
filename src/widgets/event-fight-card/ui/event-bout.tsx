@@ -6,11 +6,9 @@ import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabl
 import { routes } from '@/shared/config/routes';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
+import { BOUT_PREFIX, FADED_CLASS } from '../config/card-sections';
 import { getBoutLabel } from '../lib/get-bout-label';
 import { toBoutFighter } from '../lib/to-bout-fighter';
-
-const BOUT_PREFIX = { main: 'Main Event', 'co-main': 'Co-Main' } as const;
-const FADED_CLASS = 'opacity-55';
 
 interface EventBoutProps {
     fight: FightDetailsResponse;

@@ -2,14 +2,12 @@ import { View } from 'react-native';
 
 import { Skeleton } from '@/shared/ui/skeleton';
 
-import { SKELETON_ROW_COUNT } from '../config/hub-list-config';
-
-const ROWS = Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => index);
+import { SKELETON_ROWS } from '../config/hub-list-config';
 
 export function HubSkeleton() {
     return (
         <View aria-busy className="px-4 pt-7">
-            {ROWS.map(row => (
+            {SKELETON_ROWS.map(row => (
                 <View
                     key={row}
                     className="border-divider flex-row items-center gap-3.5 border-b py-3.5"

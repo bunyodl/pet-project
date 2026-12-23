@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { Bookmark } from 'lucide-react-native';
+import Bookmark from 'lucide-react-native/icons/bookmark';
 import { View } from 'react-native';
 
 import { useSavedEvents } from '@/features/save-event';
