@@ -1,4 +1,5 @@
-import { isPickingClosed } from '../lib/is-picking-closed';
+import { isPickingClosed } from '@/entities/prediction';
+
 import { usePredictSheetFlow } from '../model/hooks/use-predict-sheet-flow';
 import type { PredictSheetContentProps } from '../types/predict-sheet-content.type';
 import { ReadOnlyBody } from './read-only-body';

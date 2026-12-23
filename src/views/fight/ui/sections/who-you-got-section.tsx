@@ -5,11 +5,12 @@ import { FightWhoYouGot } from '@/widgets/fight-who-you-got';
 import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
 import { usePredictionSettings } from '@/features/prediction-settings';
 
-import { getPredictionLockDate } from '@/entities/prediction';
+import { getPredictionLockDate, isPickingClosed } from '@/entities/prediction';
 
 import { useFeature } from '@/shared/hooks/use-feature';
 
 import { buildSplit } from '../../lib/build-split';
+import { findEventFight } from '../../lib/find-event-fight';
 import { getLastName } from '../../lib/get-last-name';
 import type { FightScreenData } from '../../types/fight-screen-data.type';
 
@@ -25,10 +26,11 @@ export function WhoYouGotSection({ data }: { data: FightScreenData }) {
 
     const lockDate = event ? getPredictionLockDate(event) : null;
     const lockAt = lockDate?.getTime() ?? null;
-    const canPredict =
-        event?.predictionsEnabled === true &&
-        phase === 'before' &&
-        (lockAt === null || now < lockAt);
+    const eventFight = findEventFight(event, fight.id);
+    const locked =
+        event !== undefined &&
+        (eventFight === undefined || isPickingClosed({ event, fight: eventFight, now }));
+    const canPredict = event !== undefined && !locked && phase === 'before';
 
     return (
         <View className="mx-4 mt-5">
@@ -44,6 +46,7 @@ export function WhoYouGotSection({ data }: { data: FightScreenData }) {
                 splitStatus={stats.status}
                 onRetrySplit={stats.retry}
                 lockAt={lockAt}
+                locked={locked}
                 now={now}
                 canPredict={canPredict}
                 onPredict={() => predictSheet.open({ fightId: fight.id })}

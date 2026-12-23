@@ -14,10 +14,13 @@ export function FightWhoYouGot({
     splitStatus,
     onRetrySplit,
     lockAt,
+    locked,
     now,
     canPredict,
     onPredict,
 }: FightWhoYouGotProps) {
+    const lockLabel = formatLockLabel({ lockAt, now, locked });
+
     return (
         <Card
             role="region"
@@ -28,10 +31,8 @@ export function FightWhoYouGot({
                 <Text role="heading" className="text-card-title font-semibold">
                     Who You Got?
                 </Text>
-                {lockAt === null ? null : (
-                    <Text className="text-caption text-text-muted">
-                        {formatLockLabel(lockAt, now)}
-                    </Text>
+                {lockLabel === null ? null : (
+                    <Text className="text-caption text-text-muted">{lockLabel}</Text>
                 )}
             </View>
             <FightSplitBlock
@@ -39,6 +40,7 @@ export function FightWhoYouGot({
                 split={split}
                 status={splitStatus}
                 onRetry={onRetrySplit}
+                locked={locked}
             />
             {canPredict ? <Button onPress={onPredict}>Predict Now</Button> : null}
         </Card>
