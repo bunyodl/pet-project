@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ExternalLink } from 'lucide-react-native';
+import { Platform } from 'react-native';
 
 import { useOpenAuthenticator } from '@/views/two-factor/open-app/model/hooks/use-open-authenticator';
 import { AppHandoffCard } from '@/views/two-factor/open-app/ui/app-handoff-card';
@@ -11,6 +12,8 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
+
+const STORE_NAME = Platform.OS === 'android' ? 'Play Store' : 'App Store';
 
 interface OpenAppStepProps {
     otpauthUri: string;
@@ -59,7 +62,7 @@ export function OpenAppStep({ otpauthUri }: OpenAppStepProps) {
             ) : null}
             <Text className="text-caption text-text-muted leading-normal">
                 No authenticator yet? Install Google Authenticator or Microsoft Authenticator from
-                the App Store first.
+                the {STORE_NAME} first.
             </Text>
         </StepScreen>
     );

@@ -51,7 +51,7 @@ export function WrappedPlayer({ story, slide }: WrappedPlayerProps) {
                     count={player.count}
                     index={player.index}
                     paused={player.paused || !player.autoAdvance}
-                    onFinish={player.next}
+                    onFinish={player.autoNext}
                 />
                 <WrappedHeader
                     story={story}

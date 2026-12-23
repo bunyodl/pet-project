@@ -354,6 +354,36 @@ describe('apiClient Origin', () => {
     });
 });
 
+describe('apiClient User-Agent', () => {
+    it.each(['GET', 'POST', 'DELETE'])('sends the neutral User-Agent on %s', async method => {
+        const fetchMock = mockFetch();
+        const { apiClient } = loadClient();
+
+        await apiClient('/events', { method });
+
+        expect(sentHeaders(fetchMock).get('User-Agent')).toBe('Mozilla/5.0 (compatible)');
+    });
+
+    it('keeps it over a caller User-Agent', async () => {
+        const fetchMock = mockFetch();
+        const { apiClient } = loadClient();
+
+        await apiClient('/events', { headers: { 'User-Agent': 'okhttp/4.12.0' } });
+
+        expect(sentHeaders(fetchMock).get('User-Agent')).toBe('Mozilla/5.0 (compatible)');
+    });
+
+    it('names no platform', () => {
+        const { NEUTRAL_USER_AGENT } = jest.requireActual<
+            typeof import('@/shared/config/user-agent')
+        >('@/shared/config/user-agent');
+
+        expect(NEUTRAL_USER_AGENT).not.toMatch(
+            /expo|okhttp|cfnetwork|darwin|dalvik|ios|iphone|ipad|android|mobile|app|react/i,
+        );
+    });
+});
+
 describe('apiClient request options', () => {
     it('omits credentials unless the caller sets them', async () => {
         const fetchMock = mockFetch();
