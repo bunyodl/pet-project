@@ -99,7 +99,11 @@ const VIEWED = { kind: 'fighter', slug: 'khamzat-chimaev-76318', name: 'Khamzat 
 
 async function seedDeviceHistory(client: QueryClient): Promise<void> {
     await writeRecentSearches(['khamzat']);
-    client.setQueryData(searchHistoryQueryKeys.all, ['khamzat']);
+    await client.prefetchQuery({
+        queryKey: searchHistoryQueryKeys.all,
+        queryFn: readRecentSearches,
+        meta: { persist: false },
+    });
     await recordRecentView(VIEWED);
 }
 
