@@ -1,4 +1,4 @@
-import { ChevronLeft, Share } from 'lucide-react-native';
+import { ArrowLeft, Share } from 'lucide-react-native';
 import { Share as NativeShare, View } from 'react-native';
 
 import type { FighterProfileResponse } from '@/entities/fighter';
@@ -41,7 +41,7 @@ export function FighterHeroPoster({ profile, record }: FighterHeroPosterProps) {
                 style={{ top: topOffset }}
             >
                 <PinnedBack>
-                    <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
+                    <IconButton icon={ArrowLeft} label="Back" onPress={goBack} />
                 </PinnedBack>
                 <IconButton
                     icon={Share}

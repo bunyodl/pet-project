@@ -9,8 +9,26 @@ interface ScoreRowProps {
     max: number;
     label: string;
     tieLabel?: string;
+    variant?: 'default' | 'total';
     className?: string;
 }
+
+const LOOKS = {
+    default: {
+        number: 'text-number-md w-11',
+        label: 'text-micro text-text-muted font-semibold',
+        bar: 'h-2',
+        left: 'bg-surface rounded-l-xs',
+        right: 'bg-surface rounded-r-xs',
+    },
+    total: {
+        number: 'text-number-lg w-13',
+        label: 'text-micro text-ink font-bold',
+        bar: 'h-2.5',
+        left: 'bg-background rounded-l-full',
+        right: 'bg-background rounded-r-full',
+    },
+} as const;
 
 function fillWidth(score: number, max: number) {
     const share = max > 0 ? (score / max) * 100 : 0;
@@ -23,8 +41,10 @@ function ScoreRow({
     max,
     label,
     tieLabel = 'Even',
+    variant = 'default',
     className,
 }: ScoreRowProps) {
+    const look = LOOKS[variant];
     const tied = leftScore === rightScore;
     const leftWins = leftScore > rightScore;
     const text = tied ? `${label} · ${tieLabel}` : label;
@@ -40,7 +60,8 @@ function ScoreRow({
         >
             <Text
                 className={cn(
-                    'font-display text-number-md w-11',
+                    'font-display',
+                    look.number,
                     leftWins && 'text-primary-text',
                     tied && 'text-ink',
                     !(leftWins || tied) && 'text-text-disabled',
@@ -49,15 +70,15 @@ function ScoreRow({
                 {leftScore}
             </Text>
             <View className="flex-1 gap-1.5">
-                <Text className="text-micro text-text-muted text-center font-semibold">{text}</Text>
-                <View className="h-2 flex-row gap-0.5">
-                    <View className="bg-surface flex-1 flex-row justify-end overflow-hidden rounded-l-xs">
+                <Text className={cn('text-center', look.label)}>{text}</Text>
+                <View className={cn('flex-row gap-0.5', look.bar)}>
+                    <View className={cn('flex-1 flex-row justify-end overflow-hidden', look.left)}>
                         <View
                             className="bg-primary h-full"
                             style={{ width: fillWidth(leftScore, max) }}
                         />
                     </View>
-                    <View className="bg-surface flex-1 flex-row overflow-hidden rounded-r-xs">
+                    <View className={cn('flex-1 flex-row overflow-hidden', look.right)}>
                         <View
                             className="bg-ink h-full"
                             style={{ width: fillWidth(rightScore, max) }}
@@ -67,7 +88,8 @@ function ScoreRow({
             </View>
             <Text
                 className={cn(
-                    'font-display text-number-md w-11 text-right',
+                    'font-display text-right',
+                    look.number,
                     rightScore >= leftScore ? 'text-ink' : 'text-text-disabled',
                 )}
             >

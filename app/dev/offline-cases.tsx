@@ -1,6 +1,6 @@
 import { onlineManager } from '@tanstack/react-query';
 import { Bookmark, Clock, WifiOff } from 'lucide-react-native';
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -14,7 +14,7 @@ import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { FollowButton } from '@/shared/ui/follow-button';
 import { IconButton } from '@/shared/ui/icon-button';
-import { OfflineBanner, OfflineUpdatedCaption } from '@/shared/ui/offline-banner';
+import { OfflineBanner } from '@/shared/ui/offline-banner';
 import {
     NEEDS_CONNECTION_MESSAGE,
     OfflineDisabledButton,
@@ -25,7 +25,7 @@ import { showToast } from '@/shared/ui/show-toast';
 import { Text } from '@/shared/ui/text';
 import { ToastView } from '@/shared/ui/toast-view';
 
-const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+const UPDATED_CAPTION = 'Updated 2h ago';
 const SAVED_OFFLINE = "Saved · will sync when you're back online";
 const BACK_ONLINE = 'Back online · 2 changes synced';
 const SAVE_REFUSED = 'Couldn’t save Apex Combat 7. The event was removed.';
@@ -149,8 +149,6 @@ function RefusedFollow() {
 }
 
 function BannerCase() {
-    const [openedAt] = useState(() => Date.now() - TWO_HOURS_MS);
-
     return (
         <Section
             title="Offline banner"
@@ -161,7 +159,7 @@ function BannerCase() {
                     <Banner variant="offline" message="You're offline · showing saved pages" />
                 </View>
                 <EventHeader trailing={<IconButton icon={Bookmark} label="Save event" />} />
-                <OfflineUpdatedCaption updatedAt={openedAt} className="text-left" />
+                <Text className="text-micro text-text-muted">{UPDATED_CAPTION}</Text>
             </Card>
         </Section>
     );

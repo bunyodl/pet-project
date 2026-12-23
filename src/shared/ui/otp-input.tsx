@@ -62,7 +62,7 @@ function OTPInput({ value, onChangeText, error, autoFocus, className }: OTPInput
                     inputMode="numeric"
                     keyboardType="number-pad"
                     textContentType="oneTimeCode"
-                    autoComplete="sms-otp"
+                    autoComplete="off"
                     caretHidden
                     selectionColorClassName="accent-primary"
                     className="absolute inset-0 opacity-0"
