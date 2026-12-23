@@ -69,6 +69,7 @@ describe('app.config.ts', () => {
         expect(config.scheme).toBe(scheme);
         expect(config.ios?.bundleIdentifier).toBe(identifier);
         expect(config.android?.package).toBe(identifier);
+        expect(config.android?.allowBackup).toBe(false);
         expect(config.ios?.config?.usesNonExemptEncryption).toBe(false);
         expect(config.runtimeVersion).toEqual({ policy: 'fingerprint' });
     });

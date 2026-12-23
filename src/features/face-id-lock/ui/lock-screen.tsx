@@ -1,5 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
-import { View } from 'react-native';
+import type { ComponentRef } from 'react';
+import { AccessibilityInfo, Platform, View } from 'react-native';
 
 import { LOCKED_TITLE, UNLOCK_LABEL } from '@/features/face-id-lock/config/face-id-lock';
 import { LOCK_FAILURE_COPY } from '@/features/face-id-lock/config/failure-copy';
@@ -9,6 +10,12 @@ import type { LockFailure } from '@/features/face-id-lock/types/lock-failure.typ
 import { Button } from '@/shared/ui/button';
 import { Logo } from '@/shared/ui/logo';
 import { Text } from '@/shared/ui/text';
+
+function focusScreenReader(node: ComponentRef<typeof Text> | null) {
+    if (node && Platform.OS !== 'web') {
+        AccessibilityInfo.sendAccessibilityEvent(node, 'focus');
+    }
+}
 
 export function LockScreen({ failure }: { failure: LockFailure | null }) {
     return (
@@ -20,6 +27,7 @@ export function LockScreen({ failure }: { failure: LockFailure | null }) {
             <Logo variant="white-g" />
             <View className="items-center gap-3">
                 <Text
+                    ref={focusScreenReader}
                     role="heading"
                     className="text-section text-on-dark text-center font-semibold"
                 >

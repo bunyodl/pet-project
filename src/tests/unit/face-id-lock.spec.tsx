@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { authenticateAsync, type LocalAuthenticationError } from 'expo-local-authentication';
-import { AppState, type AppStateStatus } from 'react-native';
+import { AccessibilityInfo, AppState, type AppStateStatus, Text } from 'react-native';
 
 import { FaceIdLock } from '@/features/face-id-lock';
 import { toSwitchFailureCopy } from '@/features/face-id-lock/lib/to-switch-failure-copy';
@@ -17,6 +17,7 @@ interface ColdStart {
 }
 
 const LOCKED = 'Greyball is locked';
+const APP_TEXT = 'Your picks';
 const OLD_BUILD = "This build of Greyball can't use Face ID yet. Install the latest build.";
 const IOS_OPTION_KEYS = ['disableDeviceFallback', 'fallbackLabel', 'promptMessage'];
 const SWITCH_MESSAGES: Array<[LocalAuthenticationError, string]> = [
@@ -27,6 +28,18 @@ const SWITCH_MESSAGES: Array<[LocalAuthenticationError, string]> = [
 ];
 let now = 0;
 let changeApp: (status: AppStateStatus) => void = () => {};
+
+function renderApp() {
+    return render(
+        <FaceIdLock>
+            <Text>{APP_TEXT}</Text>
+        </FaceIdLock>,
+    );
+}
+
+function appUnderLock() {
+    return screen.getByTestId('face-id-lock-app', { includeHiddenElements: true });
+}
 
 async function spendInBackground(ms: number) {
     await act(async () => changeApp('background'));
@@ -83,7 +96,7 @@ describe('Face ID lock', () => {
             success: false,
             error: 'user_cancel',
         });
-        await render(<FaceIdLock />);
+        await renderApp();
 
         await spendInBackground(31_000);
 
@@ -91,7 +104,7 @@ describe('Face ID lock', () => {
     });
 
     it('stays open after 10 seconds in the background', async () => {
-        await render(<FaceIdLock />);
+        await renderApp();
 
         await spendInBackground(10_000);
 
@@ -99,7 +112,7 @@ describe('Face ID lock', () => {
     });
 
     it('unlocks when the prompt succeeds', async () => {
-        await render(<FaceIdLock />);
+        await renderApp();
 
         await spendInBackground(31_000);
 
@@ -112,7 +125,7 @@ describe('Face ID lock', () => {
             success: false,
             error: 'authentication_failed',
         });
-        await render(<FaceIdLock />);
+        await renderApp();
         await spendInBackground(31_000);
 
         await fireEvent.press(screen.getByRole('button', { name: 'Unlock Greyball' }));
@@ -120,6 +133,34 @@ describe('Face ID lock', () => {
         expect(authenticateAsync).toHaveBeenCalledTimes(2);
         expect(screen.getByText(LOCKED)).toBeOnTheScreen();
         expect(screen.getByRole('alert')).toHaveTextContent(/try again/);
+    });
+
+    it('hides the app from screen readers while locked and focuses the lock', async () => {
+        const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent');
+        let unlock: (result: { success: true }) => void = () => {};
+        jest.mocked(authenticateAsync).mockReturnValueOnce(
+            new Promise(resolve => {
+                unlock = resolve;
+            }),
+        );
+        await renderApp();
+        expect(screen.getByText(APP_TEXT)).toBeOnTheScreen();
+
+        await spendInBackground(31_000);
+
+        expect(appUnderLock()).toHaveProp('importantForAccessibility', 'no-hide-descendants');
+        expect(appUnderLock()).toHaveProp('accessibilityElementsHidden', true);
+        expect(appUnderLock()).toHaveProp('aria-hidden', true);
+        expect(screen.queryByText(APP_TEXT)).not.toBeOnTheScreen();
+        expect(screen.getByRole('button', { name: 'Unlock Greyball' })).toBeOnTheScreen();
+        expect(focus).toHaveBeenCalledWith(expect.anything(), 'focus');
+
+        await act(async () => unlock({ success: true }));
+
+        await waitFor(() => expect(screen.getByText(APP_TEXT)).toBeOnTheScreen());
+        expect(appUnderLock()).toHaveProp('importantForAccessibility', 'auto');
+        expect(appUnderLock()).toHaveProp('accessibilityElementsHidden', false);
+        expect(appUnderLock()).toHaveProp('aria-hidden', false);
     });
 
     it('turns on only with biometrics, never the passcode', async () => {

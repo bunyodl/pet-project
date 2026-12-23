@@ -130,7 +130,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
             usesAppleSignIn: true,
             config: { ...base.ios?.config, usesNonExemptEncryption: false },
         },
-        android: { ...base.android, package: variant.identifier },
+        android: { ...base.android, package: variant.identifier, allowBackup: false },
         runtimeVersion: { policy: 'fingerprint' },
         updates: updatesFor(config),
     };
