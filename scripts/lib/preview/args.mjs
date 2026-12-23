@@ -1,6 +1,34 @@
 const USAGE =
     'Usage: pnpm preview:shot <route> <out.png> [--full-page] [--click <selector>]… [--offline] [--settle <ms>] [--scale <n>]';
 
+const FLAGS = new Map([
+    ['--full-page', { apply: result => Object.assign(result, { fullPage: true }) }],
+    ['--offline', { apply: result => Object.assign(result, { offline: true }) }],
+    ['--click', { takes: 'value', apply: (result, value) => result.clicks.push(value) }],
+    [
+        '--settle',
+        { takes: 'number', apply: (result, value) => Object.assign(result, { settle: value }) },
+    ],
+    [
+        '--scale',
+        { takes: 'number', apply: (result, value) => Object.assign(result, { scale: value }) },
+    ],
+]);
+
+function readValue(flag, takes, next) {
+    if (next === undefined) {
+        throw new Error(`${flag} needs a value. ${USAGE}`);
+    }
+    if (takes === 'value') {
+        return next;
+    }
+    const parsed = Number(next);
+    if (!Number.isFinite(parsed) || parsed < 0) {
+        throw new Error(`${flag} needs a number. ${USAGE}`);
+    }
+    return parsed;
+}
+
 /**
  * @param {string[]} argv
  */
@@ -15,32 +43,14 @@ export function parseShotArgs(argv) {
         scale: 3,
     };
     const positional = [];
-    const value = (flag, index) => {
-        const next = argv[index + 1];
-        if (next === undefined) {
-            throw new Error(`${flag} needs a value. ${USAGE}`);
-        }
-        return next;
-    };
-    const number = (flag, index) => {
-        const parsed = Number(value(flag, index));
-        if (!Number.isFinite(parsed) || parsed < 0) {
-            throw new Error(`${flag} needs a number. ${USAGE}`);
-        }
-        return parsed;
-    };
     for (let i = 0; i < argv.length; i++) {
         const arg = argv[i];
-        if (arg === '--full-page') {
-            result.fullPage = true;
-        } else if (arg === '--offline') {
-            result.offline = true;
-        } else if (arg === '--click') {
-            result.clicks.push(value(arg, i++));
-        } else if (arg === '--settle') {
-            result.settle = number(arg, i++);
-        } else if (arg === '--scale') {
-            result.scale = number(arg, i++);
+        const flag = FLAGS.get(arg);
+        if (flag?.takes) {
+            flag.apply(result, readValue(arg, flag.takes, argv[i + 1]));
+            i++;
+        } else if (flag) {
+            flag.apply(result);
         } else if (arg.startsWith('--')) {
             throw new Error(`Unknown option ${arg}. ${USAGE}`);
         } else {

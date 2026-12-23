@@ -126,64 +126,86 @@ async function boxOf(cdp, node) {
     }
 }
 
+function describe(node) {
+    const role = value(node.role);
+    const name = value(node.name).trim();
+    const where = name ? `"${name.slice(0, 60)}"` : `(${role} #${node.backendDOMNodeId ?? '?'})`;
+    return { role, name, where };
+}
+
+async function pressableFindings(cdp, node, { role, name, where }) {
+    const findings = [];
+    if (!name) {
+        findings.push(['no name', role, where]);
+    }
+    const box = await boxOf(cdp, node);
+    if (box && (box.width < TARGET_PX || box.height < TARGET_PX)) {
+        findings.push(['target under 44', role, `${where} ${box.width}x${box.height}`]);
+    }
+    return findings;
+}
+
+function labelFindings({ role, name, where }) {
+    if (name) {
+        return [];
+    }
+    if (IMAGE_ROLES.has(role)) {
+        return [['image without label', role, where]];
+    }
+    if (INPUT_ROLES.has(role)) {
+        return [['input without label', role, where]];
+    }
+    return [];
+}
+
+function duplicateLandmarks(landmarks) {
+    return [...landmarks]
+        .filter(([, count]) => count > 1)
+        .map(([key, count]) => ['duplicate landmark', key, `${count} times`]);
+}
+
+async function tabBarFindings(cdp, labels) {
+    const tabs = await evaluate(cdp, `(${tabBarState})(${JSON.stringify(labels)})`);
+    if (tabs.found > 0 && tabs.current !== 1) {
+        return [
+            [
+                'tab bar aria-current',
+                'link',
+                `${tabs.current} of ${tabs.found} tabs marked current`,
+            ],
+        ];
+    }
+    return [];
+}
+
 async function auditPage(cdp, labels) {
     const { nodes } = await cdp.send('Accessibility.getFullAXTree');
     const findings = [];
     let lastLevel = 0;
     const landmarks = new Map();
-    for (const node of nodes) {
-        if (node.ignored) {
-            continue;
+    for (const node of nodes.filter(item => !item.ignored)) {
+        const info = describe(node);
+        if (PRESSABLE_ROLES.has(info.role)) {
+            findings.push(...(await pressableFindings(cdp, node, info)));
         }
-        const role = value(node.role);
-        const name = value(node.name).trim();
-        const where = name
-            ? `"${name.slice(0, 60)}"`
-            : `(${role} #${node.backendDOMNodeId ?? '?'})`;
-        if (PRESSABLE_ROLES.has(role)) {
-            if (!name) {
-                findings.push(['no name', role, where]);
-            }
-            const box = await boxOf(cdp, node);
-            if (box && (box.width < TARGET_PX || box.height < TARGET_PX)) {
-                findings.push(['target under 44', role, `${where} ${box.width}x${box.height}`]);
-            }
-        }
-        if (IMAGE_ROLES.has(role) && !name) {
-            findings.push(['image without label', role, where]);
-        }
-        if (INPUT_ROLES.has(role) && !name) {
-            findings.push(['input without label', role, where]);
-        }
-        if (role === 'heading') {
+        findings.push(...labelFindings(info));
+        if (info.role === 'heading') {
             const level = Number(property(node, 'level') ?? 2);
             if (lastLevel > 0 && level > lastLevel + 1) {
-                findings.push(['heading skips a level', `h${lastLevel} -> h${level}`, where]);
+                findings.push(['heading skips a level', `h${lastLevel} -> h${level}`, info.where]);
             }
             lastLevel = level;
         }
-        if (LANDMARK_ROLES.has(role)) {
-            const key = `${role} ${name}`;
+        if (LANDMARK_ROLES.has(info.role)) {
+            const key = `${info.role} ${info.name}`;
             landmarks.set(key, (landmarks.get(key) ?? 0) + 1);
         }
     }
-    for (const [key, count] of landmarks) {
-        if (count > 1) {
-            findings.push(['duplicate landmark', key, `${count} times`]);
-        }
-    }
-    const tabs = await evaluate(cdp, `(${tabBarState})(${JSON.stringify(labels)})`);
-    if (tabs.found > 0 && tabs.current !== 1) {
-        findings.push([
-            'tab bar aria-current',
-            'link',
-            `${tabs.current} of ${tabs.found} tabs marked current`,
-        ]);
-    }
+    findings.push(...duplicateLandmarks(landmarks), ...(await tabBarFindings(cdp, labels)));
     return findings;
 }
 
-function table(route, mode, finalPath, findings) {
+function table({ route, mode, finalPath }, findings) {
     const head = `### ${route} (${mode})${finalPath === route ? '' : ` -> ${finalPath}`}\n`;
     if (findings.length === 0) {
         return `${head}\nNo findings.\n`;
@@ -192,6 +214,39 @@ function table(route, mode, finalPath, findings) {
         ([what, role, where]) => `| ${what} | ${role} | ${where.replaceAll('|', '/')} |`,
     );
     return `${head}\n| Finding | Role | Element |\n|---|---|---|\n${rows.join('\n')}\n`;
+}
+
+async function preparePage(cdp) {
+    await cdp.send('Page.enable');
+    await cdp.send('Page.setLifecycleEventsEnabled', { enabled: true });
+    await cdp.send('DOM.enable');
+    await cdp.send('Accessibility.enable');
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: WIDTH,
+        height: HEIGHT,
+        deviceScaleFactor: 1,
+        mobile: true,
+    });
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+}
+
+async function auditRoutes(cdp, origin) {
+    const labels = tabLabels();
+    const sections = [];
+    let total = 0;
+    for (const mode of ['signed out', 'signed in']) {
+        for (const route of listRoutes()) {
+            const url =
+                origin + (mode === 'signed in' ? SIGN_IN + encodeURIComponent(route) : route);
+            await open(cdp, url);
+            const finalPath = await evaluate(cdp, 'location.pathname');
+            const findings = await auditPage(cdp, labels);
+            total += findings.length;
+            sections.push(table({ route, mode, finalPath }, findings));
+            console.log(`${mode} ${route}: ${findings.length}`);
+        }
+    }
+    return { sections, total };
 }
 
 let server;
@@ -207,33 +262,8 @@ async function main() {
     server = await startStaticServer(distDir);
     chrome = await launchChrome(findChrome());
     cdp = await connectCdp(chrome.webSocketUrl);
-    await cdp.send('Page.enable');
-    await cdp.send('Page.setLifecycleEventsEnabled', { enabled: true });
-    await cdp.send('DOM.enable');
-    await cdp.send('Accessibility.enable');
-    await cdp.send('Emulation.setDeviceMetricsOverride', {
-        width: WIDTH,
-        height: HEIGHT,
-        deviceScaleFactor: 1,
-        mobile: true,
-    });
-    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
-    const labels = tabLabels();
-    const sections = [];
-    let total = 0;
-    for (const mode of ['signed out', 'signed in']) {
-        for (const route of listRoutes()) {
-            const url =
-                server.origin +
-                (mode === 'signed in' ? SIGN_IN + encodeURIComponent(route) : route);
-            await open(cdp, url);
-            const finalPath = await evaluate(cdp, 'location.pathname');
-            const findings = await auditPage(cdp, labels);
-            total += findings.length;
-            sections.push(table(route, mode, finalPath, findings));
-            console.log(`${mode} ${route}: ${findings.length}`);
-        }
-    }
+    await preparePage(cdp);
+    const { sections, total } = await auditRoutes(cdp, server.origin);
     const report = `# Accessibility audit of the web preview\n\n${WIDTH}x${HEIGHT}, ${total} findings. The web preview ignores \`hitSlop\`: a target under 44 with a hitSlop in code passes on the phone.\n\n${sections.join('\n')}`;
     fs.mkdirSync(path.dirname(path.resolve(options.out)), { recursive: true });
     fs.writeFileSync(options.out, report);

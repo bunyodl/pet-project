@@ -26,17 +26,13 @@ export type MockReply =
     | 'network-error'
     | ((call: MockApiCall) => MockReply | Promise<MockReply>);
 
-interface RouteOptions {
+interface RouteTarget {
+    path: string | RegExp;
     query?: Record<string, string | string[]>;
 }
 
 export interface MockApi {
-    on(
-        method: HttpMethod,
-        path: string | RegExp,
-        reply: MockReply,
-        options?: RouteOptions,
-    ): MockApi;
+    on(method: HttpMethod, target: string | RegExp | RouteTarget, reply: MockReply): MockApi;
     readonly calls: MockApiCall[];
     callsTo(method: HttpMethod, path: string | RegExp): MockApiCall[];
 }
@@ -210,13 +206,10 @@ export function mockApi(): MockApi {
     active = state;
     globalThis.fetch = createFakeFetch(state);
     const api: MockApi = {
-        on(method, path, reply, options) {
-            state.routes.push({
-                method,
-                path,
-                reply,
-                query: options?.query ?? {},
-            });
+        on(method, target, reply) {
+            const route: RouteTarget =
+                typeof target === 'string' || target instanceof RegExp ? { path: target } : target;
+            state.routes.push({ method, path: route.path, reply, query: route.query ?? {} });
             return api;
         },
         get calls() {

@@ -4,17 +4,17 @@ import { getTierStars } from '@/entities/prediction/lib/tier-stars/get-tier-star
 
 describe('my predictions level display', () => {
     it.each([
-        ['Beginner', 1, 1, 3],
-        ['Beginner', 3, 2, 3],
-        ['Beginner', 5, 3, 3],
-        ['Prospect', 6, 1, 3],
-        ['Prospect', 8, 2, 3],
-        ['Prospect', 10, 3, 3],
-        ['Contender', 11, 1, 3],
-        ['Hall of Famer', 51, 0, 0],
-        ['Hall of Famer', 60, 1, 1],
-        ['Hall of Famer', 70, 2, 2],
-    ] as const)('%s L%i shows %i of %i stars', (tier, level, filled, total) => {
+        { tier: 'Beginner', level: 1, filled: 1, total: 3 },
+        { tier: 'Beginner', level: 3, filled: 2, total: 3 },
+        { tier: 'Beginner', level: 5, filled: 3, total: 3 },
+        { tier: 'Prospect', level: 6, filled: 1, total: 3 },
+        { tier: 'Prospect', level: 8, filled: 2, total: 3 },
+        { tier: 'Prospect', level: 10, filled: 3, total: 3 },
+        { tier: 'Contender', level: 11, filled: 1, total: 3 },
+        { tier: 'Hall of Famer', level: 51, filled: 0, total: 0 },
+        { tier: 'Hall of Famer', level: 60, filled: 1, total: 1 },
+        { tier: 'Hall of Famer', level: 70, filled: 2, total: 2 },
+    ] as const)('$tier L$level shows $filled of $total stars', ({ tier, level, filled, total }) => {
         expect(getTierStars(tier, level)).toEqual({ filled, total });
     });
 

@@ -49,41 +49,45 @@ export interface Reference {
     names: string[] | 'all';
 }
 
+function importReference(node: ts.ImportDeclaration, spec: string): Reference {
+    const clause = node.importClause;
+    const bindings = clause?.namedBindings;
+    if (bindings && ts.isNamespaceImport(bindings)) {
+        return { spec, names: 'all' };
+    }
+    const names = clause?.name ? ['default'] : [];
+    if (bindings && ts.isNamedImports(bindings)) {
+        names.push(...bindings.elements.map(el => (el.propertyName ?? el.name).text));
+    }
+    return { spec, names };
+}
+
+function exportReference(node: ts.ExportDeclaration, spec: string): Reference {
+    const clause = node.exportClause;
+    const names =
+        clause && ts.isNamedExports(clause)
+            ? clause.elements.map(el => (el.propertyName ?? el.name).text)
+            : 'all';
+    return { spec, names };
+}
+
+function referenceOf(node: ts.Statement): Reference | undefined {
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+        return importReference(node, node.moduleSpecifier.text);
+    }
+    if (
+        ts.isExportDeclaration(node) &&
+        node.moduleSpecifier &&
+        ts.isStringLiteral(node.moduleSpecifier)
+    ) {
+        return exportReference(node, node.moduleSpecifier.text);
+    }
+    return undefined;
+}
+
 export function referencesIn(file: string): Reference[] {
     const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
-    const found: Reference[] = [];
-    for (const node of source.statements) {
-        if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
-            const clause = node.importClause;
-            const bindings = clause?.namedBindings;
-            const names: string[] = [];
-            if (clause?.name) {
-                names.push('default');
-            }
-            if (bindings && ts.isNamedImports(bindings)) {
-                for (const el of bindings.elements) {
-                    names.push((el.propertyName ?? el.name).text);
-                }
-            }
-            const all = bindings && ts.isNamespaceImport(bindings);
-            found.push({
-                spec: node.moduleSpecifier.text,
-                names: all ? 'all' : names,
-            });
-        } else if (
-            ts.isExportDeclaration(node) &&
-            node.moduleSpecifier &&
-            ts.isStringLiteral(node.moduleSpecifier)
-        ) {
-            const clause = node.exportClause;
-            const names =
-                clause && ts.isNamedExports(clause)
-                    ? clause.elements.map(el => (el.propertyName ?? el.name).text)
-                    : 'all';
-            found.push({ spec: node.moduleSpecifier.text, names });
-        }
-    }
-    return found;
+    return source.statements.flatMap(node => referenceOf(node) ?? []);
 }
 
 export function resolveTarget(file: string, spec: string): string | undefined {
@@ -96,35 +100,40 @@ export function resolveTarget(file: string, spec: string): string | undefined {
     return undefined;
 }
 
+function declaredExportNames(node: ts.Statement): string[] {
+    const mods = ts.canHaveModifiers(node) ? (ts.getModifiers(node) ?? []) : [];
+    if (!mods.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) {
+        return [];
+    }
+    if (mods.some(m => m.kind === ts.SyntaxKind.DefaultKeyword)) {
+        return ['default'];
+    }
+    if (ts.isVariableStatement(node)) {
+        return node.declarationList.declarations.flatMap(decl =>
+            ts.isIdentifier(decl.name) ? [decl.name.text] : [],
+        );
+    }
+    if ('name' in node && ts.isIdentifier(node.name as ts.Node)) {
+        return [(node.name as ts.Identifier).text];
+    }
+    return [];
+}
+
+function exportNamesOf(node: ts.Statement): string[] {
+    if (ts.isExportDeclaration(node) && node.exportClause) {
+        return ts.isNamedExports(node.exportClause)
+            ? node.exportClause.elements.map(el => el.name.text)
+            : [];
+    }
+    if (ts.isExportAssignment(node)) {
+        return ['default'];
+    }
+    return declaredExportNames(node);
+}
+
 export function exportedNames(index: string): string[] {
     const source = ts.createSourceFile(index, read(index), ts.ScriptTarget.Latest, true);
-    const names: string[] = [];
-    for (const node of source.statements) {
-        if (ts.isExportDeclaration(node) && node.exportClause) {
-            if (ts.isNamedExports(node.exportClause)) {
-                names.push(...node.exportClause.elements.map(el => el.name.text));
-            }
-        } else if (ts.isExportAssignment(node)) {
-            names.push('default');
-        } else if (ts.canHaveModifiers(node)) {
-            const mods = ts.getModifiers(node) ?? [];
-            if (!mods.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) {
-                continue;
-            }
-            if (mods.some(m => m.kind === ts.SyntaxKind.DefaultKeyword)) {
-                names.push('default');
-            } else if (ts.isVariableStatement(node)) {
-                for (const decl of node.declarationList.declarations) {
-                    if (ts.isIdentifier(decl.name)) {
-                        names.push(decl.name.text);
-                    }
-                }
-            } else if ('name' in node && ts.isIdentifier(node.name as ts.Node)) {
-                names.push((node.name as ts.Identifier).text);
-            }
-        }
-    }
-    return names;
+    return source.statements.flatMap(exportNamesOf);
 }
 
 export function rootIndexOf(dir: string): string | undefined {

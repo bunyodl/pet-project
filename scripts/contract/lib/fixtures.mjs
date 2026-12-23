@@ -29,6 +29,83 @@ const listDir = dir =>
 
 const toPosix = file => file.split(path.sep).join('/');
 
+function readCases({ dir, operation, label }, found) {
+    for (const entry of listDir(dir)) {
+        const where = `${label}/${entry.name}`;
+        if (!entry.isFile() || !entry.name.endsWith('.json')) {
+            found.problems.push(`${where}: not a <case>.json file`);
+            continue;
+        }
+        const file = path.join(dir, entry.name);
+        let body;
+        try {
+            body = JSON.parse(fs.readFileSync(file, 'utf8'));
+        } catch (error) {
+            found.problems.push(`${where}: not valid JSON (${error.message})`);
+            continue;
+        }
+        found.fixtures.push({
+            operation,
+            caseName: entry.name.slice(0, -'.json'.length),
+            file: toPosix(file),
+            body,
+        });
+    }
+}
+
+function readFlat(dir, byName, found) {
+    for (const top of listDir(dir)) {
+        if (!top.isDirectory()) {
+            continue;
+        }
+        if (byName.has(top.name)) {
+            readCases(
+                { dir: path.join(dir, top.name), operation: top.name, label: top.name },
+                found,
+            );
+        } else {
+            found.ignored.push(`${top.name}/ (not an operation in operations.json)`);
+        }
+    }
+}
+
+function operationDirProblem(entity, entry, operation) {
+    const where = `${entity}/${entry.name}`;
+    if (!entry.isDirectory()) {
+        return `${where}: a file outside an operation folder`;
+    }
+    if (!operation) {
+        return `${where}/: not an operation of ${entity} in operations.json`;
+    }
+    if (operation.entity !== entity) {
+        return `${where}/: belongs under ${operation.entity}/, not ${entity}/`;
+    }
+    return null;
+}
+
+function readByEntity(dir, byName, found) {
+    for (const top of listDir(dir)) {
+        if (!top.isDirectory() || !ENTITIES.includes(top.name)) {
+            continue;
+        }
+        for (const entry of listDir(path.join(dir, top.name))) {
+            const problem = operationDirProblem(top.name, entry, byName.get(entry.name));
+            if (problem) {
+                found.problems.push(problem);
+                continue;
+            }
+            readCases(
+                {
+                    dir: path.join(dir, top.name, entry.name),
+                    operation: entry.name,
+                    label: `${top.name}/${entry.name}`,
+                },
+                found,
+            );
+        }
+    }
+}
+
 /**
  * @param {string} dir
  * @param {Operation[]} operations
@@ -36,73 +113,22 @@ const toPosix = file => file.split(path.sep).join('/');
  * @returns {{ fixtures: Fixture[], problems: string[], ignored: string[] }}
  */
 export function discoverFixtures(dir, operations, { flat = false } = {}) {
-    /** @type {Fixture[]} */
-    const fixtures = [];
-    const problems = [];
-    const ignored = [];
     if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
         return {
-            fixtures,
+            fixtures: [],
             problems: [`missing fixtures folder ${dir}`],
-            ignored,
+            ignored: [],
         };
     }
+    /** @type {{ fixtures: Fixture[], problems: string[], ignored: string[] }} */
+    const found = { fixtures: [], problems: [], ignored: [] };
     const byName = new Map(operations.map(op => [op.name, op]));
-
-    const readCases = (operationDir, operation, label) => {
-        for (const entry of listDir(operationDir)) {
-            const where = `${label}/${entry.name}`;
-            if (!entry.isFile() || !entry.name.endsWith('.json')) {
-                problems.push(`${where}: not a <case>.json file`);
-                continue;
-            }
-            const file = path.join(operationDir, entry.name);
-            let body;
-            try {
-                body = JSON.parse(fs.readFileSync(file, 'utf8'));
-            } catch (error) {
-                problems.push(`${where}: not valid JSON (${error.message})`);
-                continue;
-            }
-            fixtures.push({
-                operation,
-                caseName: entry.name.slice(0, -'.json'.length),
-                file: toPosix(file),
-                body,
-            });
-        }
-    };
-
-    for (const top of listDir(dir)) {
-        if (!top.isDirectory()) {
-            continue;
-        }
-        if (flat) {
-            if (byName.has(top.name)) {
-                readCases(path.join(dir, top.name), top.name, top.name);
-            } else {
-                ignored.push(`${top.name}/ (not an operation in operations.json)`);
-            }
-            continue;
-        }
-        if (!ENTITIES.includes(top.name)) {
-            continue;
-        }
-        for (const entry of listDir(path.join(dir, top.name))) {
-            const where = `${top.name}/${entry.name}`;
-            const operation = byName.get(entry.name);
-            if (!entry.isDirectory()) {
-                problems.push(`${where}: a file outside an operation folder`);
-            } else if (!operation) {
-                problems.push(`${where}/: not an operation of ${top.name} in operations.json`);
-            } else if (operation.entity !== top.name) {
-                problems.push(`${where}/: belongs under ${operation.entity}/, not ${top.name}/`);
-            } else {
-                readCases(path.join(dir, top.name, entry.name), entry.name, where);
-            }
-        }
+    if (flat) {
+        readFlat(dir, byName, found);
+    } else {
+        readByEntity(dir, byName, found);
     }
-    return { fixtures, problems, ignored };
+    return found;
 }
 
 const isEnvelope = body =>
@@ -228,28 +254,11 @@ export function gapCovers(gap, mismatch) {
     );
 }
 
-/**
- * The `responses` step: discovers the fixtures, validates every success
- * response against the production schema and compares the mismatches with
- * the known gaps.
- * @param {{
- *   spec: any,
- *   operations: Operation[],
- *   fixturesDir: string,
- *   flat?: boolean,
- *   knownGaps: KnownGap[],
- * }} input
- * @returns {{ status: import('./cli.mjs').StepStatus, details: string[],
- *   counts: { found: number, checked: number, errors: number,
- *     skipped: number }, unknown: Mismatch[], stale: KnownGap[] }}
- */
-export function validateFixtures({ spec, operations, fixturesDir, flat = false, knownGaps }) {
-    const { fixtures, problems, ignored } = discoverFixtures(fixturesDir, operations, { flat });
-    const byName = new Map(operations.map(op => [op.name, op]));
+function createValidatorFor(spec) {
     const ajv = new Ajv({ strict: false, allErrors: true, logger: false });
     addFormats(ajv);
     const validators = new Map();
-    const validatorFor = operation => {
+    return operation => {
         if (!validators.has(operation.name)) {
             const schema = successResponseSchema(spec, operation);
             validators.set(
@@ -259,7 +268,9 @@ export function validateFixtures({ spec, operations, fixturesDir, flat = false, 
         }
         return validators.get(operation.name);
     };
+}
 
+function checkFixtures(fixtures, byName, validatorFor) {
     const counts = {
         found: fixtures.length,
         checked: 0,
@@ -292,10 +303,11 @@ export function validateFixtures({ spec, operations, fixturesDir, flat = false, 
             mismatches.push(...toMismatches(id, validate.errors ?? [], data));
         }
     }
+    return { counts, skipped, mismatches };
+}
 
-    const unknown = mismatches.filter(mismatch => !knownGaps.some(gap => gapCovers(gap, mismatch)));
-    const stale = knownGaps.filter(gap => !mismatches.some(mismatch => gapCovers(gap, mismatch)));
-    const details = [
+function describeRun({ counts, skipped, mismatches }, { ignored, problems }, { unknown, stale }) {
+    return [
         `${counts.found} fixtures found, ${counts.checked} checked, ` +
             `${counts.errors + counts.skipped} skipped ` +
             `(${counts.errors} error responses, ${counts.skipped} without a ` +
@@ -313,8 +325,33 @@ export function validateFixtures({ spec, operations, fixturesDir, flat = false, 
                 'occurs: remove it from known-gaps.json',
         ),
     ];
+}
+
+/**
+ * The `responses` step: discovers the fixtures, validates every success
+ * response against the production schema and compares the mismatches with
+ * the known gaps.
+ * @param {{
+ *   spec: any,
+ *   operations: Operation[],
+ *   fixturesDir: string,
+ *   flat?: boolean,
+ *   knownGaps: KnownGap[],
+ * }} input
+ * @returns {{ status: import('./cli.mjs').StepStatus, details: string[],
+ *   counts: { found: number, checked: number, errors: number,
+ *     skipped: number }, unknown: Mismatch[], stale: KnownGap[] }}
+ */
+export function validateFixtures({ spec, operations, fixturesDir, flat = false, knownGaps }) {
+    const discovered = discoverFixtures(fixturesDir, operations, { flat });
+    const byName = new Map(operations.map(op => [op.name, op]));
+    const run = checkFixtures(discovered.fixtures, byName, createValidatorFor(spec));
+    const { counts, mismatches } = run;
+    const unknown = mismatches.filter(mismatch => !knownGaps.some(gap => gapCovers(gap, mismatch)));
+    const stale = knownGaps.filter(gap => !mismatches.some(mismatch => gapCovers(gap, mismatch)));
+    const details = describeRun(run, discovered, { unknown, stale });
     const status = worstStatus([
-        problems.length || unknown.length ? 'FAILED' : 'ok',
+        discovered.problems.length || unknown.length ? 'FAILED' : 'ok',
         stale.length ? 'warning' : 'ok',
     ]);
     return { status, details, counts, unknown, stale };

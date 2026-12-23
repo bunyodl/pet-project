@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 const jestBin = path.join(path.dirname(require.resolve('jest/package.json')), 'bin/jest.js');
 const reportFile = path.join(os.tmpdir(), `check-native-${process.pid}.json`);
 
-const code = await withSlot('checks', 3, () =>
+const code = await withSlot({ name: 'checks', max: 3 }, () =>
     runCommand('node', [
         jestBin,
         '--config',

@@ -25,11 +25,11 @@ interface Row {
     value: string;
 }
 
-export default function DevPush() {
-    const router = useRouter();
-    const insets = useSafeAreaInsets();
-    const { enabled, source } = useFeature('pushNotifications');
-    const [url, setUrl] = useState(SAMPLE_URLS[0] ?? '/');
+function usePushChecks(url: string): {
+    rows: Row[];
+    check: () => Promise<void>;
+    schedule: () => Promise<void>;
+} {
     const [rows, setRows] = useState<Row[]>([]);
 
     const check = async () => {
@@ -58,24 +58,41 @@ export default function DevPush() {
         }
     };
 
+    return { rows, check, schedule };
+}
+
+function SampleUrls({ url, onSelect }: { url: string; onSelect: (url: string) => void }) {
     return (
-        <ScrollView
-            className="bg-background flex-1"
-            contentContainerStyle={{
-                paddingTop: insets.top + 16,
-                paddingBottom: insets.bottom + 16,
-                paddingHorizontal: 16,
-                gap: 8,
-            }}
-        >
-            <Text className="text-foreground text-2xl font-bold">Push</Text>
-            <Text className="text-muted-foreground text-sm">
-                {`Flag pushNotifications: ${source}${enabled ? '' : ' (no listeners)'}`}
-            </Text>
+        <>
+            <Text className="text-foreground mt-2 text-base font-semibold">data.url</Text>
+            {SAMPLE_URLS.map(sample => (
+                <Pressable
+                    key={sample}
+                    role="radio"
+                    aria-checked={sample === url}
+                    className="border-border bg-card rounded-lg border px-4 py-3 active:opacity-70"
+                    onPress={() => onSelect(sample)}
+                >
+                    <Text className="text-foreground text-sm font-semibold">
+                        {`${sample === url ? '● ' : '○ '}${sample}`}
+                    </Text>
+                    <Text className="text-muted-foreground text-sm">
+                        {`→ ${resolveNotificationPath({ url: sample }) ?? `${routes.home} (not an in-app route)`}`}
+                    </Text>
+                </Pressable>
+            ))}
+        </>
+    );
+}
+
+function CheckButtons({ onCheck }: { onCheck: () => void }) {
+    const router = useRouter();
+    return (
+        <>
             <Pressable
                 role="button"
                 className="border-border bg-card rounded-lg border px-4 py-3 active:opacity-70"
-                onPress={() => void check()}
+                onPress={onCheck}
             >
                 <Text className="text-foreground text-base font-semibold">
                     Check permission and token
@@ -90,28 +107,37 @@ export default function DevPush() {
                     Allow in Settings (Push Notifications switch)
                 </Text>
             </Pressable>
+        </>
+    );
+}
+
+export default function DevPush() {
+    const insets = useSafeAreaInsets();
+    const { enabled, source } = useFeature('pushNotifications');
+    const [url, setUrl] = useState(SAMPLE_URLS[0] ?? '/');
+    const { rows, check, schedule } = usePushChecks(url);
+
+    return (
+        <ScrollView
+            className="bg-background flex-1"
+            contentContainerStyle={{
+                paddingTop: insets.top + 16,
+                paddingBottom: insets.bottom + 16,
+                paddingHorizontal: 16,
+                gap: 8,
+            }}
+        >
+            <Text className="text-foreground text-2xl font-bold">Push</Text>
+            <Text className="text-muted-foreground text-sm">
+                {`Flag pushNotifications: ${source}${enabled ? '' : ' (no listeners)'}`}
+            </Text>
+            <CheckButtons onCheck={() => void check()} />
             {rows.map(row => (
                 <Text key={row.label} className="text-foreground text-sm">
                     {`${row.label}: ${row.value}`}
                 </Text>
             ))}
-            <Text className="text-foreground mt-2 text-base font-semibold">data.url</Text>
-            {SAMPLE_URLS.map(sample => (
-                <Pressable
-                    key={sample}
-                    role="radio"
-                    aria-checked={sample === url}
-                    className="border-border bg-card rounded-lg border px-4 py-3 active:opacity-70"
-                    onPress={() => setUrl(sample)}
-                >
-                    <Text className="text-foreground text-sm font-semibold">
-                        {`${sample === url ? '● ' : '○ '}${sample}`}
-                    </Text>
-                    <Text className="text-muted-foreground text-sm">
-                        {`→ ${resolveNotificationPath({ url: sample }) ?? `${routes.home} (not an in-app route)`}`}
-                    </Text>
-                </Pressable>
-            ))}
+            <SampleUrls url={url} onSelect={setUrl} />
             <Pressable
                 role="button"
                 className="bg-primary rounded-lg px-4 py-3 active:opacity-70"

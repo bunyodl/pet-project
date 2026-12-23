@@ -26,19 +26,8 @@ function targetPath(to: Param): string {
     return path.startsWith(SELF) ? '/' : path;
 }
 
-function setUnpersisted(
-    queryClient: QueryClient,
-    queryKey: readonly unknown[],
-    data: unknown,
-    updatedAt: number,
-): void {
-    queryClient.setQueryDefaults(queryKey, { meta: { persist: false } });
-    queryClient.setQueryData(queryKey, data, { updatedAt });
-}
-
-function seed(queryClient: QueryClient, params: Record<string, Param>): void {
-    const streak = Number.parseInt(first(params.streak) ?? '', 10) || 0;
-    const user: UserDetails = {
+function buildUser(params: Record<string, Param>): UserDetails {
+    return {
         id: '42',
         name: 'Ace Fan',
         username: 'ace_fan',
@@ -50,7 +39,10 @@ function seed(queryClient: QueryClient, params: Record<string, Param>): void {
         createdAt: DATE,
         updatedAt: DATE,
     };
-    const accounts: Accounts = [
+}
+
+function buildAccounts(params: Record<string, Param>): Accounts {
+    return [
         {
             id: '42',
             providerId: first(params.google) === '1' ? 'google' : 'credential',
@@ -61,7 +53,11 @@ function seed(queryClient: QueryClient, params: Record<string, Param>): void {
             updatedAt: DATE,
         },
     ];
-    const profile: PredictionProfile = {
+}
+
+function buildProfile(params: Record<string, Param>): PredictionProfile {
+    const streak = Number.parseInt(first(params.streak) ?? '', 10) || 0;
+    return {
         profile: {
             totalXp: 190,
             level: 3,
@@ -83,14 +79,18 @@ function seed(queryClient: QueryClient, params: Record<string, Param>): void {
             profilePictureUrl: null,
         },
     };
+}
+
+function seed(queryClient: QueryClient, params: Record<string, Param>): void {
     const entries: Array<[readonly unknown[], unknown]> = [
-        [userQueryKeys.me(), user],
-        [userQueryKeys.accounts(), accounts],
-        [PREDICTION_PROFILE_KEY, profile],
+        [userQueryKeys.me(), buildUser(params)],
+        [userQueryKeys.accounts(), buildAccounts(params)],
+        [PREDICTION_PROFILE_KEY, buildProfile(params)],
     ];
     const updatedAt = Date.now() + ONE_DAY_AHEAD_MS;
     for (const [queryKey, data] of entries) {
-        setUnpersisted(queryClient, queryKey, data, updatedAt);
+        queryClient.setQueryDefaults(queryKey, { meta: { persist: false } });
+        queryClient.setQueryData(queryKey, data, { updatedAt });
     }
 }
 
