@@ -6,8 +6,10 @@ import { setRoundScore } from '@/features/score-round/lib/set-round-score';
 import { winnerOf } from '@/features/score-round/lib/winner-of';
 
 import type { SavedRound } from '@/shared/api/mock/round-scoring/round-scoring';
+import { getRoundScoringPhase } from '@/shared/lib/fight/get-round-scoring-phase';
 
 const BREAK_END = 1_000;
+const HOUR_MS = 60 * 60 * 1000;
 
 function savedRound(round: number): SavedRound {
     return { round, winner: 'left', margin: 1, scoredLive: true };
@@ -61,5 +63,23 @@ describe('round scoring', () => {
             'Round 2 is locked.',
         );
         expect(() => setRoundScore([], savedRound(1), inBreak)).toThrow('Round 1 is locked.');
+    });
+
+    it('opens live scoring within 12 hours of the start and closes it when the event finishes', () => {
+        const startsAt = 100 * HOUR_MS;
+        const at = (now: number, eventFinished = false) =>
+            getRoundScoringPhase({ startsAt, eventFinished, now });
+
+        expect(at(startsAt - 13 * HOUR_MS)).toBe('before');
+        expect(at(startsAt - 12 * HOUR_MS)).toBe('live');
+        expect(at(startsAt + 12 * HOUR_MS)).toBe('live');
+        expect(at(startsAt + 13 * HOUR_MS)).toBe('before');
+        expect(at(startsAt, true)).toBe('after');
+        expect(getRoundScoringPhase({ startsAt: null, eventFinished: false, now: 0 })).toBe(
+            'before',
+        );
+        expect(
+            getRoundScoringPhase({ startsAt, eventFinished: true, forcePhase: 'live', now: 0 }),
+        ).toBe('live');
     });
 });
