@@ -13,7 +13,8 @@ export function useGetFightPredictionStats(fightId: number, enabled: boolean) {
         queryFn: async () => {
             const response = await getFightPredictionStats(fightId);
 
-            return unwrap(response, 'Failed to fetch fight prediction stats').fightPredictionStats;
+            return unwrap(response, "We couldn't load the fan picks for this fight. Try again.")
+                .fightPredictionStats;
         },
         staleTime: EDGE_CACHE_MS,
         enabled,

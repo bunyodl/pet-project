@@ -19,7 +19,7 @@ export function useGetFighterDetails(
         queryFn: async () => {
             const response = await getFighterDetails(params);
 
-            return unwrap(response, 'Failed to fetch fighter details');
+            return unwrap(response, "We couldn't load this fighter. Try again.");
         },
         enabled: Boolean(params.fighterSlug),
         staleTime: STALE_TIME_MS,

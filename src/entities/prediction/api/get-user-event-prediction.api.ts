@@ -15,5 +15,5 @@ export async function getUserEventPrediction(
         },
     );
 
-    return unwrap(response, 'Failed to fetch user event predictions');
+    return unwrap(response, "We couldn't load your picks for this event. Try again.");
 }

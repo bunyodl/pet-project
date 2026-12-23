@@ -20,7 +20,8 @@ export function useFilteredEventCount(
 
     return useQuery({
         queryKey: eventQueryKeys.list(params),
-        queryFn: async () => unwrap(await getEvents(params), 'Failed to count events').eventCount,
+        queryFn: async () =>
+            unwrap(await getEvents(params), "We couldn't count the events. Try again.").eventCount,
         enabled,
         meta: { persist: false },
     });

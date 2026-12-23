@@ -60,8 +60,8 @@ export function SearchResults({ query, pending, onOpen }: SearchResultsProps) {
                 <Banner
                     variant="error"
                     className="mx-4 mt-4"
-                    title="Search Failed"
-                    message="We could not load every result. Try again in a moment."
+                    title="Some results didn't load"
+                    message="Tap Retry to load the rest."
                     action={
                         <Button size="sm" variant="outline" onPress={results.retry}>
                             Retry
