@@ -1,19 +1,12 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-
 import type { EventReminder, ReminderLead } from '@/shared/api/mock/event-reminders/event-reminder';
-import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { track } from '@/shared/lib/analytics/analytics';
-import { reportError } from '@/shared/lib/error-reporter';
 import { showToast } from '@/shared/ui/show-toast';
 
 import { getLeadOption } from '../../config/reminder-leads';
-import { cancelLocalNotification, scheduleLocalNotification } from '../local-notification';
-import { eventReminderKeys } from '../query-keys';
-import { type EventReminders, readReminders, writeReminders } from '../reminder-storage';
+import { cancelLocalNotification, tryScheduleLocalNotification } from '../local-notification';
+import { useReminderStore } from './use-reminder-store';
 
-const GUEST_SCOPE = 'guest';
 const MINUTE_MS = 60_000;
-const NO_REMINDERS: EventReminders = {};
 
 export interface ReminderTarget {
     slug: string;
@@ -27,44 +20,18 @@ export interface ReminderChoice {
 }
 
 export function useEventReminder(target: ReminderTarget) {
-    const queryClient = useQueryClient();
-    const { data: user } = useGetCurrentUser();
-    const scope = user?.id ?? GUEST_SCOPE;
-    const queryKey = eventReminderKeys.scope(scope);
-    const { data } = useQuery({
-        queryKey,
-        queryFn: () => readReminders(scope),
-        placeholderData: NO_REMINDERS,
-        staleTime: Number.POSITIVE_INFINITY,
-        networkMode: 'always',
-        meta: { persist: false },
-    });
-    const reminder = (data ?? NO_REMINDERS)[target.slug] ?? null;
-
-    async function save(next: EventReminders) {
-        queryClient.setQueryData(queryKey, next);
-        await writeReminders(scope, next);
-    }
+    const { reminders, loadCurrent, save } = useReminderStore();
+    const reminder = reminders[target.slug] ?? null;
 
     async function setReminder({ lead, sendResults }: ReminderChoice) {
-        const current = await queryClient.ensureQueryData({
-            queryKey,
-            queryFn: () => readReminders(scope),
-        });
+        const current = await loadCurrent();
         const option = getLeadOption(lead);
-        const fireAt = target.startsAt - option.offsetMs;
-        let notificationId: string;
-        try {
-            if (fireAt <= Date.now()) {
-                throw new Error('Reminder time passed');
-            }
-            notificationId = await scheduleLocalNotification({
-                title: target.name,
-                body: option.notificationBody,
-                fireAt,
-            });
-        } catch (error) {
-            reportError(error);
+        const notificationId = await tryScheduleLocalNotification({
+            title: target.name,
+            body: option.notificationBody,
+            fireAt: target.startsAt - option.offsetMs,
+        });
+        if (notificationId === null) {
             showToast({ message: "Couldn't set the reminder", tone: 'loss' });
             return;
         }
@@ -77,16 +44,11 @@ export function useEventReminder(target: ReminderTarget) {
         };
         await save({ ...current, [target.slug]: created });
         track('reminder_set', { lead_minutes: option.offsetMs / MINUTE_MS });
-        showToast({
-            message: `Reminder set · ${option.title.toLowerCase()}`,
-        });
+        showToast({ message: `Reminder set · ${option.title.toLowerCase()}` });
     }
 
     async function removeReminder() {
-        const current = await queryClient.ensureQueryData({
-            queryKey,
-            queryFn: () => readReminders(scope),
-        });
+        const current = await loadCurrent();
         await cancelLocalNotification(current[target.slug]?.notificationId ?? null);
         const { [target.slug]: _removed, ...rest } = current;
         await save(rest);

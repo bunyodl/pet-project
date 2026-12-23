@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { View } from 'react-native';
 
 import { useIsOnline } from '@/shared/hooks/use-is-online';
@@ -29,6 +29,28 @@ export function SearchResults({ query, pending, onOpen }: SearchResultsProps) {
     const hasRows = results.rows.length > 0;
     const resultCount = results.rows.filter(row => row.type === 'result').length;
 
+    let body: ReactNode = null;
+    if (hasRows) {
+        body = (
+            <SearchResultList
+                rows={results.rows}
+                hasNextPage={results.hasNextPage}
+                isFetchingNextPage={results.isFetchingNextPage}
+                fetchNextPage={results.fetchNextPage}
+                onOpen={() => {
+                    track('search', { scope, result_count: resultCount });
+                    onOpen();
+                }}
+            />
+        );
+    } else if (!online) {
+        body = <SearchOffline onRetry={results.retry} />;
+    } else if (loading) {
+        body = <SearchSkeleton />;
+    } else if (!results.hasError) {
+        body = <SearchNoMatches query={query} />;
+    }
+
     return (
         <View className="flex-1">
             <View className="mt-4">
@@ -47,24 +69,7 @@ export function SearchResults({ query, pending, onOpen }: SearchResultsProps) {
                     }
                 />
             ) : null}
-            {hasRows ? (
-                <SearchResultList
-                    rows={results.rows}
-                    hasNextPage={results.hasNextPage}
-                    isFetchingNextPage={results.isFetchingNextPage}
-                    fetchNextPage={results.fetchNextPage}
-                    onOpen={() => {
-                        track('search', { scope, result_count: resultCount });
-                        onOpen();
-                    }}
-                />
-            ) : !online ? (
-                <SearchOffline onRetry={results.retry} />
-            ) : loading ? (
-                <SearchSkeleton />
-            ) : results.hasError ? null : (
-                <SearchNoMatches query={query} />
-            )}
+            {body}
         </View>
     );
 }

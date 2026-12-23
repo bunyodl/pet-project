@@ -7,8 +7,7 @@ import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 import { RECAP_PICKS_PAGE } from '../../config/recap-config';
 import { computeRecapTotals, countedPicks } from '../../lib/compute-recap-totals';
-
-type RecapStatus = 'loading' | 'error' | 'offline' | 'leave' | 'empty' | 'ready';
+import { recapStatus } from '../../lib/recap-status';
 
 export function useRecap(eventSlug: string, { enabled = true } = {}) {
     const user = useGetCurrentUser();
@@ -27,25 +26,16 @@ export function useRecap(eventSlug: string, { enabled = true } = {}) {
     const detailsPending =
         details.data === undefined && !details.isError && details.fetchStatus !== 'paused';
 
-    function status(): RecapStatus {
-        const finished = details.data?.event.status;
-        if (user.data === null || (finished && finished !== 'finished')) {
-            return 'leave';
-        }
-        if (picks.data === undefined || (!event && morePages)) {
-            if (picks.isError) {
-                return 'error';
-            }
-            return picks.fetchStatus === 'paused' ? 'offline' : 'loading';
-        }
-        if (detailsPending) {
-            return 'loading';
-        }
-        return fights.length === 0 ? 'empty' : 'ready';
-    }
-
     return {
-        status: status(),
+        status: recapStatus({
+            signedOut: user.data === null,
+            eventStatus: details.data?.event.status,
+            picksWaiting: picks.data === undefined || (!event && morePages),
+            picksError: picks.isError,
+            picksPaused: picks.fetchStatus === 'paused',
+            detailsPending,
+            fightCount: fights.length,
+        }),
         eventName: details.data?.event.name ?? event?.name ?? '',
         fights,
         totals: computeRecapTotals(fights),
