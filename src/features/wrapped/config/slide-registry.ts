@@ -1,3 +1,4 @@
+import { hasAccuracy, hasRank, hasScorecards } from '../lib/has-wrapped-data';
 import type { WrappedSlide } from '../types/wrapped-slide.type';
 import { SlideIntro } from '../ui/slides/slide-01-intro';
 import { SlidePicks } from '../ui/slides/slide-02-picks';
@@ -25,7 +26,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
     {
         slide: 3,
         Content: SlideAccuracy,
-        hasData: year => year.accuracy.total > 0 && year.accuracy.right > 0,
+        hasData: hasAccuracy,
     },
     {
         slide: 4,
@@ -45,12 +46,12 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
     {
         slide: 7,
         Content: SlideScorecards,
-        hasData: year => year.scorecards.rounds > 0,
+        hasData: hasScorecards,
     },
     {
         slide: 8,
         Content: SlideRank,
-        hasData: year => year.rank.predictors > 0,
+        hasData: hasRank,
     },
     {
         slide: 9,
