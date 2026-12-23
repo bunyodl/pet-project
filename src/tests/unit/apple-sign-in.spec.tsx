@@ -80,9 +80,7 @@ describe('Apple sign-in', () => {
         const { api } = await pressApple();
 
         expect(api.calls).toHaveLength(0);
-        expect(toast.error).toHaveBeenCalledWith(
-            "We couldn't sign you in with Apple. Please try again.",
-        );
+        expect(toast.error).toHaveBeenCalledWith("We couldn't sign you in with Apple. Try again.");
         expect(mockLeave).not.toHaveBeenCalled();
     });
 

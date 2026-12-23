@@ -10,7 +10,7 @@ import { userQueryKeys } from '@/shared/lib/user-query-keys';
 
 import { isEmailIdentifier, type SignInFormData } from '../schemas/sign-in-form.schema';
 
-const SIGN_IN_FAILED_MESSAGE = 'Failed to sign in. Please try again.';
+const SIGN_IN_FAILED_MESSAGE = "We couldn't sign you in. Try again.";
 const WRONG_CREDENTIALS_MESSAGE =
     "That email and password don't match. Try again or reset your password.";
 
@@ -32,12 +32,9 @@ export function useSignInRequest() {
 
             if (result.error) {
                 throw new Error(
-                    getAuthErrorMessage(
-                        result.error,
-                        result.error.status === 401
-                            ? WRONG_CREDENTIALS_MESSAGE
-                            : SIGN_IN_FAILED_MESSAGE,
-                    ),
+                    result.error.status === 401
+                        ? WRONG_CREDENTIALS_MESSAGE
+                        : getAuthErrorMessage(result.error, SIGN_IN_FAILED_MESSAGE),
                 );
             }
 

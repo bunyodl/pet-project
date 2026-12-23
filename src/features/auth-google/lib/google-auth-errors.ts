@@ -4,7 +4,7 @@ import type { AuthResult } from '@/shared/lib/session/auth-types';
 export type GoogleFlow = 'signIn' | 'connect' | 'disconnect';
 
 const GOOGLE_ERROR_MESSAGES: Record<string, string> = {
-    BANNED_USER: 'This account has been suspended.',
+    BANNED_USER: 'This account is suspended. Email support@greyball.com for help.',
     account_not_linked: "Google didn't confirm that email address. Sign in another way.",
     account_already_linked_to_different_user:
         'That Google account is already connected to another Greyball account.',
@@ -14,9 +14,9 @@ const GOOGLE_ERROR_MESSAGES: Record<string, string> = {
 };
 
 const FALLBACK_MESSAGES: Record<GoogleFlow, string> = {
-    signIn: "We couldn't sign you in with Google. Please try again.",
-    connect: "We couldn't connect Google. Please try again.",
-    disconnect: "We couldn't disconnect Google. Please try again.",
+    signIn: "We couldn't sign you in with Google. Try again.",
+    connect: "We couldn't connect Google. Try again.",
+    disconnect: "We couldn't disconnect Google. Try again.",
 };
 
 export function getGoogleFallbackMessage(flow: GoogleFlow): string {

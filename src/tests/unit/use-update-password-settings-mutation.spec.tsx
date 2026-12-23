@@ -87,7 +87,7 @@ describe('useUpdatePasswordSettingsMutation', () => {
 
         await waitFor(() =>
             expect(result.current.error?.message).toBe(
-                'Failed to update password. Please try again.',
+                'We couldn’t update your password. Try again.',
             ),
         );
     });

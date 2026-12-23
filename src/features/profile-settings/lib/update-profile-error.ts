@@ -1,8 +1,8 @@
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import type { AuthClientError } from '@/shared/lib/session/auth-types';
 
-export const UPDATE_PROFILE_FAILED_MESSAGE = 'Failed to update profile. Please try again.';
-export const USERNAME_TAKEN_MESSAGE = 'That username is taken.';
+export const UPDATE_PROFILE_FAILED_MESSAGE = "We couldn't save your profile. Try again.";
+export const USERNAME_TAKEN_MESSAGE = 'That username is taken. Try another one.';
 
 export type UpdateProfileErrorField = 'username';
 

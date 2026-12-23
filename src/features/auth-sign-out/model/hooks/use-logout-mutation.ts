@@ -5,7 +5,7 @@ import { authClient } from '@/shared/lib/session/auth-client';
 import { getAuthErrorMessage } from '@/shared/lib/session/auth-errors';
 import { clearPrivateData } from '@/shared/lib/session/clear-private-data';
 
-const SIGN_OUT_FAILED = 'Failed to sign out';
+const SIGN_OUT_FAILED = "We couldn't sign you out. Try again.";
 
 export function useLogoutMutation() {
     const queryClient = useQueryClient();

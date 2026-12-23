@@ -94,7 +94,7 @@ describe('ProfileSettingsForm', () => {
 
         await fireEvent.press(saveButton());
 
-        expect(await screen.findByText('That username is taken.')).toBeTruthy();
+        expect(await screen.findByText('That username is taken. Try another one.')).toBeTruthy();
         await waitFor(() => expect(saveButton()).toBeDisabled());
         expect(api.callsTo('POST', '/auth/update-user')).toHaveLength(0);
     });

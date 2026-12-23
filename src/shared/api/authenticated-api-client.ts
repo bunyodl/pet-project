@@ -5,8 +5,8 @@ import { authClient } from '@/shared/lib/session/auth-client';
 import { endSession, getSessionCookie } from '@/shared/lib/session/session-store';
 import { sessionFetch } from '@/shared/lib/session/transport';
 
-const SESSION_ENDED_MESSAGE = 'Your session has ended. Please sign in again.';
-const REQUEST_FAILED_MESSAGE = 'Something went wrong. Please try again.';
+const SESSION_ENDED_MESSAGE = 'Your session ended. Sign in again to keep going.';
+const REQUEST_FAILED_MESSAGE = "That didn't go through. Try again in a moment.";
 
 export function isUnauthorizedError(error: unknown): boolean {
     return Boolean(error && typeof error === 'object' && 'status' in error && error.status === 401);
