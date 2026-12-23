@@ -8,7 +8,7 @@ import { cn } from '@/shared/lib/class-names/cn';
 import { wrapTextChildren } from '@/shared/ui/text';
 
 type Status = 'idle' | 'loading' | 'loaded' | 'error';
-type Size = 'sm' | 'md' | 'lg';
+type Size = 'sm' | 'md' | 'option' | 'lg';
 
 // The root knows if the image loaded, and the fallback shows until it did
 // (also when there is no image, or it failed).
@@ -20,7 +20,7 @@ const StyledImage = withUniwind(ExpoImage);
 
 const avatarVariants = cva('relative shrink-0 overflow-hidden rounded-full', {
     variants: {
-        size: { sm: 'size-8.5', md: 'size-13', lg: 'size-16' },
+        size: { sm: 'size-8.5', md: 'size-13', option: 'size-15', lg: 'size-16' },
     },
     defaultVariants: { size: 'md' },
 });
@@ -28,6 +28,7 @@ const avatarVariants = cva('relative shrink-0 overflow-hidden rounded-full', {
 const FALLBACK_TEXT: Record<Size, string> = {
     sm: 'text-[13px] leading-none',
     md: 'text-[17px] leading-none',
+    option: 'text-[18px] leading-none',
     lg: 'text-[20px] leading-none',
 };
 
