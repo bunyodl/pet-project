@@ -1,7 +1,7 @@
-import { sendVerificationEmail as sendAfterSignUp } from '@/features/auth-sign-up/api/send-verification-email';
 import { resendVerificationEmail } from '@/features/auth-verify-email/api/resend-verification-email';
 import { verifyEmail } from '@/features/auth-verify-email/api/verify-email';
-import { sendVerificationEmail as sendFromSecurity } from '@/features/security-settings/api/send-verification-email';
+
+import { sendVerificationEmail } from '@/entities/user';
 
 import { env } from '@/shared/config/env';
 import { SESSION_COOKIE_NAME } from '@/shared/lib/session/session-cookie';
@@ -19,9 +19,8 @@ beforeEach(async () => {
 
 describe('verification mail senders', () => {
     it.each([
-        ['after sign up', () => sendAfterSignUp('ace@example.com')],
+        ['the shared sender', () => sendVerificationEmail('ace@example.com')],
         ['resend', () => resendVerificationEmail('ace@example.com')],
-        ['security settings', () => sendFromSecurity('ace@example.com')],
     ])('%s sends the website as the only callback', async (_name, send) => {
         const api = mockApi().on('POST', '/auth/send-verification-email', {
             json: { status: true },
