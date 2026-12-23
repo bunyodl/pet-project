@@ -1,4 +1,5 @@
-import { LogOut, Trash2 } from 'lucide-react-native';
+import LogOut from 'lucide-react-native/icons/log-out';
+import Trash from 'lucide-react-native/icons/trash';
 import { type ReactNode, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -204,7 +205,7 @@ function DialogDemo() {
                 </AlertDialogTrigger>
                 <AlertDialogContent variant="designed" destructive>
                     <AlertDialogHeader>
-                        <AlertDialogIcon as={Trash2} />
+                        <AlertDialogIcon as={Trash} />
                         <AlertDialogTitle>Delete Your Account?</AlertDialogTitle>
                         <AlertDialogDescription>
                             This permanently removes your profile, follows, saved events and

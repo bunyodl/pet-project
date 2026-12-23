@@ -3,6 +3,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { Uniwind } from 'uniwind';
 
+import { APP_THEME } from '@/app-shell/config/app-theme';
+
 import { LevelUpWatch } from '@/widgets/recap-level-up-watch';
 
 import { isCrashReportingOn } from '@/shared/lib/crash-reporting/crash-reporting';
@@ -16,7 +18,6 @@ import { QueuedChangesReplay } from './queued-changes-replay';
 import { SafeAreaProvider } from './safe-area-provider';
 import { SessionProvider } from './session-provider';
 
-const APP_THEME = 'light';
 Uniwind.setTheme(APP_THEME);
 
 export function AppProviders({ children }: { children: ReactNode }) {

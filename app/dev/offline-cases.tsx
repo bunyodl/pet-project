@@ -1,5 +1,7 @@
 import { onlineManager } from '@tanstack/react-query';
-import { Bookmark, Clock, WifiOff } from 'lucide-react-native';
+import Bookmark from 'lucide-react-native/icons/bookmark';
+import Clock from 'lucide-react-native/icons/clock';
+import WifiOff from 'lucide-react-native/icons/wifi-off';
 import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

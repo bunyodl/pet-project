@@ -1,4 +1,5 @@
-import { Bookmark, WifiOff } from 'lucide-react-native';
+import Bookmark from 'lucide-react-native/icons/bookmark';
+import WifiOff from 'lucide-react-native/icons/wifi-off';
 import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
