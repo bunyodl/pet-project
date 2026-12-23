@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Clock } from 'lucide-react-native';
+import Clock from 'lucide-react-native/icons/clock';
 import { View } from 'react-native';
 
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';

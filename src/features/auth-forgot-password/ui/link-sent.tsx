@@ -1,4 +1,4 @@
-import { Send } from 'lucide-react-native';
+import Send from 'lucide-react-native/icons/send';
 import { View } from 'react-native';
 
 import { TILE_CORNERS } from '@/shared/config/tile-corners';

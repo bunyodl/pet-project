@@ -1,4 +1,4 @@
-import { ZoomOut } from 'lucide-react-native';
+import ZoomOut from 'lucide-react-native/icons/zoom-out';
 
 import { EmptyState } from '@/shared/ui/empty-state';
 

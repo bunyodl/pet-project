@@ -1,29 +1,14 @@
-import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { useGetCurrentUser } from '@/entities/user';
 
-import { motion } from '@/shared/config/motion';
-
+import { FADE_IN, FADE_OUT } from '../config/flow-fade';
 import { firstName } from '../lib/first-name';
+import { flowView } from '../lib/flow-view';
 import { useVerifyEmailQuery } from '../model/hooks/use-verify-email-query';
 import { InboxState } from './inbox-state';
 import { VerifiedState } from './verified-state';
 import { VerifyingSkeleton } from './verifying-skeleton';
-
-const FADE_IN = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
-const FADE_OUT = FadeOut.duration(motion.fast).reduceMotion(ReduceMotion.System);
-
-type FlowView = 'inbox' | 'verifying' | 'verified';
-
-function flowView(hasToken: boolean, verify: { isPending: boolean; isSuccess: boolean }): FlowView {
-    if (!hasToken) {
-        return 'inbox';
-    }
-    if (verify.isPending) {
-        return 'verifying';
-    }
-    return verify.isSuccess ? 'verified' : 'inbox';
-}
 
 interface VerifyEmailFlowProps {
     token?: string;

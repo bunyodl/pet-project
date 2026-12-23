@@ -5,21 +5,14 @@ import type { PredictionTier } from '@/entities/prediction';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
-import { formatXpDelta } from '../lib/format-xp';
 import { penaltyForTier } from '../lib/penalty-for-tier';
+import { riskLabel } from '../lib/risk-label';
 
 interface PenaltyRiskRowProps {
     tier: PredictionTier;
     underdog: boolean;
     minXp: number;
     maxXp: number;
-}
-
-function riskLabel(underdog: boolean, penalty: number): string {
-    if (underdog) {
-        return 'No risk · underdog';
-    }
-    return penalty > 0 ? formatXpDelta(-penalty) : 'No risk';
 }
 
 export function PenaltyRiskRow({ tier, underdog, minXp, maxXp }: PenaltyRiskRowProps) {

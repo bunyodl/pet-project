@@ -11,6 +11,7 @@ import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
 import { TextField } from '@/shared/ui/text-field';
 import { Typography } from '@/shared/ui/typography-comp';
 
+import { SEND_LABEL } from '../config/forgot-password-copy';
 import { useForgotPasswordMutation } from '../model/hooks/use-forgot-password-mutation';
 import { forgotPasswordFormSchema } from '../model/schemas/forgot-password-form.schema';
 
@@ -19,8 +20,6 @@ interface ForgotPasswordFormProps {
     onEmailChange: (email: string) => void;
     onSent: (email: string) => void;
 }
-
-const SEND_LABEL = 'Send Reset Link';
 
 export function ForgotPasswordForm({ email, onEmailChange, onSent }: ForgotPasswordFormProps) {
     const [attempted, setAttempted] = useState(false);

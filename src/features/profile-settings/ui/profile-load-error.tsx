@@ -1,13 +1,11 @@
 import { SafeTop } from '@/shared/ui/safe-top';
 import { ServerErrorEmptyState } from '@/shared/ui/server-error-empty-state';
 
+import { errorCode } from '../lib/error-code';
+
 interface ProfileLoadErrorProps {
     error: unknown;
     onRetry: () => void;
-}
-
-function errorCode(error: unknown): string {
-    return error instanceof Error && 'status' in error ? String(error.status) : 'unknown';
 }
 
 export function ProfileLoadError({ error, onRetry }: ProfileLoadErrorProps) {

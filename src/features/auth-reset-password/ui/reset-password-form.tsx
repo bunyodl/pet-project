@@ -7,6 +7,7 @@ import { Banner } from '@/shared/ui/banner';
 import { KeyboardAwareScrollView } from '@/shared/ui/keyboard-aware-scroll-view';
 import { TextField } from '@/shared/ui/text-field';
 
+import { MISMATCH_MESSAGE } from '../config/reset-password-copy';
 import { useResetPasswordSubmit } from '../model/hooks/use-reset-password-submit';
 import { NewPasswordField } from './new-password-field';
 import { ResetPasswordHeading } from './reset-password-heading';
@@ -16,8 +17,6 @@ interface ResetPasswordFormProps {
     token: string;
     email?: string;
 }
-
-const MISMATCH_MESSAGE = 'Passwords don’t match yet.';
 
 export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
     const { save, pending, serverError } = useResetPasswordSubmit(token);

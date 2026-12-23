@@ -5,7 +5,7 @@ import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { Button } from '@/shared/ui/button';
 import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
 
-const SAVE_LABEL = 'Save New Password';
+import { SAVE_LABEL } from '../config/reset-password-copy';
 
 interface SavePasswordButtonProps {
     loading: boolean;

@@ -8,12 +8,11 @@ import { Button } from '@/shared/ui/button';
 import { showToast } from '@/shared/ui/show-toast';
 import { Text } from '@/shared/ui/text';
 
+import { REJECTED_MESSAGE } from '../config/verify-email-copy';
 import { useResendCooldown } from '../model/hooks/use-resend-cooldown';
 import { useResendMutation } from '../model/hooks/use-resend-mutation';
 import { CheckInbox } from './check-inbox';
 import { ResendButton } from './resend-button';
-
-const REJECTED_MESSAGE = 'That link didn’t work. Send a new one.';
 
 interface InboxStateProps {
     email: string | null;

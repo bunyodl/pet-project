@@ -4,9 +4,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { easing, motion } from '@/shared/config/motion';
 import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
 
-import { GLIMMER_LOW_OPACITY, SKELETON_ROW_COUNT } from '../config/search-glimmer';
-
-const ROWS = Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => index);
+import { GLIMMER_LOW_OPACITY, SKELETON_ROWS } from '../config/search-glimmer';
 
 export function SearchSkeleton() {
     const opacity = useLoopAnimation({
@@ -24,7 +22,7 @@ export function SearchSkeleton() {
             style={glimmer}
             className="gap-4.5 px-4 pt-6"
         >
-            {ROWS.map(row => (
+            {SKELETON_ROWS.map(row => (
                 <View key={row} className="flex-row items-center gap-3.5">
                     <View className="bg-divider size-12 rounded-full" />
                     <View className="flex-1 gap-2">
