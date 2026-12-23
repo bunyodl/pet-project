@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { PredictSheet, RiskRowContext } from '@/features/predict-pick';
+import { FighterCardCopyContext, PredictSheet, RiskRowContext } from '@/features/predict-pick';
 import { usePredictionSettings } from '@/features/prediction-settings';
 import { PenaltyRiskRow } from '@/features/xp-penalties';
 
@@ -43,16 +43,18 @@ export function PenaltyPickView({ eventSlug, fightId, tier }: PenaltyPickViewPro
             <View className="bg-background flex-1">
                 <PickBackdrop title={details.data?.event.name ?? ''} />
             </View>
-            <RiskRowContext
-                value={riskTier ? pick => <PenaltyRiskRow tier={riskTier} {...pick} /> : null}
-            >
-                <PredictSheet
-                    fightId={details.data ? openId : null}
-                    onFightChange={setOpenId}
-                    onClose={close}
-                    settings={settings}
-                />
-            </RiskRowContext>
+            <FighterCardCopyContext value="penalty">
+                <RiskRowContext
+                    value={riskTier ? pick => <PenaltyRiskRow tier={riskTier} {...pick} /> : null}
+                >
+                    <PredictSheet
+                        fightId={details.data ? openId : null}
+                        onFightChange={setOpenId}
+                        onClose={close}
+                        settings={settings}
+                    />
+                </RiskRowContext>
+            </FighterCardCopyContext>
         </ScreenEnter>
     );
 }
