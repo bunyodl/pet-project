@@ -49,7 +49,7 @@ export function SlideBestCall({ year }: WrappedSlideProps) {
                     initials={call.loser.initials}
                     className="border-on-dark/30 opacity-55"
                 />
-                <Text className="text-body text-on-dark/60 font-bold">{COPY.versus}</Text>
+                <Text className="text-body text-on-dark/60 font-extrabold">{COPY.versus}</Text>
                 <WrappedFace initials={call.winner.initials} className="border-gold-bright" />
             </WrappedEntrance>
             <WrappedEntrance kind="rise" delay={0.6}>

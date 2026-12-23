@@ -5,36 +5,14 @@ import { Card } from '@/shared/ui/card';
 import { Logo } from '@/shared/ui/logo';
 import { Text } from '@/shared/ui/text';
 
+import { WRAPPED_SUMMARY_SIZES as SIZES } from '../config/wrapped-stats';
+import { wrappedStats } from '../lib/wrapped-stats';
 import type { WrappedStory } from '../types/wrapped-story.type';
 import { WrappedTierMedal } from './wrapped-tier-medal';
 
-const LOGO_HEIGHT = 26;
-const MEDAL_SIZE = 34;
-
-const COPY = {
-    picks: 'picks',
-    right: 'right',
-    streak: 'best streak',
-    predictors: 'of predictors',
-    rounds: 'rounds scored',
-    percent: (value: number) => `${value}%`,
-    top: (percent: number) => `Top ${percent}%`,
-};
-
 export function WrappedSummaryCard({ year, user }: WrappedStory) {
-    const stats = [
-        { value: String(year.summary.picks), label: COPY.picks },
-        { value: COPY.percent(year.accuracy.percent), label: COPY.right },
-        { value: String(year.bestStreak.length), label: COPY.streak },
-        { value: COPY.top(year.rank.topPercent), label: COPY.predictors },
-        { value: String(year.scorecards.rounds), label: COPY.rounds },
-    ];
-
     return (
-        <Card
-            variant="dark"
-            className="bg-on-dark/10 border-on-dark/16 greyball-hero-border gap-4 border p-5"
-        >
+        <Card variant="on-navy" className="border-on-dark/16 greyball-summary-border gap-4 p-5">
             <View className="flex-row items-center gap-3">
                 <Avatar className="size-12">
                     {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
@@ -48,15 +26,15 @@ export function WrappedSummaryCard({ year, user }: WrappedStory) {
                         <Text className="text-caption text-on-dark/72">{year.title.name}</Text>
                     ) : null}
                 </View>
-                <Logo variant="white-g" height={LOGO_HEIGHT} />
+                <Logo variant="white-g" height={SIZES.logoHeight} />
             </View>
             <View className="flex-row flex-wrap gap-y-3">
-                {stats.map(stat => (
-                    <View key={stat.label} className="w-1/3 gap-0.5">
+                {wrappedStats(year).map(stat => (
+                    <View key={stat.id} className="w-1/3 gap-0.5">
                         <Text
                             numberOfLines={1}
                             adjustsFontSizeToFit
-                            className="font-display text-number-cell"
+                            className="font-display text-[23px] leading-[1.37]"
                         >
                             {stat.value}
                         </Text>
@@ -65,7 +43,7 @@ export function WrappedSummaryCard({ year, user }: WrappedStory) {
                 ))}
                 <WrappedTierMedal
                     tier={year.tierJourney.to}
-                    size={MEDAL_SIZE}
+                    size={SIZES.medal}
                     className="w-1/3 items-start gap-0.5"
                     labelClassName="text-micro text-on-dark/72 font-normal"
                 />
