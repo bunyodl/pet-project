@@ -1,12 +1,14 @@
 import { buildComparisonLine } from '@/widgets/fight-scorecard/lib/build-comparison-line';
 import { getAfterScoring } from '@/widgets/fight-scorecard/lib/get-after-scoring';
 import { makeScoreDraft } from '@/widgets/fight-scorecard/lib/make-score-draft';
+import { buildStatChips } from '@/widgets/fight-stats/lib/build-stat-chips';
 
 import { lockAfterCard } from '@/features/score-fight/lib/lock-after-card';
 import { toAfterCard } from '@/features/score-fight/lib/to-after-card';
 import { completedRoundCount, withinRounds } from '@/features/score-round/lib/completed-rounds';
 
 import type { AfterFightCard } from '@/shared/api/mock/round-scoring/round-scoring';
+import { seedRoundStats } from '@/shared/api/mock/round-stats/round-stats-data';
 
 const FIGHTERS = [
     { name: 'Nurlanova', fullName: 'Aliya Nurlanova', imageUri: null },
@@ -88,5 +90,21 @@ describe('judging after the fight', () => {
         expect(scored.totalLabel).toBe('40-36');
         expect(line).toBe('Your card matched 55% of fans');
         expect(completedRoundCount(5, null)).toBe(5);
+    });
+
+    it('shows Fight Stats tabs only for rounds 1 to 4 after a finish in round 4 of 5', () => {
+        const stats = seedRoundStats({
+            fightId: 7,
+            roundCount: completedRoundCount(5, 4) ?? 0,
+            phase: 'after',
+        });
+
+        expect(buildStatChips(stats.endedRounds, false).map(({ label }) => label)).toEqual([
+            'Full Fight',
+            'Round 1',
+            'Round 2',
+            'Round 3',
+            'Round 4',
+        ]);
     });
 });

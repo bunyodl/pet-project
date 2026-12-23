@@ -1,8 +1,10 @@
+import { CircleAlert } from 'lucide-react-native';
 import * as React from 'react';
 import { TextInput, View } from 'react-native';
 
 import { MAX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
 import { cn } from '@/shared/lib/class-names/cn';
+import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 
 const LENGTH = 6;
@@ -26,7 +28,7 @@ function OTPInput({ value, onChangeText, error, autoFocus, className }: OTPInput
     };
 
     return (
-        <View className={cn('gap-1.5', className)}>
+        <View className={cn('gap-3', className)}>
             <View className="relative flex-row items-center gap-2">
                 {BOXES.map((id, index) => {
                     const active = focused && !invalid && index === value.length;
@@ -67,9 +69,12 @@ function OTPInput({ value, onChangeText, error, autoFocus, className }: OTPInput
                 />
             </View>
             {invalid ? (
-                <Text role="alert" className="text-caption text-loss">
-                    {error}
-                </Text>
+                <View className="flex-row items-center gap-1.5">
+                    <Icon as={CircleAlert} className="text-loss size-4" stroke="regular" />
+                    <Text role="alert" className="text-body-sm text-loss flex-1">
+                        {error}
+                    </Text>
+                </View>
             ) : null}
         </View>
     );
