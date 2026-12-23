@@ -1,22 +1,21 @@
 import { View } from 'react-native';
-import Animated, { Keyframe, ReduceMotion } from 'react-native-reanimated';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { easing, motion, riseOffset } from '@/shared/config/motion';
+import { motion, riseOffset } from '@/shared/config/motion';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Pill } from '@/shared/ui/pill';
 import { Text } from '@/shared/ui/text';
 
-const RISE_IN = new Keyframe({
-    0: { opacity: 0, transform: [{ translateY: riseOffset }] },
-    100: {
-        opacity: 1,
-        transform: [{ translateY: 0 }],
-        easing: easing.rise,
+const RISE_IN = {
+    animationName: {
+        from: { opacity: 0, transform: [{ translateY: riseOffset }] },
+        to: { opacity: 1, transform: [{ translateY: 0 }] },
     },
-})
-    .duration(motion.fast)
-    .reduceMotion(ReduceMotion.System);
+    animationDuration: motion.fast,
+    animationTimingFunction: 'ease',
+    animationFillMode: 'both',
+} as const;
 
 interface FollowOrgPromptProps {
     name: string;
@@ -34,6 +33,7 @@ function FollowOrgPrompt({
     className,
 }: FollowOrgPromptProps) {
     const plain = variant === 'plain';
+    const reduced = useReducedMotion();
 
     if (!isFeatureEnabled('follow')) {
         return null;
@@ -41,7 +41,7 @@ function FollowOrgPrompt({
 
     return (
         <Animated.View
-            entering={RISE_IN}
+            style={reduced ? undefined : RISE_IN}
             role="status"
             accessibilityLiveRegion="polite"
             className={cn('bg-primary-tint gap-2.5 rounded-lg p-3.5', className)}

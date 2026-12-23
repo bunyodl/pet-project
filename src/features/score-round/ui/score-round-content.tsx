@@ -1,8 +1,7 @@
-import { toast } from 'sonner-native';
-
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { useNow } from '@/shared/hooks/use-now';
 import { requireOnline } from '@/shared/lib/offline/require-online';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { CLOCK_STEP_MS } from '../config/scoring';
 import { lockRoundError } from '../lib/lock-round-error';
@@ -33,7 +32,8 @@ export function ScoreRoundContent(props: ScoreRoundContentProps) {
             { round, winner, margin },
             {
                 onSuccess: () => draft.setLocked(true),
-                onError: error => toast.error(lockRoundError(error, round)),
+                onError: error =>
+                    showToast({ message: lockRoundError(error, round), tone: 'loss' }),
             },
         );
     }

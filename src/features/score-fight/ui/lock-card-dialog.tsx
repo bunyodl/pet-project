@@ -18,7 +18,7 @@ export function LockCardDialog({ open, onOpenChange, onConfirm }: LockCardDialog
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent variant="designed">
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Lock this card?</AlertDialogTitle>
+                    <AlertDialogTitle>Lock This Card?</AlertDialogTitle>
                     <AlertDialogDescription>
                         {"A card scored after the fight can't be changed."}
                     </AlertDialogDescription>

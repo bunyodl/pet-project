@@ -1,4 +1,4 @@
-import { Keyframe } from 'react-native-reanimated';
+import { FadeIn, Keyframe, ReduceMotion } from 'react-native-reanimated';
 
 import { easing, motion, riseOffset } from '@/shared/config/motion';
 
@@ -10,3 +10,7 @@ export const toastRiseIn = new Keyframe({
         easing: easing.rise,
     },
 }).duration(motion.fast);
+
+export const toastFadeIn = FadeIn.duration(motion.fast)
+    .easing(easing.rise)
+    .reduceMotion(ReduceMotion.Never);

@@ -24,7 +24,7 @@ export function ConfirmLockDialog({
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent variant="designed">
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Lock in this pick?</AlertDialogTitle>
+                    <AlertDialogTitle>Lock In This Pick?</AlertDialogTitle>
                     <AlertDialogDescription>
                         {`${pickLine}. You can change it until picks lock.`}
                     </AlertDialogDescription>

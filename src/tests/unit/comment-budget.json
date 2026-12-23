@@ -44,7 +44,7 @@
     "src/shared/ui/otp-input.tsx": 1,
     "src/shared/ui/pill.tsx": 1,
     "src/shared/ui/popover.tsx": 3,
-    "src/shared/ui/screen-enter.tsx": 2,
+    "src/shared/ui/screen-enter.tsx": 1,
     "src/shared/ui/spinner.tsx": 1,
     "src/shared/ui/switch.tsx": 2,
     "src/shared/ui/text.tsx": 5,
