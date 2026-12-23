@@ -3,4 +3,5 @@ import type { PredictSheetProps } from './predict-pick.type';
 
 type SheetContent = NonNullable<ReturnType<typeof useSheetContext>>;
 
-export type PredictSheetContentProps = SheetContent & Omit<PredictSheetProps, 'fightId'>;
+export type PredictSheetContentProps = SheetContent &
+    Omit<PredictSheetProps, 'fightId' | 'eventSlug'>;

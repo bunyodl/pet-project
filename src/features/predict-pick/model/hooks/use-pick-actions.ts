@@ -6,6 +6,7 @@ import { announce } from '@/shared/lib/announce';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import { buildPickLine } from '../../lib/build-pick-line';
+import { pickableMethod } from '../../lib/pickable-method';
 import type { ReadyPick } from '../../types/predict-pick.type';
 import { usePickDraft } from './use-pick-draft';
 import { useSubmitPick } from './use-submit-pick';
@@ -57,10 +58,11 @@ export function usePickActions({
     };
 
     const lockIn = () => {
-        if (isEventClosed(event) || choice.winnerId === null || choice.method === null) {
+        const method = pickableMethod(choice.method);
+        if (isEventClosed(event) || choice.winnerId === null || method === null) {
             return;
         }
-        const pick = { winnerId: choice.winnerId, method: choice.method };
+        const pick = { winnerId: choice.winnerId, method };
         track('pick_submit', { ...bout, method: pick.method });
         if (onPickReady) {
             onPickReady(pick);

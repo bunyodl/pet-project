@@ -11,6 +11,7 @@ export type PredictSettings = Pick<
 
 export interface PredictSheetProps {
     fightId: number | null;
+    eventSlug?: string | null;
     onFightChange: (fightId: number) => void;
     onClose: () => void;
     settings: PredictSettings;

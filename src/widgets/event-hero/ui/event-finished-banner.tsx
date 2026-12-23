@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { routes } from '@/shared/config/routes';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
@@ -17,7 +18,10 @@ export function EventFinishedBanner({ eventSlug }: { eventSlug: string }) {
 
     return (
         <View className="px-4 pt-4.5">
-            <Link href={routes.predictions} asChild>
+            <Link
+                href={isFeatureEnabled('recap') ? routes.recap(eventSlug) : routes.predictions}
+                asChild
+            >
                 <Pressable
                     role="link"
                     className="bg-primary-soft min-h-11 flex-row items-center gap-3 rounded-xl px-4 py-3.5 active:opacity-70"
