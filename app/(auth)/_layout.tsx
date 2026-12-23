@@ -2,6 +2,8 @@ import { Stack, useSegments } from 'expo-router';
 import { useState } from 'react';
 import { useResolveClassNames } from 'uniwind';
 
+import { GatedOffExit } from '@/app-shell/navigation/gated-off-exit';
+
 import { AuthShell } from '@/views/auth-shell';
 
 import { SignedOutOnly } from '@/entities/user';
@@ -30,5 +32,9 @@ export default function AuthLayout() {
         </AuthShell>
     );
 
-    return openedOnVerifyEmail ? content : <SignedOutOnly>{content}</SignedOutOnly>;
+    return (
+        <GatedOffExit gates={AUTH_GATES}>
+            {openedOnVerifyEmail ? content : <SignedOutOnly>{content}</SignedOutOnly>}
+        </GatedOffExit>
+    );
 }
