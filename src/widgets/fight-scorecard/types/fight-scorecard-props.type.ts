@@ -1,6 +1,7 @@
 import type { RoundFighter } from '@/features/score-round';
 
 import type { RoundScoringPhase } from '@/shared/api/mock/round-scoring/round-scoring';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 import type { FightScorecardResult } from './fight-scorecard-result.type';
 
@@ -15,5 +16,5 @@ export interface FightScorecardProps {
     forcePhase?: RoundScoringPhase;
     result?: FightScorecardResult;
     className?: string;
-    onScoreRound: (round: number) => void;
+    onScoreRound: (round: number, opener: FocusTarget) => void;
 }

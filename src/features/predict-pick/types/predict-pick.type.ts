@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { PredictedMethod } from '@/entities/prediction';
 
 import type { PredictionSettings } from '@/shared/api/mock/prediction-settings/prediction-settings';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 export type PredictSettings = Pick<
     PredictionSettings,
@@ -17,6 +18,7 @@ export interface PredictSheetProps {
     settings: PredictSettings;
     returnTo?: string;
     socialSignIn?: ReactNode;
+    returnFocusRef?: FocusTarget;
 }
 
 export interface PickChoice {

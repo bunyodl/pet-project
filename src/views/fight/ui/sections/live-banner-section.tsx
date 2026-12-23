@@ -22,7 +22,9 @@ export function LiveBannerSection({ data }: { data: FightScreenData }) {
                 roundCount={parseRoundCount(fight.rounds)}
                 startsAt={event ? getEventStartTime(event) : null}
                 eventFinished={event?.status === 'finished'}
-                onScore={round => guard({ kind: 'predict' }, () => open(fight.id, round))}
+                onScore={(round, opener) =>
+                    guard({ kind: 'predict' }, () => open(fight.id, round, opener), opener)
+                }
             />
             <AuthGateSheet {...sheetProps} />
         </>

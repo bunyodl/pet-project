@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { type ComponentRef, useRef } from 'react';
 import { View } from 'react-native';
 
 import { EventsFilterSheet } from '@/widgets/events-filter-sheet';
@@ -19,12 +20,13 @@ import { HubTabs } from './ui/hub-tabs';
 export function EventsHubPage() {
     const router = useRouter();
     const hub = useEventsHubState();
+    const filterRef = useRef<ComponentRef<typeof View>>(null);
 
     return (
         <ScreenEnter>
             <View className="bg-background flex-1">
                 <SafeTop variant="large-title" />
-                <HubHeader onOpenFilters={() => hub.setSheetOpen(true)} />
+                <HubHeader filterRef={filterRef} onOpenFilters={() => hub.setSheetOpen(true)} />
                 <FeatureGate name="search">
                     <SearchField
                         className="mx-4 mt-4"
@@ -47,6 +49,7 @@ export function EventsHubPage() {
                     status={hub.tab === 'past' ? 'finished' : 'scheduled'}
                     value={hub.sheetFilters}
                     onChange={hub.setSheetFilters}
+                    returnFocusRef={filterRef}
                 />
             </View>
         </ScreenEnter>

@@ -1,4 +1,6 @@
 import { useRouter } from 'expo-router';
+import { type ComponentRef, useRef } from 'react';
+import type { View } from 'react-native';
 
 import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
 import { usePredictionSettings } from '@/features/prediction-settings';
@@ -28,6 +30,7 @@ function getCta(stage: CountdownStage, canPick: boolean) {
 export function FeaturedCta({ slug, stage, canPick }: FeaturedCtaProps) {
     const router = useRouter();
     const predictSheet = usePredictSheet();
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
     const { settings } = usePredictionSettings();
     const { label, variant } = getCta(stage, canPick);
     const fightId = useFirstUnpickedBout(slug, stage === 'soon' && canPick);
@@ -35,12 +38,13 @@ export function FeaturedCta({ slug, stage, canPick }: FeaturedCtaProps) {
     return (
         <>
             <Button
+                ref={openerRef}
                 variant={variant}
                 size="xl"
                 onPress={() =>
                     fightId === null
                         ? router.push(routes.event(slug))
-                        : predictSheet.open({ fightId })
+                        : predictSheet.open({ fightId, opener: openerRef })
                 }
             >
                 {label}

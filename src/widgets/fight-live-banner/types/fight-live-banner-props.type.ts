@@ -1,4 +1,5 @@
 import type { RoundScoringPhase } from '@/shared/api/mock/round-scoring/round-scoring';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 export interface FightLiveBannerProps {
     fightId: number;
@@ -8,5 +9,5 @@ export interface FightLiveBannerProps {
     eventFinished: boolean;
     forcePhase?: RoundScoringPhase;
     className?: string;
-    onScore: (round: number) => void;
+    onScore: (round: number, opener: FocusTarget) => void;
 }

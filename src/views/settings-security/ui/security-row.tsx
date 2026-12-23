@@ -6,6 +6,7 @@ import { Pressable, View } from 'react-native';
 import { cn } from '@/shared/lib/class-names/cn';
 import { showNeedsConnection } from '@/shared/lib/offline/show-needs-connection';
 import { Icon } from '@/shared/ui/icon';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { Text } from '@/shared/ui/text';
 
 interface SecurityRowProps {
@@ -15,6 +16,7 @@ interface SecurityRowProps {
     href?: Href;
     onPress?: () => void;
     offline?: boolean;
+    ref?: FocusTarget;
 }
 
 export function SecurityRow({
@@ -24,6 +26,7 @@ export function SecurityRow({
     href,
     onPress,
     offline = false,
+    ref,
 }: SecurityRowProps) {
     const content = (
         <View className="min-h-16 flex-row items-center gap-3 px-4 py-2.5">
@@ -81,7 +84,7 @@ export function SecurityRow({
     }
     if (onPress) {
         return (
-            <Pressable role="button" onPress={onPress} className="active:opacity-70">
+            <Pressable ref={ref} role="button" onPress={onPress} className="active:opacity-70">
                 {content}
             </Pressable>
         );

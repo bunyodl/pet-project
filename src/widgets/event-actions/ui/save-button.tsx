@@ -1,4 +1,6 @@
 import { Bookmark } from 'lucide-react-native';
+import { type ComponentRef, useRef } from 'react';
+import type { View } from 'react-native';
 
 import { useSaveEvent } from '@/features/save-event';
 
@@ -18,6 +20,7 @@ interface SaveButtonProps {
 
 export function SaveButton({ event, guard }: SaveButtonProps) {
     const { saved, toggle } = useSaveEvent(getEventSummary(event));
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
 
     async function toggleSaved() {
         try {
@@ -35,6 +38,7 @@ export function SaveButton({ event, guard }: SaveButtonProps) {
 
     return (
         <IconButton
+            ref={openerRef}
             variant={saved ? 'saved' : 'dark'}
             icon={Bookmark}
             label={saved ? 'Remove from saved' : 'Save event'}
@@ -42,7 +46,11 @@ export function SaveButton({ event, guard }: SaveButtonProps) {
             className="size-10"
             hitSlop={2}
             onPress={() =>
-                guard({ kind: 'save-event', eventName: event.name }, () => void toggleSaved())
+                guard(
+                    { kind: 'save-event', eventName: event.name },
+                    () => void toggleSaved(),
+                    openerRef,
+                )
             }
         />
     );

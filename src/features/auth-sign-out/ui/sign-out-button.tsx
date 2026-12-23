@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
+import type { View } from 'react-native';
 
 import { useLogoutMutation } from '@/features/auth-sign-out/model/hooks/use-logout-mutation';
 import { SignOutDialog } from '@/features/auth-sign-out/ui/sign-out-dialog';
@@ -15,6 +16,7 @@ export function SignOutButton() {
     const router = useRouter();
     const online = useIsOnline();
     const [open, setOpen] = useState(false);
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
     const { mutateAsync, isPending } = useLogoutMutation();
     useHardwareBack(open, () => setOpen(false));
 
@@ -33,6 +35,7 @@ export function SignOutButton() {
         <>
             {online ? (
                 <Button
+                    ref={openerRef}
                     variant="outline"
                     shape="default"
                     loading={isPending}
@@ -45,7 +48,12 @@ export function SignOutButton() {
             ) : (
                 <OfflineDisabledButton label="Sign Out" />
             )}
-            <SignOutDialog open={open} onOpenChange={setOpen} onConfirm={signOut} />
+            <SignOutDialog
+                open={open}
+                onOpenChange={setOpen}
+                onConfirm={signOut}
+                returnFocusRef={openerRef}
+            />
         </>
     );
 }

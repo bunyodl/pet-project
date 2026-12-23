@@ -6,6 +6,7 @@ import { AchievementDetailSheet } from '@/widgets/achievement-detail-sheet';
 
 import { routes } from '@/shared/config/routes';
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 import { ScreenHeader } from '@/shared/ui/screen-header';
 
@@ -17,6 +18,7 @@ export function AchievementsView() {
     const achievements = useAchievements();
     const { refreshing, onRefresh } = usePullToRefresh(achievements.refetch);
     const [selectedId, setSelectedId] = useState<string | null>(null);
+    const [opener, setOpener] = useState<FocusTarget>();
     const entries = achievements.data;
     const selected = entries?.find(entry => entry.id === selectedId) ?? null;
 
@@ -42,13 +44,17 @@ export function AchievementsView() {
                     entries={entries}
                     isError={achievements.isError}
                     onRetry={achievements.refetch}
-                    onSelect={setSelectedId}
+                    onSelect={(id, from) => {
+                        setOpener(from);
+                        setSelectedId(id);
+                    }}
                 />
             </ScrollView>
             <AchievementDetailSheet
                 entry={selected}
                 entries={entries ?? []}
                 onClose={() => setSelectedId(null)}
+                returnFocusRef={opener}
             />
         </ScreenEnter>
     );

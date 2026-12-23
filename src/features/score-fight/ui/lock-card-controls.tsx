@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
+import type { View } from 'react-native';
 
 import type { NextStep } from '../lib/next-step';
 import { LockCardCta } from './lock-card-cta';
@@ -22,10 +23,12 @@ export function LockCardControls({
     onLock,
 }: LockCardControlsProps) {
     const [confirming, setConfirming] = useState(false);
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
 
     return (
         <>
             <LockCardCta
+                ref={openerRef}
                 label={label}
                 ready={step !== 'pick'}
                 online={online || step === 'next-round'}
@@ -35,6 +38,7 @@ export function LockCardControls({
             <LockCardDialog
                 open={confirming}
                 onOpenChange={setConfirming}
+                returnFocusRef={openerRef}
                 onConfirm={() => {
                     setConfirming(false);
                     onLock();

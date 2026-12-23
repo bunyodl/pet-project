@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
 import { showNeedsConnection } from '@/shared/lib/offline/show-needs-connection';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { SafeTop } from '@/shared/ui/safe-top';
 import { Spinner } from '@/shared/ui/spinner';
 import { Text } from '@/shared/ui/text';
@@ -12,6 +13,7 @@ interface ProfileFormHeaderProps {
     online: boolean;
     onCancel: () => void;
     onSave: () => void;
+    cancelRef?: FocusTarget;
 }
 
 export function ProfileFormHeader({
@@ -20,6 +22,7 @@ export function ProfileFormHeader({
     online,
     onCancel,
     onSave,
+    cancelRef,
 }: ProfileFormHeaderProps) {
     const looksOff = !online || !canSave;
 
@@ -36,6 +39,7 @@ export function ProfileFormHeader({
             <SafeTop />
             <View className="border-divider flex-row items-center border-b px-2 pb-3">
                 <Pressable
+                    ref={cancelRef}
                     role="button"
                     onPress={onCancel}
                     className="min-h-11 w-22 justify-center px-2 active:opacity-70"

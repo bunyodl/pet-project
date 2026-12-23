@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
+import type { View } from 'react-native';
 
 import type { PredictedMethod } from '@/entities/prediction';
 
@@ -40,6 +41,7 @@ export function ChoosingState({
     onLockIn,
 }: ChoosingStateProps) {
     const [confirming, setConfirming] = useState(false);
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
 
     return (
         <>
@@ -51,6 +53,7 @@ export function ChoosingState({
             />
             <RiskRowOutlet underdog={underdogPicked} />
             <LockInButton
+                ref={openerRef}
                 label={ctaLabel}
                 ready={pickLine !== null && picksSettled}
                 pending={pending}
@@ -66,6 +69,7 @@ export function ChoosingState({
                 pickLine={pickLine ?? ''}
                 onOpenChange={setConfirming}
                 onConfirm={onLockIn}
+                returnFocusRef={openerRef}
             />
         </>
     );

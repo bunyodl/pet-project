@@ -28,6 +28,7 @@ export function ScoreRoundSheet({ fightId, ...content }: ScoreRoundSheetProps) {
                     close();
                 }
             }}
+            returnFocusRef={forThisFight ? target.opener : undefined}
         >
             {forThisFight ? (
                 <ScoreRoundContent

@@ -1,5 +1,6 @@
 import { Button } from '@/shared/ui/button';
 import { OfflineDisabledButton } from '@/shared/ui/offline-disabled-button';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 interface LockCardCtaProps {
     label: string;
@@ -7,15 +8,16 @@ interface LockCardCtaProps {
     online: boolean;
     loading: boolean;
     onPress: () => void;
+    ref?: FocusTarget;
 }
 
-export function LockCardCta({ label, ready, online, loading, onPress }: LockCardCtaProps) {
+export function LockCardCta({ label, ready, online, loading, onPress, ref }: LockCardCtaProps) {
     if (!online) {
         return <OfflineDisabledButton label={label} className="h-14" />;
     }
 
     return (
-        <Button size="cta" disabled={!ready} loading={loading} onPress={onPress}>
+        <Button ref={ref} size="cta" disabled={!ready} loading={loading} onPress={onPress}>
             {label}
         </Button>
     );

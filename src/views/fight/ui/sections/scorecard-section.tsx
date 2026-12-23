@@ -30,7 +30,9 @@ export function ScorecardSection({ data }: { data: FightScreenData }) {
                 fighters={[toRoundFighter(fight.fighter1), toRoundFighter(fight.fighter2)]}
                 now={now}
                 result={toScorecardResult(data)}
-                onScoreRound={round => guard({ kind: 'predict' }, () => open(fight.id, round))}
+                onScoreRound={(round, opener) =>
+                    guard({ kind: 'predict' }, () => open(fight.id, round, opener), opener)
+                }
             />
             <AuthGateSheet {...sheetProps} />
         </>

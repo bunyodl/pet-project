@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { Text } from '@/shared/ui/text';
 
 interface InfoRowProps {
@@ -12,6 +13,7 @@ interface InfoRowProps {
     chevron?: boolean;
     offline?: boolean;
     onPress?: () => void;
+    ref?: FocusTarget;
 }
 
 export function InfoRow({
@@ -21,6 +23,7 @@ export function InfoRow({
     chevron = false,
     offline = false,
     onPress,
+    ref,
 }: InfoRowProps) {
     const pressable = onPress !== undefined;
     const content = (
@@ -58,6 +61,7 @@ export function InfoRow({
     }
     return (
         <Pressable
+            ref={ref}
             role="button"
             aria-disabled={offline}
             onPress={onPress}

@@ -57,7 +57,7 @@ export function WhoYouGotSection({ data }: { data: FightScreenData }) {
                 locked={locked}
                 now={now}
                 canPredict={canPredict}
-                onPredict={() => predictSheet.open({ fightId: fight.id })}
+                onPredict={opener => predictSheet.open({ fightId: fight.id, opener })}
             />
             <PredictSheet {...predictSheet.sheetProps} settings={settings} />
         </View>

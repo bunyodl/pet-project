@@ -49,7 +49,7 @@ export function EventFightCard({ event }: EventFightCardProps) {
                     cardType={group.cardType}
                     fights={group.fights}
                     canPredictFight={canPredictFight}
-                    onPredict={fightId => predictSheet.open({ fightId })}
+                    onPredict={(fightId, opener) => predictSheet.open({ fightId, opener })}
                     leaderOf={fight =>
                         getLeaderLabel(
                             fight,

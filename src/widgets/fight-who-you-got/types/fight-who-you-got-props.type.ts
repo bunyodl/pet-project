@@ -1,3 +1,5 @@
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
+
 export interface FightSplit {
     leftPercent: number;
     rightPercent: number;
@@ -16,5 +18,5 @@ export interface FightWhoYouGotProps {
     locked: boolean;
     now: number;
     canPredict: boolean;
-    onPredict?: () => void;
+    onPredict?: (opener: FocusTarget) => void;
 }

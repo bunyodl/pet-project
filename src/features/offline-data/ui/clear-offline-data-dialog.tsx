@@ -6,12 +6,14 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/shared/ui/alert-dialog-sections';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 
 interface ClearOfflineDataDialogProps {
     sizeLabel: string;
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onConfirm: () => void;
+    returnFocusRef?: FocusTarget;
 }
 
 export function ClearOfflineDataDialog({
@@ -19,10 +21,11 @@ export function ClearOfflineDataDialog({
     open,
     onOpenChange,
     onConfirm,
+    returnFocusRef,
 }: ClearOfflineDataDialogProps) {
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent destructive>
+            <AlertDialogContent destructive returnFocusRef={returnFocusRef}>
                 <AlertDialogHeader>
                     <AlertDialogTitle>{`Clear ${sizeLabel}?`}</AlertDialogTitle>
                     <AlertDialogDescription>

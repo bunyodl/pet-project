@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
+import type { View } from 'react-native';
 
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
@@ -22,6 +23,7 @@ interface EditProfileFormProps {
 export function EditProfileForm({ user, extras, saveExtras }: EditProfileFormProps) {
     const online = useIsOnline();
     const [discardOpen, setDiscardOpen] = useState(false);
+    const cancelRef = useRef<ComponentRef<typeof View>>(null);
     const profile = useProfileSettingsForm({ user, extras, saveExtras });
 
     const cancel = () => (profile.isDirty ? setDiscardOpen(true) : profile.goBack());
@@ -37,6 +39,7 @@ export function EditProfileForm({ user, extras, saveExtras }: EditProfileFormPro
                 saving={profile.isSaving}
                 online={online}
                 onCancel={cancel}
+                cancelRef={cancelRef}
                 onSave={() => void profile.submit()}
             />
             <KeyboardAwareScrollView contentContainerClassName="pb-safe-offset-12">
@@ -52,6 +55,7 @@ export function EditProfileForm({ user, extras, saveExtras }: EditProfileFormPro
                 open={discardOpen}
                 onOpenChange={setDiscardOpen}
                 onDiscard={profile.goBack}
+                returnFocusRef={cancelRef}
             />
         </Form>
     );
