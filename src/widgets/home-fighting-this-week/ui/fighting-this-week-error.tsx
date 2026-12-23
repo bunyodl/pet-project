@@ -12,9 +12,9 @@ export function FightingThisWeekError({ onRetry }: FightingThisWeekErrorProps) {
         <View className="px-4">
             <Banner
                 variant="error"
-                message="Couldn't load this week's fighters."
+                message="Fighting This Week didn't load."
                 action={
-                    <Button variant="outline" size="sm" onPress={onRetry}>
+                    <Button variant="white" size="sm" shape="pill" onPress={onRetry}>
                         Retry
                     </Button>
                 }

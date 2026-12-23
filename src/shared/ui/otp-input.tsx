@@ -11,23 +11,18 @@ const BOXES = ['a', 'b', 'c', 'd', 'e', 'f'];
 interface OTPInputProps {
     value: string;
     onChangeText: (value: string) => void;
-    onComplete?: (code: string) => void;
     error?: string;
     autoFocus?: boolean;
     className?: string;
 }
 
 // One invisible field on top of the boxes takes typing, paste and autofill.
-function OTPInput({ value, onChangeText, onComplete, error, autoFocus, className }: OTPInputProps) {
+function OTPInput({ value, onChangeText, error, autoFocus, className }: OTPInputProps) {
     const [focused, setFocused] = React.useState(false);
     const invalid = error !== undefined;
 
     const handleChange = (text: string) => {
-        const code = text.replace(/\D/g, '').slice(0, LENGTH);
-        onChangeText(code);
-        if (code.length === LENGTH) {
-            onComplete?.(code);
-        }
+        onChangeText(text.replace(/\D/g, '').slice(0, LENGTH));
     };
 
     return (

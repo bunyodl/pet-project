@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useFollowing } from '@/features/follow';
 
 import { usePullToRefresh } from '@/shared/hooks/use-pull-to-refresh';
-import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
 
 import { ALL_CLASSES, LOAD_ERROR_MESSAGE } from '../../config/explore-fighters-config';
 import { buildSummary } from '../../lib/build-summary';
@@ -34,10 +33,8 @@ export function useExploreFighters(pickedClass: string) {
 
     let errorMessage: string | null = null;
     if (query.fighters.length === 0) {
-        if (query.error) {
+        if (query.error || query.waitsOffline) {
             errorMessage = LOAD_ERROR_MESSAGE;
-        } else if (query.waitsOffline) {
-            errorMessage = OFFLINE_ACTION_MESSAGE;
         }
     }
 

@@ -1,29 +1,31 @@
 import { onlineManager } from '@tanstack/react-query';
 import { renderHook } from '@testing-library/react-native';
-import { toast } from 'sonner-native';
+import { WifiOff } from 'lucide-react-native';
 
 import { useOnlineAction } from '@/features/auth-google/model/hooks/use-online-action';
 
 import { OFFLINE_ACTION_MESSAGE, requireOnline } from '@/shared/lib/offline/require-online';
+import { showToast } from '@/shared/ui/show-toast';
 
-jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
+jest.mock('@/shared/ui/show-toast', () => ({ showToast: jest.fn() }));
 
-const toastError = jest.mocked(toast.error);
+const toastShown = jest.mocked(showToast);
+const OFFLINE_TOAST = { message: OFFLINE_ACTION_MESSAGE, icon: WifiOff };
 
 describe('refusing actions offline', () => {
-    beforeEach(() => toastError.mockClear());
+    beforeEach(() => toastShown.mockClear());
 
     it('lets the action through online without a toast', () => {
         expect(requireOnline()).toBe(true);
-        expect(toastError).not.toHaveBeenCalled();
+        expect(toastShown).not.toHaveBeenCalled();
     });
 
     it('refuses offline with the offline message once', () => {
         onlineManager.setOnline(false);
 
         expect(requireOnline()).toBe(false);
-        expect(toastError).toHaveBeenCalledTimes(1);
-        expect(toastError).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE);
+        expect(toastShown).toHaveBeenCalledTimes(1);
+        expect(toastShown).toHaveBeenCalledWith(OFFLINE_TOAST);
     });
 
     it('runs the wrapped action with its arguments online only', async () => {
@@ -36,6 +38,6 @@ describe('refusing actions offline', () => {
         onlineManager.setOnline(false);
         result.current('pick', 3);
         expect(action).toHaveBeenCalledTimes(1);
-        expect(toastError).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE);
+        expect(toastShown).toHaveBeenCalledWith(OFFLINE_TOAST);
     });
 });

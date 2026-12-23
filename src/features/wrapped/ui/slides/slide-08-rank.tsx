@@ -36,7 +36,7 @@ export function SlideRank({ year }: WrappedSlideProps) {
         <>
             <WrappedSlideLabel>{COPY.label(rank.predictors)}</WrappedSlideLabel>
             <WrappedEntrance kind="pop" delay={0.3}>
-                <Text className="font-display text-on-dark text-[84px] leading-[0.95] tracking-[-3px]">
+                <Text className="font-display text-on-dark leading-numeral text-[84px] tracking-[-3px]">
                     {COPY.top(rank.topPercent)}
                 </Text>
             </WrappedEntrance>
@@ -49,7 +49,7 @@ export function SlideRank({ year }: WrappedSlideProps) {
                 <View className="flex-row gap-3">
                     {stats.map(stat => (
                         <View key={stat.label} className="min-w-0 flex-1 gap-0.5">
-                            <Text className="font-display text-[28px] leading-[1.2]">
+                            <Text className="font-display leading-numeral text-[28px]">
                                 {stat.value}
                             </Text>
                             <Text className="text-caption text-on-dark/72">{stat.label}</Text>

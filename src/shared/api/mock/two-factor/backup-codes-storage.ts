@@ -1,31 +1,20 @@
-import * as SecureStore from 'expo-secure-store';
+import {
+    deleteSecureItem,
+    readSecureItem,
+    writeSecureItem,
+} from '@/shared/api/mock/two-factor/secure-item';
 
 const KEY_PREFIX = 'greyball.two-factor.backup-codes.';
-const inMemory = new Map<string, string>();
 
 export async function readBackupCodes(userId: string): Promise<string[]> {
-    const key = KEY_PREFIX + userId;
-    const stored = (await SecureStore.isAvailableAsync())
-        ? await SecureStore.getItemAsync(key)
-        : (inMemory.get(key) ?? null);
+    const stored = await readSecureItem(KEY_PREFIX + userId);
     return stored === null ? [] : (JSON.parse(stored) as string[]);
 }
 
 export async function writeBackupCodes(userId: string, codes: string[]): Promise<void> {
-    const key = KEY_PREFIX + userId;
-    const value = JSON.stringify(codes);
-    if (await SecureStore.isAvailableAsync()) {
-        await SecureStore.setItemAsync(key, value);
-    } else {
-        inMemory.set(key, value);
-    }
+    await writeSecureItem(KEY_PREFIX + userId, JSON.stringify(codes));
 }
 
 export async function deleteBackupCodes(userId: string): Promise<void> {
-    const key = KEY_PREFIX + userId;
-    if (await SecureStore.isAvailableAsync()) {
-        await SecureStore.deleteItemAsync(key);
-    } else {
-        inMemory.delete(key);
-    }
+    await deleteSecureItem(KEY_PREFIX + userId);
 }

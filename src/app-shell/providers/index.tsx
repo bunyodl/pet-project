@@ -12,6 +12,7 @@ import { CrashUserSync } from './crash-user-sync';
 import { FontsProvider } from './fonts-provider';
 import { OverlayProvider } from './overlay-provider';
 import { QueryProvider } from './query-provider';
+import { QueuedChangesReplay } from './queued-changes-replay';
 import { SafeAreaProvider } from './safe-area-provider';
 import { SessionProvider } from './session-provider';
 
@@ -30,6 +31,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
                                 <OverlayProvider>
                                     {children}
                                     <LevelUpWatch />
+                                    <QueuedChangesReplay />
                                     {isCrashReportingOn() ? <CrashUserSync /> : null}
                                 </OverlayProvider>
                             </SessionProvider>

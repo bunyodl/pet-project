@@ -5,9 +5,9 @@ export function PicksErrorBanner({ onRetry }: { onRetry: () => void }) {
     return (
         <Banner
             variant="error"
-            message="Your picks could not be loaded. The results below are not affected."
+            message="Your Picks didn't load."
             action={
-                <Button variant="outline" shape="pill" size="sm" onPress={onRetry}>
+                <Button variant="white" shape="pill" size="sm" onPress={onRetry}>
                     Retry
                 </Button>
             }

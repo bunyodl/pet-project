@@ -19,10 +19,9 @@ export function ExploreOrganizationsEmpty({
             <View className="px-4 pt-5.5">
                 <Banner
                     variant="error"
-                    title="Could not load organizations"
                     message={errorMessage}
                     action={
-                        <Button variant="outline" size="sm" shape="pill" onPress={onRetry}>
+                        <Button variant="white" size="sm" shape="pill" onPress={onRetry}>
                             Retry
                         </Button>
                     }

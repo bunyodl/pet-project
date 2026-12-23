@@ -1,3 +1,4 @@
+import { acceptSavedCode, acceptSetupCode } from '@/shared/api/mock/two-factor/authenticator-code';
 import {
     BACKUP_CODE_COUNT,
     createRandomBackupCodes,
@@ -14,6 +15,10 @@ import {
     createSetupKey,
     formatSetupKey,
 } from '@/shared/api/mock/two-factor/setup-key';
+import {
+    deleteSetupKey,
+    writePendingSetupKey,
+} from '@/shared/api/mock/two-factor/setup-key-storage';
 import { createTrustedDevices, thisDeviceName } from '@/shared/api/mock/two-factor/trusted-devices';
 import type { TwoFactorEnrollment, TwoFactorStatus } from '@/shared/api/mock/two-factor/two-factor';
 import {
@@ -23,8 +28,6 @@ import {
 } from '@/shared/api/mock/two-factor/two-factor-status-storage';
 import { withLatency } from '@/shared/api/mock/with-latency';
 import { getFeatureSource } from '@/shared/config/feature-flags/get-feature-source';
-
-const ACCEPTED_CODE = '123456';
 
 function requireMock(): void {
     if (getFeatureSource('twoFactor') !== 'mock') {
@@ -40,6 +43,7 @@ export async function getTwoFactorStatus(userId: string): Promise<TwoFactorStatu
 export async function startEnrollment(email: string): Promise<TwoFactorEnrollment> {
     requireMock();
     const key = createSetupKey();
+    await writePendingSetupKey(key);
     return {
         setupKey: formatSetupKey(key),
         otpauthUri: buildOtpauthUri(email, key),
@@ -49,7 +53,7 @@ export async function startEnrollment(email: string): Promise<TwoFactorEnrollmen
 export async function verifyCode(userId: string, code: string): Promise<boolean> {
     requireMock();
     await withLatency(null);
-    if (code !== ACCEPTED_CODE) {
+    if (!(await acceptSetupCode(userId, code))) {
         return false;
     }
     const current = await readStatus(userId);
@@ -100,12 +104,13 @@ export async function turnOffTwoFactor(userId: string, code: string): Promise<bo
     await withLatency(null);
     const backup = normalizeBackupCode(code);
     const accepted =
-        code === ACCEPTED_CODE ||
+        (await acceptSavedCode(userId, code)) ||
         (await readBackupCodes(userId)).some(unused => normalizeBackupCode(unused) === backup);
     if (!accepted) {
         return false;
     }
     await writeStatus(userId, STATUS_OFF);
     await deleteBackupCodes(userId);
+    await deleteSetupKey(userId);
     return true;
 }

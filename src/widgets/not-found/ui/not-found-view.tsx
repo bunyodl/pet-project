@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
+import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 
@@ -15,7 +16,7 @@ export function NotFoundView() {
                     The page you are looking for does not exist or has been removed.
                 </Text>
             </View>
-            <Button onPress={() => router.replace('/')}>Go Home</Button>
+            <Button onPress={() => router.replace(routes.home)}>Go Home</Button>
         </View>
     );
 }

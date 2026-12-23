@@ -36,7 +36,7 @@ export function SlideScorecards({ year }: WrappedSlideProps) {
             <WrappedEntrance kind="pop" delay={0.3} className="flex-row gap-6">
                 {counts.map(count => (
                     <View key={count.label}>
-                        <Text className="font-display text-on-dark text-[64px] leading-none">
+                        <Text className="font-display text-on-dark leading-numeral text-[64px]">
                             {String(count.value)}
                         </Text>
                         <Text className="text-body text-on-dark-muted">{count.label}</Text>
@@ -65,7 +65,7 @@ export function SlideScorecards({ year }: WrappedSlideProps) {
                             </Text>
                             <Text className="text-caption text-on-dark/72">{COPY.robberyBody}</Text>
                         </View>
-                        <Text className="font-display text-gold-bright text-[34px] leading-none">
+                        <Text className="font-display text-gold-bright leading-numeral text-[34px]">
                             {String(cards.robberyCalls)}
                         </Text>
                     </View>

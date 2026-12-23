@@ -1,11 +1,12 @@
 import { onlineManager, type QueryClient } from '@tanstack/react-query';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { WifiOff } from 'lucide-react-native';
 import type { ReactElement } from 'react';
-import { toast } from 'sonner-native';
 
 import { SignUpForm } from '@/features/auth-sign-up';
 
 import { OFFLINE_ACTION_MESSAGE } from '@/shared/lib/offline/require-online';
+import { showToast } from '@/shared/ui/show-toast';
 
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderWithProviders } from '@/tests/mocks/render-with-providers';
@@ -19,7 +20,7 @@ jest.mock('expo-router', () => ({
 jest.mock('@/entities/user/model/hooks/use-leave-auth-flow', () => ({
     useLeaveAuthFlow: () => jest.fn(),
 }));
-jest.mock('sonner-native', () => ({ toast: { error: jest.fn() } }));
+jest.mock('@/shared/ui/show-toast', () => ({ showToast: jest.fn() }));
 
 const SIGN_UP = '/auth/sign-up/email';
 const CHECK = '/auth/is-username-available';
@@ -138,7 +139,12 @@ describe('SignUpForm', () => {
         await fill();
         await agreeAndSubmit();
 
-        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(OFFLINE_ACTION_MESSAGE));
+        await waitFor(() =>
+            expect(showToast).toHaveBeenCalledWith({
+                message: OFFLINE_ACTION_MESSAGE,
+                icon: WifiOff,
+            }),
+        );
         expect(api.calls).toHaveLength(0);
         expect(screen.getByLabelText('Name').props.value).toBe('Ace Fan');
     });

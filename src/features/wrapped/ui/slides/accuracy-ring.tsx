@@ -77,7 +77,7 @@ export function AccuracyRing({ percent }: { percent: number }) {
                     animatedProps={ring}
                 />
             </Svg>
-            <Text className="font-display text-on-dark text-[48px] leading-none">
+            <Text className="font-display text-on-dark leading-numeral text-[48px]">
                 {`${percent}%`}
             </Text>
         </View>
