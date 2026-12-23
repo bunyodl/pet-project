@@ -1,7 +1,7 @@
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
 import type { PickChoice } from '../types/predict-pick.type';
-import { getLastName } from './get-last-name';
 
 export function buildPickLine(
     fight: FightDetailsResponse,

@@ -8,10 +8,10 @@ import { usePredictionSettings } from '@/features/prediction-settings';
 import { getPredictionLockDate, isPickingClosed } from '@/entities/prediction';
 
 import { useFeature } from '@/shared/hooks/use-feature';
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 
 import { buildSplit } from '../../lib/build-split';
 import { findEventFight } from '../../lib/find-event-fight';
-import { getLastName } from '../../lib/get-last-name';
 import { isSplitBlind } from '../../lib/is-split-blind';
 import type { FightScreenData } from '../../types/fight-screen-data.type';
 
