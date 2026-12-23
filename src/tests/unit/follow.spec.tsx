@@ -1,8 +1,15 @@
 import { onlineManager } from '@tanstack/react-query';
 import { act, waitFor } from '@testing-library/react-native';
 
-import { useFollowCounts, useFollowing, useIsFollowing, useToggleFollow } from '@/features/follow';
+import {
+    replayQueuedFollows,
+    useFollowCounts,
+    useFollowing,
+    useIsFollowing,
+    useToggleFollow,
+} from '@/features/follow';
 
+import * as followApi from '@/shared/api/mock/follow/get-follow';
 import * as useFeatureModule from '@/shared/hooks/use-feature';
 import { queryCacheStorage } from '@/shared/lib/offline/storage';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
@@ -119,6 +126,28 @@ describe('follow data', () => {
         expect(showToast).toHaveBeenCalledWith({
             message: 'Back online · 2 changes synced',
         });
+    });
+
+    it('queues an online change the server rejects and sends it on the next replay', async () => {
+        const send = jest
+            .spyOn(followApi, 'sendFollowChanges')
+            .mockRejectedValueOnce(new Error('Server down'));
+        const { result, queryClient } = await renderFollow();
+
+        await act(() => result.current.toggle(MARCO));
+        await waitFor(() =>
+            expect(result.current.marco).toEqual({
+                following: true,
+                queued: true,
+            }),
+        );
+
+        await act(() => replayQueuedFollows(queryClient, '1'));
+        await waitFor(() => expect(result.current.marco.queued).toBe(false));
+        expect(send).toHaveBeenLastCalledWith([
+            { id: 'fighter:marco-reyes', kind: 'fighter', slug: 'marco-reyes', following: true },
+        ]);
+        jest.restoreAllMocks();
     });
 
     it('does nothing for a guest or with the flag off', async () => {

@@ -28,7 +28,7 @@ The reset and verify screens open from `greyball-<variant>://reset-password?toke
 
 | Mail | The app sends | Value per variant (Dev / Stage / Production) |
 |---|---|---|
-| Verify email | `callbackURL` = `${EXPO_PUBLIC_WEB_ORIGIN}/` (`src/shared/lib/session/verify-email-callback.ts`, R57: no app scheme is sent) | the website home page, until the backend lets the app handle the link (B15) |
+| Verify email | `callbackURL` = `${EXPO_PUBLIC_WEB_ORIGIN}/` (`src/entities/user/api/send-verification-email.ts`, R57: no app scheme is sent) | the website home page, until the backend lets the app handle the link (B15) |
 | Reset password | `redirectTo` = `EXPO_PUBLIC_WEB_ORIGIN/reset-password` | `https://www.dev.greyball.com/reset-password`, `https://www.stage.greyball.com/reset-password`, `https://greyball.com/reset-password` |
 
 The backend must allow as redirect / callback targets, per variant: `greyball-dev://`, `greyball-stage://`, `greyball://`

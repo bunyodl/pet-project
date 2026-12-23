@@ -1,5 +1,5 @@
-import { env } from '@/shared/config/env';
+import { buildWebUrl } from '@/shared/lib/urls/build-web-url';
 
 export function buildShareUrl(organizationSlug: string): string {
-    return `${env.EXPO_PUBLIC_WEB_ORIGIN}/organizations/${organizationSlug}`;
+    return buildWebUrl('organizations', organizationSlug);
 }

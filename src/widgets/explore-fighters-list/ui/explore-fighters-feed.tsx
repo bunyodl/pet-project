@@ -30,8 +30,9 @@ export function ExploreFightersFeed({ fighters, guard }: ExploreFightersFeedProp
             ListEmptyComponent={
                 <ExploreFightersEmpty
                     errorMessage={fighters.errorMessage}
+                    offline={fighters.offline}
                     filtering={fighters.filtering}
-                    onRetry={fighters.refetch}
+                    onRetry={fighters.retry}
                 />
             }
             ListFooterComponent={<ExploreFightersFooter loading={fighters.isFetchingNextPage} />}

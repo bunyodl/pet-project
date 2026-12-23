@@ -12,7 +12,7 @@ import { type EventMoment, getEventMoment } from './get-event-moment';
 interface Group {
     key: string;
     label: string;
-    month: Omit<ExploreMonth, 'itemIndex'> | null;
+    month: Omit<ExploreMonth, 'count' | 'itemIndex'> | null;
     events: ExploreEventItem[];
 }
 
@@ -87,8 +87,11 @@ export function buildExploreEvents(events: EventSummaryResponse[]) {
     const months: ExploreMonth[] = [];
 
     for (const group of groups.values()) {
-        if (group.month && !months.some(({ key }) => key === group.month?.key)) {
-            months.push({ ...group.month, itemIndex: items.length });
+        const month = group.month && months.find(({ key }) => key === group.month?.key);
+        if (month) {
+            month.count += group.events.length;
+        } else if (group.month) {
+            months.push({ ...group.month, count: group.events.length, itemIndex: items.length });
         }
         items.push({
             kind: 'week',

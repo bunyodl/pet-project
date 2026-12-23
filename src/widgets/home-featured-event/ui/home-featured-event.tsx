@@ -10,11 +10,7 @@ import { FeaturedEventReady } from './featured-event-ready';
 
 const NOW_STEP_MS = 60_000;
 
-interface HomeFeaturedEventProps {
-    guardPredict: (action: () => void) => void;
-}
-
-export function HomeFeaturedEvent({ guardPredict }: HomeFeaturedEventProps) {
+export function HomeFeaturedEvent() {
     const now = useNow(NOW_STEP_MS);
     const state = useFeaturedEvent(now);
 
@@ -23,9 +19,7 @@ export function HomeFeaturedEvent({ guardPredict }: HomeFeaturedEventProps) {
             {state.status === 'loading' ? <FeaturedEventLoading /> : null}
             {state.status === 'error' ? <FeaturedEventError onRetry={state.retry} /> : null}
             {state.status === 'empty' ? <FeaturedEventEmpty /> : null}
-            {state.status === 'ready' ? (
-                <FeaturedEventReady event={state.event} now={now} guardPredict={guardPredict} />
-            ) : null}
+            {state.status === 'ready' ? <FeaturedEventReady event={state.event} now={now} /> : null}
         </View>
     );
 }

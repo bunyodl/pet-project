@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { predictionQueryKeys } from '@/entities/prediction';
 
+import { currentAuthScreen } from '@/shared/lib/session/auth-request';
 import type { SessionUser } from '@/shared/lib/session/auth-types';
 import { userQueryKeys } from '@/shared/lib/user-query-keys';
 import { showToast } from '@/shared/ui/show-toast';
@@ -11,9 +12,12 @@ import { getGoogleFallbackMessage } from '../../lib/google-auth-errors';
 import { runGoogleIdTokenFlow } from '../../lib/run-google-id-token-flow';
 
 async function signInWithGoogle(): Promise<SessionUser | 'cancelled'> {
-    const data = await runGoogleIdTokenFlow('signIn', signInWithGoogleIdToken);
-    if (data === 'cancelled') {
-        return data;
+    const screen = currentAuthScreen();
+    const data = await runGoogleIdTokenFlow('signIn', idToken =>
+        signInWithGoogleIdToken(idToken, { keepCookie: () => !screen.left }),
+    );
+    if (data === 'cancelled' || screen.left) {
+        return 'cancelled';
     }
     if (!data.user) {
         throw new Error(getGoogleFallbackMessage('signIn'));

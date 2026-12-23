@@ -7,7 +7,7 @@ import type { FightFighterCardResponse } from '@/shared/types/fight/fight-fighte
 import type { ResultFighter, ResultRowData } from '../types/result-row-data.type';
 import { formatMethod } from './format-method';
 
-const ROW_COUNT = 2;
+const ROW_COUNT = 3;
 
 function toFighter(card: FightFighterCardResponse): ResultFighter {
     return {
@@ -39,7 +39,7 @@ export function toResultRows(event: EventDetailsResponse): ResultRowData[] {
     const fights = groupFightCards({ fightCards: event.fightCards })[0]?.fights ?? [];
 
     return fights
-        .slice(0, ROW_COUNT)
         .map(fight => toRow(fight, event.name))
-        .filter((row): row is ResultRowData => row !== null);
+        .filter((row): row is ResultRowData => row !== null)
+        .slice(0, ROW_COUNT);
 }

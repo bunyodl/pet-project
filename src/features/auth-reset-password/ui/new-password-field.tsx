@@ -10,6 +10,7 @@ interface NewPasswordFieldProps {
     attempted: boolean;
     allRulesValid: boolean;
     missing: string;
+    onSubmitEditing: () => void;
 }
 
 export function NewPasswordField({
@@ -18,6 +19,7 @@ export function NewPasswordField({
     attempted,
     allRulesValid,
     missing,
+    onSubmitEditing,
 }: NewPasswordFieldProps) {
     const needs = allRulesValid ? undefined : `Use ${missing.toLowerCase()}`;
     return (
@@ -32,6 +34,8 @@ export function NewPasswordField({
                 autoComplete="new-password"
                 textContentType="newPassword"
                 returnKeyType="next"
+                submitBehavior="submit"
+                onSubmitEditing={onSubmitEditing}
             />
             {allRulesValid ? <StrongPasswordNote /> : null}
         </View>

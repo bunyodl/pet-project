@@ -1,6 +1,5 @@
-import { env } from '@/shared/config/env';
-import { encodePathSegment } from '@/shared/lib/urls/encode-path-segment';
+import { buildWebUrl } from '@/shared/lib/urls/build-web-url';
 
 export function getEventShareMessage(name: string, slug: string): string {
-    return `${name}\n${env.EXPO_PUBLIC_WEB_ORIGIN}/events/${encodePathSegment(slug)}`;
+    return `${name}\n${buildWebUrl('events', slug)}`;
 }

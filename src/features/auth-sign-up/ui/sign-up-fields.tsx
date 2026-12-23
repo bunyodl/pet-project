@@ -1,4 +1,4 @@
-import type { Control } from 'react-hook-form';
+import { type Control, useFormContext } from 'react-hook-form';
 import { View } from 'react-native';
 
 import type { SignUpFormData } from '../model/schemas/sign-up-form.schema';
@@ -26,10 +26,17 @@ export function SignUpFields({
     onAgreedChange,
     onSubmit,
 }: SignUpFieldsProps) {
+    const { setFocus } = useFormContext<SignUpFormData>();
+
     return (
         <View className="gap-4.5">
-            <SignUpNameField control={control} />
-            <SignUpEmailField control={control} emailTaken={emailTaken} redirectTo={redirectTo} />
+            <SignUpNameField control={control} onSubmitEditing={() => setFocus('email')} />
+            <SignUpEmailField
+                control={control}
+                emailTaken={emailTaken}
+                redirectTo={redirectTo}
+                onSubmitEditing={() => setFocus('password')}
+            />
             <SignUpPasswordField control={control} password={password} onSubmit={onSubmit} />
             <ConsentRow agreed={agreed} onAgreedChange={onAgreedChange} />
         </View>

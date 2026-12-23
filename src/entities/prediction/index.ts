@@ -26,3 +26,5 @@ export type { PredictionTier } from './types/prediction-tier.type';
 export type { UserEventPrediction } from './types/user-event-prediction.type';
 export type { UserPicksEvent } from './types/user-picks-event.type';
 export type { UserPicksFight } from './types/user-picks-fight.type';
+export { FighterPickCard } from './ui/fighter-pick-card';
+export { MarginPicker } from './ui/margin-picker';

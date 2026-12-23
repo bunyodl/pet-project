@@ -1,12 +1,11 @@
 import { Mail } from 'lucide-react-native';
 import { View } from 'react-native';
 
+import { TILE_CORNERS } from '@/shared/config/tile-corners';
 import { Banner } from '@/shared/ui/banner';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
 import { Typography } from '@/shared/ui/typography-comp';
-
-import { TILE_CORNERS } from '../config/tile-corners';
 
 interface CheckInboxProps {
     email: string | null;

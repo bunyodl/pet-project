@@ -2,7 +2,7 @@ import { View } from 'react-native';
 
 import { Skeleton } from '@/shared/ui/skeleton';
 
-const ROWS = Array.from({ length: 2 }, (_, index) => index);
+const ROWS = Array.from({ length: 3 }, (_, index) => index);
 
 export function RecentResultsLoading() {
     return (

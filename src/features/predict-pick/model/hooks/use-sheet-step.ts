@@ -8,6 +8,7 @@ import { announce } from '@/shared/lib/announce';
 import type { UserDetails } from '@/shared/lib/session/auth-types';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 
+import { buildLockAnnouncement } from '../../lib/build-lock-announcement';
 import type { PendingPick } from '../../types/pending-pick.type';
 import type { ReadyPick } from '../../types/predict-pick.type';
 import { savePendingPick } from '../pending-pick-store';
@@ -55,9 +56,9 @@ export function useSheetStep({
             setStep({ kind: 'waiting' });
             onFightChange(fight.id);
         },
-        onConfirmed: (firstPick, winnerId) => {
-            setStep({ kind: 'done', firstPick, winnerId });
-            announce('Pick locked in');
+        onConfirmed: (firstPick, confirmed) => {
+            setStep({ kind: 'done', firstPick, winnerId: confirmed.winnerId });
+            announce(buildLockAnnouncement(fight, confirmed));
         },
         onExpired: onClose,
     });

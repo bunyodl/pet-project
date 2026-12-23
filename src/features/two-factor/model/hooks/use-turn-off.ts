@@ -11,6 +11,8 @@ import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 import { requireOnline } from '@/shared/lib/offline/require-online';
 import { showToast } from '@/shared/ui/show-toast';
 
+const TURN_OFF_FAILED_MESSAGE = "We couldn't turn off two-factor. Try again in a moment.";
+
 interface Attempt {
     userId: string;
     code: string;
@@ -30,15 +32,21 @@ export function useTurnOff(code: string) {
             await queryClient.invalidateQueries({
                 queryKey: twoFactorQueryKeys.status(userId),
             });
-            router.dismissTo(routes.settings.security);
             showToast({ message: TURNED_OFF_MESSAGE });
         },
+        onError: () => showToast({ message: TURN_OFF_FAILED_MESSAGE, tone: 'loss' }),
     });
+
+    const backToSecurity = (accepted: boolean) => {
+        if (accepted) {
+            router.dismissTo(routes.settings.security);
+        }
+    };
 
     return {
         submit: () => {
             if (user && requireOnline()) {
-                mutation.mutate({ userId: user.id, code });
+                mutation.mutate({ userId: user.id, code }, { onSuccess: backToSecurity });
             }
         },
         pending: mutation.isPending,
