@@ -1,11 +1,10 @@
-import { LoaderCircle } from 'lucide-react-native';
+import LoaderCircle from 'lucide-react-native/icons/loader-circle';
 import Animated, { Easing, useAnimatedStyle } from 'react-native-reanimated';
 
+import { SPINNER_MS } from '@/shared/config/kit/spinner';
 import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
-
-const SPINNER_MS = 1000;
 
 interface SpinnerProps {
     className?: string;

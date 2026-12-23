@@ -1,21 +1,12 @@
 import { View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion } from 'react-native-reanimated';
 
+import { RIPPLE } from '@/shared/config/kit/pulse-dot';
 import { easing, motion, pulseLowOpacity } from '@/shared/config/motion';
 import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
 import { cn } from '@/shared/lib/class-names/cn';
 
 const DOT = 'rounded-pill bg-live size-1.5';
-
-const RIPPLE = {
-    animationName: {
-        from: { opacity: 0.7, transform: [{ scale: 1 }] },
-        to: { opacity: 0, transform: [{ scale: 2.6 }] },
-    },
-    animationDuration: motion.pulse,
-    animationTimingFunction: 'ease-out',
-    animationIterationCount: 'infinite',
-} as const;
 
 interface PulseDotProps {
     variant?: 'pulse' | 'ripple';

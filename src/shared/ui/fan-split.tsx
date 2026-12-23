@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
+import { GROW } from '@/shared/config/kit/fan-split';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
@@ -34,20 +35,6 @@ const TONES = {
         rightBar: 'bg-on-dark',
     },
 } as const;
-
-const GROW_MS = 600;
-
-function growFrom(transformOrigin: 'left' | 'center' | 'right') {
-    return {
-        transformOrigin,
-        animationName: { from: { transform: [{ scaleX: 0 }] }, to: { transform: [{ scaleX: 1 }] } },
-        animationDuration: GROW_MS,
-        animationTimingFunction: 'ease-out',
-        animationFillMode: 'both',
-    } as const;
-}
-
-const GROW = { left: growFrom('left'), draw: growFrom('center'), right: growFrom('right') };
 
 function FanSplit({
     leftPercent,

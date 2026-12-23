@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import { cn } from '@/shared/lib/class-names/cn';
+import { fillWidth } from '@/shared/ui/score-fill-width';
 import { Text } from '@/shared/ui/text';
 
 interface ScoreRowProps {
@@ -29,11 +30,6 @@ const LOOKS = {
         right: 'bg-background rounded-r-full',
     },
 } as const;
-
-function fillWidth(score: number, max: number) {
-    const share = max > 0 ? (score / max) * 100 : 0;
-    return `${Math.min(100, Math.max(0, share))}%` as const;
-}
 
 function ScoreRow({
     leftScore,

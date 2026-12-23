@@ -1,11 +1,10 @@
 import type { ViewProps } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
+import { GLIMMER_LOW_OPACITY } from '@/shared/config/kit/skeleton';
 import { easing, motion } from '@/shared/config/motion';
 import { useLoopAnimation } from '@/shared/hooks/use-loop-animation';
 import { cn } from '@/shared/lib/class-names/cn';
-
-const GLIMMER_LOW_OPACITY = 0.5;
 
 function Skeleton({ className, style, ...props }: ViewProps & { className?: string }) {
     const opacity = useLoopAnimation({

@@ -1,19 +1,17 @@
-import {
-    CalendarDays,
-    CircleCheck,
-    Crosshair,
-    Crown,
-    Flag,
-    Flame,
-    Lock,
-    Medal,
-    Star,
-    Target,
-    Timer,
-    Trophy,
-    User,
-    Zap,
-} from 'lucide-react-native';
+import CalendarDays from 'lucide-react-native/icons/calendar-days';
+import CircleCheck from 'lucide-react-native/icons/circle-check';
+import Crosshair from 'lucide-react-native/icons/crosshair';
+import Crown from 'lucide-react-native/icons/crown';
+import Flag from 'lucide-react-native/icons/flag';
+import Flame from 'lucide-react-native/icons/flame';
+import Lock from 'lucide-react-native/icons/lock';
+import Medal from 'lucide-react-native/icons/medal';
+import Star from 'lucide-react-native/icons/star';
+import Target from 'lucide-react-native/icons/target';
+import Timer from 'lucide-react-native/icons/timer';
+import Trophy from 'lucide-react-native/icons/trophy';
+import User from 'lucide-react-native/icons/user';
+import Zap from 'lucide-react-native/icons/zap';
 
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'hidden', 'locked'] as const;
 

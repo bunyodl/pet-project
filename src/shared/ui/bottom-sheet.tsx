@@ -8,11 +8,7 @@ import {
 } from 'react-native-gesture-handler';
 import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import Animated, {
-    FadeIn,
-    FadeOut,
     ReduceMotion,
-    SlideInDown,
-    SlideOutDown,
     useAnimatedStyle,
     useSharedValue,
     withTiming,
@@ -20,24 +16,20 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { easing, motion } from '@/shared/config/motion';
+import {
+    BOTTOM_PADDING,
+    CLOSE_DISTANCE,
+    CLOSE_VELOCITY,
+    panelIn,
+    panelOut,
+    scrimIn,
+    scrimOut,
+} from '@/shared/config/kit/bottom-sheet';
+import { motion } from '@/shared/config/motion';
 import { cn } from '@/shared/lib/class-names/cn';
 import { BottomSheetHeader } from '@/shared/ui/bottom-sheet-header';
 import { FullWindowOverlay, OverlayBackdrop } from '@/shared/ui/dialog';
 import { type FocusTarget, OverlayPanel } from '@/shared/ui/overlay-layer';
-
-const BOTTOM_PADDING = 28;
-const CLOSE_DISTANCE = 100;
-const CLOSE_VELOCITY = 800;
-
-const scrimIn = FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System);
-const scrimOut = FadeOut.duration(motion.fast).reduceMotion(ReduceMotion.System);
-const panelIn = SlideInDown.duration(motion.fast)
-    .easing(easing.rise)
-    .reduceMotion(ReduceMotion.System);
-const panelOut = SlideOutDown.duration(motion.fast)
-    .easing(easing.rise)
-    .reduceMotion(ReduceMotion.System);
 
 interface BottomSheetProps {
     open: boolean;

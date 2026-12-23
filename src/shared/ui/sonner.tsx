@@ -1,5 +1,7 @@
 import { useSegments } from 'expo-router';
-import { Check, CircleAlert, Info } from 'lucide-react-native';
+import Check from 'lucide-react-native/icons/check';
+import CircleAlert from 'lucide-react-native/icons/circle-alert';
+import Info from 'lucide-react-native/icons/info';
 import { useContext } from 'react';
 import { Platform } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
@@ -7,15 +9,10 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { Toaster as SonnerToaster } from 'sonner-native';
 import { useResolveClassNames } from 'uniwind';
 
+import { TOAST_DURATION_MS } from '@/shared/config/kit/sonner';
 import { Icon } from '@/shared/ui/icon';
+import { bottomOffset } from '@/shared/ui/toast-bottom-offset';
 import { toastFadeIn, toastRiseIn } from '@/shared/ui/toast-rise-in';
-
-const TOAST_DURATION_MS = 4000;
-const TAB_BAR_CONTENT_HEIGHT = 60;
-const TAB_BAR_MIN_BOTTOM_PADDING = 24;
-const GAP_ABOVE_TAB_BAR = 20;
-const GAP_ABOVE_INSET = 16;
-const TAB_BAR_GROUP = '(site)';
 
 const ICON_CLASS = 'size-4.5 text-on-dark';
 const ICONS = {
@@ -24,14 +21,6 @@ const ICONS = {
     warning: <Icon as={CircleAlert} strokeWidth={2} className={ICON_CLASS} />,
     info: <Icon as={Info} strokeWidth={2} className={ICON_CLASS} />,
 };
-
-function bottomOffset(group: string | undefined, bottomInset: number): number {
-    if (group !== TAB_BAR_GROUP) {
-        return bottomInset + GAP_ABOVE_INSET;
-    }
-    const tabBarHeight = TAB_BAR_CONTENT_HEIGHT + Math.max(TAB_BAR_MIN_BOTTOM_PADDING, bottomInset);
-    return tabBarHeight + GAP_ABOVE_TAB_BAR;
-}
 
 function Toaster() {
     const ink = useResolveClassNames('bg-ink rounded-lg px-3.5 py-3 shadow-toast');

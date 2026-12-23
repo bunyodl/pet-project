@@ -2,9 +2,9 @@ import * as DialogPrimitive from '@rn-primitives/dialog';
 import * as React from 'react';
 import { Platform, View } from 'react-native';
 import type Animated from 'react-native-reanimated';
-import { FadeIn, FadeOut, Keyframe, ReduceMotion } from 'react-native-reanimated';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
 
+import { backdropIn, backdropOut, dialogContentEntering } from '@/shared/config/kit/dialog';
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
 import { cn } from '@/shared/lib/class-names/cn';
 import { DialogCloseButton } from '@/shared/ui/dialog-close-button';
@@ -22,13 +22,6 @@ const DialogClose = DialogPrimitive.Close;
 
 // iOS: an own window, so overlays draw above native stack screens.
 const FullWindowOverlay = Platform.OS === 'ios' ? RNFullWindowOverlay : React.Fragment;
-
-const dialogContentEntering = new Keyframe({
-    0: { opacity: 0, transform: [{ scale: 0.95 }] },
-    100: { opacity: 1, transform: [{ scale: 1 }] },
-})
-    .duration(200)
-    .reduceMotion(ReduceMotion.System);
 
 // Native calc cannot mix % with px, so the width is the screen minus 16 a side.
 // Web only: Radix wraps the content in a div that flex centring cannot reach.
@@ -51,8 +44,8 @@ function OverlayBackdrop({ className, ...props }: OverlayBackdropProps) {
     return (
         <NativeOnlyAnimatedView
             as="Pressable"
-            entering={FadeIn.duration(200).reduceMotion(ReduceMotion.System)}
-            exiting={FadeOut.duration(150).reduceMotion(ReduceMotion.System)}
+            entering={backdropIn}
+            exiting={backdropOut}
             {...props}
             className={cn('bg-scrim absolute inset-0 z-50 items-center justify-center', className)}
         />

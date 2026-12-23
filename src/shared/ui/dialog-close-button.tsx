@@ -1,5 +1,5 @@
 import * as DialogPrimitive from '@rn-primitives/dialog';
-import { X } from 'lucide-react-native';
+import X from 'lucide-react-native/icons/x';
 import { Pressable } from 'react-native';
 
 import { Icon } from '@/shared/ui/icon';

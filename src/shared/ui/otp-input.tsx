@@ -1,14 +1,12 @@
-import { CircleAlert } from 'lucide-react-native';
+import CircleAlert from 'lucide-react-native/icons/circle-alert';
 import * as React from 'react';
 import { TextInput, View } from 'react-native';
 
 import { MAX_FONT_SIZE_MULTIPLIER } from '@/shared/config/accessibility';
+import { OTP_BOXES, OTP_LENGTH } from '@/shared/config/kit/otp-input';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Icon } from '@/shared/ui/icon';
 import { Text } from '@/shared/ui/text';
-
-const LENGTH = 6;
-const BOXES = ['a', 'b', 'c', 'd', 'e', 'f'];
 
 interface OTPInputProps {
     value: string;
@@ -24,13 +22,13 @@ function OTPInput({ value, onChangeText, error, autoFocus, className }: OTPInput
     const invalid = error !== undefined;
 
     const handleChange = (text: string) => {
-        onChangeText(text.replace(/\D/g, '').slice(0, LENGTH));
+        onChangeText(text.replace(/\D/g, '').slice(0, OTP_LENGTH));
     };
 
     return (
         <View className={cn('gap-3', className)}>
             <View className="relative flex-row items-center gap-2">
-                {BOXES.map((id, index) => {
+                {OTP_BOXES.map((id, index) => {
                     const active = focused && !invalid && index === value.length;
                     return (
                         <React.Fragment key={id}>

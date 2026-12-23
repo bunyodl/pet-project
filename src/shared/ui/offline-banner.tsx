@@ -3,32 +3,14 @@ import { View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { MINUTE_MS, OFFLINE_BANNER_MESSAGE } from '@/shared/config/kit/offline-banner';
 import { motion } from '@/shared/config/motion';
 import { useIsOnline } from '@/shared/hooks/use-is-online';
 import { useNow } from '@/shared/hooks/use-now';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Banner } from '@/shared/ui/banner';
+import { updatedAgo } from '@/shared/ui/offline-updated-ago';
 import { Text } from '@/shared/ui/text';
-
-export const OFFLINE_BANNER_MESSAGE = "You're offline · showing saved pages";
-
-const MINUTE_MS = 60 * 1000;
-const HOUR_MS = 60 * MINUTE_MS;
-const DAY_MS = 24 * HOUR_MS;
-
-function updatedAgo(age: number): string {
-    if (age < MINUTE_MS) {
-        return 'just now';
-    }
-    if (age < HOUR_MS) {
-        return `${Math.floor(age / MINUTE_MS)} min ago`;
-    }
-    if (age < DAY_MS) {
-        return `${Math.floor(age / HOUR_MS)}h ago`;
-    }
-    const days = Math.floor(age / DAY_MS);
-    return days === 1 ? '1 day ago' : `${days} days ago`;
-}
 
 interface OfflineUpdatedCaptionProps {
     updatedAt: number;

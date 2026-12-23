@@ -1,9 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import * as React from 'react';
+import type * as React from 'react';
 import { Pressable, View } from 'react-native';
 
+import { HIT_SLOP_TO_44PT } from '@/shared/config/kit/button';
 import { cn } from '@/shared/lib/class-names/cn';
-import { Icon } from '@/shared/ui/icon';
+import { hasIconChild } from '@/shared/ui/button-has-icon';
 import { Spinner } from '@/shared/ui/spinner';
 import { IconClassContext, TextClassContext, wrapTextChildren } from '@/shared/ui/text';
 
@@ -104,9 +105,6 @@ const buttonTextVariants = cva('shrink font-medium', {
     defaultVariants: { variant: 'primary', size: 'default', disabled: false },
 });
 
-// Touch area 44pt on phones: the visible heights are 32 to 56.
-const HIT_SLOP = { default: 0, cta: 0, sm: 6, lg: 2, xl: 0, '2xl': 0 } as const;
-
 type ButtonProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> &
     Omit<VariantProps<typeof buttonVariants>, 'disabled'> & {
         children?: React.ReactNode;
@@ -115,12 +113,6 @@ type ButtonProps = Omit<React.ComponentProps<typeof Pressable>, 'children'> &
         hasIcon?: boolean;
         loading?: boolean;
     };
-
-function hasIconChild(children: React.ReactNode) {
-    return React.Children.toArray(children).some(
-        child => React.isValidElement(child) && (child.type === Icon || child.type === Spinner),
-    );
-}
 
 function Button({
     className,
@@ -135,7 +127,7 @@ function Button({
     children,
     ...props
 }: ButtonProps) {
-    const slop = HIT_SLOP[size ?? 'default'];
+    const slop = HIT_SLOP_TO_44PT[size ?? 'default'];
     const looksDisabled = disabled === true || props['aria-disabled'] === true;
     const label = wrapTextChildren(children, { numberOfLines: 1 });
 
