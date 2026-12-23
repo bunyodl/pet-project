@@ -1,16 +1,12 @@
 import type { UserPicksFight } from '@/entities/prediction';
 
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
 const UNKNOWN_NAME = 'TBA';
 
-export function lastName(fullName: string | null): string {
-    const name = fullName?.trim();
-    return name ? (name.split(/\s+/).pop() ?? name) : UNKNOWN_NAME;
-}
-
 export function boutTitle(left: string | null, right: string | null): string {
-    return `${lastName(left)} vs. ${lastName(right)}`;
+    return `${getLastName(left)} vs. ${getLastName(right)}`;
 }
 
 export function pickedFighter(fight: UserPicksFight) {

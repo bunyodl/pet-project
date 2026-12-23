@@ -1,10 +1,7 @@
 import type { FightPredictionSummary } from '@/entities/prediction';
 
+import { getLastName } from '@/shared/lib/strings/get-last-name';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
-
-function getLastName(fullName: string): string {
-    return fullName.trim().split(/\s+/).at(-1) ?? fullName;
-}
 
 export function getLeaderLabel(
     fight: FightDetailsResponse,
