@@ -69,7 +69,7 @@ describe('app.config.ts', () => {
         expect(config.scheme).toBe(scheme);
         expect(config.ios?.bundleIdentifier).toBe(identifier);
         expect(config.android?.package).toBe(identifier);
-        expect(config.runtimeVersion).toEqual({ policy: 'appVersion' });
+        expect(config.runtimeVersion).toEqual({ policy: 'fingerprint' });
     });
 
     it.each([
@@ -119,7 +119,32 @@ describe('app.config.ts', () => {
         expect(config.slug).toBe(staticConfig.slug);
         expect(config.ios?.supportsTablet).toBe(false);
         expect(config.android?.adaptiveIcon).toEqual(staticConfig.android?.adaptiveIcon);
-        expect(config.plugins).toEqual(staticConfig.plugins);
+        expect(config.plugins).toEqual([
+            ...(staticConfig.plugins ?? []).map(plugin =>
+                plugin === 'expo-notifications'
+                    ? ['expo-notifications', { mode: 'production' }]
+                    : plugin,
+            ),
+            ['expo-dev-client', { addGeneratedScheme: false }],
+        ]);
+    });
+
+    it.each(['preview', 'production'])(
+        'gives the %s build production push and no dev-client scheme',
+        variant => {
+            const plugins = resolve(variant).plugins ?? [];
+            expect(plugins).toContainEqual(['expo-notifications', { mode: 'production' }]);
+            expect(plugins).not.toContain('expo-notifications');
+            expect(plugins).toContainEqual(['expo-dev-client', { addGeneratedScheme: false }]);
+        },
+    );
+
+    it('leaves push and the dev-client scheme at their defaults in development', () => {
+        const plugins = resolve('development').plugins ?? [];
+        expect(plugins).toContain('expo-notifications');
+        expect(
+            plugins.some(plugin => Array.isArray(plugin) && plugin[0] === 'expo-dev-client'),
+        ).toBe(false);
     });
 
     it.each([

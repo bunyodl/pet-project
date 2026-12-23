@@ -22,6 +22,7 @@ import { renderHookWithProviders, renderWithProviders } from '@/tests/mocks/rend
 jest.mock('expo-router', () => ({
     Link: ({ children }: { children: ReactNode }) => children,
     useRouter: () => ({ push: jest.fn(), navigate: jest.fn() }),
+    useFocusEffect: jest.fn(),
 }));
 jest.mock('@/entities/user', () => ({
     useGetCurrentUser: () => ({ data: { id: 1 } }),

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { readAfterFightCards } from '@/shared/api/mock/round-scoring/after-fight-card-store';
 import { readRoundCards } from '@/shared/api/mock/round-scoring/round-scoring-store';
+import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
 import { useGetCurrentUser } from '@/shared/hooks/use-get-current-user';
 
 import type { Scorecard } from '../../types/score-fight.type';
@@ -33,6 +34,10 @@ async function readScorecards(scope: string): Promise<Scorecard[]> {
     return [...liveCards, ...afterCards];
 }
 
+function scoringOn(): boolean {
+    return isFeatureEnabled('roundScoringLive') || isFeatureEnabled('roundScoringAfterFight');
+}
+
 export function useScorecards() {
     const { data: user } = useGetCurrentUser();
     const scope = user?.id ?? '';
@@ -40,7 +45,7 @@ export function useScorecards() {
     return useQuery({
         queryKey: scoreFightKeys.scorecards(scope),
         queryFn: () => readScorecards(scope),
-        enabled: scope !== '',
+        enabled: scope !== '' && scoringOn(),
         networkMode: 'always',
         meta: { persist: false },
     });

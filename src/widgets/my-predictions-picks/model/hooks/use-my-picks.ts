@@ -29,10 +29,13 @@ export function useMyPicks(refetchHeader: () => Promise<unknown>) {
     const online = useIsOnline();
     const [picked, setPicked] = useState<PicksTab>('active');
     const queries = usePicksQueries();
-    const { active, past, scorecards, loaded, refetchPicks } = queries;
-    const refresh = usePullToRefresh(refetchPicks, refetchHeader, scorecards.refetch);
+    const { active, past, scorecards, cardsOn, loaded, refetchPicks } = queries;
+    const refetchers = cardsOn
+        ? [refetchPicks, refetchHeader, scorecards.refetch]
+        : [refetchPicks, refetchHeader];
+    const refresh = usePullToRefresh(...refetchers);
 
-    const tab: PicksTab = picked === 'cards' && !queries.cardsOn ? 'active' : picked;
+    const tab: PicksTab = picked === 'cards' && !cardsOn ? 'active' : picked;
     const cardsTab = tab === 'cards';
     const list = tab === 'past' ? past : active;
     const items: PicksListItem[] = cardsTab
