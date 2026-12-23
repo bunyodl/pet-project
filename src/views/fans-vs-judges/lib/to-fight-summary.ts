@@ -14,14 +14,19 @@ function parseRoundCount(rounds: string | null): number | null {
     return count > 0 ? count : null;
 }
 
+function winnerSide(fight: GetEventFightResponse['fight']): 'left' | 'right' | null {
+    if (fight.winnerId === fight.fighter1.id) {
+        return 'left';
+    }
+    if (fight.winnerId === fight.fighter2.id) {
+        return 'right';
+    }
+    return null;
+}
+
 export function toFightSummary(fight: GetEventFightResponse['fight']): FightSummary | null {
     const roundCount = parseRoundCount(fight.rounds);
-    const winner =
-        fight.winnerId === fight.fighter1.id
-            ? 'left'
-            : fight.winnerId === fight.fighter2.id
-              ? 'right'
-              : null;
+    const winner = winnerSide(fight);
     if (fight.result !== DECISION || winner === null || roundCount === null) {
         return null;
     }

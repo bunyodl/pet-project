@@ -4,7 +4,8 @@ import { buildGuestLinks } from '../../lib/build-guest-links';
 
 export function useGuestLinks() {
     const { data: notifications } = useNotificationSettings();
-    const notificationsValue = notifications ? (notifications.push ? 'On' : 'Off') : undefined;
-
-    return buildGuestLinks(notificationsValue);
+    if (!notifications) {
+        return buildGuestLinks(undefined);
+    }
+    return buildGuestLinks(notifications.push ? 'On' : 'Off');
 }

@@ -18,24 +18,25 @@ export function SessionsGroup() {
     const now = useNow(LAST_ACTIVE_STEP_MS);
     const { data: sessions, isError, refetch } = useSessions();
     const { revoke } = useRevokeSession();
+    const placeholder = isError ? (
+        <SectionError message={SESSIONS_FAILED_MESSAGE} onRetry={() => void refetch()} />
+    ) : (
+        [<SkeletonRow key="first" />, <SkeletonRow key="second" />]
+    );
 
     return (
         <SettingsGroup title="Active Sessions">
-            {sessions ? (
-                sessions.map(session => (
-                    <SessionRow
-                        key={session.id}
-                        session={session}
-                        now={now}
-                        online={online}
-                        onSignOut={revoke}
-                    />
-                ))
-            ) : isError ? (
-                <SectionError message={SESSIONS_FAILED_MESSAGE} onRetry={() => void refetch()} />
-            ) : (
-                [<SkeletonRow key="first" />, <SkeletonRow key="second" />]
-            )}
+            {sessions
+                ? sessions.map(session => (
+                      <SessionRow
+                          key={session.id}
+                          session={session}
+                          now={now}
+                          online={online}
+                          onSignOut={revoke}
+                      />
+                  ))
+                : placeholder}
         </SettingsGroup>
     );
 }

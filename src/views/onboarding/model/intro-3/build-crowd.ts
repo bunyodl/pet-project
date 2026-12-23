@@ -35,7 +35,14 @@ const BOB_STEP_MS = 300;
 const BOB_STAGGER = 0.37;
 const BOB_DELAY_WRAP = 2;
 
-function buildPhone(row: CrowdRow, rowIndex: number, index: number, width: number): CrowdPhone {
+interface PhoneInput {
+    row: CrowdRow;
+    rowIndex: number;
+    index: number;
+    width: number;
+}
+
+function buildPhone({ row, rowIndex, index, width }: PhoneInput): CrowdPhone {
     const { head } = row;
     const deviceWidth = Math.round(head * 0.62);
     const deviceHeight = Math.round(head * 0.95);
@@ -77,7 +84,7 @@ function buildRow(row: CrowdRow, rowIndex: number): CrowdPerson[] {
             bodyTop: Math.round(row.head * 0.85),
             bobMs: row.bobMs + (i % 4) * BOB_STEP_MS,
             bobDelayMs: Math.round(((i * BOB_STAGGER) % BOB_DELAY_WRAP) * 100) * 10,
-            phone: row.phones.includes(i) ? buildPhone(row, rowIndex, i, width) : null,
+            phone: row.phones.includes(i) ? buildPhone({ row, rowIndex, index: i, width }) : null,
         });
     }
 

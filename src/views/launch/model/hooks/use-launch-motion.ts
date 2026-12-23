@@ -1,30 +1,17 @@
 import { useEffect } from 'react';
-import {
-    useAnimatedProps,
-    useAnimatedStyle,
-    useReducedMotion,
-    useSharedValue,
-} from 'react-native-reanimated';
+import { useReducedMotion } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { REDUCED_MOTION_HOLD_MS, tracks } from '@/views/launch/config/launch-motion';
-import { playTrack, startValue } from '@/views/launch/lib/keyframe-track';
-
-const REDUCED_BASE = { dashOffset: 0, fillOpacity: 1 };
+import { playTrack } from '@/views/launch/lib/keyframe-track';
+import { useLaunchStyles } from '@/views/launch/model/hooks/use-launch-styles';
+import { useLaunchValues } from '@/views/launch/model/hooks/use-launch-values';
 
 export function useLaunchMotion(onDone: () => void) {
     const reduced = useReducedMotion();
-    const dashOffset = useSharedValue(
-        reduced ? REDUCED_BASE.dashOffset : startValue(tracks.dashOffset),
-    );
-    const fillOpacity = useSharedValue(
-        reduced ? REDUCED_BASE.fillOpacity : startValue(tracks.fillOpacity),
-    );
-    const dropY = useSharedValue(startValue(tracks.dropY));
-    const dropScale = useSharedValue(startValue(tracks.dropScale));
-    const zoomScale = useSharedValue(startValue(tracks.zoomScale));
-    const zoomOpacity = useSharedValue(startValue(tracks.zoomOpacity));
-    const coverOpacity = useSharedValue(startValue(tracks.coverOpacity));
+    const values = useLaunchValues(reduced);
+    const { dashOffset, fillOpacity, dropY, dropScale, zoomScale, zoomOpacity, coverOpacity } =
+        values;
 
     useEffect(() => {
         if (reduced) {
@@ -53,18 +40,5 @@ export function useLaunchMotion(onDone: () => void) {
         coverOpacity,
     ]);
 
-    return {
-        coverStyle: useAnimatedStyle(() => ({ opacity: coverOpacity.value })),
-        zoomStyle: useAnimatedStyle(() => ({
-            opacity: zoomOpacity.value,
-            transform: [{ scale: zoomScale.value }],
-        })),
-        dropStyle: useAnimatedStyle(() => ({
-            transform: [{ translateY: dropY.value }, { scale: dropScale.value }],
-        })),
-        fillProps: useAnimatedProps(() => ({ opacity: fillOpacity.value })),
-        outlineProps: useAnimatedProps(() => ({
-            strokeDashoffset: dashOffset.value,
-        })),
-    };
+    return useLaunchStyles(values);
 }
