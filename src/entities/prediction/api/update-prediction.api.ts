@@ -7,7 +7,10 @@ import type {
     UpdatePredictionResponse,
 } from './contracts/update-prediction.contract';
 
-export async function updatePrediction(predictionId: number, body: UpdatePredictionRequest) {
+export async function updatePrediction(
+    predictionId: number,
+    body: UpdatePredictionRequest,
+): Promise<UpdatePredictionResponse> {
     const response = await authenticatedApiClient<APIResponse<UpdatePredictionResponse>>(
         `/predictions/${String(predictionId)}`,
         {

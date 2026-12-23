@@ -15,12 +15,18 @@ export function formatFightResult(fight: FightDetailsResponse): string {
     return resultLead ?? '';
 }
 
+function getFightType(fight: FightDetailsResponse): string {
+    if (fight.isForTitle) {
+        return 'Championship';
+    }
+    if (fight.isExhibition) {
+        return 'Exhibition Bout';
+    }
+    return 'Bout';
+}
+
 export function formatFightTitle(fight: FightDetailsResponse): string {
-    const fightType = fight.isForTitle
-        ? 'Championship'
-        : fight.isExhibition
-          ? 'Exhibition Bout'
-          : 'Bout';
+    const fightType = getFightType(fight);
     const trimmedTitle = safeTrim(fight.title);
 
     if (fight.isForTitle && trimmedTitle) {
