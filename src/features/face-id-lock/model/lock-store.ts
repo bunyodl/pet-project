@@ -120,3 +120,9 @@ export async function setFaceIdLockEnabled(enabled: boolean): Promise<AuthFailur
     catchUpWithAppState();
     return failure;
 }
+
+export function forgetFaceIdLock(): void {
+    writeFaceIdSetting(false);
+    promptedThisLock = false;
+    updateFaceIdLock({ enabled: false, locked: false, covered: false, failure: null });
+}

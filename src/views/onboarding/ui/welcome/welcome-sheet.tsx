@@ -13,6 +13,7 @@ import { useGoogleSignIn } from '@/features/auth-google';
 
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
 import { routes } from '@/shared/config/routes';
+import { watchAuthScreen } from '@/shared/lib/session/auth-request';
 import { Button } from '@/shared/ui/button';
 
 export function WelcomeSheet() {
@@ -22,7 +23,10 @@ export function WelcomeSheet() {
     const signInWithGoogle = useGoogleSignIn(redirect);
 
     return (
-        <View className="bg-background gap-2.5 rounded-t-[28px] px-5 pt-7 pb-10">
+        <View
+            ref={watchAuthScreen}
+            className="bg-background gap-2.5 rounded-t-[28px] px-5 pt-7 pb-10"
+        >
             {providers.length > 0 && (
                 <>
                     <SocialSignInGroup

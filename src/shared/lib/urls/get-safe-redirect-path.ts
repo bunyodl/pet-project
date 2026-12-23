@@ -19,13 +19,17 @@ function hasDotSegment(path: string): boolean {
     return pathname.split('/').some(segment => DOT_SEGMENTS.includes(segment));
 }
 
+export function isUnsafeInAppPath(path: string): boolean {
+    return (
+        !path.startsWith('/') ||
+        path.startsWith('//') ||
+        hasUnsafeCharacter(path) ||
+        hasDotSegment(path)
+    );
+}
+
 export function getSafeRedirectPath(redirectParam: string | null): string {
-    if (
-        !redirectParam?.startsWith('/') ||
-        redirectParam.startsWith('//') ||
-        hasUnsafeCharacter(redirectParam) ||
-        hasDotSegment(redirectParam)
-    ) {
+    if (redirectParam === null || isUnsafeInAppPath(redirectParam)) {
         return HOME;
     }
 

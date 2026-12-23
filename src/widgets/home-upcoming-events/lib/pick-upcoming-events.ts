@@ -1,4 +1,8 @@
-import { type EventSummaryResponse, hasLiveWindowPassed } from '@/entities/event';
+import {
+    type EventSummaryResponse,
+    hasLiveWindowPassed,
+    pickFeaturedEvent,
+} from '@/entities/event';
 
 const MAX_EVENTS = 3;
 
@@ -7,7 +11,7 @@ export function pickUpcomingEvents(
     now: number,
 ): EventSummaryResponse[] {
     const current = events.filter(event => !hasLiveWindowPassed(event, now));
-    const featured = current.find(event => event.featured) ?? current[0];
+    const featured = pickFeaturedEvent(events, now);
 
     return current.filter(event => event !== featured).slice(0, MAX_EVENTS);
 }

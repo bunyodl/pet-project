@@ -13,7 +13,7 @@ import { showToast } from '@/shared/ui/show-toast';
 
 const CONFIRMATION_EMAILED = 'Check your email to confirm the deletion.';
 
-export function DeleteAccountButton() {
+export function DeleteAccountButton({ onDeleted }: { onDeleted?: () => void }) {
     const router = useRouter();
     const online = useIsOnline();
     const [open, setOpen] = useState(false);
@@ -35,6 +35,7 @@ export function DeleteAccountButton() {
         const outcome = await mutateAsync().catch(() => null);
         if (outcome === 'deleted') {
             setOpen(false);
+            onDeleted?.();
             router.replace(routes.intro1);
         } else if (outcome === 'confirmation-emailed') {
             setOpen(false);

@@ -49,6 +49,8 @@ export function SplitBlock({ fight, stats, blind }: SplitBlockProps) {
             <FanSplit
                 leftPercent={left}
                 rightPercent={right}
+                rightTone="soft"
+                grow
                 label={`Community · ${stats.totalPredictions} ${stats.totalPredictions === 1 ? 'pick' : 'picks'}`}
             />
         </View>

@@ -14,4 +14,4 @@ export const PERKS = [
 ] as const;
 
 export const BELL_TILE_CLASS =
-    'bg-primary-tint size-22 items-center justify-center rounded-tl-[24px] rounded-tr-[8px] rounded-br-[24px] rounded-bl-[8px]';
+    'bg-primary-tint greyball-icon-tile-border size-22 items-center justify-center';
