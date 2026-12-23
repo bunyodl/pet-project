@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { usePasswordValidation } from '@/shared/hooks/use-password-validation';
+import { requireOnline } from '@/shared/lib/offline/require-online';
 import { Banner } from '@/shared/ui/banner';
 import { KeyboardAwareScrollView } from '@/shared/ui/keyboard-aware-scroll-view';
 import { TextField } from '@/shared/ui/text-field';
@@ -33,9 +34,10 @@ export function ResetPasswordForm({ token, email }: ResetPasswordFormProps) {
 
     const submit = () => {
         setAttempted(true);
-        if (allRulesValid && matches) {
-            save(password);
+        if (!allRulesValid || !matches || pending || !requireOnline()) {
+            return;
         }
+        save(password);
     };
 
     return (

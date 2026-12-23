@@ -1,8 +1,9 @@
+import type { AfterFightCard } from '@/shared/api/mock/round-scoring/round-scoring';
+
 import { lockLabel } from '../lib/lock-label';
 import { nextStep } from '../lib/next-step';
 import { pickedRounds } from '../lib/picked-rounds';
 import { toAfterCard } from '../lib/to-after-card';
-import type { useLockCardAction } from '../model/hooks/use-lock-card-action';
 import type { useScoreFightDraft } from '../model/hooks/use-score-fight-draft';
 import type { ScoreDraft } from '../types/score-draft.type';
 import type { FightRules, ScoreFightFighter } from '../types/score-fight.type';
@@ -16,8 +17,9 @@ interface ScoreFightEditorProps {
     fighters: readonly [ScoreFightFighter, ScoreFightFighter];
     scoreDraft: ScoreDraft;
     draft: ReturnType<typeof useScoreFightDraft>;
-    lockCard: ReturnType<typeof useLockCardAction>;
     online: boolean;
+    locking: boolean;
+    onLock: (card: AfterFightCard | null) => void;
 }
 
 export function ScoreFightEditor(props: ScoreFightEditorProps) {
@@ -52,9 +54,9 @@ export function ScoreFightEditor(props: ScoreFightEditorProps) {
                 })}
                 step={step}
                 online={props.online}
-                loading={props.lockCard.isPending}
+                loading={props.locking}
                 onNextRound={() => draft.goTo(draft.round + 1)}
-                onLock={() => props.lockCard.lock(card)}
+                onLock={() => props.onLock(card)}
             />
         </>
     );

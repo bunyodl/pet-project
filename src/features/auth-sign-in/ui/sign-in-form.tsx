@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Controller } from 'react-hook-form';
 import { View } from 'react-native';
 
+import { requireOnline } from '@/shared/lib/offline/require-online';
 import { Banner } from '@/shared/ui/banner';
 import { toTextInputProps } from '@/shared/ui/form';
 
@@ -16,7 +17,14 @@ interface SignInFormProps {
 }
 
 export function SignInForm({ socialSignIn }: SignInFormProps) {
-    const { form, signIn, submit } = useSignInForm();
+    const { form, signIn, send } = useSignInForm();
+
+    const submit = form.handleSubmit(data => {
+        if (signIn.isPending || !requireOnline()) {
+            return;
+        }
+        send(data);
+    });
 
     return (
         <View className="flex-1 gap-6">

@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 
 import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
-import { requireOnline } from '@/shared/lib/offline/require-online';
 import { showToast } from '@/shared/ui/show-toast';
 
 import { PASSWORD_FAILED_MESSAGE, PASSWORD_UPDATED_MESSAGE } from '../../config/security-messages';
@@ -19,9 +18,6 @@ export function useChangePasswordRequest(onDone: () => void) {
     const wrongPassword = mutation.error instanceof WrongPasswordError;
 
     const save = (change: PasswordChange) => {
-        if (sending.current || !requireOnline()) {
-            return;
-        }
         sending.current = true;
         mutation.mutate(change, {
             onSuccess: () => {
@@ -41,6 +37,7 @@ export function useChangePasswordRequest(onDone: () => void) {
     };
 
     return {
+        isSending: () => sending.current,
         save,
         clearError,
         wrongPassword,

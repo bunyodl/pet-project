@@ -2,8 +2,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useRef } from 'react';
 import { useForm } from 'react-hook-form';
 
-import { requireOnline } from '@/shared/lib/offline/require-online';
-
 import { applyServerFieldErrors } from '../../lib/apply-server-field-errors';
 import { type SignUpFormData, signUpFormSchema } from '../schemas/sign-up-form.schema';
 import { useAfterSignUp } from './use-after-sign-up';
@@ -19,10 +17,7 @@ export function useSignUpForm(redirectTo: string) {
         shouldFocusError: false,
     });
 
-    const submit = form.handleSubmit(data => {
-        if (sending.current || !requireOnline()) {
-            return;
-        }
+    const send = (data: SignUpFormData) => {
         sending.current = true;
 
         signUp.mutate(
@@ -39,7 +34,7 @@ export function useSignUpForm(redirectTo: string) {
                 },
             },
         );
-    });
+    };
 
-    return { form, signUp, submit };
+    return { form, signUp, sending, send };
 }

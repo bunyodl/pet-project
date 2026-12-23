@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import { ResetLinkRejectedError } from '@/entities/user';
 
 import { routes } from '@/shared/config/routes';
-import { requireOnline } from '@/shared/lib/offline/require-online';
 
 import { useResetPasswordMutation } from './use-reset-password-mutation';
 
@@ -12,10 +11,6 @@ export function useResetPasswordSubmit(token: string) {
     const resetPassword = useResetPasswordMutation();
 
     const save = (password: string) => {
-        if (resetPassword.isPending || !requireOnline()) {
-            return;
-        }
-
         resetPassword.mutate(
             { newPassword: password, token },
             {

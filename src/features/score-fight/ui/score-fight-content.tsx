@@ -1,7 +1,12 @@
-import { useIsOnline } from '@/shared/hooks/use-is-online';
+import { toast } from 'sonner-native';
 
+import type { AfterFightCard } from '@/shared/api/mock/round-scoring/round-scoring';
+import { useIsOnline } from '@/shared/hooks/use-is-online';
+import { requireOnline } from '@/shared/lib/offline/require-online';
+
+import { lockCardError } from '../lib/lock-card-error';
 import { useAfterFightCard } from '../model/hooks/use-after-fight-card';
-import { useLockCardAction } from '../model/hooks/use-lock-card-action';
+import { useLockAfterCard } from '../model/hooks/use-lock-after-card';
 import { useScoreFightDraft } from '../model/hooks/use-score-fight-draft';
 import type { ScoreDraft } from '../types/score-draft.type';
 import type { FightRules, ScoreFightFighter } from '../types/score-fight.type';
@@ -17,17 +22,11 @@ interface ScoreFightContentProps {
     onClose: () => void;
 }
 
-export function ScoreFightContent({
-    fightId,
-    rules,
-    roundCount,
-    fighters,
-    scoreDraft,
-    onClose,
-}: ScoreFightContentProps) {
+export function ScoreFightContent(props: ScoreFightContentProps) {
+    const { fightId, rules, roundCount, fighters, scoreDraft, onClose } = props;
     const online = useIsOnline();
     const locked = useAfterFightCard(fightId);
-    const lockCard = useLockCardAction(fightId);
+    const lockCard = useLockAfterCard(fightId);
     const draft = useScoreFightDraft(rules === 'rounds' ? roundCount : 0);
 
     if (locked) {
@@ -41,6 +40,13 @@ export function ScoreFightContent({
         );
     }
 
+    function lock(card: AfterFightCard | null) {
+        if (!card || !requireOnline()) {
+            return;
+        }
+        lockCard.mutate(card, { onError: error => toast.error(lockCardError(error)) });
+    }
+
     return (
         <ScoreFightEditor
             rules={rules}
@@ -48,8 +54,9 @@ export function ScoreFightContent({
             fighters={fighters}
             scoreDraft={scoreDraft}
             draft={draft}
-            lockCard={lockCard}
             online={online}
+            locking={lockCard.isPending}
+            onLock={lock}
         />
     );
 }

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import { requireOnline } from '@/shared/lib/offline/require-online';
+
 import { currentPasswordError } from '../../lib/current-password-error';
 import { useChangePasswordRequest } from './use-change-password-request';
 import { useNewPasswordFields } from './use-new-password-fields';
@@ -18,6 +20,9 @@ export function useChangePasswordForm(onDone: () => void) {
     const submit = () => {
         setAttempted(true);
         if (current.length === 0 || !fields.valid) {
+            return;
+        }
+        if (request.isSending() || !requireOnline()) {
             return;
         }
         request.save({ currentPassword: current, newPassword: fields.newPassword });

@@ -34,10 +34,8 @@ export function RoundScoringPanel({ session, ...props }: RoundScoringPanelProps)
                 ready={winner !== undefined && margin !== undefined}
                 editable={session.editable}
                 online={session.online}
-                loading={session.lockRound.isPending}
-                onLock={() =>
-                    session.lockRound.lock({ round, winner, margin }, () => draft.setLocked(true))
-                }
+                loading={session.locking}
+                onLock={session.lock}
             />
         </>
     );

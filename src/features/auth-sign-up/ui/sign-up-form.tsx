@@ -1,41 +1,38 @@
 import { View } from 'react-native';
 
+import { requireOnline } from '@/shared/lib/offline/require-online';
 import { Banner } from '@/shared/ui/banner';
 import { Button } from '@/shared/ui/button';
 import { Form } from '@/shared/ui/form';
 
 import { useSignUpForm } from '../model/hooks/use-sign-up-form';
-import { ConsentRow } from './consent-row';
-import { SignUpEmailField } from './sign-up-email-field';
-import { SignUpNameField } from './sign-up-name-field';
-import { SignUpPasswordField } from './sign-up-password-field';
+import { SignUpFields } from './sign-up-fields';
 
 export function SignUpForm({ redirectTo }: { redirectTo: string }) {
-    const { form, signUp, submit } = useSignUpForm(redirectTo);
+    const { form, signUp, sending, send } = useSignUpForm(redirectTo);
     const agreed = form.watch('agreed');
     const password = form.watch('password');
     const bannerMessage = signUp.error?.field ? null : signUp.error?.message;
 
+    const submit = form.handleSubmit(data => {
+        if (sending.current || !requireOnline()) {
+            return;
+        }
+        send(data);
+    });
+
     return (
         <Form {...form}>
             <View className="gap-6">
-                <View className="gap-4.5">
-                    <SignUpNameField control={form.control} />
-                    <SignUpEmailField
-                        control={form.control}
-                        emailTaken={Boolean(signUp.error?.emailTaken)}
-                        redirectTo={redirectTo}
-                    />
-                    <SignUpPasswordField
-                        control={form.control}
-                        password={password}
-                        onSubmit={() => void submit()}
-                    />
-                    <ConsentRow
-                        agreed={agreed}
-                        onAgreedChange={value => form.setValue('agreed', value)}
-                    />
-                </View>
+                <SignUpFields
+                    control={form.control}
+                    redirectTo={redirectTo}
+                    emailTaken={Boolean(signUp.error?.emailTaken)}
+                    password={password}
+                    agreed={agreed}
+                    onAgreedChange={value => form.setValue('agreed', value)}
+                    onSubmit={() => void submit()}
+                />
                 {bannerMessage ? <Banner variant="error" message={bannerMessage} /> : null}
                 <Button
                     size="cta"

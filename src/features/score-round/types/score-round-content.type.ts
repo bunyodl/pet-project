@@ -1,6 +1,5 @@
 import type { RoundScoringState } from '@/shared/api/mock/round-scoring/round-scoring';
 
-import type { useLockRoundAction } from '../model/hooks/use-lock-round-action';
 import type { useRoundDraft } from '../model/hooks/use-round-draft';
 import type { RoundFighter } from './round-score.type';
 
@@ -19,5 +18,6 @@ export interface ScoreRoundSession {
     online: boolean;
     editable: boolean;
     draft: ReturnType<typeof useRoundDraft>;
-    lockRound: ReturnType<typeof useLockRoundAction>;
+    locking: boolean;
+    lock: () => void;
 }

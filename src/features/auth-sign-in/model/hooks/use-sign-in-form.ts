@@ -3,8 +3,6 @@ import { useForm } from 'react-hook-form';
 
 import { useLeaveAuthFlow } from '@/entities/user';
 
-import { requireOnline } from '@/shared/lib/offline/require-online';
-
 import { type SignInFormData, signInFormSchema } from '../schemas/sign-in-form.schema';
 import { useSignInMutation } from './use-sign-in-mutation';
 import { useSignInReturnTo } from './use-sign-in-return-to';
@@ -19,11 +17,7 @@ export function useSignInForm() {
         shouldFocusError: false,
     });
 
-    const submit = form.handleSubmit(data => {
-        if (signIn.isPending || !requireOnline()) {
-            return;
-        }
-
+    const send = (data: SignInFormData) =>
         signIn.mutate(
             { data },
             {
@@ -31,7 +25,6 @@ export function useSignInForm() {
                 onError: () => form.setValue('password', ''),
             },
         );
-    });
 
-    return { form, signIn, submit };
+    return { form, signIn, send };
 }
