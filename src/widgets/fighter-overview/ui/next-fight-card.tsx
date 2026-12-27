@@ -1,9 +1,9 @@
-import { Link } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { getFightStart } from '@/entities/fighter';
 
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
+import { EntityLink } from '@/shared/config/entity-link';
 import { getValidImageSrc } from '@/shared/lib/images/get-valid-image-src';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import type { ScheduledFighterFightResponse } from '@/shared/types/fight/fighting-record-details-response.type';
@@ -27,37 +27,35 @@ export function NextFightCard({ fight, fighterId, now }: NextFightCardProps) {
     return (
         <View className="gap-3">
             <Text className="text-card-title text-ink font-semibold">Next Fight</Text>
-            <Link href={routes.event(fight.eventSlug)} asChild>
-                <Pressable
-                    role="link"
-                    aria-label={`Next fight against ${opponent.fullName}, ${fight.eventName}`}
-                    className="bg-navy greyball-border min-h-11 flex-row items-center gap-3.5 rounded-none p-4 active:opacity-90"
-                >
-                    <Avatar>
-                        {photo ? <AvatarImage src={photo} alt={opponent.fullName} /> : null}
-                        <AvatarFallback className="bg-on-dark-fill" textClassName="text-on-dark">
-                            {initialsFormatter(opponent.fullName)}
-                        </AvatarFallback>
-                    </Avatar>
-                    <View className="min-w-0 flex-1 gap-0.5">
-                        <Text numberOfLines={1} className="text-body-lg text-on-dark font-semibold">
-                            {`vs. ${opponent.fullName}`}
-                        </Text>
-                        {start ? (
-                            <Text numberOfLines={1} className="text-caption text-on-dark-muted">
-                                {formatNextFightLine(fight.eventName, start)}
-                            </Text>
-                        ) : null}
-                    </View>
+            <EntityLink
+                href={entityHref.event(fight.eventSlug)}
+                aria-label={`Next fight against ${opponent.fullName}, ${fight.eventName}`}
+                className="bg-navy greyball-border min-h-11 flex-row items-center gap-3.5 rounded-none p-4 active:opacity-90"
+            >
+                <Avatar>
+                    {photo ? <AvatarImage src={photo} alt={opponent.fullName} /> : null}
+                    <AvatarFallback className="bg-on-dark-fill" textClassName="text-on-dark">
+                        {initialsFormatter(opponent.fullName)}
+                    </AvatarFallback>
+                </Avatar>
+                <View className="min-w-0 flex-1 gap-0.5">
+                    <Text numberOfLines={1} className="text-body-lg text-on-dark font-semibold">
+                        {`vs. ${opponent.fullName}`}
+                    </Text>
                     {start ? (
-                        <View className="bg-on-dark-fill rounded-[10px] px-2.5 py-2">
-                            <Text className="font-display text-caption text-on-dark font-bold">
-                                {getDaysLabel(start, now)}
-                            </Text>
-                        </View>
+                        <Text numberOfLines={1} className="text-caption text-on-dark-muted">
+                            {formatNextFightLine(fight.eventName, start)}
+                        </Text>
                     ) : null}
-                </Pressable>
-            </Link>
+                </View>
+                {start ? (
+                    <View className="bg-on-dark-fill rounded-[10px] px-2.5 py-2">
+                        <Text className="font-display text-caption text-on-dark font-bold">
+                            {getDaysLabel(start, now)}
+                        </Text>
+                    </View>
+                ) : null}
+            </EntityLink>
         </View>
     );
 }

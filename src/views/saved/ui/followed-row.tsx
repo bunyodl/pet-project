@@ -1,7 +1,7 @@
 import { FollowAction, type FollowGuard } from '@/features/follow';
 
 import type { FollowedItem, FollowKind } from '@/shared/api/mock/follow/follow';
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { ListRow } from '@/shared/ui/list-row';
@@ -18,7 +18,11 @@ export function FollowedRow({ kind, item, guard }: FollowedRowProps) {
 
     return (
         <ListRow
-            href={kind === 'fighter' ? routes.fighter(item.slug) : routes.organization(item.slug)}
+            href={
+                kind === 'fighter'
+                    ? entityHref.fighter(item.slug)
+                    : entityHref.organization(item.slug)
+            }
             leading={
                 kind === 'fighter' ? (
                     <Avatar key={item.slug}>

@@ -4,7 +4,7 @@ import {
     getEventDateParts,
 } from '@/entities/event';
 
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 
 import { EVENT_STATUS_WORDS } from '../config/event-status-words';
 import type { EventSearchResult } from '../types/search-result.type';
@@ -24,6 +24,6 @@ export function toEventResult(event: EventSummaryResponse): EventSearchResult {
         subtitle: joinWithDot([EVENT_STATUS_WORDS[event.status], event.location]),
         month: date ? date.month.toUpperCase() : 'TBA',
         day: date ? String(date.day) : '',
-        link: routes.event(event.slug),
+        link: entityHref.event(event.slug),
     };
 }

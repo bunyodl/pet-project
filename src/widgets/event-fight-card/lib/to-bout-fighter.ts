@@ -1,4 +1,4 @@
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 import type { FightFighterCardResponse } from '@/shared/types/fight/fight-fighter-card-response.type';
 
 export function toBoutFighter(card: FightFighterCardResponse) {
@@ -6,6 +6,6 @@ export function toBoutFighter(card: FightFighterCardResponse) {
         name: card.fullName,
         record: card.recordBeforeFight ?? '',
         imageUrl: card.fightPicURI,
-        href: card.slug ? routes.fighter(card.slug) : undefined,
+        href: card.slug ? (entityHref.fighter(card.slug) ?? undefined) : undefined,
     };
 }

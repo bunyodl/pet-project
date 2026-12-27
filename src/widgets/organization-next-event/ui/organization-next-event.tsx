@@ -1,9 +1,9 @@
-import { Link } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { OrganizationEventResponse } from '@/entities/organization';
 
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
+import { EntityLink } from '@/shared/config/entity-link';
 import { useNow } from '@/shared/hooks/use-now';
 import { EventPoster } from '@/shared/ui/event-poster';
 import { Text } from '@/shared/ui/text';
@@ -33,42 +33,37 @@ export function OrganizationNextEvent({ scheduled }: OrganizationNextEventProps)
             <Typography variant="section" role="heading" aria-level={2}>
                 Next Event
             </Typography>
-            <Link href={routes.event(event.slug)} asChild>
-                <Pressable
-                    role="link"
-                    aria-label={`Next event, ${event.fullName}`}
-                    className="bg-navy greyball-border overflow-hidden rounded-none active:opacity-90"
-                >
-                    <EventPoster
-                        size="next"
-                        imageUri={event.bannerURI ?? event.posterURI}
-                        title={event.name}
-                        className="rounded-none"
-                    />
-                    <View className="flex-row items-center justify-between gap-3 p-4">
-                        <View className="min-w-0 flex-1 gap-0.75">
-                            <Text
-                                numberOfLines={1}
-                                className="text-body-lg text-on-dark font-semibold"
-                            >
-                                {title}
+            <EntityLink
+                href={entityHref.event(event.slug)}
+                aria-label={`Next event, ${event.fullName}`}
+                className="bg-navy greyball-border overflow-hidden rounded-none active:opacity-90"
+            >
+                <EventPoster
+                    size="next"
+                    imageUri={event.bannerURI ?? event.posterURI}
+                    title={event.name}
+                    className="rounded-none"
+                />
+                <View className="flex-row items-center justify-between gap-3 p-4">
+                    <View className="min-w-0 flex-1 gap-0.75">
+                        <Text numberOfLines={1} className="text-body-lg text-on-dark font-semibold">
+                            {title}
+                        </Text>
+                        {line ? (
+                            <Text numberOfLines={1} className="text-caption text-on-dark-muted">
+                                {line}
                             </Text>
-                            {line ? (
-                                <Text numberOfLines={1} className="text-caption text-on-dark-muted">
-                                    {line}
-                                </Text>
-                            ) : null}
-                        </View>
-                        {daysAway !== null ? (
-                            <View className="bg-on-dark-fill rounded-[10px] px-2.5 py-2">
-                                <Text className="font-display text-caption text-on-dark font-bold">
-                                    {formatDaysAway(daysAway)}
-                                </Text>
-                            </View>
                         ) : null}
                     </View>
-                </Pressable>
-            </Link>
+                    {daysAway !== null ? (
+                        <View className="bg-on-dark-fill rounded-[10px] px-2.5 py-2">
+                            <Text className="font-display text-caption text-on-dark font-bold">
+                                {formatDaysAway(daysAway)}
+                            </Text>
+                        </View>
+                    ) : null}
+                </View>
+            </EntityLink>
         </View>
     );
 }

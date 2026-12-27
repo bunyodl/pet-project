@@ -2,7 +2,7 @@ import type { FightHeaderFighter, FightHeaderProps } from '@/widgets/fight-heade
 
 import type { EventDetailsResponse } from '@/entities/event';
 
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 
 import type { FightPhase } from '../types/fight-phase.type';
 import type { FightRecord, FightRecordFighter } from '../types/fight-record.type';
@@ -26,7 +26,7 @@ function toHeaderFighter(
         name: fighter.fullName ?? 'TBA',
         record: formatFighterRecord(fighter),
         imageUri: fighter.profilePicURI,
-        href: fighter.slug ? routes.fighter(fighter.slug) : null,
+        href: fighter.slug ? entityHref.fighter(fighter.slug) : null,
         isWinner: phase === 'after' && winnerId === fighter.id,
     };
 }

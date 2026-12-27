@@ -9,13 +9,18 @@ import { SettingsView } from '@/views/settings/ui/settings-view';
 import { GuestPromptCard } from '@/widgets/home-guest-prompt/ui/guest-prompt-card';
 
 import { SecurityLink } from '@/features/profile-settings/ui/security-link';
+import { toFighterResult } from '@/features/search-results/lib/to-fighter-result';
 import { useSearchResults } from '@/features/search-results/model/hooks/use-search-results';
+import { SearchResultRow } from '@/features/search-results/ui/search-result-row';
+
+import type { FighterSummaryResponse } from '@/entities/fighter';
 
 import { organizationRosterData } from '@/shared/api/mock/organization-roster/organization-roster-data';
 import { enabledFeatures } from '@/shared/config/feature-flags/enabled-features';
 import type { FeatureName } from '@/shared/config/feature-flags/registry';
 import { SITE_GATES } from '@/shared/config/route-gates/site-gates';
 
+import { fixture } from '@/tests/mocks/fixtures';
 import { jsonFixture, mockApi } from '@/tests/mocks/mock-api';
 import { renderHookWithProviders, renderWithProviders } from '@/tests/mocks/render-with-providers';
 
@@ -88,6 +93,21 @@ describe('feature flag gates', () => {
         expect(screen.getByRole('tab', { name: 'Events' })).toBeTruthy();
         expect(screen.queryByRole('tab', { name: 'Fighters' })).toBeNull();
         expect(screen.queryByRole('tab', { name: 'Orgs' })).toBeNull();
+    });
+
+    it('renders a fighter row without a link when fighters is off', async () => {
+        const fighter = fixture<{ data: { fighters: FighterSummaryResponse[] } }>(
+            'fighter/get-fighters/search',
+        ).data.fighters[0] as FighterSummaryResponse;
+        const row = () => <SearchResultRow result={toFighterResult(fighter)} onOpen={jest.fn()} />;
+        const view = await renderWithProviders(row());
+        expect(screen.getByRole('link')).toBeTruthy();
+
+        await view.unmount();
+        turnOff('fighters');
+        await renderWithProviders(row());
+        expect(screen.getByText(fighter.fullName)).toBeTruthy();
+        expect(screen.queryByRole('link')).toBeNull();
     });
 
     it('does not search a kind whose flag is off and drops its scope', async () => {

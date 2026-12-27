@@ -1,5 +1,5 @@
 import type { SavedEvent } from '@/shared/api/mock/saved/saved-event';
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 import { DateTile } from '@/shared/ui/date-tile';
 import { ListRow } from '@/shared/ui/list-row';
 
@@ -14,7 +14,7 @@ export function SavedEventRow({ event }: { event: SavedEvent }) {
 
     return (
         <ListRow
-            href={routes.event(event.slug)}
+            href={entityHref.event(event.slug)}
             leading={<DateTile month={tile.month} day={tile.day} size="sm" />}
             title={event.name}
             meta={buildSavedMeta(event.place, reminderOn)}

@@ -1,12 +1,13 @@
-import { type Href, Link } from 'expo-router';
+import type { Href } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { EntityLink } from '@/shared/config/entity-link';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Text } from '@/shared/ui/text';
 
 interface ListRowProps {
-    href: Href;
+    href: Href | null;
     leading: ReactNode;
     title: string;
     meta: string;
@@ -30,36 +31,34 @@ function ListRow({
 }: ListRowProps) {
     return (
         <View className={cn('border-divider flex-row items-center gap-3 border-b py-3', className)}>
-            <Link href={href} asChild>
-                <Pressable
-                    role="link"
-                    className="min-w-0 flex-1 flex-row items-center gap-3 active:opacity-70"
-                >
-                    {leading}
-                    <View className="min-w-0 flex-1 gap-0.5">
-                        {eyebrow ? (
-                            <Text className="text-micro text-primary-text font-semibold uppercase">
-                                {eyebrow}
-                            </Text>
-                        ) : null}
-                        <View className="flex-row items-center gap-1.5">
-                            <Text
-                                numberOfLines={1}
-                                className={cn(
-                                    'text-ink shrink font-semibold',
-                                    variant === 'event' ? 'text-body-lg font-bold' : 'text-body',
-                                )}
-                            >
-                                {title}
-                            </Text>
-                            {titleBadge}
-                        </View>
-                        <Text numberOfLines={1} className="text-caption text-text-muted">
-                            {meta}
+            <EntityLink
+                href={href}
+                className="min-w-0 flex-1 flex-row items-center gap-3 active:opacity-70"
+            >
+                {leading}
+                <View className="min-w-0 flex-1 gap-0.5">
+                    {eyebrow ? (
+                        <Text className="text-micro text-primary-text font-semibold uppercase">
+                            {eyebrow}
                         </Text>
+                    ) : null}
+                    <View className="flex-row items-center gap-1.5">
+                        <Text
+                            numberOfLines={1}
+                            className={cn(
+                                'text-ink shrink font-semibold',
+                                variant === 'event' ? 'text-body-lg font-bold' : 'text-body',
+                            )}
+                        >
+                            {title}
+                        </Text>
+                        {titleBadge}
                     </View>
-                </Pressable>
-            </Link>
+                    <Text numberOfLines={1} className="text-caption text-text-muted">
+                        {meta}
+                    </Text>
+                </View>
+            </EntityLink>
             {trailing}
         </View>
     );
