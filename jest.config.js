@@ -61,11 +61,11 @@ const config = {
         '!src/**/index.ts',
     ],
     coverageThreshold: {
-        'src/shared/lib/**/*.{ts,tsx}': {
-            statements: 20,
-            branches: 15,
-            functions: 20,
-            lines: 20,
+        global: {
+            statements: 75,
+            branches: 65,
+            functions: 75,
+            lines: 75,
         },
     },
 };
