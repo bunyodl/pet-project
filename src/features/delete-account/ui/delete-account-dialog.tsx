@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react-native';
+import Trash2 from 'lucide-react-native/icons/trash';
 import { useState } from 'react';
 
 import { DeleteAccountError } from '@/features/delete-account/lib/delete-account-error';

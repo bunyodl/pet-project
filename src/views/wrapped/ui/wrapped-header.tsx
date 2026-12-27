@@ -1,4 +1,6 @@
-import { Pause, Play, X } from 'lucide-react-native';
+import Pause from 'lucide-react-native/icons/pause';
+import Play from 'lucide-react-native/icons/play';
+import X from 'lucide-react-native/icons/x';
 import { View } from 'react-native';
 
 import { WRAPPED_COPY, type WrappedStory } from '@/features/wrapped';

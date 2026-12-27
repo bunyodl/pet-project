@@ -1,4 +1,4 @@
-import { Flame } from 'lucide-react-native';
+import Flame from 'lucide-react-native/icons/flame';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useCSSVariable } from 'uniwind';
 
