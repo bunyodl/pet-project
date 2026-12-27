@@ -1,6 +1,6 @@
 import type { FighterSummaryResponse } from '@/entities/fighter';
 
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 
 import type { FighterSearchResult } from '../types/search-result.type';
@@ -17,7 +17,7 @@ export function toFighterResult(fighter: FighterSummaryResponse): FighterSearchR
             fighter.fightingRecord?.weightClass,
         ]),
         initials: initialsFormatter(fighter.fullName),
-        link: routes.fighter(fighter.slug),
+        link: entityHref.fighter(fighter.slug),
         imageUrl: fighter.profilePicURI ?? '',
     };
 }

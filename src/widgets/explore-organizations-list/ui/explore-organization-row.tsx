@@ -1,6 +1,6 @@
 import { FollowAction, type FollowGuard } from '@/features/follow';
 
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 import { ListRow } from '@/shared/ui/list-row';
 
 import type { ExploreOrganizationItem } from '../types/explore-organizations.type';
@@ -14,7 +14,7 @@ interface ExploreOrganizationRowProps {
 export function ExploreOrganizationRow({ organization, guard }: ExploreOrganizationRowProps) {
     return (
         <ListRow
-            href={routes.organization(organization.slug)}
+            href={entityHref.organization(organization.slug)}
             leading={
                 <OrganizationLogo
                     initials={organization.initials}

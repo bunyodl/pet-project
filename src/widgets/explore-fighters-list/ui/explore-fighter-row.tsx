@@ -1,6 +1,6 @@
 import { FollowAction, type FollowGuard } from '@/features/follow';
 
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { ListRow } from '@/shared/ui/list-row';
 
@@ -14,7 +14,7 @@ interface ExploreFighterRowProps {
 export function ExploreFighterRow({ fighter, guard }: ExploreFighterRowProps) {
     return (
         <ListRow
-            href={routes.fighter(fighter.slug)}
+            href={entityHref.fighter(fighter.slug)}
             leading={
                 <Avatar key={fighter.slug}>
                     {fighter.avatarUri ? (

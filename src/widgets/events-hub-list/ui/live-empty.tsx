@@ -3,8 +3,8 @@ import CalendarClock from 'lucide-react-native/icons/calendar-clock';
 
 import type { EventSummaryResponse } from '@/entities/event';
 
+import { entityHref } from '@/shared/config/entity-href';
 import { FeatureGate } from '@/shared/config/feature-flags/feature-gate';
-import { routes } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
 
@@ -12,6 +12,7 @@ import { formatDateWithTime } from '../lib/format-event-date';
 
 export function LiveEmpty({ next }: { next?: EventSummaryResponse }) {
     const router = useRouter();
+    const href = next ? entityHref.event(next.slug) : null;
 
     return (
         <EmptyState
@@ -24,13 +25,9 @@ export function LiveEmpty({ next }: { next?: EventSummaryResponse }) {
                     : 'Live events show up here as they start.'
             }
         >
-            {next ? (
+            {href ? (
                 <FeatureGate name="eventReminders">
-                    <Button
-                        variant="ghost"
-                        shape="pill"
-                        onPress={() => router.push(routes.event(next.slug))}
-                    >
+                    <Button variant="ghost" shape="pill" onPress={() => router.push(href)}>
                         Set a Reminder
                     </Button>
                 </FeatureGate>

@@ -2,6 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import type { Href } from 'expo-router';
 
 import type { FeedNotificationTarget } from '@/shared/api/mock/notifications-feed/notifications-feed';
+import { entityHref } from '@/shared/config/entity-href';
 import { routes } from '@/shared/config/routes';
 import { reportError } from '@/shared/lib/error-reporter';
 
@@ -11,7 +12,9 @@ import { notificationsFeedKeys } from './query-keys';
 const TARGET_STALE_MS = 5 * 60_000;
 
 function hrefFor(type: FeedNotificationTarget['type'], slug: string): Href {
-    return type === 'event' ? routes.event(slug) : routes.fighter(slug);
+    return (
+        (type === 'event' ? entityHref.event(slug) : entityHref.fighter(slug)) ?? routes.eventsHub
+    );
 }
 
 export async function resolveTargetHref(
