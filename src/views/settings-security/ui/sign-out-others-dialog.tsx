@@ -1,4 +1,4 @@
-import { LogOut } from 'lucide-react-native';
+import LogOut from 'lucide-react-native/icons/log-out';
 
 import { SIGN_OUT_OTHERS_LABEL } from '@/views/settings-security/config/security-view';
 

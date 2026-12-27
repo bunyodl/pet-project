@@ -165,6 +165,9 @@ const KIT_RADII = [
     'greyball-hero-border',
     'greyball-tile-border',
     'greyball-tile-lg-border',
+    'greyball-icon-tile-border',
+    'greyball-summary-border',
+    'greyball-title-border',
 ];
 
 const KIT_SHADOWS = [
@@ -176,6 +179,7 @@ const KIT_SHADOWS = [
     'shadow-focus',
     'shadow-selected',
     'shadow-legendary',
+    'shadow-title-card',
 ];
 
 const RADII = [

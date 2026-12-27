@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
+
 import type { FollowTarget } from '../../types/follow-state';
 import { useIsFollowing } from './use-is-following';
 import { useToggleFollow } from './use-toggle-follow';
@@ -8,6 +10,7 @@ import { useTurnOnAnnouncements } from './use-turn-on-announcements';
 export type FollowGuard = (
     intent: { kind: 'follow-fighter' | 'follow-organization'; name: string },
     action: () => unknown,
+    opener?: FocusTarget,
 ) => void;
 
 export function useFollowAction(

@@ -45,7 +45,8 @@ Background hiding on Android (GM-822, `src/shared/ui/overlay-layer.tsx`): every 
 `AlertDialog` panel registers while it is open, and `OverlayBackground` (inside `OverlayProvider`, around the app but not
 the portal host) then sets `importantForAccessibility="no-hide-descendants"`, `accessibilityElementsHidden` and
 `aria-hidden` on the app. A panel under another one (a sheet under its confirm dialog) is hidden the same way. Focus
-back: these three take an optional `returnFocusRef`, focused once the app is visible again; no caller passes one yet.
+back: these three take an optional `returnFocusRef`, focused once the app is visible again. Callers pass the opener's
+ref (GM-835, GM-842): 8 sheets and 9 dialogs, listed below; a guarded action hands the same ref to the auth gate.
 
 The Face ID lock (GM-817, `features/face-id-lock`) wraps the whole provider tree, portals included: while the lock or
 the app-switcher cover shows, the same three props hide everything under it, the lock stays reachable and its heading
@@ -53,12 +54,12 @@ gets focus.
 
 | Overlay | Background hidden: iOS | Background hidden: Android | Focus in | Focus back | Android back | Scrim closes |
 |---|---|---|---|---|---|---|
-| `BottomSheet` (filter, achievement, remind) | yes | yes (`OverlayBackground`) | yes | with `returnFocusRef` only (none passed yet) | yes (primitive) | yes |
-| Predict sheet | yes | yes (`BottomSheet`) | yes | no (no `returnFocusRef`) | yes (`useHardwareBack`) | yes |
-| Auth gate sheet | yes | yes (`BottomSheet`) | yes | no (no `returnFocusRef`) | yes (`useHardwareBack`) | yes |
-| ScoreRound sheet | yes | yes (`BottomSheet`) | yes | no (no `returnFocusRef`) | yes (`useHardwareBack`) | yes |
+| `BottomSheet` (filter, achievement, remind, score fight, change password) | yes | yes (`OverlayBackground`) | yes | yes (opener's `returnFocusRef`) | yes (primitive) | yes |
+| Predict sheet | yes | yes (`BottomSheet`) | yes | yes (opener's `returnFocusRef`) | yes (`useHardwareBack`) | yes |
+| Auth gate sheet | yes | yes (`BottomSheet`) | yes | yes (the guard's `opener`) | yes (`useHardwareBack`) | yes |
+| ScoreRound sheet | yes | yes (`BottomSheet`) | yes | yes (opener's `returnFocusRef`) | yes (`useHardwareBack`) | yes |
 | `Dialog` | yes | yes (`OverlayBackground`) | yes | with Trigger or `returnFocusRef` | yes | when `dismissable` |
-| `AlertDialog` / ConfirmDialog | yes | yes (`OverlayBackground`) | yes | with Trigger or `returnFocusRef` | yes | no (by design) |
+| `AlertDialog` / ConfirmDialog (sign out, sign out others, delete account, clear offline data, confirm lock, lock card, discard, new codes, unfollow) | yes | yes (`OverlayBackground`) | yes | yes (Trigger or opener's `returnFocusRef`) | yes | no (by design) |
 | `Popover` | yes | no (portal, not registered) | yes | yes (Trigger) | yes | yes |
 | `DropdownMenu` | yes | no (portal, not registered) | yes | yes (Trigger) | yes | yes |
 | Face ID lock | yes | yes (wraps the app) | yes (heading) | n/a | n/a | n/a |
@@ -99,7 +100,7 @@ Reanimated `withTiming` / `withSpring` and layout animations (`FadeIn`, `Keyfram
 | What | Where | Why |
 |---|---|---|
 | Background reachable by TalkBack while a menu is open | `Popover`, `DropdownMenu`, Android | They do not register with `overlay-layer.tsx` (GM-822 covered sheets and dialogs); device check for the rest still owed |
-| Focus does not return to the opener | controlled sheets and dialogs without a primitive `Trigger` | RN cannot read the focused element; the kit returns focus only to a `returnFocusRef`, and no caller passes one yet |
+| Focus returns only where a caller passes the opener | controlled sheets and dialogs without a primitive `Trigger` | RN cannot read the focused element; the kit returns focus only to a `returnFocusRef`. The overlays in the table pass one; a new controlled overlay must too |
 | Featured event card is not one link for the screen reader | `featured-event-card.tsx` (`accessible={false}`) | Keeps the inner Predict button reachable; the title and CTA are read one by one |
 | Contrast pairs above | tokens | Token changes belong to a design decision |
 | Dynamic routes not audited on the web | `[x]` routes (event, fighter, organization) | The audit script, like smoke, has no id to open; checked by reading the code only |

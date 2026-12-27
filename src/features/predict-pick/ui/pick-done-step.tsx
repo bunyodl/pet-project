@@ -8,16 +8,15 @@ import {
 } from '@/entities/prediction';
 
 import { isFeatureEnabled } from '@/shared/config/feature-flags/is-feature-enabled';
-import { getLastName } from '@/shared/lib/strings/get-last-name';
 import type { FightDetailsResponse } from '@/shared/types/fight/fight-details-response.type';
 import { Button } from '@/shared/ui/button';
 import { FanSplit } from '@/shared/ui/fan-split';
 import { Text } from '@/shared/ui/text';
 
+import { MEDAL_HEIGHT } from '../config/pick-done';
 import { buildLevelLine } from '../lib/build-level-line';
+import { buildSideLabel } from '../lib/build-side-label';
 import { getFighterShare } from '../lib/get-fighter-share';
-
-const MEDAL_HEIGHT = 60;
 
 interface PickDoneStepProps {
     fight: FightDetailsResponse;
@@ -27,10 +26,6 @@ interface PickDoneStepProps {
     hasNext: boolean;
     onNext: () => void;
     onDone: () => void;
-}
-
-function sideLabel(name: string, mine: boolean): string {
-    return mine ? `${getLastName(name)} · you` : getLastName(name);
 }
 
 export function PickDoneStep({
@@ -69,13 +64,13 @@ export function PickDoneStep({
                 <View className="gap-1.5">
                     <View className="flex-row justify-between">
                         <Text className="text-micro text-text-muted font-semibold">
-                            {sideLabel(
+                            {buildSideLabel(
                                 fight.fighter1Card.fullName,
                                 fight.fighter1Card.id === winnerId,
                             )}
                         </Text>
                         <Text className="text-micro text-text-muted font-semibold">
-                            {sideLabel(
+                            {buildSideLabel(
                                 fight.fighter2Card.fullName,
                                 fight.fighter2Card.id === winnerId,
                             )}

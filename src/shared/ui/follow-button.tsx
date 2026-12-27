@@ -6,6 +6,7 @@ import { SYNC_NOTE } from '@/shared/config/kit/follow-button';
 import { cn } from '@/shared/lib/class-names/cn';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
+import type { FocusTarget } from '@/shared/ui/overlay-layer';
 import { Pill } from '@/shared/ui/pill';
 
 interface FollowButtonProps {
@@ -16,6 +17,7 @@ interface FollowButtonProps {
     queued?: boolean;
     label?: string;
     className?: string;
+    ref?: FocusTarget;
 }
 
 function FollowButton({
@@ -26,6 +28,7 @@ function FollowButton({
     queued = false,
     label,
     className,
+    ref,
 }: FollowButtonProps) {
     if (!isFeatureEnabled('follow')) {
         return null;
@@ -41,6 +44,7 @@ function FollowButton({
     if (size === 'list') {
         return (
             <Pill
+                ref={ref}
                 variant={following ? 'off' : 'primary'}
                 pressed={following}
                 aria-label={a11yLabel}
@@ -55,6 +59,7 @@ function FollowButton({
 
     return (
         <Button
+            ref={ref}
             size="xl"
             variant={following ? 'outline' : variant}
             aria-checked={following}

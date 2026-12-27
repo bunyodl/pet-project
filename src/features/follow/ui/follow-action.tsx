@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ComponentRef, type ReactNode, useRef } from 'react';
 import { View } from 'react-native';
 
 import type { FollowKind } from '@/shared/api/mock/follow/follow';
@@ -38,7 +38,10 @@ export function FollowAction({
     className,
 }: FollowActionProps) {
     const { enabled } = useFeature('follow');
-    const action = useFollowAction({ kind, slug, name, meta, avatarUri }, size, guard);
+    const openerRef = useRef<ComponentRef<typeof View>>(null);
+    const action = useFollowAction({ kind, slug, name, meta, avatarUri }, size, (intent, run) =>
+        guard(intent, run, openerRef),
+    );
 
     if (!enabled && !beside) {
         return null;
@@ -46,6 +49,7 @@ export function FollowAction({
 
     const button = (
         <FollowButton
+            ref={openerRef}
             size={size}
             variant={buttonVariant}
             following={action.following}
@@ -78,6 +82,7 @@ export function FollowAction({
                 open={action.confirming}
                 onOpenChange={action.setConfirming}
                 onConfirm={action.confirmUnfollow}
+                returnFocusRef={openerRef}
             />
         </View>
     );
