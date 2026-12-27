@@ -5,6 +5,7 @@ import { useRecap } from '@/features/prediction-recap';
 
 import { useGetUserPredictionProfile } from '@/entities/prediction';
 
+import { entityHref } from '@/shared/config/entity-href';
 import { routes } from '@/shared/config/routes';
 import { ScreenEnter } from '@/shared/ui/screen-enter';
 
@@ -19,9 +20,10 @@ export function RecapView({ eventSlug }: { eventSlug: string }) {
     const recap = useRecap(eventSlug);
     const profile = useGetUserPredictionProfile().data?.profile;
     const close = () => router.dismissTo(routes.predictions);
+    const eventHref = entityHref.event(eventSlug);
 
     if (recap.status === 'leave') {
-        return <Redirect href={routes.event(eventSlug)} />;
+        return <Redirect href={eventHref ?? routes.eventsHub} />;
     }
 
     return (
@@ -43,7 +45,7 @@ export function RecapView({ eventSlug }: { eventSlug: string }) {
                         <RecapError offline={recap.status === 'offline'} onRetry={recap.retry} />
                     ) : null}
                     {recap.status === 'empty' ? (
-                        <RecapEmpty onOpenEvent={() => router.push(routes.event(eventSlug))} />
+                        <RecapEmpty onOpenEvent={eventHref ? () => router.push(eventHref) : null} />
                     ) : null}
                 </View>
             )}

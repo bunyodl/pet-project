@@ -5,7 +5,7 @@ import type { View } from 'react-native';
 import { PredictSheet, usePredictSheet } from '@/features/predict-pick';
 import { usePredictionSettings } from '@/features/prediction-settings';
 
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 import { Button } from '@/shared/ui/button';
 
 import type { CountdownStage } from '../lib/get-countdown-stage';
@@ -25,6 +25,11 @@ export function FeaturedCta({ slug, stage, canPick }: FeaturedCtaProps) {
     const { settings } = usePredictionSettings();
     const { label, variant } = getFeaturedCta(stage, canPick);
     const fightId = useFirstUnpickedBout(slug, stage === 'soon' && canPick);
+    const eventHref = entityHref.event(slug);
+
+    if (fightId === null && eventHref === null) {
+        return null;
+    }
 
     return (
         <>
@@ -32,11 +37,13 @@ export function FeaturedCta({ slug, stage, canPick }: FeaturedCtaProps) {
                 ref={openerRef}
                 variant={variant}
                 size="xl"
-                onPress={() =>
-                    fightId === null
-                        ? router.push(routes.event(slug))
-                        : predictSheet.open({ fightId, opener: openerRef })
-                }
+                onPress={() => {
+                    if (fightId !== null) {
+                        predictSheet.open({ fightId, opener: openerRef });
+                    } else if (eventHref !== null) {
+                        router.push(eventHref);
+                    }
+                }}
             >
                 {label}
             </Button>
