@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react-native';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { View } from 'react-native';
 
 import { Icon } from '@/shared/ui/icon';

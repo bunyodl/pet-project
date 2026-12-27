@@ -1,5 +1,5 @@
 import type { FollowedItem } from '@/shared/api/mock/follow/follow';
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { ListRow } from '@/shared/ui/list-row';
@@ -13,7 +13,7 @@ export function FollowedFighterRow({ item }: { item: FollowedItem }) {
 
     return (
         <ListRow
-            href={routes.fighter(item.slug)}
+            href={entityHref.fighter(item.slug)}
             leading={
                 <Avatar className="size-12">
                     {item.avatarUri ? <AvatarImage src={item.avatarUri} alt={item.name} /> : null}

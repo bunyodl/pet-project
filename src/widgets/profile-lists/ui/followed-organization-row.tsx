@@ -1,5 +1,5 @@
 import type { FollowedItem } from '@/shared/api/mock/follow/follow';
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
 import { initialsFormatter } from '@/shared/lib/strings/initials-formatter';
 import { ListRow } from '@/shared/ui/list-row';
 import { OrgMark } from '@/shared/ui/org-mark';
@@ -13,7 +13,7 @@ export function FollowedOrganizationRow({ item }: { item: FollowedItem }) {
 
     return (
         <ListRow
-            href={routes.organization(item.slug)}
+            href={entityHref.organization(item.slug)}
             leading={
                 <OrgMark
                     initials={initialsFormatter(item.name)}

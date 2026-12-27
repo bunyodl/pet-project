@@ -1,5 +1,4 @@
 import { isUnauthorizedError } from '@/shared/api/authenticated-api-client';
-import { createAPIResponseError } from '@/shared/api/create-api-response-error';
 import { extractApiErrorMessage } from '@/shared/api/extract-api-error';
 import { isNotFoundError, isNotFoundResponse } from '@/shared/api/handle-api-error';
 import { isErrorResponse } from '@/shared/api/is-error-response';
@@ -120,26 +119,6 @@ describe('isErrorResponse', () => {
     it('treats null data as an error from code 300', () => {
         expect(isErrorResponse({ ...success, code: 300, data: null })).toBe(true);
         expect(isErrorResponse({ ...success, code: 299, data: null })).toBe(false);
-    });
-});
-
-describe('createAPIResponseError', () => {
-    it('carries the code as status, the data and the whole payload', () => {
-        const error = createAPIResponseError(notFound, 'Could not load');
-
-        expect(error).toBeInstanceOf(Error);
-        expect(error).toMatchObject({
-            status: 422,
-            data: notFound.data,
-            payload: notFound,
-        });
-    });
-
-    it('uses the fallback message, as the web does', () => {
-        // The web passes the envelope, not an Error, to
-        // extractApiErrorMessage, so the message is always the fallback.
-        expect(createAPIResponseError(notFound, 'Could not load').message).toBe('Could not load');
-        expect(createAPIResponseError(signedOut, 'Sign in').message).toBe('Sign in');
     });
 });
 

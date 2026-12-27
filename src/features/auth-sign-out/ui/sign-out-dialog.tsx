@@ -1,4 +1,4 @@
-import { LogOut } from 'lucide-react-native';
+import LogOut from 'lucide-react-native/icons/log-out';
 
 import { AlertDialog, AlertDialogContent } from '@/shared/ui/alert-dialog';
 import { AlertDialogAction, AlertDialogCancel } from '@/shared/ui/alert-dialog-buttons';

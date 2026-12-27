@@ -1,8 +1,8 @@
-import { Link } from 'expo-router';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { routes } from '@/shared/config/routes';
+import { entityHref } from '@/shared/config/entity-href';
+import { EntityLink } from '@/shared/config/entity-link';
 import { Icon } from '@/shared/ui/icon';
 import { OrgMark } from '@/shared/ui/org-mark';
 import { Text } from '@/shared/ui/text';
@@ -19,22 +19,22 @@ export function OrganizationRow({ organization }: OrganizationRowProps) {
     const { slug, name, initials, headquarters } = organization;
     const meta = formatOrganizationMeta(useOrganizationEventsCount(slug), headquarters);
 
+    const href = entityHref.organization(slug);
+
     return (
-        <Link href={routes.organization(slug)} asChild>
-            <Pressable role="link" className="flex-row items-center gap-3.5 py-3 active:opacity-70">
-                <OrgMark initials={initials} />
-                <View className="flex-1 gap-0.75">
-                    <Text numberOfLines={1} className="text-body-lg text-ink font-semibold">
-                        {name}
+        <EntityLink href={href} className="flex-row items-center gap-3.5 py-3 active:opacity-70">
+            <OrgMark initials={initials} />
+            <View className="flex-1 gap-0.75">
+                <Text numberOfLines={1} className="text-body-lg text-ink font-semibold">
+                    {name}
+                </Text>
+                {meta ? (
+                    <Text numberOfLines={1} className="text-caption text-text-muted">
+                        {meta}
                     </Text>
-                    {meta ? (
-                        <Text numberOfLines={1} className="text-caption text-text-muted">
-                            {meta}
-                        </Text>
-                    ) : null}
-                </View>
-                <Icon as={ChevronRight} className="text-icon-muted size-5" />
-            </Pressable>
-        </Link>
+                ) : null}
+            </View>
+            {href ? <Icon as={ChevronRight} className="text-icon-muted size-5" /> : null}
+        </EntityLink>
     );
 }

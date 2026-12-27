@@ -5,7 +5,7 @@ interface SearchResultBase {
     slug: string;
     title: string;
     subtitle: string | null;
-    link: Href;
+    link: Href | null;
 }
 
 export type FighterSearchResult = SearchResultBase & {
