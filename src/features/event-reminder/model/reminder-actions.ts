@@ -1,4 +1,5 @@
 import type { EventReminder, ReminderLead } from '@/shared/api/mock/event-reminders/event-reminder';
+import { entityHref } from '@/shared/config/entity-href';
 import { routes } from '@/shared/config/routes';
 import { track } from '@/shared/lib/analytics/analytics';
 import { reportError } from '@/shared/lib/error-reporter';
@@ -40,7 +41,7 @@ export function reminderActions({ target, loadCurrent, save }: ReminderActionsPa
             title: target.name,
             body: option.notificationBody,
             fireAt: target.startsAt - option.offsetMs,
-            url: routes.event(target.slug),
+            url: entityHref.event(target.slug) ?? routes.eventsHub,
         });
         if (notificationId === null) {
             showToast({ message: SET_FAILED, tone: 'loss' });
