@@ -3,6 +3,7 @@ import { Share } from 'react-native';
 
 import type { EventDetailsResponse } from '@/entities/event';
 
+import { entityHref } from '@/shared/config/entity-href';
 import { routes } from '@/shared/config/routes';
 import { reportError } from '@/shared/lib/error-reporter';
 import { buildWebUrl } from '@/shared/lib/urls/build-web-url';
@@ -22,7 +23,7 @@ export function useFightHeaderActions(event: EventDetailsResponse | undefined) {
 
     function onBack() {
         if (event) {
-            router.dismissTo(routes.event(event.slug));
+            router.dismissTo(entityHref.event(event.slug) ?? routes.eventsHub);
         } else if (router.canGoBack()) {
             router.back();
         } else {
